@@ -8141,6 +8141,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 5.6, 3.0, 0.12, side * 39, 1.6, -48, bronze, 'Cour d’honneur side gate leaf');
     }
+
+    // Cap stones finish the retaining walls of the sunken parterres.
+    for (const p of parterres) {
+      box(g, p.w + 0.2, 0.12, 0.3, p.x, 0.0, p.z - p.d / 2, ashlar, 'Parterre retaining wall cap');
+      box(g, p.w + 0.2, 0.12, 0.3, p.x, 0.0, p.z + p.d / 2, ashlar, 'Parterre retaining wall cap');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
