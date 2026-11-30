@@ -4449,3 +4449,7 @@ testCase('Park railing gate finials', () => {
 testCase('Rue Royale facade cornice caps', () => {
   assert.match(palace, /'Rue Royale facade cornice cap'/);
 });
+
+testCase('Place Royale arcade inner rings', () => {
+  assert.match(palace, /'Place Royale arcade inner ring'/);
+});

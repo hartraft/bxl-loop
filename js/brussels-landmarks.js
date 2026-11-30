@@ -11403,6 +11403,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 15.4, 0.12, 91.4, side * 12.5, 12.75, 455, materials.warmStone, 'Rue Royale facade cornice cap');
     }
+
+    // Inner rings line the arches of the Place Royale ground floor.
+    for (let i = 0; i < 9; i++) {
+      mesh(g, new THREE.TorusGeometry(1.7, 0.09, 8, 20, Math.PI), materials.warmStone, -24 + i * 6, 2.25, 496.15, 'Place Royale arcade inner ring');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
