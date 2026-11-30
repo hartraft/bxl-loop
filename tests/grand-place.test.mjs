@@ -1469,3 +1469,9 @@ test('rounds 704-723: Broodhuis batch D — arch inner gold lines, hood apex bal
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 724-743: square batch D — polish streaks, kerb wear grooves, sign shadow bases, plaque gold studs, chain end links, tactile bolts, patch notches, gully outlets, joint fillers, ring gold centers, star gold centers, stub gold pins, ramp bolts, radial gold rim, name-stone gold borders, box gold hinges, crosswalk gold edges, chip gold pins, shadow gold line, shield gold rims', () => {
+  for (const s of ['desire-line polish streaks', 'kerb top wear grooves', 'sign shadow bases', 'plaque corner gold studs', 'bollard chain end links', 'tactile bolt heads', 'patch border notches', 'gully outlet pipes', 'expansion joint fillers', 'portal ring gold centers', 'Broodhuis star gold centers', 'stub sett gold pins', 'curb ramp bolts', 'radial circle gold rim', 'name stone gold borders', 'junction box gold hinges', 'crosswalk gold edges', 'paving chip gold pins', 'kerb shadow gold line', 'glare shield gold rims']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});

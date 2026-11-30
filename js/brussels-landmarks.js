@@ -6966,6 +6966,138 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 4; i++) for (const x of [-54.75, 54.75]) { gp11.position.set(x, 0.18, -24 + i * 16); gp11.updateMatrix(); fb2.setMatrixAt(n++, gp11.matrix); }
       fb2.count = n; fb2.name = 'Grand-Place floodlight bracket bolts'; plaza.add(fb2);
     }
+    const gp12 = new THREE.Object3D();
+    // R724: paving slab wear polish streaks along the main desire lines.
+    {
+      const wp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.015, 60), materials.pavingB, 4);
+      for (let i = 0; i < 4; i++) { gp12.position.set(-12 + i * 8, 0.012, 0); gp12.rotation.y = 0.03 * (i % 2 ? 1 : -1); gp12.updateMatrix(); wp12set(gp12, wp2, i); gp12.rotation.y = 0; }
+      function wp12set(d, m, i) { m.setMatrixAt(i, d.matrix); }
+      wp2.count = 4; wp2.name = 'Grand-Place desire-line polish streaks'; plaza.add(wp2);
+    }
+    // R725: kerb top wear grooves.
+    {
+      const wg = new THREE.InstancedMesh(new THREE.BoxGeometry(108, 0.02, 0.05), materials.pavingEdge, 2);
+      for (let i = 0; i < 2; i++) { gp12.position.set(0, 0.13, i === 0 ? 35.3 : -35.3); gp12.updateMatrix(); wg.setMatrixAt(i, gp12.matrix); }
+      wg.count = 2; wg.name = 'Grand-Place kerb top wear grooves'; plaza.add(wg);
+    }
+    // R726: sign post shadow bases.
+    {
+      const sb5 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.03, 0.5), materials.pavingEdge, plaques.length);
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); sv.set(x + 0.2, 0.015, 1.68).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); sb5.setMatrixAt(i, sgd.matrix); }
+      sb5.count = plaques.length; sb5.name = 'Street sign shadow bases'; plaza.add(sb5);
+    }
+    // R727: UNESCO plaque corner gold studs.
+    {
+      const cs2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, plaques.length * 4);
+      let n = 0;
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); for (const [bx, by] of [[-0.4, 1.9], [0.4, 1.9], [-0.4, 1.34], [0.4, 1.34]]) { sv.set(x + bx, by, 0.12).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); cs2.setMatrixAt(n++, sgd.matrix); } }
+      cs2.count = n; cs2.name = 'UNESCO plaque corner gold studs'; plaza.add(cs2);
+    }
+    // R728: bollard chain end links.
+    {
+      const el2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.12, 0.03, 6, 10), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp12.position.set(mx + dx * 0.8 + (dz !== 0 ? side * 3.2 : 0), 0.55, mz + dz * 0.8 + (dx !== 0 ? side * 3.2 : 0)); gp12.rotation.y = dx ? Math.PI / 2 : 0; gp12.updateMatrix(); el2.setMatrixAt(n++, gp12.matrix); gp12.rotation.y = 0; }
+      el2.count = n; el2.name = 'Grand-Place bollard chain end links'; plaza.add(el2);
+    }
+    // R729: tactile strip bolt heads.
+    {
+      const th2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.dark, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { gp12.position.set(mx + dx * (2.6 + k * 0.7) + (dz !== 0 ? 0.8 : 0), 0.07, mz + dz * (2.6 + k * 0.7) + (dx !== 0 ? 0.8 : 0)); gp12.updateMatrix(); th2.setMatrixAt(n++, gp12.matrix); }
+      th2.count = n; th2.name = 'Grand-Place tactile bolt heads'; plaza.add(th2);
+    }
+    // R730: sett patch border side notches.
+    {
+      const sn2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.06, 0.5), materials.pavingEdge, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { const t = k / 4; gp12.position.set(mx + dx * 2.2 + (dz !== 0 ? -2.6 + t * 5.2 : 0), 0.01, mz + dz * 2.2 + (dx !== 0 ? -2.6 + t * 5.2 : 0)); gp12.updateMatrix(); sn2.setMatrixAt(n++, gp12.matrix); }
+      sn2.count = n; sn2.name = 'Grand-Place sett patch border notches'; plaza.add(sn2);
+    }
+    // R731: gully outlet pipes into the kerb.
+    {
+      const op = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 8).rotateZ(Math.PI / 2), materials.dark, 28);
+      let n = 0;
+      for (let i = 0; i < 14; i++) for (const z of [35.35, -35.35]) { gp12.position.set(-53 + i * 8.2, 0.02, z + 0.3); gp12.rotation.set(0, 0, Math.PI / 2); gp12.updateMatrix(); op.setMatrixAt(n++, gp12.matrix); gp12.rotation.set(0, 0, 0); }
+      op.count = n; op.name = 'Grand-Place gully outlet pipes'; plaza.add(op);
+    }
+    // R732: expansion joint filler strips.
+    {
+      const fs4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.03, 66), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gp12.position.set(-8 + i * 16, 0.012, 0); gp12.updateMatrix(); fs4.setMatrixAt(i, gp12.matrix); }
+      fs4.count = 2; fs4.name = 'Grand-Place expansion joint fillers'; plaza.add(fs4);
+    }
+    // R733: portal ring gold center stones.
+    {
+      const gc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; gp12.position.set(8.5 + Math.cos(a) * 5.2, 0.06, 28.6 + Math.sin(a) * 3.4); gp12.updateMatrix(); gc3.setMatrixAt(i, gp12.matrix); }
+      gc3.count = 4; gc3.name = 'Grand-Place portal ring gold centers'; plaza.add(gc3);
+    }
+    // R734: Broodhuis star gold center stones.
+    {
+      const gs4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; gp12.position.set(Math.cos(a) * 2.6, 0.06, -25.4 + Math.sin(a) * 1.8); gp12.updateMatrix(); gs4.setMatrixAt(i, gp12.matrix); }
+      gs4.count = 4; gs4.name = 'Grand-Place Broodhuis star gold centers'; plaza.add(gs4);
+    }
+    // R735: stub sett row gold pins.
+    {
+      const sp3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, mouths.length * 3);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 3; k++) { gp12.position.set(mx - dx * (4 + k * 2), 0.02, mz - dz * (4 + k * 2)); gp12.updateMatrix(); sp3.setMatrixAt(n++, gp12.matrix); }
+      sp3.count = n; sp3.name = 'Grand-Place stub sett gold pins'; plaza.add(sp3);
+    }
+    // R736: curb ramp bolt heads.
+    {
+      const rb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp12.position.set(mx + dx * 1.2 + (dz !== 0 ? side * 1.1 : 0), 0.13, mz + dz * 1.2 + (dx !== 0 ? side * 1.1 : 0)); gp12.updateMatrix(); rb2.setMatrixAt(n++, gp12.matrix); }
+      rb2.count = n; rb2.name = 'Grand-Place curb ramp bolts'; plaza.add(rb2);
+    }
+    // R737: radial circle gold rim.
+    {
+      const rr = new THREE.InstancedMesh(new THREE.TorusGeometry(6, 0.03, 6, 32), materials.gold, 1);
+      gp12.position.set(0, 0.02, 0); gp12.rotation.x = Math.PI / 2; gp12.updateMatrix(); rr.setMatrixAt(0, gp12.matrix); gp12.rotation.x = 0;
+      rr.count = 1; rr.name = 'Grand-Place radial circle gold rim'; plaza.add(rr);
+    }
+    // R738: kerb name stone gold borders.
+    {
+      const gb4 = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.03, 0.05), materials.gold, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp12.position.set(mx + dx * 0.9, 0.19, mz + dz * 0.9); gp12.rotation.y = dx ? Math.PI / 2 : 0; gp12.updateMatrix(); gb4.setMatrixAt(m, gp12.matrix); gp12.rotation.y = 0; }
+      gb4.count = mouths.length; gb4.name = 'Grand-Place kerb name stone gold borders'; plaza.add(gb4);
+    }
+    // R739: junction box gold hinges.
+    {
+      const jh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.04, 0.26), materials.gold, 8);
+      for (let i = 0; i < 4; i++) { gp12.position.set(-42 + i * 28, 0.26, 35.3); gp12.updateMatrix(); jh.setMatrixAt(i, gp12.matrix); gp12.position.set(-42 + i * 28, 0.26, -35.3); gp12.updateMatrix(); jh.setMatrixAt(4 + i, gp12.matrix); }
+      jh.count = 8; jh.name = 'Grand-Place junction box gold hinges'; plaza.add(jh);
+    }
+    // R740: crosswalk band gold edge strips.
+    {
+      const ce3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 6.8), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp12.position.set(mx + dx * 3.4 + (dz !== 0 ? side * 3.5 : 0), 0.07, mz + dz * 3.4 + (dx !== 0 ? side * 3.5 : 0)); gp12.rotation.y = dx ? Math.PI / 2 : 0; gp12.updateMatrix(); ce3.setMatrixAt(n++, gp12.matrix); gp12.rotation.y = 0; }
+      ce3.count = n; ce3.name = 'Grand-Place crosswalk gold edges'; plaza.add(ce3);
+    }
+    // R741: paving chip gold pins.
+    {
+      const cp3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 30);
+      for (let i = 0; i < 30; i++) { gp12.position.set(-50 + ((i * 13) % 100), 0.02, -32 + ((i * 17) % 64)); gp12.updateMatrix(); cp3.setMatrixAt(i, gp12.matrix); }
+      cp3.count = 30; cp3.name = 'Grand-Place paving chip gold pins'; plaza.add(cp3);
+    }
+    // R742: kerb shadow gap gold center line.
+    {
+      const gl2 = new THREE.InstancedMesh(new THREE.BoxGeometry(108, 0.02, 0.04), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gp12.position.set(0, 0.012, i === 0 ? 35.15 : -35.15); gp12.updateMatrix(); gl2.setMatrixAt(i, gp12.matrix); }
+      gl2.count = 2; gl2.name = 'Grand-Place kerb shadow gold line'; plaza.add(gl2);
+    }
+    // R743: floodlight glare shield gold rims.
+    {
+      const gr2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.54, 0.03, 0.34), materials.gold, 24);
+      let n = 0;
+      for (let i = 0; i < 8; i++) for (const z of [35.75, -35.75]) { gp12.position.set(-48 + i * 13.7, 0.75, z); gp12.updateMatrix(); gr2.setMatrixAt(n++, gp12.matrix); }
+      for (let i = 0; i < 4; i++) for (const x of [-54.75, 54.75]) { gp12.position.set(x, 0.75, -24 + i * 16); gp12.rotation.y = Math.PI / 2; gp12.updateMatrix(); gr2.setMatrixAt(n++, gp12.matrix); gp12.rotation.y = 0; }
+      gr2.count = n; gr2.name = 'Grand-Place glare shield gold rims'; plaza.add(gr2);
+    }
   }
 
   addLandmark('grandPlace', grandPlace);
