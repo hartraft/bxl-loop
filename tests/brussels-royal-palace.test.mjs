@@ -2823,3 +2823,7 @@ testCase('threshold stones span the Place Royale colonnade doors', () => {
 testCase('a bronze threshold plate spans the south avant-corps door', () => {
   assert.match(palace, /'South door threshold plate'/);
 });
+
+testCase('stone sills close the feet of the Place Royale arcade openings', () => {
+  assert.match(palace, /'Place Royale arcade sill'/);
+});

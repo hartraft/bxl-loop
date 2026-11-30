@@ -9238,6 +9238,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.4, 0.08, 2.8, side * 35.6, 0.06, 500, materials.pavingEdge, 'Place Royale colonnade threshold');
     }
+
+    // Stone sills close the feet of the Place Royale arcade openings.
+    for (let i = 0; i < 9; i++) {
+      box(g, 3.4, 0.15, 0.35, -24 + i * 6, 0.15, 496.0, materials.paleStone, 'Place Royale arcade sill');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
