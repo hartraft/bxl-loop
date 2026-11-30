@@ -15892,6 +15892,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 2.6, 13, 2.6, 88, 7.3, 124, liftGlass, 'Ascenseur Place Poelaert second glazed shaft');
     box(g, 2.0, 2.6, 2.0, 88, 5.2, 124, recess, 'Ascenseur Place Poelaert second cabin');
     box(g, 3.2, 0.8, 3.2, 88, 14.2, 124, zinc, 'Ascenseur Place Poelaert second roof cap');
+    // The place's north end continues straight into rue de la Régence (percé 1872 to offer
+    // the grand perspective on the palace); a paved stub keeps the axis legible.
+    box(g, 26, 0.3, 18, 0, 0.15, 170.5, materials.pavingA, 'Rue de la Régence stub (axis on the palace portico)');
+    box(g, 28, 0.34, 1.6, 0, 0.16, 162.2, materials.pavingEdge, 'Rue de la Régence stub south edge');
+    for (const x of [-12.5, 12.5]) box(g, 1.6, 0.34, 18, x, 0.16, 170.5, materials.pavingEdge, 'Rue de la Régence stub side edge');
+    // Place Jean Jacobs, the small square at the foot of rue de Wynants in the Marolles.
+    box(g, 34, 0.3, 26, 0, -7.35, -122, materials.pavingA, 'Place Jean Jacobs paving (foot of rue de Wynants)');
+    box(g, 36, 0.34, 1.6, 0, -7.34, -134, materials.pavingEdge, 'Place Jean Jacobs south sett border');
     // Poelaert's own house adjoining his vast offices and workshops on rue des Minimes
     // (fr.wikipedia: "Poelaert lui-même habitait au cœur des Marolles, rue des Minimes, dans
     // une maison attenante à ses vastes bureaux et ateliers").

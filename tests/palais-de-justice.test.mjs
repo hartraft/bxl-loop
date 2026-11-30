@@ -140,6 +140,8 @@ test('series 2 round 1: TEMPORE lanterns line the parvis edges (Brussels Art Dec
   assert.ok(BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.some(c => c.name === 'abri Poelaert shelter'), 'tram shelter has a collider');
   assert.ok(palace.includes("'Maison et ateliers de Joseph Poelaert (rue des Minimes)'"), 'Poelaert house/ateliers on rue des Minimes');
   assert.ok(BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.some(c => c.name === 'maison Poelaert rue des Minimes'), 'Poelaert house has a collider');
+  assert.ok(palace.includes("'Rue de la Régence stub (axis on the palace portico)'"), 'rue de la Régence axis continues north of the place');
+  assert.ok(palace.includes("'Place Jean Jacobs paving (foot of rue de Wynants)'"), 'place Jean Jacobs at the foot of Wynants');
 });
 
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {
