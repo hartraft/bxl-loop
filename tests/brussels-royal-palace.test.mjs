@@ -4132,3 +4132,7 @@ testCase('Royal Stables west window lintels', () => {
 testCase('Royal Stables rear window lintels', () => {
   assert.match(palace, /'Royal Stables rear window lintel'/);
 });
+
+testCase('Place du Trône fence panels', () => {
+  assert.match(palace, /'Place du Trône fence panel'/);
+});
