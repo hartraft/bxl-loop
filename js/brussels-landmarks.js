@@ -8740,7 +8740,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // The porch attic rises above the pediment, closed by a frieze band up to the facade
     // entablature, and carries a balustrade with the bust of Minerva-Athena by J. Ducaju
     // (UNESCO tentative list 5357: "en attique, une balustrade surmontée du buste de Minerve").
-    box(g, 58, 12.8, 12, 0, 25.6, 72, light, 'Portico attic');
+    // The attic rises from the portico entablature (y=24.4), clear of the colonnade tops (~22).
+    box(g, 58, 7.6, 12, 0, 28.2, 72, light, 'Portico attic');
     box(g, 58, 1.4, 4, 0, 32.7, 77.5, light, 'Porch frieze above pediment');
     for (let x = -26; x <= 26; x += 3.25) box(g, 0.5, 1.1, 0.5, x, 32.55, 72, weathered, 'Portico attic balustrade');
     box(g, 2.6, 1.2, 2.6, 0, 32.6, 72, weathered, 'Minerva bust plinth (portico attic)');

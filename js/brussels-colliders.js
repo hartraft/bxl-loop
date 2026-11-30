@@ -39,7 +39,14 @@ const palaisDeJustice = [
   // Cour d'honneur wrought-iron grille at the stair head (z=93.5), with a traversable
   // central gate (|x| < 8) aligned with the stair corridor.
   { name: 'cour d\'honneur grille west run', x: -22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
-  { name: 'cour d\'honneur grille east run', x: 22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 }
+  { name: 'cour d\'honneur grille east run', x: 22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
+  // Twin Poelaert lift shafts on the esplanade west edge.
+  { name: 'ascenseur Place Poelaert shaft north', x: 88, z: 118, hx: 2.2, hz: 2.2, maxY: 14 },
+  { name: 'ascenseur Place Poelaert shaft south', x: 88, z: 124, hx: 2.2, hz: 2.2, maxY: 14 },
+  // Surrounding buildings of the place: Mérode-Westerloo hôtel (east side) and the former
+  // hôtel La Régence (north side toward rue de la Régence).
+  { name: 'hôtel de Mérode-Westerloo', x: -88, z: 138, hx: 13, hz: 17, maxY: 24 },
+  { name: 'ancien hôtel La Régence', x: -30, z: 172, hx: 18, hz: 13, maxY: 22 }
 ];
 
 const montDesArts = [
