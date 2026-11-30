@@ -8614,6 +8614,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 2.2, 6.5, 0.2, -27 + i * 6.75, 7.5, 496.0, materials.glass, 'Place Royale window');
     }
+
+    // Grupello's equestrian statue of Godfrey of Bouillon (1894) stands at the centre of the Place Royale.
+    box(g, 6, 4, 6, 0, 2, 500, materials.paleStone, 'Godfrey pedestal');
+    box(g, 4.6, 2.2, 2.2, 0, 5.1, 500, materials.bronze, 'Godfrey horse');
+    box(g, 1.2, 2.4, 0.8, 0, 7.0, 500, materials.bronze, 'Godfrey rider');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

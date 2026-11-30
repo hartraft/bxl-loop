@@ -2314,3 +2314,9 @@ testCase('the Place Royale facade block closes the south end of the Rue Royale',
   assert.match(palace, /'Place Royale facade block'/);
   assert.match(palace, /'Place Royale window'/);
 });
+
+testCase('Godfrey of Bouillon statue stands at the centre of the Place Royale', () => {
+  assert.match(palace, /'Godfrey pedestal'/);
+  assert.match(palace, /'Godfrey horse'/);
+  assert.match(palace, /'Godfrey rider'/);
+});
