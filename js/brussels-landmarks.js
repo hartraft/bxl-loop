@@ -8942,6 +8942,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.3, 5, 2.5, side * 35.7, 2.5, 500, materials.dark, 'Place Royale colonnade door');
     }
+
+    // Jambs and lintel frame the Place Royale colonnade doors.
+    for (const side of [-1, 1]) {
+      for (const dz of [-1.45, 1.45]) {
+        box(g, 0.4, 5.4, 0.4, side * 35.68, 2.7, 500 + dz, materials.warmStone, 'Place Royale door jamb');
+      }
+      box(g, 0.45, 0.3, 3.3, side * 35.68, 5.55, 500, materials.warmStone, 'Place Royale door lintel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
