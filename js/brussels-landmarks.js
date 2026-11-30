@@ -7222,6 +7222,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.14, 3.9, 2.4, wx, 13.5, -63.48, ashlar, 'South window surround');
       box(g, 0.14, 3.1, 2.4, wx, 7.0, -63.48, ashlar, 'South ground window surround');
     }
+
+    // Apron panels fill the wall beneath the south avant-corps windows.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 1.8, 1.0, 0.1, wx, 10.9, -63.5, ashlar, 'South window apron');
+      box(g, 1.8, 1.0, 0.1, wx, 5.0, -63.5, ashlar, 'South ground window apron');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

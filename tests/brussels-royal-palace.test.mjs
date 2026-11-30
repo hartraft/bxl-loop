@@ -2713,3 +2713,8 @@ testCase('a circular medallion marks the centre of the Place Royale square', () 
 testCase('a sett ring borders the Place Royale square medallion', () => {
   assert.match(palace, /'Place Royale medallion ring'/);
 });
+
+testCase('apron panels fill the wall beneath the south avant-corps windows', () => {
+  assert.match(palace, /'South window apron'/);
+  assert.match(palace, /'South ground window apron'/);
+});
