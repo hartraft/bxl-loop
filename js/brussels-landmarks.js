@@ -9650,6 +9650,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.06, 3.0, 0.08, side * 91.02, 8, 414 + i * 6, materials.warmStone, 'Palace of the Nation wing end mullion');
       }
     }
+
+    // Arms and finials finish the Place du Trone lamp standards.
+    for (const side of [-1, 1]) {
+      box(g, 0.6, 0.05, 0.05, -120 + side * 7 + side * 0.3, 5.0, -52, materials.dark, 'Place du Trone lamp arm');
+      mesh(g, new THREE.SphereGeometry(0.1, 8, 6), materials.dark, -120 + side * 7, 5.55, -52, 'Place du Trone lamp finial');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

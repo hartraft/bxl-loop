@@ -3088,3 +3088,8 @@ testCase('mullions divide the Palace of the Nation wing end windows', () => {
 testCase('abacus blocks top the pilasters between the wing bays', () => {
   assert.match(palace, /'Wing pilaster abacus'/);
 });
+
+testCase('arms and finials finish the Place du Trone lamps', () => {
+  assert.match(palace, /'Place du Trone lamp arm'/);
+  assert.match(palace, /'Place du Trone lamp finial'/);
+});
