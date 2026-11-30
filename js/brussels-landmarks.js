@@ -18116,6 +18116,198 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1751-1800: premetro tunnel ventilation grilles on the boulevard and the Bourse bike parking (parking velo)
+    // fr.wikipedia Bourse-Grand-Place (station equipped with a bike parking); STIB Bourse station plan
+    {
+      const arr174_1751_0 = [
+        // Round 1751: tunnel ventilation grille 6/6 on the boulevard at x=30
+        [30, 0.25, 122],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.5, 0.2), materials.dark, arr174_1751_0.length);
+        const dummy = new THREE.Object3D();
+        arr174_1751_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr174_1751_0.length;
+        im.name = 'Premetro tunnel ventilation grilles (grilles de ventilation)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr175_1751_1 = [
+        // Round 1752: bike parking sign west of the boulevard mouth
+        [-30, 1.6, 122, 0, 0, 0],
+        // Round 1753: bike parking sign east of the boulevard mouth
+        [30, 1.6, 122, 0, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.06, 0.9), materials.enamelBlue, arr175_1751_1.length);
+        const dummy = new THREE.Object3D();
+        arr175_1751_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr175_1751_1.length;
+        im.name = 'Bourse bike parking signs (parking velo Bourse, Bd Anspach 106/86)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr176_1751_2 = [
+        // Round 1754: zebra stripe 1/6 at the rue Orts crossing (x=-48.5, z=96)
+        [-48.5, 0.05, 96],
+        // Round 1755: zebra stripe 2/6 at the rue Orts crossing (x=-47.5, z=96)
+        [-47.5, 0.05, 96],
+        // Round 1756: zebra stripe 3/6 at the rue Orts crossing (x=-46.5, z=96)
+        [-46.5, 0.05, 96],
+        // Round 1757: zebra stripe 4/6 at the rue Orts crossing (x=-45.5, z=96)
+        [-45.5, 0.05, 96],
+        // Round 1758: zebra stripe 5/6 at the rue Orts crossing (x=-44.5, z=96)
+        [-44.5, 0.05, 96],
+        // Round 1759: zebra stripe 6/6 at the rue Orts crossing (x=-43.5, z=96)
+        [-43.5, 0.05, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 4.2), materials.paleStone, arr176_1751_2.length);
+        const dummy = new THREE.Object3D();
+        arr176_1751_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr176_1751_2.length;
+        im.name = 'Zebra stripes at the rue Orts mouth of the square';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr177_1751_3 = [
+        // Round 1760: Belisha pole west side of the rue Orts crossing
+        [-51, 1.7, 96],
+        // Round 1761: Belisha pole east side of the rue Orts crossing
+        [-25, 1.7, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 3.4, 8), materials.dark, arr177_1751_3.length);
+        const dummy = new THREE.Object3D();
+        arr177_1751_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr177_1751_3.length;
+        im.name = 'Belisha beacon poles at the rue Orts crossing';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr178_1751_4 = [
+        // Round 1762: globe of the west Belisha pole (rue Orts crossing)
+        [-51, 3.6, 96],
+        // Round 1763: globe of the east Belisha pole (rue Orts crossing)
+        [-25, 3.6, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.28, 10, 8), materials.enamelBlue, arr178_1751_4.length);
+        const dummy = new THREE.Object3D();
+        arr178_1751_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr178_1751_4.length;
+        im.name = 'Belisha beacon globes at the rue Orts crossing';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr179_1751_5 = [
+        // Round 1764: bench at (-55, 60) on the square
+        [-55, 0.5, 60],
+        // Round 1765: bench at (-40, 55) on the square
+        [-40, 0.5, 55],
+        // Round 1766: bench at (-25, 60) on the square
+        [-25, 0.5, 60],
+        // Round 1767: bench at (-10, 55) on the square
+        [-10, 0.5, 55],
+        // Round 1768: bench at (10, 60) on the square
+        [10, 0.5, 60],
+        // Round 1769: bench at (25, 55) on the square
+        [25, 0.5, 55],
+        // Round 1770: bench at (40, 60) on the square
+        [40, 0.5, 60],
+        // Round 1771: bench at (55, 62) on the square
+        [55, 0.5, 62],
+        // Round 1772: bench at (-55, 90) on the square
+        [-55, 0.5, 90],
+        // Round 1773: bench at (-40, 95) on the square
+        [-40, 0.5, 95],
+        // Round 1774: bench at (55, 90) on the square
+        [55, 0.5, 90],
+        // Round 1775: bench at (40, 95) on the square
+        [40, 0.5, 95],
+        // Round 1776: bench at (-20, 88) on the square
+        [-20, 0.5, 88],
+        // Round 1777: bench at (20, 88) on the square
+        [20, 0.5, 88],
+        // Round 1778: bench at (-5, 90) on the square
+        [-5, 0.5, 90],
+        // Round 1779: bench at (5, 55) on the square
+        [5, 0.5, 55],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.09, 0.6), materials.warmStone, arr179_1751_5.length);
+        const dummy = new THREE.Object3D();
+        arr179_1751_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr179_1751_5.length;
+        im.name = 'Square edge benches (bancs supplementaires)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr180_1751_6 = [
+        // Round 1780: public bin 1/12 at (-55, 125)
+        [-55, 0.43, 125],
+        // Round 1781: public bin 2/12 at (-45, 100)
+        [-45, 0.43, 100],
+        // Round 1782: public bin 3/12 at (-35, 125)
+        [-35, 0.43, 125],
+        // Round 1783: public bin 4/12 at (-25, 100)
+        [-25, 0.43, 100],
+        // Round 1784: public bin 5/12 at (-15, 125)
+        [-15, 0.43, 125],
+        // Round 1785: public bin 6/12 at (-5, 100)
+        [-5, 0.43, 100],
+        // Round 1786: public bin 7/12 at (5, 125)
+        [5, 0.43, 125],
+        // Round 1787: public bin 8/12 at (15, 100)
+        [15, 0.43, 100],
+        // Round 1788: public bin 9/12 at (25, 125)
+        [25, 0.43, 125],
+        // Round 1789: public bin 10/12 at (35, 100)
+        [35, 0.43, 100],
+        // Round 1790: public bin 11/12 at (45, 125)
+        [45, 0.43, 125],
+        // Round 1791: public bin 12/12 at (55, 100)
+        [55, 0.43, 100],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.28, 0.85, 10), materials.green, arr180_1751_6.length);
+        const dummy = new THREE.Object3D();
+        arr180_1751_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr180_1751_6.length;
+        im.name = 'Square litter bins (poubelles publiques)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr181_1751_7 = [
+        // Round 1792: bike arch 1/10 at x=50.0, z=50
+        [50, 0, 50, 1.571, 0, 0],
+        // Round 1793: bike arch 2/10 at x=51.4, z=50
+        [51.4, 0, 50, 1.571, 0, 0],
+        // Round 1794: bike arch 3/10 at x=52.8, z=50
+        [52.8, 0, 50, 1.571, 0, 0],
+        // Round 1795: bike arch 4/10 at x=54.2, z=50
+        [54.2, 0, 50, 1.571, 0, 0],
+        // Round 1796: bike arch 5/10 at x=55.6, z=50
+        [55.6, 0, 50, 1.571, 0, 0],
+        // Round 1797: bike arch 6/10 at x=57.0, z=50
+        [57, 0, 50, 1.571, 0, 0],
+        // Round 1798: bike arch 7/10 at x=58.4, z=50
+        [58.4, 0, 50, 1.571, 0, 0],
+        // Round 1799: bike arch 8/10 at x=59.8, z=50
+        [59.8, 0, 50, 1.571, 0, 0],
+        // Round 1800: bike arch 9/10 at x=61.2, z=50
+        [61.2, 0, 50, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.035, 6, 12, Math.PI), materials.dark, arr181_1751_7.length);
+        const dummy = new THREE.Object3D();
+        arr181_1751_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr181_1751_7.length;
+        im.name = 'Bicycle arches at the east square edge (arceaux velo)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

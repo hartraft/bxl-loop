@@ -1254,4 +1254,16 @@ testCase('rounds 1701-1750: water mirror on the rue Auguste Orts axis (miroir d 
   assert.ok(source.includes("Premetro tunnel ventilation grilles (grilles de ventilation)"), 'missing mesh name: Premetro tunnel ventilation grilles (grilles de ventilation)');
 });
 
+testCase('rounds 1751-1800: premetro tunnel ventilation grilles on the boulevard and the Bourse bike parking (parking velo)', () => {
+  for (let r = 1751; r <= 1800; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Premetro tunnel ventilation grilles (grilles de ventilation)"), 'missing mesh name: Premetro tunnel ventilation grilles (grilles de ventilation)');
+  assert.ok(source.includes("Bourse bike parking signs (parking velo Bourse, Bd Anspach 106/86)"), 'missing mesh name: Bourse bike parking signs (parking velo Bourse, Bd Anspach 106/86)');
+  assert.ok(source.includes("Zebra stripes at the rue Orts mouth of the square"), 'missing mesh name: Zebra stripes at the rue Orts mouth of the square');
+  assert.ok(source.includes("Belisha beacon poles at the rue Orts crossing"), 'missing mesh name: Belisha beacon poles at the rue Orts crossing');
+  assert.ok(source.includes("Belisha beacon globes at the rue Orts crossing"), 'missing mesh name: Belisha beacon globes at the rue Orts crossing');
+  assert.ok(source.includes("Square edge benches (bancs supplementaires)"), 'missing mesh name: Square edge benches (bancs supplementaires)');
+  assert.ok(source.includes("Square litter bins (poubelles publiques)"), 'missing mesh name: Square litter bins (poubelles publiques)');
+  assert.ok(source.includes("Bicycle arches at the east square edge (arceaux velo)"), 'missing mesh name: Bicycle arches at the east square edge (arceaux velo)');
+});
+
 // __MORE_BOURSE_TESTS__
