@@ -3485,3 +3485,7 @@ testCase('caps finish the dome clock hand tips', () => {
 testCase('muntins divide the central door side lights', () => {
   assert.match(palace, /'Side light muntin'/);
 });
+
+testCase('sill bands close the wing arcades', () => {
+  assert.match(palace, /'Wing arcade sill'/);
+});

@@ -7718,6 +7718,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.06, 2.6, 0.04, side * 3.2, 5.5, centralFace + 0.26, bronze, 'Side light muntin');
       box(g, 1.8, 0.06, 0.04, side * 3.2, 5.5, centralFace + 0.26, bronze, 'Side light muntin');
     }
+
+    // Sill bands close the foot of each wing ground-floor arcade.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 4.6, 0.2, 0.3, bx, 3.3, facadeZ + 0.14, ashlar, 'Wing arcade sill');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
