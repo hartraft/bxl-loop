@@ -2344,3 +2344,8 @@ testCase('a front rail finishes the central balcony flower box', () => {
 testCase('a triangular pediment crowns the Place Royale facade block', () => {
   assert.match(palace, /'Place Royale pediment'/);
 });
+
+testCase('lamp standards line the Rue Royale axis south of the park', () => {
+  assert.match(palace, /'Rue Royale lamp standard'/);
+  assert.match(palace, /'Rue Royale lamp globe'/);
+});

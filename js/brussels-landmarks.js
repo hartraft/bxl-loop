@@ -8650,6 +8650,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const prp = new THREE.Shape();
     prp.moveTo(-10, 0); prp.lineTo(10, 0); prp.lineTo(0, 3); prp.closePath();
     mesh(g, new THREE.ShapeGeometry(prp), materials.warmStone, 0, 12, 496.4, 'Place Royale pediment');
+
+    // Gas-style lamp standards line the Rue Royale axis south of the park.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.07, 0.11, 5, side * 3.5, 2.5, lz, materials.dark, 8).name = 'Rue Royale lamp standard';
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, side * 3.5, 5.2, lz, 'Rue Royale lamp globe');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
