@@ -1020,4 +1020,26 @@ testCase('rounds 751-800: corner pavilion dressings: windows, quoins, attic ocul
   assert.ok(source.includes("Bourse stair parapet balusters (balustres)"), 'missing mesh name: Bourse stair parapet balusters (balustres)');
 });
 
+testCase('rounds 801-850: monumental stair dressings: tread nosings, parapet balusters, newel urns, side landings (escalier monumental)', () => {
+  for (let r = 801; r <= 850; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse stair parapet balusters (balustres)"), 'missing mesh name: Bourse stair parapet balusters (balustres)');
+  assert.ok(source.includes("Bourse stair newel urns (vases des poteaux)"), 'missing mesh name: Bourse stair newel urns (vases des poteaux)');
+  assert.ok(source.includes("Bourse stair side landings (paliers intermediaires)"), 'missing mesh name: Bourse stair side landings (paliers intermediaires)');
+  assert.ok(source.includes("Bourse lion eyes"), 'missing mesh name: Bourse lion eyes');
+  assert.ok(source.includes("Bourse lion ears"), 'missing mesh name: Bourse lion ears');
+  assert.ok(source.includes("Bourse lion noses"), 'missing mesh name: Bourse lion noses');
+  assert.ok(source.includes("Bourse lion jaws"), 'missing mesh name: Bourse lion jaws');
+  assert.ok(source.includes("Bourse lion mane tufts"), 'missing mesh name: Bourse lion mane tufts');
+  assert.ok(source.includes("Bourse lion tails"), 'missing mesh name: Bourse lion tails');
+  assert.ok(source.includes("Bourse lion forelegs"), 'missing mesh name: Bourse lion forelegs');
+  assert.ok(source.includes("Bourse torch genius wings"), 'missing mesh name: Bourse torch genius wings');
+  assert.ok(source.includes("Bourse torch bowls (coupes)"), 'missing mesh name: Bourse torch bowls (coupes)');
+  assert.ok(source.includes("Bourse torch flames (flammes)"), 'missing mesh name: Bourse torch flames (flammes)');
+  assert.ok(source.includes("Bourse torch genius arms"), 'missing mesh name: Bourse torch genius arms');
+  assert.ok(source.includes("Bourse genius-lion lead chains (chaines)"), 'missing mesh name: Bourse genius-lion lead chains (chaines)');
+  assert.ok(source.includes("Bourse torch genius hands"), 'missing mesh name: Bourse torch genius hands');
+  assert.ok(source.includes("Bourse torch genius legs"), 'missing mesh name: Bourse torch genius legs');
+  assert.ok(source.includes("Bourse torch genius belts"), 'missing mesh name: Bourse torch genius belts');
+});
+
 // __MORE_BOURSE_TESTS__

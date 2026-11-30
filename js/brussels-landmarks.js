@@ -12763,6 +12763,429 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 801-850: monumental stair dressings: tread nosings, parapet balusters, newel urns, side landings (escalier monumental)
+    // sites.heritage.brussels site 30 (escalier monumental garde de lions); A001/31241
+    {
+      const arr35_801_0 = [
+        // Round 801: parapet baluster 4/9 on the east stair parapet
+        [14.2, 2, 38.45],
+        // Round 802: parapet baluster 5/9 on the east stair parapet
+        [14.2, 2.5, 37.6],
+        // Round 803: parapet baluster 6/9 on the east stair parapet
+        [14.2, 3, 36.75],
+        // Round 804: parapet baluster 7/9 on the east stair parapet
+        [14.2, 3.5, 35.9],
+        // Round 805: parapet baluster 8/9 on the east stair parapet
+        [14.2, 4, 35.05],
+        // Round 806: parapet baluster 9/9 on the east stair parapet
+        [14.2, 4.5, 34.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 0.8, 8), materials.warmStone, arr35_801_0.length);
+        const dummy = new THREE.Object3D();
+        arr35_801_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr35_801_0.length;
+        im.name = 'Bourse stair parapet balusters (balustres)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr36_801_1 = [
+        // Round 807: newel urn 1/4 at the stair foot, west
+        [-14.2, 1.25, 41.3],
+        // Round 808: newel urn 2/4 at the stair foot, east
+        [14.2, 1.25, 41.3],
+        // Round 809: newel urn 3/4 at the stair head, west
+        [-14.2, 5.5, 33.8],
+        // Round 810: newel urn 4/4 at the stair head, east
+        [14.2, 5.5, 33.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.35, 10, 8), materials.warmStone, arr36_801_1.length);
+        const dummy = new THREE.Object3D();
+        arr36_801_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr36_801_1.length;
+        im.name = 'Bourse stair newel urns (vases des poteaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr37_801_2 = [
+        // Round 811: side landing 1/2 on the west cheek wall at mid-height
+        [-15.6, 2.4, 37],
+        // Round 812: side landing 2/2 on the east cheek wall at mid-height
+        [15.6, 2.4, 37],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.25, 4), materials.pavingEdge, arr37_801_2.length);
+        const dummy = new THREE.Object3D();
+        arr37_801_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr37_801_2.length;
+        im.name = 'Bourse stair side landings (paliers intermediaires)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr38_801_3 = [
+        // Round 813: bull lion eye west
+        [-14.2, 3.45, 45.03],
+        // Round 814: bull lion eye east
+        [-13.8, 3.45, 45.03],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.dark, arr38_801_3.length);
+        const dummy = new THREE.Object3D();
+        arr38_801_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr38_801_3.length;
+        im.name = 'Bourse lion eyes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr39_801_4 = [
+        // Round 815: bull lion ear west
+        [-14.35, 3.8, 44.65],
+        // Round 816: bull lion ear east
+        [-13.65, 3.8, 44.65],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.warmStone, arr39_801_4.length);
+        const dummy = new THREE.Object3D();
+        arr39_801_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr39_801_4.length;
+        im.name = 'Bourse lion ears';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr40_801_5 = [
+        // Round 817: bull (head raised) lion nose
+        [-14, 3.25, 45.25],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 6, 5), materials.dark, arr40_801_5.length);
+        const dummy = new THREE.Object3D();
+        arr40_801_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr40_801_5.length;
+        im.name = 'Bourse lion noses';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr41_801_6 = [
+        // Round 818: bull lion open raised jaw
+        [-14, 3.05, 45.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.25, 0.3), materials.warmStone, arr41_801_6.length);
+        const dummy = new THREE.Object3D();
+        arr41_801_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr41_801_6.length;
+        im.name = 'Bourse lion jaws';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr42_801_7 = [
+        // Round 819: bull lion mane tuft 1/4
+        [-14.375, 3.65, 44.5, 0, 0, 0],
+        // Round 820: bull lion mane tuft 2/4
+        [-14.125, 3.65, 44.5, 0, 1.2, 0],
+        // Round 821: bull lion mane tuft 3/4
+        [-13.875, 3.65, 44.5, 0, 2.4, 0],
+        // Round 822: bull lion mane tuft 4/4
+        [-13.625, 3.65, 44.5, 0, 3.6, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.3, 6), materials.warmStone, arr42_801_7.length);
+        const dummy = new THREE.Object3D();
+        arr42_801_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr42_801_7.length;
+        im.name = 'Bourse lion mane tufts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr43_801_8 = [
+        // Round 823: bull curled lion tail
+        [-14, 1.9, 43.4, 0.6, 0, 0.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.25, 0.05, 6, 10), materials.warmStone, arr43_801_8.length);
+        const dummy = new THREE.Object3D();
+        arr43_801_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr43_801_8.length;
+        im.name = 'Bourse lion tails';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr44_801_9 = [
+        // Round 824: bull raised foreleg (cours en hausse)
+        [-14.9, 1.9, 44.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.8, 0.3), materials.warmStone, arr44_801_9.length);
+        const dummy = new THREE.Object3D();
+        arr44_801_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr44_801_9.length;
+        im.name = 'Bourse lion forelegs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr38_801_10 = [
+        // Round 825: bear lion eye west
+        [13.8, 2.55, 45.08],
+        // Round 826: bear lion eye east
+        [14.2, 2.55, 45.08],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.dark, arr38_801_10.length);
+        const dummy = new THREE.Object3D();
+        arr38_801_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr38_801_10.length;
+        im.name = 'Bourse lion eyes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr39_801_11 = [
+        // Round 827: bear lion ear west
+        [13.65, 2.9, 44.7],
+        // Round 828: bear lion ear east
+        [14.35, 2.9, 44.7],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.warmStone, arr39_801_11.length);
+        const dummy = new THREE.Object3D();
+        arr39_801_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr39_801_11.length;
+        im.name = 'Bourse lion ears';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr40_801_12 = [
+        // Round 829: bear (head bowed) lion nose
+        [14, 2.35, 45.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 6, 5), materials.dark, arr40_801_12.length);
+        const dummy = new THREE.Object3D();
+        arr40_801_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr40_801_12.length;
+        im.name = 'Bourse lion noses';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr41_801_13 = [
+        // Round 830: bear lion lowered jaw
+        [14, 2.15, 45.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.25, 0.3), materials.warmStone, arr41_801_13.length);
+        const dummy = new THREE.Object3D();
+        arr41_801_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr41_801_13.length;
+        im.name = 'Bourse lion jaws';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr42_801_14 = [
+        // Round 831: bear lion mane tuft 1/4
+        [13.625, 2.75, 44.55, 0, 0, 0],
+        // Round 832: bear lion mane tuft 2/4
+        [13.875, 2.75, 44.55, 0, 1.2, 0],
+        // Round 833: bear lion mane tuft 3/4
+        [14.125, 2.75, 44.55, 0, 2.4, 0],
+        // Round 834: bear lion mane tuft 4/4
+        [14.375, 2.75, 44.55, 0, 3.6, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.3, 6), materials.warmStone, arr42_801_14.length);
+        const dummy = new THREE.Object3D();
+        arr42_801_14.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr42_801_14.length;
+        im.name = 'Bourse lion mane tufts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr43_801_15 = [
+        // Round 835: bear planted lion tail
+        [14, 1.9, 43.4, 0.6, 0, 0.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.25, 0.05, 6, 10), materials.warmStone, arr43_801_15.length);
+        const dummy = new THREE.Object3D();
+        arr43_801_15.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr43_801_15.length;
+        im.name = 'Bourse lion tails';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr44_801_16 = [
+        // Round 836: bear planted foreleg (cours en baisse)
+        [14.9, 1, 44.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.8, 0.3), materials.warmStone, arr44_801_16.length);
+        const dummy = new THREE.Object3D();
+        arr44_801_16.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr44_801_16.length;
+        im.name = 'Bourse lion forelegs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr45_801_17 = [
+        // Round 837: torch genius at x=-14: wing west
+        [-14.5, 1.6, 46.5, 0, 0.3, 0],
+        // Round 838: torch genius at x=-14: wing east
+        [-13.5, 1.6, 46.7, 0, -0.3, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.2, 0.2), materials.warmStone, arr45_801_17.length);
+        const dummy = new THREE.Object3D();
+        arr45_801_17.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr45_801_17.length;
+        im.name = 'Bourse torch genius wings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr46_801_18 = [
+        // Round 839: torch genius at x=-14: torch bowl
+        [-14.55, 2, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.1, 0.15, 8), materials.bronze, arr46_801_18.length);
+        const dummy = new THREE.Object3D();
+        arr46_801_18.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr46_801_18.length;
+        im.name = 'Bourse torch bowls (coupes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr47_801_19 = [
+        // Round 840: torch genius at x=-14: flame
+        [-14.55, 2.25, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.4, 6), materials.gold, arr47_801_19.length);
+        const dummy = new THREE.Object3D();
+        arr47_801_19.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr47_801_19.length;
+        im.name = 'Bourse torch flames (flammes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr48_801_20 = [
+        // Round 841: torch genius at x=-14: arm holding the torch
+        [-14.4, 1.55, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.15, 0.15), materials.warmStone, arr48_801_20.length);
+        const dummy = new THREE.Object3D();
+        arr48_801_20.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr48_801_20.length;
+        im.name = 'Bourse torch genius arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr49_801_21 = [
+        // Round 842: lead chain collar from genius to bull lion
+        [-15.2, 1.2, 45.7, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.3, 0.03, 6, 12), materials.bronze, arr49_801_21.length);
+        const dummy = new THREE.Object3D();
+        arr49_801_21.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr49_801_21.length;
+        im.name = 'Bourse genius-lion lead chains (chaines)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr50_801_22 = [
+        // Round 843: torch genius at x=-14: hand
+        [-14.55, 1.85, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.warmStone, arr50_801_22.length);
+        const dummy = new THREE.Object3D();
+        arr50_801_22.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr50_801_22.length;
+        im.name = 'Bourse torch genius hands';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr51_801_23 = [
+        // Round 844: torch genius at x=-14: leg
+        [-14, 0.35, 46.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.7, 0.3), materials.warmStone, arr51_801_23.length);
+        const dummy = new THREE.Object3D();
+        arr51_801_23.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr51_801_23.length;
+        im.name = 'Bourse torch genius legs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr52_801_24 = [
+        // Round 845: torch genius at x=-14: belt
+        [-14, 1.1, 46.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.15, 0.45), materials.warmStone, arr52_801_24.length);
+        const dummy = new THREE.Object3D();
+        arr52_801_24.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr52_801_24.length;
+        im.name = 'Bourse torch genius belts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr45_801_25 = [
+        // Round 846: torch genius at x=14: wing west
+        [13.5, 1.6, 46.5, 0, 0.3, 0],
+        // Round 847: torch genius at x=14: wing east
+        [14.5, 1.6, 46.7, 0, -0.3, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.2, 0.2), materials.warmStone, arr45_801_25.length);
+        const dummy = new THREE.Object3D();
+        arr45_801_25.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr45_801_25.length;
+        im.name = 'Bourse torch genius wings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr46_801_26 = [
+        // Round 848: torch genius at x=14: torch bowl
+        [14.55, 2, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.1, 0.15, 8), materials.bronze, arr46_801_26.length);
+        const dummy = new THREE.Object3D();
+        arr46_801_26.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr46_801_26.length;
+        im.name = 'Bourse torch bowls (coupes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr47_801_27 = [
+        // Round 849: torch genius at x=14: flame
+        [14.55, 2.25, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.4, 6), materials.gold, arr47_801_27.length);
+        const dummy = new THREE.Object3D();
+        arr47_801_27.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr47_801_27.length;
+        im.name = 'Bourse torch flames (flammes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr48_801_28 = [
+        // Round 850: torch genius at x=14: arm holding the torch
+        [14.4, 1.55, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.15, 0.15), materials.warmStone, arr48_801_28.length);
+        const dummy = new THREE.Object3D();
+        arr48_801_28.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr48_801_28.length;
+        im.name = 'Bourse torch genius arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
