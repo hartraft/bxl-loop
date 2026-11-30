@@ -10415,6 +10415,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 0.06, 6.3, 0.04, -27 + i * 6.75, 7.5, 496.05, materials.dark, 'Place Royale window muntin');
     }
+
+    // Base steps run along both Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 7, 0.3, 61, side * 36, 0.15, 500, materials.pavingEdge, 'Place Royale colonnade base step');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
