@@ -10635,6 +10635,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const fx of [-155, -85]) {
       box(g, 1.0, 2.9, 1.0, fx, 1.45, -46, materials.paleStone, 'Place du Trône fence pier');
     }
+
+    // A base course runs under the park perimeter railing.
+    box(g, 344, 0.15, 0.3, 0, 0.07, 62, materials.dark, 'Park railing base course');
+    box(g, 344, 0.15, 0.3, 0, 0.07, 402, materials.dark, 'Park railing base course');
+    box(g, 0.3, 0.15, 340, -172, 0.07, 232, materials.dark, 'Park railing base course');
+    box(g, 0.3, 0.15, 340, 172, 0.07, 232, materials.dark, 'Park railing base course');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

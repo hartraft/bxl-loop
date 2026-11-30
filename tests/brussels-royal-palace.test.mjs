@@ -3832,3 +3832,7 @@ testCase('Royal Stables gatehouse tympanum', () => {
 testCase('Place du Trône fence piers', () => {
   assert.match(palace, /'Place du Trône fence pier'/);
 });
+
+testCase('Park railing base course', () => {
+  assert.match(palace, /'Park railing base course'/);
+});
