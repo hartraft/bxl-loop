@@ -10379,6 +10379,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A fanlight crowns the BELvue north-face entrance door toward the park.
     mesh(g, new THREE.CircleGeometry(1.4, 16, 0, Math.PI), materials.glass, 168, 5.0, 50.25, 'BELvue north door fanlight');
+
+    // Windows pierce the rear range of the Royal Stables courtyard.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.4, 4, 0.2, -70 - 18 + i * 9, 5, -118.05, materials.glass, 'Royal Stables rear window');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
