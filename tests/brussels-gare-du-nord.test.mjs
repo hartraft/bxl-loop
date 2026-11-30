@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 310;
+const EXPECTED_ROUNDS = 335;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -491,4 +491,36 @@ testCase('rounds 293-310: rear face joints/quoins/downpipes, tower base frame + 
   assert.match(gdn, /tt\.name = 'GdN forecourt tree trunks/);
   assert.match(gdn, /tc\.name = 'GdN forecourt tree crowns/);
   assert.match(gdn, /'GdN forecourt direction sign/);
+});
+
+testCase('rounds 311-320: enamel street plaques on 4 faces + brackets/bolts, clock second hand + illumination, canopy glass sides, hall floor setts + ring, mezzanine glazing, office windows', () => {
+  assert.match(gdn, /'GdN plaque rue du Progres \/ Vooruitgangstraat \(west face\)'/);
+  assert.match(gdn, /'GdN plaque boulevard Simon Bolivar \/ Simon Bolivarlaan \(west face\)'/);
+  assert.match(gdn, /'GdN plaque rue d\\'Aerschot \/ Aarschotstraat \(east face\)'/);
+  assert.match(gdn, /pb\.name = 'GdN plaque fixing bolts'/);
+  assert.match(gdn, /'GdN clock second hand west'/);
+  assert.match(gdn, /'GdN clock illumination ring west'/);
+  assert.match(gdn, /'GdN portal canopy glazed east side'/);
+  assert.match(gdn, /setts\.name = 'GdN hall floor sett pattern/);
+  assert.match(gdn, /'GdN hall floor border ring'/);
+  assert.match(gdn, /mg\.name = 'GdN mezzanine office glazing/);
+  assert.match(gdn, /ow\.name = 'GdN central body office windows/);
+});
+
+testCase('rounds 321-335: pavilion sign band, museum frame + columns row 2, verriere frames + ridge cap, U-stair newels + rail, canopy trim/scuppers, shadow joints, sett border, entrance strips, manholes, cable covers', () => {
+  assert.match(gdn, /'GdN salon-royal pavilion sign band/);
+  assert.match(gdn, /'GdN museum entrance door frame'/);
+  assert.match(gdn, /c2\.name = 'GdN museum hall columns row 2'/);
+  assert.match(gdn, /'GdN verriere end frame north'/);
+  assert.match(gdn, /'GdN verriere ridge cap flashing'/);
+  assert.match(gdn, /'GdN U-stair newel post'/);
+  assert.match(gdn, /'GdN U-stair landing rail'/);
+  assert.match(gdn, /'GdN portal canopy edge trim'/);
+  assert.match(gdn, /'GdN portal canopy scupper east'/);
+  assert.match(gdn, /'GdN hall-tower shadow joint'/);
+  assert.match(gdn, /'GdN tower mid-cornice shadow line'/);
+  assert.match(gdn, /sb\.name = 'GdN forecourt blue-stone sett border'/);
+  assert.match(gdn, /es\.name = 'GdN forecourt entrance sett strips/);
+  assert.match(gdn, /mh\.name = 'GdN forecourt manhole covers/);
+  assert.match(gdn, /cc\.name = 'GdN forecourt cable covers'/);
 });
