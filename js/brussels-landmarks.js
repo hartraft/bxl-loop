@@ -8294,6 +8294,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const f of [[0, 7.95], [0, -9.95], [8.95, -1], [-9.95, -1]]) {
       box(g, 0.06, 1.2, 0.1, f[0], 26.0, f[1], bronze, 'Dome drum oculus mullion');
     }
+
+    // Reveal blocks frame the rear range rear windows.
+    for (let rw = 0; rw < 10; rw++) {
+      const wx = -45 + rw * 10;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 3.4, 0.2, wx + side * 1.3, 11, -60.06, ashlar, 'Rear range rear window reveal');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

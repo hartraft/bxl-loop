@@ -4473,3 +4473,7 @@ testCase('Wing ground opening reveals', () => {
 testCase('Dome drum oculus mullions', () => {
   assert.match(palace, /'Dome drum oculus mullion'/);
 });
+
+testCase('Rear range rear window reveals', () => {
+  assert.match(palace, /'Rear range rear window reveal'/);
+});
