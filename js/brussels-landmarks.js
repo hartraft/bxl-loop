@@ -10611,6 +10611,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A gate opens in the yard wall behind the Academy Palace stables.
     box(g, 5, 3.4, 0.3, -168, 1.7, 116, materials.dark, 'Academy stables yard gate');
+
+    // A coping cap finishes the Academy Palace Rue Ducale boundary wall.
+    box(g, 1.2, 0.2, 61, -204, 3.3, 36, materials.warmStone, 'Academy boundary wall cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
