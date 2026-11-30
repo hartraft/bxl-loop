@@ -4619,3 +4619,7 @@ testCase('BELvue entrance fanlight', () => {
 testCase('Royal Stables gate pier capitals', () => {
   assert.match(palace, /'Royal Stables gate pier capital'/);
 });
+
+testCase('Leopold II pedestal plaque frame', () => {
+  assert.match(palace, /'Leopold II pedestal plaque frame'/);
+});

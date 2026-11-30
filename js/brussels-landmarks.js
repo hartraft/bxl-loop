@@ -11621,6 +11621,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 1.0, 0.3, 1.0, -70 + side * 4.5, 7.1, -68.9, materials.warmStone, 'Royal Stables gate pier capital');
     }
+
+    // A frame outlines the dedication plaque on the Leopold II pedestal.
+    box(g, 3.6, 0.4, 0.12, -120, 3.4, -56.85, materials.warmStone, 'Leopold II pedestal plaque frame');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
