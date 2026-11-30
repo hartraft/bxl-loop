@@ -7948,6 +7948,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.8, 0.9, 0.1, -10 + i * 5, 11.6, centralFace + 0.3, ashlar, 'Central window apron');
     }
+
+    // Water-table slabs shed rainwater from the wing plinths.
+    for (const x of wingXs) {
+      box(g, wingW + 0.8, 0.18, 0.7, x, 1.15, facadeZ + 0.2, moulding, 'Wing plinth water table');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
