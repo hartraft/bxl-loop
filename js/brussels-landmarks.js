@@ -10752,6 +10752,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cornice tops the rear range of the Royal Stables courtyard.
     box(g, 47, 0.7, 13, -70, 10.4, -112, materials.warmStone, 'Royal Stables rear cornice');
+
+    // Kerbs edge the paved area of the Place du Trône.
+    box(g, 60.6, 0.2, 0.4, -120, 0.1, -39.8, materials.pavingEdge, 'Place du Trône paving kerb');
+    box(g, 60.6, 0.2, 0.4, -120, 0.1, -80.2, materials.pavingEdge, 'Place du Trône paving kerb');
+    box(g, 0.4, 0.2, 40.6, -150.2, 0.1, -60, materials.pavingEdge, 'Place du Trône paving kerb');
+    box(g, 0.4, 0.2, 40.6, -89.8, 0.1, -60, materials.pavingEdge, 'Place du Trône paving kerb');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
