@@ -1457,3 +1457,9 @@ test('rounds 664-683: guild-house set D — gable edge coping, reveal shelves, a
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 684-703: Town Hall batch D — string-course crosses, hood apex balls, canopy beads, spire finial balls, belfry apex dots, pinnacle rings, window glints, hood bead row, saint/prophet halos, blind-arch frame, turret lintels, dormer sill lines, parapet rims, plinth balls, side glints, baluster tops, sword grip wraps, dragon ribs, lantern crown balls', () => {
+  for (const s of ['String course gold crosses', 'Upper hood apex gold balls', 'Canopy front gold beads', 'Spire base pinnacle finial balls', 'Belfry arch apex gold dots', 'Gallery pinnacle shaft gold rings', 'Wing window glass glints', 'Portal hood gold bead row', 'Tympanum saint halos', 'Archivolt prophet halos', 'Blind arch gold top frame', 'Turret door gold lintel', 'Dormer sill gold lines', 'Parapet opening gold rims', 'Tower base plinth corner balls', 'Wing side window gold glints', 'Balcony baluster gold tops', 'Sword gold grip wraps', 'Dragon wing gold ribs', 'Lantern crown side balls']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
