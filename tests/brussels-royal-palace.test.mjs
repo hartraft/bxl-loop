@@ -4369,3 +4369,7 @@ testCase('Portico entablature cap', () => {
 testCase('Wing window reveals', () => {
   assert.match(palace, /'Wing window reveal'/);
 });
+
+testCase('Dome clock ticks', () => {
+  assert.match(palace, /'Dome clock tick'/);
+});

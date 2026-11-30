@@ -8237,6 +8237,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Hour ticks ring the face of the dome clock.
+    for (let t = 0; t < 12; t++) {
+      const ta = t * Math.PI / 6;
+      box(g, 0.06, 0.22, 0.03, Math.sin(ta) * 0.78, 34.2 + Math.cos(ta) * 0.78, 7.1, bronze, 'Dome clock tick');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
