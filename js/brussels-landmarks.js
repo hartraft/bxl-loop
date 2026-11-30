@@ -10403,6 +10403,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.6, 0.14, 0.6, px - 5 + (k * 2.5) % 10, 0.62, -77 + (k * 3.1) % 10, materials.gold, 'Place du Trône parterre flower');
       }
     }
+
+    // Stone plinths anchor the Rue Royale lamp standards.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        cylinder(g, 0.18, 0.22, 0.4, side * 3.5, 0.2, 430 + i * 20, materials.dark, 8).name = 'Rue Royale lamp plinth';
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
