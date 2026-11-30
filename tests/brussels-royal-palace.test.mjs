@@ -2831,3 +2831,7 @@ testCase('stone sills close the feet of the Place Royale arcade openings', () =>
 testCase('a bed moulding runs under the south avant-corps cornice', () => {
   assert.match(palace, /'South cornice bed moulding'/);
 });
+
+testCase('hinge straps secure the Place Royale colonnade door leaves', () => {
+  assert.match(palace, /'Place Royale door hinge'/);
+});

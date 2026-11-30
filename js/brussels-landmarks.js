@@ -9246,6 +9246,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 3.4, 0.15, 0.35, -24 + i * 6, 0.15, 496.0, materials.paleStone, 'Place Royale arcade sill');
     }
+
+    // Hinge straps secure the Place Royale colonnade door leaves.
+    for (const side of [-1, 1]) {
+      for (const hy of [1.5, 3.5, 5.0]) {
+        box(g, 0.35, 0.12, 0.3, side * 35.66, hy, 500 - 1.2, materials.bronze, 'Place Royale door hinge');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
