@@ -43,7 +43,14 @@ camera.position.set(centre.x-12,centre.y+32,centre.z+180);
 camera.lookAt(centre.x+3,centre.y+24,centre.z-6);
 camera.updateMatrixWorld(true);
 // Framing contract for tools/shot.py: plaza corners, facade bases, frontage footprint and tower top.
-const south=new THREE.Box3().setFromObject(target.getObjectByName('South frontage'));
+// The hotspot landmarks merge their static meshes up to the landmark root (js/landmark-merge.mjs),
+// which records every named subgroup's pre-merge world bounds in userData.preMergeGroupBounds —
+// use those when present (identical box), else measure the group directly.
+const southGroup=target.getObjectByName('South frontage');
+const southRec=target.userData.preMergeGroupBounds && target.userData.preMergeGroupBounds['South frontage'];
+const south=southRec
+  ?new THREE.Box3(new THREE.Vector3().fromArray(southRec.min),new THREE.Vector3().fromArray(southRec.max))
+  :new THREE.Box3().setFromObject(southGroup);
 const southCentre=south.getCenter(new THREE.Vector3());
 const keys=[];
 for (const x of [-55,55]) for (const z of [-36,36]) keys.push(new THREE.Vector3(x,0,z));

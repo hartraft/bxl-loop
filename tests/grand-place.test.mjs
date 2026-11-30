@@ -1367,3 +1367,189 @@ test('rounds 413-422: window reveal/sill gold trim, door fanlight gold ring, arc
   assert.ok(square.includes('Street sign wall brackets'));
   assert.ok(square.includes('signBrackets.count = plaques.length'));
 });
+
+test('round 423 (fix for codex P2 on #135): arcade openings, piers, arch ribs, voussoirs and vaults scale with each bay width', () => {
+  assert.ok(square.includes('const openW = Math.min(1.72, segW - 0.5);'));
+  assert.ok(square.includes('const pierOff = segW / 2 - 0.17;'));
+  assert.ok(square.includes('const ribL = Math.min(2.05, segW * 1.45);'));
+  assert.ok(square.includes('const ribX = Math.min(0.52, segW / 2 - 0.06);'));
+  assert.ok(square.includes('box(root, openW, 6.0, 0.24, x, 4.0, 0.19, glass'));
+  assert.ok(square.includes('box(root, ribL, 0.28, 0.48, x - ribX, 7.12, 0.22, trim'));
+  assert.ok(square.includes('vd.position.set(x + side * (ribX - t * ribX * 1.83), 7.12 + t * 0.62, 0.24);'));
+  assert.ok(square.includes('vd.scale.set(Math.min(1, segW / 2.4), 1, 1);'));
+  assert.ok(!square.includes('box(root, 1.72, 6.0, 0.24, x, 4.0, 0.19, glass'), 'fixed 1.72 m opening must be gone');
+});
+
+test('rounds 424-443: guild-house coursing grooves, pilaster capitals, hood label stops, pier water tables, cornice corbels, pediment recess, attic keystones, eave coping, downpipe shoes, fanlight bars, awning brackets, shutter rails, course corners, oculus hood, plinth corners, soffit trim, pediment ball, sill ends, cornice coping, name cartouche', () => {
+  for (const s of ["' facade coursing grooves'", "' pilaster string-course capitals'", "' window hood label stops'", "' arcade pier base water tables'", "' cornice bracket corbels'", "' gable pediment recess'", "' attic window keystones'", "' eave coping stones'", "' downpipe shoe outlets'", "' fanlight glazing bars'", "' awning gilded brackets'", "' shutter top rails'", "' string course corner blocks'", "' gable oculus hood mould'", "' plinth corner stones'", "' arcade soffit gold trim'", "' door pediment finial ball'", "' window sill end blocks'", "' cornice coping stone'", "' house name cartouche'"]) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 444-463: Town Hall tower gold bands, side lancet hood balls, spire crocket rings, gallery newels, belfry spandrels, lantern urns, dormer rods, cornice volutes, knight spears, niche shelves, hood upstands, buttress niches, step nosings, tympanum pedestals, prophet plinths, plinth water table, side sills, ridge ornaments, spire crockets, parapet tips', () => {
+  for (const s of ['Tower string-course gold bands', 'Tower side lancet hood balls', 'Spire mid-height crocket rings', 'Gallery balustrade newel balls', 'Belfry spandrel panels', 'Lantern base corner urns', 'Dormer finial rods', 'Wing cornice end volutes', 'Knight spear tips', 'Ground niche shelf stones', 'Upper window hood upstands', 'Buttress face niches', 'Portal step gilded nosings', 'Tympanum saint pedestals', 'Archivolt prophet plinths', 'Tower base plinth water table', 'Wing side window sills', 'Ridge tile end ornaments', 'Spire base pinnacle crocket balls', 'Lantern parapet gold tips']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 464-483: Broodhuis details — arch impost blocks, hood label stops, keystone caps, spandrel frames, sill trim, niche colonettes, clock counterweight/boss, dome foot blocks, dormer sills, gable caps, ridge flashing, portal rail/pedestals, gutter brackets, side keystones, course drips, halberd tips, ridge crosses, merlon tips', () => {
+  for (const s of ['ground arch impost side blocks', 'gallery hood label stops', 'arcade keystone gold caps', 'spandrel relief bronze frames', 'upper sill gold trim', 'upper niche colonettes', 'clock counterweight', 'clock center boss', 'dome rib foot blocks', 'dormer window sills', 'gable step gold caps', 'pavilion ridge flashing', 'portal door top rail', 'portal attendant pedestals', 'eave gutter brackets', 'side window keystones', 'string course end dripstones', 'halberd gilded tips', 'ridge end cross', 'parapet merlon gold tips']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 484-503: square paving and street-furniture details — banded courses, kerb caps, name strips, crosswalks, wear patches, junction boxes, sign base plates, plaque hood returns, bollard plates, tactile end caps, patch diamonds, gully bars, expansion joints, sett bolts, stub rows, curb ramps, radial joints, kerb name stones, cable clips', () => {
+  for (const s of ['banded paving courses', 'kerb chamfer caps', 'street-name paving strips', 'mouth crosswalk sett bands', 'corner wear patches', 'floodlight junction boxes', 'post base plates', 'plaque hood side returns', 'bollard base plates', 'tactile strip end caps', 'sett patch corner diamonds', 'gully grate bars', 'central expansion joints', 'portal sett ring bolts', 'sett star bolts', 'street stub sett rows', 'curb ramps at street mouths', 'central radial joints', 'kerb street-name stones', 'conduit cable clips']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 504-523: guild-house micro-detail set B — glazing muntins, shutter rails, pier pilaster strips, inner scrolls, attic frames, fascia panel, lintel line, cill drip edges, plinth groove, hip flashing, chimney collars, scallop ties, table trim, sign rail, reveal strips, gable urns, downpipe elbows, arch apex dots, fanlight sill, cornice scroll blocks', () => {
+  for (const s of ["' window glazing muntins'", "' shutter bottom rails'", "' arcade pier pilaster strips'", "' gable inner scrolls'", "' attic window side frames'", "' cornice fascia panel'", "' door lintel gold line'", "' window cill gold drip edges'", "' plinth top drip groove'", "' gable hip flashing'", "' chimney stack collars'", "' awning scallop tie cords'", "' terrace table edge trim'", "' shop sign bottom rail'", "' reveal gold side strips'", "' gable base corner urns'", "' downpipe top elbows'", "' arcade arch apex dots'", "' fanlight sill'", "' cornice end scroll blocks'"]) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 524-543: Town Hall batch B — shaft corner ribs, sill bracket pairs, buttress gold bands, spire rib balls, pinnacle base rings, belfry springers, lantern cornices, valley flashing, canopy cheeks, jamb knight halos, tympanum inner ring, buttress gold strips, dormer side balls, gallery floor ring, blind-arch label stop, turret door hoods, merlon tips, balcony drip edge, halo rays', () => {
+  for (const s of ['Tower shaft corner gold ribs', 'Upper window sill brackets (pair)', 'Buttress gold bands', 'Spire rib gilded balls', 'Gallery pinnacle base rings', 'Belfry arch springers', 'Lantern tier cornices', 'Wing-tower valley flashing', 'Canopy hood side cheeks', 'Portal jamb knight halo', 'Portal tympanum inner ring', 'Buttress face gold strips', 'Dormer pediment side balls', 'Gallery floor gold ring', 'Blind arch label stop', 'Corner turret door hood', 'Parapet merlon alternate gold tips', 'Wing balcony slab drip edge', 'Saint Michael halo rays']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 544-563: Broodhuis batch B — keystone apex caps, gallery sill dripstones, top-rail trim, archivolt feet, cornice corbels, shaft ring balls, side mullions, side hood, gable apex finial, Mary pedestal, halberd butts, springer label stops, plinth trim, gallery arch braces, clock glazing bars, dome apex ball, urn finials, oculus diagonals, downpipe brackets, corbel caps', () => {
+  for (const s of ['gallery keystone apex caps', 'gallery sill dripstones', 'top rail gold trim', 'portal archivolt foot blocks', 'upper cornice corbels', 'shaft ring end balls', 'side window mullions', 'side entrance extra hood', 'gable apex gold finial', 'Virgin Mary pedestal', 'halberd butt spikes', 'springer label stops', 'plinth water table gold trim', 'gallery arch braces', 'clock glazing bars', 'dome apex gold ball', 'parapet urn finial balls', 'oculus diagonal tracery', 'downpipe bottom brackets', 'gallery corbel caps']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 564-583: square batch B — paving tone jitter, kerb shadow gaps, sign cap plates, plaque drip edges, bollard chains, tactile grooves, patch cross joints, gully screens, joint end blocks, ring diamonds, stub end caps, ramp cheeks, radial end blocks, name-stone bolts, junction lids, crosswalk ends, course pins, gap end blocks, floodlight lens rims', () => {
+  for (const s of ['paving tone jitter slabs', 'facade kerb shadow gaps', 'post cap plates', 'plaque top drip edges', 'bollard chain rings', 'tactile center grooves', 'patch inner cross joints', 'gully trash screens', 'expansion joint end blocks', 'portal ring corner diamonds', 'Broodhuis star corner diamonds', 'street stub end caps', 'curb ramp side cheeks', 'radial joint end blocks', 'kerb name stone bolts', 'junction box lids', 'crosswalk end stones', 'banded course corner pins', 'kerb shadow gap end blocks', 'floodlight lens rims']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 584-603: guild-house set C — alternating quoins, glazing glints, impost gold caps, door architraves, crest bar, tile stagger joints, awning hinges, hinge knuckles, cornice drip, plinth chamfer, oculus sill, hood returns, pier base bands, threshold groove, pot vents, pediment urns, shopfront kick plates, attic cross bars, course corner balls, offset brackets', () => {
+  for (const s of ["' alternating corner quoins'", "' window glazing glints'", "' arcade impost gold caps'", "' door architrave top'", "' gable crest bar'", "' roof tile stagger joints'", "' awning top hinge barrels'", "' shutter hinge knuckles'", "' cornice drip edge'", "' plinth chamfer'", "' gable oculus sill'", "' window hood side returns'", "' arcade pier gold base bands'", "' door threshold wear groove'", "' chimney pot vent slots'", "' gable pediment side urns'", "' shopfront kick plates'", "' attic window cross bars'", "' string course corner balls'", "' downpipe offset brackets'"]) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 604-623: Town Hall batch C — shaft corner crosses, lancet sill dripstones, buttress cap crosses, spire rib gold bands, gallery label stops, belfry sill brackets, parapet pinnacles, knight shield bosses, portal step cheeks, tympanum gold ring, niche top arcs, dormer gold strips, gallery drip ring, blind-niche pilasters, cornice end balls, trefoil centers, canopy finials, Michael pedestal collar, dragon crest, gallery gold rail', () => {
+  for (const s of ['Tower shaft corner crosses', 'Front lancet sill dripstones', 'Buttress cap gold crosses', 'Spire rib gold bands', 'Gallery arch label stops', 'Belfry window sill brackets', 'Wing parapet corner pinnacles', 'Knight shield bosses', 'Portal step side cheek', 'Portal tympanum outer gold ring', 'Ground niche top gold arcs', 'Dormer cheek gold strips', 'Gallery drip edge ring', 'Blind niche side pilasters', 'Wing cornice gold end balls', 'Arcade trefoil gold centers', 'Canopy side finials', 'Saint Michael pedestal collar', 'Saint Michael dragon head crest', 'Gallery balustrade gold rail']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 624-643: Broodhuis batch C — keystone gold caps, gallery glints, door mullions, shaft side sills, crest side balls, pavilion flashings, cornice drip edge, gallery newels, clock hand tips, dome apex collar, dormer apex dots, side threshold, merlon cheeks, arch apex dots, clock inner ring, plinth gold caps, gutter end caps, niche gold caps, side hood blocks, gable panel borders', () => {
+  for (const s of ['arcade keystone gold caps', 'gallery window glints', 'portal door mullions', 'shaft side window sills', 'gable crest side balls', 'pavilion corner flashings', 'upper cornice drip edge', 'first-gallery newel posts', 'clock hand gold tips', 'dome apex collar', 'dormer apex gold dots', 'side door threshold', 'merlon side cheeks', 'gallery arch apex dots', 'clock inner ring', 'plinth corner gold caps', 'eave gutter end caps', 'gallery niche gold caps', 'side hood side blocks', 'gable panel top gold border']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 644-663: square batch C — course chamfers, kerb bolts, sign mid collars, plaque bottom drips, chain swags, tactile side grooves, patch gold dots, gully side walls, joint cheeks, ring diamonds, star diamonds, stub cheeks, ramp nosings, radial hub, name-stone cheeks, cable entries, crosswalk grooves, gold pins, shadow stones, bracket bolts', () => {
+  for (const s of ['course edge chamfers', 'kerb bolt heads', 'post mid collars', 'plaque bottom drip edges', 'bollard chain mid swags', 'tactile side grooves', 'patch gold corner dots', 'gully side walls', 'expansion joint side cheeks', 'portal ring inner diamonds', 'Broodhuis star inner diamonds', 'stub sett row side cheeks', 'curb ramp top nosings', 'central radial hub stone', 'kerb name stone cheeks', 'junction box cable entries', 'crosswalk center grooves', 'banded course gold pins', 'kerb shadow center stones', 'floodlight bracket bolts']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 664-683: guild-house set D — gable edge coping, reveal shelves, arch gold lines, fanlight side bars, modillion tips, plinth drip channels, attic gold surrounds, ridge gold pins, valance ties, sign chains, shutter mid rails, oculus diagonals, pier top rings, pot smoke caps, fanlight hub, course mid balls, pediment gold frame, sill gold drops, eave drip line, threshold strip', () => {
+  for (const s of ["' gable edge coping left'", "' window reveal bottom shelves'", "' arcade arch inner gold lines'", "' fanlight side bars'", "' modillion gold tips'", "' plinth side drip channels'", "' attic window gold surrounds'", "' roof ridge gold pins'", "' valance side ties'", "' shop sign side chains'", "' shutter mid rails'", "' oculus gold diagonals'", "' arcade pier top gold rings'", "' chimney pot smoke caps'", "' fanlight gold hub'", "' string course gold mid balls'", "' pediment inner gold frame top'", "' sill center gold drops'", "' eave gold drip line'", "' threshold gold strip'"]) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 684-703: Town Hall batch D — string-course crosses, hood apex balls, canopy beads, spire finial balls, belfry apex dots, pinnacle rings, window glints, hood bead row, saint/prophet halos, blind-arch frame, turret lintels, dormer sill lines, parapet rims, plinth balls, side glints, baluster tops, sword grip wraps, dragon ribs, lantern crown balls', () => {
+  for (const s of ['String course gold crosses', 'Upper hood apex gold balls', 'Canopy front gold beads', 'Spire base pinnacle finial balls', 'Belfry arch apex gold dots', 'Gallery pinnacle shaft gold rings', 'Wing window glass glints', 'Portal hood gold bead row', 'Tympanum saint halos', 'Archivolt prophet halos', 'Blind arch gold top frame', 'Turret door gold lintel', 'Dormer sill gold lines', 'Parapet opening gold rims', 'Tower base plinth corner balls', 'Wing side window gold glints', 'Balcony baluster gold tops', 'Sword gold grip wraps', 'Dragon wing gold ribs', 'Lantern crown side balls']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 704-723: Broodhuis batch D — arch inner gold lines, hood apex balls, portal step nosings, shaft lancet gold sills, dome rib tips, gable side strips, cornice gold fascia, gallery gold mid rail, standard-bearer halos, side threshold, urn gold rims, pier top rings, oculus inner ring, dormer side balls, clock outer ring, gutter hangers, plinth gold dots, springer caps, canopy beads, tower plinth ring', () => {
+  for (const s of ['arcade arch inner gold lines', 'gallery hood apex balls', 'portal step gold nosings', 'shaft front lancet gold sills', 'dome rib gold tips', 'gable side gold strips', 'upper cornice gold fascia', 'gallery balustrade gold mid rail', 'standard-bearer halos', 'side door gold threshold', 'parapet urn gold rims', 'pier top gold rings', 'gable oculus inner gold ring', 'dormer pediment side balls', 'clock gold outer ring', 'gutter gold hangers', 'plinth rustication gold dots', 'gallery springer gold caps', 'Mary canopy gold beads', 'tower plinth gold ring']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 724-743: square batch D — polish streaks, kerb wear grooves, sign shadow bases, plaque gold studs, chain end links, tactile bolts, patch notches, gully outlets, joint fillers, ring gold centers, star gold centers, stub gold pins, ramp bolts, radial gold rim, name-stone gold borders, box gold hinges, crosswalk gold edges, chip gold pins, shadow gold line, shield gold rims', () => {
+  for (const s of ['desire-line polish streaks', 'kerb top wear grooves', 'sign shadow bases', 'plaque corner gold studs', 'bollard chain end links', 'tactile bolt heads', 'patch border notches', 'gully outlet pipes', 'expansion joint fillers', 'portal ring gold centers', 'Broodhuis star gold centers', 'stub sett gold pins', 'curb ramp bolts', 'radial circle gold rim', 'name stone gold borders', 'junction box gold hinges', 'crosswalk gold edges', 'paving chip gold pins', 'kerb shadow gold line', 'glare shield gold rims']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 744-763: guild-house set E \u2014 gable crest volutes, window aprons, keystone side blocks, door hood beads, plinth chamfers, chimney gold bands, awning rod finials, shutter strap loops, cornice fascia line, gable base rail, rear eave flashing, downpipe collars, transom bars, fanlight bosses, string-course caps, attic hood dots, cornice coping balls, threshold pins, valance end balls, gable nosing pins', () => {
+  for (const s of ['gable crest gold volutes', 'window apron stone panels', 'arcade keystone side gold blocks', 'door hood gold bead row', 'plinth corner chamfer stones', 'chimney stack gold bands', 'awning front rod gold finials', 'shutter strap gold loops', 'cornice fascia gold line', 'gable base top gold rail', 'rear eave gold valley flashing', 'downpipe mid gold collars', 'shopfront transom gold bars', 'fanlight corner gold bosses', 'string course end gold caps', 'attic hood gold apex dots', 'cornice coping gold balls', 'threshold gold pin dots', 'awning valance end gold balls', 'stepped gable gold nosing pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 764-783: Town Hall batch E \u2014 buttress toe pins, weathering seams, spire base rings, sill drip noses, hood apex beads, arcade mid balls, knight halo rings, string-course corner blocks, tower corner strips, portal step nosings, wing fascia lines, drip end tips, balcony rail posts, gargoyle lip tips, blind-arch bead, merlon base line, spire pinnacle tips, louver top rails, lantern bead ring, sword tip ball', () => {
+  for (const s of ['Buttress plinth gold toe pins', 'Buttress weathering gold seam', 'Pinnacle spire base gold rings', 'Lancet sill gold drip noses', 'Lancet hood gold apex beads', 'Arcade string course gold mid balls', 'Knight statue gold halo rings', 'Tower string course gold corner blocks', 'Tower front corner gold edge strips', 'Portal step gold side nosings', 'Wing cornice gold fascia lines', 'Wing cornice drip gold end tips', 'Lancet balcony gold rail posts', 'Pinnacle gargoyle gold lip tips', 'Blind arch label gold bead', 'Parapet merlon gold base line', 'Spire base pinnacle gold tips', 'Belfry louver gold top rails', 'Lantern crown gold bead ring', 'Saint Michael sword tip gold ball']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 784-803: Broodhuis batch E \u2014 arcade keystone beads, gallery sill drops, upper hood side balls, niche base plates, balustrade caps, dentil tips, dormer finials, ridge balls, shaft corner strips, octagon beads, clock ticks, dome finial, side-door lintel beads, plinth edge, voussoir caps, gable step nosings, eave coping balls, portal niche halo, string-course caps, lancet hood beads', () => {
+  for (const s of ['arcade keystone gold beads', 'gallery sill gold drops', 'upper hood gold side balls', 'niche statue gold base plates', 'balustrade gold caps', 'dentil gold tips', 'dormer gold finials', 'roof ridge gold balls', 'shaft corner gold strips', 'octagon corner gold beads', 'clock minute gold ticks', 'dome gold finial ball', 'side door lintel gold beads', 'plinth top gold edge', 'gallery voussoir gold caps', 'gable step gold nosings', 'eave coping gold balls', 'portal niche gold halo', 'string course end gold caps', 'shaft lancet hood gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 804-823: square batch E \u2014 street-mouth fan centers, bollard cap tips, bollard base rings, kerb end pins, crosswalk studs, tactile end dots, Town Hall star rays, Broodhuis star rays, joint pins, corner blocks, gully bolts, floodlight bolts, conduit clips, sign corner bolts, UNESCO studs, desire-line pins, central hub, stub end caps, ramp cheek dots, perimeter corner markers', () => {
+  for (const s of ['street-mouth fan gold centers', 'bollard cap gold tips', 'bollard base gold rings', 'kerb end gold pins', 'crosswalk gold studs', 'tactile end gold dots', 'Town Hall star gold rays', 'Broodhuis star gold rays', 'joint gold pins', 'corner stone gold blocks', 'gully grate gold bolts', 'floodlight bracket gold bolts', 'conduit clip gold dots', 'sign board corner gold bolts', 'UNESCO plaque gold studs', 'desire-line gold pins', 'central radial gold hub', 'street stub gold end caps', 'ramp cheek gold dots', 'perimeter corner gold markers']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 824-843: guild-house set F \u2014 window corner bosses, pier base rings, shopfront sill edges, door hinge straps, oculus spokes, modillion dots, quoin pins, roof ridge strip, awning pole shoes, mullion bosses, attic hinge pins, plinth edge, downpipe flares, kick plate, cornice beads, oculus apex ball, string-course drops, awning stripe edges, sill end caps, soffit front edges', () => {
+  for (const s of ['window frame gold corner bosses', 'arcade pier base gold rings', 'shopfront sill gold edge line', 'door leaf gold hinge straps', 'gable oculus gold spokes', 'modillion under gold dots', 'quoin mid gold pins', 'roof cap gold ridge strip', 'awning pole gold base shoes', 'mullion center gold bosses', 'attic shutter gold hinge pins', 'plinth top gold edge strip', 'downpipe shoe gold flares', 'door gold kick plate', 'cornice top gold bead row', 'oculus hood gold apex ball', 'string course center gold drops', 'awning stripe gold edge lines', 'window sill gold end caps', 'arcade soffit gold front edge']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 844-863: Town Hall batch F \u2014 lancet mullion bosses, moulding top beads, sill drip edges, balcony top rails, niche back rings, buttress plinth plates, wing plinth lines, tower buttress toe pins, portal strap hinges, lantern cage bars, gallery spire tips, lantern turret balls, spire ring dots, dragon spine scales, halo inner ring, cornice end caps, merlon flank pins, pier mid bands, tympanum halo dots, shaft window hood beads', () => {
+  for (const s of ['Lancet mullion gold center bosses', 'Lancet moulding gold top beads', 'Gothic sill gold drip edges', 'Stone balcony gold top rails', 'Facade niche gold back rings', 'Buttress plinth gold front plates', 'Wing plinth gold top lines', 'Tower base buttress gold toe pins', 'Portal door gold strap hinges', 'Portal lantern gold cage bars', 'Gallery pinnacle spire gold tips', 'Lantern turret spire gold balls', 'Spire rib gold ring dots', 'Dragon spine gold scales', 'Saint Michael halo inner gold ring', 'Wing cornice end gold caps', 'Merlon flank gold pins', 'Arcade pier mid gold bands', 'Tympanum saint gold halo dots', 'Tower shaft window hood gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 864-883: Broodhuis batch F \u2014 arcade voussoir caps, gallery keystone beads, upper sill lines, niche finials, balustrade base rail, modillion dots, dormer sill lines, snow-guard lines, shaft mid ring, octagon posts, dome base ring, clock pivot, archivolt beads, plinth mid line, springer plates, oculus glazing bars, spear tips, urn finials, cornice corner blocks, lancet side beads', () => {
+  for (const s of ['ground arcade voussoir gold caps', 'gallery keystone gold beads', 'upper window sill gold lines', 'niche statue gold finials', 'balustrade gold base rail', 'cornice modillion gold dots', 'dormer sill gold lines', 'roof snow guard gold lines', 'tower shaft mid gold ring', 'octagon gallery gold posts', 'dome base gold ring', 'clock gold pivot boss', 'portal archivolt gold beads', 'plinth gold mid line', 'gallery springer gold plates', 'gable oculus gold glazing bars', 'standard-bearer spear gold tips', 'parapet urn gold finials', 'cornice corner gold blocks', 'shaft lancet side gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 884-903: square batch F \u2014 course end pins, banded row pins, street-name studs, gully bolts, lens dots, junction hinge pins, crosswalk center studs, ramp cheek lines, forecourt ring pins, diagonal joint pins, wear patch studs, tactile mid dots, chain swag drops, stub row separators, kerb end caps, expansion end studs, corner center dots, frontage cross centers, perimeter edge lines', () => {
+  for (const s of ['course end gold pins', 'banded row gold pins', 'street-name strip gold studs', 'gully cover gold bolts', 'floodlight lens gold dots', 'junction box gold hinge pins', 'crosswalk center gold studs', 'ramp cheek gold lines', 'Town Hall forecourt ring gold pins', 'Broodhuis forecourt ring gold pins', 'diagonal joint gold pins', 'wear patch gold corner studs', 'tactile strip gold mid dots', 'chain swag gold mid drops', 'street stub gold row separators', 'kerb shadow gold end caps', 'expansion joint gold end studs', 'corner stone gold center dots', 'frontage sett cross gold centers', 'perimeter gold edge lines']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 904-923: guild-house set G \u2014 window mid beads, arcade top corners, lintel under beads, door jamb beads, gable corner blocks, roof front edge, chimney pot rims, tie rope knots, pilaster strips, string-course boss, oculus outer ring, attic frame corners, plinth corner blocks, downpipe hoppers, cornice bead row, shutter bottom rails, pier plinth blocks, gable shoulder volutes, glass glint streaks, transom bars', () => {
+  for (const s of ['window frame mid gold beads', 'arcade opening gold top corners', 'arcade lintel under gold beads', 'door jamb gold beads', 'gable base gold corner blocks', 'roof cap gold front edge', 'chimney pot gold rims', 'awning tie rope gold knots', 'shopfront pilaster gold strips', 'string course center gold boss', 'gable oculus outer gold ring', 'attic window frame gold corners', 'plinth corner gold blocks', 'downpipe top gold hoppers', 'cornice underside gold bead row', 'shutter bottom gold rails', 'arcade pier base gold plinth blocks', 'gable base shoulder gold volutes', 'window glass gold glint streaks', 'door transom gold bars']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 924-943: Town Hall batch G \u2014 oculus center rings, moulding base blocks, buttress seam pins, knight pauldrons, cornice underside beads, tower string-course balls, plaque studs, lantern cap, bell clapper, lantern pier rings, spire spring beads, dragon eyes, robe hem beads, fascia beads, merlon inner lines, arch apex beads, shaft sill plates, dormer crest pins, gargoyle eyes, lightning rod tip', () => {
+  for (const s of ['Lancet oculus gold center rings', 'Lancet moulding base gold blocks', 'Buttress center gold seam pins', 'Knight statue gold pauldron balls', 'Wing cornice underside gold beads', 'Tower string course front gold balls', 'Portal plaque corner gold studs', 'Portal lantern gold top cap', 'Belfry bell gold clapper ball', 'Lantern pier base gold rings', 'Spire rib spring gold beads', 'Dragon gold eye dots', 'Saint Michael robe hem gold beads', 'Wing cornice fascia gold beads', 'Merlon inner gold lines', 'Arcade arch apex gold beads', 'Tower shaft window sill gold plates', 'Wing roof dormer gold crest pins', 'Gargoyle gold eye dots', 'Spire lightning rod gold tip']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 944-963: Broodhuis batch G \u2014 pier base plates, balustrade top rail, niche canopy apex balls, top window corners, cornice top beads, dormer side pins, ridge clips, shaft window mid beads, octagon mid ring, dome meridians, clock hand tips, portal door straps, gable step pins, parapet mid rail, side-door nosing, gallery arch inner lines, plinth bottom line, upper string line, tower base corner pins, gable apex ball', () => {
+  for (const s of ['arcade pier base gold plates', 'balustrade gold top rail', 'niche canopy gold apex balls', 'top window gold corners', 'cornice top gold beads', 'dormer side gold pins', 'roof ridge gold clips', 'shaft window mid gold beads', 'octagon mid gold ring', 'dome meridian gold lines', 'clock hand gold tips', 'portal door gold straps', 'gable step center gold pins', 'parapet gold mid rail', 'side door step gold nosing', 'gallery arch inner gold lines', 'plinth bottom gold line', 'upper storey gold string line', 'tower base corner gold pins', 'gable apex gold ball']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 964-983: square batch G \u2014 cobble speckle pins, kerb face lines, threshold studs, tactile side dots, floodlight pole rings, junction lid lines, gully wall caps, crosswalk side rails, forecourt corner dots, central inlay ring, wear center dots, stub edge pins, chain swag rings, ramp center studs, sign post beads, UNESCO top studs, diagonal mid pins, side perimeter lines, center compass star', () => {
+  for (const s of ['cobble speckle gold pins', 'kerb face gold top lines', 'threshold gold studs', 'tactile side gold dots', 'floodlight pole base gold rings', 'junction box gold lid lines', 'gully wall gold caps', 'crosswalk side gold rails', 'Town Hall forecourt corner gold dots', 'Broodhuis forecourt corner gold dots', 'central inlay gold ring', 'wear area center gold dots', 'street stub edge gold pins', 'chain swag gold rings', 'curb ramp center gold studs', 'sign post gold mid beads', 'UNESCO plaque top gold studs', 'diagonal mid gold pins', 'side perimeter gold lines', 'center compass star gold arms']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 984-1000: guild-house set H (final) \u2014 window latch pins, pier capital beads, bulkhead panels, door ring pull, gable finial ball, cornice end volutes, quoin base plates, downpipe spouts, valance scallop beads, curtain rod ends, string-course corner beads, roof end finials, plinth drip edge, oculus sill bead, sign brackets, cartouche studs, corner finial crowns', () => {
+  for (const s of ['window gold latch pins', 'arcade pier capital gold beads', 'shopfront bulkhead gold panels', 'door gold ring pull', 'gable finial gold ball', 'cornice end gold volutes', 'quoin base gold plates', 'downpipe outlet gold spouts', 'awning valance scallop gold beads', 'window curtain rod gold ends', 'string course corner gold beads', 'roof end gold finial balls', 'plinth face gold drip edge', 'gable oculus sill gold bead', 'shopfront sign gold brackets', 'name cartouche gold studs', 'corner finial gold crowns']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});

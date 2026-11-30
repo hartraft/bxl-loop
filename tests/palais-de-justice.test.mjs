@@ -94,6 +94,44 @@ test('colliders match the final 160 x 150 m plan and cover the 116 m dome', () =
   }
 });
 
+test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur grille, attic allegories, Marolles lift', () => {
+  assert.ok(palace.includes("'Buste de Minerve-Athena (J. Ducaju) on the portico attic'"), 'Ducaju Minerva bust crowns the porch attic');
+  assert.ok(palace.includes("'Cour d\\'honneur grille bar'"), 'wrought-iron grille closes the cour d\'honneur (1883 design)');
+  assert.ok(palace.includes("'Side facade attic allegory (A. Fassin / A. Cattier)'"), 'Fassin/Cattier attic allegories on the side facades');
+  assert.ok(palace.includes("'Ascenseur Place Poelaert glazed shaft'"), 'ascenseur des Marolles lift on the esplanade west edge');
+  assert.ok(palace.includes('transparent: true, opacity: 0.32'), 'lift shaft rendered as glazing, cabin visible');
+  assert.ok(palace.includes("'Ducaju bust helmet'"), 'helmeted Themis/Minerva bust (en.wikipedia)');
+  assert.ok(palace.includes("'Ascenseur Place Poelaert second glazed shaft'"), 'Poelaertliften are a twin lift installation');
+  assert.ok(palace.includes("'Range mansard attic storey (invisible from the street)'"), 'mansard attic storeys behind the range attics');
+  assert.ok(palace.includes("'Hôtel de Mérode-Westerloo (6 place Poelaert / 23 rue aux Laines, classé)'"), 'classified Mérode-Westerloo hôtel on the esplanade east side');
+  assert.ok(palace.includes("'Ancien hôtel La Régence (E. Jaspar, 1928-29, néo-Louis XIV)'"), 'former La Régence hôtel at no 3');
+  assert.ok(palace.includes("'Drum Ionic column abacus'"), 'drum peristyle is cannelated Ionic (inventory 30442)');
+  assert.ok(palace.includes("'Rusticated soubassement bossage (north facade)'"), 'rusticated bossage soubassement on the facades');
+  assert.ok(palace.includes('if (Math.abs(x + 2) < 34) continue;'), 'bossage keeps the porch opening clear');
+  assert.ok(palace.includes("'Plan incliné west ramp (rue des Minimes to terrace)'"), 'sloped plane absorbs the 11.10 m Minimes level difference');
+  assert.ok(palace.includes("'Escalier du podium vers la rue de Wynants'"), 'stair absorbs the 6 m Wynants level difference');
+  assert.ok(palace.includes("'Monument aux Marolles plinth (1980)'"), 'Monument aux Marolles below rue de Wynants');
+  assert.ok(palace.includes("'South portico entablature rue de Wynants'"), 'south facade gets its tall monumental axial portico');
+  assert.ok(palace.includes('sp.moveTo(-16, 0); sp.lineTo(0, 8); sp.lineTo(16, 0);'), 'south pediment enlarged');
+  assert.ok(palace.includes("'Peristyle natural stone paving (3500 m²)'"), 'peristyle stone floor');
+  assert.ok(palace.includes("'Belvédère balustrade (west edge)'"), 'belvedere balustrade on the esplanade edges');
+  assert.ok(palace.includes("'Cartouche Cour de Cassation (pavillon ouest)'"), 'Cassation cartouche on the west pavilion');
+  assert.ok(palace.includes("'Cartouche Cour d\\'Appel (pavillon est)'"), 'Appel cartouche on the east pavilion');
+  assert.ok(palace.includes("'Side ressaut pier '"), 'central ressaut (piers + top band) on each lateral facade');
+  assert.ok(palace.includes("'Side ressaut top band '"), 'ressaut top band above the entrance');
+  assert.ok(palace.includes("'Side ressaut pediment '"), 'pediment crowning each side ressaut');
+  assert.ok(palace.includes("'Place Poelaert sett course (pierre bleue)'"), 'sett courses laid across the parvis');
+  assert.ok(palace.includes("'Court annex block (local annexe de moindre hauteur)'"), 'built-over courts with lower annexes, as in the real palace');
+  assert.ok(palace.includes("'Infantry monument platform steps'"), 'steps up the Infantry monument platform');
+  assert.ok(palace.includes("'Mansard dormer (lucarne à fronton)'"), 'pedimented dormers on the mansard roofs');
+  assert.ok(palace.includes("'Plan incliné east ramp (rue aux Laines to terrace)'"), 'east ramp absorbs the 4.80 m Laines level difference');
+  assert.ok(palace.includes("'Cour de Cassation pavilion door (honour stair landing)'"), 'honour stairs land on the pavilion doors');
+  const grilles = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => c.name.startsWith("cour d'honneur grille"));
+  assert.equal(grilles.length, 2);
+  for (const gr of grilles) assert.equal(gr.z, 93.5, 'grille colliders match the rendered grille at the stair head');
+  assert.ok(Math.abs(Math.abs(grilles[0].x) - grilles[0].hx - 8) < 1e-9, 'central gate |x|<8 left traversable');
+});
+
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {
   assert.ok(palace.includes('for (const m of [stone, light, weathered, ochre])'));
   assert.ok(palace.includes('facadeWashMats.push(m);'), 'floodlit facades after dark');
