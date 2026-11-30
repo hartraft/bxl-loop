@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 40;
+const EXPECTED_ROUNDS = 60;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -162,4 +162,35 @@ testCase('rounds 35-40: clerestory glazing + piers, downpipes, facade lamps, fan
   assert.match(gdn, /'GdN facade lamp east of portal'/);
   assert.match(gdn, /'GdN side entrance fanlight bar ' \+ \(sx < 0 \? 'west' : 'east'\)/);
   assert.match(gdn, /'GdN portal kick plate east leaf'/);
+});
+
+testCase('rounds 41-44: long concrete V-canopies on 31 pillars, valley slabs, fascia, drains', () => {
+  assert.match(gdn, /pillars\.count = 31; pillars\.name = 'GdN V-canopy concrete pillars/);
+  assert.match(gdn, /left\.count = 30; left\.name = 'GdN V-canopy west slope slabs/);
+  assert.match(gdn, /right\.count = 30; right\.name = 'GdN V-canopy east slope slabs/);
+  assert.match(gdn, /box\(g, 210, 0\.35, 0\.35, 0, 5\.62, 10\.6, materials\.concrete, 'GdN canopy outer edge fascia beam'/);
+  assert.match(gdn, /drains\.count = 15; drains\.name = 'GdN canopy valley drainage outlets'/);
+});
+
+testCase('rounds 45-50: four beige-brick stair cages + luggage lifts at both ends', () => {
+  assert.match(gdn, /'GdN stair\/escalator cage ' \+ \(i \+ 1\) \+ ' \(cage d\\'escalier, briques beiges\)'/);
+  assert.match(gdn, /'GdN luggage lift \(monte-charges\) ' \+ tag/);
+  assert.match(gdn, /\[\[0, -84\], \[1, -42\], \[2, 42\], \[3, 84\]\]/);
+  assert.match(gdn, /\[\[-100, 'north'\], \[100, 'south'\]\]/);
+});
+
+testCase('rounds 51-54: closed and open shelters under the canopy', () => {
+  assert.match(gdn, /'GdN closed shelter ' \+ tag \+ ' \(abri ferme, vitre\)'/);
+  assert.match(gdn, /'GdN open shelter ' \+ tag \+ ' roof \(abri ouvert\)'/);
+  assert.match(gdn, /\[\[-28, 'west'\], \[28, 'east'\]\]/);
+  assert.match(gdn, /\[\[-56, 'west'\], \[56, 'east'\]\]/);
+});
+
+testCase('rounds 55-60: cage parapets, pillar brackets, brick cladding, handrails, doors, light strip', () => {
+  assert.match(gdn, /par\.count = n; par\.name = 'GdN stair cage roof parapets'/);
+  assert.match(gdn, /br\.count = 31; br\.name = 'GdN canopy pillar head brackets'/);
+  assert.match(gdn, /bp\.count = 4; bp\.name = 'GdN stair cage rear brick cladding/);
+  assert.match(gdn, /'GdN escalator handrail housing at x=' \+ cx/);
+  assert.match(gdn, /'GdN stair cage door at x=' \+ cx/);
+  assert.match(gdn, /box\(g, 208, 0\.12, 0\.12, 0, 5\.5, 5\.6, materials\.glass, 'GdN canopy valley lighting strip'/);
 });

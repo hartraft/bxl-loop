@@ -12960,6 +12960,105 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 40: stainless kick plates on the portal door leaves.
     box(g, 2.6, 0.5, 0.24, -1.35, 0.45, 0.98, materials.dark, 'GdN portal kick plate west leaf');
     box(g, 2.6, 0.5, 0.24, 1.35, 0.45, 0.98, materials.dark, 'GdN portal kick plate east leaf');
+    // Round 41: the long concrete V-canopies on pillars along the west facade
+    // (monument.heritage.brussels 24192: "de longs auvents de beton en V sur piliers").
+    {
+      const pillars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.3, 5.4, 10), materials.concrete, 31);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 31; i++) { d.position.set(-105 + i * 7, 2.7, 8.6); d.updateMatrix(); pillars.setMatrixAt(i, d.matrix); }
+      pillars.count = 31; pillars.name = 'GdN V-canopy concrete pillars (piliers, 31)';
+      g.add(pillars);
+      // Round 42: each 7 m canopy segment is a valley-V: two sloped slabs meeting low at mid-depth.
+      const slope = new THREE.BoxGeometry(7, 0.12, 4.9);
+      const left = new THREE.InstancedMesh(slope, materials.concrete, 30);
+      const right = new THREE.InstancedMesh(slope, materials.concrete, 30);
+      const dl = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        dl.position.set(x, 6.35, 3.45); dl.rotation.set(-0.31, 0, 0); dl.updateMatrix(); left.setMatrixAt(i, dl.matrix);
+        dl.position.set(x, 6.35, 7.75); dl.rotation.set(0.31, 0, 0); dl.updateMatrix(); right.setMatrixAt(i, dl.matrix);
+        dl.rotation.set(0, 0, 0);
+      }
+      left.count = 30; left.name = 'GdN V-canopy west slope slabs (auvent en V, pente ouest)';
+      right.count = 30; right.name = 'GdN V-canopy east slope slabs (auvent en V, pente est)';
+      g.add(left); g.add(right);
+      // Round 43: outer edge fascia beam closing the canopy line.
+      box(g, 210, 0.35, 0.35, 0, 5.62, 10.6, materials.concrete, 'GdN canopy outer edge fascia beam');
+    }
+    // Round 44: drainage outlets at the valley low points every 14 m.
+    {
+      const drains = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 8), materials.dark, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-98 + i * 14, 5.45, 5.6); d.updateMatrix(); drains.setMatrixAt(i, d.matrix); }
+      drains.count = 15; drains.name = 'GdN canopy valley drainage outlets';
+      g.add(drains);
+    }
+    // Rounds 45-48: four beige-brick stair/escalator cages under the canopy
+    // ("cages d'escalier et escalators ... parementes de briques beiges").
+    for (const [i, cx] of [[0, -84], [1, -42], [2, 42], [3, 84]]) {
+      // Round 45: the cage mass in beige brick.
+      box(g, 6, 8, 6, cx, 4, 5.6, materials.beigeBrick, 'GdN stair/escalator cage ' + (i + 1) + ' (cage d\'escalier, briques beiges)');
+      // Round 46: glazed front to the street.
+      box(g, 4.2, 6.4, 0.2, cx, 3.6, 2.55, materials.glass, 'GdN stair cage ' + (i + 1) + ' glazed front');
+      // Round 47: concrete roof slab.
+      box(g, 6.4, 0.5, 6.4, cx, 8.25, 5.6, materials.concrete, 'GdN stair cage ' + (i + 1) + ' roof slab');
+      // Round 48: blue-stone plinth under each cage.
+      box(g, 6.4, 0.4, 6.4, cx, 0.2, 5.6, materials.blueStone, 'GdN stair cage ' + (i + 1) + ' plinth (pierre bleue)');
+    }
+    // Rounds 49-50: the luggage lift (monte-charges pour les bagages) at both facade ends.
+    for (const [sx, tag] of [[-100, 'north'], [100, 'south']]) {
+      // Round 49: the lift shaft in beige brick.
+      box(g, 5, 10, 5, sx, 5, 5.6, materials.beigeBrick, 'GdN luggage lift (monte-charges) ' + tag);
+      // Round 50: the lift door.
+      box(g, 2.4, 3.2, 0.2, sx, 1.9, 3.06, materials.dark, 'GdN luggage lift door ' + tag);
+    }
+    // Rounds 51-52: two closed shelters (abris fermes) under the canopy at x = +-28.
+    for (const [sx, tag] of [[-28, 'west'], [28, 'east']]) {
+      // Round 51: the glazed shelter body.
+      box(g, 6, 3.2, 4, sx, 1.6, 5.6, materials.glass, 'GdN closed shelter ' + tag + ' (abri ferme, vitre)');
+      // Round 52: roof slab and side frame.
+      box(g, 6.4, 0.3, 4.4, sx, 3.35, 5.6, materials.concrete, 'GdN closed shelter ' + tag + ' roof');
+      box(g, 0.3, 3.2, 4, sx - 2.85, 1.6, 5.6, materials.dark, 'GdN closed shelter ' + tag + ' side frame');
+    }
+    // Rounds 53-54: two open shelters (abris ouverts) at x = +-56.
+    for (const [sx, tag] of [[-56, 'west'], [56, 'east']]) {
+      // Round 53: the open shelter roof.
+      box(g, 5, 0.25, 3.4, sx, 3.1, 5.6, materials.concrete, 'GdN open shelter ' + tag + ' roof (abri ouvert)');
+      // Round 54: the shelter posts.
+      for (const px of [-2.3, 2.3]) box(g, 0.18, 3.1, 0.18, sx + px, 1.55, 4.0, materials.dark, 'GdN open shelter ' + tag + ' post');
+      for (const pz of [2.0, 7.2]) box(g, 0.18, 3.1, 0.18, sx + 2.3, 1.55, pz, materials.dark, 'GdN open shelter ' + tag + ' post east');
+    }
+    // Round 55: parapet rims on the four stair-cage roofs.
+    {
+      const par = new THREE.InstancedMesh(new THREE.BoxGeometry(6.4, 0.5, 0.25), materials.concrete, 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-84, -42, 42, 84]) for (const pz of [2.85, 8.35]) { d.position.set(cx, 8.75, pz); d.updateMatrix(); par.setMatrixAt(n++, d.matrix); }
+      par.count = n; par.name = 'GdN stair cage roof parapets';
+      g.add(par);
+    }
+    // Round 56: steel brackets tying each pillar head to the canopy valley.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.5, 3.4), materials.dark, 31);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 31; i++) { d.position.set(-105 + i * 7, 5.6, 6.9); d.updateMatrix(); br.setMatrixAt(i, d.matrix); }
+      br.count = 31; br.name = 'GdN canopy pillar head brackets';
+      g.add(br);
+    }
+    // Round 57: beige-brick cladding panel strips on the cage rear walls (parement de briques beiges).
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 8, 0.15), materials.beigeBrick, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set([-84, -42, 42, 84][i], 4, 8.55); d.updateMatrix(); bp.setMatrixAt(i, d.matrix); }
+      bp.count = 4; bp.name = 'GdN stair cage rear brick cladding (parement briques beiges)';
+      g.add(bp);
+    }
+    // Round 58: escalator handrail housings (dark steel) on the cage fronts.
+    for (const cx of [-84, -42, 42, 84]) box(g, 0.35, 1.0, 5.6, cx - 1.6, 1.2, 5.6, materials.dark, 'GdN escalator handrail housing at x=' + cx);
+    // Round 59: cage door leaves (dark steel) on each stair cage.
+    for (const cx of [-84, -42, 42, 84]) box(g, 1.6, 2.4, 0.12, cx + 1.6, 1.5, 2.56, materials.dark, 'GdN stair cage door at x=' + cx);
+    // Round 60: continuous lighting strip under the canopy valley (glows at night like the hall).
+    box(g, 208, 0.12, 0.12, 0, 5.5, 5.6, materials.glass, 'GdN canopy valley lighting strip');
     // __GDN_ROUNDS__
   });
 
