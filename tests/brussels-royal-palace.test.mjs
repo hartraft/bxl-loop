@@ -4128,3 +4128,7 @@ testCase('BELvue dormer pediments', () => {
 testCase('Royal Stables west window lintels', () => {
   assert.match(palace, /'Royal Stables west window lintel'/);
 });
+
+testCase('Royal Stables rear window lintels', () => {
+  assert.match(palace, /'Royal Stables rear window lintel'/);
+});
