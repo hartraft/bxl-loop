@@ -11552,6 +11552,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A side dedication plaque adorns the Godfrey pedestal.
     box(g, 0.1, 0.9, 2.2, 3.06, 3, 500, materials.bronze, 'Godfrey pedestal side plaque');
+
+    // A sett apron paves the Boulevard du Régent at the Place du Trône corner.
+    box(g, 20, 0.08, 18, -150, 0.06, -125, materials.pavingB, 'Boulevard du Régent sett apron');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

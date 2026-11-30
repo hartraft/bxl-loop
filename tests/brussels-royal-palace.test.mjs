@@ -4558,3 +4558,7 @@ testCase('Place Royale colonnade base caps', () => {
 testCase('Godfrey pedestal side plaque', () => {
   assert.match(palace, /'Godfrey pedestal side plaque'/);
 });
+
+testCase('Boulevard du Régent sett apron', () => {
+  assert.match(palace, /'Boulevard du Régent sett apron'/);
+});
