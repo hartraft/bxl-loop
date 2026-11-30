@@ -11241,6 +11241,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.8, 4.2, 0.08, wx - 1.6, 15, 22.15, materials.dark, 'BELvue window shutter');
       box(g, 0.8, 4.2, 0.08, wx + 1.6, 15, 22.15, materials.dark, 'BELvue window shutter');
     }
+
+    // Small vents pierce the Royal Stables main range under the cornice.
+    for (let i = 0; i < 5; i++) {
+      box(g, 0.8, 0.8, 0.2, -70 - 16 + i * 8, 11.2, -72.9, materials.dark, 'Royal Stables loft vent');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

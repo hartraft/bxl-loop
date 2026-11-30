@@ -4323,3 +4323,7 @@ testCase('BELvue north facade cornice', () => {
 testCase('BELvue window shutters', () => {
   assert.match(palace, /'BELvue window shutter'/);
 });
+
+testCase('Royal Stables loft vents', () => {
+  assert.match(palace, /'Royal Stables loft vent'/);
+});
