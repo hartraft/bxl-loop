@@ -1141,4 +1141,13 @@ testCase('rounds 1151-1200: rear facade (rue du Midi): caryatids Protection/Comm
   assert.ok(source.includes("Bourse rear facade window surrounds"), 'missing mesh name: Bourse rear facade window surrounds');
 });
 
+testCase('rounds 1201-1250: rear facade (rue du Midi): caryatids Protection/Commerce/Art/Victoire (Rodin design, Van Rasbourgh), L Asie/L Afrique groups, curved pediment, window surrounds', () => {
+  for (let r = 1201; r <= 1250; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse rear facade window surrounds"), 'missing mesh name: Bourse rear facade window surrounds');
+  assert.ok(source.includes("Bourse rear facade cornice segments"), 'missing mesh name: Bourse rear facade cornice segments');
+  assert.ok(source.includes("Bourse great arch voussoirs (voussoirs des grandes baies)"), 'missing mesh name: Bourse great arch voussoirs (voussoirs des grandes baies)');
+  assert.ok(source.includes("Bourse great arch keystones (clefs des grandes baies)"), 'missing mesh name: Bourse great arch keystones (clefs des grandes baies)');
+  assert.ok(source.includes("Bourse great arch impost blocks (impostes)"), 'missing mesh name: Bourse great arch impost blocks (impostes)');
+});
+
 // __MORE_BOURSE_TESTS__

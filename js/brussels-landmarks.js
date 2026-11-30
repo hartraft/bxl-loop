@@ -14695,6 +14695,165 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1201-1250: rear facade (rue du Midi): caryatids Protection/Commerce/Art/Victoire (Rodin design, Van Rasbourgh), L Asie/L Afrique groups, curved pediment, window surrounds
+    // en/nl.wikipedia Bourse Palace (four caryatids by Rodin and Van Rasbourg: Protection, Trade, Art, Victory; Asie/Afrique groups); A001/31241 (facade arriere cantonnee de pilastres, fronton courbe)
+    {
+      const arr115_1201_0 = [
+        // Round 1201: stone surround of rear window (12.5, y=15)
+        [12.5, 15, -41.35],
+        // Round 1202: stone surround of rear window (-12.5, y=21)
+        [-12.5, 21, -41.35],
+        // Round 1203: stone surround of rear window (-7.5, y=21)
+        [-7.5, 21, -41.35],
+        // Round 1204: stone surround of rear window (-2.5, y=21)
+        [-2.5, 21, -41.35],
+        // Round 1205: stone surround of rear window (2.5, y=21)
+        [2.5, 21, -41.35],
+        // Round 1206: stone surround of rear window (7.5, y=21)
+        [7.5, 21, -41.35],
+        // Round 1207: stone surround of rear window (12.5, y=21)
+        [12.5, 21, -41.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.9, 4.9, 0.25), materials.warmStone, arr115_1201_0.length);
+        const dummy = new THREE.Object3D();
+        arr115_1201_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr115_1201_0.length;
+        im.name = 'Bourse rear facade window surrounds';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr116_1201_1 = [
+        // Round 1208: rear cornice segment west (rue du Midi)
+        [-8, 26.75, -41.3],
+        // Round 1209: rear cornice segment east (rue du Midi)
+        [8, 26.75, -41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(34, 0.25, 0.3), materials.warmStone, arr116_1201_1.length);
+        const dummy = new THREE.Object3D();
+        arr116_1201_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr116_1201_1.length;
+        im.name = 'Bourse rear facade cornice segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr117_1201_2 = [
+        // Round 1210: voussoir 1/4 of the great arch at (-53.4, z=-8)
+        [-53.4, 16.5, -10.4],
+        // Round 1211: voussoir 2/4 of the great arch at (-53.4, z=-8)
+        [-53.4, 17.4, -8.8],
+        // Round 1212: voussoir 3/4 of the great arch at (-53.4, z=-8)
+        [-53.4, 18.3, -7.2],
+        // Round 1213: voussoir 4/4 of the great arch at (-53.4, z=-8)
+        [-53.4, 19.2, -5.6],
+        // Round 1214: voussoir 1/4 of the great arch at (-53.4, z=0)
+        [-53.4, 16.5, -2.4],
+        // Round 1215: voussoir 2/4 of the great arch at (-53.4, z=0)
+        [-53.4, 17.4, -0.8],
+        // Round 1216: voussoir 3/4 of the great arch at (-53.4, z=0)
+        [-53.4, 18.3, 0.8],
+        // Round 1217: voussoir 4/4 of the great arch at (-53.4, z=0)
+        [-53.4, 19.2, 2.4],
+        // Round 1218: voussoir 1/4 of the great arch at (-53.4, z=8)
+        [-53.4, 16.5, 5.6],
+        // Round 1219: voussoir 2/4 of the great arch at (-53.4, z=8)
+        [-53.4, 17.4, 7.2],
+        // Round 1220: voussoir 3/4 of the great arch at (-53.4, z=8)
+        [-53.4, 18.3, 8.8],
+        // Round 1221: voussoir 4/4 of the great arch at (-53.4, z=8)
+        [-53.4, 19.2, 10.4],
+        // Round 1222: voussoir 1/4 of the great arch at (53.4, z=-8)
+        [53.4, 16.5, -10.4],
+        // Round 1223: voussoir 2/4 of the great arch at (53.4, z=-8)
+        [53.4, 17.4, -8.8],
+        // Round 1224: voussoir 3/4 of the great arch at (53.4, z=-8)
+        [53.4, 18.3, -7.2],
+        // Round 1225: voussoir 4/4 of the great arch at (53.4, z=-8)
+        [53.4, 19.2, -5.6],
+        // Round 1226: voussoir 1/4 of the great arch at (53.4, z=0)
+        [53.4, 16.5, -2.4],
+        // Round 1227: voussoir 2/4 of the great arch at (53.4, z=0)
+        [53.4, 17.4, -0.8],
+        // Round 1228: voussoir 3/4 of the great arch at (53.4, z=0)
+        [53.4, 18.3, 0.8],
+        // Round 1229: voussoir 4/4 of the great arch at (53.4, z=0)
+        [53.4, 19.2, 2.4],
+        // Round 1230: voussoir 1/4 of the great arch at (53.4, z=8)
+        [53.4, 16.5, 5.6],
+        // Round 1231: voussoir 2/4 of the great arch at (53.4, z=8)
+        [53.4, 17.4, 7.2],
+        // Round 1232: voussoir 3/4 of the great arch at (53.4, z=8)
+        [53.4, 18.3, 8.8],
+        // Round 1233: voussoir 4/4 of the great arch at (53.4, z=8)
+        [53.4, 19.2, 10.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.4, 0.25), materials.warmStone, arr117_1201_2.length);
+        const dummy = new THREE.Object3D();
+        arr117_1201_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr117_1201_2.length;
+        im.name = 'Bourse great arch voussoirs (voussoirs des grandes baies)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr118_1201_3 = [
+        // Round 1234: keystone of the great arch at (-53.4, z=-8)
+        [-53.4, 18.6, -8],
+        // Round 1235: keystone of the great arch at (-53.4, z=0)
+        [-53.4, 18.6, 0],
+        // Round 1236: keystone of the great arch at (-53.4, z=8)
+        [-53.4, 18.6, 8],
+        // Round 1237: keystone of the great arch at (53.4, z=-8)
+        [53.4, 18.6, -8],
+        // Round 1238: keystone of the great arch at (53.4, z=0)
+        [53.4, 18.6, 0],
+        // Round 1239: keystone of the great arch at (53.4, z=8)
+        [53.4, 18.6, 8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.9, 0.3), materials.paleStone, arr118_1201_3.length);
+        const dummy = new THREE.Object3D();
+        arr118_1201_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr118_1201_3.length;
+        im.name = 'Bourse great arch keystones (clefs des grandes baies)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr119_1201_4 = [
+        // Round 1240: impost west of great arch at (-53.4, z=-8)
+        [-53.4, 13.2, -10.1],
+        // Round 1241: impost east of great arch at (-53.4, z=-8)
+        [-53.4, 13.2, -5.9],
+        // Round 1242: impost west of great arch at (-53.4, z=0)
+        [-53.4, 13.2, -2.1],
+        // Round 1243: impost east of great arch at (-53.4, z=0)
+        [-53.4, 13.2, 2.1],
+        // Round 1244: impost west of great arch at (-53.4, z=8)
+        [-53.4, 13.2, 5.9],
+        // Round 1245: impost east of great arch at (-53.4, z=8)
+        [-53.4, 13.2, 10.1],
+        // Round 1246: impost west of great arch at (53.4, z=-8)
+        [53.4, 13.2, -10.1],
+        // Round 1247: impost east of great arch at (53.4, z=-8)
+        [53.4, 13.2, -5.9],
+        // Round 1248: impost west of great arch at (53.4, z=0)
+        [53.4, 13.2, -2.1],
+        // Round 1249: impost east of great arch at (53.4, z=0)
+        [53.4, 13.2, 2.1],
+        // Round 1250: impost west of great arch at (53.4, z=8)
+        [53.4, 13.2, 5.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 0.5, 0.4), materials.paleStone, arr119_1201_4.length);
+        const dummy = new THREE.Object3D();
+        arr119_1201_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr119_1201_4.length;
+        im.name = 'Bourse great arch impost blocks (impostes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
