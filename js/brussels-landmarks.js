@@ -16972,6 +16972,153 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 775: shelter bench + timetable.
     box(g, 4, 0.08, 0.5, 0, 0.5, -152.8, materials.warmStone, 'GdN bd Albert II shelter bench');
     box(g, 1, 0.8, 0.08, -2.8, 1.7, -152.9, materials.plaster, 'GdN bd Albert II shelter timetable (horaires)');
+    // Round 776: tactile strips at the De Lijn bay entries.
+    {
+      const ts = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.06, 0.6), materials.pavingEdge, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 0.42, 86); d.updateMatrix(); ts.setMatrixAt(i, d.matrix); }
+      ts.count = 4; ts.name = 'GdN De Lijn bay tactile strips';
+      g.add(ts);
+    }
+    // Round 777: coach bay number signs (quais autocars 1-3) on the canopy fascia.
+    {
+      const cs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.6, 0.08), materials.enamelBlue, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(i * 8, 3.45, 24.1); d.updateMatrix(); cs.setMatrixAt(i, d.matrix); }
+      cs.count = 3; cs.name = 'GdN coach bay number signs (quais autocars 1-3)';
+      g.add(cs);
+    }
+    // Round 778: coach bay ground numbers.
+    {
+      const gn = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.04, 0.8), materials.plaster, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(i * 8, 0.34, 45); d.updateMatrix(); gn.setMatrixAt(i, d.matrix); }
+      gn.count = 3; gn.name = 'GdN coach bay ground numbers';
+      g.add(gn);
+    }
+    // Round 779: taxi roof sign (TAXI) on the stand canopy.
+    box(g, 2.2, 0.5, 0.1, 30, 3.55, 40, materials.enamelBlue, 'GdN taxi roof sign (TAXI)');
+    // Round 780: direction arrows painted on the forecourt (fleches au sol).
+    {
+      const ar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.04, 1.2), materials.enamelBlue, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-30 + i * 12, 0.33, 55); d.updateMatrix(); ar.setMatrixAt(i, d.matrix); }
+      ar.count = 6; ar.name = 'GdN forecourt pavement arrows (fleches au sol)';
+      g.add(ar);
+    }
+    // Round 781: bus pictograms on the rue du Progres bus lane.
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.04, 0.9), materials.plaster, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-55 + i * 15, 0.34, 113); d.updateMatrix(); bp.setMatrixAt(i, d.matrix); }
+      bp.count = 4; bp.name = 'GdN bus lane pictograms (bus au sol)';
+      g.add(bp);
+    }
+    // Round 782: stop line at the bd Albert II service entry.
+    box(g, 17, 0.06, 0.5, 20, 0.33, -150.5, materials.plaster, "GdN stop line (ligne d'arret) bd Albert II service entry");
+    // Round 783: uplight spots around the Au Solstice pedestal.
+    {
+      const up = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 0.15), materials.glass, 4);
+      const d = new THREE.Object3D();
+      const pts = [[-1.8, -1.8], [1.8, -1.8], [-1.8, 1.8], [1.8, 1.8]];
+      pts.forEach(([ox, oz], i) => { d.position.set(230 + ox, 0.4, 62 + oz); d.updateMatrix(); up.setMatrixAt(i, d.matrix); });
+      up.count = 4; up.name = 'GdN Au Solstice uplight spots';
+      g.add(up);
+    }
+    // Round 784: bolts on the Au Solstice plaque corners.
+    {
+      const pb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 4), materials.gold, 4);
+      const d = new THREE.Object3D();
+      const pts = [[-0.38, -0.2], [0.38, -0.2], [-0.38, 0.2], [0.38, 0.2]];
+      pts.forEach(([ox, oy], i) => { d.position.set(230 + ox, 1.6 + oy, 63.74); d.updateMatrix(); pb.setMatrixAt(i, d.matrix); });
+      pb.count = 4; pb.name = 'GdN Au Solstice plaque bolts';
+      g.add(pb);
+    }
+    // Round 785: bench supports (pieds de banc) under the forecourt benches.
+    {
+      const bs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.5, 0.5), materials.dark, 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 4; i++) for (const ox of [-0.9, 0.9]) { d.position.set(-60 + i * 40 + ox, 0.28, 30); d.updateMatrix(); bs.setMatrixAt(n++, d.matrix); }
+      bs.count = n; bs.name = 'GdN bench supports (pieds de banc)';
+      g.add(bs);
+    }
+    // Round 786: bench slat joints.
+    {
+      const sj = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.02, 0.05), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 4; i++) for (const oz of [-0.2, 0, 0.2]) { d.position.set(-60 + i * 40, 0.595, 30 + oz); d.updateMatrix(); sj.setMatrixAt(n++, d.matrix); }
+      sj.count = n; sj.name = 'GdN bench slat joints';
+      g.add(sj);
+    }
+    // Round 787: rue des Charbonniers lamps (posts + heads).
+    {
+      const lp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 4);
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) {
+        d.position.set(280 + i * 16, 3.5, 56); d.updateMatrix(); lp.setMatrixAt(i, d.matrix);
+        d.position.set(280 + i * 16, 7.15, 56); d.updateMatrix(); lh.setMatrixAt(i, d.matrix);
+      }
+      lp.count = 4; lp.name = 'GdN rue des Charbonniers lamp posts';
+      lh.count = 4; lh.name = 'GdN rue des Charbonniers lamp heads';
+      g.add(lp); g.add(lh);
+    }
+    // Round 788: rue des Palais lamp (post + head).
+    cylinder(g, 0.12, 0.16, 7, -145, 3.5, 87.5, materials.dark, 8).name = 'GdN rue des Palais lamp post';
+    mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, -145, 7.15, 87.5, 'GdN rue des Palais lamp head');
+    // Round 789: kerb ramp on rue des Palais.
+    box(g, 3, 0.12, 1.2, -145, 0.36, 87.8, materials.pavingEdge, 'GdN rue des Palais kerb ramp');
+    // Round 790: drainage holes at the planter bases (evacuations).
+    {
+      const dh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 6), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (const ox of [-1.5, 1.5]) { d.position.set(-80 + i * 32 + ox, 0.32, 20); d.updateMatrix(); dh.setMatrixAt(n++, d.matrix); }
+      dh.count = n; dh.name = 'GdN planter drainage holes (evacuations)';
+      g.add(dh);
+    }
+    // Round 791: soil (terreau) surface in the planters.
+    {
+      const so = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.8, 1.8, 0.04, 12), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 0.88, 20); d.updateMatrix(); so.setMatrixAt(i, d.matrix); }
+      so.count = 6; so.name = 'GdN planter soil (terreau)';
+      g.add(so);
+    }
+    // Round 792: premetro tunnel exit portal (sortie tunnel) on the north forecourt — the tunnel
+    // runs north along rue du Progres after the Gare du Nord stop (level -2).
+    box(g, 24, 5, 1, -145, 2.5, 93, materials.concrete, 'GdN premetro tunnel exit portal (sortie tunnel vers rue du Progres)');
+    // Round 793: interior glow strip in the portal.
+    box(g, 20, 0.15, 0.1, -145, 4.6, 93.2, materials.glass, 'GdN tunnel exit interior glow strip');
+    // Round 794: retaining wings flanking the portal.
+    box(g, 0.8, 5, 8, -158, 2.5, 96, materials.concrete, 'GdN tunnel exit wing west');
+    box(g, 0.8, 5, 8, -132, 2.5, 96, materials.concrete, 'GdN tunnel exit wing east');
+    // Round 795: overbridge parapet lamp posts.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 2.5, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(60, 8.65, -35 + i * 25); d.updateMatrix(); lp.setMatrixAt(i, d.matrix); }
+      lp.count = 4; lp.name = 'GdN overbridge lamp posts';
+      g.add(lp);
+    }
+    // Round 796: overbridge lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.25, 8, 6), materials.glass, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(60, 10.2, -35 + i * 25); d.updateMatrix(); lh.setMatrixAt(i, d.matrix); }
+      lh.count = 4; lh.name = 'GdN overbridge lamp heads';
+      g.add(lh);
+    }
+    // Round 797: Villo! station 58 lighting strip.
+    box(g, 6.2, 0.08, 0.1, 214, 0.55, 78.9, materials.glass, 'GdN Villo! 58 lighting strip');
+    // Round 798: Villo! 58 map screen on the totem.
+    box(g, 1.2, 0.8, 0.06, 214, 2.2, 78.9, materials.glass, 'GdN Villo! 58 map screen');
+    // Round 799: left-luggage door (consigne bagages) in the west facade.
+    box(g, 3, 2.8, 0.15, -90, 1.4, 0.2, materials.dark, 'GdN left-luggage door (consigne bagages)');
+    // Round 800: left-luggage sign above the door.
+    box(g, 2.4, 0.7, 0.12, -90, 3.2, 0.2, materials.enamelBlue, 'GdN left-luggage sign (consigne bagages)');
     // __GDN_SURR_ROUNDS__
   });
 

@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 775;
+const EXPECTED_ROUNDS = 800;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1050,4 +1050,35 @@ testCase('rounds 764-775: kiss&ride zone + sign, PdN field joints, light bollard
   assert.match(surroundings, /'GdN bd Albert II bus shelter \(abri De Lijn\)'/);
   assert.match(surroundings, /'GdN bd Albert II shelter bench'/);
   assert.match(surroundings, /'GdN bd Albert II shelter timetable \(horaires\)'/);
+});
+
+testCase('rounds 776-788: De Lijn bay tactile strips, coach bay signs + ground numbers, taxi roof sign, pavement arrows, bus pictograms, stop line, Solstice uplights + bolts, bench supports/joints, Charbonniers + Palais lamps', () => {
+  assert.match(surroundings, /ts\.name = 'GdN De Lijn bay tactile strips'/);
+  assert.match(surroundings, /cs\.name = 'GdN coach bay number signs \(quais autocars 1-3\)'/);
+  assert.match(surroundings, /gn\.name = 'GdN coach bay ground numbers'/);
+  assert.match(surroundings, /'GdN taxi roof sign \(TAXI\)'/);
+  assert.match(surroundings, /ar\.name = 'GdN forecourt pavement arrows \(fleches au sol\)'/);
+  assert.match(surroundings, /bp\.name = 'GdN bus lane pictograms \(bus au sol\)'/);
+  assert.match(surroundings, /ligne d'arret\) bd Albert II service entry/);
+  assert.match(surroundings, /up\.name = 'GdN Au Solstice uplight spots'/);
+  assert.match(surroundings, /pb\.name = 'GdN Au Solstice plaque bolts'/);
+  assert.match(surroundings, /bs\.name = 'GdN bench supports \(pieds de banc\)'/);
+  assert.match(surroundings, /sj\.name = 'GdN bench slat joints'/);
+  assert.match(surroundings, /lp\.name = 'GdN rue des Charbonniers lamp posts'/);
+  assert.match(surroundings, /'GdN rue des Palais lamp post'/);
+});
+
+testCase('rounds 789-800: Palais kerb ramp, planter drainage + soil, premetro tunnel exit portal + glow + wings, overbridge lamps, Villo! strip + map, left-luggage door + sign — 800-round milestone', () => {
+  assert.match(surroundings, /'GdN rue des Palais kerb ramp'/);
+  assert.match(surroundings, /dh\.name = 'GdN planter drainage holes \(evacuations\)'/);
+  assert.match(surroundings, /so\.name = 'GdN planter soil \(terreau\)'/);
+  assert.match(surroundings, /'GdN premetro tunnel exit portal \(sortie tunnel vers rue du Progres\)'/);
+  assert.match(surroundings, /'GdN tunnel exit interior glow strip'/);
+  assert.match(surroundings, /'GdN tunnel exit wing west'/);
+  assert.match(surroundings, /lp\.name = 'GdN overbridge lamp posts'/);
+  assert.match(surroundings, /lh\.name = 'GdN overbridge lamp heads'/);
+  assert.match(surroundings, /'GdN Villo! 58 lighting strip'/);
+  assert.match(surroundings, /'GdN Villo! 58 map screen'/);
+  assert.match(surroundings, /'GdN left-luggage door \(consigne bagages\)'/);
+  assert.match(surroundings, /'GdN left-luggage sign \(consigne bagages\)'/);
 });
