@@ -8637,6 +8637,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.2, 3.6, 1.2, cx, 1.8, cz, materials.paleStone, 'Park railing corner pier');
       }
     }
+
+    // Colonnade blocks flank the east and west sides of the Place Royale square.
+    for (const side of [-1, 1]) {
+      box(g, 6, 9, 60, side * 36, 4.5, 500, materials.warmStone, 'Place Royale side colonnade');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

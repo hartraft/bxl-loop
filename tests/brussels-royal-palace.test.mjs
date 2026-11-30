@@ -2332,3 +2332,7 @@ testCase('taller corner piers strengthen the park railing corners', () => {
 testCase('front rails finish the wing balcony flower boxes', () => {
   assert.match(palace, /'Wing flower box front rail'/);
 });
+
+testCase('colonnade blocks flank the sides of the Place Royale', () => {
+  assert.match(palace, /'Place Royale side colonnade'/);
+});
