@@ -11357,6 +11357,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.5, 8.5, 0.4, side * 2.6, 4.25, 402.85, materials.warmStone, 'Palace of the Nation main door surround');
     }
     box(g, 5.7, 0.4, 0.4, 0, 8.7, 402.85, materials.warmStone, 'Palace of the Nation main door surround');
+
+    // Hoods cap the first-floor windows of the Academy Palace.
+    for (let i = 0; i < 7; i++) {
+      box(g, 2.6, 0.18, 0.35, -168 - 24 + i * 8, 14.4, 20.9, materials.warmStone, 'Academy Palace window hood');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
