@@ -12604,6 +12604,165 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 751-800: corner pavilion dressings: windows, quoins, attic oculi, doors (4 pavilions)
+    // A001/31241 (pavillons d angle, deuxieme etage subdivise); en.wikipedia Bourse Palace
+    {
+      const arr31_751 = [
+        // Round 751: pavilion (42, -31) quoin 3/4 at y=14
+        [52.8, 14, -40.8],
+        // Round 752: pavilion (42, -31) quoin 4/4 at y=17
+        [52.8, 17, -40.8],
+        // Round 753: pavilion (42, 31) quoin 1/4 at y=8
+        [52.8, 8, 40.8],
+        // Round 754: pavilion (42, 31) quoin 2/4 at y=11
+        [52.8, 11, 40.8],
+        // Round 755: pavilion (42, 31) quoin 3/4 at y=14
+        [52.8, 14, 40.8],
+        // Round 756: pavilion (42, 31) quoin 4/4 at y=17
+        [52.8, 17, 40.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.9, 0.45), materials.warmStone, arr31_751.length);
+        const dummy = new THREE.Object3D();
+        arr31_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr31_751.length;
+        im.name = 'Bourse corner pavilion quoin blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr32_751 = [
+        // Round 757: attic oculus in pavilion (-42, -31) pediment
+        [-42, 26.6, -40.8, 1.571, 0, 0],
+        // Round 758: attic oculus in pavilion (-42, 31) pediment
+        [-42, 26.6, 40.8, 1.571, 0, 0],
+        // Round 759: attic oculus in pavilion (42, -31) pediment
+        [42, 26.6, -40.8, 1.571, 0, 0],
+        // Round 760: attic oculus in pavilion (42, 31) pediment
+        [42, 26.6, 40.8, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.55, 0.2, 14), materials.dark, arr32_751.length);
+        const dummy = new THREE.Object3D();
+        arr32_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr32_751.length;
+        im.name = 'Bourse corner pavilion attic oculi (oeil-de-boeuf)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr33_751 = [
+        // Round 761: ground-floor door of pavilion (-42, -31)
+        [-42, 2.2, -41.15],
+        // Round 762: ground-floor door of pavilion (-42, 31)
+        [-42, 2.2, 41.15],
+        // Round 763: ground-floor door of pavilion (42, -31)
+        [42, 2.2, -41.15],
+        // Round 764: ground-floor door of pavilion (42, 31)
+        [42, 2.2, 41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 4, 0.4), materials.dark, arr33_751.length);
+        const dummy = new THREE.Object3D();
+        arr33_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr33_751.length;
+        im.name = 'Bourse corner pavilion doors';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr34_751 = [
+        // Round 765: nosing strip on stair tread 1/24 (z=34.60)
+        [0, 4.91, 34.32],
+        // Round 766: nosing strip on stair tread 2/24 (z=34.89)
+        [0, 4.71, 34.61],
+        // Round 767: nosing strip on stair tread 3/24 (z=35.18)
+        [0, 4.51, 34.9],
+        // Round 768: nosing strip on stair tread 4/24 (z=35.47)
+        [0, 4.31, 35.19],
+        // Round 769: nosing strip on stair tread 5/24 (z=35.76)
+        [0, 4.11, 35.48],
+        // Round 770: nosing strip on stair tread 6/24 (z=36.05)
+        [0, 3.91, 35.77],
+        // Round 771: nosing strip on stair tread 7/24 (z=36.34)
+        [0, 3.71, 36.06],
+        // Round 772: nosing strip on stair tread 8/24 (z=36.63)
+        [0, 3.51, 36.35],
+        // Round 773: nosing strip on stair tread 9/24 (z=36.92)
+        [0, 3.31, 36.64],
+        // Round 774: nosing strip on stair tread 10/24 (z=37.21)
+        [0, 3.11, 36.93],
+        // Round 775: nosing strip on stair tread 11/24 (z=37.50)
+        [0, 2.91, 37.22],
+        // Round 776: nosing strip on stair tread 12/24 (z=37.79)
+        [0, 2.71, 37.51],
+        // Round 777: nosing strip on stair tread 13/24 (z=38.08)
+        [0, 2.51, 37.8],
+        // Round 778: nosing strip on stair tread 14/24 (z=38.37)
+        [0, 2.31, 38.09],
+        // Round 779: nosing strip on stair tread 15/24 (z=38.66)
+        [0, 2.11, 38.38],
+        // Round 780: nosing strip on stair tread 16/24 (z=38.95)
+        [0, 1.91, 38.67],
+        // Round 781: nosing strip on stair tread 17/24 (z=39.24)
+        [0, 1.71, 38.96],
+        // Round 782: nosing strip on stair tread 18/24 (z=39.53)
+        [0, 1.51, 39.25],
+        // Round 783: nosing strip on stair tread 19/24 (z=39.82)
+        [0, 1.31, 39.54],
+        // Round 784: nosing strip on stair tread 20/24 (z=40.11)
+        [0, 1.11, 39.83],
+        // Round 785: nosing strip on stair tread 21/24 (z=40.40)
+        [0, 0.91, 40.12],
+        // Round 786: nosing strip on stair tread 22/24 (z=40.69)
+        [0, 0.71, 40.41],
+        // Round 787: nosing strip on stair tread 23/24 (z=40.98)
+        [0, 0.51, 40.7],
+        // Round 788: nosing strip on stair tread 24/24 (z=41.27)
+        [0, 0.31, 40.99],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 0.06, 0.18), materials.paleStone, arr34_751.length);
+        const dummy = new THREE.Object3D();
+        arr34_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr34_751.length;
+        im.name = 'Bourse stair tread nosing strips (bandes de rive)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr35_751 = [
+        // Round 789: parapet baluster 1/9 on the west stair parapet
+        [-14.2, 0.5, 41],
+        // Round 790: parapet baluster 2/9 on the west stair parapet
+        [-14.2, 1, 40.15],
+        // Round 791: parapet baluster 3/9 on the west stair parapet
+        [-14.2, 1.5, 39.3],
+        // Round 792: parapet baluster 4/9 on the west stair parapet
+        [-14.2, 2, 38.45],
+        // Round 793: parapet baluster 5/9 on the west stair parapet
+        [-14.2, 2.5, 37.6],
+        // Round 794: parapet baluster 6/9 on the west stair parapet
+        [-14.2, 3, 36.75],
+        // Round 795: parapet baluster 7/9 on the west stair parapet
+        [-14.2, 3.5, 35.9],
+        // Round 796: parapet baluster 8/9 on the west stair parapet
+        [-14.2, 4, 35.05],
+        // Round 797: parapet baluster 9/9 on the west stair parapet
+        [-14.2, 4.5, 34.2],
+        // Round 798: parapet baluster 1/9 on the east stair parapet
+        [14.2, 0.5, 41],
+        // Round 799: parapet baluster 2/9 on the east stair parapet
+        [14.2, 1, 40.15],
+        // Round 800: parapet baluster 3/9 on the east stair parapet
+        [14.2, 1.5, 39.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 0.8, 8), materials.warmStone, arr35_751.length);
+        const dummy = new THREE.Object3D();
+        arr35_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr35_751.length;
+        im.name = 'Bourse stair parapet balusters (balustres)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

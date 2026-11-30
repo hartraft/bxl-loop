@@ -1011,4 +1011,13 @@ testCase('rounds 701-750: front facade quoin chain blocks up both front corners 
   assert.ok(source.includes("Bourse corner pavilion quoin blocks"), 'missing mesh name: Bourse corner pavilion quoin blocks');
 });
 
+testCase('rounds 751-800: corner pavilion dressings: windows, quoins, attic oculi, doors (4 pavilions)', () => {
+  for (let r = 751; r <= 800; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse corner pavilion quoin blocks"), 'missing mesh name: Bourse corner pavilion quoin blocks');
+  assert.ok(source.includes("Bourse corner pavilion attic oculi (oeil-de-boeuf)"), 'missing mesh name: Bourse corner pavilion attic oculi (oeil-de-boeuf)');
+  assert.ok(source.includes("Bourse corner pavilion doors"), 'missing mesh name: Bourse corner pavilion doors');
+  assert.ok(source.includes("Bourse stair tread nosing strips (bandes de rive)"), 'missing mesh name: Bourse stair tread nosing strips (bandes de rive)');
+  assert.ok(source.includes("Bourse stair parapet balusters (balustres)"), 'missing mesh name: Bourse stair parapet balusters (balustres)');
+});
+
 // __MORE_BOURSE_TESTS__
