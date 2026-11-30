@@ -9189,6 +9189,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A mullion divides the Place Royale facade door fanlight.
     box(g, 0.05, 1.6, 0.05, 0, 8.1, 496.08, materials.bronze, 'Place Royale fanlight mullion');
+
+    // Iron guard rails protect the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.4, 0.05, 0.05, -27 + i * 6.75, 4.3, 496.1, materials.bronze, 'Place Royale window guard');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

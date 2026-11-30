@@ -2783,3 +2783,7 @@ testCase('kerbs edge both sides of the south avant-corps door step', () => {
 testCase('a mullion divides the Place Royale facade door fanlight', () => {
   assert.match(palace, /'Place Royale fanlight mullion'/);
 });
+
+testCase('iron guard rails protect the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window guard'/);
+});
