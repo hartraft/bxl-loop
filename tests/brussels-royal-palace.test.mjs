@@ -4040,3 +4040,7 @@ testCase('Place du Trône fence base cap', () => {
 testCase('Park gate leaf hinges', () => {
   assert.match(palace, /'Park gate leaf hinge'/);
 });
+
+testCase('Rue Royale lamp brackets', () => {
+  assert.match(palace, /'Rue Royale lamp bracket'/);
+});

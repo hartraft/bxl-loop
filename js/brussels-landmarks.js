@@ -10880,6 +10880,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.3, 0.5, 0.1, gx + (gx > 0 ? -2.6 : 2.6), 1.0, gz, materials.dark, 'Park gate leaf hinge');
       }
     }
+
+    // Brackets carry the globes of the Rue Royale lamp standards.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        box(g, 0.5, 0.08, 0.08, side * 3.5, 5.0, 430 + i * 20, materials.dark, 'Rue Royale lamp bracket');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
