@@ -7514,6 +7514,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cgW.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
       }
     }
+
+    // Glazed openings light the drum of the dome lantern above the crown balustrade.
+    for (let lw = 0; lw < 8; lw++) {
+      const la = lw * Math.PI / 4;
+      box(g, 0.5, 0.8, 0.06, Math.cos(la) * 1.45, 39.3, -1 + Math.sin(la) * 1.45, glass, 'Dome lantern window');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

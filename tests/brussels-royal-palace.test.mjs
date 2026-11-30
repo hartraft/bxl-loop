@@ -3141,3 +3141,7 @@ testCase('glazed windows light the rear range rear wall', () => {
 testCase('the curved galleries are glazed between their columns', () => {
   assert.match(palace, /'Curved gallery glazed opening'/);
 });
+
+testCase('glazed openings light the dome lantern drum', () => {
+  assert.match(palace, /'Dome lantern window'/);
+});
