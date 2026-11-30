@@ -1559,3 +1559,9 @@ test('rounds 1001-1020: guild-house set I \u2014 window reveal inner lines, pier
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1021-1040: Town Hall batch H \u2014 lancet glass glints, buttress cap crosses, string-course end beads, knight shield bosses, wing cornice top beads, tower string side blocks, portal tread lines, louver side posts, lantern parapet balls, spire crochet balls, dragon claw tips, sword guard, merlon top lines, pier foot chamfers, hood side returns, balcony bottom rails, niche shelves, shaft window flank beads, plinth end blocks, parapet corner crests', () => {
+  for (const s of ['Lancet glass diagonal gold glints', 'Buttress cap gold crosses', 'Arcade string course end gold beads', 'Knight statue gold shield bosses', 'Wing cornice top gold beads', 'Tower string course side gold blocks', 'Portal step gold tread lines', 'Belfry louver gold side posts', 'Lantern parapet mid gold balls', 'Spire rib crochet gold balls', 'Dragon claw gold tips', 'Saint Michael sword gold guard', 'Merlon top gold lines', 'Arcade pier foot gold chamfers', 'Lancet hood gold side returns', 'Stone balcony bottom gold rails', 'Facade niche gold shelf plates', 'Tower shaft window flank gold beads', 'Wing plinth end gold blocks', 'Parapet corner gold crest balls']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
