@@ -1685,3 +1685,9 @@ test('rounds 1421-1440: Town Hall batch M \u2014 lancet bottom glints, buttress 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1441-1460: Broodhuis batch M \u2014 pier top beads, gallery arch top pins, upper window mid beads, niche inner pins, cornice top bead row, dormer rim beads, roof mid beads, shaft window top beads, octagon inner beads, dome apex beads, clock center cross, portal arch curve beads, gable top side beads, parapet top bead row, side door bottom bead, baluster foot beads, plinth face mid beads, upper band base beads, spear mid beads, oculus center bead', () => {
+  for (const s of ['arcade pier top gold beads', 'gallery arch top gold pins', 'upper window mid gold beads', 'niche inner gold pins', 'cornice top gold bead row', 'dormer rim gold beads', 'roof mid gold beads', 'shaft window top gold beads', 'octagon inner gold beads', 'dome apex gold beads', 'clock center gold cross', 'portal arch curve gold beads', 'gable top side gold beads', 'parapet top gold bead row', 'side door bottom gold bead', 'baluster foot gold beads', 'plinth face mid gold beads', 'upper band base gold beads', 'bearer spear mid gold beads', 'oculus center gold bead']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
