@@ -3119,3 +3119,8 @@ testCase('wrought-iron leaves close the park axis gates', () => {
   assert.match(palace, /'Park axis gate leaf'/);
   assert.match(palace, /'Park axis gate leaf top rail'/);
 });
+
+testCase('a stone bench furnishes the Academy Palace garden', () => {
+  assert.match(palace, /'Academy garden bench seat'/);
+  assert.match(palace, /'Academy garden bench back'/);
+});

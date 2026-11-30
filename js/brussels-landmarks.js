@@ -9682,6 +9682,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 5.4, 0.14, 0.16, gx, 2.95, gz, materials.dark, 'Park axis gate leaf top rail');
       }
     }
+
+    // A stone bench stands in the Academy Palace garden, facing the palace front.
+    box(g, 2.6, 0.14, 0.8, -168, 0.55, 64, materials.warmStone, 'Academy garden bench seat');
+    box(g, 2.6, 0.7, 0.14, -168, 0.95, 63.55, materials.warmStone, 'Academy garden bench back');
+    box(g, 0.3, 0.5, 0.7, -169, 0.25, 64, materials.warmStone, 'Academy garden bench leg');
+    box(g, 0.3, 0.5, 0.7, -167, 0.25, 64, materials.warmStone, 'Academy garden bench leg');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
