@@ -3072,3 +3072,7 @@ testCase('cap strips finish the park railing plinths', () => {
 testCase('thin caps finish the first string courses of both wings', () => {
   assert.match(palace, /'Wing first string course cap'/);
 });
+
+testCase('thin caps finish the second string courses of both wings', () => {
+  assert.match(palace, /'Wing second string course cap'/);
+});
