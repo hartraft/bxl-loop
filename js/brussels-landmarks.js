@@ -7632,6 +7632,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       mesh(g, new THREE.SphereGeometry(0.18, 8, 6), bronze, side * 8.9, 1.7, centralFace + 0.6, 'Perron side rail scroll');
     }
+
+    // Modillions ring the underside of the dome base cornice.
+    for (let md = 0; md < 24; md++) {
+      const ma = md * Math.PI / 12;
+      box(g, 0.4, 0.4, 0.4, Math.cos(ma) * 9.3, 29.2, -1 + Math.sin(ma) * 9.3, moulding, 'Dome base cornice modillion');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
