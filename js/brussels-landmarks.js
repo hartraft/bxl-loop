@@ -3165,6 +3165,157 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < mc5; i++) { gd19.position.set(-width / 2 + 0.5 + i * (width - 1.0) / (mc5 - 1), height - 0.68, 0.16); gd19.updateMatrix(); mt4.setMatrixAt(i, gd19.matrix); }
       mt4.count = mc5; mt4.name = name + ' modillion top gold dots'; root.add(mt4);
     }
+    const gd20 = new THREE.Object3D();
+    // R1241: gilded beads top each window reveal frame, as on the real surrounds.
+    {
+      const wt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd20.position.set(wx, wy + 0.86, 0.1); gd20.updateMatrix(); wt.setMatrixAt(n++, gd20.matrix); }
+      }
+      wt.count = n; wt.name = name + ' window reveal top gold beads'; root.add(wt);
+    }
+    // R1242: gilded rings neck every arcade pier, as on the real piers.
+    {
+      const segHalf = (width - 2.8) / bays / 2 - 0.1;
+      const pn = new THREE.InstancedMesh(new THREE.TorusGeometry(0.19, 0.025, 6, 10).rotateX(Math.PI / 2), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd20.position.set(wx + side * segHalf, 3.32, 0.44); gd20.updateMatrix(); pn.setMatrixAt(n++, gd20.matrix); }
+      }
+      pn.count = n; pn.name = name + ' arcade pier neck gold rings'; root.add(pn);
+    }
+    // R1243: a gilded line runs above each shopfront kick rail, as on the real shopfronts.
+    {
+      const kr2 = new THREE.InstancedMesh(new THREE.BoxGeometry((width - 2.8) / bays - 0.2, 0.04, 0.05), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd20.position.set(wx, 0.42, 0.47); gd20.updateMatrix(); kr2.setMatrixAt(bay, gd20.matrix); }
+      kr2.count = bays; kr2.name = name + ' shopfront kick top gold lines'; root.add(kr2);
+    }
+    // R1244: gilded dots stud the door frame corners, as on the real door frames.
+    {
+      const dc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sy of [0.3, 3.0]) { gd20.position.set(sx * 0.68, sy, 0.55); gd20.updateMatrix(); dc3.setMatrixAt(n++, gd20.matrix); }
+      dc3.count = n; dc3.name = name + ' door frame corner gold dots'; root.add(dc3);
+    }
+    // R1245: gilded beads line the cornice underside edge, as on the real cornice.
+    {
+      const mc6 = Math.max(4, Math.round(width / 1.2));
+      const ub3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, mc6);
+      for (let i = 0; i < mc6; i++) { gd20.position.set(-width / 2 + 0.5 + i * (width - 1.0) / (mc6 - 1), height - 1.02, 0.3); gd20.updateMatrix(); ub3.setMatrixAt(i, gd20.matrix); }
+      ub3.count = mc6; ub3.name = name + ' cornice underside edge gold beads'; root.add(ub3);
+    }
+    // R1246: gilded pins mark the mid of each quoin row, as on the real quoins.
+    {
+      const qr4 = Math.max(3, Math.floor((height - 2.2) / 0.85));
+      const qm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, qr4 * 2);
+      let n = 0;
+      for (let r = 0; r < qr4; r++) {
+        for (const side of [-1, 1]) { gd20.position.set(side * (width / 2 - 0.17), 1.3 + r * 0.85 + 0.78, 0.24); gd20.updateMatrix(); qm.setMatrixAt(n++, gd20.matrix); }
+      }
+      qm.count = n; qm.name = name + ' quoin row top gold pins'; root.add(qm);
+    }
+    // R1247: a gilded line sills the gable base panel, as on the real gable fronts.
+    box(root, Math.max(1.5, width - 3.4), 0.04, 0.05, 0, height + 0.28, 0.2, materials.gold, name + ' gable base sill gold line');
+    // R1248: gilded pins run along the roof cap ridge, as on the real roof cap.
+    {
+      const rp4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { gd20.position.set(-width / 2 + 2 + i * (width - 4) / 5, height + 0.42, -depth / 2); gd20.updateMatrix(); rp4.setMatrixAt(i, gd20.matrix); }
+      rp4.count = 6; rp4.name = name + ' roof cap ridge gold pins'; root.add(rp4);
+    }
+    // R1249: gilded beads weight each awning front rod mid, as on the real rigging.
+    {
+      const rm2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd20.position.set(wx, 2.9, 1.5); gd20.updateMatrix(); rm2.setMatrixAt(bay, gd20.matrix); }
+      rm2.count = bays; rm2.name = name + ' awning front rod mid gold beads'; root.add(rm2);
+    }
+    // R1250: gilded pins hinge each shutter mid-side, as on the real shutters.
+    {
+      const sm3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd20.position.set(wx + side * 0.78, wy - 0.2, 0.15); gd20.updateMatrix(); sm3.setMatrixAt(n++, gd20.matrix); }
+        }
+      }
+      sm3.count = n; sm3.name = name + ' shutter mid side hinge gold pins'; root.add(sm3);
+    }
+    // R1251: a gilded ring frames the fanlight outer rim, as on the real fanlights.
+    {
+      const fo = new THREE.InstancedMesh(new THREE.TorusGeometry(0.58, 0.025, 6, 20), materials.gold, 1);
+      gd20.position.set(0, 3.02, 0.53); gd20.updateMatrix(); fo.setMatrixAt(0, gd20.matrix);
+      fo.count = 1; fo.name = name + ' fanlight outer rim gold ring'; root.add(fo);
+    }
+    // R1252: gilded beads top each string course side, as on the real bands.
+    {
+      const ss = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, Math.max(1, floors - 1) * 2);
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (const side of [-1, 1]) { gd20.position.set(side * (width / 2 - 0.7), wy - 1.24, 0.28); gd20.updateMatrix(); ss.setMatrixAt(n++, gd20.matrix); }
+      }
+      ss.count = n; ss.name = name + ' string course side top gold beads'; root.add(ss);
+    }
+    // R1253: gilded dots top each attic hood side, as on the real hood moulds.
+    {
+      const hs3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd20.position.set((i === 0 ? -1 : 1) * 0.55, height + 1.76, 0.26); gd20.updateMatrix(); hs3.setMatrixAt(i, gd20.matrix); }
+      hs3.count = 2; hs3.name = name + ' attic hood top side gold dots'; root.add(hs3);
+    }
+    // R1254: gilded beads run along the plinth face mid, as on the real plinths.
+    {
+      const pm3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 11);
+      for (let i = 0; i < 11; i++) { gd20.position.set(-width / 2 + 1 + i * (width - 2) / 10, 0.4, 0.33); gd20.updateMatrix(); pm3.setMatrixAt(i, gd20.matrix); }
+      pm3.count = 11; pm3.name = name + ' plinth face mid gold beads'; root.add(pm3);
+    }
+    // R1255: gilded collars tie each downpipe low, as on the real rainwater goods.
+    {
+      const lc3 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.07, 0.025, 6, 10).rotateX(Math.PI / 2), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd20.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), 0.9, 0.28); gd20.updateMatrix(); lc3.setMatrixAt(i, gd20.matrix); }
+      lc3.count = 2; lc3.name = name + ' downpipe low gold collars'; root.add(lc3);
+    }
+    // R1256: gilded bands ring each chimney mid, as on the real chimneys.
+    {
+      const cm2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.22, 0.03, 6, 10).rotateX(Math.PI / 2), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const side = i < 2 ? -1 : 1; gd20.position.set(side * (width / 2 - 1.6) + (i % 2 ? 0.12 : -0.12), height + 1.95, -depth / 2 + 1.6); gd20.updateMatrix(); cm2.setMatrixAt(i, gd20.matrix); }
+      cm2.count = 4; cm2.name = name + ' chimney mid gold bands'; root.add(cm2);
+    }
+    // R1257: gilded glints mark each window pane lower half, as on the real glazing.
+    {
+      const lg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.6, 0.02), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd20.position.set(wx + 0.1, wy - 0.5, 0.17); gd20.updateMatrix(); lg.setMatrixAt(n++, gd20.matrix); }
+      }
+      lg.count = n; lg.name = name + ' window pane lower gold glints'; root.add(lg);
+    }
+    // R1258: gilded beads flank each arcade keystone top, as on the real arcade arches.
+    {
+      const kt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd20.position.set(wx + side * 0.14, 3.64, 0.46); gd20.updateMatrix(); kt.setMatrixAt(n++, gd20.matrix); }
+      }
+      kt.count = n; kt.name = name + ' arcade keystone flank gold beads'; root.add(kt);
+    }
+    // R1259: a gilded plate backs the door ring pull, as on the real doors.
+    {
+      const bp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.16, 0.03), materials.gold, 1);
+      gd20.position.set(0.3, 1.7, 0.58); gd20.updateMatrix(); bp2.setMatrixAt(0, gd20.matrix);
+      bp2.count = 1; bp2.name = name + ' ring pull backing gold plate'; root.add(bp2);
+    }
+    // R1260: gilded pins finish the cornice top mid, as on the real cornice crown.
+    {
+      const cm3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { gd20.position.set((i - 1) * width / 4, height + 0.06, 0.1); gd20.updateMatrix(); cm3.setMatrixAt(i, gd20.matrix); }
+      cm3.count = 3; cm3.name = name + ' cornice top mid gold pins'; root.add(cm3);
+    }
     return root;
   }
 
