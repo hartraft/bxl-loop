@@ -3628,3 +3628,7 @@ testCase('BELvue north door fanlight', () => {
 testCase('Royal Stables rear windows', () => {
   assert.match(palace, /'Royal Stables rear window'/);
 });
+
+testCase('Royal Stables west windows', () => {
+  assert.match(palace, /'Royal Stables west window'/);
+});

@@ -10384,6 +10384,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.4, 4, 0.2, -70 - 18 + i * 9, 5, -118.05, materials.glass, 'Royal Stables rear window');
     }
+
+    // Windows pierce the west range of the Royal Stables courtyard.
+    for (let i = 0; i < 4; i++) {
+      box(g, 0.2, 4, 2.4, -100.05, 5, -85 - 18 + i * 12, materials.glass, 'Royal Stables west window');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
