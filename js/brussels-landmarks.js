@@ -128,12 +128,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const byMaterial = new Map();
     const removable = [];
     root.traverse((object) => {
-      if (!object.isMesh || object.isInstancedMesh || !object.geometry) return;
+      if (!object.isMesh || !object.geometry) return;
       if (Array.isArray(object.material)) return;
       if (object.userData.keepUnmerged) return;
       if (Object.prototype.hasOwnProperty.call(object, 'onBeforeRender')) return;
       if (Object.prototype.hasOwnProperty.call(object, 'onAfterRender')) return;
       if (!object.visible) return;
+      if (object.isInstancedMesh) return; // already one draw call each
       let entry = byMaterial.get(object.material.uuid);
       if (!entry) {
         entry = { material: object.material, geos: [], names: [] };

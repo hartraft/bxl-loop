@@ -15,7 +15,10 @@ import { register } from 'node:module';
 
 register('./three-loader.mjs', import.meta.url);
 
-export const SUBMIT_MS = 0.008; // CPU submit cost per draw call (view or shadow pass)
+// CPU submit cost per draw call (view or shadow pass). Real WebGPU/GL submit is ~2-5 us on mid
+// hardware; 5 us keeps a safety margin for state validation while still modelling the pre-fix
+// palace (6k view + 12k shadow draws) at single-digit FPS.
+export const SUBMIT_MS = 0.005;
 export const CASCADES = 2;       // sun shadow cascades in js/lighting.js
 export const FPS_TARGET = 60;
 
