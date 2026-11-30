@@ -7979,6 +7979,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.5, 0.25, 12.5, x, 26.1, -1, roof, 'Terminal pavilion roof ridge');
       box(g, 12.5, 0.25, 0.5, x, 26.1, -1, roof, 'Terminal pavilion roof ridge');
     }
+
+    // Gilded leaves close the three garden gates on the parterre axes.
+    for (const gx of [0, -26, 26]) {
+      box(g, 3, 1.6, 0.08, gx, 0.9, 14, gilded, 'Garden gate leaf');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

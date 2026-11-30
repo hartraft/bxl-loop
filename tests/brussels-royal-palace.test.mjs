@@ -3884,3 +3884,7 @@ testCase('Dome crown balustrade base cap', () => {
 testCase('Terminal pavilion roof ridges', () => {
   assert.match(palace, /'Terminal pavilion roof ridge'/);
 });
+
+testCase('Garden gate leaves', () => {
+  assert.match(palace, /'Garden gate leaf'/);
+});
