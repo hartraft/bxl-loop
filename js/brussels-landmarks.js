@@ -7140,6 +7140,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the bottom rail of the gilded garden railing.
     box(g, 68, 0.04, 0.07, 0, 0.77, 14, gilded, 'Garden railing bottom cap');
+
+    // A slate cap roofs the dome lantern.
+    mesh(g, new THREE.ConeGeometry(1.3, 0.8, 10), roof, 0, 39.9, -1, 'Dome lantern cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

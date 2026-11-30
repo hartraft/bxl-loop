@@ -2533,3 +2533,7 @@ testCase('a cap strip finishes the bottom rail of the garden railing', () => {
 testCase('arms carry the globes on the Rue Royale lamp standards', () => {
   assert.match(palace, /'Rue Royale lamp arm'/);
 });
+
+testCase('a slate cap roofs the dome lantern', () => {
+  assert.match(palace, /'Dome lantern cap'/);
+});
