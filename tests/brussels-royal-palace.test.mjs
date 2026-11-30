@@ -4257,3 +4257,7 @@ testCase('Godfrey horse bridle', () => {
 testCase('Boulevard du Régent kerbs', () => {
   assert.match(palace, /'Boulevard du Régent kerb'/);
 });
+
+testCase('Portico rear wall', () => {
+  assert.match(palace, /'Portico rear wall'/);
+});

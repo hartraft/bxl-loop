@@ -8170,6 +8170,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.1, 0.18, 0.4, x + dx, 24.6, 3.6, moulding, 'Pavilion dormer lintel');
       }
     }
+
+    // The rear wall of the portico closes the colonnade behind the arches.
+    box(g, 26, 15, 0.8, 0, 7.5, centralFace - 4.5, stone, 'Portico rear wall');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
