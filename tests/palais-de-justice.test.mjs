@@ -147,6 +147,8 @@ test('series 2 round 1: TEMPORE lanterns line the parvis edges (Brussels Art Dec
   assert.ok(palace.includes("'Rue aux Laines roadway (4.80 m below the place)'"), 'Laines street at its real lower level');
   assert.ok(palace.includes("'Lower ground floor opening onto rue de Wynants'"), 'second-basement openings onto rue de Wynants');
   assert.ok(palace.includes("'Tunnel Stéphanie portal arch (east of the place)'"), 'tunnel Stéphanie portal on the east edge');
+  assert.ok(palace.includes("'Podium corner quoins (rusticated)'"), 'rusticated quoins on the podium corners');
+  assert.ok(palace.includes("'Porch door arched transom (cyclopean voussoirs)'"), 'arched transom over the bronze porch door');
 });
 
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {

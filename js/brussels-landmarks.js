@@ -15429,6 +15429,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 178, 2.2, 169, 0, 2.2, 0, light, 'Courthouse podium coping');
     // Dark bluestone soubassement band wrapping the terrace edge and the range plinths.
     box(g, 186.6, 2.4, 177.6, 0, 2.0, 0, bluestone, 'Palais de Justice bluestone soubassement band');
+    // Rusticated quoins at the four podium corners.
+    for (const cx of [-92.4, 92.4]) for (const cz of [-87.4, 87.4]) {
+      for (let i = 0; i < 4; i++) {
+        box(g, 2.2, 1.05, 2.2, cx, 0.55 + i * 1.05, cz, weathered, 'Podium corner quoins (rusticated)');
+      }
+    }
     box(g, 160, 4.5, 17.8, 0, 5.2, -66.5, bluestone, 'Range bluestone plinth');
     // The north plinth is split around the porch opening so the doorway and inner colonnade
     // are not buried.
@@ -15558,6 +15564,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Joseph Poelaert (Cuypers, 1887) to the left of the entrance.
     box(g, 10, 14, 0.8, 0, 13.5, 74.6, bronze, 'Bronze entrance door (Houtstont after Van Mansfeld)');
     box(g, 11, 1.2, 1.6, 0, 7.1, 74.4, weathered, 'Bronze door threshold');
+    // Arched transom over the bronze door (cyclopean voussoir ring in the porch wall).
+    const tr = new THREE.Shape();
+    tr.moveTo(-6, 0); tr.lineTo(-6, 20.5); tr.absarc(0, 20.5, 6, Math.PI, 0, true); tr.lineTo(6, 0); tr.closePath();
+    const trHole = new THREE.Path();
+    trHole.moveTo(-6, 0); trHole.lineTo(-6, 20.5); trHole.absarc(0, 20.5, 5, Math.PI, 0, true); trHole.lineTo(6, 0); trHole.closePath();
+    tr.holes.push(trHole);
+    mesh(g, new THREE.ExtrudeGeometry(tr, { depth: 0.5, bevelEnabled: false }), light, 0, 6.4, 74.9, 'Porch door arched transom (cyclopean voussoirs)');
     for (const side of [-1, 1]) {
       cylinder(g, 0.5, 0.6, 13.5, side * 6, 13.25, 72, light, 16);
       cylinder(g, 0.85, 0.85, 0.5, side * 6, 20.2, 72, light, 16);
