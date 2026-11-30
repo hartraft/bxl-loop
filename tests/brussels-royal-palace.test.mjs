@@ -2787,3 +2787,7 @@ testCase('a mullion divides the Place Royale facade door fanlight', () => {
 testCase('iron guard rails protect the Place Royale facade windows', () => {
   assert.match(palace, /'Place Royale window guard'/);
 });
+
+testCase('a bed moulding sits under the south avant-corps pediment', () => {
+  assert.match(palace, /'South pediment bed moulding'/);
+});

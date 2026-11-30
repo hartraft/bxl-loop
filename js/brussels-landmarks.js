@@ -7253,6 +7253,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.25, 0.25, 1.0, side * 2.8, 0.12, -64.2, ashlar, 'South door step kerb');
     }
+
+    // A bed moulding sits under the south avant-corps pediment.
+    box(g, 17, 0.2, 0.3, 0, 20.8, -63.6, moulding, 'South pediment bed moulding');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
