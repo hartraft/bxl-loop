@@ -2827,3 +2827,7 @@ testCase('a bronze threshold plate spans the south avant-corps door', () => {
 testCase('stone sills close the feet of the Place Royale arcade openings', () => {
   assert.match(palace, /'Place Royale arcade sill'/);
 });
+
+testCase('a bed moulding runs under the south avant-corps cornice', () => {
+  assert.match(palace, /'South cornice bed moulding'/);
+});

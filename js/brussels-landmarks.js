@@ -7265,6 +7265,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bronze threshold plate spans the south avant-corps axial door.
     box(g, 4.4, 0.08, 0.5, 0, 0.12, -63.65, bronze, 'South door threshold plate');
+
+    // A bed moulding runs between the south avant-corps wall and its cornice.
+    box(g, 27.5, 0.15, 8.2, 0, 19.85, -60, moulding, 'South cornice bed moulding');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
