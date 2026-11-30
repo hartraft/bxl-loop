@@ -4088,3 +4088,7 @@ testCase('Curved gallery roof ridges', () => {
 testCase('Perron step bullnoses', () => {
   assert.match(palace, /'Perron step bullnose'/);
 });
+
+testCase('Garden railing end balls', () => {
+  assert.match(palace, /'Garden railing end ball'/);
+});

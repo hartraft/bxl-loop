@@ -8101,6 +8101,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let s = 0; s < 4; s++) {
       box(g, 16, 0.1, 0.15, 0, 0.35 + s * 0.32, centralFace + 0.28 + s * 0.62, moulding, 'Perron step bullnose');
     }
+
+    // Gilded balls crown the end posts of the garden railing.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.SphereGeometry(0.22, 10, 8), gilded, side * 34, 1.62, 14, 'Garden railing end ball');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
