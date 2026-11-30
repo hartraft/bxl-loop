@@ -123,5 +123,60 @@ testCase('round 9: hemicycle rear wall (closed 1905) + 36 Delville mosaic panels
   assert.match(cinquantenaire, /const mosaicArtists = \['Jean Delville', 'Constant Montald', 'Emile Fabry', 'Albert Ciamberlani', 'Omer Dierickx', 'Emile Vloors'\];/);
   assert.match(cinquantenaire, /new THREE\.InstancedMesh\(panelGeo, mosaicMat, 6\)/);
   assert.match(cinquantenaire, /glorification of peaceful and heroic Belgium, completed 1932/);
-  assert.match(cinquantenaire, /const panelGeo = new THREE\.BoxGeometry\(3\.4, 3\.0, 0\.18\);/);
+  assert.match(cinquantenaire, /const panelGeo = new THREE\.BoxGeometry\(8\.0, 3\.0, 0\.2\);/);
+  assert.match(cinquantenaire, /const x = Math\.cos\(a\) \* 149\.5;/);
+});
+
+testCase('round 10: hemicycle double colonnade at real scale (radius 140/146, arc 0.18pi..0.82pi)', () => {
+  assert.match(cinquantenaire, /const radius = row === 0 \? 140 : 146;/);
+  assert.match(cinquantenaire, /const a = Math\.PI \* \(0\.18 \+ 0\.64 \* i \/ 50\);/);
+  assert.match(cinquantenaire, /for \(const radius of \[140, 146\]\)/);
+});
+
+testCase('round 11: north Bordiau hall 1880 — corner projections, eight iron buttresses, glazed saddleback skylight', () => {
+  assert.match(cinquantenaire, /box\(g, 68, 24, 190, hx, 12, hz, stone, 'North Bordiau hall \(1880, oldest building; iron single-span of eight vast arches\)'\)/);
+  assert.match(cinquantenaire, /'North hall corner projection'/);
+  assert.match(cinquantenaire, /'North hall saddleback skylight \(only thin vertical walls glazed\)'/);
+  assert.match(cinquantenaire, /for \(let i = 0; i < 8; i\+\+\)/);
+  assert.match(cinquantenaire, /'North hall cast-iron buttress with arcade on masonry buttress \(8 vast arches\)'/);
+  assert.match(cinquantenaire, /'North hall metal-framed windows on the park facade'/);
+});
+
+testCase('round 12: Girault 1908 portico on the north pavilion + cannon pedestals (lions/fountains never made)', () => {
+  assert.match(cinquantenaire, /'North pavilion portico entablature \(Girault 1908\)'/);
+  assert.match(cinquantenaire, /'North pavilion portico pediment \(Girault 1908\)'/);
+  assert.match(cinquantenaire, /'North pavilion portico steps'/);
+  assert.match(cinquantenaire, /'Cannon pedestal flanking the portico steps \(lions\/fountains never made\)'/);
+  assert.match(cinquantenaire, /for \(const dz of \[-14, 14\]\)/);
+});
+
+testCase('round 13: south hall Palais Mondial — 48 m nave, 10 m mezzanine aisles, trusses every 10 m, lion blazons on first six', () => {
+  assert.match(cinquantenaire, /box\(g, 48, 26, 220, hx, 13, hz, stone, 'South hall Palais Mondial nave \(48 m wide, 120 m long, built 1888\)'\)/);
+  assert.match(cinquantenaire, /'South hall west aisle \(10 m, mezzanine\)'/);
+  assert.match(cinquantenaire, /'South hall east aisle \(10 m, mezzanine\)'/);
+  assert.match(cinquantenaire, /'South hall gable roof with glazed lantern skylight'/);
+  assert.match(cinquantenaire, /'South hall glazed lantern skylight in the gable'/);
+  assert.match(cinquantenaire, /'South hall metal trusses every 10 m \(slightly pointed arches\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(trussGeo, materials\.dark, 22\)/);
+  assert.match(cinquantenaire, /'Belgian Lion blazons in the spandrels of the first six 1888 trusses'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(blazonGeo, materials\.gold, 6\)/);
+});
+
+testCase('round 14: the single remaining rose window (south wing burned 1946, rebuilt differently)', () => {
+  assert.match(cinquantenaire, /'Remaining rose window on the south pavilion facade \(twin lost in the 1946 fire\)'/);
+  assert.match(cinquantenaire, /new THREE\.CylinderGeometry\(4\.2, 4\.2, 0\.4, 24\)/);
+});
+
+testCase('round 15: 1910 link buildings between halls and colonnade', () => {
+  assert.match(cinquantenaire, /box\(g, 24, 14, 34, side \* 118, 7, 86, stone, '1910 link building between hall and colonnade'\)/);
+});
+
+testCase('round 16: IRPA building 1962 on the avenue de la Renaissance side + pavilions at the hemicycle ends', () => {
+  assert.match(cinquantenaire, /box\(g, 34, 26, 64, 380, 13, -272, stone, 'IRPA laboratories and library \(built 1962, avenue de la Renaissance side\)'\)/);
+  assert.match(cinquantenaire, /'North museum wing \(Bordiau pavilion 1880, Royal Military Museum\)'/);
+  assert.match(cinquantenaire, /'South museum wing \(Bordiau pavilion, burned 1946 and rebuilt\)'/);
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaire;
+  for (const name of ['north Bordiau hall', 'south museum pavilion', 'north museum wing', 'south museum wing', 'north pavilion portico (Girault 1908)', 'IRPA building 1962']) {
+    assert.ok(layout.some(c => c.name === name), `collider layout must include ${name}`);
+  }
 });

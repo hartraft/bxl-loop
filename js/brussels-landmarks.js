@@ -9163,27 +9163,29 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
-    // Semicircular double colonnade (hemicycle) connecting the arch to the north and south
-    // museum pavilions; the pavilions and great halls are rebuilt at real scale in later rounds.
+    // Round 10: the hemicycle (double semicircular colonnade) at real scale, connecting the
+    // arcade to the north and south pavilions on the east (Tervueren) side — Bordiau's plan:
+    // "deux pavilions reliés entre eux par des colonnades semi-circulaires avec au centre une
+    // arcade" (fr Wikipedia, Arcades du Cinquantenaire); the colonnade was completed in 1888.
     for (let row = 0; row < 2; row++) {
-      const radius = row === 0 ? 47 : 53;
-      for (let i = 0; i <= 24; i++) {
-        const a = Math.PI * (0.12 + 0.76 * i / 24);
+      const radius = row === 0 ? 140 : 146;
+      for (let i = 0; i <= 50; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 50);
         const x = Math.cos(a) * radius;
-        const z = 6 + Math.sin(a) * radius * 0.58;
-        cylinder(g, 0.52, 0.62, 10.5, x, 5.25, z, stone, 16);
-        cylinder(g, 0.78, 0.78, 0.45, x, 0.25, z, cutStone, 16);
-        cylinder(g, 0.78, 0.78, 0.45, x, 10.5, z, cutStone, 16);
+        const z = 6 + Math.sin(a) * radius * 0.55;
+        cylinder(g, 0.9, 1.05, 12, x, 6, z, stone, 16);
+        cylinder(g, 1.3, 1.3, 0.6, x, 0.3, z, cutStone, 16);
+        cylinder(g, 1.3, 1.3, 0.6, x, 12, z, cutStone, 16);
       }
     }
     // Horizontal entablature segments visually bind the double colonnade into a hemicycle.
-    for (const radius of [47, 53]) {
+    for (const radius of [140, 146]) {
       const pts = [];
-      for (let i = 0; i <= 48; i++) {
-        const a = Math.PI * (0.12 + 0.76 * i / 48);
-        pts.push(new THREE.Vector3(Math.cos(a) * radius, 10.65, 6 + Math.sin(a) * radius * 0.58));
+      for (let i = 0; i <= 64; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 64);
+        pts.push(new THREE.Vector3(Math.cos(a) * radius, 12.6, 6 + Math.sin(a) * radius * 0.55));
       }
-      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.65, 8, false), cutStone, 0, 0, 0, 'Hemicycle entablature');
+      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.9, 8, false), cutStone, 0, 0, 0, 'Hemicycle entablature');
     }
     // Round 9: the originally open colonnade was closed at the rear by a wall in 1905; from 1912
     // the wall carried the 360 m² mosaic frieze "The glorification of peaceful and heroic
@@ -9192,14 +9194,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // along the top of the wall, executed by Jean Lahaye and Emile Van Asbroeck (A. Godchol).
     const mosaicArtists = ['Jean Delville', 'Constant Montald', 'Emile Fabry', 'Albert Ciamberlani', 'Omer Dierickx', 'Emile Vloors'];
     {
-      for (let i = 0; i <= 24; i++) {
-        const a = Math.PI * (0.12 + 0.76 * i / 24);
-        const x = Math.cos(a) * 56.5;
-        const z = 6 + Math.sin(a) * 56.5 * 0.58;
-        const wall = box(g, 6.4, 12, 0.8, x, 6, z, stone, 'Hemicycle rear wall (colonnade closed at the rear by a wall in 1905)');
-        wall.rotation.y = Math.atan2(-(Math.cos(a) * 56.5 * 0.58), -Math.sin(a) * 56.5);
+      for (let i = 0; i <= 32; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 32);
+        const x = Math.cos(a) * 149.5;
+        const z = 6 + Math.sin(a) * 149.5 * 0.55;
+        const wall = box(g, 12.8, 14, 0.9, x, 7, z, stone, 'Hemicycle rear wall (colonnade closed at the rear by a wall in 1905)');
+        wall.rotation.y = Math.atan2(-(Math.cos(a) * 149.5 * 0.55), -Math.sin(a) * 149.5);
       }
-      const panelGeo = new THREE.BoxGeometry(3.4, 3.0, 0.18);
+      const panelGeo = new THREE.BoxGeometry(8.0, 3.0, 0.2);
       const mosaicMat = new THREE.MeshStandardMaterial({ color: 0xc69a42, roughness: 0.4, metalness: 0.35 });
       mosaicArtists.forEach((artist, ai) => {
         const panels = new THREE.InstancedMesh(panelGeo, mosaicMat, 6);
@@ -9207,9 +9209,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         const dummy = new THREE.Object3D();
         for (let k = 0; k < 6; k++) {
           const i = ai * 6 + k;
-          const a = Math.PI * (0.12 + 0.76 * i / 35);
-          dummy.position.set(Math.cos(a) * 55.6, 9.6, 6 + Math.sin(a) * 55.6 * 0.58);
-          dummy.rotation.y = Math.atan2(-(Math.cos(a) * 55.6 * 0.58), -Math.sin(a) * 55.6);
+          const a = Math.PI * (0.18 + 0.64 * i / 35);
+          dummy.position.set(Math.cos(a) * 148.4, 11.2, 6 + Math.sin(a) * 148.4 * 0.55);
+          dummy.rotation.y = Math.atan2(-(Math.cos(a) * 148.4 * 0.55), -Math.sin(a) * 148.4);
           dummy.updateMatrix();
           panels.setMatrixAt(k, dummy.matrix);
         }
@@ -9217,23 +9219,129 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(panels);
       });
     }
-    // Distinct north Bordiau hall and south museum pavilion, flanking the central axis.
-    box(g, 34, 19, 26, -69, 9.5, -7, stone, 'North Bordiau exhibition hall');
-    box(g, 36, 2.0, 28, -69, 20, -7, cutStone, 'North hall cornice');
-    box(g, 36, 2.4, 28, -69, 21.8, -7, roof, 'North hall roof');
-    box(g, 33, 17, 24, 69, 8.5, -7, stone, 'South museum pavilion');
-    box(g, 35, 1.5, 26, 69, 17.3, -7, cutStone, 'South pavilion cornice');
-    box(g, 34, 2.2, 25, 69, 19.0, -7, roof, 'South pavilion roof');
-    // Long museum wings with repeated high windows, but lower and quieter than the triumphal arch.
-    for (const side of [-1, 1]) {
-      box(g, 42, 13, 22, side * 94, 6.5, -8, stone, 'Cinquantenaire museum wing');
-      for (let i = 0; i < 7; i++) {
-        const x = side * 94 - 17 + i * 5.5;
-        box(g, 2.0, 5.0, 0.2, x, 8.0, 3.2, shadow, 'Museum gallery window');
+    // Round 11: the north Bordiau hall (1880, the oldest building of the complex — Royal Museum
+    // of the Armed Forces since 1923, inaugurated by Albert I on 22 July 1923): rectangular plan
+    // with a projection at each corner, masonry with an iron single-span frame of eight vast
+    // arches, cast-iron buttresses with arcades, and a saddleback skylight glazed on its
+    // vertical walls (en Wikipedia, Royal Museum of the Armed Forces).
+    {
+      const hx = 140, hz = 196; // north hall centre, east of the hemicycle
+      box(g, 68, 24, 190, hx, 12, hz, stone, 'North Bordiau hall (1880, oldest building; iron single-span of eight vast arches)');
+      for (const cx of [-1, 1]) for (const cz of [-1, 1]) {
+        box(g, 12, 28, 12, hx + cx * 31, 14, hz + cz * 88, stone, 'North hall corner projection');
       }
-      box(g, 44, 1.1, 23, side * 94, 13.3, -8, cutStone, 'Museum wing cornice');
-      box(g, 43, 1.8, 22, side * 94, 14.7, -8, roof, 'Museum wing roof');
+      box(g, 70, 7, 192, hx, 27.5, hz, roof, 'North hall saddleback roof');
+      box(g, 10, 9, 182, hx, 28.5, hz, materials.glass, 'North hall saddleback skylight (only thin vertical walls glazed)');
+      for (let i = 0; i < 8; i++) {
+        box(g, 4, 24, 8, hx - 36, 12, hz - 80 + i * 23, shadow, 'North hall cast-iron buttress with arcade on masonry buttress (8 vast arches)');
+      }
+      const winGeo = new THREE.BoxGeometry(2.2, 8, 0.25);
+      const wins = new THREE.InstancedMesh(winGeo, shadow, 36);
+      wins.name = 'North hall metal-framed windows on the park facade';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 36; i++) {
+        dummy.position.set(hx - 34.2, 8 + (i % 3) * 6, hz - 88 + Math.floor(i / 3) * 5.2);
+        dummy.updateMatrix();
+        wins.setMatrixAt(i, dummy.matrix);
+      }
+      wins.castShadow = true;
+      g.add(wins);
     }
+    // Round 12: Girault's 1908 portico in front of the north pavilion, wider and taller than the
+    // aisles; the pedestals flanking its steps were drawn for lions and fountains (never made)
+    // and now carry cannons of the Royal Military Museum (dominikgehl.com).
+    {
+      const px = 82, pz = 51; // portico centre on the park (south) face of the north pavilion
+      for (let i = 0; i < 6; i++) {
+        cylinder(g, 0.9, 1.05, 18, px, 9, pz - 12.5 + i * 5, stone, 16);
+      }
+      box(g, 34, 3, 30, px, 19, pz, cutStone, 'North pavilion portico entablature (Girault 1908)');
+      const ped = new THREE.Shape();
+      ped.moveTo(-17, 0); ped.lineTo(17, 0); ped.lineTo(0, 6); ped.closePath();
+      const pedGeo = new THREE.ExtrudeGeometry(ped, { depth: 4, bevelEnabled: false });
+      pedGeo.translate(0, 0, -2);
+      mesh(g, pedGeo, stone, px, 22, pz, 'North pavilion portico pediment (Girault 1908)');
+      for (let i = 0; i < 5; i++) box(g, 30, 0.4, 3, px, 0.2 + i * 0.4, pz + 16.5, stone, 'North pavilion portico steps');
+      for (const dz of [-14, 14]) {
+        box(g, 3, 1.6, 3, px - 2, 0.8, pz + dz, stone, 'Cannon pedestal flanking the portico steps (lions/fountains never made)');
+        cylinder(g, 0.28, 0.34, 4.4, px - 2, 2.4, pz + dz, materials.dark, 10).rotation.x = Math.PI / 2 - 0.12;
+      }
+    }
+    // Round 13: the great South Hall ("Palais Mondial", built for the 1888 Grand Concours,
+    // housing Autoworld since 29 September 1986): a nave 48 m wide and 120 m long (extended for
+    // the 1897 fair, cut in two in 1898 with five bays removed on the arch axis, shortened by
+    // three bays in 1908), 10 m aisles with a mezzanine, metal frame of slightly pointed arches,
+    // trusses every 10 m, the first six carrying a Belgian Lion blazon in their spandrels
+    // (en Wikipedia, Autoworld; dominikgehl.com).
+    {
+      const hx = -140, hz = 196; // south hall centre
+      box(g, 48, 26, 220, hx, 13, hz, stone, 'South hall Palais Mondial nave (48 m wide, 120 m long, built 1888)');
+      box(g, 10, 26, 220, hx - 29, 13, hz, stone, 'South hall west aisle (10 m, mezzanine)');
+      box(g, 10, 26, 220, hx + 29, 13, hz, stone, 'South hall east aisle (10 m, mezzanine)');
+      box(g, 68, 8, 222, hx, 30, hz, roof, 'South hall gable roof with glazed lantern skylight');
+      box(g, 8, 9.5, 212, hx, 31, hz, materials.glass, 'South hall glazed lantern skylight in the gable');
+      const trussGeo = new THREE.BoxGeometry(1.2, 30, 4);
+      const trusses = new THREE.InstancedMesh(trussGeo, materials.dark, 22);
+      trusses.name = 'South hall metal trusses every 10 m (slightly pointed arches)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 22; i++) {
+        dummy.position.set(hx, 14, hz - 100 + i * 10);
+        dummy.updateMatrix();
+        trusses.setMatrixAt(i, dummy.matrix);
+      }
+      trusses.castShadow = true;
+      g.add(trusses);
+      const blazonGeo = new THREE.CylinderGeometry(1.6, 1.6, 0.3, 20);
+      const blazons = new THREE.InstancedMesh(blazonGeo, materials.gold, 6);
+      blazons.name = 'Belgian Lion blazons in the spandrels of the first six 1888 trusses';
+      for (let i = 0; i < 6; i++) {
+        dummy.position.set(hx, 27, hz - 100 + i * 10);
+        dummy.rotation.set(Math.PI / 2, 0, 0);
+        dummy.updateMatrix();
+        blazons.setMatrixAt(i, dummy.matrix);
+      }
+      g.add(blazons);
+      const winGeo = new THREE.BoxGeometry(2.4, 9, 0.25);
+      const wins = new THREE.InstancedMesh(winGeo, shadow, 40);
+      wins.name = 'South hall metal-framed windows on the park facade';
+      for (let i = 0; i < 40; i++) {
+        dummy.rotation.set(0, 0, 0);
+        dummy.position.set(hx + 34.2, 9 + (i % 3) * 6, hz - 102 + Math.floor(i / 3) * 5.4);
+        dummy.updateMatrix();
+        wins.setMatrixAt(i, dummy.matrix);
+      }
+      wins.castShadow = true;
+      g.add(wins);
+    }
+    // Round 14: the south wing burned in 1946 (Pavillon de l'Antiquité) and was rebuilt in a
+    // different style — only one of the two rose windows on the facade remains
+    // (en Wikipedia Cinquantenaire; brusselspictures.com).
+    {
+      const rose = mesh(g, new THREE.CylinderGeometry(4.2, 4.2, 0.4, 24), cutStone, -140, 18, 81.5, 'Remaining rose window on the south pavilion facade (twin lost in the 1946 fire)');
+      rose.rotation.x = Math.PI / 2;
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4;
+        const spoke = cylinder(g, 0.18, 0.18, 7.6, -140, 18, 81.5, materials.dark, 8);
+        spoke.rotation.x = Math.PI / 2;
+        spoke.rotation.z = -a;
+        spoke.position.set(-140, 18, 81.5);
+      }
+    }
+    // Round 15: the 1910 link buildings between the halls and the colonnade completed Bordiau's
+    // complex (pl Wikipedia, Cinquantenaire).
+    for (const side of [-1, 1]) {
+      box(g, 24, 14, 34, side * 118, 7, 86, stone, '1910 link building between hall and colonnade');
+    }
+    // The Bordiau pavilions at the hemicycle ends (north pavilion houses the Royal Military
+    // Museum; the southern twin burned in 1946).
+    box(g, 60, 22, 60, 116, 11, 51, stone, 'North museum wing (Bordiau pavilion 1880, Royal Military Museum)');
+    box(g, 62, 2, 62, 116, 23, 51, roof, 'North museum wing roof');
+    box(g, 60, 22, 60, -116, 11, 51, stone, 'South museum wing (Bordiau pavilion, burned 1946 and rebuilt)');
+    box(g, 62, 2, 62, -116, 23, 51, roof, 'South museum wing roof');
+    // Round 16: the IRPA (Institut royal du patrimoine artistique) laboratories and library,
+    // built 1962 on the avenue de la Renaissance side of the park (brusselspictures.com).
+    box(g, 34, 26, 64, 380, 13, -272, stone, 'IRPA laboratories and library (built 1962, avenue de la Renaissance side)');
+    box(g, 36, 1.6, 66, 380, 27, -272, roof, 'IRPA roof');
     // Round 8: the great esplanade lies IN FRONT of the arcade, on the city side (local -Z, west)
     // — the event surface, start/finish of the 20 km of Brussels, summer drive-in cinema
     // (en Wikipedia: "In front of the arch lies a large esplanade cutting through the park").

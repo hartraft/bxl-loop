@@ -122,12 +122,19 @@ const cinquantenaire = [
   { name: 'arcade north inner pier', x: -9.333, z: 0, hx: 2.0, hz: 4.5, maxY: 26 },
   { name: 'arcade south inner pier', x: 9.333, z: 0, hx: 2.0, hz: 4.5, maxY: 26 },
   { name: 'arcade south outer pier', x: 28, z: 0, hx: 2.5, hz: 4.5, maxY: 26 },
-  // North Bordiau exhibition hall and the south museum pavilion flanking the axis.
-  { name: 'north Bordiau hall', x: -69, z: -7, hx: 17, hz: 13, maxY: 22 },
-  { name: 'south museum pavilion', x: 69, z: -7, hx: 16.5, hz: 12, maxY: 19 },
-  // The long museum wings beyond the hemicycle colonnade ends.
-  { name: 'north museum wing', x: -94, z: -8, hx: 21, hz: 11, maxY: 15 },
-  { name: 'south museum wing', x: 94, z: -8, hx: 21, hz: 11, maxY: 15 }
+  // The U-shaped complex east of the arcade (Tervueren side): Bordiau pavilions at the
+  // hemicycle ends and the great halls running east along the north/south of the park.
+  { name: 'north Bordiau hall', x: 140, z: 196, hx: 34, hz: 95, maxY: 30 },
+  { name: 'south museum pavilion', x: -140, z: 196, hx: 34, hz: 110, maxY: 34 },
+  { name: 'north museum wing', x: 116, z: 51, hx: 30, hz: 30, maxY: 24 },
+  { name: 'south museum wing', x: -116, z: 51, hx: 30, hz: 30, maxY: 24 },
+  // Girault's 1908 portico in front of the north pavilion (cannons on its pedestals).
+  { name: 'north pavilion portico (Girault 1908)', x: 82, z: 51, hx: 17, hz: 16, maxY: 26 },
+  // The 1910 link buildings between halls and colonnade.
+  { name: '1910 link building north', x: 118, z: 86, hx: 12, hz: 17, maxY: 14 },
+  { name: '1910 link building south', x: -118, z: 86, hx: 12, hz: 17, maxY: 14 },
+  // IRPA laboratories and library (1962) on the avenue de la Renaissance side.
+  { name: 'IRPA building 1962', x: 380, z: -272, hx: 17, hz: 32, maxY: 28 }
 ];
 
 // Esplanade, park grounds and north-west corner pavilions (Great Mosque, Horta pavilion,
