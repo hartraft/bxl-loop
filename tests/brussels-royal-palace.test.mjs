@@ -2666,3 +2666,7 @@ testCase('jambs and lintel frame the south avant-corps axial door', () => {
   assert.match(palace, /'South door jamb'/);
   assert.match(palace, /'South door lintel'/);
 });
+
+testCase('a glazed fanlight crowns the Place Royale facade door', () => {
+  assert.match(palace, /'Place Royale door fanlight'/);
+});

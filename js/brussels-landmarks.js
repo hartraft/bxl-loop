@@ -9044,6 +9044,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A step leads up to the Place Royale facade door.
     box(g, 5, 0.25, 1.0, 0, 0.12, 495.4, materials.pavingEdge, 'Place Royale facade door step');
+
+    // A glazed fanlight crowns the Place Royale facade door.
+    mesh(g, new THREE.CircleGeometry(1.6, 16, 0, Math.PI), materials.glass, 0, 7.3, 496.05, 'Place Royale door fanlight');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
