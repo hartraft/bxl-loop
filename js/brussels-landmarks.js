@@ -4560,6 +4560,115 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     khRidgeBalls.count = 5;
     khRidgeBalls.name = 'King’s House ridge crest balls';
     root.add(khRidgeBalls);
+    const kh9 = new THREE.Object3D();
+    // R464: impost side blocks at each ground-gallery arch.
+    {
+      const ib = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.3, 0.4), trim, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh9.position.set(x + side * (bayW / 2 - 0.05), 6.7, 0.26); kh9.updateMatrix(); ib.setMatrixAt(n++, kh9.matrix); } }
+      ib.count = n; ib.name = 'King’s House ground arch impost side blocks'; root.add(ib);
+    }
+    // R465: label stops at each first-floor gallery window hood end.
+    {
+      const ls = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.24, 0.2), darkStone, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh9.position.set(x + side * 0.85, 13.15, 0.28); kh9.updateMatrix(); ls.setMatrixAt(n++, kh9.matrix); } }
+      ls.count = n; ls.name = 'King’s House gallery hood label stops'; root.add(ls);
+    }
+    // R466: gilded caps on the ground arcade keystones.
+    {
+      const kc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh9.position.set(-width / 2 + bayW * (i + 0.5), 7.3, 0.28); kh9.updateMatrix(); kc.setMatrixAt(i, kh9.matrix); }
+      kc.count = bays; kc.name = 'King’s House arcade keystone gold caps'; root.add(kc);
+    }
+    // R467: bronze frames around the arcade spandrel reliefs.
+    {
+      const bf = new THREE.InstancedMesh(new THREE.BoxGeometry(bayW - 1.2, 0.06, 0.12), materials.bronze, bays);
+      for (let i = 0; i < bays; i++) { kh9.position.set(-width / 2 + bayW * (i + 0.5), 7.24, 0.3); kh9.updateMatrix(); bf.setMatrixAt(i, kh9.matrix); }
+      bf.count = bays; bf.name = 'King’s House spandrel relief bronze frames'; root.add(bf);
+    }
+    // R468: gilded trim along each upper-storey sill.
+    {
+      const gt = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.05, 0.08), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh9.position.set(-width / 2 + bayW * (i + 0.5), 15.0, 0.3); kh9.updateMatrix(); gt.setMatrixAt(i, kh9.matrix); }
+      gt.count = bays; gt.name = 'King’s House upper sill gold trim'; root.add(gt);
+    }
+    // R469: colonettes flank the upper statue niches.
+    {
+      const co = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 2.3, 0.14), trim, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh9.position.set(x + side * 1.32, 16.8, 0.26); kh9.updateMatrix(); co.setMatrixAt(n++, kh9.matrix); } }
+      co.count = n; co.name = 'King’s House upper niche colonettes'; root.add(co);
+    }
+    // R470: counterweight under the clock's minute hand.
+    box(root, 0.1, 0.5, 0.05, -0.22, 28.5, towerZ + 1.49, materials.dark, 'King’s House clock counterweight');
+    // R471: gilded boss at the clock centre.
+    mesh(root, new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 0, 29.0, towerZ + 1.5, 'King’s House clock center boss');
+    // R472: foot blocks where the dome ribs land.
+    {
+      const df = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), trim, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; kh9.position.set(Math.cos(a) * 1.45, 36.55, towerZ + Math.sin(a) * 1.45); kh9.updateMatrix(); df.setMatrixAt(i, kh9.matrix); }
+      df.count = 8; df.name = 'King’s House dome rib foot blocks'; root.add(df);
+    }
+    // R473: sills under the roof dormer windows.
+    {
+      const ds = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.12, 0.6), darkStone, 7);
+      for (let i = 0; i < 7; i++) { kh9.position.set(-width / 2 + 3 + i * 4.3, height + 1.05, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh9.updateMatrix(); ds.setMatrixAt(i, kh9.matrix); }
+      ds.count = 7; ds.name = 'King’s House dormer window sills'; root.add(ds);
+    }
+    // R474: gilded caps on the stepped-gable edge stones.
+    {
+      const gc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 6);
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh9.position.set(side * (width / 2 - 1.2 - i * 1.15), height + 1.2 + i * 1.1, 0.16); kh9.updateMatrix(); gc.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), kh9.matrix); }
+      gc.count = 6; gc.name = 'King’s House gable step gold caps'; root.add(gc);
+    }
+    // R475: lead ridge flashing along the pavilion roof.
+    box(root, 11.6, 0.08, 0.24, 0, height + 2.62, 0.2, materials.dark, 'King’s House pavilion ridge flashing');
+    // R476: top rail of the portal double doors.
+    box(root, 2.32, 0.08, 0.1, 0, 4.55, 0.24, materials.gold, 'King’s House portal door top rail');
+    // R477: pedestals under the portal attendant statues.
+    {
+      const pd2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.18, 0.26), darkStone, 2);
+      for (let i = 0; i < 2; i++) { kh9.position.set((i === 0 ? -1 : 1) * 2.2, 0.62, 0.32); kh9.updateMatrix(); pd2.setMatrixAt(i, kh9.matrix); }
+      pd2.count = 2; pd2.name = 'King’s House portal attendant pedestals'; root.add(pd2);
+    }
+    // R478: brackets strap the front eave gutter at intervals.
+    {
+      const gb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.16, 0.2), materials.dark, 12);
+      for (let i = 0; i < 12; i++) { kh9.position.set(-width / 2 + 1 + i * (width - 2) / 11, height + 0.56, 0.62); kh9.updateMatrix(); gb.setMatrixAt(i, kh9.matrix); }
+      gb.count = 12; gb.name = 'King’s House eave gutter brackets'; root.add(gb);
+    }
+    // R479: keystones above the side-elevation windows.
+    {
+      const sk = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.2), materials.warmStone, 8);
+      let n = 0;
+      for (const sx of [-1, 1]) for (let f = 0; f < 2; f++) for (let r = 0; r < 2; r++) { kh9.position.set(sx * (width / 2 + 0.1), 7.85 + f * 8, -depth / 2 + 3 + r * 5); kh9.updateMatrix(); sk.setMatrixAt(n++, kh9.matrix); }
+      sk.count = n; sk.name = 'King’s House side window keystones'; root.add(sk);
+    }
+    // R480: dripstones at the upper string course ends.
+    {
+      const sd4 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.07, 0.2, 6), darkStone, 2);
+      for (let i = 0; i < 2; i++) { kh9.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.5), 14.5, 0.3); kh9.updateMatrix(); sd4.setMatrixAt(i, kh9.matrix); }
+      sd4.count = 2; sd4.name = 'King’s House string course end dripstones'; root.add(sd4);
+    }
+    // R481: gilded tips on the six standard-bearer halberds.
+    {
+      const ht = new THREE.InstancedMesh(new THREE.ConeGeometry(0.05, 0.3, 6), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh9.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 5, height + 1.15, 0.3); kh9.updateMatrix(); ht.setMatrixAt(i, kh9.matrix); }
+      ht.count = 6; ht.name = 'King’s House halberd gilded tips'; root.add(ht);
+    }
+    // R482: small crosses at the main roof ridge ends.
+    for (let i = 0; i < 2; i++) {
+      const cx = -width / 2 + 1 + (i === 0 ? 0 : width - 2);
+      box(root, 0.05, 0.4, 0.05, cx, ridgeY + 0.55, -depth / 2, materials.gold, 'King’s House ridge end cross');
+      box(root, 0.24, 0.05, 0.05, cx, ridgeY + 0.62, -depth / 2, materials.gold, 'King’s House ridge end cross');
+    }
+    // R483: gilded tips on every other parapet merlon.
+    {
+      const mt = new THREE.InstancedMesh(new THREE.ConeGeometry(0.09, 0.22, 6), materials.gold, 13);
+      for (let i = 0; i < 13; i++) { kh9.position.set(-width / 2 + 0.6 + i * (width - 1.2) / 12, height + 1.2, 0.6); kh9.updateMatrix(); mt.setMatrixAt(i, kh9.matrix); }
+      mt.count = 13; mt.name = 'King’s House parapet merlon gold tips'; root.add(mt);
+    }
   }
 
   function grandPlace(g) {

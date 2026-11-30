@@ -1391,3 +1391,9 @@ test('rounds 444-463: Town Hall tower gold bands, side lancet hood balls, spire 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 464-483: Broodhuis details — arch impost blocks, hood label stops, keystone caps, spandrel frames, sill trim, niche colonettes, clock counterweight/boss, dome foot blocks, dormer sills, gable caps, ridge flashing, portal rail/pedestals, gutter brackets, side keystones, course drips, halberd tips, ridge crosses, merlon tips', () => {
+  for (const s of ['ground arch impost side blocks', 'gallery hood label stops', 'arcade keystone gold caps', 'spandrel relief bronze frames', 'upper sill gold trim', 'upper niche colonettes', 'clock counterweight', 'clock center boss', 'dome rib foot blocks', 'dormer window sills', 'gable step gold caps', 'pavilion ridge flashing', 'portal door top rail', 'portal attendant pedestals', 'eave gutter brackets', 'side window keystones', 'string course end dripstones', 'halberd gilded tips', 'ridge end cross', 'parapet merlon gold tips']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
