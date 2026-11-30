@@ -7332,6 +7332,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.0, 0.15, 1.0, cgX, 7.95, cgZ, ashlar, 'Curved gallery abacus');
       }
     }
+
+    // Flower tufts mark the corners of the four sunken parterres.
+    for (const [px, pw] of [[-13.5, 9], [13.5, 9], [-38, 34], [38, 34]]) {
+      for (const dx of [-1, 1]) {
+        for (const dz of [-1, 1]) {
+          mesh(g, new THREE.SphereGeometry(0.32, 10, 8), flowerMat, px + dx * (pw / 2 - 0.6), 0.14, 12.4 + dz * 1.0, 'Parterre corner tuft');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -2891,3 +2891,7 @@ testCase('abacus blocks top the curved gallery capitals', () => {
 testCase('raking cornices follow both slopes of the Place Royale pediment', () => {
   assert.match(palace, /'Place Royale raking cornice'/);
 });
+
+testCase('flower tufts mark the corners of the four sunken parterres', () => {
+  assert.match(palace, /'Parterre corner tuft'/);
+});
