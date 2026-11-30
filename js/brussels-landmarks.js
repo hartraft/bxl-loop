@@ -10532,6 +10532,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // The rider of the Godfrey statue raises a sword.
     box(g, 0.14, 1.5, 0.14, 0.8, 7.8, 500, materials.bronze, 'Godfrey rider sword');
+
+    // Curved arms carry the globes of the Place Royale square lamp.
+    for (const side of [-1, 1]) {
+      const arm = box(g, 1.6, 0.1, 0.1, side * 0.8, 5.6, 483, materials.dark, 'Place Royale square lamp arm');
+      arm.rotation.z = side * 0.5;
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
