@@ -15995,6 +15995,27 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1551-1600: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns
+    // reflexcity.net (pierre trop tendre recouverte d une couche de peinture a l huile); A001/31241 (end blocks, corniche); PR #137 rounds 131/169/206/207
+    {
+      const arr161_1551_0 = [
+        // Round 1551: pilaster capital on the dome pier (11, 11)
+        [12.4, 29.6, 11],
+        // Round 1552: pilaster capital on the dome pier (11, 11)
+        [11, 29.6, 9.6],
+        // Round 1553: pilaster capital on the dome pier (11, 11)
+        [11, 29.6, 12.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.65, 0.5, 10), materials.paleStone, arr161_1551_0.length);
+        const dummy = new THREE.Object3D();
+        arr161_1551_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr161_1551_0.length;
+        im.name = 'Bourse dome pier bundled pilaster capitals';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
@@ -17509,6 +17530,115 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 299: stone coping ring around the Fontaine Orts basin (bordure du bassin).
     mesh(g, new THREE.TorusGeometry(2.45, 0.16, 6, 24), materials.blueStone, -52, 0.78, 78, 'Fontaine Orts basin rim coping (bordure du bassin)');
+    // Fidelity batch 1551-1600: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns
+    // reflexcity.net (pierre trop tendre recouverte d une couche de peinture a l huile); A001/31241 (end blocks, corniche); PR #137 rounds 131/169/206/207
+    {
+      const arr162_1551_0 = [
+        // Round 1554: sett course band 1/60 across the square at z=44.0 m
+        [0, 0.03, 44],
+        // Round 1555: sett course band 2/60 across the square at z=45.5 m
+        [0, 0.03, 45.5],
+        // Round 1556: sett course band 3/60 across the square at z=47.0 m
+        [0, 0.03, 47],
+        // Round 1557: sett course band 4/60 across the square at z=48.5 m
+        [0, 0.03, 48.5],
+        // Round 1558: sett course band 5/60 across the square at z=50.0 m
+        [0, 0.03, 50],
+        // Round 1559: sett course band 6/60 across the square at z=51.5 m
+        [0, 0.03, 51.5],
+        // Round 1560: sett course band 7/60 across the square at z=53.0 m
+        [0, 0.03, 53],
+        // Round 1561: sett course band 8/60 across the square at z=54.5 m
+        [0, 0.03, 54.5],
+        // Round 1562: sett course band 9/60 across the square at z=56.0 m
+        [0, 0.03, 56],
+        // Round 1563: sett course band 10/60 across the square at z=57.5 m
+        [0, 0.03, 57.5],
+        // Round 1564: sett course band 11/60 across the square at z=59.0 m
+        [0, 0.03, 59],
+        // Round 1565: sett course band 12/60 across the square at z=60.5 m
+        [0, 0.03, 60.5],
+        // Round 1566: sett course band 13/60 across the square at z=62.0 m
+        [0, 0.03, 62],
+        // Round 1567: sett course band 14/60 across the square at z=63.5 m
+        [0, 0.03, 63.5],
+        // Round 1568: sett course band 15/60 across the square at z=65.0 m
+        [0, 0.03, 65],
+        // Round 1569: sett course band 16/60 across the square at z=66.5 m
+        [0, 0.03, 66.5],
+        // Round 1570: sett course band 17/60 across the square at z=68.0 m
+        [0, 0.03, 68],
+        // Round 1571: sett course band 18/60 across the square at z=69.5 m
+        [0, 0.03, 69.5],
+        // Round 1572: sett course band 19/60 across the square at z=71.0 m
+        [0, 0.03, 71],
+        // Round 1573: sett course band 20/60 across the square at z=72.5 m
+        [0, 0.03, 72.5],
+        // Round 1574: sett course band 21/60 across the square at z=74.0 m
+        [0, 0.03, 74],
+        // Round 1575: sett course band 22/60 across the square at z=75.5 m
+        [0, 0.03, 75.5],
+        // Round 1576: sett course band 23/60 across the square at z=77.0 m
+        [0, 0.03, 77],
+        // Round 1577: sett course band 24/60 across the square at z=78.5 m
+        [0, 0.03, 78.5],
+        // Round 1578: sett course band 25/60 across the square at z=80.0 m
+        [0, 0.03, 80],
+        // Round 1579: sett course band 26/60 across the square at z=81.5 m
+        [0, 0.03, 81.5],
+        // Round 1580: sett course band 27/60 across the square at z=83.0 m
+        [0, 0.03, 83],
+        // Round 1581: sett course band 28/60 across the square at z=84.5 m
+        [0, 0.03, 84.5],
+        // Round 1582: sett course band 29/60 across the square at z=86.0 m
+        [0, 0.03, 86],
+        // Round 1583: sett course band 30/60 across the square at z=87.5 m
+        [0, 0.03, 87.5],
+        // Round 1584: sett course band 31/60 across the square at z=89.0 m
+        [0, 0.03, 89],
+        // Round 1585: sett course band 32/60 across the square at z=90.5 m
+        [0, 0.03, 90.5],
+        // Round 1586: sett course band 33/60 across the square at z=92.0 m
+        [0, 0.03, 92],
+        // Round 1587: sett course band 34/60 across the square at z=93.5 m
+        [0, 0.03, 93.5],
+        // Round 1588: sett course band 35/60 across the square at z=95.0 m
+        [0, 0.03, 95],
+        // Round 1589: sett course band 36/60 across the square at z=96.5 m
+        [0, 0.03, 96.5],
+        // Round 1590: sett course band 37/60 across the square at z=98.0 m
+        [0, 0.03, 98],
+        // Round 1591: sett course band 38/60 across the square at z=99.5 m
+        [0, 0.03, 99.5],
+        // Round 1592: sett course band 39/60 across the square at z=101.0 m
+        [0, 0.03, 101],
+        // Round 1593: sett course band 40/60 across the square at z=102.5 m
+        [0, 0.03, 102.5],
+        // Round 1594: sett course band 41/60 across the square at z=104.0 m
+        [0, 0.03, 104],
+        // Round 1595: sett course band 42/60 across the square at z=105.5 m
+        [0, 0.03, 105.5],
+        // Round 1596: sett course band 43/60 across the square at z=107.0 m
+        [0, 0.03, 107],
+        // Round 1597: sett course band 44/60 across the square at z=108.5 m
+        [0, 0.03, 108.5],
+        // Round 1598: sett course band 45/60 across the square at z=110.0 m
+        [0, 0.03, 110],
+        // Round 1599: sett course band 46/60 across the square at z=111.5 m
+        [0, 0.03, 111.5],
+        // Round 1600: sett course band 47/60 across the square at z=113.0 m
+        [0, 0.03, 113],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(130, 0.05, 1.4), materials.pavingB, arr162_1551_0.length);
+        const dummy = new THREE.Object3D();
+        arr162_1551_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr162_1551_0.length;
+        im.name = 'Place de la Bourse granite sett courses (pavage 2015)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

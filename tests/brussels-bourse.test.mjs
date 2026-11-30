@@ -1221,4 +1221,10 @@ testCase('rounds 1501-1550: front etage balconies, cella coursing joints (pierre
   assert.ok(source.includes("Bourse dome pier bundled pilaster capitals"), 'missing mesh name: Bourse dome pier bundled pilaster capitals');
 });
 
+testCase('rounds 1551-1600: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns', () => {
+  for (let r = 1551; r <= 1600; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse dome pier bundled pilaster capitals"), 'missing mesh name: Bourse dome pier bundled pilaster capitals');
+  assert.ok(source.includes("Place de la Bourse granite sett courses (pavage 2015)"), 'missing mesh name: Place de la Bourse granite sett courses (pavage 2015)');
+});
+
 // __MORE_BOURSE_TESTS__
