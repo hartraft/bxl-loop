@@ -7186,6 +7186,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       saDn.setMatrixAt(saDi++, saDd.matrix);
     }
     saDn.count = saDi; saDn.name = 'South avant-corps cornice dentil'; g.add(saDn);
+
+    // An acroterion crowns the apex of the south avant-corps pediment.
+    mesh(g, new THREE.SphereGeometry(0.4, 10, 8), ashlar, 0, 23.6, -63.6, 'South pediment acroterion');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
