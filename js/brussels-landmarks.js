@@ -8173,6 +8173,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // The rear wall of the portico closes the colonnade behind the arches.
     box(g, 26, 15, 0.8, 0, 7.5, centralFace - 4.5, stone, 'Portico rear wall');
+
+    // Keystone blocks crown the wing window lintels.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 0.4, 0.45, 0.35, bx, f[0] + f[1] / 2 + 0.3, facadeZ + 0.16, moulding, 'Wing window keystone');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

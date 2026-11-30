@@ -4261,3 +4261,7 @@ testCase('Boulevard du Régent kerbs', () => {
 testCase('Portico rear wall', () => {
   assert.match(palace, /'Portico rear wall'/);
 });
+
+testCase('Wing window keystones', () => {
+  assert.match(palace, /'Wing window keystone'/);
+});
