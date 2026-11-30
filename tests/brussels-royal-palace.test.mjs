@@ -3084,3 +3084,7 @@ testCase('mid rails run between the east and west park railing posts', () => {
 testCase('mullions divide the Palace of the Nation wing end windows', () => {
   assert.match(palace, /'Palace of the Nation wing end mullion'/);
 });
+
+testCase('abacus blocks top the pilasters between the wing bays', () => {
+  assert.match(palace, /'Wing pilaster abacus'/);
+});

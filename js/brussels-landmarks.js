@@ -7469,6 +7469,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const x of wingXs) {
       box(g, wingW + 1.2, 0.06, wingD + 1.0, x, 13.85, facadeZ, moulding, 'Wing second string course cap');
     }
+
+    // Abacus blocks top the pilasters between the wing bays.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 0.6, 0.18, 0.7, bx + 2.75, 19.9, facadeZ + 0.14, ashlar, 'Wing pilaster abacus');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
