@@ -8757,6 +8757,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 0.3, 0.4, ax + side * 1.7, 4.5, 496.0, materials.warmStone, 'Place Royale impost block');
       }
     }
+
+    // Kerbs edge both sides of the Rue Royale sett paving.
+    for (const side of [-1, 1]) {
+      box(g, 0.35, 0.16, 90, side * 7.2, 0.08, 455, materials.pavingEdge, 'Rue Royale kerb');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

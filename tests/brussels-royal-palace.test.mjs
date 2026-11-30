@@ -2426,3 +2426,7 @@ testCase('impost blocks spring the arches of the Place Royale arcade', () => {
 testCase('a bronze frame borders the portico door fanlight', () => {
   assert.match(palace, /'Fanlight frame'/);
 });
+
+testCase('kerbs edge both sides of the Rue Royale paving', () => {
+  assert.match(palace, /'Rue Royale kerb'/);
+});
