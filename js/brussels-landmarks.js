@@ -10855,6 +10855,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.8, 0.2, 0.3, -168 - 16 + i * 8, 3.4, 71.9, materials.warmStone, 'Academy stables window sill');
     }
+
+    // A stone step leads up to the BELvue north-face door toward the park.
+    box(g, 4.6, 0.3, 1.0, 168, 0.15, 49.6, materials.pavingEdge, 'BELvue north door step');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
