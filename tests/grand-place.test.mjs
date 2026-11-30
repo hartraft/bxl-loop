@@ -1511,3 +1511,9 @@ test('rounds 844-863: Town Hall batch F \u2014 lancet mullion bosses, moulding t
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 864-883: Broodhuis batch F \u2014 arcade voussoir caps, gallery keystone beads, upper sill lines, niche finials, balustrade base rail, modillion dots, dormer sill lines, snow-guard lines, shaft mid ring, octagon posts, dome base ring, clock pivot, archivolt beads, plinth mid line, springer plates, oculus glazing bars, spear tips, urn finials, cornice corner blocks, lancet side beads', () => {
+  for (const s of ['ground arcade voussoir gold caps', 'gallery keystone gold beads', 'upper window sill gold lines', 'niche statue gold finials', 'balustrade gold base rail', 'cornice modillion gold dots', 'dormer sill gold lines', 'roof snow guard gold lines', 'tower shaft mid gold ring', 'octagon gallery gold posts', 'dome base gold ring', 'clock gold pivot boss', 'portal archivolt gold beads', 'plinth gold mid line', 'gallery springer gold plates', 'gable oculus gold glazing bars', 'standard-bearer spear gold tips', 'parapet urn gold finials', 'cornice corner gold blocks', 'shaft lancet side gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
