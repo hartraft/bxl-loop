@@ -2463,3 +2463,7 @@ testCase('tree rows line the Rue Royale south of the park', () => {
   assert.match(palace, /'Rue Royale tree trunk'/);
   assert.match(palace, /'Rue Royale tree crown'/);
 });
+
+testCase('a planting fills the central balcony flower box', () => {
+  assert.match(palace, /'Central flower box planting'/);
+});
