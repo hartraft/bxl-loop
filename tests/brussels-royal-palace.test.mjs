@@ -2467,3 +2467,8 @@ testCase('tree rows line the Rue Royale south of the park', () => {
 testCase('a planting fills the central balcony flower box', () => {
   assert.match(palace, /'Central flower box planting'/);
 });
+
+testCase('a dentil course runs under the Place Royale cornice', () => {
+  assert.match(palace, /'Place Royale cornice dentil'/);
+  assert.match(palace, /prcD\.count = prcDi/);
+});
