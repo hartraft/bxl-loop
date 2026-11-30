@@ -8849,6 +8849,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     sp.moveTo(-16, 0); sp.lineTo(0, 8); sp.lineTo(16, 0); sp.closePath();
     mesh(g, new THREE.ExtrudeGeometry(sp, { depth: 2.4, bevelEnabled: false }), light, 0, 23.5, -78, 'South portal pediment rue de Wynants');
     box(g, 6, 9, 0.8, 0, 7.5, -75.8, bronze, 'South portal door rue de Wynants');
+    // Two inner courts were built over with lower annex rooms in the real building
+    // (UNESCO 5357: "certaines cours intérieures ont été occupées par des locaux annexes
+    // de moindre hauteur").
+    for (const [ax, az] of [[-15, 24], [45, -24]]) {
+      box(g, 18, 6, 16, ax, 6.5, az, light, 'Court annex block (local annexe de moindre hauteur)');
+      box(g, 19, 0.8, 17, ax, 9.8, az, zinc, 'Court annex flat roof');
+    }
     // Eight courts: low paved floors and arcaded inner galleries make the plan readable from above.
     for (let row = 0; row < 2; row++) for (let col = 0; col < 4; col++) {
       const x = -45 + col * 30;
@@ -9020,6 +9027,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 152, 0.34, 3, 0, 0.16, 89.8, materials.pavingEdge, 'Place Poelaert south sett border');
     box(g, 152, 0.34, 3, 0, 0.16, 161.2, materials.pavingEdge, 'Place Poelaert north sett border');
     for (const x of [-75, 75]) box(g, 3, 0.34, 72, x, 0.16, 126, materials.pavingEdge, 'Place Poelaert side sett border');
+    // Sett courses (pierre bleue) laid across the vast paved parvis, as on the real place.
+    for (let x = -72; x <= 72; x += 9) box(g, 0.9, 0.36, 70, x, 0.17, 126, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
+    for (let z = 94; z <= 158; z += 9) box(g, 148, 0.36, 0.9, 0, 0.17, z, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
     // Balustrade of the belvédère de la Place Poelaert along the west and north esplanade
     // edges — the déambulatoire 63 m above the lower city (fr.wikipedia, Belvédère).
     // The rail leaves openings around the twin Poelaert lift shafts (z 114..128).
@@ -9109,7 +9119,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     mesh(g, new THREE.ConeGeometry(15.5, 7, 4), slate, -88, 28.5, 138, 'Hôtel de Mérode-Westerloo hipped roof');
     box(g, 28, 1.4, 36, -88, 24.9, 138, stone, 'Hôtel de Mérode-Westerloo cornice');
     for (let z = 128; z <= 148; z += 5) for (const y of [6, 14, 22]) {
-      box(g, 0.35, 3.2, 1.8, -75.9, y, z, recess, 'Hôtel de Mérode-Westerloo window (rue aux Laines side)');
+      box(g, 0.35, 3.2, 1.8, -101.25, y, z, recess, 'Hôtel de Mérode-Westerloo window (rue aux Laines side)');
+      box(g, 0.35, 3.2, 1.8, -74.8, y, z, recess, 'Hôtel de Mérode-Westerloo window (place Poelaert side)');
     }
     // ...and the former hôtel "La Régence" (Ernest Jaspar, 1928-29, éclectique néo-Louis XIV)
     // at no 3 place Poelaert, on the north side toward rue de la Régence.
