@@ -11616,6 +11616,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A fanlight crowns the BELvue museum entrance door on the square facade.
     mesh(g, new THREE.CircleGeometry(1.2, 16, 0, Math.PI), materials.glass, 168, 6.3, 21.9, 'BELvue entrance fanlight');
+
+    // Capitals finish the piers flanking the Royal Stables gatehouse gate.
+    for (const side of [-1, 1]) {
+      box(g, 1.0, 0.3, 1.0, -70 + side * 4.5, 7.1, -68.9, materials.warmStone, 'Royal Stables gate pier capital');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
