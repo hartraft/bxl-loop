@@ -2553,3 +2553,7 @@ testCase('finials crown the Rue Royale lamp standards', () => {
 testCase('a sett square paves the Place Royale', () => {
   assert.match(palace, /'Place Royale sett square'/);
 });
+
+testCase('caps finish the end posts of the garden railing', () => {
+  assert.match(palace, /'Railing end post cap'/);
+});
