@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 525;
+const EXPECTED_ROUNDS = 550;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -742,4 +742,31 @@ testCase('rounds 511-525: Simón Bolívar bust (2 dec 2011) + pedestal + plaque,
   assert.match(surroundings, /'GdN bd Bolivar zebra kerb ramp east'/);
   assert.match(surroundings, /bo\.name = 'GdN bd Bolivar entrance bollards/);
   assert.match(surroundings, /pj\.name = 'GdN bd Simon Bolivar paving joints'/);
+});
+
+testCase('rounds 526-533: bd du Roi Albert II carriageway/sidewalks/kerbs/markings, 16 lamps + heads, 4 plaques, 8 trees', () => {
+  assert.match(surroundings, /'GdN bd du Roi Albert II carriageway \(Koning Albert II-laan\)'/);
+  assert.match(surroundings, /'GdN bd du Roi Albert II sidewalk east'/);
+  assert.match(surroundings, /cl\.name = 'GdN bd Roi Albert II centre line'/);
+  assert.match(surroundings, /'GdN bd Roi Albert II edge line east'/);
+  assert.match(surroundings, /lm\.name = 'GdN bd Roi Albert II lamp posts \(16\)'/);
+  assert.match(surroundings, /pl\.name = 'GdN bd Roi Albert II enamel plaques \(4\)'/);
+  assert.match(surroundings, /tc\.name = 'GdN bd Roi Albert II crowns'/);
+});
+
+testCase('rounds 534-550: De Lijn bus bays + canopies + columns + blinds, STIB shelter, coach terminal + sign, taxi stand + sign + yellow line, bus stop box, joints, direction sign, bins, tactile line', () => {
+  assert.match(surroundings, /bays\.name = 'GdN De Lijn bus bays/);
+  assert.match(surroundings, /'GdN De Lijn bay canopy ' \+ \(i \+ 1\)/);
+  assert.match(surroundings, /cc\.name = 'GdN De Lijn bay canopy columns'/);
+  assert.match(surroundings, /db\.name = 'GdN De Lijn destination blinds/);
+  assert.match(surroundings, /'GdN STIB bus shelter \(abri, lignes 14 20 57 58 61 88\)'/);
+  assert.match(surroundings, /cb\.name = 'GdN coach terminal bays/);
+  assert.match(surroundings, /'GdN coach terminal canopy/);
+  assert.match(surroundings, /'GdN taxi stand bay/);
+  assert.match(surroundings, /'GdN taxi stand yellow line/);
+  assert.match(surroundings, /'GdN STIB bus stop yellow box/);
+  assert.match(surroundings, /pj\.name = 'GdN bus bay joints'/);
+  assert.match(surroundings, /'GdN sign bus \/ autocars \/ taxis'/);
+  assert.match(surroundings, /bn\.name = 'GdN forecourt bus-area bins'/);
+  assert.match(surroundings, /'GdN forecourt tactile line portal->bus bays'/);
 });

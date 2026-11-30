@@ -15550,6 +15550,143 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       pj.count = 20; pj.name = 'GdN bd Simon Bolivar paving joints';
       g.add(pj);
     }
+    // Round 526: boulevard du Roi Albert II carriageway east of the tracks (local z -150..-166),
+    // running N-S (local X) past the WTC corner (fr.wikipedia bd du Roi Albert II: de la petite
+    // Ceinture à l'avenue de l'Héliport, passant par le bd Simon Bolivar; tours Proximus n°27, North Galaxy n°33).
+    box(g, 240, 0.3, 16, -20, 0.15, -158, materials.pavingA, 'GdN bd du Roi Albert II carriageway (Koning Albert II-laan)');
+    // Round 527: sidewalks both sides.
+    box(g, 240, 0.34, 6, -20, 0.17, -149, materials.pavingB, 'GdN bd du Roi Albert II sidewalk west');
+    box(g, 240, 0.34, 6, -20, 0.17, -167, materials.pavingB, 'GdN bd du Roi Albert II sidewalk east');
+    // Round 528: kerbs.
+    box(g, 240, 0.22, 0.5, -20, 0.3, -151, materials.pavingEdge, 'GdN bd Roi Albert II kerb west');
+    box(g, 240, 0.22, 0.5, -20, 0.3, -165, materials.pavingEdge, 'GdN bd Roi Albert II kerb east');
+    // Round 529: centre line + edge lines.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.04, 0.15), materials.plaster, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-140 + i * 12, 0.31, -158); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 20; cl.name = 'GdN bd Roi Albert II centre line';
+      g.add(cl);
+    }
+    box(g, 240, 0.04, 0.12, -20, 0.31, -152.2, materials.plaster, 'GdN bd Roi Albert II edge line west');
+    box(g, 240, 0.04, 0.12, -20, 0.31, -163.8, materials.plaster, 'GdN bd Roi Albert II edge line east');
+    // Round 530: lamps every 30 m.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 30, 3.5, -151.6); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); d.position.set(-140 + i * 30, 3.5, -164.5); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = n; lm.name = 'GdN bd Roi Albert II lamp posts (16)';
+      g.add(lm);
+    }
+    // Round 531: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), materials.glass, 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 30, 7.15, -151.6); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); d.position.set(-140 + i * 30, 7.15, -164.5); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); }
+      lh.count = n; lh.name = 'GdN bd Roi Albert II lamp heads';
+      g.add(lh);
+    }
+    // Round 532: enamel plaques "BOULEVARD DU ROI ALBERT II / KONING ALBERT II-LAAN", 4.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.7, 2.8), materials.enamelBlue, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-20.6, 2.4, -140 + i * 40); d.rotation.y = Math.PI / 2; d.updateMatrix(); pl.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      pl.count = 4; pl.name = 'GdN bd Roi Albert II enamel plaques (4)';
+      g.add(pl);
+    }
+    // Round 533: tree line along bd Roi Albert II west sidewalk, 8 trees.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.4, 8), materials.warmStone, 8);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.8, 12, 10), materials.green, 8);
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        d.position.set(-140 + i * 32, 2.1, -148.6); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(-140 + i * 32, 5.1, -148.6); d.scale.set(1, 1.25, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+        d.position.set(-140 + i * 32, 0.4, -148.6); d.updateMatrix(); tg.setMatrixAt(i, d.matrix);
+      }
+      tt.count = 8; tt.name = 'GdN bd Roi Albert II trunks';
+      tc.count = 8; tc.name = 'GdN bd Roi Albert II crowns';
+      tg.count = 8; tg.name = 'GdN bd Roi Albert II tree grates';
+      g.add(tt); g.add(tc); g.add(tg);
+    }
+    // Round 534: De Lijn regional bus bays on the forecourt (30+ regional lines depart from
+    // Brussels-North, incl. R14 R15 R29 R30 R31 R40 R41 R45 R50 R60 R90 X60 126 127 128 270-272 318 410 470 714).
+    {
+      const bays = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.1, 30), materials.pavingB, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 0.4, 70); d.updateMatrix(); bays.setMatrixAt(i, d.matrix); }
+      bays.count = 4; bays.name = 'GdN De Lijn bus bays (quais De Lijn, 4)';
+      g.add(bays);
+    }
+    // Round 535: bus bay canopies.
+    for (let i = 0; i < 4; i++) box(g, 3.6, 0.2, 26, -100 + i * 8, 3.2, 70, materials.concrete, 'GdN De Lijn bay canopy ' + (i + 1));
+    // Round 536: canopy columns.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 3, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 4; i++) for (const pz of [58, 82]) { d.position.set(-100 + i * 8, 1.6, pz); d.updateMatrix(); cc.setMatrixAt(n++, d.matrix); }
+      cc.count = n; cc.name = 'GdN De Lijn bay canopy columns';
+      g.add(cc);
+    }
+    // Round 537: bus destination blinds (enamel, route numbers) on the bays.
+    {
+      const db = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.5, 0.1), materials.enamelBlue, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 2.8, 70); d.updateMatrix(); db.setMatrixAt(i, d.matrix); }
+      db.count = 4; db.name = 'GdN De Lijn destination blinds (blinds R-lignes)';
+      g.add(db);
+    }
+    // Round 538: bus stop shelter on the forecourt for STIB 14/20/57/58/61/88.
+    box(g, 10, 3, 3.4, -60, 1.7, 88, materials.glass, 'GdN STIB bus shelter (abri, lignes 14 20 57 58 61 88)');
+    box(g, 10.6, 0.25, 3.9, -60, 3.5, 88, materials.concrete, 'GdN STIB bus shelter roof');
+    // Round 539: shelter bench.
+    box(g, 6, 0.08, 0.5, -60, 0.8, 87.4, materials.warmStone, 'GdN STIB shelter bench');
+    // Round 540: coach terminal bays (Eurolines/FlixBus international coaches at the CCN node).
+    {
+      const cb = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.1, 40), materials.pavingB, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(0 + i * 8, 0.4, 45); d.updateMatrix(); cb.setMatrixAt(i, d.matrix); }
+      cb.count = 3; cb.name = 'GdN coach terminal bays (autocars internationaux Eurolines/FlixBus, 3)';
+      g.add(cb);
+    }
+    // Round 541: coach terminal canopy.
+    box(g, 22, 0.25, 42, 4, 3.6, 45, materials.concrete, 'GdN coach terminal canopy (marquise autocars)');
+    // Round 542: coach terminal sign.
+    box(g, 4, 1.0, 0.15, 4, 4.4, 45, materials.enamelBlue, 'GdN coach terminal sign (autocars)');
+    // Round 543: taxi stand on the forecourt (station de taxis, CCN node).
+    box(g, 12, 0.08, 4, 30, 0.4, 40, materials.pavingB, 'GdN taxi stand bay (station de taxis)');
+    // Round 544: taxi sign.
+    box(g, 0.3, 3, 0.3, 30, 1.8, 42.4, materials.dark, 'GdN taxi sign post');
+    box(g, 2.2, 0.7, 0.12, 30, 3.5, 42.5, materials.plaster, 'GdN taxi sign (TAXI)');
+    // Round 545: taxi stand kerb markings (yellow line).
+    box(g, 12, 0.05, 0.3, 30, 0.42, 42.2, materials.yellowCeramic, 'GdN taxi stand yellow line (ligne jaune)');
+    // Round 546: STIB bus stop road markings (bus stop zigzag / yellow box at the kerb).
+    box(g, 30, 0.05, 2, -60, 0.32, 93.5, materials.yellowCeramic, 'GdN STIB bus stop yellow box (case jaune)');
+    // Round 547: bus bay pavement joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 30), materials.pavingEdge, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-103 + i * 8.5, 0.41, 70); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 8; pj.name = 'GdN bus bay joints';
+      g.add(pj);
+    }
+    // Round 548: forecourt directional sign to bus/coach/taxi stands.
+    box(g, 0.25, 3.2, 0.25, -20, 1.9, 60, materials.dark, 'GdN bus/coach/taxi sign post');
+    box(g, 3, 0.9, 0.12, -20, 3.6, 60, materials.enamelBlue, 'GdN sign bus / autocars / taxis');
+    // Round 549: forecourt bins near the bus bays.
+    {
+      const bn = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.9, 10), materials.dark, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-92 + i * 10, 0.75, 84); d.updateMatrix(); bn.setMatrixAt(i, d.matrix); }
+      bn.count = 3; bn.name = 'GdN forecourt bus-area bins';
+      g.add(bn);
+    }
+    // Round 550: forecourt tactile guidance from the portal to the bus bays.
+    box(g, 0.6, 0.06, 40, 10, 0.38, 42, materials.pavingEdge, 'GdN forecourt tactile line portal->bus bays');
     // __GDN_SURR_ROUNDS__
   });
 
