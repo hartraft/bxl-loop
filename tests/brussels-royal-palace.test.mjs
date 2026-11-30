@@ -4570,3 +4570,7 @@ testCase('Portico arch voussoir ticks', () => {
 testCase('Wing plinth drip grooves', () => {
   assert.match(palace, /'Wing plinth drip groove'/);
 });
+
+testCase('Dome clock center boss', () => {
+  assert.match(palace, /'Dome clock center boss'/);
+});
