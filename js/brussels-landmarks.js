@@ -8209,6 +8209,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.25, 0.4, 0.08, gx + side * 1.6, 1.3, 14, gilded, 'Garden railing gate hinge');
       }
     }
+
+    // Drip trays sit under the perron planters.
+    for (const side of [-1, 1]) {
+      box(g, 1.6, 0.1, 1.6, side * 9.8, 0.05, centralFace + 0.9, bronze, 'Perron planter drip tray');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

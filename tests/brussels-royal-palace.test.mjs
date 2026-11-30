@@ -4287,3 +4287,7 @@ testCase('Rear wing plinths', () => {
 testCase('Garden railing gate hinges', () => {
   assert.match(palace, /'Garden railing gate hinge'/);
 });
+
+testCase('Perron planter drip trays', () => {
+  assert.match(palace, /'Perron planter drip tray'/);
+});
