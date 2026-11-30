@@ -1787,3 +1787,9 @@ test('rounds 1761-1780: Broodhuis batch Q — pier capital studs, arch soffit be
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1781-1800: square batch Q — cobble row center joint beads, kerb top edge pins, mouth drain dots, plaque center studs, sign pole base beads, glare post cap pins, forecourt centers, star cardinal points, half-row offsets, wear patch edges, gully bars, crosswalk mids, bollard tops, tactile tops, junction hinges, ramp sides, plaza edge mids', () => {
+  for (const s of ['Grand-Place cobble row center joint gold beads', 'Grand-Place kerb north top edge gold pins', 'Grand-Place kerb south top edge gold pins', 'Grand-Place mouth drain gold dots', 'Grand-Place plaque center gold studs', 'Grand-Place sign pole base gold beads', 'Grand-Place glare shield post cap gold pins', 'Grand-Place Town Hall forecourt center gold bead', 'Grand-Place Broodhuis forecourt center gold bead', 'Grand-Place star north point gold pin', 'Grand-Place star cardinal points gold pins', 'Grand-Place half-row offset gold beads', 'Grand-Place wear patch edge gold dots', 'Grand-Place gully bar gold studs', 'Grand-Place crosswalk mid gold beads', 'Grand-Place bollard top gold pins', 'Grand-Place tactile strip top gold studs', 'Grand-Place junction hinge gold beads', 'Grand-Place ramp side gold pins', 'Grand-Place plaza edge mid gold dots']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
