@@ -18308,6 +18308,165 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1801-1850: pietonnier furniture: benches, litter bins, bicycle arches around the square
+    // centreville.bruxelles.be (bancs, poubelles publiques, arceaux pour les velos, nouvel eclairage); PR #137 rounds 65-67
+    {
+      const arr181_1801_0 = [
+        // Round 1801: bike arch 10/10 at x=62.6, z=50
+        [62.6, 0, 50, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.035, 6, 12, Math.PI), materials.dark, arr181_1801_0.length);
+        const dummy = new THREE.Object3D();
+        arr181_1801_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr181_1801_0.length;
+        im.name = 'Bicycle arches at the east square edge (arceaux velo)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr182_1801_1 = [
+        // Round 1802: lamp column 1/14 on the boulevard at x=-81.0, z=125.8
+        [-81, 3.75, 125.8],
+        // Round 1803: lamp column 2/14 on the boulevard at x=-68.6, z=125.8
+        [-68.6, 3.75, 125.8],
+        // Round 1804: lamp column 3/14 on the boulevard at x=-56.2, z=125.8
+        [-56.2, 3.75, 125.8],
+        // Round 1805: lamp column 4/14 on the boulevard at x=-43.8, z=125.8
+        [-43.8, 3.75, 125.8],
+        // Round 1806: lamp column 5/14 on the boulevard at x=-31.4, z=125.8
+        [-31.4, 3.75, 125.8],
+        // Round 1807: lamp column 6/14 on the boulevard at x=-19.0, z=125.8
+        [-19, 3.75, 125.8],
+        // Round 1808: lamp column 7/14 on the boulevard at x=-6.6, z=125.8
+        [-6.6, 3.75, 125.8],
+        // Round 1809: lamp column 8/14 on the boulevard at x=5.8, z=125.8
+        [5.8, 3.75, 125.8],
+        // Round 1810: lamp column 9/14 on the boulevard at x=18.2, z=125.8
+        [18.2, 3.75, 125.8],
+        // Round 1811: lamp column 10/14 on the boulevard at x=30.6, z=125.8
+        [30.6, 3.75, 125.8],
+        // Round 1812: lamp column 11/14 on the boulevard at x=43.0, z=125.8
+        [43, 3.75, 125.8],
+        // Round 1813: lamp column 12/14 on the boulevard at x=55.4, z=125.8
+        [55.4, 3.75, 125.8],
+        // Round 1814: lamp column 13/14 on the boulevard at x=67.8, z=125.8
+        [67.8, 3.75, 125.8],
+        // Round 1815: lamp column 14/14 on the boulevard at x=80.2, z=125.8
+        [80.2, 3.75, 125.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 7.5, 8), materials.dark, arr182_1801_1.length);
+        const dummy = new THREE.Object3D();
+        arr182_1801_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr182_1801_1.length;
+        im.name = 'Pietonnier lamp columns (poteaux d eclairage)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr183_1801_2 = [
+        // Round 1816: lamp arm 1/14 reaching over the pavement
+        [-81, 7.4, 125.8, 0, 0, 0],
+        // Round 1817: lamp arm 2/14 reaching over the pavement
+        [-68.6, 7.4, 125.8, 0, 0, 0],
+        // Round 1818: lamp arm 3/14 reaching over the pavement
+        [-56.2, 7.4, 125.8, 0, 0, 0],
+        // Round 1819: lamp arm 4/14 reaching over the pavement
+        [-43.8, 7.4, 125.8, 0, 0, 0],
+        // Round 1820: lamp arm 5/14 reaching over the pavement
+        [-31.4, 7.4, 125.8, 0, 0, 0],
+        // Round 1821: lamp arm 6/14 reaching over the pavement
+        [-19, 7.4, 125.8, 0, 0, 0],
+        // Round 1822: lamp arm 7/14 reaching over the pavement
+        [-6.6, 7.4, 125.8, 0, 0, 0],
+        // Round 1823: lamp arm 8/14 reaching over the pavement
+        [5.8, 7.4, 125.8, 0, 0, 0],
+        // Round 1824: lamp arm 9/14 reaching over the pavement
+        [18.2, 7.4, 125.8, 0, 0, 0],
+        // Round 1825: lamp arm 10/14 reaching over the pavement
+        [30.6, 7.4, 125.8, 0, 0, 0],
+        // Round 1826: lamp arm 11/14 reaching over the pavement
+        [43, 7.4, 125.8, 0, 0, 0],
+        // Round 1827: lamp arm 12/14 reaching over the pavement
+        [55.4, 7.4, 125.8, 0, 0, 0],
+        // Round 1828: lamp arm 13/14 reaching over the pavement
+        [67.8, 7.4, 125.8, 0, 0, 0],
+        // Round 1829: lamp arm 14/14 reaching over the pavement
+        [80.2, 7.4, 125.8, 0, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.08, 0.08), materials.dark, arr183_1801_2.length);
+        const dummy = new THREE.Object3D();
+        arr183_1801_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr183_1801_2.length;
+        im.name = 'Pietonnier lamp arms (bras)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr184_1801_3 = [
+        // Round 1830: lamp head 1/14 (night glow registered)
+        [-80, 7.35, 125.8],
+        // Round 1831: lamp head 2/14 (night glow registered)
+        [-67.6, 7.35, 125.8],
+        // Round 1832: lamp head 3/14 (night glow registered)
+        [-55.2, 7.35, 125.8],
+        // Round 1833: lamp head 4/14 (night glow registered)
+        [-42.8, 7.35, 125.8],
+        // Round 1834: lamp head 5/14 (night glow registered)
+        [-30.4, 7.35, 125.8],
+        // Round 1835: lamp head 6/14 (night glow registered)
+        [-18, 7.35, 125.8],
+        // Round 1836: lamp head 7/14 (night glow registered)
+        [-5.6, 7.35, 125.8],
+        // Round 1837: lamp head 8/14 (night glow registered)
+        [6.8, 7.35, 125.8],
+        // Round 1838: lamp head 9/14 (night glow registered)
+        [19.2, 7.35, 125.8],
+        // Round 1839: lamp head 10/14 (night glow registered)
+        [31.6, 7.35, 125.8],
+        // Round 1840: lamp head 11/14 (night glow registered)
+        [44, 7.35, 125.8],
+        // Round 1841: lamp head 12/14 (night glow registered)
+        [56.4, 7.35, 125.8],
+        // Round 1842: lamp head 13/14 (night glow registered)
+        [68.8, 7.35, 125.8],
+        // Round 1843: lamp head 14/14 (night glow registered)
+        [81.2, 7.35, 125.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.15, 0.3), materials.glowGlass, arr184_1801_3.length);
+        const dummy = new THREE.Object3D();
+        arr184_1801_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr184_1801_3.length;
+        im.name = 'Pietonnier lamp heads (tetes de lampadaire)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr185_1801_4 = [
+        // Round 1844: flower bed in planter 1/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-77, 0.62, 118.5],
+        // Round 1845: flower bed in planter 2/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-63, 0.62, 118.5],
+        // Round 1846: flower bed in planter 3/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-49, 0.62, 118.5],
+        // Round 1847: flower bed in planter 4/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-35, 0.62, 118.5],
+        // Round 1848: flower bed in planter 5/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-21, 0.62, 118.5],
+        // Round 1849: flower bed in planter 6/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-7, 0.62, 118.5],
+        // Round 1850: flower bed in planter 7/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [7, 0.62, 118.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(5.6, 0.3, 1.8), materials.green, arr185_1801_4.length);
+        const dummy = new THREE.Object3D();
+        arr185_1801_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr185_1801_4.length;
+        im.name = 'Boulevard planter flower beds (parterres fleuris)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

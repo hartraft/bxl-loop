@@ -1266,4 +1266,13 @@ testCase('rounds 1751-1800: premetro tunnel ventilation grilles on the boulevard
   assert.ok(source.includes("Bicycle arches at the east square edge (arceaux velo)"), 'missing mesh name: Bicycle arches at the east square edge (arceaux velo)');
 });
 
+testCase('rounds 1801-1850: pietonnier furniture: benches, litter bins, bicycle arches around the square', () => {
+  for (let r = 1801; r <= 1850; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bicycle arches at the east square edge (arceaux velo)"), 'missing mesh name: Bicycle arches at the east square edge (arceaux velo)');
+  assert.ok(source.includes("Pietonnier lamp columns (poteaux d eclairage)"), 'missing mesh name: Pietonnier lamp columns (poteaux d eclairage)');
+  assert.ok(source.includes("Pietonnier lamp arms (bras)"), 'missing mesh name: Pietonnier lamp arms (bras)');
+  assert.ok(source.includes("Pietonnier lamp heads (tetes de lampadaire)"), 'missing mesh name: Pietonnier lamp heads (tetes de lampadaire)');
+  assert.ok(source.includes("Boulevard planter flower beds (parterres fleuris)"), 'missing mesh name: Boulevard planter flower beds (parterres fleuris)');
+});
+
 // __MORE_BOURSE_TESTS__
