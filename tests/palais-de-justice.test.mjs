@@ -117,7 +117,8 @@ test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur gr
   assert.ok(palace.includes("'Belvédère balustrade (west edge)'"), 'belvedere balustrade on the esplanade edges');
   assert.ok(palace.includes("'Cartouche Cour de Cassation (pavillon ouest)'"), 'Cassation cartouche on the west pavilion');
   assert.ok(palace.includes("'Cartouche Cour d\\'Appel (pavillon est)'"), 'Appel cartouche on the east pavilion');
-  assert.ok(palace.includes("'Side facade central ressaut '"), 'central ressaut on each lateral facade');
+  assert.ok(palace.includes("'Side ressaut pier '"), 'central ressaut (piers + top band) on each lateral facade');
+  assert.ok(palace.includes("'Side ressaut top band '"), 'ressaut top band above the entrance');
   assert.ok(palace.includes("'Side ressaut pediment '"), 'pediment crowning each side ressaut');
   assert.ok(palace.includes("'Place Poelaert sett course (pierre bleue)'"), 'sett courses laid across the parvis');
   assert.ok(palace.includes("'Court annex block (local annexe de moindre hauteur)'"), 'built-over courts with lower annexes, as in the real palace');
