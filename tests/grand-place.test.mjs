@@ -1421,3 +1421,9 @@ test('rounds 544-563: Broodhuis batch B — keystone apex caps, gallery sill dri
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 564-583: square batch B — paving tone jitter, kerb shadow gaps, sign cap plates, plaque drip edges, bollard chains, tactile grooves, patch cross joints, gully screens, joint end blocks, ring diamonds, stub end caps, ramp cheeks, radial end blocks, name-stone bolts, junction lids, crosswalk ends, course pins, gap end blocks, floodlight lens rims', () => {
+  for (const s of ['paving tone jitter slabs', 'facade kerb shadow gaps', 'post cap plates', 'plaque top drip edges', 'bollard chain rings', 'tactile center grooves', 'patch inner cross joints', 'gully trash screens', 'expansion joint end blocks', 'portal ring corner diamonds', 'Broodhuis star corner diamonds', 'street stub end caps', 'curb ramp side cheeks', 'radial joint end blocks', 'kerb name stone bolts', 'junction box lids', 'crosswalk end stones', 'banded course corner pins', 'kerb shadow gap end blocks', 'floodlight lens rims']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
