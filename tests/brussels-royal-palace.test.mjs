@@ -2935,3 +2935,7 @@ testCase('piers divide the Place Royale arcade openings', () => {
 testCase('bases anchor the Place Royale arcade piers', () => {
   assert.match(palace, /'Place Royale arcade pier base'/);
 });
+
+testCase('capitals top the Place Royale arcade piers', () => {
+  assert.match(palace, /'Place Royale arcade pier capital'/);
+});

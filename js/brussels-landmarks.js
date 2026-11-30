@@ -9415,6 +9415,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.9, 0.4, 0.7, ax + e * 1.85, 0.2, 496.0, materials.paleStone, 'Place Royale arcade pier base');
       }
     }
+
+    // Capitals top the arcade piers of the Place Royale ground floor.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      for (const e of [-1, 1]) {
+        box(g, 0.9, 0.3, 0.7, ax + e * 1.85, 4.35, 496.0, materials.warmStone, 'Place Royale arcade pier capital');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
