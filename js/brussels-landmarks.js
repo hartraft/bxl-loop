@@ -8622,6 +8622,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 6, 4, 6, 0, 2, 500, materials.paleStone, 'Godfrey pedestal');
     box(g, 4.6, 2.2, 2.2, 0, 5.1, 500, materials.bronze, 'Godfrey horse');
     box(g, 1.2, 2.4, 0.8, 0, 7.0, 500, materials.bronze, 'Godfrey rider');
+
+    // Taller corner piers strengthen the corners of the Brussels Park railing (Suys, 1849).
+    for (const cx of [-172, 172]) {
+      for (const cz of [62, 402]) {
+        box(g, 1.2, 3.6, 1.2, cx, 1.8, cz, materials.paleStone, 'Park railing corner pier');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

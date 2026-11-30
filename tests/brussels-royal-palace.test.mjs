@@ -2324,3 +2324,7 @@ testCase('Godfrey of Bouillon statue stands at the centre of the Place Royale', 
 testCase('a bronze medallion is set into the top perron step', () => {
   assert.match(palace, /'Perron step medallion'/);
 });
+
+testCase('taller corner piers strengthen the park railing corners', () => {
+  assert.match(palace, /'Park railing corner pier'/);
+});
