@@ -3489,3 +3489,7 @@ testCase('muntins divide the central door side lights', () => {
 testCase('sill bands close the wing arcades', () => {
   assert.match(palace, /'Wing arcade sill'/);
 });
+
+testCase('speckles texture the Cour d’honneur gravel', () => {
+  assert.match(palace, /'Cour d’honneur gravel speckle'/);
+});

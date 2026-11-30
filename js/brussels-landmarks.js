@@ -7726,6 +7726,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 4.6, 0.2, 0.3, bx, 3.3, facadeZ + 0.14, ashlar, 'Wing arcade sill');
       }
     }
+
+    // Speckles texture the gravel of the Cour d'honneur court.
+    for (let gi = 0; gi < 40; gi++) {
+      box(g, 0.4, 0.04, 0.4, -36 + (gi * 7.3) % 72, 0.05, -52 + (gi * 5.1) % 30, moulding, 'Cour d’honneur gravel speckle');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
