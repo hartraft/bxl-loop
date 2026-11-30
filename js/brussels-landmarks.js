@@ -7259,6 +7259,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A glazed fanlight crowns the axial door of the palace south rear avant-corps.
     mesh(g, new THREE.CircleGeometry(1.7, 16, 0, Math.PI), glass, 0, 7.3, -63.58, 'South door fanlight');
+
+    // A mullion divides the south avant-corps door fanlight.
+    box(g, 0.05, 1.7, 0.05, 0, 8.1, -63.56, bronze, 'South fanlight mullion');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
