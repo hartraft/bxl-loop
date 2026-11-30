@@ -9344,6 +9344,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.3, 0.14, 25, side * 30.2, 0.08, 483, materials.pavingEdge, 'Place Royale square side kerb');
     }
+
+    // Raking cornices follow both slopes of the Place Royale pediment.
+    const prRkL = box(g, 10.44, 0.16, 0.18, -5, 13.5, 496.42, materials.warmStone, 'Place Royale raking cornice');
+    prRkL.rotation.z = Math.atan2(3, 10);
+    const prRkR = box(g, 10.44, 0.16, 0.18, 5, 13.5, 496.42, materials.warmStone, 'Place Royale raking cornice');
+    prRkR.rotation.z = -Math.atan2(3, 10);
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

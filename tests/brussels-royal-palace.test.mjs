@@ -2887,3 +2887,7 @@ testCase('side kerbs close the east and west edges of the Place Royale square', 
 testCase('abacus blocks top the curved gallery capitals', () => {
   assert.match(palace, /'Curved gallery abacus'/);
 });
+
+testCase('raking cornices follow both slopes of the Place Royale pediment', () => {
+  assert.match(palace, /'Place Royale raking cornice'/);
+});
