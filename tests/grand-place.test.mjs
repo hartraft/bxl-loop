@@ -1379,3 +1379,9 @@ test('round 423 (fix for codex P2 on #135): arcade openings, piers, arch ribs, v
   assert.ok(square.includes('vd.scale.set(Math.min(1, segW / 2.4), 1, 1);'));
   assert.ok(!square.includes('box(root, 1.72, 6.0, 0.24, x, 4.0, 0.19, glass'), 'fixed 1.72 m opening must be gone');
 });
+
+test('rounds 424-443: guild-house coursing grooves, pilaster capitals, hood label stops, pier water tables, cornice corbels, pediment recess, attic keystones, eave coping, downpipe shoes, fanlight bars, awning brackets, shutter rails, course corners, oculus hood, plinth corners, soffit trim, pediment ball, sill ends, cornice coping, name cartouche', () => {
+  for (const s of ["' facade coursing grooves'", "' pilaster string-course capitals'", "' window hood label stops'", "' arcade pier base water tables'", "' cornice bracket corbels'", "' gable pediment recess'", "' attic window keystones'", "' eave coping stones'", "' downpipe shoe outlets'", "' fanlight glazing bars'", "' awning gilded brackets'", "' shutter top rails'", "' string course corner blocks'", "' gable oculus hood mould'", "' plinth corner stones'", "' arcade soffit gold trim'", "' door pediment finial ball'", "' window sill end blocks'", "' cornice coping stone'", "' house name cartouche'"]) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});

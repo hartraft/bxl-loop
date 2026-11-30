@@ -1611,6 +1611,146 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(root, 0.28, 1.05, 0.12, 0, height + 0.95, 0.3, materials.gold, name + ' St Barbara statue');
       mesh(root, new THREE.SphereGeometry(0.15, 8, 6), materials.gold, 0, height + 1.65, 0.3, name + ' St Barbara statue head');
     }
+    const gd9 = new THREE.Object3D();
+    // R424: fine horizontal coursing grooves score every guild-house facade, as the real
+    // Gobertange/Euville stone is coursed.
+    {
+      const rows = Math.floor(height / 0.9);
+      const coursing = new THREE.InstancedMesh(new THREE.BoxGeometry(width - 0.4, 0.04, 0.03), materials.dark, rows);
+      for (let r = 0; r < rows; r++) { gd9.position.set(0, 1.6 + r * 0.9, 0.17); gd9.updateMatrix(); coursing.setMatrixAt(r, gd9.matrix); }
+      coursing.count = rows; coursing.name = name + ' facade coursing grooves'; root.add(coursing);
+    }
+    // R425: pilaster capital blocks at each string-course crossing.
+    {
+      const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.16, 0.22), stone, (bays + 1) * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let i = 0; i <= bays; i++) {
+          const px = -width / 2 + 0.7 + i * (width - 1.4) / bays;
+          gd9.position.set(px, wy - 1.3, 0.16); gd9.updateMatrix(); caps.setMatrixAt(n++, gd9.matrix);
+        }
+      }
+      caps.count = n; caps.name = name + ' pilaster string-course capitals'; root.add(caps);
+    }
+    // R426: label stops terminate every window hood mould end.
+    {
+      const stops = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.22, 0.2), materials.dark, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd9.position.set(wx + side * 0.72, wy + 0.88, 0.2); gd9.updateMatrix(); stops.setMatrixAt(n++, gd9.matrix); }
+        }
+      }
+      stops.count = n; stops.name = name + ' window hood label stops'; root.add(stops);
+    }
+    // R427: sloped water tables cap each arcade pier base.
+    {
+      const wts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.44, 0.06, 0.6), materials.dark, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd9.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 0.62, 0.4); gd9.rotation.x = 0.1; gd9.updateMatrix(); wts.setMatrixAt(n++, gd9.matrix); gd9.rotation.x = 0; }
+      }
+      wts.count = n; wts.name = name + ' arcade pier base water tables'; root.add(wts);
+    }
+    // R428: corbel brackets under every cornice modillion.
+    {
+      const cb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.3, 0.3), materials.warmStone, modillionCount);
+      for (let i = 0; i < modillionCount; i++) { gd9.position.set(-width / 2 + 0.5 + i * (width - 1) / (modillionCount - 1), height - 0.75, 0.3); gd9.updateMatrix(); cb.setMatrixAt(i, gd9.matrix); }
+      cb.count = modillionCount; cb.name = name + ' cornice bracket corbels'; root.add(cb);
+    }
+    // R429: recessed dark panel inside the gable pediment.
+    box(root, Math.min(3, width - 4), 1.4, 0.06, 0, height + 0.7, 0.14, materials.dark, name + ' gable pediment recess');
+    // R430: a keystone crowns each attic window.
+    {
+      const ks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.26, 0.16), stone, 2);
+      for (let i = 0; i < 2; i++) { gd9.position.set((i === 0 ? -1 : 1) * 0.55, height + 1.66, 0.18); gd9.updateMatrix(); ks.setMatrixAt(i, gd9.matrix); }
+      ks.count = 2; ks.name = name + ' attic window keystones'; root.add(ks);
+    }
+    // R431: coping stones close the roof tile courses at both eaves.
+    {
+      const cop = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.12, depth + 0.3), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gd9.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.1), height + 0.32, -depth / 2); gd9.updateMatrix(); cop.setMatrixAt(i, gd9.matrix); }
+      cop.count = 2; cop.name = name + ' eave coping stones'; root.add(cop);
+    }
+    // R432: flared shoe outlets at the foot of each downpipe.
+    {
+      const shoes = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.05, 0.16, 8), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd9.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), 0.12, 0.28); gd9.updateMatrix(); shoes.setMatrixAt(i, gd9.matrix); }
+      shoes.count = 2; shoes.name = name + ' downpipe shoe outlets'; root.add(shoes);
+    }
+    // R433: glazing bars divide each door fanlight.
+    {
+      const fb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.8, 0.04), materials.dark, 5);
+      for (let i = 0; i < 5; i++) { gd9.position.set(-0.32 + i * 0.16, 3.02, 0.5); gd9.updateMatrix(); fb.setMatrixAt(i, gd9.matrix); }
+      fb.count = 5; fb.name = name + ' fanlight glazing bars'; root.add(fb);
+    }
+    // R434: gilded angle brackets carry each awning.
+    {
+      const ab = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.05), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd9.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.2), 3.85, 0.7); gd9.updateMatrix(); ab.setMatrixAt(n++, gd9.matrix); }
+      }
+      ab.count = n; ab.name = name + ' awning gilded brackets'; root.add(ab);
+    }
+    // R435: top rails stiffen each pair of shutters.
+    {
+      const tr = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.05, 0.06), materials.dark, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd9.position.set(wx, wy + 0.82, 0.1); gd9.updateMatrix(); tr.setMatrixAt(n++, gd9.matrix); }
+      }
+      tr.count = n; tr.name = name + ' shutter top rails'; root.add(tr);
+    }
+    // R436: corner blocks terminate each string course.
+    {
+      const scb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.24, 0.24), materials.warmStone, floors * 2);
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (const side of [-1, 1]) { gd9.position.set(side * (width / 2 - 0.15), wy - 1.24, 0.2); gd9.updateMatrix(); scb.setMatrixAt(n++, gd9.matrix); }
+      }
+      scb.count = n; scb.name = name + ' string course corner blocks'; root.add(scb);
+    }
+    // R437: a hood mould shelters the gable oculus.
+    box(root, 1.2, 0.14, 0.18, 0, height + 2.02, 0.18, stone, name + ' gable oculus hood mould');
+    // R438: oversized plinth corner stones anchor the facade ends.
+    {
+      const pc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 1.5, 0.5), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gd9.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.2), 0.75, 0.2); gd9.updateMatrix(); pc.setMatrixAt(i, gd9.matrix); }
+      pc.count = 2; pc.name = name + ' plinth corner stones'; root.add(pc);
+    }
+    // R439: gilded edge trim runs along each arcade soffit.
+    {
+      const st = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.04, 0.05), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd9.position.set(wx, 3.16, 0.5); gd9.updateMatrix(); st.setMatrixAt(bay, gd9.matrix); }
+      st.count = bays; st.name = name + ' arcade soffit gold trim'; root.add(st);
+    }
+    // R440: a gilded ball crowns each door pediment.
+    mesh(root, new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 0, 3.42, 0.44, name + ' door pediment finial ball');
+    // R441: end blocks close each window sill.
+    {
+      const eb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.12, 0.2), materials.warmStone, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd9.position.set(wx + side * 0.62, wy - 0.78, 0.2); gd9.updateMatrix(); eb.setMatrixAt(n++, gd9.matrix); }
+        }
+      }
+      eb.count = n; eb.name = name + ' window sill end blocks'; root.add(eb);
+    }
+    // R442: a long coping stone caps the cornice.
+    box(root, width + 0.9, 0.1, 0.5, 0, height + 0.08, -depth / 2, materials.warmStone, name + ' cornice coping stone');
+    // R443: a bronze name/number cartouche hangs beside the door, as the real houses carry.
+    box(root, 0.6, 0.34, 0.06, width / 2 - 1.3, 2.6, 0.36, materials.bronze, name + ' house name cartouche');
     return root;
   }
 
