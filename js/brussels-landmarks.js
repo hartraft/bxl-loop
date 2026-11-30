@@ -10492,6 +10492,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -18; dx <= 18; dx += 1.2) {
       box(g, 0.25, 0.28, 0.3, 168 + dx, 21.85, 20.9, materials.warmStone, 'BELvue cornice dentil course');
     }
+
+    // Muntin bars divide the BELvue north-face windows.
+    for (let i = 0; i < 5; i++) {
+      box(g, 0.06, 4.5, 0.04, 168 - 13 + i * 6.5, 11, 50.15, materials.dark, 'BELvue north window mullion');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
