@@ -3964,3 +3964,7 @@ testCase('Central fanlight springers', () => {
 testCase('Wing arcade springers', () => {
   assert.match(palace, /'Wing arcade springer'/);
 });
+
+testCase('Portico column capital neckings', () => {
+  assert.match(palace, /'Portico column capital necking'/);
+});

@@ -8007,6 +8007,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Necking rings finish the top of each fluted portico column shaft.
+    for (let i = 0; i < 6; i++) {
+      for (const side of [-1, 1]) {
+        const cx = -13.75 + i * 5.5 + side * 1.1;
+        mesh(g, new THREE.TorusGeometry(1.05, 0.08, 6, 20), stone, cx, 14.6, centralFace - 3.2, 'Portico column capital necking');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
