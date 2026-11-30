@@ -1463,3 +1463,9 @@ test('rounds 684-703: Town Hall batch D — string-course crosses, hood apex bal
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 704-723: Broodhuis batch D — arch inner gold lines, hood apex balls, portal step nosings, shaft lancet gold sills, dome rib tips, gable side strips, cornice gold fascia, gallery gold mid rail, standard-bearer halos, side threshold, urn gold rims, pier top rings, oculus inner ring, dormer side balls, clock outer ring, gutter hangers, plinth gold dots, springer caps, canopy beads, tower plinth ring', () => {
+  for (const s of ['arcade arch inner gold lines', 'gallery hood apex balls', 'portal step gold nosings', 'shaft front lancet gold sills', 'dome rib gold tips', 'gable side gold strips', 'upper cornice gold fascia', 'gallery balustrade gold mid rail', 'standard-bearer halos', 'side door gold threshold', 'parapet urn gold rims', 'pier top gold rings', 'gable oculus inner gold ring', 'dormer pediment side balls', 'clock gold outer ring', 'gutter gold hangers', 'plinth rustication gold dots', 'gallery springer gold caps', 'Mary canopy gold beads', 'tower plinth gold ring']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});

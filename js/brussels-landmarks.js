@@ -5591,6 +5591,106 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // R643: gable inner panel gold border.
     box(root, 6.5, 0.06, 0.05, 0, height + 2.5 + 3.1, 0.4, materials.gold, 'King’s House gable panel top gold border');
     box(root, 6.5, 0.06, 0.05, 0, height + 2.5 + 1.12, 0.4, materials.gold, 'King’s House gable panel bottom gold border');
+    const kh12 = new THREE.Object3D();
+    // R704: ground arcade arch inner gold lines.
+    {
+      const ig = new THREE.InstancedMesh(new THREE.BoxGeometry(bayW - 0.7, 0.05, 0.06), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh12.position.set(-width / 2 + bayW * (i + 0.5), 6.45, 0.3); kh12.updateMatrix(); ig.setMatrixAt(i, kh12.matrix); }
+      ig.count = bays; ig.name = 'King’s House arcade arch inner gold lines'; root.add(ig);
+    }
+    // R705: first-gallery window hood gold apex balls.
+    {
+      const ha = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh12.position.set(-width / 2 + bayW * (i + 0.5), 13.24, 0.3); kh12.updateMatrix(); ha.setMatrixAt(i, kh12.matrix); }
+      ha.count = bays; ha.name = 'King’s House gallery hood apex balls'; root.add(ha);
+    }
+    // R706: portal step gold nosings.
+    {
+      const pn = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.35), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { kh12.position.set(0, 0.26 + (2 - i) * 0.22, 0.55 + i * 0.3 + 0.15); kh12.updateMatrix(); pn.setMatrixAt(i, kh12.matrix); }
+      pn.count = 3; pn.name = 'King’s House portal step gold nosings'; root.add(pn);
+    }
+    // R707: tower shaft front lancet gold sills.
+    {
+      const fs3 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.12, 0.3), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh12.position.set(0, [6.5, 15, 23.5, 32, 40.5, 48.5][i] - 2.4, towerZ + 1.55); kh12.updateMatrix(); fs3.setMatrixAt(i, kh12.matrix); }
+      fs3.count = 6; fs3.name = 'King’s House shaft front lancet gold sills'; root.add(fs3);
+    }
+    // R708: dome rib gold tip balls.
+    {
+      const dt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; kh12.position.set(Math.cos(a) * 0.4, 37.45, towerZ + Math.sin(a) * 0.4); kh12.updateMatrix(); dt.setMatrixAt(i, kh12.matrix); }
+      dt.count = 8; dt.name = 'King’s House dome rib gold tips'; root.add(dt);
+    }
+    // R709: central gable side gold strips.
+    {
+      const gs3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, gh + 2.5, 0.06), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh12.position.set((i === 0 ? -1 : 1) * (gw / 2 - 0.1), height + 2.5 + (gh + 2.5) / 2 - 1, 0.32); kh12.updateMatrix(); gs3.setMatrixAt(i, kh12.matrix); }
+      gs3.count = 2; gs3.name = 'King’s House gable side gold strips'; root.add(gs3);
+    }
+    // R710: upper cornice gold fascia line.
+    box(root, width + 0.95, 0.05, 0.1, 0, height - 0.42, 0.32, materials.gold, 'King’s House upper cornice gold fascia');
+    // R711: first-gallery balustrade gold mid rail.
+    box(root, width - 1.5, 0.06, 0.1, 0, 8.35, 0.56, materials.gold, 'King’s House gallery balustrade gold mid rail');
+    // R712: standard-bearer statue gold halo rings.
+    {
+      const sh3 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.18, 0.025, 6, 12), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh12.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 5, height + 1.35, 0.3); kh12.updateMatrix(); sh3.setMatrixAt(i, kh12.matrix); }
+      sh3.count = 6; sh3.name = 'King’s House standard-bearer halos'; root.add(sh3);
+    }
+    // R713: side entrance gold threshold strip.
+    box(root, 0.2, 0.05, 1.3, width / 2 + 0.08, 0.1, -depth / 2 + 4, materials.gold, 'King’s House side door gold threshold');
+    // R714: parapet urn gold rim rings.
+    {
+      const ur = new THREE.InstancedMesh(new THREE.TorusGeometry(0.23, 0.03, 6, 10), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh12.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.2), height + 1.42, 0.6); kh12.updateMatrix(); ur.setMatrixAt(i, kh12.matrix); }
+      ur.count = 2; ur.name = 'King’s House parapet urn gold rims'; root.add(ur);
+    }
+    // R715: ground gallery pier gold top rings.
+    {
+      const pt = new THREE.InstancedMesh(new THREE.TorusGeometry(0.24, 0.03, 6, 12).rotateX(Math.PI / 2), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh12.position.set(x + side * (bayW / 2 - 0.1), 6.95, 0.28); kh12.updateMatrix(); pt.setMatrixAt(n++, kh12.matrix); } }
+      pt.count = n; pt.name = 'King’s House pier top gold rings'; root.add(pt);
+    }
+    // R716: gable oculus gold ring inner.
+    cylinder(root, 0.38, 0.38, 0.05, 0, height + 5.0, 0.36, materials.gold, 20).name = 'King’s House gable oculus inner gold ring';
+    // R717: dormer pediment gold side balls (repeat set).
+    {
+      const db3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 14);
+      let n = 0;
+      for (let i = 0; i < 7; i++) for (const side of [-1, 1]) { kh12.position.set(-width / 2 + 3 + i * 4.3 + side * 0.65, height + 2.9, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh12.updateMatrix(); db3.setMatrixAt(n++, kh12.matrix); }
+      db3.count = n; db3.name = 'King’s House dormer pediment side balls'; root.add(db3);
+    }
+    // R718: clock face gold outer ring.
+    cylinder(root, 1.15, 1.15, 0.06, 0, 29.0, towerZ + 1.48, materials.gold, 24).name = 'King’s House clock gold outer ring';
+    // R719: eave gutter gold hangers.
+    {
+      const gh2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.2, 0.05), materials.gold, 12);
+      for (let i = 0; i < 12; i++) { kh12.position.set(-width / 2 + 1 + i * (width - 2) / 11, height + 0.68, 0.6); kh12.updateMatrix(); gh2.setMatrixAt(i, kh12.matrix); }
+      gh2.count = 12; gh2.name = 'King’s House gutter gold hangers'; root.add(gh2);
+    }
+    // R720: plinth rustication gold corner dots.
+    {
+      const rc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh12.position.set(side * (width / 2 - 0.4), 0.5 + i * 0.4, 0.35); kh12.updateMatrix(); rc3.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), kh12.matrix); }
+      rc3.count = 6; rc3.name = 'King’s House plinth rustication gold dots'; root.add(rc3);
+    }
+    // R721: first-gallery arch springer gold caps.
+    {
+      const sc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh12.position.set(x + side * (bayW / 2 - 0.12), 8.78, 0.44); kh12.updateMatrix(); sc3.setMatrixAt(n++, kh12.matrix); } }
+      sc3.count = n; sc3.name = 'King’s House gallery springer gold caps'; root.add(sc3);
+    }
+    // R722: Virgin Mary canopy gold bead row.
+    {
+      const mb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { kh12.position.set(-0.9 + i * 0.45, 20.42, 0.3); kh12.updateMatrix(); mb2.setMatrixAt(i, kh12.matrix); }
+      mb2.count = 5; mb2.name = 'King’s House Mary canopy gold beads'; root.add(mb2);
+    }
+    // R723: tower base plinth gold top ring.
+    cylinder(root, 2.1, 2.1, 0.08, 0, 1.02, towerZ, materials.gold, 8).name = 'King’s House tower plinth gold ring';
   }
 
   function grandPlace(g) {
