@@ -14289,6 +14289,173 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 210, 0.4, 0.7, 0, 7.2, -22.1, materials.paleStone, 'GdN rear face cornice at deck level');
     // Round 285: tower south face base door (tower entrance from the south).
     box(g, 3.6, 3.2, 0.2, 98, 1.6, -17.6, materials.dark, 'GdN tower south base door (entree sud de la tour)');
+    // Round 286: awning hinge barrels on the four retail awnings.
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 0.12, 0.12, 5, ax, 3.18, 0.6, materials.dark, 'GdN awning hinge barrel at x=' + ax);
+    // Round 287: awning side cheeks.
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 0.08, 0.9, 1.6, ax - 2.45, 2.75, 1.3, materials.dark, 'GdN awning cheek west at x=' + ax);
+    // Round 288: awning support arms.
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 0.08, 1.6, 0.08, ax + 2.2, 2.6, 1.1, materials.dark, 'GdN awning support arm at x=' + ax);
+    // Round 289: awning valance strips (bandeau de store).
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 5, 0.35, 0.06, ax, 2.45, 2.05, materials.canvas, 'GdN awning valance at x=' + ax);
+    // Round 290: shop door leaves in the retail bays (every other bay).
+    {
+      const sd = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 2.4, 0.1), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7 || i % 2) continue;
+        d.position.set(x, 1.4, 0.42); d.updateMatrix(); sd.setMatrixAt(n++, d.matrix);
+      }
+      sd.count = n; sd.name = 'GdN retail door leaves (portes, 14)';
+      g.add(sd);
+    }
+    // Round 291: door handles on the retail doors.
+    {
+      const dh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.5, 0.12), materials.bronze, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7 || i % 2) continue;
+        d.position.set(x + 0.55, 1.3, 0.5); d.updateMatrix(); dh.setMatrixAt(n++, d.matrix);
+      }
+      dh.count = n; dh.name = 'GdN retail door handles (poignées)';
+      g.add(dh);
+    }
+    // Round 292: retail kick plates.
+    {
+      const kp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.3, 0.12), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7 || i % 2) continue;
+        d.position.set(x, 0.35, 0.44); d.updateMatrix(); kp.setMatrixAt(n++, d.matrix);
+      }
+      kp.count = n; kp.name = 'GdN retail kick plates (plinthes)';
+      g.add(kp);
+    }
+    // Round 293: rear face brick panel joints (east face), instanced.
+    {
+      const bj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.05, 210), materials.warmStone, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-21.85, 4 + i * 2.6, 0); d.rotation.y = Math.PI / 2; d.updateMatrix(); bj.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      bj.count = 5; bj.name = 'GdN rear face brick joints';
+      g.add(bj);
+    }
+    // Round 294: rear face corner quoins (track side).
+    {
+      const q = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.8, 1.1), materials.warmStone, 2 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-105, 105]) for (let i = 0; i < 8; i++) { d.position.set(cx, 0.8 + i * 2, -21.9); d.rotation.y = Math.PI / 2; d.updateMatrix(); q.setMatrixAt(n++, d.matrix); d.rotation.set(0, 0, 0); }
+      q.count = n; q.name = 'GdN rear face corner quoins';
+      g.add(q);
+    }
+    // Round 295: rear face downpipes at both ends.
+    mesh(g, new THREE.CylinderGeometry(0.12, 0.12, 7, 8), materials.dark, -105.5, 3.5, -21.9, 'GdN rear downpipe north');
+    mesh(g, new THREE.CylinderGeometry(0.12, 0.12, 7, 8), materials.dark, 105.5, 3.5, -21.9, 'GdN rear downpipe south');
+    // Round 296: tower base surround on the facade line (pierre naturelle frame around the tower).
+    box(g, 15, 16, 1.2, 98, 8, -3.9, materials.paleStone, 'GdN tower base facade frame');
+    // Round 297: tower base windows flanking the entrance.
+    box(g, 2, 3, 0.15, 93.5, 3, -4.35, materials.glass, 'GdN tower base window west');
+    box(g, 2, 3, 0.15, 102.5, 3, -4.35, materials.glass, 'GdN tower base window east');
+    // Round 298: forecourt lamps along the station front, every 24 m.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-108 + i * 24, 3.5, 28); d.updateMatrix(); lm.setMatrixAt(i, d.matrix); }
+      lm.count = 10; lm.name = 'GdN forecourt lamp posts (matts, 10)';
+      g.add(lm);
+    }
+    // Round 299: lamp heads (glow at night).
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.35, 10, 8), materials.glass, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-108 + i * 24, 7.15, 28); d.updateMatrix(); lh.setMatrixAt(i, d.matrix); }
+      lh.count = 10; lh.name = 'GdN forecourt lamp heads (lanternes)';
+      g.add(lh);
+    }
+    // Round 300: lamp base flanges.
+    {
+      const lf = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.24, 0.28, 0.15, 10), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-108 + i * 24, 0.08, 28); d.updateMatrix(); lf.setMatrixAt(i, d.matrix); }
+      lf.count = 10; lf.name = 'GdN lamp base flanges (platines)';
+      g.add(lf);
+    }
+    // Round 301: forecourt benches facing the facade.
+    {
+      const fb = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.08, 0.6), materials.warmStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-60 + i * 24, 0.75, 26); d.updateMatrix(); fb.setMatrixAt(i, d.matrix); }
+      fb.count = 6; fb.name = 'GdN forecourt benches (bancs, 6)';
+      g.add(fb);
+    }
+    // Round 302: bench legs.
+    {
+      const bl2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.7, 0.5), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (const lx of [-1, 1]) { d.position.set(-60 + i * 24 + lx, 0.35, 26); d.updateMatrix(); bl2.setMatrixAt(n++, d.matrix); }
+      bl2.count = n; bl2.name = 'GdN bench legs';
+      g.add(bl2);
+    }
+    // Round 303: forecourt bollards along the kerb, every 12 m.
+    {
+      const fb2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-114 + i * 12, 0.45, 29.6); d.updateMatrix(); fb2.setMatrixAt(i, d.matrix); }
+      fb2.count = 20; fb2.name = 'GdN forecourt kerb bollards (bornes, 20)';
+      g.add(fb2);
+    }
+    // Round 304: forecourt paving joints every 6 m.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 20), materials.pavingEdge, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-120 + i * 6, 0.31, 20); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 40; pj.name = 'GdN forecourt paving joints';
+      g.add(pj);
+    }
+    // Round 305: kerb chamfer caps at the forecourt corners.
+    box(g, 0.8, 0.3, 0.8, -120, 0.35, 30, materials.pavingEdge, 'GdN forecourt kerb corner north');
+    box(g, 0.8, 0.3, 0.8, 120, 0.35, 30, materials.pavingEdge, 'GdN forecourt kerb corner south');
+    // Round 306: gully gratings along the forecourt kerb.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-108 + i * 24, 0.33, 29.8); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      gg.count = 10; gg.name = 'GdN forecourt gully gratings (grilles d\'avaloir)';
+      g.add(gg);
+    }
+    // Round 307: tree pits along the forecourt, 8 instanced (grilles + guards).
+    {
+      const tp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-84 + i * 24, 0.36, 24); d.updateMatrix(); tp.setMatrixAt(i, d.matrix); }
+      tp.count = 8; tp.name = 'GdN forecourt tree grates (grilles d\'arbre, 8)';
+      g.add(tp);
+    }
+    // Round 308: tree trunks in the forecourt pits.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.4, 8), materials.warmStone, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-84 + i * 24, 2.0, 24); d.updateMatrix(); tt.setMatrixAt(i, d.matrix); }
+      tt.count = 8; tt.name = 'GdN forecourt tree trunks (fûts)';
+      g.add(tt);
+    }
+    // Round 309: tree crowns (Brussels planes), instanced.
+    {
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.9, 12, 10), materials.green, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-84 + i * 24, 5.2, 24); d.scale.set(1, 1.25, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1); }
+      tc.count = 8; tc.name = 'GdN forecourt tree crowns (houppiers)';
+      g.add(tc);
+    }
+    // Round 310: forecourt directional sign to the premetro/bus station (CCN side, west).
+    box(g, 0.25, 3.2, 0.25, -118, 1.6, 20, materials.dark, 'GdN forecourt sign post');
+    box(g, 2.6, 0.9, 0.12, -118, 3.6, 20, materials.enamelBlue, 'GdN forecourt direction sign (prémétro + bus + taxis)');
     // __GDN_ROUNDS__
   });
 

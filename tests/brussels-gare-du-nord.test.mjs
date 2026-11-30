@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 285;
+const EXPECTED_ROUNDS = 310;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -462,4 +462,33 @@ testCase('rounds 271-285: banner brackets, bins + lids + cigarette bins, planter
   assert.match(gdn, /rw\.count = 20; rw\.name = 'GdN rear face clerestory windows/);
   assert.match(gdn, /'GdN rear face cornice at deck level'/);
   assert.match(gdn, /'GdN tower south base door/);
+});
+
+testCase('rounds 286-292: awning hinges/cheeks/arms/valances, retail doors + handles + kick plates', () => {
+  assert.match(gdn, /'GdN awning hinge barrel at x=' \+ ax/);
+  assert.match(gdn, /'GdN awning valance at x=' \+ ax/);
+  assert.match(gdn, /sd\.name = 'GdN retail door leaves/);
+  assert.match(gdn, /dh\.name = 'GdN retail door handles/);
+  assert.match(gdn, /kp\.name = 'GdN retail kick plates/);
+});
+
+testCase('rounds 293-310: rear face joints/quoins/downpipes, tower base frame + windows, forecourt lamps/benches/bollards/joints/corners/gullies/tree pits/trunks/crowns, direction sign', () => {
+  assert.match(gdn, /bj\.name = 'GdN rear face brick joints'/);
+  assert.match(gdn, /q\.name = 'GdN rear face corner quoins'/);
+  assert.match(gdn, /'GdN rear downpipe south'/);
+  assert.match(gdn, /'GdN tower base facade frame'/);
+  assert.match(gdn, /'GdN tower base window east'/);
+  assert.match(gdn, /lm\.name = 'GdN forecourt lamp posts/);
+  assert.match(gdn, /lh\.name = 'GdN forecourt lamp heads/);
+  assert.match(gdn, /lf\.name = 'GdN lamp base flanges/);
+  assert.match(gdn, /fb\.name = 'GdN forecourt benches/);
+  assert.match(gdn, /bl2\.name = 'GdN bench legs'/);
+  assert.match(gdn, /fb2\.name = 'GdN forecourt kerb bollards/);
+  assert.match(gdn, /pj\.name = 'GdN forecourt paving joints'/);
+  assert.match(gdn, /'GdN forecourt kerb corner south'/);
+  assert.match(gdn, /gg\.name = 'GdN forecourt gully gratings/);
+  assert.match(gdn, /tp\.name = 'GdN forecourt tree grates/);
+  assert.match(gdn, /tt\.name = 'GdN forecourt tree trunks/);
+  assert.match(gdn, /tc\.name = 'GdN forecourt tree crowns/);
+  assert.match(gdn, /'GdN forecourt direction sign/);
 });
