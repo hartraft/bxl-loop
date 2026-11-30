@@ -3344,3 +3344,7 @@ testCase('end blocks terminate the wing string courses', () => {
 testCase('gilded mid panels fill the garden railing', () => {
   assert.match(palace, /'Gilded garden railing mid panel'/);
 });
+
+testCase('end caps close the central balcony flower box', () => {
+  assert.match(palace, /'Central balcony flower box cap'/);
+});

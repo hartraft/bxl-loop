@@ -7622,6 +7622,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let px = -31.5; px <= 33; px += 3) {
       box(g, 2.7, 0.3, 0.06, px, 0.86, 14, gilded, 'Gilded garden railing mid panel');
     }
+
+    // End caps close the central balcony flower box at both ends.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.5, 1.2, side * 2.6, 11.6, centralFace + 1.1, moulding, 'Central balcony flower box cap');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
