@@ -3331,3 +3331,8 @@ testCase('a carriage gate opens the Cour d’honneur to the south', () => {
   assert.match(palace, /'Cour d’honneur rear gate'/);
   assert.match(palace, /'Cour d’honneur rear gate arch'/);
 });
+
+testCase('chimney stacks with pots rise from the rear range roof', () => {
+  assert.match(palace, /'Palace chimney'/);
+  assert.match(palace, /'Palace chimney pot'/);
+});

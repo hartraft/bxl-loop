@@ -7602,6 +7602,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A carriage gate with an arched head opens the Cour d'honneur through the rear range.
     box(g, 5.2, 6.4, 0.3, 0, 3.2, -48.05, shadow, 'Cour d’honneur rear gate');
     mesh(g, new THREE.TorusGeometry(2.6, 0.18, 8, 20, Math.PI), ashlar, 0, 6.4, -48.05, 'Cour d’honneur rear gate arch');
+
+    // Chimney stacks with pots rise from the rear range roof of the palace.
+    for (const cx of [-40, 40]) {
+      box(g, 1.2, 2.5, 1.2, cx, 21.15, -54, ashlar, 'Palace chimney');
+      cylinder(g, 0.3, 0.35, 0.9, cx, 22.85, -54, ashlar, 8).name = 'Palace chimney pot';
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
