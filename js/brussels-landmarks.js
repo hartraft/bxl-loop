@@ -10641,6 +10641,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 344, 0.15, 0.3, 0, 0.07, 402, materials.dark, 'Park railing base course');
     box(g, 0.3, 0.15, 340, -172, 0.07, 232, materials.dark, 'Park railing base course');
     box(g, 0.3, 0.15, 340, 172, 0.07, 232, materials.dark, 'Park railing base course');
+
+    // Sills sit under the Rue Royale hotel windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 7; i++) {
+        box(g, 2.6, 0.2, 0.3, side * 12.5, 4.9, 415 + i * 12, materials.warmStone, 'Rue Royale facade window sill');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
