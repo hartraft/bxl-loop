@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 260;
+const EXPECTED_ROUNDS = 285;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -432,4 +432,34 @@ testCase('rounds 246-260: expansion joints, retail glazing/signs/awnings, canopy
   assert.match(gdn, /nw\.name = 'GdN north end face windows/);
   assert.match(gdn, /'GdN hall west gutter/);
   assert.match(gdn, /dp\.name = 'GdN hall parapet downpipe outlets'/);
+});
+
+testCase('rounds 261-270: roof hatch, ventilation grilles, radio mast, plant screens, gutters, downpipe, coping, socle joints/coursing/corners', () => {
+  assert.match(gdn, /'GdN hall roof access hatch/);
+  assert.match(gdn, /vg\.count = 10; vg\.name = 'GdN hall roof ventilation grilles/);
+  assert.match(gdn, /'GdN central roof radio mast'/);
+  assert.match(gdn, /'GdN central roof plant screen east'/);
+  assert.match(gdn, /'GdN central roof gutter'/);
+  assert.match(gdn, /'GdN central roof downpipe south'/);
+  assert.match(gdn, /'GdN hall parapet coping west/);
+  assert.match(gdn, /'GdN socle expansion joint'/);
+  assert.match(gdn, /sc\.count = 2; sc\.name = 'GdN socle coursing lines'/);
+  assert.match(gdn, /cb\.count = 4; cb\.name = 'GdN socle corner blocks'/);
+});
+
+testCase('rounds 271-285: banner brackets, bins + lids + cigarette bins, planters + shrubs, PMR ramp + rails, tactile strip, forecourt, rear clerestory + cornice, tower south door', () => {
+  assert.match(gdn, /'GdN banner bracket east'/);
+  assert.match(gdn, /wb\.count = 3; wb\.name = 'GdN portal waste bins/);
+  assert.match(gdn, /bl\.name = 'GdN bin lids/);
+  assert.match(gdn, /cb2\.name = 'GdN cigarette bins/);
+  assert.match(gdn, /'GdN portal planter box east \(bac\)'/);
+  assert.match(gdn, /sh\.count = n; sh\.name = 'GdN planter shrubs/);
+  assert.match(gdn, /'GdN PMR access ramp \(rampe PMR\)'/);
+  assert.match(gdn, /'GdN ramp handrail inner'/);
+  assert.match(gdn, /'GdN portal tactile paving strip'/);
+  assert.match(gdn, /box\(g, 240, 0\.3, 20, 0, 0\.15, 20, materials\.pavingA, 'GdN station forecourt paving/);
+  assert.match(gdn, /'GdN forecourt kerb \(bordure\)'/);
+  assert.match(gdn, /rw\.count = 20; rw\.name = 'GdN rear face clerestory windows/);
+  assert.match(gdn, /'GdN rear face cornice at deck level'/);
+  assert.match(gdn, /'GdN tower south base door/);
 });
