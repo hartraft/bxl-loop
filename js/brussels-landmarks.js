@@ -15315,6 +15315,176 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1351-1400: blue-stone socle dressings: refend grooves on the side faces, cellar grates, utility doors, water table, corner quoins
+    // A001/31241 (soubassement en pierre bleue, portes a linteau droit des locaux utilitaires, soupiraux); PR #137 rounds 43-45/205/230
+    {
+      const arr140_1351_0 = [
+        // Round 1351: refend joint groove 4/10 on the west socle face at z=-12
+        [-53.06, 2.5, -12],
+        // Round 1352: refend joint groove 5/10 on the west socle face at z=-4
+        [-53.06, 2.5, -4],
+        // Round 1353: refend joint groove 6/10 on the west socle face at z=4
+        [-53.06, 2.5, 4],
+        // Round 1354: refend joint groove 7/10 on the west socle face at z=12
+        [-53.06, 2.5, 12],
+        // Round 1355: refend joint groove 8/10 on the west socle face at z=20
+        [-53.06, 2.5, 20],
+        // Round 1356: refend joint groove 9/10 on the west socle face at z=28
+        [-53.06, 2.5, 28],
+        // Round 1357: refend joint groove 10/10 on the west socle face at z=36
+        [-53.06, 2.5, 36],
+        // Round 1358: refend joint groove 1/10 on the east socle face at z=-36
+        [53.06, 2.5, -36],
+        // Round 1359: refend joint groove 2/10 on the east socle face at z=-28
+        [53.06, 2.5, -28],
+        // Round 1360: refend joint groove 3/10 on the east socle face at z=-20
+        [53.06, 2.5, -20],
+        // Round 1361: refend joint groove 4/10 on the east socle face at z=-12
+        [53.06, 2.5, -12],
+        // Round 1362: refend joint groove 5/10 on the east socle face at z=-4
+        [53.06, 2.5, -4],
+        // Round 1363: refend joint groove 6/10 on the east socle face at z=4
+        [53.06, 2.5, 4],
+        // Round 1364: refend joint groove 7/10 on the east socle face at z=12
+        [53.06, 2.5, 12],
+        // Round 1365: refend joint groove 8/10 on the east socle face at z=20
+        [53.06, 2.5, 20],
+        // Round 1366: refend joint groove 9/10 on the east socle face at z=28
+        [53.06, 2.5, 28],
+        // Round 1367: refend joint groove 10/10 on the east socle face at z=36
+        [53.06, 2.5, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 4.7, 0.05), materials.dark, arr140_1351_0.length);
+        const dummy = new THREE.Object3D();
+        arr140_1351_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr140_1351_0.length;
+        im.name = 'Bourse socle refend grooves side faces (refends)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr141_1351_1 = [
+        // Round 1368: cellar grate 1/4 beside the stair on the west side at x=-20
+        [-20, 0.06, 41.6],
+        // Round 1369: cellar grate 2/4 beside the stair on the west side at x=-25
+        [-25, 0.06, 41.6],
+        // Round 1370: cellar grate 3/4 beside the stair on the west side at x=-30
+        [-30, 0.06, 41.6],
+        // Round 1371: cellar grate 4/4 beside the stair on the west side at x=-35
+        [-35, 0.06, 41.6],
+        // Round 1372: cellar grate 1/4 beside the stair on the east side at x=20
+        [20, 0.06, 41.6],
+        // Round 1373: cellar grate 2/4 beside the stair on the east side at x=25
+        [25, 0.06, 41.6],
+        // Round 1374: cellar grate 3/4 beside the stair on the east side at x=30
+        [30, 0.06, 41.6],
+        // Round 1375: cellar grate 4/4 beside the stair on the east side at x=35
+        [35, 0.06, 41.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.08, 0.6), materials.dark, arr141_1351_1.length);
+        const dummy = new THREE.Object3D();
+        arr141_1351_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr141_1351_1.length;
+        im.name = 'Bourse cellar areaway grates (soupiraux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr142_1351_2 = [
+        // Round 1376: utility door with straight lintel in the socle at x=-40
+        [-40, 1.6, 41.3],
+        // Round 1377: utility door with straight lintel in the socle at x=-32
+        [-32, 1.6, 41.3],
+        // Round 1378: utility door with straight lintel in the socle at x=-24
+        [-24, 1.6, 41.3],
+        // Round 1379: utility door with straight lintel in the socle at x=24
+        [24, 1.6, 41.3],
+        // Round 1380: utility door with straight lintel in the socle at x=32
+        [32, 1.6, 41.3],
+        // Round 1381: utility door with straight lintel in the socle at x=40
+        [40, 1.6, 41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 2.6, 0.3), materials.dark, arr142_1351_2.length);
+        const dummy = new THREE.Object3D();
+        arr142_1351_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr142_1351_2.length;
+        im.name = 'Bourse socle utility doors (portes a linteau droit)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr143_1351_3 = [
+        // Round 1382: water-table moulding segment 1/4 on the west socle face
+        [-53.2, 5.08, -24],
+        // Round 1383: water-table moulding segment 2/4 on the west socle face
+        [-53.2, 5.08, -8],
+        // Round 1384: water-table moulding segment 3/4 on the west socle face
+        [-53.2, 5.08, 8],
+        // Round 1385: water-table moulding segment 4/4 on the west socle face
+        [-53.2, 5.08, 24],
+        // Round 1386: water-table moulding segment 1/4 on the east socle face
+        [53.2, 5.08, -24],
+        // Round 1387: water-table moulding segment 2/4 on the east socle face
+        [53.2, 5.08, -8],
+        // Round 1388: water-table moulding segment 3/4 on the east socle face
+        [53.2, 5.08, 8],
+        // Round 1389: water-table moulding segment 4/4 on the east socle face
+        [53.2, 5.08, 24],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.15, 12), materials.blueStone, arr143_1351_3.length);
+        const dummy = new THREE.Object3D();
+        arr143_1351_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr143_1351_3.length;
+        im.name = 'Bourse socle water table moulding segments (bandeau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr144_1351_4 = [
+        // Round 1390: big blue-stone quoin at socle corner (-52.8, -40.8)
+        [-52.8, 2.5, -40.8],
+        // Round 1391: big blue-stone quoin at socle corner (-52.8, 40.8)
+        [-52.8, 2.5, 40.8],
+        // Round 1392: big blue-stone quoin at socle corner (52.8, -40.8)
+        [52.8, 2.5, -40.8],
+        // Round 1393: big blue-stone quoin at socle corner (52.8, 40.8)
+        [52.8, 2.5, 40.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 5, 1.2), materials.blueStone, arr144_1351_4.length);
+        const dummy = new THREE.Object3D();
+        arr144_1351_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr144_1351_4.length;
+        im.name = 'Bourse socle corner quoin blocks (blocs d angle)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr145_1351_5 = [
+        // Round 1394: bracket-mounted floodlight head 1/12 on the cella front at x=-49.5
+        [-49.5, 19.6, 30.6],
+        // Round 1395: bracket-mounted floodlight head 2/12 on the cella front at x=-40.5
+        [-40.5, 19.6, 30.6],
+        // Round 1396: bracket-mounted floodlight head 3/12 on the cella front at x=-31.5
+        [-31.5, 19.6, 30.6],
+        // Round 1397: bracket-mounted floodlight head 4/12 on the cella front at x=-22.5
+        [-22.5, 19.6, 30.6],
+        // Round 1398: bracket-mounted floodlight head 5/12 on the cella front at x=-13.5
+        [-13.5, 19.6, 30.6],
+        // Round 1399: bracket-mounted floodlight head 6/12 on the cella front at x=-4.5
+        [-4.5, 19.6, 30.6],
+        // Round 1400: bracket-mounted floodlight head 7/12 on the cella front at x=4.5
+        [4.5, 19.6, 30.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.3, 0.2), materials.dark, arr145_1351_5.length);
+        const dummy = new THREE.Object3D();
+        arr145_1351_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr145_1351_5.length;
+        im.name = 'Bourse cella bracket floodlights (projecteurs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

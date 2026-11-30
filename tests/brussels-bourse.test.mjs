@@ -1181,4 +1181,14 @@ testCase('rounds 1301-1350: 2020-2023 restoration (Robbrecht en Daem, BEAU, Popo
   assert.ok(source.includes("Bourse socle refend grooves side faces (refends)"), 'missing mesh name: Bourse socle refend grooves side faces (refends)');
 });
 
+testCase('rounds 1351-1400: blue-stone socle dressings: refend grooves on the side faces, cellar grates, utility doors, water table, corner quoins', () => {
+  for (let r = 1351; r <= 1400; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse socle refend grooves side faces (refends)"), 'missing mesh name: Bourse socle refend grooves side faces (refends)');
+  assert.ok(source.includes("Bourse cellar areaway grates (soupiraux)"), 'missing mesh name: Bourse cellar areaway grates (soupiraux)');
+  assert.ok(source.includes("Bourse socle utility doors (portes a linteau droit)"), 'missing mesh name: Bourse socle utility doors (portes a linteau droit)');
+  assert.ok(source.includes("Bourse socle water table moulding segments (bandeau)"), 'missing mesh name: Bourse socle water table moulding segments (bandeau)');
+  assert.ok(source.includes("Bourse socle corner quoin blocks (blocs d angle)"), 'missing mesh name: Bourse socle corner quoin blocks (blocs d angle)');
+  assert.ok(source.includes("Bourse cella bracket floodlights (projecteurs)"), 'missing mesh name: Bourse cella bracket floodlights (projecteurs)');
+});
+
 // __MORE_BOURSE_TESTS__
