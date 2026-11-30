@@ -3972,3 +3972,7 @@ testCase('Portico column capital neckings', () => {
 testCase('Pediment tympanum inner frame', () => {
   assert.match(palace, /'Pediment tympanum inner frame'/);
 });
+
+testCase('Dome base cornice water table', () => {
+  assert.match(palace, /'Dome base cornice water table'/);
+});

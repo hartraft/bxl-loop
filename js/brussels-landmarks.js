@@ -8018,6 +8018,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // An inner frame lines the tympanum panel of the central pediment.
     box(g, 20, 0.25, 0.2, 0, 23.75, centralFace + 0.4, moulding, 'Pediment tympanum inner frame');
+
+    // A water-table slab tops the dome base cornice.
+    cylinder(g, 9.4, 9.4, 0.14, 0, 29.86, -1, ashlar, 32).name = 'Dome base cornice water table';
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
