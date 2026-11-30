@@ -1445,3 +1445,9 @@ test('rounds 624-643: Broodhuis batch C — keystone gold caps, gallery glints, 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 644-663: square batch C — course chamfers, kerb bolts, sign mid collars, plaque bottom drips, chain swags, tactile side grooves, patch gold dots, gully side walls, joint cheeks, ring diamonds, star diamonds, stub cheeks, ramp nosings, radial hub, name-stone cheeks, cable entries, crosswalk grooves, gold pins, shadow stones, bracket bolts', () => {
+  for (const s of ['course edge chamfers', 'kerb bolt heads', 'post mid collars', 'plaque bottom drip edges', 'bollard chain mid swags', 'tactile side grooves', 'patch gold corner dots', 'gully side walls', 'expansion joint side cheeks', 'portal ring inner diamonds', 'Broodhuis star inner diamonds', 'stub sett row side cheeks', 'curb ramp top nosings', 'central radial hub stone', 'kerb name stone cheeks', 'junction box cable entries', 'crosswalk center grooves', 'banded course gold pins', 'kerb shadow center stones', 'floodlight bracket bolts']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
