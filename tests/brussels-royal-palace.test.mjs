@@ -3176,3 +3176,8 @@ testCase('pilasters frame the BELvue museum entrance', () => {
   assert.match(palace, /'BELvue entrance pilaster'/);
   assert.match(palace, /'BELvue entrance pilaster capital'/);
 });
+
+testCase('laurel urns mark the corners of the sunken parterres', () => {
+  assert.match(palace, /'Parterre corner urn'/);
+  assert.match(palace, /'Parterre corner urn foliage'/);
+});

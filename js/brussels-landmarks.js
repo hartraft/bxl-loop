@@ -7526,6 +7526,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.3, 0.45, 1.0, ax, 24.2, centralFace + 0.5, ashlar, 8).name = 'Central pediment acroterion';
     }
     mesh(g, new THREE.SphereGeometry(0.5, 12, 8), ashlar, 0, 29.9, centralFace + 0.5, 'Central pediment acroterion');
+
+    // Clipped laurel urns mark the corners of each sunken parterre of the jardin d'honneur.
+    for (const u of [[-17.5, 10.9], [-9.5, 10.9], [-17.5, 13.9], [-9.5, 13.9], [-55, 10.9], [-21, 10.9], [-55, 13.9], [-21, 13.9]]) {
+      cylinder(g, 0.35, 0.5, 0.9, u[0], 0.45, u[1], potMat, 10).name = 'Parterre corner urn';
+      mesh(g, new THREE.SphereGeometry(0.42, 10, 8), potMat, u[0], 1.15, u[1], 'Parterre corner urn foliage');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
