@@ -3273,3 +3273,7 @@ testCase('a fanlight crowns the Palace of the Nation main door', () => {
   assert.match(palace, /'Palace of the Nation main door fanlight'/);
   assert.match(palace, /'Palace of the Nation fanlight bar'/);
 });
+
+testCase('a relief panel fills the Palace of the Nation tympanum', () => {
+  assert.match(palace, /'Palace of the Nation tympanum relief'/);
+});

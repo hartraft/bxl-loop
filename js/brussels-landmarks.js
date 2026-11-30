@@ -9902,6 +9902,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A glazed semicircular fanlight crowns the Palace of the Nation main door under the pediment.
     mesh(g, new THREE.CircleGeometry(1.6, 16, 0, Math.PI), materials.glass, 0, 8.6, 402.85, 'Palace of the Nation main door fanlight');
     box(g, 0.08, 3.2, 0.05, 0, 8.6, 402.9, materials.bronze, 'Palace of the Nation fanlight bar');
+
+    // A sculpted relief panel fills the tympanum of the Palace of the Nation pediment.
+    box(g, 6, 2.6, 0.15, 0, 16.6, 402.4, materials.warmStone, 'Palace of the Nation tympanum relief');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
