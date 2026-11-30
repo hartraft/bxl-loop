@@ -1823,3 +1823,9 @@ test('rounds 1881-1900: guild-house set T — arc jamb dots, lintel mid crown pi
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1901-1920: Town Hall batch S — lancet glass mid beads, sill top edge pins, buttress mid slope dots, arcade keystone crown studs, wing window frame beads, balcony post top pins, merlon side dots, tower string front upper beads, belfry bottom slat pins, lantern base ring dots, spire upper rib beads, dragon tail coil pins, halo side arc dots, portal riser studs, tympanum arc beads, shaft window hood pins, wing gable oculus dots, cornice top face studs, niche hood base beads, coping mid pins', () => {
+  for (const s of ['Lancet glass mid gold beads', 'Lancet sill top edge gold pins', 'Buttress mid slope gold dots', 'Wing arcade keystone crown gold studs', 'Wing window frame mid gold beads', 'Balcony rail post top gold pins', 'Merlon side face gold dots', 'Tower string front upper gold beads', 'Belfry louver bottom slat gold pins', 'Lantern base ring gold dots', 'Spire upper rib gold beads', 'Dragon tail coil gold pins', 'Halo side arc gold dots', 'Portal step riser gold studs', 'Portal tympanum arc gold beads', 'Tower shaft window hood gold pins', 'Wing gable oculus gold dots', 'Cornice top face gold studs', 'Facade niche hood base gold beads', 'Parapet coping mid gold pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
