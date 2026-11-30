@@ -4457,3 +4457,7 @@ testCase('Place Royale arcade inner rings', () => {
 testCase('Place Royale colonnade drip edges', () => {
   assert.match(palace, /'Place Royale colonnade drip edge'/);
 });
+
+testCase('Godfrey statue plume', () => {
+  assert.match(palace, /'Godfrey statue plume'/);
+});

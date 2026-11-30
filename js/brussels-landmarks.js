@@ -11414,6 +11414,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 7.4, 0.1, 0.3, side * 36, 9.0, 530.5, materials.roof, 'Place Royale colonnade drip edge');
       box(g, 7.4, 0.1, 0.3, side * 36, 9.0, 469.5, materials.roof, 'Place Royale colonnade drip edge');
     }
+
+    // A plume tops the helmet of the Godfrey rider.
+    box(g, 0.12, 0.6, 0.12, 0, 8.5, 500, materials.gold, 'Godfrey statue plume');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
