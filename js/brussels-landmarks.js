@@ -10858,6 +10858,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A stone step leads up to the BELvue north-face door toward the park.
     box(g, 4.6, 0.3, 1.0, 168, 0.15, 49.6, materials.pavingEdge, 'BELvue north door step');
+
+    // Cap blocks finish the top of the BELvue corner quoin chains.
+    for (const side of [-1, 1]) {
+      box(g, 0.7, 0.4, 0.7, 168 + side * 17.9, 22.6, 36, materials.warmStone, 'BELvue corner quoin cap');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
