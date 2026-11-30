@@ -11601,6 +11601,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A stone step leads up to the Academy Palace portico main door.
     box(g, 5, 0.3, 1.2, -168, 0.15, 20.2, materials.pavingEdge, 'Academy Palace door step');
+
+    // A wall-mounted lamp lights the Academy Palace garden.
+    mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.glass, -168, 2.9, 55.6, 'Academy garden wall lamp');
+    box(g, 0.3, 0.3, 0.1, -168, 2.9, 55.7, materials.dark, 'Academy garden wall lamp bracket');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
