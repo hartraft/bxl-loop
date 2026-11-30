@@ -2843,3 +2843,7 @@ testCase('hinge straps secure the south avant-corps axial door', () => {
 testCase('a coping course finishes the Place Royale parapet', () => {
   assert.match(palace, /'Place Royale parapet coping'/);
 });
+
+testCase('a sett line runs down the centre of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square centre line'/);
+});

@@ -9261,6 +9261,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A coping course finishes the Place Royale parapet.
     box(g, 72, 0.12, 1.4, 0, 13.66, 496.2, materials.paleStone, 'Place Royale parapet coping');
+
+    // A contrasting sett line runs down the centre of the Place Royale square.
+    box(g, 0.3, 0.06, 25, 0, 0.09, 483, materials.pavingEdge, 'Place Royale square centre line');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
