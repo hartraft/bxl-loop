@@ -10899,6 +10899,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.1, 0.25, 1.1, side * 36, 8.85, 473 + i * 6, materials.warmStone, 'Place Royale colonnade capital');
       }
     }
+
+    // The rider of the Godfrey statue extends an arm toward the sword.
+    box(g, 0.9, 0.16, 0.16, 0.4, 7.6, 500, materials.bronze, 'Godfrey rider arm');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
