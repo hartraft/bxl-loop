@@ -1607,3 +1607,9 @@ test('rounds 1161-1180: guild-house set K \u2014 sill horn blocks, pier inner ba
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1181-1200: Town Hall batch J \u2014 lancet vertical glints, buttress face seam pins, pier capital face beads, knight helmet plumes, wing cornice drip beads, tower string top beads, portal lower rail, louver mid bars, lantern pier mid beads, spire base ring beads, dragon wing tips, Michael pedestal balls, merlon flank beads, string-course top pins, sill mid beads, balcony corner balls, niche base beads, shaft window top beads, plinth face pins, parapet inner corner balls', () => {
+  for (const s of ['Lancet glass vertical gold glints', 'Buttress face gold seam pins', 'Arcade pier capital face gold beads', 'Knight helmet plume gold tips', 'Wing cornice drip gold beads', 'Tower string course top gold beads', 'Portal door lower gold rail', 'Belfry louver mid gold bars', 'Lantern pier mid gold beads', 'Spire base ring gold beads', 'Dragon wing tip gold beads', 'Saint Michael pedestal gold balls', 'Merlon flank gold beads', 'Arcade string course top gold pins', 'Lancet sill mid gold beads', 'Stone balcony corner gold balls', 'Facade niche base gold beads', 'Tower shaft window top gold beads', 'Wing plinth face gold pins', 'Parapet inner corner gold balls']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
