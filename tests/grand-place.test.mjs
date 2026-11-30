@@ -1547,3 +1547,9 @@ test('rounds 964-983: square batch G \u2014 cobble speckle pins, kerb face lines
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 984-1000: guild-house set H (final) \u2014 window latch pins, pier capital beads, bulkhead panels, door ring pull, gable finial ball, cornice end volutes, quoin base plates, downpipe spouts, valance scallop beads, curtain rod ends, string-course corner beads, roof end finials, plinth drip edge, oculus sill bead, sign brackets, cartouche studs, corner finial crowns', () => {
+  for (const s of ['window gold latch pins', 'arcade pier capital gold beads', 'shopfront bulkhead gold panels', 'door gold ring pull', 'gable finial gold ball', 'cornice end gold volutes', 'quoin base gold plates', 'downpipe outlet gold spouts', 'awning valance scallop gold beads', 'window curtain rod gold ends', 'string course corner gold beads', 'roof end gold finial balls', 'plinth face gold drip edge', 'gable oculus sill gold bead', 'shopfront sign gold brackets', 'name cartouche gold studs', 'corner finial gold crowns']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
