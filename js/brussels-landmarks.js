@@ -11234,6 +11234,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cornice band tops the BELvue north face toward the park.
     box(g, 38, 0.8, 1.0, 168, 22.6, 50.0, materials.warmStone, 'BELvue north facade cornice');
+
+    // Shutters flank the BELvue windows on the square facade.
+    for (let i = 0; i < 5; i++) {
+      const wx = 168 - 13 + i * 6.5;
+      box(g, 0.8, 4.2, 0.08, wx - 1.6, 15, 22.15, materials.dark, 'BELvue window shutter');
+      box(g, 0.8, 4.2, 0.08, wx + 1.6, 15, 22.15, materials.dark, 'BELvue window shutter');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
