@@ -2678,3 +2678,7 @@ testCase('a bronze kick plate protects the Place Royale facade door', () => {
 testCase('a bronze kick plate protects the south avant-corps door', () => {
   assert.match(palace, /'South door kick plate'/);
 });
+
+testCase('lintels crown the Place Royale colonnade windows', () => {
+  assert.match(palace, /'Place Royale colonnade window lintel'/);
+});

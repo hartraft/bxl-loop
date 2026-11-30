@@ -9053,6 +9053,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bronze kick plate protects the foot of the Place Royale facade door.
     box(g, 3.2, 0.45, 0.06, 0, 0.35, 496.05, materials.bronze, 'Place Royale door kick plate');
+
+    // Lintels crown the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.25, 0.2, 2.0, side * 35.78, 6.9, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window lintel');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
