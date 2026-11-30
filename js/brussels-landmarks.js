@@ -17639,6 +17639,165 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1601-1650: Place de la Bourse granite sett courses across the 130 m square (repaved 2015, car-free since 29 June 2015)
+    // en.wikipedia Place de la Bourse (created after the covering of the Senne 1867-1871; pedestrianised 2015); centreville.bruxelles.be (revêtement pierre bleue/pavés 2015-2019)
+    {
+      const arr162_1601_0 = [
+        // Round 1601: sett course band 48/60 across the square at z=114.5 m
+        [0, 0.03, 114.5],
+        // Round 1602: sett course band 49/60 across the square at z=116.0 m
+        [0, 0.03, 116],
+        // Round 1603: sett course band 50/60 across the square at z=117.5 m
+        [0, 0.03, 117.5],
+        // Round 1604: sett course band 51/60 across the square at z=119.0 m
+        [0, 0.03, 119],
+        // Round 1605: sett course band 52/60 across the square at z=120.5 m
+        [0, 0.03, 120.5],
+        // Round 1606: sett course band 53/60 across the square at z=122.0 m
+        [0, 0.03, 122],
+        // Round 1607: sett course band 54/60 across the square at z=123.5 m
+        [0, 0.03, 123.5],
+        // Round 1608: sett course band 55/60 across the square at z=125.0 m
+        [0, 0.03, 125],
+        // Round 1609: sett course band 56/60 across the square at z=126.5 m
+        [0, 0.03, 126.5],
+        // Round 1610: sett course band 57/60 across the square at z=128.0 m
+        [0, 0.03, 128],
+        // Round 1611: sett course band 58/60 across the square at z=129.5 m
+        [0, 0.03, 129.5],
+        // Round 1612: sett course band 59/60 across the square at z=131.0 m
+        [0, 0.03, 131],
+        // Round 1613: sett course band 60/60 across the square at z=132.5 m
+        [0, 0.03, 132.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(130, 0.05, 1.4), materials.pavingB, arr162_1601_0.length);
+        const dummy = new THREE.Object3D();
+        arr162_1601_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr162_1601_0.length;
+        im.name = 'Place de la Bourse granite sett courses (pavage 2015)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr163_1601_1 = [
+        // Round 1614: blue-stone paving strip 1/20 of the boulevard at z=113.5 m
+        [0, 0, 113.5],
+        // Round 1615: blue-stone paving strip 2/20 of the boulevard at z=114.4 m
+        [0, 0, 114.4],
+        // Round 1616: blue-stone paving strip 3/20 of the boulevard at z=115.3 m
+        [0, 0, 115.3],
+        // Round 1617: blue-stone paving strip 4/20 of the boulevard at z=116.2 m
+        [0, 0, 116.2],
+        // Round 1618: blue-stone paving strip 5/20 of the boulevard at z=117.1 m
+        [0, 0, 117.1],
+        // Round 1619: blue-stone paving strip 6/20 of the boulevard at z=118.0 m
+        [0, 0, 118],
+        // Round 1620: blue-stone paving strip 7/20 of the boulevard at z=118.9 m
+        [0, 0, 118.9],
+        // Round 1621: blue-stone paving strip 8/20 of the boulevard at z=119.8 m
+        [0, 0, 119.8],
+        // Round 1622: blue-stone paving strip 9/20 of the boulevard at z=120.7 m
+        [0, 0, 120.7],
+        // Round 1623: blue-stone paving strip 10/20 of the boulevard at z=121.6 m
+        [0, 0, 121.6],
+        // Round 1624: blue-stone paving strip 11/20 of the boulevard at z=122.5 m
+        [0, 0, 122.5],
+        // Round 1625: blue-stone paving strip 12/20 of the boulevard at z=123.4 m
+        [0, 0, 123.4],
+        // Round 1626: blue-stone paving strip 13/20 of the boulevard at z=124.3 m
+        [0, 0, 124.3],
+        // Round 1627: blue-stone paving strip 14/20 of the boulevard at z=125.2 m
+        [0, 0, 125.2],
+        // Round 1628: blue-stone paving strip 15/20 of the boulevard at z=126.1 m
+        [0, 0, 126.1],
+        // Round 1629: blue-stone paving strip 16/20 of the boulevard at z=127.0 m
+        [0, 0, 127],
+        // Round 1630: blue-stone paving strip 17/20 of the boulevard at z=127.9 m
+        [0, 0, 127.9],
+        // Round 1631: blue-stone paving strip 18/20 of the boulevard at z=128.8 m
+        [0, 0, 128.8],
+        // Round 1632: blue-stone paving strip 19/20 of the boulevard at z=129.7 m
+        [0, 0, 129.7],
+        // Round 1633: blue-stone paving strip 20/20 of the boulevard at z=130.6 m
+        [0, 0, 130.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(170, 0.06, 1.6), materials.blueStone, arr163_1601_1.length);
+        const dummy = new THREE.Object3D();
+        arr163_1601_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr163_1601_1.length;
+        im.name = 'Boulevard Anspach blue-stone paving strips (pierre bleue 2015-2019)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr164_1601_2 = [
+        // Round 1634: kerb ramp at (-30, 43)
+        [-30, 0.05, 43],
+        // Round 1635: kerb ramp at (30, 43)
+        [30, 0.05, 43],
+        // Round 1636: kerb ramp at (-30, 133)
+        [-30, 0.05, 133],
+        // Round 1637: kerb ramp at (30, 133)
+        [30, 0.05, 133],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.1, 1.1), materials.pavingEdge, arr164_1601_2.length);
+        const dummy = new THREE.Object3D();
+        arr164_1601_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr164_1601_2.length;
+        im.name = 'Kerb ramps at the square crossings (abaisses de trottoir)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr165_1601_3 = [
+        // Round 1638: tactile bump 1/3 at crossing (-8, 108)
+        [-8.4, 0.06, 106.2],
+        // Round 1639: tactile bump 1/3 at crossing (8, 108)
+        [7.6, 0.06, 109.8],
+        // Round 1640: tactile bump 1/3 at crossing (-8, 134)
+        [-8.4, 0.06, 132.2],
+        // Round 1641: tactile bump 1/3 at crossing (8, 134)
+        [7.6, 0.06, 135.8],
+        // Round 1642: tactile bump 2/3 at crossing (-8, 108)
+        [-8, 0.06, 106.2],
+        // Round 1643: tactile bump 2/3 at crossing (8, 108)
+        [8, 0.06, 109.8],
+        // Round 1644: tactile bump 2/3 at crossing (-8, 134)
+        [-8, 0.06, 132.2],
+        // Round 1645: tactile bump 2/3 at crossing (8, 134)
+        [8, 0.06, 135.8],
+        // Round 1646: tactile bump 3/3 at crossing (-8, 108)
+        [-7.6, 0.06, 106.2],
+        // Round 1647: tactile bump 3/3 at crossing (8, 108)
+        [8.4, 0.06, 109.8],
+        // Round 1648: tactile bump 3/3 at crossing (-8, 134)
+        [-7.6, 0.06, 132.2],
+        // Round 1649: tactile bump 3/3 at crossing (8, 134)
+        [8.4, 0.06, 135.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.03, 0.3), materials.dark, arr165_1601_3.length);
+        const dummy = new THREE.Object3D();
+        arr165_1601_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr165_1601_3.length;
+        im.name = 'Tactile paving bumps at the crossings (bandes podotactiles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr166_1601_4 = [
+        // Round 1650: bollard 1/20 on the stair-foot kerb (z=43.2) at x=-63.0
+        [-63, 0.45, 43.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 0.9, 8), materials.dark, arr166_1601_4.length);
+        const dummy = new THREE.Object3D();
+        arr166_1601_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr166_1601_4.length;
+        im.name = 'Place de la Bourse bollards (bornes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

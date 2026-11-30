@@ -1227,4 +1227,13 @@ testCase('rounds 1551-1600: front etage balconies, cella coursing joints (pierre
   assert.ok(source.includes("Place de la Bourse granite sett courses (pavage 2015)"), 'missing mesh name: Place de la Bourse granite sett courses (pavage 2015)');
 });
 
+testCase('rounds 1601-1650: Place de la Bourse granite sett courses across the 130 m square (repaved 2015, car-free since 29 June 2015)', () => {
+  for (let r = 1601; r <= 1650; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Place de la Bourse granite sett courses (pavage 2015)"), 'missing mesh name: Place de la Bourse granite sett courses (pavage 2015)');
+  assert.ok(source.includes("Boulevard Anspach blue-stone paving strips (pierre bleue 2015-2019)"), 'missing mesh name: Boulevard Anspach blue-stone paving strips (pierre bleue 2015-2019)');
+  assert.ok(source.includes("Kerb ramps at the square crossings (abaisses de trottoir)"), 'missing mesh name: Kerb ramps at the square crossings (abaisses de trottoir)');
+  assert.ok(source.includes("Tactile paving bumps at the crossings (bandes podotactiles)"), 'missing mesh name: Tactile paving bumps at the crossings (bandes podotactiles)');
+  assert.ok(source.includes("Place de la Bourse bollards (bornes)"), 'missing mesh name: Place de la Bourse bollards (bornes)');
+});
+
 // __MORE_BOURSE_TESTS__
