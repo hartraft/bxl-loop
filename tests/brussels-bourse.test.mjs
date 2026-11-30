@@ -1293,4 +1293,12 @@ testCase('rounds 1851-1900: boulevard planters: flower beds (parterres fleuris) 
   assert.ok(source.includes("Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)"), 'missing mesh name: Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)');
 });
 
+testCase('rounds 1901-1950: bilingual enamel street name plaques (plaques de rue en email bleu, FR/NL) on the square ring and flanking streets', () => {
+  for (let r = 1901; r <= 1950; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)"), 'missing mesh name: Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)');
+  assert.ok(source.includes("Street plaque wall brackets (consoles)"), 'missing mesh name: Street plaque wall brackets (consoles)');
+  assert.ok(source.includes("1949 De Heu building cornice bands"), 'missing mesh name: 1949 De Heu building cornice bands');
+  assert.ok(source.includes("1949 De Heu building quoin blocks"), 'missing mesh name: 1949 De Heu building quoin blocks');
+});
+
 // __MORE_BOURSE_TESTS__

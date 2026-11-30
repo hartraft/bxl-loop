@@ -18725,6 +18725,154 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1901-1950: bilingual enamel street name plaques (plaques de rue en email bleu, FR/NL) on the square ring and flanking streets
+    // Brussels bilingual enamel street signs standard; PR #137 round 62; street names: place de la Bourse/Beursplein, boulevard Anspach/Anspachlaan, rue Auguste Orts, rue de la Bourse/Beursstraat, rue Henri Maus, rue du Midi, rue Paul Devaux, rue Jules Van Praet, Plattesteen
+    {
+      const arr198_1901_0 = [
+        // Round 1901: enamel plaque "place de la Bourse/Beursplein" at (0, 41.5)
+        [0, 1.9, 41.85, 0, -1.571, 0],
+        // Round 1902: enamel plaque "boulevard Anspach/Anspachlaan" at (-38, 68)
+        [-38, 1.9, 68.35, 0, 1.571, 0],
+        // Round 1903: enamel plaque "rue Auguste Orts/Auguste Ortsstraat" at (-65.5, 88)
+        [-65.5, 1.9, 88.35, 0, 1.571, 0],
+        // Round 1904: enamel plaque "rue de la Bourse/Beursstraat" at (65.5, 88)
+        [65.5, 1.9, 88.35, 0, -1.571, 0],
+        // Round 1905: enamel plaque "rue Henri Maus/Henri Mausstraat" at (-20, 133)
+        [-20, 1.9, 133.35, 0, 1.571, 0],
+        // Round 1906: enamel plaque "rue du Midi/Zuidstraat" at (20, 133)
+        [20, 1.9, 133.35, 0, -1.571, 0],
+        // Round 1907: enamel plaque "rue Paul Devaux" at (-75, 122)
+        [-75, 1.9, 122.35, 0, 1.571, 0],
+        // Round 1908: enamel plaque "rue Jules Van Praet" at (75, 122)
+        [75, 1.9, 122.35, 0, -1.571, 0],
+        // Round 1909: enamel plaque "Plattesteen" at (34, 138)
+        [34, 1.9, 138.35, 0, -1.571, 0],
+        // Round 1910: enamel plaque "rue du Marche aux Poulets" at (-34, 148)
+        [-34, 1.9, 148.35, 0, 1.571, 0],
+        // Round 1911: enamel plaque "place de la Bourse/Beursplein" at (12, 41.5)
+        [12, 1.9, 41.85, 0, -1.571, 0],
+        // Round 1912: enamel plaque "boulevard Anspach/Anspachlaan" at (-12, 133)
+        [-12, 1.9, 133.35, 0, 1.571, 0],
+        // Round 1913: enamel plaque "rue Auguste Orts/Auguste Ortsstraat" at (55, 60)
+        [55, 1.9, 60.35, 0, -1.571, 0],
+        // Round 1914: enamel plaque "rue de la Bourse/Beursstraat" at (-55, 134)
+        [-55, 1.9, 134.35, 0, 1.571, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.5, 0.06), materials.enamelBlue, arr198_1901_0.length);
+        const dummy = new THREE.Object3D();
+        arr198_1901_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr198_1901_0.length;
+        im.name = 'Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr199_1901_1 = [
+        // Round 1915: bracket of plaque 1/24 at (-65.5, 60)
+        [-65.5, 1.9, 60],
+        // Round 1916: bracket of plaque 2/24 at (-65.5, 120)
+        [-65.5, 1.9, 120],
+        // Round 1917: bracket of plaque 3/24 at (65.5, 60)
+        [65.5, 1.9, 60],
+        // Round 1918: bracket of plaque 4/24 at (65.5, 120)
+        [65.5, 1.9, 120],
+        // Round 1919: bracket of plaque 5/24 at (-52, 101)
+        [-52, 1.9, 101],
+        // Round 1920: bracket of plaque 6/24 at (-40, 101)
+        [-40, 1.9, 101],
+        // Round 1921: bracket of plaque 7/24 at (18, 98)
+        [18, 1.9, 98],
+        // Round 1922: bracket of plaque 8/24 at (-58, 90)
+        [-58, 1.9, 90],
+        // Round 1923: bracket of plaque 9/24 at (-28, 105)
+        [-28, 1.9, 105],
+        // Round 1924: bracket of plaque 10/24 at (45, 108)
+        [45, 1.9, 108],
+        // Round 1925: bracket of plaque 11/24 at (0, 41.5)
+        [0, 1.9, 41.5],
+        // Round 1926: bracket of plaque 12/24 at (-38, 68)
+        [-38, 1.9, 68],
+        // Round 1927: bracket of plaque 13/24 at (-65.5, 88)
+        [-65.5, 1.9, 88],
+        // Round 1928: bracket of plaque 14/24 at (65.5, 88)
+        [65.5, 1.9, 88],
+        // Round 1929: bracket of plaque 15/24 at (-20, 133)
+        [-20, 1.9, 133],
+        // Round 1930: bracket of plaque 16/24 at (20, 133)
+        [20, 1.9, 133],
+        // Round 1931: bracket of plaque 17/24 at (-75, 122)
+        [-75, 1.9, 122],
+        // Round 1932: bracket of plaque 18/24 at (75, 122)
+        [75, 1.9, 122],
+        // Round 1933: bracket of plaque 19/24 at (34, 138)
+        [34, 1.9, 138],
+        // Round 1934: bracket of plaque 20/24 at (-34, 148)
+        [-34, 1.9, 148],
+        // Round 1935: bracket of plaque 21/24 at (12, 41.5)
+        [12, 1.9, 41.5],
+        // Round 1936: bracket of plaque 22/24 at (-12, 133)
+        [-12, 1.9, 133],
+        // Round 1937: bracket of plaque 23/24 at (55, 60)
+        [55, 1.9, 60],
+        // Round 1938: bracket of plaque 24/24 at (-55, 134)
+        [-55, 1.9, 134],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.5, 0.3), materials.dark, arr199_1901_1.length);
+        const dummy = new THREE.Object3D();
+        arr199_1901_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr199_1901_1.length;
+        im.name = 'Street plaque wall brackets (consoles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr200_1901_2 = [
+        // Round 1939: cornice band 1/5 of the 1949 De Heu building at y=5
+        [-62, 5, 96],
+        // Round 1940: cornice band 2/5 of the 1949 De Heu building at y=10
+        [-62, 10, 96],
+        // Round 1941: cornice band 3/5 of the 1949 De Heu building at y=15
+        [-62, 15, 96],
+        // Round 1942: cornice band 4/5 of the 1949 De Heu building at y=20
+        [-62, 20, 96],
+        // Round 1943: cornice band 5/5 of the 1949 De Heu building at y=25
+        [-62, 25, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(26.4, 0.5, 22.4), materials.warmStone, arr200_1901_2.length);
+        const dummy = new THREE.Object3D();
+        arr200_1901_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr200_1901_2.length;
+        im.name = '1949 De Heu building cornice bands';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr201_1901_3 = [
+        // Round 1944: quoin 1/8 at the De Heu corner x=-62, y=4
+        [-62, 4, 107.3],
+        // Round 1945: quoin 2/8 at the De Heu corner x=-36.6, y=4
+        [-36.6, 4, 107.3],
+        // Round 1946: quoin 3/8 at the De Heu corner x=-62, y=11
+        [-62, 11, 107.3],
+        // Round 1947: quoin 4/8 at the De Heu corner x=-36.6, y=11
+        [-36.6, 11, 107.3],
+        // Round 1948: quoin 5/8 at the De Heu corner x=-62, y=18
+        [-62, 18, 107.3],
+        // Round 1949: quoin 6/8 at the De Heu corner x=-36.6, y=18
+        [-36.6, 18, 107.3],
+        // Round 1950: quoin 7/8 at the De Heu corner x=-62, y=25
+        [-62, 25, 107.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.1, 0.5), materials.paleStone, arr201_1901_3.length);
+        const dummy = new THREE.Object3D();
+        arr201_1901_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr201_1901_3.length;
+        im.name = '1949 De Heu building quoin blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
