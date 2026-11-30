@@ -1811,3 +1811,9 @@ test('rounds 1841-1860: Broodhuis batch R — arch spring crown pins, gallery ra
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1861-1880: square batch R — north mouth fan joints, kerb west/east top pins, mouth corner stones, plaque top edge studs, sign board face beads, glare mid post pins, forecourt inner rings, star intercardinal dots, paving border band beads, wear patch corners, gully frames, crosswalk stripe centers, chain end pins, tactile strip ends, junction lids, ramp nosing pins, plaza quarter points, exact center bead', () => {
+  for (const s of ['Grand-Place north mouth fan joint gold beads', 'Grand-Place kerb west top edge gold pins', 'Grand-Place kerb east top edge gold pins', 'Grand-Place mouth corner stone gold dots', 'Grand-Place plaque top edge gold studs', 'Grand-Place sign board face gold beads', 'Grand-Place glare shield mid post gold pins', 'Grand-Place Town Hall forecourt inner ring gold beads', 'Grand-Place Broodhuis forecourt inner ring gold beads', 'Grand-Place star intercardinal gold dots', 'Grand-Place paving border band gold beads', 'Grand-Place wear patch corner gold pins', 'Grand-Place gully frame gold studs', 'Grand-Place crosswalk stripe center gold beads', 'Grand-Place chain end gold pins', 'Grand-Place tactile strip end gold studs', 'Grand-Place junction lid gold beads', 'Grand-Place ramp nosing gold pins', 'Grand-Place plaza quarter point gold dots', 'Grand-Place exact center gold bead']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
