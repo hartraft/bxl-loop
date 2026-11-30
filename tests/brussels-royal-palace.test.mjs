@@ -2927,3 +2927,7 @@ testCase('a sett strip runs down the centre of the Rue Royale paving', () => {
 testCase('inner flower bands nest inside the parterre flower bands', () => {
   assert.match(palace, /'Parterre inner flower band'/);
 });
+
+testCase('piers divide the Place Royale arcade openings', () => {
+  assert.match(palace, /'Place Royale arcade pier'/);
+});

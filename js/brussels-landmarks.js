@@ -9399,6 +9399,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A contrasting sett strip runs down the centre of the Rue Royale paving.
     box(g, 0.4, 0.07, 90, 0, 0.06, 455, materials.pavingB, 'Rue Royale centre sett strip');
+
+    // Piers divide the arched arcade openings of the Place Royale ground floor.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      for (const e of [-1, 1]) {
+        box(g, 0.7, 4.5, 0.5, ax + e * 1.85, 2.25, 496.0, materials.warmStone, 'Place Royale arcade pier');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
