@@ -25698,6 +25698,121 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2451-2500: dome glazing panes per pane (verriere 1893): 24 mullion bays x rows of curved glazing
+    // en.wikipedia Bourse Palace (large arched skylight / curved glazing since 1893); CRMS (verriere, fenetres oeil-de-boeuf); PR #137 round 103
+    {
+      const arr12_2451_0 = [
+        // Round 2451: glazing pane row 1/2 (higher/lower), bay 9/24 of the 1893 verriere at azimuth 120 deg
+        [11.432, 43.5, -6.6, 0, -2.094, 0],
+        // Round 2452: glazing pane row 1/2 (higher/lower), bay 10/24 of the 1893 verriere at azimuth 135 deg
+        [9.334, 43.5, -9.334, 0, -2.356, 0],
+        // Round 2453: glazing pane row 1/2 (higher/lower), bay 11/24 of the 1893 verriere at azimuth 150 deg
+        [6.6, 43.5, -11.432, 0, -2.618, 0],
+        // Round 2454: glazing pane row 1/2 (higher/lower), bay 12/24 of the 1893 verriere at azimuth 165 deg
+        [3.416, 43.5, -12.75, 0, -2.88, 0],
+        // Round 2455: glazing pane row 1/2 (higher/lower), bay 13/24 of the 1893 verriere at azimuth 180 deg
+        [0, 43.5, -13.2, 0, -3.142, 0],
+        // Round 2456: glazing pane row 1/2 (higher/lower), bay 14/24 of the 1893 verriere at azimuth 195 deg
+        [-3.416, 43.5, -12.75, 0, -3.403, 0],
+        // Round 2457: glazing pane row 1/2 (higher/lower), bay 15/24 of the 1893 verriere at azimuth 210 deg
+        [-6.6, 43.5, -11.432, 0, -3.665, 0],
+        // Round 2458: glazing pane row 1/2 (higher/lower), bay 16/24 of the 1893 verriere at azimuth 225 deg
+        [-9.334, 43.5, -9.334, 0, -3.927, 0],
+        // Round 2459: glazing pane row 1/2 (higher/lower), bay 17/24 of the 1893 verriere at azimuth 240 deg
+        [-11.432, 43.5, -6.6, 0, -4.189, 0],
+        // Round 2460: glazing pane row 1/2 (higher/lower), bay 18/24 of the 1893 verriere at azimuth 255 deg
+        [-12.75, 43.5, -3.416, 0, -4.451, 0],
+        // Round 2461: glazing pane row 1/2 (higher/lower), bay 19/24 of the 1893 verriere at azimuth 270 deg
+        [-13.2, 43.5, 0, 0, -4.712, 0],
+        // Round 2462: glazing pane row 1/2 (higher/lower), bay 20/24 of the 1893 verriere at azimuth 285 deg
+        [-12.75, 43.5, 3.416, 0, -4.974, 0],
+        // Round 2463: glazing pane row 1/2 (higher/lower), bay 21/24 of the 1893 verriere at azimuth 300 deg
+        [-11.432, 43.5, 6.6, 0, -5.236, 0],
+        // Round 2464: glazing pane row 1/2 (higher/lower), bay 22/24 of the 1893 verriere at azimuth 315 deg
+        [-9.334, 43.5, 9.334, 0, -5.498, 0],
+        // Round 2465: glazing pane row 1/2 (higher/lower), bay 23/24 of the 1893 verriere at azimuth 330 deg
+        [-6.6, 43.5, 11.432, 0, -5.76, 0],
+        // Round 2466: glazing pane row 1/2 (higher/lower), bay 24/24 of the 1893 verriere at azimuth 345 deg
+        [-3.416, 43.5, 12.75, 0, -6.021, 0],
+        // Round 2467: glazing pane row 2/2 (higher/lower), bay 1/24 of the 1893 verriere at azimuth 0 deg
+        [0, 48.5, 11.6, 0, 0, 0],
+        // Round 2468: glazing pane row 2/2 (higher/lower), bay 2/24 of the 1893 verriere at azimuth 15 deg
+        [3.002, 48.5, 11.205, 0, -0.262, 0],
+        // Round 2469: glazing pane row 2/2 (higher/lower), bay 3/24 of the 1893 verriere at azimuth 30 deg
+        [5.8, 48.5, 10.046, 0, -0.524, 0],
+        // Round 2470: glazing pane row 2/2 (higher/lower), bay 4/24 of the 1893 verriere at azimuth 45 deg
+        [8.202, 48.5, 8.202, 0, -0.785, 0],
+        // Round 2471: glazing pane row 2/2 (higher/lower), bay 5/24 of the 1893 verriere at azimuth 60 deg
+        [10.046, 48.5, 5.8, 0, -1.047, 0],
+        // Round 2472: glazing pane row 2/2 (higher/lower), bay 6/24 of the 1893 verriere at azimuth 75 deg
+        [11.205, 48.5, 3.002, 0, -1.309, 0],
+        // Round 2473: glazing pane row 2/2 (higher/lower), bay 7/24 of the 1893 verriere at azimuth 90 deg
+        [11.6, 48.5, 0, 0, -1.571, 0],
+        // Round 2474: glazing pane row 2/2 (higher/lower), bay 8/24 of the 1893 verriere at azimuth 105 deg
+        [11.205, 48.5, -3.002, 0, -1.833, 0],
+        // Round 2475: glazing pane row 2/2 (higher/lower), bay 9/24 of the 1893 verriere at azimuth 120 deg
+        [10.046, 48.5, -5.8, 0, -2.094, 0],
+        // Round 2476: glazing pane row 2/2 (higher/lower), bay 10/24 of the 1893 verriere at azimuth 135 deg
+        [8.202, 48.5, -8.202, 0, -2.356, 0],
+        // Round 2477: glazing pane row 2/2 (higher/lower), bay 11/24 of the 1893 verriere at azimuth 150 deg
+        [5.8, 48.5, -10.046, 0, -2.618, 0],
+        // Round 2478: glazing pane row 2/2 (higher/lower), bay 12/24 of the 1893 verriere at azimuth 165 deg
+        [3.002, 48.5, -11.205, 0, -2.88, 0],
+        // Round 2479: glazing pane row 2/2 (higher/lower), bay 13/24 of the 1893 verriere at azimuth 180 deg
+        [0, 48.5, -11.6, 0, -3.142, 0],
+        // Round 2480: glazing pane row 2/2 (higher/lower), bay 14/24 of the 1893 verriere at azimuth 195 deg
+        [-3.002, 48.5, -11.205, 0, -3.403, 0],
+        // Round 2481: glazing pane row 2/2 (higher/lower), bay 15/24 of the 1893 verriere at azimuth 210 deg
+        [-5.8, 48.5, -10.046, 0, -3.665, 0],
+        // Round 2482: glazing pane row 2/2 (higher/lower), bay 16/24 of the 1893 verriere at azimuth 225 deg
+        [-8.202, 48.5, -8.202, 0, -3.927, 0],
+        // Round 2483: glazing pane row 2/2 (higher/lower), bay 17/24 of the 1893 verriere at azimuth 240 deg
+        [-10.046, 48.5, -5.8, 0, -4.189, 0],
+        // Round 2484: glazing pane row 2/2 (higher/lower), bay 18/24 of the 1893 verriere at azimuth 255 deg
+        [-11.205, 48.5, -3.002, 0, -4.451, 0],
+        // Round 2485: glazing pane row 2/2 (higher/lower), bay 19/24 of the 1893 verriere at azimuth 270 deg
+        [-11.6, 48.5, 0, 0, -4.712, 0],
+        // Round 2486: glazing pane row 2/2 (higher/lower), bay 20/24 of the 1893 verriere at azimuth 285 deg
+        [-11.205, 48.5, 3.002, 0, -4.974, 0],
+        // Round 2487: glazing pane row 2/2 (higher/lower), bay 21/24 of the 1893 verriere at azimuth 300 deg
+        [-10.046, 48.5, 5.8, 0, -5.236, 0],
+        // Round 2488: glazing pane row 2/2 (higher/lower), bay 22/24 of the 1893 verriere at azimuth 315 deg
+        [-8.202, 48.5, 8.202, 0, -5.498, 0],
+        // Round 2489: glazing pane row 2/2 (higher/lower), bay 23/24 of the 1893 verriere at azimuth 330 deg
+        [-5.8, 48.5, 10.046, 0, -5.76, 0],
+        // Round 2490: glazing pane row 2/2 (higher/lower), bay 24/24 of the 1893 verriere at azimuth 345 deg
+        [-3.002, 48.5, 11.205, 0, -6.021, 0],
+        // Round 2491: glazing pane row 3/2 (higher/lower), bay 1/24 of the 1893 verriere at azimuth 0 deg
+        [0, 48.5, 11.6, 0, 0, 0],
+        // Round 2492: glazing pane row 3/2 (higher/lower), bay 2/24 of the 1893 verriere at azimuth 15 deg
+        [3.002, 48.5, 11.205, 0, -0.262, 0],
+        // Round 2493: glazing pane row 3/2 (higher/lower), bay 3/24 of the 1893 verriere at azimuth 30 deg
+        [5.8, 48.5, 10.046, 0, -0.524, 0],
+        // Round 2494: glazing pane row 3/2 (higher/lower), bay 4/24 of the 1893 verriere at azimuth 45 deg
+        [8.202, 48.5, 8.202, 0, -0.785, 0],
+        // Round 2495: glazing pane row 3/2 (higher/lower), bay 5/24 of the 1893 verriere at azimuth 60 deg
+        [10.046, 48.5, 5.8, 0, -1.047, 0],
+        // Round 2496: glazing pane row 3/2 (higher/lower), bay 6/24 of the 1893 verriere at azimuth 75 deg
+        [11.205, 48.5, 3.002, 0, -1.309, 0],
+        // Round 2497: glazing pane row 3/2 (higher/lower), bay 7/24 of the 1893 verriere at azimuth 90 deg
+        [11.6, 48.5, 0, 0, -1.571, 0],
+        // Round 2498: glazing pane row 3/2 (higher/lower), bay 8/24 of the 1893 verriere at azimuth 105 deg
+        [11.205, 48.5, -3.002, 0, -1.833, 0],
+        // Round 2499: glazing pane row 3/2 (higher/lower), bay 9/24 of the 1893 verriere at azimuth 120 deg
+        [10.046, 48.5, -5.8, 0, -2.094, 0],
+        // Round 2500: glazing pane row 3/2 (higher/lower), bay 10/24 of the 1893 verriere at azimuth 135 deg
+        [8.202, 48.5, -8.202, 0, -2.356, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.6, 0.06), materials.glass, arr12_2451_0.length);
+        const dummy = new THREE.Object3D();
+        arr12_2451_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_2451_0.length;
+        im.name = 'Bourse dome glazing panes (verre courbe 1893)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

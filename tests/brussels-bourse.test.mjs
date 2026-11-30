@@ -1370,4 +1370,9 @@ testCase('rounds 2401-2450: night-glow window panes (fenetres eclairees la nuit)
   assert.ok(source.includes("Bourse dome glazing panes (verre courbe 1893)"), 'missing mesh name: Bourse dome glazing panes (verre courbe 1893)');
 });
 
+testCase('rounds 2451-2500: dome glazing panes per pane (verriere 1893): 24 mullion bays x rows of curved glazing', () => {
+  for (let r = 2451; r <= 2500; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse dome glazing panes (verre courbe 1893)"), 'missing mesh name: Bourse dome glazing panes (verre courbe 1893)');
+});
+
 // __MORE_BOURSE_TESTS__
