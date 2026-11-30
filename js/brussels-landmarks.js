@@ -11479,6 +11479,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A plume tops the helmet of the Godfrey rider.
     box(g, 0.12, 0.6, 0.12, 0, 8.5, 500, materials.gold, 'Godfrey statue plume');
+
+    // Flute lines run down each Palace of the Nation peristyle column shaft.
+    for (let i = 0; i < 8; i++) {
+      for (let fk = -1; fk <= 1; fk++) {
+        box(g, 0.07, 14.2, 0.06, -24 + i * 6.85 + fk * 0.55, 7.5, 401.5 + 0.95, materials.plaster, 'Palace of the Nation peristyle column flute');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
