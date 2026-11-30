@@ -15163,6 +15163,164 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       gg.count = 12; gg.name = 'GdN ex-CCN slab gully gratings';
       g.add(gg);
     }
+    // Round 451: rue du Progrès carriageway strip along the forecourt (local +Z = west side of the
+    // tracks; the street runs N-S = local X). Paving z 95..112, x -170..+300.
+    box(g, 470, 0.3, 17, 65, 0.15, 103.5, materials.pavingA, 'GdN rue du Progres carriageway (chaussée, Vooruitgangstraat)');
+    // Round 452: sidewalk strip west of the carriageway.
+    box(g, 470, 0.34, 6, 65, 0.17, 116, materials.pavingB, 'GdN rue du Progres sidewalk (trottoir ouest)');
+    // Round 453: carriageway kerb.
+    box(g, 470, 0.22, 0.5, 65, 0.3, 95, materials.pavingEdge, 'GdN rue du Progres kerb (bordure)');
+    // Round 454: centre line marking (ligne axiale discontinue).
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.04, 0.15), materials.plaster, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-165 + i * 12, 0.31, 103.5); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 40; cl.name = 'GdN rue du Progres centre line (ligne axiale)';
+      g.add(cl);
+    }
+    // Round 455: edge lines (lignes de rive).
+    box(g, 470, 0.04, 0.12, 65, 0.31, 96.2, materials.plaster, 'GdN rue du Progres edge line east');
+    box(g, 470, 0.04, 0.12, 65, 0.31, 110.8, materials.plaster, 'GdN rue du Progres edge line west');
+    // Round 456: cycle lane along the east side (bande cyclable).
+    box(g, 470, 0.05, 2.2, 65, 0.32, 97.6, materials.canvas, 'GdN rue du Progres cycle lane (bande cyclable)');
+    // Round 457: cycle lane bicycle pictograms, instanced.
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.04, 0.9), materials.plaster, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-150 + i * 16, 0.33, 97.6); d.updateMatrix(); bp.setMatrixAt(i, d.matrix); }
+      bp.count = 20; bp.name = 'GdN rue du Progres cycle pictograms (pictogrammes velo)';
+      g.add(bp);
+    }
+    // Round 458: street lamps along rue du Progrès, every 30 m, both sides.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 16; i++) { d.position.set(-160 + i * 20, 3.5, 95.6); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); d.position.set(-160 + i * 20, 3.5, 113.5); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = n; lm.name = 'GdN rue du Progres lamp posts (32)';
+      g.add(lm);
+    }
+    // Round 459: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), materials.glass, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 16; i++) { d.position.set(-160 + i * 20, 7.15, 95.6); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); d.position.set(-160 + i * 20, 7.15, 113.5); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); }
+      lh.count = n; lh.name = 'GdN rue du Progres lamp heads';
+      g.add(lh);
+    }
+    // Round 460: lamp arms.
+    {
+      const la = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 1.6), materials.dark, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 16; i++) { d.position.set(-160 + i * 20, 6.9, 96.4); d.updateMatrix(); la.setMatrixAt(n++, d.matrix); d.position.set(-160 + i * 20, 6.9, 112.7); d.updateMatrix(); la.setMatrixAt(n++, d.matrix); }
+      la.count = n; la.name = 'GdN rue du Progres lamp arms';
+      g.add(la);
+    }
+    // Round 461: lamp base flanges.
+    {
+      const lf = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.26, 0.15, 10), materials.dark, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 16; i++) { d.position.set(-160 + i * 20, 0.08, 95.6); d.updateMatrix(); lf.setMatrixAt(n++, d.matrix); d.position.set(-160 + i * 20, 0.08, 113.5); d.updateMatrix(); lf.setMatrixAt(n++, d.matrix); }
+      lf.count = n; lf.name = 'GdN rue du Progres lamp flanges';
+      g.add(lf);
+    }
+    // Round 462: enamel street plaques along the street, every 60 m.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.7, 0.12), materials.enamelBlue, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-150 + i * 45, 2.4, 95.3); d.updateMatrix(); pl.setMatrixAt(i, d.matrix); }
+      pl.count = 8; pl.name = 'GdN rue du Progres enamel plaques (plaques de rue, 8)';
+      g.add(pl);
+    }
+    // Round 463: plaque brackets.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 0.4), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-150 + i * 45, 2.4, 95.0); d.updateMatrix(); br.setMatrixAt(i, d.matrix); }
+      br.count = 8; br.name = 'GdN rue du Progres plaque brackets';
+      g.add(br);
+    }
+    // Round 464: zebra crossing at boulevard Simon Bolivar (local x ≈ +70).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.05, 14), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(66 + i * 1.2, 0.32, 103.5); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN rue du Progres zebra at bd Simon Bolivar';
+      g.add(zb);
+    }
+    // Round 465: kerb ramps at that crossing (both sides).
+    box(g, 3, 0.12, 1.4, 63, 0.36, 96.3, materials.pavingEdge, 'GdN zebra kerb ramp north');
+    box(g, 3, 0.12, 1.4, 63, 0.36, 110.7, materials.pavingEdge, 'GdN zebra kerb ramp south');
+    // Round 466: tactile strips at the crossing.
+    box(g, 3, 0.06, 0.8, 63, 0.39, 96.9, materials.pavingEdge, 'GdN zebra tactile strip north');
+    box(g, 3, 0.06, 0.8, 63, 0.39, 110.1, materials.pavingEdge, 'GdN zebra tactile strip south');
+    // Round 467: bollards at the crossing corners.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [bx, bz] of [[60, 95], [60, 112], [76, 95], [76, 112]]) { d.position.set(bx, 0.45, bz); d.updateMatrix(); bo.setMatrixAt(n++, d.matrix); }
+      bo.count = 4; bo.name = 'GdN crossing corner bollards';
+      g.add(bo);
+    }
+    // Round 468: stop line at the crossing (ligne d'effet).
+    box(g, 2.5, 0.05, 14, 78, 0.32, 103.5, materials.plaster, 'GdN rue du Progres stop line (ligne d\'effet)');
+    // Round 469: carriageway paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 17), materials.pavingEdge, 24);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 24; i++) { d.position.set(-160 + i * 20, 0.31, 103.5); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 24; pj.name = 'GdN rue du Progres carriageway joints';
+      g.add(pj);
+    }
+    // Round 470: sidewalk paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 6), materials.pavingEdge, 24);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 24; i++) { d.position.set(-160 + i * 20, 0.35, 116); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 24; pj.name = 'GdN rue du Progres sidewalk joints';
+      g.add(pj);
+    }
+    // Round 471: gully gratings along the rue du Progrès kerb.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 16);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 16; i++) { d.position.set(-155 + i * 20, 0.32, 95.2); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      gg.count = 16; gg.name = 'GdN rue du Progres gullies';
+      g.add(gg);
+    }
+    // Round 472: manholes in the carriageway.
+    {
+      const mh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 14), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-140 + i * 50, 0.31, 103.5); d.updateMatrix(); mh.setMatrixAt(i, d.matrix); }
+      mh.count = 6; mh.name = 'GdN rue du Progres manholes';
+      g.add(mh);
+    }
+    // Round 473: tree pits along the east sidewalk, 8.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-150 + i * 25, 0.4, 114); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 8; tg.name = 'GdN rue du Progres sidewalk tree grates (8)';
+      g.add(tg);
+    }
+    // Round 474: sidewalk tree trunks + crowns.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.4, 8), materials.warmStone, 8);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.8, 12, 10), materials.green, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-150 + i * 25, 2.1, 114); d.updateMatrix(); tt.setMatrixAt(i, d.matrix); d.position.set(-150 + i * 25, 5.1, 114); d.scale.set(1, 1.25, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1); }
+      tt.count = 8; tt.name = 'GdN rue du Progres sidewalk trunks';
+      tc.count = 8; tc.name = 'GdN rue du Progres sidewalk crowns';
+      g.add(tt); g.add(tc);
+    }
+    // Round 475: bus stop board on rue du Progrès (STIB 14/20/57/58/61/88 serve Gare du Nord).
+    box(g, 0.25, 2.8, 0.25, 40, 1.4, 95.4, materials.dark, 'GdN rue du Progres bus stop pole');
+    box(g, 2.2, 0.6, 0.1, 40, 2.7, 95.5, materials.enamelBlue, 'GdN bus stop sign (lignes 14 20 57 58 61 88)');
     // __GDN_SURR_ROUNDS__
   });
 

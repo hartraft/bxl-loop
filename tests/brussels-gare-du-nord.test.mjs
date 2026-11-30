@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 450;
+const EXPECTED_ROUNDS = 475;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -664,4 +664,33 @@ testCase('rounds 436-450: slab joints/cable covers, west ramp + rails, hoarding 
   assert.match(surroundings, /'GdN zebra kerb ramp'/);
   assert.match(surroundings, /mh\.name = 'GdN ex-CCN slab manholes'/);
   assert.match(surroundings, /gg\.name = 'GdN ex-CCN slab gully gratings'/);
+});
+
+testCase('rounds 451-460: rue du Progres carriageway + sidewalk + kerb, centre/edge lines, cycle lane + pictograms, lamps + heads + arms + flanges', () => {
+  assert.match(surroundings, /'GdN rue du Progres carriageway/);
+  assert.match(surroundings, /'GdN rue du Progres sidewalk \(trottoir ouest\)'/);
+  assert.match(surroundings, /cl\.name = 'GdN rue du Progres centre line/);
+  assert.match(surroundings, /'GdN rue du Progres edge line west'/);
+  assert.match(surroundings, /'GdN rue du Progres cycle lane \(bande cyclable\)'/);
+  assert.match(surroundings, /bp\.name = 'GdN rue du Progres cycle pictograms/);
+  assert.match(surroundings, /lm\.name = 'GdN rue du Progres lamp posts \(32\)'/);
+  assert.match(surroundings, /lh\.name = 'GdN rue du Progres lamp heads'/);
+  assert.match(surroundings, /la\.name = 'GdN rue du Progres lamp arms'/);
+  assert.match(surroundings, /lf\.name = 'GdN rue du Progres lamp flanges'/);
+});
+
+testCase('rounds 461-475: plaques + brackets, zebra + ramps + tactile + bollards + stop line, joints, gullies, manholes, tree pits/trunks/crowns, bus stop sign', () => {
+  assert.match(surroundings, /pl\.name = 'GdN rue du Progres enamel plaques \(plaques de rue, 8\)'/);
+  assert.match(surroundings, /br\.name = 'GdN rue du Progres plaque brackets'/);
+  assert.match(surroundings, /zb\.name = 'GdN rue du Progres zebra at bd Simon Bolivar'/);
+  assert.match(surroundings, /'GdN zebra kerb ramp south'/);
+  assert.match(surroundings, /'GdN zebra tactile strip north'/);
+  assert.match(surroundings, /bo\.name = 'GdN crossing corner bollards'/);
+  assert.match(surroundings, /'GdN rue du Progres stop line/);
+  assert.match(surroundings, /pj\.name = 'GdN rue du Progres carriageway joints'/);
+  assert.match(surroundings, /gg\.name = 'GdN rue du Progres gullies'/);
+  assert.match(surroundings, /mh\.name = 'GdN rue du Progres manholes'/);
+  assert.match(surroundings, /tg\.name = 'GdN rue du Progres sidewalk tree grates/);
+  assert.match(surroundings, /tc\.name = 'GdN rue du Progres sidewalk crowns'/);
+  assert.match(surroundings, /'GdN bus stop sign \(lignes 14 20 57 58 61 88\)'/);
 });
