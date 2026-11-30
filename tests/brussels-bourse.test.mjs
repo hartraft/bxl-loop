@@ -1275,4 +1275,22 @@ testCase('rounds 1801-1850: pietonnier furniture: benches, litter bins, bicycle 
   assert.ok(source.includes("Boulevard planter flower beds (parterres fleuris)"), 'missing mesh name: Boulevard planter flower beds (parterres fleuris)');
 });
 
+testCase('rounds 1851-1900: boulevard planters: flower beds (parterres fleuris) and tree guards (grilles d arbre) around the 12 embedded bacs encastres', () => {
+  for (let r = 1851; r <= 1900; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Boulevard planter flower beds (parterres fleuris)"), 'missing mesh name: Boulevard planter flower beds (parterres fleuris)');
+  assert.ok(source.includes("Boulevard planter tree guards (grilles d arbre)"), 'missing mesh name: Boulevard planter tree guards (grilles d arbre)');
+  assert.ok(source.includes("Fontaine Orts basin rim (bordure du bassin)"), 'missing mesh name: Fontaine Orts basin rim (bordure du bassin)');
+  assert.ok(source.includes("Fontaine Orts spouts (becs cracheurs)"), 'missing mesh name: Fontaine Orts spouts (becs cracheurs)');
+  assert.ok(source.includes("Fontaine Orts water jets (jets d eau potable)"), 'missing mesh name: Fontaine Orts water jets (jets d eau potable)');
+  assert.ok(source.includes("Fontaine Orts column fluting rings (cannelures)"), 'missing mesh name: Fontaine Orts column fluting rings (cannelures)');
+  assert.ok(source.includes("Fontaine Orts capital volutes"), 'missing mesh name: Fontaine Orts capital volutes');
+  assert.ok(source.includes("Fontaine Orts commemorative plaques"), 'missing mesh name: Fontaine Orts commemorative plaques');
+  assert.ok(source.includes("Orts monument pedestal chamfers"), 'missing mesh name: Orts monument pedestal chamfers');
+  assert.ok(source.includes("Orts monument cap urn"), 'missing mesh name: Orts monument cap urn');
+  assert.ok(source.includes("Orts monument inscription lines (lignes de l inscription)"), 'missing mesh name: Orts monument inscription lines (lignes de l inscription)');
+  assert.ok(source.includes("Orts monument statue arms"), 'missing mesh name: Orts monument statue arms');
+  assert.ok(source.includes("Orts monument statue scroll (rouleau)"), 'missing mesh name: Orts monument statue scroll (rouleau)');
+  assert.ok(source.includes("Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)"), 'missing mesh name: Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)');
+});
+
 // __MORE_BOURSE_TESTS__

@@ -18467,6 +18467,264 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1851-1900: boulevard planters: flower beds (parterres fleuris) and tree guards (grilles d arbre) around the 12 embedded bacs encastres
+    // centreville.bruxelles.be (parterres et plantations fleuries entre les grands arbres); PR #137 round 10 planters
+    {
+      const arr185_1851_0 = [
+        // Round 1851: flower bed in planter 8/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [21, 0.62, 118.5],
+        // Round 1852: flower bed in planter 9/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [35, 0.62, 118.5],
+        // Round 1853: flower bed in planter 10/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [49, 0.62, 118.5],
+        // Round 1854: flower bed in planter 11/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [63, 0.62, 118.5],
+        // Round 1855: flower bed in planter 12/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [77, 0.62, 118.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(5.6, 0.3, 1.8), materials.green, arr185_1851_0.length);
+        const dummy = new THREE.Object3D();
+        arr185_1851_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr185_1851_0.length;
+        im.name = 'Boulevard planter flower beds (parterres fleuris)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr186_1851_1 = [
+        // Round 1856: tree guard ring around planter tree 1/12
+        [-77, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1857: tree guard ring around planter tree 2/12
+        [-63, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1858: tree guard ring around planter tree 3/12
+        [-49, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1859: tree guard ring around planter tree 4/12
+        [-35, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1860: tree guard ring around planter tree 5/12
+        [-21, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1861: tree guard ring around planter tree 6/12
+        [-7, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1862: tree guard ring around planter tree 7/12
+        [7, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1863: tree guard ring around planter tree 8/12
+        [21, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1864: tree guard ring around planter tree 9/12
+        [35, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1865: tree guard ring around planter tree 10/12
+        [49, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1866: tree guard ring around planter tree 11/12
+        [63, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1867: tree guard ring around planter tree 12/12
+        [77, 0.1, 118.5, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1.9, 0.08, 6, 16), materials.dark, arr186_1851_1.length);
+        const dummy = new THREE.Object3D();
+        arr186_1851_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr186_1851_1.length;
+        im.name = 'Boulevard planter tree guards (grilles d arbre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr187_1851_2 = [
+        // Round 1868: basin rim coping of the Fontaine Orts
+        [-52, 0.72, 78, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(2.8, 0.15, 6, 20), materials.blueStone, arr187_1851_2.length);
+        const dummy = new THREE.Object3D();
+        arr187_1851_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr187_1851_2.length;
+        im.name = 'Fontaine Orts basin rim (bordure du bassin)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr188_1851_3 = [
+        // Round 1869: bronze spout 1/4 of the Fontaine Orts at 0 deg
+        [-52, 3.4, 79.1],
+        // Round 1870: bronze spout 2/4 of the Fontaine Orts at 90 deg
+        [-50.9, 3.4, 78],
+        // Round 1871: bronze spout 3/4 of the Fontaine Orts at 180 deg
+        [-52, 3.4, 76.9],
+        // Round 1872: bronze spout 4/4 of the Fontaine Orts at 270 deg
+        [-53.1, 3.4, 78],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.05, 0.5, 6), materials.bronze, arr188_1851_3.length);
+        const dummy = new THREE.Object3D();
+        arr188_1851_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr188_1851_3.length;
+        im.name = 'Fontaine Orts spouts (becs cracheurs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr189_1851_4 = [
+        // Round 1873: central jet of the high-flow drinking fountain
+        [-52, 1.1, 78],
+        // Round 1874: secondary jet of the fountain
+        [-52.4, 1, 78.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.08, 0.6, 6), materials.glass, arr189_1851_4.length);
+        const dummy = new THREE.Object3D();
+        arr189_1851_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr189_1851_4.length;
+        im.name = 'Fontaine Orts water jets (jets d eau potable)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr190_1851_5 = [
+        // Round 1875: fluting ring 1/4 of the Fontaine Orts column
+        [-52, 1.2, 78, 1.571, 0, 0],
+        // Round 1876: fluting ring 2/4 of the Fontaine Orts column
+        [-52, 1.9, 78, 1.571, 0, 0],
+        // Round 1877: fluting ring 3/4 of the Fontaine Orts column
+        [-52, 2.6, 78, 1.571, 0, 0],
+        // Round 1878: fluting ring 4/4 of the Fontaine Orts column
+        [-52, 3.3, 78, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.95, 0.05, 6, 14), materials.blueStone, arr190_1851_5.length);
+        const dummy = new THREE.Object3D();
+        arr190_1851_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr190_1851_5.length;
+        im.name = 'Fontaine Orts column fluting rings (cannelures)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr191_1851_6 = [
+        // Round 1879: volute west of the Fontaine Orts capital
+        [-52.9, 4.1, 78],
+        // Round 1880: volute east of the Fontaine Orts capital
+        [-51.1, 4.1, 78],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.18, 6, 5), materials.blueStone, arr191_1851_6.length);
+        const dummy = new THREE.Object3D();
+        arr191_1851_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr191_1851_6.length;
+        im.name = 'Fontaine Orts capital volutes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr192_1851_7 = [
+        // Round 1881: bronze plaque on the Fontaine Orts pedestal (Vinootte bust)
+        [-52, 2.2, 78.85],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.5, 0.08), materials.bronze, arr192_1851_7.length);
+        const dummy = new THREE.Object3D();
+        arr192_1851_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr192_1851_7.length;
+        im.name = 'Fontaine Orts commemorative plaques';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr193_1851_8 = [
+        // Round 1882: pedestal chamfer 1/4 of the Orts monument
+        [-48.9, 0.12, 72],
+        // Round 1883: pedestal chamfer 2/4 of the Orts monument
+        [-48.3, 0.12, 72],
+        // Round 1884: pedestal chamfer 3/4 of the Orts monument
+        [-47.7, 0.12, 72],
+        // Round 1885: pedestal chamfer 4/4 of the Orts monument
+        [-47.1, 0.12, 72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.9, 0.25, 1.5), materials.blueStone, arr193_1851_8.length);
+        const dummy = new THREE.Object3D();
+        arr193_1851_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr193_1851_8.length;
+        im.name = 'Orts monument pedestal chamfers';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr194_1851_9 = [
+        // Round 1886: urn finial on the cap of the Orts monument
+        [-48, 2.7, 72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 6), materials.warmStone, arr194_1851_9.length);
+        const dummy = new THREE.Object3D();
+        arr194_1851_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr194_1851_9.length;
+        im.name = 'Orts monument cap urn';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr195_1851_10 = [
+        // Round 1887: inscription line 1/2 on the Orts monument plaque
+        [-48, 1.35, 72.63],
+        // Round 1888: inscription line 2/2 on the Orts monument plaque
+        [-48, 1.1, 72.63],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.08, 0.06), materials.bronze, arr195_1851_10.length);
+        const dummy = new THREE.Object3D();
+        arr195_1851_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr195_1851_10.length;
+        im.name = 'Orts monument inscription lines (lignes de l inscription)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr196_1851_11 = [
+        // Round 1889: raised arm of the Auguste Orts statue (orateur)
+        [-48.4, 4.2, 72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.4, 0.3), materials.warmStone, arr196_1851_11.length);
+        const dummy = new THREE.Object3D();
+        arr196_1851_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr196_1851_11.length;
+        im.name = 'Orts monument statue arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr197_1851_12 = [
+        // Round 1890: scroll in the hand of the Orts statue
+        [-47.7, 4.6, 72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.5, 0.25), materials.warmStone, arr197_1851_12.length);
+        const dummy = new THREE.Object3D();
+        arr197_1851_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr197_1851_12.length;
+        im.name = 'Orts monument statue scroll (rouleau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr198_1851_13 = [
+        // Round 1891: enamel plaque "place de la Bourse/Beursplein" at (-65.5, 60)
+        [-65.5, 1.9, 60.35, 0, 1.571, 0],
+        // Round 1892: enamel plaque "boulevard Anspach/Anspachlaan" at (-65.5, 120)
+        [-65.5, 1.9, 120.35, 0, 1.571, 0],
+        // Round 1893: enamel plaque "rue Auguste Orts/Auguste Ortsstraat" at (65.5, 60)
+        [65.5, 1.9, 60.35, 0, -1.571, 0],
+        // Round 1894: enamel plaque "rue de la Bourse/Beursstraat" at (65.5, 120)
+        [65.5, 1.9, 120.35, 0, -1.571, 0],
+        // Round 1895: enamel plaque "rue Henri Maus/Henri Mausstraat" at (-52, 101)
+        [-52, 1.9, 101.35, 0, 1.571, 0],
+        // Round 1896: enamel plaque "rue du Midi/Zuidstraat" at (-40, 101)
+        [-40, 1.9, 101.35, 0, 1.571, 0],
+        // Round 1897: enamel plaque "rue Paul Devaux" at (18, 98)
+        [18, 1.9, 98.35, 0, -1.571, 0],
+        // Round 1898: enamel plaque "rue Jules Van Praet" at (-58, 90)
+        [-58, 1.9, 90.35, 0, 1.571, 0],
+        // Round 1899: enamel plaque "Plattesteen" at (-28, 105)
+        [-28, 1.9, 105.35, 0, 1.571, 0],
+        // Round 1900: enamel plaque "rue du Marche aux Poulets" at (45, 108)
+        [45, 1.9, 108.35, 0, -1.571, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.5, 0.06), materials.enamelBlue, arr198_1851_13.length);
+        const dummy = new THREE.Object3D();
+        arr198_1851_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr198_1851_13.length;
+        im.name = 'Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
