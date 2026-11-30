@@ -7418,6 +7418,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Abacus blocks top the wing end pilasters on both gable ends.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        box(g, 0.45, 0.15, 0.45, side * 70.1, 20.1, -3.5 - i * 5, ashlar, 'Wing end pilaster abacus');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

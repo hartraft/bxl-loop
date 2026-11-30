@@ -3003,3 +3003,7 @@ testCase('a bed moulding runs under the Palace of the Nation pediment', () => {
 testCase('lintels crown the Academy stables hayloft windows', () => {
   assert.match(palace, /'Academy hayloft lintel'/);
 });
+
+testCase('abacus blocks top the wing end pilasters', () => {
+  assert.match(palace, /'Wing end pilaster abacus'/);
+});
