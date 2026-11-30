@@ -3526,3 +3526,7 @@ testCase('a jet plays in the octagonal basin', () => {
   assert.match(palace, /'Park octagonal basin jet'/);
   assert.match(palace, /'Park octagonal basin spray'/);
 });
+
+testCase('a sett field paves the west side of the Place du Trône', () => {
+  assert.match(palace, /'Place du Trône west sett field'/);
+});
