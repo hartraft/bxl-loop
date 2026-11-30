@@ -3289,3 +3289,7 @@ testCase('windows pierce the Rue Royale facades', () => {
 testCase('columns stand along the Place Royale colonnades', () => {
   assert.match(palace, /'Place Royale colonnade column'/);
 });
+
+testCase('sill bands sit under the Place Royale windows', () => {
+  assert.match(palace, /'Place Royale window sill band'/);
+});

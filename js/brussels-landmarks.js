@@ -9925,6 +9925,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.8, 9, 0.8, side * 36, 4.5, 473 + i * 6, materials.warmStone, 'Place Royale colonnade column');
       }
     }
+
+    // Stone sill bands sit under the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.6, 0.2, 0.3, -27 + i * 6.75, 4.1, 496.0, materials.warmStone, 'Place Royale window sill band');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
