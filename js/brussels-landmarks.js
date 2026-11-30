@@ -10151,6 +10151,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.4, 0.2, 0.3, 168 - 13 + i * 6.5, 12.8, 22.1, materials.warmStone, 'BELvue piano nobile sill band');
     }
+
+    // An edging strip frames the sett square of the Place Royale.
+    box(g, 61, 0.1, 0.4, 0, 0.08, 470.3, materials.pavingEdge, 'Place Royale sett square edging');
+    box(g, 61, 0.1, 0.4, 0, 0.08, 495.7, materials.pavingEdge, 'Place Royale sett square edging');
+    box(g, 0.4, 0.1, 26, -30.2, 0.08, 483, materials.pavingEdge, 'Place Royale sett square edging');
+    box(g, 0.4, 0.1, 26, 30.2, 0.08, 483, materials.pavingEdge, 'Place Royale sett square edging');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3453,3 +3453,7 @@ testCase('a step ring bases the Godfrey pedestal', () => {
 testCase('sill bands sit under the BELvue piano nobile windows', () => {
   assert.match(palace, /'BELvue piano nobile sill band'/);
 });
+
+testCase('an edging strip frames the Place Royale sett square', () => {
+  assert.match(palace, /'Place Royale sett square edging'/);
+});
