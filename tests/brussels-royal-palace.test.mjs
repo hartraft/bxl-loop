@@ -2899,3 +2899,7 @@ testCase('flower tufts mark the corners of the four sunken parterres', () => {
 testCase('uprights support the Place Royale colonnade guard rails', () => {
   assert.match(palace, /'Place Royale colonnade guard upright'/);
 });
+
+testCase('a ground string course bands the Place Royale facade above the arcade', () => {
+  assert.match(palace, /'Place Royale ground string course'/);
+});

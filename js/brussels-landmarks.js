@@ -9368,6 +9368,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // A ground string course bands the Place Royale facade above the arcade.
+    box(g, 71, 0.2, 18.6, 0, 5.1, 505, materials.warmStone, 'Place Royale ground string course');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
