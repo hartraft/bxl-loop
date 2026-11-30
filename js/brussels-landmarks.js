@@ -11398,6 +11398,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.24, 10, 8), materials.paleStone, gx, 3.6, gz, 'Park railing gate finial');
       }
     }
+
+    // Cap strips finish the cornices of the Rue Royale hotel facades.
+    for (const side of [-1, 1]) {
+      box(g, 15.4, 0.12, 91.4, side * 12.5, 12.75, 455, materials.warmStone, 'Rue Royale facade cornice cap');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
