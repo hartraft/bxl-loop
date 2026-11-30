@@ -7569,6 +7569,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 4.6, 0.3, 0.3, bx, 6.9, facadeZ + 0.15, ashlar, 'Wing arcade soffit');
       }
     }
+
+    // Slender colonnettes divide the oculi of the dome drum around its circumference.
+    for (let dc = 0; dc < 16; dc++) {
+      const da = dc * Math.PI / 8 + Math.PI / 16;
+      cylinder(g, 0.12, 0.15, 3.6, Math.cos(da) * 8.8, 29.5, -1 + Math.sin(da) * 8.8, ashlar, 6).name = 'Dome drum colonnette';
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

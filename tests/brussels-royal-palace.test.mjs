@@ -3260,3 +3260,7 @@ testCase('boxwood borders edge the Place du Trône parterres', () => {
 testCase('corner blocks armour the Leopold II pedestal', () => {
   assert.match(palace, /'Leopold II pedestal corner block'/);
 });
+
+testCase('colonnettes divide the oculi of the dome drum', () => {
+  assert.match(palace, /'Dome drum colonnette'/);
+});
