@@ -8827,11 +8827,20 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 29, 0.5, x, 18, z - 1.7, light, 'Side range paired pilaster');
       }
     }
-    // South facade above rue de Wynants: a pedimented central avant-corps with its own portal.
+    // South facade above rue de Wynants: like the other facades, its axis is accentuated by a
+    // tall monumental portico (UNESCO 5357: "chacune accentuée dans l'axe par un haut et
+    // monumental portique") — six columns, entablature, triangular pediment, bronze door.
     box(g, 24, 6, 3, 0, 8, -76.5, ochre, 'South avant-corps rue de Wynants');
+    for (let i = 0; i < 6; i++) {
+      const x = -10 + i * 4;
+      cylinder(g, 0.75, 0.9, 14, x, 13.5, -79.5, light, 16);
+      cylinder(g, 1.05, 1.05, 0.5, x, 20.75, -79.5, light, 16);
+      box(g, 2.0, 0.5, 2.0, x, 21.25, -79.5, light, 'South portico column abacus');
+    }
+    box(g, 26, 2.0, 4, 0, 22.5, -78, weathered, 'South portico entablature rue de Wynants');
     const sp = new THREE.Shape();
-    sp.moveTo(-13, 0); sp.lineTo(0, 6); sp.lineTo(13, 0); sp.closePath();
-    mesh(g, new THREE.ExtrudeGeometry(sp, { depth: 2, bevelEnabled: false }), light, 0, 11, -76.5, 'South portal pediment rue de Wynants');
+    sp.moveTo(-16, 0); sp.lineTo(0, 8); sp.lineTo(16, 0); sp.closePath();
+    mesh(g, new THREE.ExtrudeGeometry(sp, { depth: 2.4, bevelEnabled: false }), light, 0, 23.5, -78, 'South portal pediment rue de Wynants');
     box(g, 6, 9, 0.8, 0, 7.5, -75.8, bronze, 'South portal door rue de Wynants');
     // Eight courts: low paved floors and arcaded inner galleries make the plan readable from above.
     for (let row = 0; row < 2; row++) for (let col = 0; col < 4; col++) {
@@ -9051,7 +9060,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // 4.80 m at rue aux Laines). West side: a plan incliné ramp from rue des Minimes
     // (y≈-5.6) up to the terrace (y≈3.2) at z=0.
     const ramp = mesh(g, new THREE.BoxGeometry(15.5, 0.6, 9), light, 99.2, -1.5, 0, 'Plan incliné west ramp (rue des Minimes to terrace)');
-    ramp.rotation.z = Math.atan2(8.8, 11.6);
+    ramp.rotation.z = -Math.atan2(8.8, 11.6); // street end (local +X) low, terrace end high
     // South side: an escalier descending the massif from the terrace edge to rue de Wynants.
     for (let i = 0; i < 10; i++) {
       box(g, 9, 0.5, 1.3, 0, 2.9 - i * 0.92, -89 - i * 1.25, weathered, 'Escalier du podium vers la rue de Wynants');
