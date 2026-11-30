@@ -3322,3 +3322,7 @@ testCase('lintels crown the south avant-corps windows', () => {
 testCase('lintels crown the rear wing windows', () => {
   assert.match(palace, /'Rear wing window lintel'/);
 });
+
+testCase('modillions line the terminal pavilion cornices', () => {
+  assert.match(palace, /'Terminal pavilion cornice modillion'/);
+});

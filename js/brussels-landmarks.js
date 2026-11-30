@@ -7591,6 +7591,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 2.6, 0.2, 0.3, side * 45, 8.0, wz, ashlar, 'Rear wing window lintel');
       }
     }
+
+    // Modillions line the underside of each terminal pavilion cornice on the facade.
+    for (const x of [-76, 76]) {
+      for (let dx = -4; dx <= 4; dx++) {
+        box(g, 0.4, 0.5, 0.6, x + dx, 22.5, 9.9, moulding, 'Terminal pavilion cornice modillion');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
