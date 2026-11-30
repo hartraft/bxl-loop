@@ -10231,6 +10231,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const f of [[-30, 140], [-26, 145], [-34, 135], [30, 160], [26, 165], [34, 155], [-30, 160], [30, 140]]) {
       box(g, 0.7, 0.14, 0.7, f[0], 0.12, f[1], materials.gold, 'Park lawn panel flower');
     }
+
+    // Relief panels fill the tympana of the two Palace of the Nation wing pediments.
+    for (const side of [-1, 1]) {
+      box(g, 5, 2, 0.15, side * 70, 13.8, 406.8, materials.warmStone, 'Palace of the Nation wing tympanum panel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
