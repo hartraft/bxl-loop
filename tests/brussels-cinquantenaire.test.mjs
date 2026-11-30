@@ -47,7 +47,7 @@ testCase('round 1: arcade colliders cover the piers, halls and wings but keep th
     assert.equal(overlapsRect(localCollider(collider, anchor, Math.PI / 2), centralBay), false,
       'no solid collider may cover the central arch bay (avenue de Tervueren axis)');
   }
-  for (const name of ['arcade west outer pier', 'arcade east inner pier', 'north Bordiau hall', 'south museum pavilion', 'north museum wing', 'south museum wing']) {
+  for (const name of ['arcade north outer pier', 'arcade south inner pier', 'north Bordiau hall', 'south museum pavilion', 'north museum wing', 'south museum wing']) {
     assert.ok(layout.some(c => c.name === name), `layout must include ${name}`);
   }
 });
@@ -56,4 +56,72 @@ testCase('round 1: surroundings builder exists and shares the arcade frame', () 
   assert.match(surroundings, /addLandmark\('cinquantenaireSurroundings'/);
   assert.ok(Array.isArray(BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings));
   assert.match(cinquantenaire, /arch\.name = 'Cinquantenaire monumental triple triumphal arch'/);
+});
+
+testCase('round 2: arcade massing is 60 m wide, 26 m piers, three equal bays in blue stone (petit granit)', () => {
+  assert.match(cinquantenaire, /const stone = materials\.blueStone; \/\/ petit granit du Hainaut/);
+  assert.match(cinquantenaire, /const pierX = \[-28, -9\.333, 9\.333, 28\];/);
+  assert.match(cinquantenaire, /box\(arch, w, 26, 9, x, 13, 0, stone, 'Arcade massive pier \(petit granit du Hainaut on concrete\)'\)/);
+  assert.match(cinquantenaire, /archRing\(arch, -18\.667, 18, 7\.333, 1\.6, 9\.4, 'West triumphal arch'\)/);
+  assert.match(cinquantenaire, /archRing\(arch, 0, 18, 7\.333, 1\.6, 9\.4, 'Central triumphal arch'\)/);
+  assert.match(cinquantenaire, /archRing\(arch, 18\.667, 18, 7\.333, 1\.6, 9\.4, 'East triumphal arch'\)/);
+  assert.match(cinquantenaire, /box\(arch, 60, 12, 9, 0, 32, 0, stone, 'Arcade attic with exhibition room under the quadriga'\)/);
+  const piers = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaire.filter(c => c.name.includes('pier'));
+  assert.equal(piers.length, 4);
+  for (const p of piers) assert.ok(Math.abs(Math.abs(p.x) - 28) < 0.01 || Math.abs(Math.abs(p.x) - 9.333) < 0.01);
+});
+
+testCase('round 3: soffit caissons alternate laurel wreath and Regi Lege Libertati siglum', () => {
+  assert.match(cinquantenaire, /'Arcade soffit caisson - laurel wreath \(couronne de laurier\)'/);
+  assert.match(cinquantenaire, /'Arcade soffit caisson - Regi Lege Libertati siglum \(Le Roi, la Loi, la Liberte\)'/);
+  assert.match(cinquantenaire, /for \(const zr of \[-3, 0, 3\]\)/);
+  assert.match(cinquantenaire, /laurel\.count = nl; siglum\.count = ns;/);
+});
+
+testCase('round 4: quadriga pedestal with MCMV plaque on the avenue de Tervueren face + tricolour under the arch', () => {
+  assert.match(cinquantenaire, /'Quadriga pedestal inscription plaque MCMV 1905 \(avenue de Tervueren face\)'/);
+  assert.match(cinquantenaire, /q\.name = 'Bronze quadriga "Brabant Raising the National Flag" \(Thomas Vin/);
+  assert.match(cinquantenaire, /'Quadriga national flag stripe \(black\/yellow\/red\)'/);
+  assert.match(cinquantenaire, /'Tricolour flag fixed under the central arch for events \(stripe ' \+ \(s \+ 1\) \+ '\)'/);
+  assert.match(cinquantenaire, /box\(arch, 6, 1\.0, 0\.15, 0, 41\.3, 3\.58, cutStone/);
+});
+
+testCase('round 5: eight seated province statues at the pier feet with sculptors named', () => {
+  for (const p of ['Hainaut', 'Limburg', 'Antwerp', 'Liège', 'East Flanders', 'West Flanders', 'Namur', 'Luxembourg']) {
+    assert.ok(cinquantenaire.includes(`'${p}'`), `province ${p} listed`);
+  }
+  assert.match(cinquantenaire, /\['Hainaut', 'Albert Desenfans'\], \['Limburg', 'Albert Desenfans'\]/);
+  assert.match(cinquantenaire, /\['Antwerp', 'Charles van der Stappen'\], \['Liège', 'Charles van der Stappen'\]/);
+  assert.match(cinquantenaire, /\['East Flanders', 'Jef Lambeaux'\], \['West Flanders', 'Jef Lambeaux'\]/);
+  assert.match(cinquantenaire, /\['Namur', 'Guillaume de Groot'\], \['Luxembourg', 'Guillaume de Groot'\]/);
+  assert.match(cinquantenaire, /const face = i < 4 \? -1 : 1;/);
+  assert.match(cinquantenaire, /`Province of \$\{province\} seated statue \(\$\{sculptor\}\)`/);
+});
+
+testCase('round 6: twelve spandrel allegories of Arts and Industry, six per face', () => {
+  assert.match(cinquantenaire, /const kind = n % 2 === 0 \? 'Arts' : 'Industry';/);
+  assert.match(cinquantenaire, /`Spandrel allegory of \$\{kind\} \(\$\{n \+ 1\}\/12\)`/);
+  assert.match(cinquantenaire, /for \(const face of \[-1, 1\]\)/);
+});
+
+testCase('round 7: elevator shaft + spiral staircase to the exhibition room, two terraces beside the quadriga', () => {
+  assert.match(cinquantenaire, /'Arcade elevator shaft beside the spiral staircase \(exhibition room under the quadriga\)'/);
+  assert.match(cinquantenaire, /'Arcade terrace beside the quadriga'/);
+  assert.match(cinquantenaire, /box\(arch, 1\.6, 6, 1\.6, 0, 43\.5, 3\.4, materials\.glass/);
+});
+
+testCase('round 8: the great esplanade is in front of the arcade (west, local -Z); avenue de Tervueren axis east', () => {
+  assert.match(cinquantenaire, /box\(g, 120, 0\.22, 165, 0, 0\.11, -87, materials\.pavingEdge, 'Cinquantenaire great esplanade in front of the arcade \(city side, west\)'\)/);
+  assert.match(cinquantenaire, /box\(g, 18, 0\.18, 280, 0, 0\.09, 145, materials\.pavingA, 'Avenue de Tervueren axis through the central arch bay \(east\)'\)/);
+  assert.match(cinquantenaire, /'Formal garden parterre on the palace axis \(east of the arcade\)'/);
+  assert.match(cinquantenaire, /'N3 open-cut trench \(Cinquantenaire tunnel open section, 1970s\) west of the esplanade'/);
+  assert.ok(!cinquantenaire.includes("'Ceremonial esplanade'"), 'the old east-side esplanade must be gone');
+});
+
+testCase('round 9: hemicycle rear wall (closed 1905) + 36 Delville mosaic panels (6 artists x 6 cartoons, 1932)', () => {
+  assert.match(cinquantenaire, /'Hemicycle rear wall \(colonnade closed at the rear by a wall in 1905\)'/);
+  assert.match(cinquantenaire, /const mosaicArtists = \['Jean Delville', 'Constant Montald', 'Emile Fabry', 'Albert Ciamberlani', 'Omer Dierickx', 'Emile Vloors'\];/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(panelGeo, mosaicMat, 6\)/);
+  assert.match(cinquantenaire, /glorification of peaceful and heroic Belgium, completed 1932/);
+  assert.match(cinquantenaire, /const panelGeo = new THREE\.BoxGeometry\(3\.4, 3\.0, 0\.18\);/);
 });

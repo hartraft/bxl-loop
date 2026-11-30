@@ -8983,23 +8983,38 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 4, 3.5, 185, 97.5, -5.9, 0, weathered, 'West massif lower tier (rue des Minimes)');
   });
   addLandmark('cinquantenaire', (g) => {
-    // Parc du Cinquantenaire: a full architectural ensemble on the great east-west axis.
-    // Local +Z is the park's ceremonial front; the triple arch and hemicycle dominate the composition.
-    const stone = new THREE.MeshStandardMaterial({ color: 0xd7cdbb, roughness: 0.88 });
-    const cutStone = new THREE.MeshStandardMaterial({ color: 0xc4b9a5, roughness: 0.9 });
-    const shadow = new THREE.MeshStandardMaterial({ color: 0x343a3b, roughness: 0.85 });
+    // Parc du Cinquantenaire: the U-shaped exhibition complex of the 1880 National Exhibition
+    // (architect Gédéon Bordiau), with the monumental triple arcade redesigned by the French
+    // architect Charles Girault and inaugurated by Leopold II on 27 September 1905.
+    // Local frame: +X = north, +Z = east (rotation.y = PI/2). The arcade faces the city centre
+    // (local -Z = west, on the rue de la Loi axis); the avenue de Tervueren axis leaves the
+    // central bay toward local +Z (east). The great esplanade lies in front of the arcade (-Z).
+    //
+    // Round 2: real massing and material — the arcade is 60 m wide and over 40 m high, in blue
+    // stone (petit granit du Hainaut) on concrete, with two identical faces and three bays of
+    // equal width (en/fr Wikipedia "Arcades du Cinquantenaire"; monument.heritage.brussels
+    // 18722 "Arcade et hémicycle"; foundation stone 4 January 1905, 450 workers in 8 months,
+    // cost 7,500,000 francs-or, protected 29 June 1984).
+    const stone = materials.blueStone; // petit granit du Hainaut
+    const cutStone = new THREE.MeshStandardMaterial({ color: 0x8b939c, roughness: 0.9 });
+    const shadow = new THREE.MeshStandardMaterial({ color: 0x2f3436, roughness: 0.85 });
     const roof = new THREE.MeshStandardMaterial({ color: 0x454b49, roughness: 0.92 });
     const bronze = new THREE.MeshStandardMaterial({ color: 0x76613d, metalness: 0.58, roughness: 0.55 });
     const arch = new THREE.Group();
     arch.name = 'Cinquantenaire monumental triple triumphal arch';
     g.add(arch);
-    // Solid piers define three openings, with the central opening taller and wider.
-    for (const x of [-19, -8.4, 8.4, 19]) {
-      box(arch, x === -19 || x === 19 ? 4.2 : 3.6, 25, 8, x, 12.5, 0, stone, 'Arcade massive pier');
-      box(arch, 4.8, 1.0, 8.8, x, 24.5, 0, cutStone, 'Pier capital');
-      box(arch, 4.8, 1.1, 8.8, x, 0.55, 0, cutStone, 'Pier plinth');
+    // Four massive piers leave three bays of equal width (14.67 m); piers at x = ±28 (outer,
+    // 5 m wide) and x = ±9.333 (inner, 4 m wide). The avenue de Tervueren axis runs through the
+    // central bay (|x| < 7.333), so the colliders keep it open.
+    const pierX = [-28, -9.333, 9.333, 28];
+    for (const x of pierX) {
+      const w = Math.abs(x) > 20 ? 5 : 4;
+      box(arch, w, 26, 9, x, 13, 0, stone, 'Arcade massive pier (petit granit du Hainaut on concrete)');
+      box(arch, w + 0.6, 1.0, 9.6, x, 25.5, 0, cutStone, 'Pier capital');
+      box(arch, w + 0.6, 1.1, 9.6, x, 0.55, 0, cutStone, 'Pier plinth');
     }
-    // Three genuine arch rings, each with a dark recessed passage and radial voussoirs.
+    // Three genuine semicircular (plein cintre) arch rings of equal radius, with dark recessed
+    // passages and radial voussoirs.
     function archRing(parent, cx, spring, radius, thickness, depth, name) {
       const shape = new THREE.Shape();
       shape.moveTo(cx - radius, 0); shape.lineTo(cx - radius, spring);
@@ -9014,24 +9029,61 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       mesh(parent, geom, stone, 0, 0, -depth / 2, name);
       box(parent, radius * 2 - thickness * 2, spring * 1.95, 0.2, cx, spring * 0.96, depth / 2 + 0.12, shadow, name + ' recessed passage');
     }
-    archRing(arch, -13.2, 10.5, 5.2, 1.35, 8.6, 'West triumphal arch');
-    archRing(arch, 0, 12.4, 8.4, 1.7, 9.0, 'Central triumphal arch');
-    archRing(arch, 13.2, 10.5, 5.2, 1.35, 8.6, 'East triumphal arch');
-    // Upper attic, inscription band, cornices and balustrade.
-    box(arch, 46, 4.0, 9.2, 0, 27, 0, stone, 'Arcade attic');
-    box(arch, 48, 0.85, 10, 0, 29.4, 0, cutStone, 'Arcade upper cornice');
-    box(arch, 46, 0.7, 9.4, 0, 31.0, 0, stone, 'Arcade crown');
-    for (let i = 0; i < 23; i++) box(arch, 0.45, 1.25, 0.45, -22 + i * 2, 31.8, 0, cutStone, 'Attic baluster');
-    // Fluted engaged pilasters and paired columns articulate the monumental face.
-    for (const x of [-21.2, -16.2, -10.0, -5.0, 5.0, 10.0, 16.2, 21.2]) {
-      cylinder(arch, 0.55, 0.65, 8.4, x, 16.0, 4.35, stone, 18);
-      cylinder(arch, 0.78, 0.78, 0.45, x, 11.8, 4.35, cutStone, 18);
-      cylinder(arch, 0.78, 0.78, 0.45, x, 20.2, 4.35, cutStone, 18);
+    archRing(arch, -18.667, 18, 7.333, 1.6, 9.4, 'West triumphal arch');
+    archRing(arch, 0, 18, 7.333, 1.6, 9.4, 'Central triumphal arch');
+    archRing(arch, 18.667, 18, 7.333, 1.6, 9.4, 'East triumphal arch');
+    // Round 3: the semicircular soffits are coffered in stone caissons — half decorated with a
+    // laurel wreath, half with the siglum "Regi Lege Libertati" ("Le Roi, la Loi, la Liberté",
+    // one of Belgium's official pledges) (en/fr Wikipedia, Arcades du Cinquantenaire).
+    {
+      const laurelGeo = new THREE.BoxGeometry(1.2, 0.28, 1.5);
+      const siglumGeo = new THREE.BoxGeometry(1.2, 0.28, 1.5);
+      const laurel = new THREE.InstancedMesh(laurelGeo, cutStone, 60);
+      const siglum = new THREE.InstancedMesh(siglumGeo, cutStone, 60);
+      laurel.name = 'Arcade soffit caisson - laurel wreath (couronne de laurier)';
+      siglum.name = 'Arcade soffit caisson - Regi Lege Libertati siglum (Le Roi, la Loi, la Liberte)';
+      const dummy = new THREE.Object3D();
+      let nl = 0, ns = 0;
+      for (const cx of [-18.667, 0, 18.667]) {
+        for (let k = 0; k <= 10; k++) {
+          const a = Math.PI * (0.083 + 0.834 * k / 10); // 15 deg .. 165 deg
+          for (const zr of [-3, 0, 3]) {
+            dummy.position.set(cx + Math.cos(a) * 6.85, 18 + Math.sin(a) * 6.85, zr);
+            dummy.rotation.set(0, -a + Math.PI / 2, 0);
+            dummy.updateMatrix();
+            if ((nl + ns) % 2 === 0) { laurel.setMatrixAt(nl++, dummy.matrix); } else { siglum.setMatrixAt(ns++, dummy.matrix); }
+          }
+        }
+      }
+      laurel.count = nl; siglum.count = ns;
+      laurel.castShadow = siglum.castShadow = true;
+      arch.add(laurel); arch.add(siglum);
     }
-    // Quadriga: bronze chariot, driver and four rearing horses, modelled as a readable skyline silhouette.
+    // Upper attic (housing the exhibition room under the quadriga), cornices and balustrade.
+    box(arch, 60, 12, 9, 0, 32, 0, stone, 'Arcade attic with exhibition room under the quadriga');
+    box(arch, 62, 1.2, 10, 0, 38.6, 0, cutStone, 'Arcade upper cornice');
+    box(arch, 60, 0.8, 9.4, 0, 39.6, 0, stone, 'Arcade crown');
+    for (let i = 0; i < 30; i++) box(arch, 0.45, 1.2, 0.45, -29 + i * 2, 40.4, 0, cutStone, 'Attic baluster');
+    // Engaged fluted columns articulate both identical faces: a pair on each pier face.
+    for (const x of pierX) {
+      for (const dx of [-1.3, 1.3]) {
+        for (const face of [-1, 1]) {
+          cylinder(arch, 0.55, 0.68, 26, x + dx, 13, face * 4.85, stone, 18);
+          cylinder(arch, 0.8, 0.8, 0.45, x + dx, 0.9, face * 4.85, cutStone, 18);
+          cylinder(arch, 0.8, 0.8, 0.45, x + dx, 25.4, face * 4.85, cutStone, 18);
+        }
+      }
+    }
+    // Round 4: the bronze quadriga "Brabant Raising the National Flag" (Le Brabant élevant le
+    // drapeau national) — figures by Thomas Vinçotte, horses by Jules Lagae, cast in pieces at
+    // Karlsruhe, restored 1988; the pedestal's avenue de Tervueren (east) face bears the
+    // inscription "This monument was erected in 1905 for the glorification of the independence
+    // of Belgium" with the year in Roman numerals MCMV (en Wikipedia, Cinquantenaire Arcade).
+    box(arch, 20, 1.6, 7, 0, 40.8, 0, stone, 'Quadriga pedestal (inscription face toward avenue de Tervueren)');
+    box(arch, 6, 1.0, 0.15, 0, 41.3, 3.58, cutStone, 'Quadriga pedestal inscription plaque MCMV 1905 (avenue de Tervueren face)');
     const q = new THREE.Group();
-    q.name = 'Bronze quadriga by Thomas Vinçotte and Jules Lagae';
-    q.position.set(0, 32.1, -0.2);
+    q.name = 'Bronze quadriga "Brabant Raising the National Flag" (Thomas Vinçotte / Jules Lagae, 1905, cast at Karlsruhe, restored 1988)';
+    q.position.set(0, 41.6, 0);
     arch.add(q);
     box(q, 5.8, 1.0, 2.4, 0, 1.4, 0, bronze, 'Quadriga chariot body');
     for (const x of [-2.7, 2.7]) {
@@ -9041,24 +9093,78 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(q, 0.055, 0.055, 1.9, x, 1.35, -0.25, bronze, 6).rotation.set(0, a, Math.PI / 2);
       }
     }
-    // Standing allegorical driver with a raised arm and a simple laurel standard.
+    // Brabant personified: a standing female charioteer raising the national flag.
     cylinder(q, 0.48, 0.62, 2.2, 0, 3.0, 0.1, bronze, 12);
-    mesh(q, new THREE.SphereGeometry(0.48, 12, 10), bronze, 0, 4.35, 0.1, 'Quadriga figure head');
+    mesh(q, new THREE.SphereGeometry(0.48, 12, 10), bronze, 0, 4.35, 0.1, 'Quadriga Brabant figure head');
     cylinder(q, 0.12, 0.12, 2.1, 0.95, 4.0, 0.1, bronze, 8).rotation.z = -0.8;
-    // Four horses across the chariot: body, raised neck/head, and separated legs.
+    const flagBlack = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9 });
+    const flagYellow = new THREE.MeshStandardMaterial({ color: 0xf2c230, roughness: 0.9 });
+    const flagRed = new THREE.MeshStandardMaterial({ color: 0xce1126, roughness: 0.9 });
+    for (let s = 0; s < 3; s++) {
+      box(q, 0.02, 0.85, 0.95, 1.95, 5.1, -0.475 + s * 0.95, [flagBlack, flagYellow, flagRed][s], 'Quadriga national flag stripe (black/yellow/red)');
+    }
+    // Four horses across the chariot (Jules Lagae): body, raised neck/head, separated legs.
     for (let i = 0; i < 4; i++) {
       const x = -4.5 + i * 3;
-      const body = mesh(q, new THREE.SphereGeometry(1.35, 12, 10), bronze, x, 2.3, 1.2, 'Quadriga horse body');
+      const body = mesh(q, new THREE.SphereGeometry(1.35, 12, 10), bronze, x, 2.3, 1.2, 'Quadriga horse body (Jules Lagae)');
       body.scale.set(1.55, 0.78, 0.72);
-      const neck = mesh(q, new THREE.CylinderGeometry(0.48, 0.7, 2.2, 10), bronze, x + (i < 2 ? -0.45 : 0.45), 3.8, 1.1);
+      const neck = mesh(q, new THREE.CylinderGeometry(0.48, 0.7, 2.2, 10), bronze, x + (i < 2 ? -0.45 : 0.45), 3.6, 1.1);
       neck.rotation.z = i < 2 ? -0.35 : 0.35;
-      mesh(q, new THREE.SphereGeometry(0.62, 10, 8), bronze, x + (i < 2 ? -0.9 : 0.9), 4.8, 1.1, 'Horse head');
+      mesh(q, new THREE.SphereGeometry(0.62, 10, 8), bronze, x + (i < 2 ? -0.9 : 0.9), 4.5, 1.1, 'Horse head');
       for (const dx of [-0.8, 0.8]) {
         const leg = cylinder(q, 0.13, 0.18, 2.0, x + dx, 1.05, 1.25, bronze, 8);
         leg.rotation.z = dx < 0 ? -0.22 : 0.22;
       }
     }
-    // Semicircular double colonnade connecting the arch to the north and south museum pavilions.
+    // Round 4b: a huge tricolour flag is fixed under the central arch for important events
+    // (fr Wikipedia, Arcades du Cinquantenaire: "Un immense drapeau tricolore est fixé sous
+    // l'Arc lors d'événements importants").
+    for (let s = 0; s < 3; s++) {
+      box(arch, 2.4, 5.0, 0.06, -2.4 + s * 2.4, 22.6, 0, [flagBlack, flagYellow, flagRed][s], 'Tricolour flag fixed under the central arch for events (stripe ' + (s + 1) + ')');
+    }
+    // Round 7: a spiral staircase, now flanked by an elevator, reaches the exhibition room under
+    // the quadriga and the two terraces beside it (en Wikipedia, Cinquantenaire Arcade).
+    box(arch, 1.6, 6, 1.6, 0, 43.5, 3.4, materials.glass, 'Arcade elevator shaft beside the spiral staircase (exhibition room under the quadriga)');
+    for (const side of [-1, 1]) {
+      box(arch, 9, 0.3, 6.5, side * 15, 40.2, 0, cutStone, 'Arcade terrace beside the quadriga');
+      for (let i = 0; i < 5; i++) box(arch, 0.12, 1.0, 0.12, side * 15, 40.9, -2.9 + i * 1.45, cutStone, 'Terrace railing post');
+    }
+    // Round 5: at the foot of the piers, on either sidewall, eight seated statues personify the
+    // Belgian provinces (Brabant is the quadriga above): Hainaut and Limburg by Albert Desenfans,
+    // Antwerp and Liège by Charles van der Stappen, East and West Flanders by Jef Lambeaux,
+    // Namur and Luxembourg by Guillaume de Groot (en Wikipedia, Cinquantenaire Arcade).
+    const provinces = [
+      ['Hainaut', 'Albert Desenfans'], ['Limburg', 'Albert Desenfans'],
+      ['Antwerp', 'Charles van der Stappen'], ['Liège', 'Charles van der Stappen'],
+      ['East Flanders', 'Jef Lambeaux'], ['West Flanders', 'Jef Lambeaux'],
+      ['Namur', 'Guillaume de Groot'], ['Luxembourg', 'Guillaume de Groot']
+    ];
+    provinces.forEach(([province, sculptor], i) => {
+      const x = pierX[i % 4];
+      const face = i < 4 ? -1 : 1; // four on the city (west) face, four on the Tervueren (east) face
+      const z = face * 5.6;
+      box(arch, 1.8, 2.4, 1.8, x, 1.2, z, cutStone, `Province of ${province} statue pedestal (${sculptor})`);
+      const fig = mesh(arch, new THREE.SphereGeometry(0.55, 10, 8), stone, x, 3.1, z, `Province of ${province} seated statue (${sculptor})`);
+      fig.scale.set(1, 1.25, 0.9);
+      mesh(arch, new THREE.SphereGeometry(0.3, 10, 8), stone, x, 4.15, z, `Province of ${province} statue head (${sculptor})`);
+      box(arch, 1.0, 0.5, 0.9, x, 2.75, z, stone, `Province of ${province} statue lap (${sculptor})`);
+    });
+    // Round 6: twelve spandrels carry allegories of the Arts and the Industry (en Wikipedia,
+    // Cinquantenaire Arcade) — six on each of the two identical faces, alternating.
+    {
+      let n = 0;
+      for (const cx of [-18.667, 0, 18.667]) {
+        for (const dx of [-4.8, 4.8]) {
+          for (const face of [-1, 1]) {
+            const kind = n % 2 === 0 ? 'Arts' : 'Industry';
+            box(arch, 2.6, 2.2, 0.35, cx + dx, 24.7, face * 4.85, cutStone, `Spandrel allegory of ${kind} (${n + 1}/12)`);
+            n++;
+          }
+        }
+      }
+    }
+    // Semicircular double colonnade (hemicycle) connecting the arch to the north and south
+    // museum pavilions; the pavilions and great halls are rebuilt at real scale in later rounds.
     for (let row = 0; row < 2; row++) {
       const radius = row === 0 ? 47 : 53;
       for (let i = 0; i <= 24; i++) {
@@ -9079,6 +9185,38 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
       mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.65, 8, false), cutStone, 0, 0, 0, 'Hemicycle entablature');
     }
+    // Round 9: the originally open colonnade was closed at the rear by a wall in 1905; from 1912
+    // the wall carried the 360 m² mosaic frieze "The glorification of peaceful and heroic
+    // Belgium" by Jean Delville, conceived 1922-1926 and completed 1932; six painters (Delville,
+    // Montald, Fabry, Ciamberlani, Dierickx, Vloors) each designed six cartoons, mosaics 3 m high
+    // along the top of the wall, executed by Jean Lahaye and Emile Van Asbroeck (A. Godchol).
+    const mosaicArtists = ['Jean Delville', 'Constant Montald', 'Emile Fabry', 'Albert Ciamberlani', 'Omer Dierickx', 'Emile Vloors'];
+    {
+      for (let i = 0; i <= 24; i++) {
+        const a = Math.PI * (0.12 + 0.76 * i / 24);
+        const x = Math.cos(a) * 56.5;
+        const z = 6 + Math.sin(a) * 56.5 * 0.58;
+        const wall = box(g, 6.4, 12, 0.8, x, 6, z, stone, 'Hemicycle rear wall (colonnade closed at the rear by a wall in 1905)');
+        wall.rotation.y = Math.atan2(-(Math.cos(a) * 56.5 * 0.58), -Math.sin(a) * 56.5);
+      }
+      const panelGeo = new THREE.BoxGeometry(3.4, 3.0, 0.18);
+      const mosaicMat = new THREE.MeshStandardMaterial({ color: 0xc69a42, roughness: 0.4, metalness: 0.35 });
+      mosaicArtists.forEach((artist, ai) => {
+        const panels = new THREE.InstancedMesh(panelGeo, mosaicMat, 6);
+        panels.name = `Delville hemicycle mosaic panels by ${artist} (6 cartoons, 3 m high, glorification of peaceful and heroic Belgium, completed 1932)`;
+        const dummy = new THREE.Object3D();
+        for (let k = 0; k < 6; k++) {
+          const i = ai * 6 + k;
+          const a = Math.PI * (0.12 + 0.76 * i / 35);
+          dummy.position.set(Math.cos(a) * 55.6, 9.6, 6 + Math.sin(a) * 55.6 * 0.58);
+          dummy.rotation.y = Math.atan2(-(Math.cos(a) * 55.6 * 0.58), -Math.sin(a) * 55.6);
+          dummy.updateMatrix();
+          panels.setMatrixAt(k, dummy.matrix);
+        }
+        panels.castShadow = true;
+        g.add(panels);
+      });
+    }
     // Distinct north Bordiau hall and south museum pavilion, flanking the central axis.
     box(g, 34, 19, 26, -69, 9.5, -7, stone, 'North Bordiau exhibition hall');
     box(g, 36, 2.0, 28, -69, 20, -7, cutStone, 'North hall cornice');
@@ -9096,19 +9234,26 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 44, 1.1, 23, side * 94, 13.3, -8, cutStone, 'Museum wing cornice');
       box(g, 43, 1.8, 22, side * 94, 14.7, -8, roof, 'Museum wing roof');
     }
-    // Axis and formal parterre; preserve open sightline beneath the triple arcade.
-    box(g, 26, 0.22, 110, 0, 0.11, 67, materials.pavingEdge, 'Ceremonial esplanade');
+    // Round 8: the great esplanade lies IN FRONT of the arcade, on the city side (local -Z, west)
+    // — the event surface, start/finish of the 20 km of Brussels, summer drive-in cinema
+    // (en Wikipedia: "In front of the arch lies a large esplanade cutting through the park").
+    box(g, 120, 0.22, 165, 0, 0.11, -87, materials.pavingEdge, 'Cinquantenaire great esplanade in front of the arcade (city side, west)');
+    // The avenue de Tervueren axis leaves the central bay toward local +Z (east) and crosses the
+    // park toward Merode; Bordiau's formal garden lies on this axis behind the arcade.
+    box(g, 18, 0.18, 280, 0, 0.09, 145, materials.pavingA, 'Avenue de Tervueren axis through the central arch bay (east)');
     for (let side of [-1, 1]) {
       for (let i = 0; i < 5; i++) {
-        box(g, 10, 0.18, 22, side * (21 + i * 15), 0.09, 68 + (i % 2) * 2, materials.green, 'Formal garden parterre');
+        box(g, 12, 0.18, 26, side * (22 + i * 12), 0.09, 45 + i * 24, materials.green, 'Formal garden parterre on the palace axis (east of the arcade)');
       }
       for (let i = 0; i < 7; i++) {
-        const x = side * (28 + i * 10);
-        cylinder(g, 1.8, 2.1, 5.5, x, 2.75, 35 + (i % 2) * 6, materials.green, 12);
+        const z = 30 + i * 30;
+        cylinder(g, 1.8, 2.1, 5.5, side * 14, 2.75, z, materials.green, 12).name = 'Allée tree crown on the palace axis';
       }
     }
-    // Tunnel cut-through: leave a visible open corridor on the western approach rather than filling it with park lawn.
-    box(g, 18, 0.12, 52, -115, 0.06, 38, materials.pavingEdge, 'Belliard tunnel approach hardscape');
+    // The N3 (rue de la Loi ↔ avenue de Tervueren) crosses the western park in an open-cut
+    // trench — the Cinquantenaire/Belliard tunnel open section of the early 1970s, a ~440 m
+    // surface section that divides the park in two (fr Wikipedia "Parc du Cinquantenaire").
+    box(g, 16, 0.12, 125, 0, 0.06, -237, materials.pavingEdge, 'N3 open-cut trench (Cinquantenaire tunnel open section, 1970s) west of the esplanade');
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):

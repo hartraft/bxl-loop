@@ -116,11 +116,12 @@ const bourseSurroundings = [
 // the triple arch spans north-south, and the avenue de Tervueren axis runs through the central
 // bay, so the three arch openings (central bay x -6.6..6.6) must stay open.
 const cinquantenaire = [
-  // The four massive piers of the triple arch.
-  { name: 'arcade west outer pier', x: -19, z: 0, hx: 2.1, hz: 4.0, maxY: 25 },
-  { name: 'arcade west inner pier', x: -8.4, z: 0, hx: 1.8, hz: 4.0, maxY: 25 },
-  { name: 'arcade east inner pier', x: 8.4, z: 0, hx: 1.8, hz: 4.0, maxY: 25 },
-  { name: 'arcade east outer pier', x: 19, z: 0, hx: 2.1, hz: 4.0, maxY: 25 },
+  // The four massive piers of the triple arch (60 m wide arcade, three equal 14.67 m bays;
+  // piers at x = ±28 outer / ±9.333 inner). The central bay |x| < 7.333 stays open.
+  { name: 'arcade north outer pier', x: -28, z: 0, hx: 2.5, hz: 4.5, maxY: 26 },
+  { name: 'arcade north inner pier', x: -9.333, z: 0, hx: 2.0, hz: 4.5, maxY: 26 },
+  { name: 'arcade south inner pier', x: 9.333, z: 0, hx: 2.0, hz: 4.5, maxY: 26 },
+  { name: 'arcade south outer pier', x: 28, z: 0, hx: 2.5, hz: 4.5, maxY: 26 },
   // North Bordiau exhibition hall and the south museum pavilion flanking the axis.
   { name: 'north Bordiau hall', x: -69, z: -7, hx: 17, hz: 13, maxY: 22 },
   { name: 'south museum pavilion', x: 69, z: -7, hx: 16.5, hz: 12, maxY: 19 },
