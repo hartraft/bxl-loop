@@ -8072,6 +8072,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap block finishes the top of the dome clock surround.
     box(g, 0.4, 0.3, 0.2, 0, 35.4, 7.0, moulding, 'Dome clock surround cap');
+
+    // Muntin bars divide the rear range rear windows.
+    for (let rw = 0; rw < 10; rw++) {
+      box(g, 0.06, 3.2, 0.05, -45 + rw * 10, 11, -60.02, bronze, 'Rear range window mullion');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

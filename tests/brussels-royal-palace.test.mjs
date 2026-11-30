@@ -4072,3 +4072,7 @@ testCase('Central corps upper windows', () => {
 testCase('Dome clock surround cap', () => {
   assert.match(palace, /'Dome clock surround cap'/);
 });
+
+testCase('Rear range window mullions', () => {
+  assert.match(palace, /'Rear range window mullion'/);
+});
