@@ -11145,6 +11145,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A contrasting sett row runs down the centre of the Rue Royale paving.
     box(g, 1.2, 0.08, 90, 0, 0.04, 455, materials.pavingB, 'Rue Royale center sett row');
+
+    // Quoin chains strengthen the corners of the Place Royale facade block.
+    for (const side of [-1, 1]) {
+      for (let qy = 1; qy < 12; qy += 1.6) {
+        box(g, 0.5, 0.9, 0.4, side * 34.8, qy, 496.0, materials.warmStone, 'Place Royale facade quoin');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

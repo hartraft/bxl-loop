@@ -4245,3 +4245,7 @@ testCase('Park pond access steps', () => {
 testCase('Rue Royale center sett row', () => {
   assert.match(palace, /'Rue Royale center sett row'/);
 });
+
+testCase('Place Royale facade quoins', () => {
+  assert.match(palace, /'Place Royale facade quoin'/);
+});
