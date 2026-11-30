@@ -11522,6 +11522,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the top rail of the Place du Trône fence.
     box(g, 70.3, 0.12, 0.55, -120, 2.62, -46, materials.paleStone, 'Place du Trône fence top cap');
+
+    // Finial balls crown the piers of the park side gates.
+    for (const rx of [-172, 172]) {
+      for (const side of [-1, 1]) {
+        mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.paleStone, rx, 3.35, 232 + side * 3, 'Park railing side gate finial');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
