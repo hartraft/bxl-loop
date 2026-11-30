@@ -1553,3 +1553,9 @@ test('rounds 984-1000: guild-house set H (final) \u2014 window latch pins, pier 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1001-1020: guild-house set I \u2014 window reveal inner lines, pier mid volutes, shopfront kick rails, door escutcheon, modillion flank dots, quoin crown balls, pediment crest, roof hip pins, awning hinge barrels, shutter mid rails, fanlight spokes, string-course reveals, attic hood returns, plinth chamfer line, downpipe strap bands, chimney crown pots, pane corner glints, soffit corner blocks, door hood scrolls, cornice top volutes', () => {
+  for (const s of ['window reveal gold inner lines', 'arcade pier mid gold volutes', 'shopfront kick gold rails', 'door gold escutcheon plate', 'modillion flank gold dots', 'quoin top gold crown balls', 'pediment center gold crest', 'roof hip gold pins', 'awning head gold hinge barrels', 'shutter mid gold rails', 'fanlight radial gold spokes', 'string course reveal gold strips', 'attic hood gold side returns', 'plinth top chamfer gold line', 'downpipe high gold strap bands', 'chimney crown gold pots', 'window pane corner gold glints', 'arcade soffit corner gold blocks', 'door hood gold side scrolls', 'cornice top corner gold volutes']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
