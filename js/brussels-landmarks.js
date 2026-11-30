@@ -7071,6 +7071,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A moulded rim rings the perron step medallion.
     cylinder(g, 0.62, 0.62, 0.04, 0, 0.97, centralFace + 0.9, moulding, 16).name = 'Perron medallion rim';
+
+    // A centre mullion divides the portico door fanlight.
+    box(g, 0.05, 1.6, 0.04, 0, 8.7, centralFace + 0.3, bronze, 'Fanlight centre mullion');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
