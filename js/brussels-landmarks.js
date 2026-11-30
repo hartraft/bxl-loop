@@ -10844,6 +10844,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 44, 0.14, 14.5, side * 70, 16.6, 413.4, materials.warmStone, 'Palace of the Nation wing cornice cap');
     }
+
+    // A slate roof covers the main block of the Academy Palace behind its attic.
+    box(g, 66, 1.4, 33, -168, 22.6, 36, materials.roof, 'Academy main roof');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
