@@ -11271,6 +11271,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 1.0, 0.9, side * 12.5, 6, qz, materials.warmStone, 'Rue Royale facade quoin');
       }
     }
+
+    // Crown caps finish the Rue Royale lamp standards.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        mesh(g, new THREE.SphereGeometry(0.14, 8, 6), materials.gold, side * 3.5, 5.45, 430 + i * 20, 'Rue Royale lamp crown');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

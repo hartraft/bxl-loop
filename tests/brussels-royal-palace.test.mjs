@@ -4344,3 +4344,7 @@ testCase('Park railing infill panels', () => {
 testCase('Rue Royale facade quoins', () => {
   assert.match(palace, /'Rue Royale facade quoin'/);
 });
+
+testCase('Rue Royale lamp crowns', () => {
+  assert.match(palace, /'Rue Royale lamp crown'/);
+});
