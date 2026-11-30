@@ -10260,6 +10260,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 0.4, 0.5, side * 12.5, 12.0, fz, materials.warmStone, 'Rue Royale facade modillion');
       }
     }
+
+    // The main door of the Place Royale facade block carries a stone lintel.
+    box(g, 3.2, 5.5, 0.3, 0, 2.75, 496.0, materials.dark, 'Place Royale main door');
+    box(g, 3.8, 0.25, 0.35, 0, 5.6, 496.0, materials.warmStone, 'Place Royale main door lintel');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

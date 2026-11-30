@@ -3534,3 +3534,8 @@ testCase('a sett field paves the west side of the Place du Trône', () => {
 testCase('modillions line the Rue Royale hotel cornices', () => {
   assert.match(palace, /'Rue Royale facade modillion'/);
 });
+
+testCase('the Place Royale facade has a main door with lintel', () => {
+  assert.match(palace, /'Place Royale main door'/);
+  assert.match(palace, /'Place Royale main door lintel'/);
+});
