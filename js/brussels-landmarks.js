@@ -10648,6 +10648,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 2.6, 0.2, 0.3, side * 12.5, 4.9, 415 + i * 12, materials.warmStone, 'Rue Royale facade window sill');
       }
     }
+
+    // Entrance doors pierce the Rue Royale hotel facades at street level.
+    for (const side of [-1, 1]) {
+      for (const dz of [430, 480]) {
+        box(g, 2.6, 4.5, 0.3, side * 12.6, 2.25, dz, materials.dark, 'Rue Royale facade door');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
