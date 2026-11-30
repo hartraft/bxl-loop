@@ -4582,3 +4582,7 @@ testCase('Rear range chimney caps', () => {
 testCase('South avant-corps fanlight bar', () => {
   assert.match(palace, /'South avant-corps door fanlight bar'/);
 });
+
+testCase('Cour d’honneur medallion ring', () => {
+  assert.match(palace, /'Cour d’honneur medallion ring'/);
+});

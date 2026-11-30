@@ -8360,6 +8360,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A radial bar divides the south avant-corps door fanlight.
     box(g, 0.07, 2.6, 0.05, 0, 6.55, -63.45, bronze, 'South avant-corps door fanlight bar');
+
+    // A ring frames the central medallion of the Cour d'honneur.
+    const cmr = mesh(g, new THREE.TorusGeometry(3.3, 0.08, 8, 28), moulding, 0, 0.12, -37, 'Cour d’honneur medallion ring');
+    cmr.rotation.x = Math.PI / 2;
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
