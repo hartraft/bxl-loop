@@ -10368,6 +10368,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 8; i++) {
       box(g, 1.9, 0.4, 1.9, -24 + i * 6.85, 0.2, 401.5, materials.warmStone, 'Palace of the Nation peristyle column base');
     }
+
+    // A glazed fanlight crowns the Academy Palace portico main door.
+    mesh(g, new THREE.CircleGeometry(1.5, 16, 0, Math.PI), materials.glass, -168, 8.6, 20.95, 'Academy portico door fanlight');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

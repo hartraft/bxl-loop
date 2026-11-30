@@ -3612,3 +3612,7 @@ testCase('Palace of the Nation attic window sills', () => {
 testCase('Palace of the Nation peristyle column bases', () => {
   assert.match(palace, /'Palace of the Nation peristyle column base'/);
 });
+
+testCase('Academy portico door fanlight', () => {
+  assert.match(palace, /'Academy portico door fanlight'/);
+});
