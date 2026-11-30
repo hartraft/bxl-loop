@@ -9635,6 +9635,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.05, 0.05, 340, side * 172, 2.2, 232, materials.dark, 'Park railing mid rail');
     }
+
+    // Mullions divide the Palace of the Nation wing end windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        box(g, 0.06, 3.0, 0.08, side * 91.02, 8, 414 + i * 6, materials.warmStone, 'Palace of the Nation wing end mullion');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

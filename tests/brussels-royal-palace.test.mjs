@@ -3080,3 +3080,7 @@ testCase('thin caps finish the second string courses of both wings', () => {
 testCase('mid rails run between the east and west park railing posts', () => {
   assert.match(palace, /'Park railing mid rail'/);
 });
+
+testCase('mullions divide the Palace of the Nation wing end windows', () => {
+  assert.match(palace, /'Palace of the Nation wing end mullion'/);
+});
