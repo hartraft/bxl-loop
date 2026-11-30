@@ -9911,6 +9911,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 14, 12, 90, side * 12.5, 6, 455, materials.paleStone, 'Rue Royale facade block');
       box(g, 15, 0.7, 91, side * 12.5, 12.35, 455, materials.warmStone, 'Rue Royale facade block cornice');
     }
+
+    // Glazed windows pierce the Rue Royale hotel facades at piano nobile level.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 7; i++) {
+        box(g, 2.2, 5, 0.2, side * 12.5, 7.5, 415 + i * 12, materials.glass, 'Rue Royale facade window');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
