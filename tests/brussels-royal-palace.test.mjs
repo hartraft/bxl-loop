@@ -2362,3 +2362,7 @@ testCase('arched arcade openings pierce the Place Royale ground floor', () => {
 testCase('side rails close the ends of the central balcony flower box', () => {
   assert.match(palace, /'Central flower box side rail'/);
 });
+
+testCase('a projecting cornice crowns the Place Royale facade block', () => {
+  assert.match(palace, /'Place Royale cornice'/);
+});

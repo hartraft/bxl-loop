@@ -8678,6 +8678,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 3, 4.5, 0.3, -24 + i * 6, 2.25, 496.0, materials.dark, 'Place Royale arcade opening');
     }
+
+    // A projecting cornice crowns the Place Royale facade block.
+    box(g, 72, 0.7, 19, 0, 12.4, 505, materials.warmStone, 'Place Royale cornice');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
