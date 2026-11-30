@@ -8681,6 +8681,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A projecting cornice crowns the Place Royale facade block.
     box(g, 72, 0.7, 19, 0, 12.4, 505, materials.warmStone, 'Place Royale cornice');
+
+    // Blue-stone setts pave the Rue Royale between the park and the Place Royale.
+    box(g, 14, 0.08, 90, 0, 0.02, 455, materials.pavingA, 'Rue Royale sett paving');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

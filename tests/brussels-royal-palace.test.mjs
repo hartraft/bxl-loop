@@ -2366,3 +2366,7 @@ testCase('side rails close the ends of the central balcony flower box', () => {
 testCase('a projecting cornice crowns the Place Royale facade block', () => {
   assert.match(palace, /'Place Royale cornice'/);
 });
+
+testCase('blue-stone setts pave the Rue Royale south of the park', () => {
+  assert.match(palace, /'Rue Royale sett paving'/);
+});
