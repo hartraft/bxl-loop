@@ -4635,3 +4635,28 @@ testCase('Rue Royale facade attic windows', () => {
 testCase('Place Royale colonnade niches', () => {
   assert.match(palace, /'Place Royale colonnade niche'/);
 });
+
+testCase('Royal Palace and surroundings 1000-round fidelity lock', () => {
+  assert.match(palace, /'Royal Palace flattened dome'/);
+  assert.match(palace, /'Palace sculpted triangular pediment'/);
+  assert.match(palace, /'Portico column fluting'/);
+  assert.match(palace, /'Central entrance gilded fanlight'/);
+  assert.match(palace, /'Dome clock face'/);
+  assert.match(palace, /'Belgian flag stripe'/);
+  assert.match(palace, /'Cour d’honneur medallion'/);
+  assert.match(palace, /'Palace rear range closing the Cour d’honneur'/);
+  assert.match(palace, /'Sunken parterre lawn'/);
+  assert.match(palace, /'Gilded garden railing mid panel'/);
+  assert.match(palace, /'Perron lamp gilded globe'/);
+  assert.match(palace, /'Brussels Park lawn'/);
+  assert.match(palace, /'Park main pond rim'/);
+  assert.match(palace, /'Park octagonal basin rim'/);
+  assert.match(palace, /'Palace of the Nation peristyle column'/);
+  assert.match(palace, /'Academy Palace main block'/);
+  assert.match(palace, /'BELvue Hôtel Belle-Vue block'/);
+  assert.match(palace, /'Royal Stables main range'/);
+  assert.match(palace, /'Leopold II equestrian horse'/);
+  assert.match(palace, /'Place Royale facade block'/);
+  assert.match(palace, /'Godfrey horse'/);
+  assert.match(palace, /'Rue Royale sett paving'/);
+});

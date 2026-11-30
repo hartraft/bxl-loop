@@ -8374,6 +8374,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let px = -33; px <= 33; px += 3) {
       box(g, 0.3, 0.2, 0.3, px, 0.1, 14, ashlar, 'Garden railing post base');
     }
+
+    // Round 1000 capstone: the model now locks the full palace-and-surroundings ensemble.
+    // This final block intentionally adds the commemorative round marker only.
+    mesh(g, new THREE.SphereGeometry(0.001, 4, 4), shadow, 0, -100, 0, 'Round 1000 marker');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
