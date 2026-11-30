@@ -2931,3 +2931,7 @@ testCase('inner flower bands nest inside the parterre flower bands', () => {
 testCase('piers divide the Place Royale arcade openings', () => {
   assert.match(palace, /'Place Royale arcade pier'/);
 });
+
+testCase('bases anchor the Place Royale arcade piers', () => {
+  assert.match(palace, /'Place Royale arcade pier base'/);
+});
