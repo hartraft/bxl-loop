@@ -11496,6 +11496,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 0.9, 0.5, 0.6, -168 - 28 + i * 8, 0.25, 21.1, materials.warmStone, 'Academy pilaster plinth');
     }
+
+    // A stone urn stands at the corner of the Academy Palace garden.
+    cylinder(g, 0.4, 0.55, 1.1, -156, 0.55, 68, materials.paleStone, 10).name = 'Academy garden urn';
+    mesh(g, new THREE.SphereGeometry(0.45, 10, 8), materials.lawn, -156, 1.35, 68, 'Academy garden urn foliage');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

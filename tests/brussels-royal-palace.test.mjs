@@ -4513,3 +4513,8 @@ testCase('Palace of the Nation attic window hoods', () => {
 testCase('Academy pilaster plinths', () => {
   assert.match(palace, /'Academy pilaster plinth'/);
 });
+
+testCase('Academy garden urn', () => {
+  assert.match(palace, /'Academy garden urn'/);
+  assert.match(palace, /'Academy garden urn foliage'/);
+});
