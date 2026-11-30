@@ -7268,6 +7268,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bed moulding runs between the south avant-corps wall and its cornice.
     box(g, 27.5, 0.15, 8.2, 0, 19.85, -60, moulding, 'South cornice bed moulding');
+
+    // Hinge straps secure the axial door leaves of the palace south rear avant-corps.
+    for (const hy of [1.5, 4.1, 6.7]) {
+      box(g, 0.4, 0.12, 0.1, -1.9, hy, -63.6, bronze, 'South door hinge');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

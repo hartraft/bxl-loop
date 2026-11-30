@@ -2835,3 +2835,7 @@ testCase('a bed moulding runs under the south avant-corps cornice', () => {
 testCase('hinge straps secure the Place Royale colonnade door leaves', () => {
   assert.match(palace, /'Place Royale door hinge'/);
 });
+
+testCase('hinge straps secure the south avant-corps axial door', () => {
+  assert.match(palace, /'South door hinge'/);
+});
