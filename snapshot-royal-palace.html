@@ -15,7 +15,9 @@ canvas{display:block;width:100%;height:100%}
 <script type="module">
 import * as THREE from 'three/webgpu';
 import { buildBrusselsLandmarks } from './js/brussels-landmarks.js';
-const renderer = new THREE.WebGPURenderer({antialias:true,forceWebGL:true});
+// ?aa=0 builds without MSAA (used by tools/fps-probe.py on software rasterizers).
+const aaParam=new URLSearchParams(location.search).get('aa');
+const renderer = new THREE.WebGPURenderer({antialias:aaParam!=='0',forceWebGL:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;

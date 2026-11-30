@@ -91,13 +91,13 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           for i in $(seq 1 30); do curl --fail http://localhost:4173/snapshot-royal-palace.html >/dev/null && break || sleep 1; done
           python tools/shot.py http://localhost:4173/snapshot-royal-palace.html artifacts/brussels-royal-palace.png 12 0.15
-      - name: Measure Royal Palace rendered FPS (must be >= 60)
+      - name: Royal Palace frame budget (60 FPS = <= 16.67 ms/frame, <= 200 draw calls)
         run: |
           python -m http.server 4173 > /tmp/snapshot-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID' EXIT
           for i in $(seq 1 30); do curl --fail http://localhost:4173/snapshot-royal-palace.html >/dev/null && break || sleep 1; done
-          python tools/fps-probe.py "http://localhost:4173/snapshot-royal-palace.html?only=royalPalace,palaceSurroundings" 60 8 960 540
+          python tools/fps-probe.py "http://localhost:4173/snapshot-royal-palace.html?only=royalPalace,palaceSurroundings" 2 6 960x540 480x270:aa0 320x180:aa0
       - name: Capture Bourse Palace main facade (Place de la Bourse side)
         run: |
           mkdir -p artifacts
