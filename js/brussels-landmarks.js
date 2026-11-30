@@ -7973,6 +7973,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap ring finishes the base of the dome crown balustrade.
     cylinder(g, 6.9, 6.9, 0.1, 0, 38.05, -1, moulding, 32).name = 'Dome crown balustrade base cap';
+
+    // Ridge strips crown the pyramidal roofs of the terminal pavilions.
+    for (const x of [-76, 76]) {
+      box(g, 0.5, 0.25, 12.5, x, 26.1, -1, roof, 'Terminal pavilion roof ridge');
+      box(g, 12.5, 0.25, 0.5, x, 26.1, -1, roof, 'Terminal pavilion roof ridge');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

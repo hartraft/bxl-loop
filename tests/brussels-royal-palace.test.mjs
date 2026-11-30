@@ -3880,3 +3880,7 @@ testCase('Rear wing window sills', () => {
 testCase('Dome crown balustrade base cap', () => {
   assert.match(palace, /'Dome crown balustrade base cap'/);
 });
+
+testCase('Terminal pavilion roof ridges', () => {
+  assert.match(palace, /'Terminal pavilion roof ridge'/);
+});
