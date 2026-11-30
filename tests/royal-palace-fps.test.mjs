@@ -54,3 +54,9 @@ test('FPS round 8: static landmark geometry is merged (palace <= 300 meshes, sce
   assert.ok(s.casters <= 300, `scene still has ${s.casters} shadow casters`);
   assert.ok(s.meshes + s.instanced <= 3000, `scene has ${s.meshes + s.instanced} drawables`);
 });
+
+
+test('FPS round 9: palace view azimuth 3.2 deg, dist 200 m, height 62 m, night 1 renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 3.2, distance: 200, height: 62, night: 1 });
+  assert.ok(f.fps >= FPS_TARGET, `round 9: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws}, casters=${f.casters})`);
+});
