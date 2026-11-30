@@ -9791,6 +9791,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.5, 6.2, 0.4, 168 + px, 3.1, 21.8, materials.warmStone, 'BELvue entrance pilaster');
       box(g, 0.8, 0.5, 0.5, 168 + px, 6.3, 21.8, materials.warmStone, 'BELvue entrance pilaster capital');
     }
+
+    // Lime trees line the Rue de la Loi on both sides of the park north exit.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 7; i++) {
+        const tz = 406 + i * 14;
+        cylinder(g, 0.18, 0.24, 3.2, side * 10, 1.6, tz, materials.dark, 8).name = 'Rue de la Loi tree trunk';
+        mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, side * 10, 4.6, tz, 'Rue de la Loi tree crown');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

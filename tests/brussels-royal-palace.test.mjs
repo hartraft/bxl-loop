@@ -3194,3 +3194,8 @@ testCase('quoin chains strengthen the outer wing corners', () => {
 testCase('sill bands sit under every wing window', () => {
   assert.match(palace, /'Wing window sill band'/);
 });
+
+testCase('lime trees line the Rue de la Loi', () => {
+  assert.match(palace, /'Rue de la Loi tree trunk'/);
+  assert.match(palace, /'Rue de la Loi tree crown'/);
+});
