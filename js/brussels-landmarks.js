@@ -11391,6 +11391,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 1.0, 3.6, 1.0, -120 + side * 5.5, 1.8, -46, materials.paleStone, 'Place du Trône fence gate pier');
     }
+
+    // Finial balls crown the piers of the two main park axis gates.
+    for (const gz of [62, 402]) {
+      for (const gx of [-6, 6]) {
+        mesh(g, new THREE.SphereGeometry(0.24, 10, 8), materials.paleStone, gx, 3.6, gz, 'Park railing gate finial');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
