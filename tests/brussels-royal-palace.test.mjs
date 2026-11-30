@@ -2883,3 +2883,7 @@ testCase('iron guard rails protect the Place Royale colonnade windows', () => {
 testCase('side kerbs close the east and west edges of the Place Royale square', () => {
   assert.match(palace, /'Place Royale square side kerb'/);
 });
+
+testCase('abacus blocks top the curved gallery capitals', () => {
+  assert.match(palace, /'Curved gallery abacus'/);
+});

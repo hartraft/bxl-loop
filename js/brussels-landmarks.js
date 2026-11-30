@@ -7322,6 +7322,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cgRC.rotation.y = cgRot;
       }
     }
+
+    // Abacus blocks top the curved gallery capitals.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 7; cgK++) {
+        const cgA = cgK / 6 * Math.PI / 2;
+        const cgX = side * 88 - 8 * Math.cos(cgA);
+        const cgZ = 8.5 + 8 * Math.sin(cgA);
+        box(g, 1.0, 0.15, 1.0, cgX, 7.95, cgZ, ashlar, 'Curved gallery abacus');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
