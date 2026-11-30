@@ -3481,3 +3481,7 @@ testCase('quoin chains strengthen the terminal pavilion corners', () => {
 testCase('caps finish the dome clock hand tips', () => {
   assert.match(palace, /'Dome clock hand cap'/);
 });
+
+testCase('muntins divide the central door side lights', () => {
+  assert.match(palace, /'Side light muntin'/);
+});

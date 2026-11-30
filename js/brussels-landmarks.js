@@ -7712,6 +7712,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Caps finish the tips of the two dome clock hands.
     mesh(g, new THREE.SphereGeometry(0.07, 8, 6), bronze, 0, 34.85, 7.09, 'Dome clock hand cap');
     mesh(g, new THREE.SphereGeometry(0.07, 8, 6), bronze, -0.4, 34.12, 7.09, 'Dome clock hand cap');
+
+    // Muntin bars divide the glazed side lights flanking the central door.
+    for (const side of [-1, 1]) {
+      box(g, 0.06, 2.6, 0.04, side * 3.2, 5.5, centralFace + 0.26, bronze, 'Side light muntin');
+      box(g, 1.8, 0.06, 0.04, side * 3.2, 5.5, centralFace + 0.26, bronze, 'Side light muntin');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
