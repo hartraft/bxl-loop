@@ -4429,3 +4429,7 @@ testCase('BELvue north door surround', () => {
 testCase('BELvue roof terrace finial', () => {
   assert.match(palace, /'BELvue roof terrace finial'/);
 });
+
+testCase('Royal Stables gatehouse finial', () => {
+  assert.match(palace, /'Royal Stables gatehouse finial'/);
+});
