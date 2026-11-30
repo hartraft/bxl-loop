@@ -180,3 +180,75 @@ testCase('round 16: IRPA building 1962 on the avenue de la Renaissance side + pa
     assert.ok(layout.some(c => c.name === name), `collider layout must include ${name}`);
   }
 });
+
+testCase('round 17: the 30 ha park lawn on the old Linthout parade ground (Louis Fuchs design)', () => {
+  assert.match(surroundings, /box\(g, 820, 0\.1, 580, 50, 0\.05, 10, materials\.green, 'Parc du Cinquantenaire lawn \(30 ha park on the old Linthout parade ground, park designed by Louis Fuchs\)'\)/);
+});
+
+testCase('round 18: park perimeter railings on all four sides + gate piers at the entrances', () => {
+  assert.match(surroundings, /`Park perimeter railing - \$\{name\}`/);
+  assert.ok(surroundings.includes('north perimeter railing (avenue de l’Yser side)'));
+  assert.ok(surroundings.includes('west perimeter railing (avenue de la Renaissance side)'));
+  assert.ok(surroundings.includes('east perimeter railing (avenue des Gaulois side)'));
+  assert.ok(surroundings.includes('south perimeter railing (avenue de la Joyeuse Entrée / Nerviens side)'));
+  assert.match(surroundings, /`Park gate pier \(\$\{name\}\)`/);
+  assert.ok(surroundings.includes('Merode east gate'));
+  assert.ok(surroundings.includes('avenue de la Joyeuse Entrée south-west gate'));
+  assert.match(surroundings, /`Park gate lintel \(\$\{name\}\)`/);
+});
+
+testCase('round 19: N3 open-cut trench retaining walls + east portal (early 1970s works)', () => {
+  assert.match(surroundings, /'N3 trench retaining wall \(open cut, early 1970s\)'/);
+  assert.match(surroundings, /box\(g, 1\.2, 7, 130, side \* 8\.6, -2\.6, -237/);
+  assert.match(surroundings, /'N3 trench east portal frame \(toward the arcade\)'/);
+});
+
+testCase('round 20: Great Mosque — Van Humbeeck 1897 Oriental Pavilion, dome, ~40 m minaret (1978 Boubaker)', () => {
+  assert.match(surroundings, /'Great Mosque of Brussels \(Oriental Pavilion 1897, Ernest Van Humbeeck, neo-Moorish bricks\/marble\/iron\)'/);
+  assert.match(surroundings, /'Great Mosque central dome \(round structure preserved in the 1978 conversion\)'/);
+  assert.match(surroundings, /cylinder\(g, 2\.2, 2\.8, 40, mx \+ 14, 20, mz - 12/);
+  assert.match(surroundings, /'Great Mosque minaret \(~40 m, added in the 1978 Boubaker conversion\)'/);
+  assert.match(surroundings, /'Great Mosque horseshoe-arched opening \(neo-Moorish\)'/);
+});
+
+testCase('round 21: Horta Pavilion of Human Passions — temple, 1909 bronze doors, 11.17 x 6.32 m relief', () => {
+  assert.match(surroundings, /'Horta Pavilion of Human Passions stylobate \(Greek temple, built 1891-1897\)'/);
+  assert.match(surroundings, /for \(let i = 0; i < 6; i\+\+\) cylinder\(g, 0\.5, 0\.58, 6\.5, hx - 7\.5 \+ i \* 3, 4\.25, hz \+ 6\.2/);
+  assert.match(surroundings, /'Horta pavilion rear wall \(walled up after the 1899 scandal; bronze doors added 1909\)'/);
+  assert.match(surroundings, /box\(g, 11\.17, 6\.32, 0\.4, hx, 4\.2, hz - 6\.2, materials\.plaster, 'The Human Passions relief \(Jef Lambeaux, 11\.17 x 6\.32 m, seventeen Carrara marble blocks\)'\)/);
+  assert.match(surroundings, /'Horta pavilion bronze doors \(1909\)'/);
+});
+
+testCase('round 22: Congo monument — curved 5-segment Euville wall, entablature quote, basin, river group', () => {
+  assert.match(surroundings, /`Congo monument curved wall segment \$\{i \+ 1\}\/5 \(five sculptural scenes, Euville stone, Vincotte 1912-1921\)`/);
+  assert.match(surroundings, /'Congo monument entablature \(Leopold II quote, 3 juin 1906, bilingual FR\/NL\)'/);
+  assert.match(surroundings, /'Congo monument cornice \(Opgericht ter eere der eerste belgische baanbrekers \/ Monument aux premiers pionniers belges\)'/);
+  assert.match(surroundings, /'La race noire accueillie par la Belgique \(central group on the cornice\)'/);
+  assert.match(surroundings, /'Congo monument basin \(vasque\) rim'/);
+  assert.match(surroundings, /'Le fleuve Congo allegory \(languishing youth at the basin edge\)'/);
+});
+
+testCase('round 23: east great fountain basin with central jet + 12 ring jets + summer flower carpet', () => {
+  assert.match(surroundings, /'East park great fountain basin rim \(vaste bassin aux multiples fontaines\)'/);
+  assert.match(surroundings, /'East park great fountain central jet'/);
+  assert.match(surroundings, /'East park fountain ring jets \(multiple fountains around the great basin\)'/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(jetGeo, materials\.glass, 12\)/);
+  assert.match(surroundings, /'Summer flower carpet planted before the Merode fountain'/);
+});
+
+testCase('round 24: post-1945 children playground + 1950s retired pavilion + petanque track', () => {
+  assert.match(surroundings, /'Children.s playground \(opened after 1945, northern part of the park\)'/);
+  assert.match(surroundings, /'Retired people.s pavilion \(1950s\)'/);
+  assert.match(surroundings, /'P.tanque track \(1950s\)'/);
+});
+
+testCase('rounds 17-24: surroundings colliders registered for the NW pavilions and basins', () => {
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  for (const name of ['Great Mosque (Oriental Pavilion 1897)', 'Great Mosque minaret', 'Horta Pavilion of Human Passions', 'Congo monument curved wall', 'East great fountain basin rim']) {
+    assert.ok(layout.some(c => c.name === name), `surroundings collider layout must include ${name}`);
+  }
+  const anchor = brusselsToWorld(BRUSSELS_LANDMARK_ANCHORS.cinquantenaireSurroundings.lat, BRUSSELS_LANDMARK_ANCHORS.cinquantenaireSurroundings.lon);
+  const colliders = createBrusselsLandmarkColliders('cinquantenaireSurroundings', anchor, Math.PI / 2, 0);
+  assert.equal(colliders.length, layout.length);
+  for (const c of colliders) assert.ok(c.minX <= c.maxX && c.minZ <= c.maxZ && Number.isFinite(c.maxY));
+});

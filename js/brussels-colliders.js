@@ -139,7 +139,15 @@ const cinquantenaire = [
 
 // Esplanade, park grounds and north-west corner pavilions (Great Mosque, Horta pavilion,
 // Pioneers in Congo monument) — added round by round.
-const cinquantenaireSurroundings = [];
+const cinquantenaireSurroundings = [
+  { name: 'Great Mosque (Oriental Pavilion 1897)', x: 272, z: -339, hx: 12, hz: 10, maxY: 20 },
+  { name: 'Great Mosque minaret', x: 286, z: -351, hx: 2.6, hz: 2.6, maxY: 44 },
+  { name: 'Horta Pavilion of Human Passions', x: 300, z: -300, hx: 9, hz: 7, maxY: 11 },
+  { name: 'Congo monument curved wall', x: 315, z: -210, hx: 17, hz: 5, maxY: 11 },
+  { name: 'Congo monument basin rim', x: 315, z: -210, hx: 16.5, hz: 16.5, maxY: 1.2 },
+  { name: 'East great fountain basin rim', x: 49, z: 252, hx: 27, hz: 27, maxY: 1.2 },
+  { name: 'Retired people pavilion 1950s', x: 270, z: 70, hx: 5, hz: 4, maxY: 5 }
+];
 
 export const BRUSSELS_LANDMARK_COLLIDER_LAYOUT = Object.freeze({
   palaisDeJustice: Object.freeze(palaisDeJustice.map(Object.freeze)),

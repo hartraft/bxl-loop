@@ -9368,7 +9368,123 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // the arcade faces the city centre (local -Z, west, rue de la Loi axis) and the avenue de
     // Tervueren axis leaves the central bay toward local +Z (east). The great esplanade lies
     // in front of the arch on the -Z side; the hemicycle colonnade and museum wings are on +Z.
-    // Round 1 scaffold: rounds add the researched ground, water, pavilions and monuments.
+    // Round 17: the park ground — a 30 ha urban park (34 ha per the Buildings Agency) laid out on
+    // the old Linthout Garde Civique parade ground, designed by Louis Fuchs, reserved as a leisure
+    // park in 1930 (en/pl Wikipedia, Cinquantenaire; cinquantenaire.brussels).
+    box(g, 820, 0.1, 580, 50, 0.05, 10, materials.green, 'Parc du Cinquantenaire lawn (30 ha park on the old Linthout parade ground, park designed by Louis Fuchs)');
+    // Round 18: the park is enclosed by railings (grilles) with gates at the entrances.
+    for (const [w, d, x, z, name] of [
+      [580, 1, 420, -280, 'north perimeter railing (avenue de l’Yser side)'],
+      [580, 1, -320, -280, 'west perimeter railing (avenue de la Renaissance side)'],
+      [740, 1, 50, 300, 'east perimeter railing (avenue des Gaulois side)'],
+      [820, 1, 50, -280, 'south perimeter railing (avenue de la Joyeuse Entrée / Nerviens side)']
+    ]) {
+      box(g, w, 1.1, d, x, 0.55, z, materials.dark, `Park perimeter railing - ${name}`);
+    }
+    for (const [x, z, name] of [[0, 300, 'Merode east gate'], [-320, -140, 'avenue de la Joyeuse Entrée south-west gate'], [420, -60, 'avenue de l’Yser north gate']]) {
+      for (const dx of [-3, 3]) box(g, 1.4, 3.2, 1.4, x + dx, 1.6, z, materials.paleStone, `Park gate pier (${name})`);
+      box(g, 7, 0.9, 1.2, x, 3.4, z, materials.dark, `Park gate lintel (${name})`);
+    }
+    // Round 19: the N3 open-cut through the western park — retaining walls of the trench
+    // (Cinquantenaire/Belliard tunnel open section, dug in the first half of the 1970s; the
+    // Quenast columns were destroyed by these works) (monument.heritage.brussels 10005026).
+    for (const side of [-1, 1]) {
+      box(g, 1.2, 7, 130, side * 8.6, -2.6, -237, materials.dark, 'N3 trench retaining wall (open cut, early 1970s)');
+    }
+    box(g, 20, 5, 2, 0, -2, -172, materials.dark, 'N3 trench east portal frame (toward the arcade)');
+    // Round 20: the Great Mosque of Brussels in the north-western corner — the neo-Moorish
+    // Oriental Pavilion of the 1897 Exposition by Ernest Van Humbeeck (bricks, marble, iron;
+    // housed Emile Wauters' Panorama of Cairo), lent in 1967 by Baudouin to King Faisal of Saudi
+    // Arabia and converted into a mosque inaugurated in 1978 (rebuilt by Tunisian architect
+    // Mongi Boubaker); seat of the Islamic Cultural Centre of Belgium, oldest mosque in Brussels
+    // (en Wikipedia, Great Mosque of Brussels; IRCICA 32-2-1, 50\u00b050'36.6"N 4\u00b023'15.61"E).
+    {
+      const mx = 272, mz = -339;
+      box(g, 24, 8, 20, mx, 4, mz, materials.warmStone, 'Great Mosque of Brussels (Oriental Pavilion 1897, Ernest Van Humbeeck, neo-Moorish bricks/marble/iron)');
+      cylinder(g, 8, 9.5, 4, mx, 10, mz, materials.warmStone, 20);
+      mesh(g, new THREE.SphereGeometry(8, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), materials.warmStone, mx, 12, mz, 'Great Mosque central dome (round structure preserved in the 1978 conversion)');
+      cylinder(g, 2.2, 2.8, 40, mx + 14, 20, mz - 12, materials.warmStone, 12).name = 'Great Mosque minaret (~40 m, added in the 1978 Boubaker conversion)';
+      mesh(g, new THREE.ConeGeometry(2.6, 4, 12), materials.roof, mx + 14, 42, mz - 12, 'Great Mosque minaret lantern');
+      for (let i = 0; i < 5; i++) {
+        box(g, 2.6, 4.4, 0.4, mx - 9.5 + i * 4.75, 3.4, mz + 10.2, materials.dark, 'Great Mosque horseshoe-arched opening (neo-Moorish)');
+      }
+    }
+    // Round 21: the Pavilion of Human Passions (Horta-Lambeaux Pavilion) next to the mosque — a
+    // Greek-temple pavilion by Victor Horta built 1891-1897 (his first public commission),
+    // inaugurated 1 October 1899; after the scandal the facade behind the colonnade was walled
+    // up and closed with bronze doors in 1909; it houses Lambeaux's The Human Passions, a marble
+    // relief 11.17 x 6.32 m carved from seventeen blocks of Carrara marble (en/fr Wikipedia).
+    {
+      const hx = 300, hz = -300;
+      box(g, 18, 1, 14, hx, 0.5, hz, materials.paleStone, 'Horta Pavilion of Human Passions stylobate (Greek temple, built 1891-1897)');
+      for (let i = 0; i < 6; i++) cylinder(g, 0.5, 0.58, 6.5, hx - 7.5 + i * 3, 4.25, hz + 6.2, materials.paleStone, 12);
+      box(g, 18, 1, 14, hx, 7.8, hz, materials.paleStone, 'Horta pavilion entablature');
+      const tp = new THREE.Shape();
+      tp.moveTo(-9, 0); tp.lineTo(9, 0); tp.lineTo(0, 3.2); tp.closePath();
+      const tpGeo = new THREE.ExtrudeGeometry(tp, { depth: 13, bevelEnabled: false });
+      tpGeo.translate(0, 0, -6.5);
+      mesh(g, tpGeo, materials.paleStone, hx, 8.3, hz, 'Horta pavilion pediment');
+      box(g, 17, 8, 0.6, hx, 4.5, hz - 6.6, materials.paleStone, 'Horta pavilion rear wall (walled up after the 1899 scandal; bronze doors added 1909)');
+      box(g, 11.17, 6.32, 0.4, hx, 4.2, hz - 6.2, materials.plaster, 'The Human Passions relief (Jef Lambeaux, 11.17 x 6.32 m, seventeen Carrara marble blocks)');
+      box(g, 2.2, 4.4, 0.3, hx, 2.2, hz + 6.4, materials.bronze, 'Horta pavilion bronze doors (1909)');
+    }
+    // Round 22: the Monument to the Belgian Pioneers in Congo (Monument du Congo), white Euville
+    // limestone by Thomas Vinçotte, designed from 1912, unveiled 1921 — in the north-western
+    // part of the park near the central allée, ~150 m from the Great Mosque: a big curved wall
+    // of five sculptural groups around a basin, bilingual inscriptions (fr/nl), the Leopold II
+    // quote of 3 June 1906 on the entablature, and "La race noire accueillie par la Belgique"
+    // group on the cornice (en Wikipedia, Monument to the Belgian Pioneers in Congo).
+    {
+      const cx = 315, cz = -210;
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i - 2) * 0.42;
+        const x = cx + Math.cos(a) * 16;
+        const z = cz + Math.sin(a) * 16;
+        const seg = box(g, 7.5, 8, 1.4, x, 4, z, materials.euville, `Congo monument curved wall segment ${i + 1}/5 (five sculptural scenes, Euville stone, Vincotte 1912-1921)`);
+        seg.rotation.y = -a;
+      }
+      box(g, 30, 1.6, 3, cx, 8.6, cz, materials.euville, 'Congo monument entablature (Leopold II quote, 3 juin 1906, bilingual FR/NL)');
+      box(g, 32, 1.2, 3.4, cx, 9.8, cz, materials.euville, 'Congo monument cornice (Opgericht ter eere der eerste belgische baanbrekers / Monument aux premiers pionniers belges)');
+      const grp = new THREE.Group();
+      grp.name = 'La race noire accueillie par la Belgique (central group on the cornice)';
+      grp.position.set(cx, 10.4, cz);
+      g.add(grp);
+      mesh(grp, new THREE.SphereGeometry(0.6, 10, 8), materials.euville, -0.9, 1.6, 0, 'Welcoming Belgium figure (torch raised, veil lifted)');
+      mesh(grp, new THREE.SphereGeometry(0.55, 10, 8), materials.euville, 0.8, 1.4, 0, 'Welcomed African woman presenting her children');
+      mesh(grp, new THREE.SphereGeometry(0.3, 8, 6), materials.euville, 1.5, 0.7, 0, 'Child figure');
+      cylinder(g, 15, 16.5, 1.0, cx, 0.5, cz, materials.pavingB, 28).name = 'Congo monument basin (vasque) rim';
+      cylinder(g, 14.6, 14.6, 0.25, cx, 0.98, cz, materials.glass, 28).name = 'Congo monument basin water';
+      const river = mesh(g, new THREE.SphereGeometry(1.1, 10, 8), materials.euville, cx, 1.6, cz + 14, 'Le fleuve Congo allegory (languishing youth at the basin edge)');
+      river.scale.set(1.8, 0.5, 0.9);
+      cylinder(g, 0.35, 0.5, 3.2, cx + 1.8, 1.2, cz + 14.6, materials.euville, 8).rotation.x = Math.PI / 2 - 0.15;
+    }
+    // Round 23: beyond the museums the park draws a triangle centred on a vast basin with
+    // multiple fountains at the east (Merode) end; a flower carpet is planted before the fountain
+    // in summer (gardens.brussels, Parc du Cinquantenaire).
+    {
+      const fx = 49, fz = 252;
+      cylinder(g, 25, 27, 1.2, fx, 0.6, fz, materials.pavingB, 36).name = 'East park great fountain basin rim (vaste bassin aux multiples fontaines)';
+      cylinder(g, 24.4, 24.4, 0.3, fx, 1.15, fz, materials.glass, 36).name = 'East park great fountain basin water';
+      cylinder(g, 1.2, 1.6, 9, fx, 5.5, fz, materials.glass, 12).name = 'East park great fountain central jet';
+      const jetGeo = new THREE.CylinderGeometry(0.3, 0.45, 4.5, 8);
+      const jets = new THREE.InstancedMesh(jetGeo, materials.glass, 12);
+      jets.name = 'East park fountain ring jets (multiple fountains around the great basin)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        dummy.position.set(fx + Math.cos(a) * 18, 2.6, fz + Math.sin(a) * 18);
+        dummy.updateMatrix();
+        jets.setMatrixAt(i, dummy.matrix);
+      }
+      g.add(jets);
+      box(g, 40, 0.1, 14, fx, 1.35, fz - 34, materials.green, 'Summer flower carpet planted before the Merode fountain');
+    }
+    // Round 24: after 1945 a children's playground opened in the northern part of the park,
+    // accompanied in the 1950s by a pavilion for retired people and a pétanque track
+    // (monument.heritage.brussels 10005026).
+    box(g, 34, 0.2, 22, 250, 0.1, 90, materials.pavingB, 'Children’s playground (opened after 1945, northern part of the park)');
+    box(g, 10, 4.5, 8, 270, 2.25, 70, materials.paleStone, 'Retired people’s pavilion (1950s)');
+    box(g, 22, 0.16, 12, 250, 0.08, 120, materials.pavingA, 'Pétanque track (1950s)');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
