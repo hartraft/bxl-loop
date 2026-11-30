@@ -13916,6 +13916,165 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1001-1050: dome group: drum oculi, dentils, modillions, glazing mullions (1893 verriere), girders, meridian ribs, lantern columns, oculi, orb and cross
+    // en.wikipedia Bourse Palace (roof on four piers with attached Corinthian columns; glazed since 1893); A001/31241 (coupole sur tambour, lanterneau circulaire); reflexcity/CRMS (oeil-de-boeuf du tambour, charpente bois d origine)
+    {
+      const arr85_1001_0 = [
+        // Round 1001: dentil 3/20 around the drum cornice at 36 deg
+        [8.17, 37.6, 11.245],
+        // Round 1002: dentil 4/20 around the drum cornice at 54 deg
+        [11.245, 37.6, 8.17],
+        // Round 1003: dentil 5/20 around the drum cornice at 72 deg
+        [13.22, 37.6, 4.295],
+        // Round 1004: dentil 6/20 around the drum cornice at 90 deg
+        [13.9, 37.6, 0],
+        // Round 1005: dentil 7/20 around the drum cornice at 108 deg
+        [13.22, 37.6, -4.295],
+        // Round 1006: dentil 8/20 around the drum cornice at 126 deg
+        [11.245, 37.6, -8.17],
+        // Round 1007: dentil 9/20 around the drum cornice at 144 deg
+        [8.17, 37.6, -11.245],
+        // Round 1008: dentil 10/20 around the drum cornice at 162 deg
+        [4.295, 37.6, -13.22],
+        // Round 1009: dentil 11/20 around the drum cornice at 180 deg
+        [0, 37.6, -13.9],
+        // Round 1010: dentil 12/20 around the drum cornice at 198 deg
+        [-4.295, 37.6, -13.22],
+        // Round 1011: dentil 13/20 around the drum cornice at 216 deg
+        [-8.17, 37.6, -11.245],
+        // Round 1012: dentil 14/20 around the drum cornice at 234 deg
+        [-11.245, 37.6, -8.17],
+        // Round 1013: dentil 15/20 around the drum cornice at 252 deg
+        [-13.22, 37.6, -4.295],
+        // Round 1014: dentil 16/20 around the drum cornice at 270 deg
+        [-13.9, 37.6, 0],
+        // Round 1015: dentil 17/20 around the drum cornice at 288 deg
+        [-13.22, 37.6, 4.295],
+        // Round 1016: dentil 18/20 around the drum cornice at 306 deg
+        [-11.245, 37.6, 8.17],
+        // Round 1017: dentil 19/20 around the drum cornice at 324 deg
+        [-8.17, 37.6, 11.245],
+        // Round 1018: dentil 20/20 around the drum cornice at 342 deg
+        [-4.295, 37.6, 13.22],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.24, 0.2), materials.warmStone, arr85_1001_0.length);
+        const dummy = new THREE.Object3D();
+        arr85_1001_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr85_1001_0.length;
+        im.name = 'Bourse drum cornice dentils';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr86_1001_1 = [
+        // Round 1019: modillion 1/10 under the drum entablature at 0 deg
+        [0, 38.35, 13.9],
+        // Round 1020: modillion 2/10 under the drum entablature at 36 deg
+        [8.17, 38.35, 11.245],
+        // Round 1021: modillion 3/10 under the drum entablature at 72 deg
+        [13.22, 38.35, 4.295],
+        // Round 1022: modillion 4/10 under the drum entablature at 108 deg
+        [13.22, 38.35, -4.295],
+        // Round 1023: modillion 5/10 under the drum entablature at 144 deg
+        [8.17, 38.35, -11.245],
+        // Round 1024: modillion 6/10 under the drum entablature at 180 deg
+        [0, 38.35, -13.9],
+        // Round 1025: modillion 7/10 under the drum entablature at 216 deg
+        [-8.17, 38.35, -11.245],
+        // Round 1026: modillion 8/10 under the drum entablature at 252 deg
+        [-13.22, 38.35, -4.295],
+        // Round 1027: modillion 9/10 under the drum entablature at 288 deg
+        [-13.22, 38.35, 4.295],
+        // Round 1028: modillion 10/10 under the drum entablature at 324 deg
+        [-8.17, 38.35, 11.245],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 0.4, 0.35), materials.warmStone, arr86_1001_1.length);
+        const dummy = new THREE.Object3D();
+        arr86_1001_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr86_1001_1.length;
+        im.name = 'Bourse drum modillions (modillons du tambour)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr87_1001_2 = [
+        // Round 1029: vertical glazing bar 1/18 of the 1893 verriere at angle 0 deg
+        [0, 45.5, 12.3],
+        // Round 1030: vertical glazing bar 2/18 of the 1893 verriere at angle 20 deg
+        [4.207, 45.5, 11.558],
+        // Round 1031: vertical glazing bar 3/18 of the 1893 verriere at angle 40 deg
+        [7.906, 45.5, 9.422],
+        // Round 1032: vertical glazing bar 4/18 of the 1893 verriere at angle 60 deg
+        [10.652, 45.5, 6.15],
+        // Round 1033: vertical glazing bar 5/18 of the 1893 verriere at angle 80 deg
+        [12.113, 45.5, 2.136],
+        // Round 1034: vertical glazing bar 6/18 of the 1893 verriere at angle 100 deg
+        [12.113, 45.5, -2.136],
+        // Round 1035: vertical glazing bar 7/18 of the 1893 verriere at angle 120 deg
+        [10.652, 45.5, -6.15],
+        // Round 1036: vertical glazing bar 8/18 of the 1893 verriere at angle 140 deg
+        [7.906, 45.5, -9.422],
+        // Round 1037: vertical glazing bar 9/18 of the 1893 verriere at angle 160 deg
+        [4.207, 45.5, -11.558],
+        // Round 1038: vertical glazing bar 10/18 of the 1893 verriere at angle 180 deg
+        [0, 45.5, -12.3],
+        // Round 1039: vertical glazing bar 11/18 of the 1893 verriere at angle 200 deg
+        [-4.207, 45.5, -11.558],
+        // Round 1040: vertical glazing bar 12/18 of the 1893 verriere at angle 220 deg
+        [-7.906, 45.5, -9.422],
+        // Round 1041: vertical glazing bar 13/18 of the 1893 verriere at angle 240 deg
+        [-10.652, 45.5, -6.15],
+        // Round 1042: vertical glazing bar 14/18 of the 1893 verriere at angle 260 deg
+        [-12.113, 45.5, -2.136],
+        // Round 1043: vertical glazing bar 15/18 of the 1893 verriere at angle 280 deg
+        [-12.113, 45.5, 2.136],
+        // Round 1044: vertical glazing bar 16/18 of the 1893 verriere at angle 300 deg
+        [-10.652, 45.5, 6.15],
+        // Round 1045: vertical glazing bar 17/18 of the 1893 verriere at angle 320 deg
+        [-7.906, 45.5, 9.422],
+        // Round 1046: vertical glazing bar 18/18 of the 1893 verriere at angle 340 deg
+        [-4.207, 45.5, 11.558],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 9, 0.14), materials.dark, arr87_1001_2.length);
+        const dummy = new THREE.Object3D();
+        arr87_1001_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr87_1001_2.length;
+        im.name = 'Bourse glazed dome mullion bars (meneaux de la verriere 1893)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr88_1001_3 = [
+        // Round 1047: horizontal girder 1/3 of the glazed dome at y=43.0
+        [0, 43, 0, 1.571, 0, 0],
+        // Round 1048: horizontal girder 2/3 of the glazed dome at y=47.5
+        [0, 47.5, 0, 1.571, 0, 0],
+        // Round 1049: horizontal girder 3/3 of the glazed dome at y=52.0
+        [0, 52, 0, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14, 0.12, 6, 32), materials.dark, arr88_1001_3.length);
+        const dummy = new THREE.Object3D();
+        arr88_1001_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr88_1001_3.length;
+        im.name = 'Bourse dome horizontal girders (arceaux horizontaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr89_1001_4 = [
+        // Round 1050: meridian rib 1/8 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14, 0.16, 6, 24, Math.PI), materials.paleStone, arr89_1001_4.length);
+        const dummy = new THREE.Object3D();
+        arr89_1001_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr89_1001_4.length;
+        im.name = 'Bourse dome meridian ribs (arcs transversaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

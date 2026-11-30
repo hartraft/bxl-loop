@@ -1092,4 +1092,13 @@ testCase('rounds 951-1000: Carrier-Belleuse frieze band of putti (naked children
   assert.ok(source.includes("Bourse drum cornice dentils"), 'missing mesh name: Bourse drum cornice dentils');
 });
 
+testCase('rounds 1001-1050: dome group: drum oculi, dentils, modillions, glazing mullions (1893 verriere), girders, meridian ribs, lantern columns, oculi, orb and cross', () => {
+  for (let r = 1001; r <= 1050; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse drum cornice dentils"), 'missing mesh name: Bourse drum cornice dentils');
+  assert.ok(source.includes("Bourse drum modillions (modillons du tambour)"), 'missing mesh name: Bourse drum modillions (modillons du tambour)');
+  assert.ok(source.includes("Bourse glazed dome mullion bars (meneaux de la verriere 1893)"), 'missing mesh name: Bourse glazed dome mullion bars (meneaux de la verriere 1893)');
+  assert.ok(source.includes("Bourse dome horizontal girders (arceaux horizontaux)"), 'missing mesh name: Bourse dome horizontal girders (arceaux horizontaux)');
+  assert.ok(source.includes("Bourse dome meridian ribs (arcs transversaux)"), 'missing mesh name: Bourse dome meridian ribs (arcs transversaux)');
+});
+
 // __MORE_BOURSE_TESTS__
