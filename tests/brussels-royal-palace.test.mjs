@@ -4201,3 +4201,7 @@ testCase('Pavilion dormer lintels', () => {
 testCase('Palace of the Nation stylobate steps', () => {
   assert.match(palace, /'Palace of the Nation stylobate step'/);
 });
+
+testCase('Palace of the Nation wing end quoins', () => {
+  assert.match(palace, /'Palace of the Nation wing end quoin'/);
+});

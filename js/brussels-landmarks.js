@@ -11101,6 +11101,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A lower stylobate step precedes the Palace of the Nation peristyle steps.
     box(g, 58, 0.25, 1.4, 0, 0.12, 401.2, materials.pavingEdge, 'Palace of the Nation stylobate step');
+
+    // Quoin chains run down the end faces of the Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      for (let qy = 1; qy < 16; qy += 1.6) {
+        box(g, 0.4, 0.9, 0.5, side * 91.2, qy, 413.4, materials.warmStone, 'Palace of the Nation wing end quoin');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
