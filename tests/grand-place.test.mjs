@@ -1403,3 +1403,9 @@ test('rounds 484-503: square paving and street-furniture details — banded cour
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 504-523: guild-house micro-detail set B — glazing muntins, shutter rails, pier pilaster strips, inner scrolls, attic frames, fascia panel, lintel line, cill drip edges, plinth groove, hip flashing, chimney collars, scallop ties, table trim, sign rail, reveal strips, gable urns, downpipe elbows, arch apex dots, fanlight sill, cornice scroll blocks', () => {
+  for (const s of ["' window glazing muntins'", "' shutter bottom rails'", "' arcade pier pilaster strips'", "' gable inner scrolls'", "' attic window side frames'", "' cornice fascia panel'", "' door lintel gold line'", "' window cill gold drip edges'", "' plinth top drip groove'", "' gable hip flashing'", "' chimney stack collars'", "' awning scallop tie cords'", "' terrace table edge trim'", "' shop sign bottom rail'", "' reveal gold side strips'", "' gable base corner urns'", "' downpipe top elbows'", "' arcade arch apex dots'", "' fanlight sill'", "' cornice end scroll blocks'"]) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});

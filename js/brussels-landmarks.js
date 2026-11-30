@@ -1751,6 +1751,139 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(root, width + 0.9, 0.1, 0.5, 0, height + 0.08, -depth / 2, materials.warmStone, name + ' cornice coping stone');
     // R443: a bronze name/number cartouche hangs beside the door, as the real houses carry.
     box(root, 0.6, 0.34, 0.06, width / 2 - 1.3, 2.6, 0.36, materials.bronze, name + ' house name cartouche');
+    const gd10 = new THREE.Object3D();
+    // R504: glazing muntin crosses divide each window (croisillons), as on the real houses.
+    {
+      const mu = new THREE.InstancedMesh(new THREE.BoxGeometry(1.05, 0.05, 0.05), materials.dark, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          gd10.position.set(wx, wy, 0.14); gd10.updateMatrix(); mu.setMatrixAt(n++, gd10.matrix);
+          gd10.rotation.y = Math.PI / 2; gd10.position.set(wx, wy, 0.14); gd10.updateMatrix(); mu.setMatrixAt(n++, gd10.matrix); gd10.rotation.y = 0;
+        }
+      }
+      mu.count = n; mu.name = name + ' window glazing muntins'; root.add(mu);
+    }
+    // R505: bottom rails stiffen each shutter pair at the sill.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.05, 0.06), materials.dark, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd10.position.set(wx, wy - 0.78, 0.1); gd10.updateMatrix(); br.setMatrixAt(n++, gd10.matrix); }
+      }
+      br.count = n; br.name = name + ' shutter bottom rails'; root.add(br);
+    }
+    // R506: pilaster strips run down the arcade piers.
+    {
+      const ps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 3.2, 0.08), stone, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd10.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 1.9, 0.44); gd10.updateMatrix(); ps.setMatrixAt(n++, gd10.matrix); }
+      }
+      ps.count = n; ps.name = name + ' arcade pier pilaster strips'; root.add(ps);
+    }
+    // R507: inner scroll volutes inside the gable shoulder scrolls.
+    {
+      const iv = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.0), height + 0.62, 0.14); gd10.updateMatrix(); iv.setMatrixAt(i, gd10.matrix); }
+      iv.count = 2; iv.name = name + ' gable inner scrolls'; root.add(iv);
+    }
+    // R508: side frames around each attic window.
+    {
+      const af = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.76, 0.08), stone, 4);
+      let n = 0;
+      for (let i = 0; i < 2; i++) for (const side of [-1, 1]) { gd10.position.set((i === 0 ? -1 : 1) * 0.55 + side * 0.3, height + 1.25, 0.14); gd10.updateMatrix(); af.setMatrixAt(n++, gd10.matrix); }
+      af.count = n; af.name = name + ' attic window side frames'; root.add(af);
+    }
+    // R509: a recessed fascia panel in the cornice.
+    box(root, width + 0.7, 0.3, 0.1, 0, height - 0.35, 0.14, materials.dark, name + ' cornice fascia panel');
+    // R510: gilded line along the door lintel.
+    box(root, 1.5, 0.05, 0.06, 0, 2.95, 0.46, materials.gold, name + ' door lintel gold line');
+    // R511: gilded drip edges under every window cill.
+    {
+      const de = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.04, 0.06), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd10.position.set(wx, wy - 0.82, 0.2); gd10.updateMatrix(); de.setMatrixAt(n++, gd10.matrix); }
+      }
+      de.count = n; de.name = name + ' window cill gold drip edges'; root.add(de);
+    }
+    // R512: drip groove along the plinth top.
+    box(root, width + 0.5, 0.04, 0.06, 0, 1.42, 0.2, materials.dark, name + ' plinth top drip groove');
+    // R513: hip flashing where the roof meets the gable.
+    {
+      const hf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.06, gableHeight + 1.2), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.1), height + (gableHeight + 1.2) / 2, 0.12); gd10.rotation.z = (i === 0 ? 1 : -1) * 0.4; gd10.updateMatrix(); hf.setMatrixAt(i, gd10.matrix); gd10.rotation.z = 0; }
+      hf.count = 2; hf.name = name + ' gable hip flashing'; root.add(hf);
+    }
+    // R514: collars around the chimney stacks.
+    {
+      const co2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.65, 0.12, 0.65), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.6), height + 1.0, -depth / 2 + 1.6); gd10.updateMatrix(); co2.setMatrixAt(i, gd10.matrix); }
+      co2.count = 2; co2.name = name + ' chimney stack collars'; root.add(co2);
+    }
+    // R515: side tie cords on each awning scallop.
+    {
+      const tc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.25, 0.03), materials.dark, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd10.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.15), 3.5, 1.6); gd10.updateMatrix(); tc.setMatrixAt(n++, gd10.matrix); }
+      }
+      tc.count = n; tc.name = name + ' awning scallop tie cords'; root.add(tc);
+    }
+    // R516: edge trim on the terrace tables of the brasserie houses.
+    if (spec.terrace) {
+      const te = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.04, 0.06), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd10.position.set(wx, 0.82, 2.4); gd10.updateMatrix(); te.setMatrixAt(bay, gd10.matrix); }
+      te.count = bays; te.name = name + ' terrace table edge trim'; root.add(te);
+    }
+    // R517: bottom rail on the hanging shop sign.
+    box(root, 0.46, 0.05, 0.06, 0, 3.14, 1.05, materials.bronze, name + ' shop sign bottom rail');
+    // R518: gold side strips inside each window reveal.
+    {
+      const gs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 1.5, 0.06), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd10.position.set(wx + side * 0.6, wy, 0.18); gd10.updateMatrix(); gs.setMatrixAt(n++, gd10.matrix); }
+        }
+      }
+      gs.count = n; gs.name = name + ' reveal gold side strips'; root.add(gs);
+    }
+    // R519: corner urns at the gable base.
+    {
+      const gu = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.2, 0.4, 8), stone, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.8), height + 0.2, 0.14); gd10.updateMatrix(); gu.setMatrixAt(i, gd10.matrix); }
+      gu.count = 2; gu.name = name + ' gable base corner urns'; root.add(gu);
+    }
+    // R520: elbow joints at the top of each downpipe.
+    {
+      const el = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), height - 0.28, 0.28); gd10.updateMatrix(); el.setMatrixAt(i, gd10.matrix); }
+      el.count = 2; el.name = name + ' downpipe top elbows'; root.add(el);
+    }
+    // R521: gilded dots at each arcade arch apex.
+    {
+      const ad = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd10.position.set(wx, 3.5, 0.48); gd10.updateMatrix(); ad.setMatrixAt(bay, gd10.matrix); }
+      ad.count = bays; ad.name = name + ' arcade arch apex dots'; root.add(ad);
+    }
+    // R522: a sill under the door fanlight.
+    box(root, 0.95, 0.07, 0.1, 0, 2.62, 0.48, materials.warmStone, name + ' fanlight sill');
+    // R523: scroll blocks at the cornice ends.
+    {
+      const sb3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), stone, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.3), height - 0.35, 0.1); gd10.updateMatrix(); sb3.setMatrixAt(i, gd10.matrix); }
+      sb3.count = 2; sb3.name = name + ' cornice end scroll blocks'; root.add(sb3);
+    }
     return root;
   }
 
