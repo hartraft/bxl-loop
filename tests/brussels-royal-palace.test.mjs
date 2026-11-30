@@ -4485,3 +4485,7 @@ testCase('South avant-corps window reveals', () => {
 testCase('Cour d’honneur south gate leaf', () => {
   assert.match(palace, /'Cour d’honneur south gate leaf'/);
 });
+
+testCase('Perron step anti-slip grooves', () => {
+  assert.match(palace, /'Perron step anti-slip groove'/);
+});

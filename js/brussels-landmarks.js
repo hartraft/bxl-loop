@@ -8314,6 +8314,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // An iron leaf closes the south gate of the Cour d'honneur.
     box(g, 5.6, 3.0, 0.12, 0, 1.6, -55.2, bronze, 'Cour d’honneur south gate leaf');
+
+    // Grooves cut into each perron step tread prevent slipping.
+    for (let s = 0; s < 4; s++) {
+      for (let gk = 0; gk < 8; gk++) {
+        box(g, 15.4, 0.03, 0.06, 0, 0.38 + s * 0.32, centralFace + 0.36 + s * 0.62 - 0.5 + gk * 0.12, shadow, 'Perron step anti-slip groove');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
