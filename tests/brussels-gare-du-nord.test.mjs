@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 875;
+const EXPECTED_ROUNDS = 900;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1177,4 +1177,35 @@ testCase('rounds 863-875: site bungalow (body/windows/door/steps/AC), fence post
   assert.match(surroundings, /name = 'GdN site mast base'/);
   assert.match(surroundings, /pl\.name = 'GdN site material pallets \(palettes\)'/);
   assert.match(surroundings, /pp\.name = 'GdN site stacked pipes \(tuyaux\)'/);
+});
+
+testCase('rounds 876-887: esplanade edge line, PdN diagonal joints, loading bay, overbridge island/tactile/joints/anti-slip/scuppers/expansion joint, Aerschot sidewalk joints + kiosk ramps', () => {
+  assert.match(surroundings, /'GdN esplanade edge line \(ligne de rive\)'/);
+  assert.match(surroundings, /dj\.name = 'GdN Place du Nord diagonal joints'/);
+  assert.match(surroundings, /'GdN loading bay \(emplacement de livraison\) rue des Charbonniers'/);
+  assert.match(surroundings, /'GdN overbridge west ramp island \(ilot\)'/);
+  assert.match(surroundings, /'GdN overbridge ramp tactile edge'/);
+  assert.match(surroundings, /dj\.name = 'GdN overbridge deck joints'/);
+  assert.match(surroundings, /as\.name = 'GdN overbridge anti-slip strips \(bandes antiderapantes\)'/);
+  assert.match(surroundings, /sc\.name = 'GdN overbridge drainage scuppers \(gargouilles\)'/);
+  assert.match(surroundings, /'GdN overbridge expansion joint \(joint de dilatation\) pier west'/);
+  assert.match(surroundings, /sj\.name = "GdN rue d'Aerschot sidewalk joints"/);
+  assert.match(surroundings, /'GdN kerb ramp Aerschot kiosk west'/);
+  assert.match(surroundings, /'GdN kerb ramp Aerschot kiosk east'/);
+});
+
+testCase('rounds 888-900: tactile guidance network (portal->PdN, Solstice->Villo, portal->kiosk, bays, lockers, taxi, Albert II shelter, Aerschot) + joint rings (EV/CCTV/hydrant/clock/Solstice) — 900-round milestone', () => {
+  assert.match(surroundings, /'GdN tactile line portal -> Place du Nord \(bande de guidage\)'/);
+  assert.match(surroundings, /'GdN tactile line Solstice -> Villo \(bande de guidage\)'/);
+  assert.match(surroundings, /'GdN tactile line portal -> kiosk premetro'/);
+  assert.match(surroundings, /'GdN tactile line along De Lijn bays'/);
+  assert.match(surroundings, /'GdN tactile line to coach lockers'/);
+  assert.match(surroundings, /'GdN tactile line taxi stand'/);
+  assert.match(surroundings, /'GdN tactile line bd Albert II shelter'/);
+  assert.match(surroundings, /rue d'Aerschot tactile line \(bande de guidage\)/);
+  assert.match(surroundings, /'GdN joint ring around EV charger'/);
+  assert.match(surroundings, /name = 'GdN joint ring around CCTV pole'/);
+  assert.match(surroundings, /name = 'GdN joint ring around hydrant'/);
+  assert.match(surroundings, /name = 'GdN joint ring around clock pole'/);
+  assert.match(surroundings, /'GdN joint ring around Au Solstice \(cercle\)'/);
 });

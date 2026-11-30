@@ -17438,6 +17438,87 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       pp.count = 8; pp.name = 'GdN site stacked pipes (tuyaux)';
       g.add(pp);
     }
+    // Round 876: edge line along the esplanade (ligne de rive).
+    box(g, 210, 0.04, 0.12, 0, 0.32, 1.8, materials.plaster, 'GdN esplanade edge line (ligne de rive)');
+    // Round 877: diagonal paving joints on Place du Nord.
+    {
+      const dj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 40), materials.pavingEdge, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(210 + i * 20, 0.31, 62); d.rotation.y = Math.PI / 4; d.updateMatrix(); dj.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      dj.count = 4; dj.name = 'GdN Place du Nord diagonal joints';
+      g.add(dj);
+    }
+    // Round 878: loading bay (emplacement de livraison) near rue des Charbonniers.
+    box(g, 8, 0.05, 3, 300, 0.33, 100, materials.ochre, 'GdN loading bay (emplacement de livraison) rue des Charbonniers');
+    // Round 879: traffic island at the overbridge west ramp.
+    box(g, 3, 0.15, 8, 70, 0.4, -15, materials.pavingB, 'GdN overbridge west ramp island (ilot)');
+    // Round 880: tactile edge on that ramp island.
+    box(g, 0.6, 0.06, 8, 71.6, 0.5, -15, materials.pavingEdge, 'GdN overbridge ramp tactile edge');
+    // Round 881: deck joints on the overbridge.
+    {
+      const dj = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 0.03, 0.08), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(70, 7.42, -30 - i * 20); d.updateMatrix(); dj.setMatrixAt(i, d.matrix); }
+      dj.count = 5; dj.name = 'GdN overbridge deck joints';
+      g.add(dj);
+    }
+    // Round 882: anti-slip strips (bandes antiderapantes) at both deck ends.
+    {
+      const as = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 0.04, 0.5), materials.pavingEdge, 2);
+      const d = new THREE.Object3D();
+      d.position.set(70, 7.44, -26); d.updateMatrix(); as.setMatrixAt(0, d.matrix);
+      d.position.set(70, 7.44, -116); d.updateMatrix(); as.setMatrixAt(1, d.matrix);
+      as.count = 2; as.name = 'GdN overbridge anti-slip strips (bandes antiderapantes)';
+      g.add(as);
+    }
+    // Round 883: drainage scuppers (gargouilles) through the north parapet.
+    {
+      const sc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.08, 0.3, 6), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(57, 7.3, -40 - i * 25); d.rotation.x = Math.PI / 2; d.updateMatrix(); sc.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      sc.count = 4; sc.name = 'GdN overbridge drainage scuppers (gargouilles)';
+      g.add(sc);
+    }
+    // Round 884: expansion joint (joint de dilatation) over the west pier.
+    box(g, 26, 0.05, 0.2, 70, 7.42, -23.5, materials.dark, 'GdN overbridge expansion joint (joint de dilatation) pier west');
+    // Round 885: sidewalk joints on rue d'Aerschot.
+    {
+      const sj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 6), materials.dark, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 0.36, -146); d.updateMatrix(); sj.setMatrixAt(i, d.matrix); }
+      sj.count = 9; sj.name = "GdN rue d'Aerschot sidewalk joints";
+      g.add(sj);
+    }
+    // Round 886: kerb ramp at the west corridor kiosk on rue d'Aerschot.
+    box(g, 3, 0.12, 1.2, -60, 0.36, -125.6, materials.pavingEdge, 'GdN kerb ramp Aerschot kiosk west');
+    // Round 887: kerb ramp at the east corridor kiosk.
+    box(g, 3, 0.12, 1.2, 60, 0.36, -125.6, materials.pavingEdge, 'GdN kerb ramp Aerschot kiosk east');
+    // Round 888: long tactile guidance line (bande de guidage) from the portal to Place du Nord.
+    box(g, 0.6, 0.06, 84, 148, 0.42, 40, materials.pavingEdge, 'GdN tactile line portal -> Place du Nord (bande de guidage)');
+    // Round 889: tactile line from the Au Solstice to the Villo! station.
+    box(g, 0.6, 0.06, 30, 222, 0.42, 68, materials.pavingEdge, 'GdN tactile line Solstice -> Villo (bande de guidage)');
+    // Round 890: tactile line from the portal to the premetro kiosk.
+    box(g, 0.6, 0.06, 20, -30, 0.4, 40, materials.pavingEdge, 'GdN tactile line portal -> kiosk premetro');
+    // Round 891: tactile line along the De Lijn bays.
+    box(g, 0.6, 0.06, 32, -100, 0.42, 84, materials.pavingEdge, 'GdN tactile line along De Lijn bays');
+    // Round 892: tactile line to the coach lockers.
+    box(g, 0.6, 0.06, 20, 4, 0.4, 34, materials.pavingEdge, 'GdN tactile line to coach lockers');
+    // Round 893: tactile line at the taxi stand.
+    box(g, 0.6, 0.06, 12, 30, 0.42, 44, materials.pavingEdge, 'GdN tactile line taxi stand');
+    // Round 894: tactile line at the bd Albert II shelter.
+    box(g, 0.6, 0.06, 8, 0, 0.4, -151, materials.pavingEdge, 'GdN tactile line bd Albert II shelter');
+    // Round 895: tactile guidance line along the rue d'Aerschot sidewalk.
+    box(g, 200, 0.06, 0.6, 0, 0.4, -146, materials.pavingEdge, "GdN rue d'Aerschot tactile line (bande de guidage)");
+    // Round 896: paving joint ring around the EV charger.
+    box(g, 2, 0.05, 1, -20, 0.32, 30, materials.dark, 'GdN joint ring around EV charger');
+    // Round 897: joint ring around the CCTV pole.
+    cylinder(g, 0.3, 0.3, 0.04, -110, 0.32, 88, materials.dark, 10).name = 'GdN joint ring around CCTV pole';
+    // Round 898: joint ring around the hydrant.
+    cylinder(g, 0.4, 0.4, 0.04, -95, 0.32, 90, materials.dark, 10).name = 'GdN joint ring around hydrant';
+    // Round 899: joint ring around the public clock pole.
+    cylinder(g, 0.35, 0.35, 0.04, 90, 0.32, 55, materials.dark, 10).name = 'GdN joint ring around clock pole';
+    // Round 900: paving joint ring around the Au Solstice pedestal — 900-round milestone.
+    mesh(g, new THREE.TorusGeometry(5.2, 0.06, 6, 28), materials.dark, 230, 0.32, 62, 'GdN joint ring around Au Solstice (cercle)').rotation.x = Math.PI / 2;
     // __GDN_SURR_ROUNDS__
   });
 
