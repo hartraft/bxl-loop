@@ -3166,3 +3166,8 @@ testCase('stone benches ring the octagonal Hermes basin', () => {
 testCase('the equestrian horse of Leopold II stands on four legs', () => {
   assert.match(palace, /'Leopold II horse leg'/);
 });
+
+testCase('a glazed fanlight crowns the Royal Stables gatehouse door', () => {
+  assert.match(palace, /'Royal Stables gate fanlight'/);
+  assert.match(palace, /'Royal Stables fanlight radial bar'/);
+});

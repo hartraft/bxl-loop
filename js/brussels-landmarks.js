@@ -9752,6 +9752,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.34, 5.2, 0.34, -120 + lx, 2.6 + 2.4, -60 + lz, materials.bronze, 'Leopold II horse leg');
       }
     }
+
+    // A glazed semicircular fanlight crowns the Royal Stables gatehouse door.
+    mesh(g, new THREE.CircleGeometry(1.2, 16, 0, Math.PI), materials.glass, -70, 6.55, -68.78, 'Royal Stables gate fanlight');
+    box(g, 0.08, 2.4, 0.05, -70, 6.55, -68.74, materials.bronze, 'Royal Stables fanlight radial bar');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
