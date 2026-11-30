@@ -7825,6 +7825,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 4.4, 0.12, 0.1, bx, 5.35, facadeZ + 0.26, bronze, 'Wing grille top rail');
       }
     }
+
+    // A sett strip paves the centre of the garden walk to the railing gate.
+    box(g, 6, 0.06, 3.6, 0, 0.06, 12.2, materials.pavingB, 'Garden walk sett strip');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -3596,3 +3596,7 @@ testCase('Perron step side strings', () => {
 testCase('Wing grille top rails', () => {
   assert.match(palace, /'Wing grille top rail'/);
 });
+
+testCase('Garden walk sett strip', () => {
+  assert.match(palace, /'Garden walk sett strip'/);
+});
