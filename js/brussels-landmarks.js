@@ -11111,6 +11111,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // The main door of the Academy Palace opens under its portico.
     box(g, 4, 8, 0.3, -168, 4, 20.95, materials.dark, 'Academy Palace main door');
+
+    // Capital blocks crown the Academy Palace portico columns.
+    for (let i = 0; i < 8; i++) {
+      box(g, 1.5, 0.4, 1.5, -174 + i * 4, 12.2, 19.5, materials.paleStone, 'Academy portico capital block');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

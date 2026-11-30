@@ -4209,3 +4209,7 @@ testCase('Palace of the Nation wing end quoins', () => {
 testCase('Academy Palace main door', () => {
   assert.match(palace, /'Academy Palace main door'/);
 });
+
+testCase('Academy portico capital blocks', () => {
+  assert.match(palace, /'Academy portico capital block'/);
+});
