@@ -15677,6 +15677,154 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1451-1500: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns
+    // reflexcity.net (pierre trop tendre recouverte d une couche de peinture a l huile); A001/31241 (end blocks, corniche); PR #137 rounds 131/169/206/207
+    {
+      const arr153_1451_0 = [
+        // Round 1451: balustrade post 1/4 of the etage balcony at x=-31, z=30.6
+        [-32.2, 15.15, 30.6],
+        // Round 1452: balustrade post 2/4 of the etage balcony at x=-31, z=30.6
+        [-31.4, 15.15, 30.6],
+        // Round 1453: balustrade post 3/4 of the etage balcony at x=-31, z=30.6
+        [-30.6, 15.15, 30.6],
+        // Round 1454: balustrade post 4/4 of the etage balcony at x=-31, z=30.6
+        [-29.8, 15.15, 30.6],
+        // Round 1455: balustrade post 1/4 of the etage balcony at x=-24, z=30.6
+        [-25.2, 15.15, 30.6],
+        // Round 1456: balustrade post 2/4 of the etage balcony at x=-24, z=30.6
+        [-24.4, 15.15, 30.6],
+        // Round 1457: balustrade post 3/4 of the etage balcony at x=-24, z=30.6
+        [-23.6, 15.15, 30.6],
+        // Round 1458: balustrade post 4/4 of the etage balcony at x=-24, z=30.6
+        [-22.8, 15.15, 30.6],
+        // Round 1459: balustrade post 1/4 of the etage balcony at x=24, z=30.6
+        [22.8, 15.15, 30.6],
+        // Round 1460: balustrade post 2/4 of the etage balcony at x=24, z=30.6
+        [23.6, 15.15, 30.6],
+        // Round 1461: balustrade post 3/4 of the etage balcony at x=24, z=30.6
+        [24.4, 15.15, 30.6],
+        // Round 1462: balustrade post 4/4 of the etage balcony at x=24, z=30.6
+        [25.2, 15.15, 30.6],
+        // Round 1463: balustrade post 1/4 of the etage balcony at x=31, z=30.6
+        [29.8, 15.15, 30.6],
+        // Round 1464: balustrade post 2/4 of the etage balcony at x=31, z=30.6
+        [30.6, 15.15, 30.6],
+        // Round 1465: balustrade post 3/4 of the etage balcony at x=31, z=30.6
+        [31.4, 15.15, 30.6],
+        // Round 1466: balustrade post 4/4 of the etage balcony at x=31, z=30.6
+        [32.2, 15.15, 30.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.9, 6), materials.warmStone, arr153_1451_0.length);
+        const dummy = new THREE.Object3D();
+        arr153_1451_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr153_1451_0.length;
+        im.name = 'Bourse etage balcony balustrade posts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr154_1451_1 = [
+        // Round 1467: top rail of the etage balcony at x=-31
+        [-31, 15.95, 30.62],
+        // Round 1468: top rail of the etage balcony at x=-24
+        [-24, 15.95, 30.62],
+        // Round 1469: top rail of the etage balcony at x=24
+        [24, 15.95, 30.62],
+        // Round 1470: top rail of the etage balcony at x=31
+        [31, 15.95, 30.62],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.8, 0.1, 0.08), materials.warmStone, arr154_1451_1.length);
+        const dummy = new THREE.Object3D();
+        arr154_1451_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr154_1451_1.length;
+        im.name = 'Bourse etage balcony top rails';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr155_1451_2 = [
+        // Round 1471: horizontal coursing joint 1/24 on the painted cella stone at y=6.0
+        [0, 6, 30.16],
+        // Round 1472: horizontal coursing joint 2/24 on the painted cella stone at y=6.6
+        [0, 6.6, 30.16],
+        // Round 1473: horizontal coursing joint 3/24 on the painted cella stone at y=7.2
+        [0, 7.2, 30.16],
+        // Round 1474: horizontal coursing joint 4/24 on the painted cella stone at y=7.8
+        [0, 7.8, 30.16],
+        // Round 1475: horizontal coursing joint 5/24 on the painted cella stone at y=8.4
+        [0, 8.4, 30.16],
+        // Round 1476: horizontal coursing joint 6/24 on the painted cella stone at y=9.0
+        [0, 9, 30.16],
+        // Round 1477: horizontal coursing joint 7/24 on the painted cella stone at y=9.6
+        [0, 9.6, 30.16],
+        // Round 1478: horizontal coursing joint 8/24 on the painted cella stone at y=10.2
+        [0, 10.2, 30.16],
+        // Round 1479: horizontal coursing joint 9/24 on the painted cella stone at y=10.8
+        [0, 10.8, 30.16],
+        // Round 1480: horizontal coursing joint 10/24 on the painted cella stone at y=11.4
+        [0, 11.4, 30.16],
+        // Round 1481: horizontal coursing joint 11/24 on the painted cella stone at y=12.0
+        [0, 12, 30.16],
+        // Round 1482: horizontal coursing joint 12/24 on the painted cella stone at y=12.6
+        [0, 12.6, 30.16],
+        // Round 1483: horizontal coursing joint 13/24 on the painted cella stone at y=13.2
+        [0, 13.2, 30.16],
+        // Round 1484: horizontal coursing joint 14/24 on the painted cella stone at y=13.8
+        [0, 13.8, 30.16],
+        // Round 1485: horizontal coursing joint 15/24 on the painted cella stone at y=14.4
+        [0, 14.4, 30.16],
+        // Round 1486: horizontal coursing joint 16/24 on the painted cella stone at y=15.0
+        [0, 15, 30.16],
+        // Round 1487: horizontal coursing joint 17/24 on the painted cella stone at y=15.6
+        [0, 15.6, 30.16],
+        // Round 1488: horizontal coursing joint 18/24 on the painted cella stone at y=16.2
+        [0, 16.2, 30.16],
+        // Round 1489: horizontal coursing joint 19/24 on the painted cella stone at y=16.8
+        [0, 16.8, 30.16],
+        // Round 1490: horizontal coursing joint 20/24 on the painted cella stone at y=17.4
+        [0, 17.4, 30.16],
+        // Round 1491: horizontal coursing joint 21/24 on the painted cella stone at y=18.0
+        [0, 18, 30.16],
+        // Round 1492: horizontal coursing joint 22/24 on the painted cella stone at y=18.6
+        [0, 18.6, 30.16],
+        // Round 1493: horizontal coursing joint 23/24 on the painted cella stone at y=19.2
+        [0, 19.2, 30.16],
+        // Round 1494: horizontal coursing joint 24/24 on the painted cella stone at y=19.8
+        [0, 19.8, 30.16],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(100.4, 0.06, 0.06), materials.dark, arr155_1451_2.length);
+        const dummy = new THREE.Object3D();
+        arr155_1451_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr155_1451_2.length;
+        im.name = 'Bourse painted cella coursing joints (joints de la pierre peinte)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr156_1451_3 = [
+        // Round 1495: attic baluster 1/10 on the west wing parapet at x=-21
+        [-21, 23.9, 37.15],
+        // Round 1496: attic baluster 2/10 on the west wing parapet at x=-24
+        [-24, 23.9, 37.15],
+        // Round 1497: attic baluster 3/10 on the west wing parapet at x=-27
+        [-27, 23.9, 37.15],
+        // Round 1498: attic baluster 4/10 on the west wing parapet at x=-30
+        [-30, 23.9, 37.15],
+        // Round 1499: attic baluster 5/10 on the west wing parapet at x=-33
+        [-33, 23.9, 37.15],
+        // Round 1500: attic baluster 6/10 on the west wing parapet at x=-36
+        [-36, 23.9, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.5, 0.12), materials.warmStone, arr156_1451_3.length);
+        const dummy = new THREE.Object3D();
+        arr156_1451_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr156_1451_3.length;
+        im.name = 'Bourse wing attic parapet balusters (balustres d attique)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

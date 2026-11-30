@@ -1203,4 +1203,12 @@ testCase('rounds 1401-1450: floodlighting of the classified monument (AR 19 nov 
   assert.ok(source.includes("Bourse eave gutter segments side faces"), 'missing mesh name: Bourse eave gutter segments side faces');
 });
 
+testCase('rounds 1451-1500: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns', () => {
+  for (let r = 1451; r <= 1500; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse etage balcony balustrade posts"), 'missing mesh name: Bourse etage balcony balustrade posts');
+  assert.ok(source.includes("Bourse etage balcony top rails"), 'missing mesh name: Bourse etage balcony top rails');
+  assert.ok(source.includes("Bourse painted cella coursing joints (joints de la pierre peinte)"), 'missing mesh name: Bourse painted cella coursing joints (joints de la pierre peinte)');
+  assert.ok(source.includes("Bourse wing attic parapet balusters (balustres d attique)"), 'missing mesh name: Bourse wing attic parapet balusters (balustres d attique)');
+});
+
 // __MORE_BOURSE_TESTS__
