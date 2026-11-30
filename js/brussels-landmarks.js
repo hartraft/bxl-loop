@@ -7262,6 +7262,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A mullion divides the south avant-corps door fanlight.
     box(g, 0.05, 1.7, 0.05, 0, 8.1, -63.56, bronze, 'South fanlight mullion');
+
+    // A bronze threshold plate spans the south avant-corps axial door.
+    box(g, 4.4, 0.08, 0.5, 0, 0.12, -63.65, bronze, 'South door threshold plate');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

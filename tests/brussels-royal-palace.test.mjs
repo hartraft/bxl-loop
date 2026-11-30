@@ -2819,3 +2819,7 @@ testCase('cap stones finish the Place Royale square bollards', () => {
 testCase('threshold stones span the Place Royale colonnade doors', () => {
   assert.match(palace, /'Place Royale colonnade threshold'/);
 });
+
+testCase('a bronze threshold plate spans the south avant-corps door', () => {
+  assert.match(palace, /'South door threshold plate'/);
+});
