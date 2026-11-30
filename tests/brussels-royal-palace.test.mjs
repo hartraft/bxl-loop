@@ -3740,3 +3740,7 @@ testCase('Park railing mid bars', () => {
 testCase('Park main gate pier caps', () => {
   assert.match(palace, /'Park main gate pier cap'/);
 });
+
+testCase('Rue de la Loi sett apron', () => {
+  assert.match(palace, /'Rue de la Loi sett apron'/);
+});

@@ -10526,6 +10526,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.5, 0.25, 0.7, gx, 3.35, gz, materials.paleStone, 'Park main gate pier cap');
       }
     }
+
+    // A sett apron paves the Rue de la Loi at the park north exit.
+    box(g, 344, 0.08, 6, 0, 0.05, 406, materials.pavingB, 'Rue de la Loi sett apron');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
