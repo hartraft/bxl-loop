@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 950;
+const EXPECTED_ROUNDS = 975;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1274,4 +1274,36 @@ testCase('rounds 935-950: shadow gaps (kiosk/totem/clock/STIB/coach/taxi/Solstic
   assert.match(surroundings, /'GdN shadow gap phone booth'/);
   assert.match(surroundings, /'GdN shadow gap tunnel portal'/);
   assert.match(surroundings, /'GdN shadow gap EV charger'/);
+});
+
+testCase('rounds 951-966: kiosk name strip, totem cap + finial, panel backs, shelter side frames, gutters (STIB/coach/taxi/kiosk/newsstand/bungalow/walkway/colonnade/De Lijn)', () => {
+  assert.match(surroundings, /'GdN kiosk side name strip \(GARE DU NORD \/ NOORDSTATION\)'/);
+  assert.match(surroundings, /'GdN totem cap'/);
+  assert.match(surroundings, /name = 'GdN totem finial'/);
+  assert.match(surroundings, /'GdN district map panel back'/);
+  assert.match(surroundings, /'GdN PdN info panel back'/);
+  assert.match(surroundings, /sf\.name = 'GdN STIB shelter side frames'/);
+  assert.match(surroundings, /'GdN STIB shelter gutter front'/);
+  assert.match(surroundings, /'GdN coach canopy gutter'/);
+  assert.match(surroundings, /'GdN taxi canopy gutter'/);
+  assert.match(surroundings, /'GdN kiosk roof gutter'/);
+  assert.match(surroundings, /'GdN newsstand roof gutter'/);
+  assert.match(surroundings, /'GdN bungalow roof'/);
+  assert.match(surroundings, /'GdN walkway roof gutter west'/);
+  assert.match(surroundings, /'GdN colonnade gutter north'/);
+  assert.match(surroundings, /'GdN De Lijn canopy gutter west'/);
+});
+
+testCase('rounds 967-975: overbridge sidewalks + tactile + kerbs + ramp tactile, carriageway/paving patches (Bolivar/Progres/PdN/forecourt/Albert II)', () => {
+  assert.match(surroundings, /'GdN overbridge sidewalk north'/);
+  assert.match(surroundings, /'GdN overbridge sidewalk south'/);
+  assert.match(surroundings, /'GdN overbridge sidewalk tactile north'/);
+  assert.match(surroundings, /'GdN overbridge deck kerb south'/);
+  assert.match(surroundings, /'GdN overbridge west ramp tactile'/);
+  assert.match(surroundings, /'GdN overbridge east ramp tactile'/);
+  assert.match(surroundings, /'GdN bd Bolivar carriageway patch \(reparation\)'/);
+  assert.match(surroundings, /'GdN rue du Progres carriageway patch'/);
+  assert.match(surroundings, /'GdN Place du Nord paving patch'/);
+  assert.match(surroundings, /'GdN forecourt paving patch'/);
+  assert.match(surroundings, /'GdN bd Albert II carriageway patch'/);
 });

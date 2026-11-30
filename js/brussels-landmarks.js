@@ -17764,6 +17764,71 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 24.5, 0.08, 1.4, -145, 0.3, 93.4, materials.dark, 'GdN shadow gap tunnel portal');
     // Round 950: shadow gap at the EV charger.
     box(g, 1, 0.08, 0.8, -20, 0.3, 30, materials.dark, 'GdN shadow gap EV charger');
+    // Round 951: kiosk side name strip (GARE DU NORD / NOORDSTATION, bilingual).
+    box(g, 0.4, 4, 0.08, -33.4, 1.6, 50, materials.enamelBlue, 'GdN kiosk side name strip (GARE DU NORD / NOORDSTATION)');
+    // Round 952: wayfinding totem cap.
+    box(g, 0.6, 0.15, 0.5, 100, 4.35, 60, materials.dark, 'GdN totem cap');
+    // Round 953: totem finial.
+    cylinder(g, 0.04, 0.04, 0.5, 100, 4.6, 60, materials.dark, 8).name = 'GdN totem finial';
+    // Round 954: back panel of the district map panel.
+    box(g, 2.5, 1.7, 0.05, 105, 1.2, 74.85, materials.dark, 'GdN district map panel back');
+    // Round 955: back panel of the Place du Nord info panel.
+    box(g, 2.5, 1.5, 0.05, 200, 1.3, 88.06, materials.dark, 'GdN PdN info panel back');
+    // Round 956: side glazing frames of the STIB shelter.
+    {
+      const sf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 2.6, 3.4), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-65.05, 1.7, 88); d.updateMatrix(); sf.setMatrixAt(0, d.matrix);
+      d.position.set(-54.95, 1.7, 88); d.updateMatrix(); sf.setMatrixAt(1, d.matrix);
+      sf.count = 2; sf.name = 'GdN STIB shelter side frames';
+      g.add(sf);
+    }
+    // Round 957: STIB shelter roof gutters.
+    box(g, 10.7, 0.12, 0.15, -60, 3.45, 86.15, materials.dark, 'GdN STIB shelter gutter front');
+    box(g, 10.7, 0.12, 0.15, -60, 3.45, 89.85, materials.dark, 'GdN STIB shelter gutter back');
+    // Round 958: gutter on the coach terminal canopy.
+    box(g, 22.2, 0.12, 0.2, 4, 3.5, 24.1, materials.dark, 'GdN coach canopy gutter');
+    // Round 959: gutter on the taxi canopy.
+    box(g, 12.2, 0.12, 0.2, 30, 3.1, 38.1, materials.dark, 'GdN taxi canopy gutter');
+    // Round 960: gutter on the premetro kiosk roof.
+    box(g, 7.7, 0.1, 0.15, -30, 3.25, 52.7, materials.dark, 'GdN kiosk roof gutter');
+    // Round 961: gutter on the newsstand roof.
+    box(g, 3.5, 0.1, 0.15, 170, 3.05, 94.3, materials.dark, 'GdN newsstand roof gutter');
+    // Round 962: roof of the site bungalow.
+    box(g, 6.4, 0.15, 2.9, -60, 3.35, 60, materials.slate, 'GdN bungalow roof');
+    // Round 963: bungalow gutter.
+    box(g, 6.5, 0.1, 0.15, -60, 3.25, 61.4, materials.dark, 'GdN bungalow gutter');
+    // Round 964: gutters on the temporary walkway roof.
+    box(g, 0.15, 0.1, 30, -9.6, 2.45, 75, materials.dark, 'GdN walkway roof gutter west');
+    box(g, 0.15, 0.1, 30, -6.4, 2.45, 75, materials.dark, 'GdN walkway roof gutter east');
+    // Round 965: gutters on the covered walkway (colonnade) roof.
+    box(g, 84.2, 0.1, 0.15, 148, 4.0, 37.1, materials.dark, 'GdN colonnade gutter north');
+    box(g, 84.2, 0.1, 0.15, 148, 4.0, 42.9, materials.dark, 'GdN colonnade gutter south');
+    // Round 966: gutters on the De Lijn bay canopies.
+    box(g, 0.2, 0.1, 26.2, -103.7, 3.1, 70, materials.dark, 'GdN De Lijn canopy gutter west');
+    box(g, 0.2, 0.1, 26.2, -96.3, 3.1, 70, materials.dark, 'GdN De Lijn canopy gutter east');
+    // Round 967: sidewalks (trottoirs) along the overbridge deck.
+    box(g, 1.5, 0.3, 94, 58.5, 7.3, -71, materials.pavingB, 'GdN overbridge sidewalk north');
+    box(g, 1.5, 0.3, 94, 81.5, 7.3, -71, materials.pavingB, 'GdN overbridge sidewalk south');
+    // Round 968: tactile edges on those sidewalks.
+    box(g, 0.5, 0.06, 94, 59.4, 7.48, -71, materials.pavingEdge, 'GdN overbridge sidewalk tactile north');
+    box(g, 0.5, 0.06, 94, 80.6, 7.48, -71, materials.pavingEdge, 'GdN overbridge sidewalk tactile south');
+    // Round 969: kerbs (bordures) along the overbridge deck edges.
+    box(g, 0.3, 0.2, 94, 57.2, 7.4, -71, materials.pavingEdge, 'GdN overbridge deck kerb north');
+    box(g, 0.3, 0.2, 94, 82.8, 7.4, -71, materials.pavingEdge, 'GdN overbridge deck kerb south');
+    // Round 970: tactile strips on both overbridge ramps.
+    box(g, 0.6, 0.06, 18, 68.5, 0.25, -15, materials.pavingEdge, 'GdN overbridge west ramp tactile');
+    box(g, 0.6, 0.06, 18, 68.5, 0.25, -127, materials.pavingEdge, 'GdN overbridge east ramp tactile');
+    // Round 971: carriageway patch (reparation) on bd Simon Bolivar.
+    box(g, 6, 0.03, 4, 70, 0.33, -60, materials.dark, 'GdN bd Bolivar carriageway patch (reparation)');
+    // Round 972: carriageway patch on rue du Progres.
+    box(g, 8, 0.03, 5, 20, 0.33, 108, materials.dark, 'GdN rue du Progres carriageway patch');
+    // Round 973: paving patch on Place du Nord.
+    box(g, 5, 0.04, 4, 245, 0.33, 70, materials.pavingA, 'GdN Place du Nord paving patch');
+    // Round 974: paving patch on the forecourt near the portal.
+    box(g, 6, 0.04, 4, -20, 0.34, 12, materials.pavingA, 'GdN forecourt paving patch');
+    // Round 975: carriageway patch on bd Roi Albert II.
+    box(g, 10, 0.03, 6, -20, 0.33, -160, materials.dark, 'GdN bd Albert II carriageway patch');
     // __GDN_SURR_ROUNDS__
   });
 
