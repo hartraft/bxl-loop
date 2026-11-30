@@ -8084,6 +8084,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.06, 3.4, 0.05, wx, 13.5, -63.45, bronze, 'South avant-corps window mullion');
       box(g, 0.06, 2.6, 0.05, wx, 7.0, -63.45, bronze, 'South avant-corps window mullion');
     }
+
+    // Ridge strips crown each curved gallery roof segment.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgXm = side * 88 - 8 * Math.cos(cgAm);
+        const cgZm = 8.5 + 8 * Math.sin(cgAm);
+        const chord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        const rg = box(g, chord + 0.3, 0.12, 0.3, cgXm, 9.15, cgZm, roofEdge, 'Curved gallery roof ridge');
+        rg.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

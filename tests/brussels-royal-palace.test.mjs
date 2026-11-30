@@ -4080,3 +4080,7 @@ testCase('Rear range window mullions', () => {
 testCase('South avant-corps window mullions', () => {
   assert.match(palace, /'South avant-corps window mullion'/);
 });
+
+testCase('Curved gallery roof ridges', () => {
+  assert.match(palace, /'Curved gallery roof ridge'/);
+});
