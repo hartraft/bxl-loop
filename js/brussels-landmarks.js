@@ -10497,6 +10497,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 0.06, 4.5, 0.04, 168 - 13 + i * 6.5, 11, 50.15, materials.dark, 'BELvue north window mullion');
     }
+
+    // A cap strip finishes the gatehouse cornice of the Royal Stables.
+    box(g, 13.4, 0.12, 5.4, -70, 15.85, -71, materials.warmStone, 'Royal Stables gatehouse cornice cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
