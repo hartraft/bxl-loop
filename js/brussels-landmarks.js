@@ -7238,6 +7238,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A projecting eave band rings the south avant-corps slate roof.
     box(g, 28, 0.25, 8.8, 0, 20.5, -60, roof, 'South avant-corps roof eave');
+
+    // Alternating quoins strengthen the corners of the palace south rear avant-corps.
+    for (const side of [-1, 1]) {
+      for (let q = 0; q < 7; q++) {
+        box(g, 0.9, 3.4, 0.9, side * 13.2, 1.7 + q * 4, -63.62, stone, 'South avant-corps corner quoin');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

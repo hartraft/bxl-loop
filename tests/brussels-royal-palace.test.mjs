@@ -2755,3 +2755,7 @@ testCase('a dentil course runs under the Place Royale base cornice', () => {
   assert.match(palace, /'Place Royale base dentil'/);
   assert.match(palace, /prbD\.count = prbDi/);
 });
+
+testCase('alternating quoins strengthen the south avant-corps corners', () => {
+  assert.match(palace, /'South avant-corps corner quoin'/);
+});
