@@ -1643,3 +1643,9 @@ test('rounds 1281-1300: Broodhuis batch K \u2014 arcade arch inner beads, galler
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1301-1320: square batch K \u2014 cobble alternate pins, kerb bottom bead row, threshold edge pins, tactile end bead row, conduit beads, junction base pins, gully top pins, crosswalk corner dots, forecourt mid rings, central ring inner dots, wear diagonal pins, stub mid edge dots, chain center beads, ramp bottom studs, sign post top beads, plaque top edge studs, diagonal mid beads, perimeter bottom beads, center star inner hub ring', () => {
+  for (const s of ['cobble alternate gold pins', 'kerb bottom gold bead row', 'threshold edge gold pins', 'tactile end gold bead row', 'conduit gold beads', 'junction box base gold pins', 'gully top gold pins', 'crosswalk corner gold dots', 'Town Hall forecourt mid gold ring', 'Broodhuis forecourt mid gold ring', 'central ring inner gold dots', 'wear patch diagonal gold pins', 'stub mid edge gold dots', 'chain center gold beads', 'ramp bottom gold studs', 'sign post top gold beads', 'UNESCO plaque top edge gold studs', 'diagonal mid gold beads', 'perimeter bottom gold beads', 'center star inner hub gold ring']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
