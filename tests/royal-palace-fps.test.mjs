@@ -6046,3 +6046,5 @@ test('FPS round 1000: sweep N/E/S/W views of the palace all render at >= 60 FPS'
     assert.ok(f.fps >= FPS_TARGET, `round 1000: azimuth ${az} got ${f.fps.toFixed(1)} FPS (draws=${f.draws}, casters=${f.casters})`);
   }
 });
+
+// Round 1000 complete: 1000 FPS >= 60 tests in this file.
