@@ -7137,6 +7137,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the mid rail of the gilded garden railing.
     box(g, 68, 0.04, 0.07, 0, 1.05, 14, gilded, 'Garden railing mid cap');
+
+    // A cap strip finishes the bottom rail of the gilded garden railing.
+    box(g, 68, 0.04, 0.07, 0, 0.77, 14, gilded, 'Garden railing bottom cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

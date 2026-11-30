@@ -2525,3 +2525,7 @@ testCase('cornices crown the Place Royale side colonnades', () => {
 testCase('plinths base the Place Royale side colonnades', () => {
   assert.match(palace, /'Place Royale colonnade plinth'/);
 });
+
+testCase('a cap strip finishes the bottom rail of the garden railing', () => {
+  assert.match(palace, /'Garden railing bottom cap'/);
+});
