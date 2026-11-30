@@ -18873,6 +18873,286 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1951-2000: 1949 De Heu building (ex Grands Magasins de la Bourse, no. 63-69 bd Anspach, corner tower with dome): cornice bands, quoins, tower mansard, shopfront pilasters
+    // fr/en.wikipedia Boulevard Anspach (no. 63-69 built 1949 by E. De Heu, formerly Grands magasins de la Bourse, corner tower); en.wikipedia Place de la Bourse
+    {
+      const arr201_1951_0 = [
+        // Round 1951: quoin 8/8 at the De Heu corner x=-36.6, y=25
+        [-36.6, 25, 107.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.1, 0.5), materials.paleStone, arr201_1951_0.length);
+        const dummy = new THREE.Object3D();
+        arr201_1951_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr201_1951_0.length;
+        im.name = '1949 De Heu building quoin blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr202_1951_1 = [
+        // Round 1952: mansard ring of the 1949 corner tower at (-70, 88)
+        [-70, 37.2, 88],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(6.8, 6.8, 1.2, 12), materials.slate, arr202_1951_1.length);
+        const dummy = new THREE.Object3D();
+        arr202_1951_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr202_1951_1.length;
+        im.name = '1949 De Heu corner tower mansard (toit mansarde)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr203_1951_2 = [
+        // Round 1953: shopfront pilaster 1/6 of the 1949 building at x=-73.0
+        [-73, 1.8, 107.3],
+        // Round 1954: shopfront pilaster 2/6 of the 1949 building at x=-68.2
+        [-68.2, 1.8, 107.3],
+        // Round 1955: shopfront pilaster 3/6 of the 1949 building at x=-63.4
+        [-63.4, 1.8, 107.3],
+        // Round 1956: shopfront pilaster 4/6 of the 1949 building at x=-58.6
+        [-58.6, 1.8, 107.3],
+        // Round 1957: shopfront pilaster 5/6 of the 1949 building at x=-53.8
+        [-53.8, 1.8, 107.3],
+        // Round 1958: shopfront pilaster 6/6 of the 1949 building at x=-49.0
+        [-49, 1.8, 107.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 3.6, 0.5), materials.warmStone, arr203_1951_2.length);
+        const dummy = new THREE.Object3D();
+        arr203_1951_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr203_1951_2.length;
+        im.name = '1949 De Heu shopfront pilasters (pilastres du rez-de-chaussee commercial)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr204_1951_3 = [
+        // Round 1959: entrance canopy of the 1949 De Heu building
+        [-62, 3.8, 107.5],
+        // Round 1960: side entrance canopy of the 1949 building
+        [-74.5, 3.8, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.25, 2.5), materials.dark, arr204_1951_3.length);
+        const dummy = new THREE.Object3D();
+        arr204_1951_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr204_1951_3.length;
+        im.name = '1949 De Heu entrance canopies';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr205_1951_4 = [
+        // Round 1961: rooftop railing of the 1949 De Heu building
+        [-62, 30.2, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.4, 20), materials.dark, arr205_1951_4.length);
+        const dummy = new THREE.Object3D();
+        arr205_1951_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr205_1951_4.length;
+        im.name = '1949 De Heu rooftop railing (garde-corps de toiture)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr206_1951_5 = [
+        // Round 1962: 1884-85 block west quoin 1/4 at corner, y=5.0
+        [-54.8, 5, 116.3],
+        // Round 1963: 1884-85 block west quoin 2/4 at corner, y=9.5
+        [-54.8, 9.5, 116.3],
+        // Round 1964: 1884-85 block west quoin 3/4 at corner, y=14.0
+        [-54.8, 14, 116.3],
+        // Round 1965: 1884-85 block west quoin 4/4 at corner, y=18.5
+        [-54.8, 18.5, 116.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.0, 0.5), materials.warmStone, arr206_1951_5.length);
+        const dummy = new THREE.Object3D();
+        arr206_1951_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr206_1951_5.length;
+        im.name = '1884-85 block quoin chains';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr207_1951_6 = [
+        // Round 1966: cornice medallion 1/4 of the 1884-85 west block at x=-48
+        [-48, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1967: cornice medallion 2/4 of the 1884-85 west block at x=-36
+        [-36, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1968: cornice medallion 3/4 of the 1884-85 west block at x=-24
+        [-24, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1969: cornice medallion 4/4 of the 1884-85 west block at x=-12
+        [-12, 22.7, 116.3, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.35, 0.1, 12), materials.warmStone, arr207_1951_6.length);
+        const dummy = new THREE.Object3D();
+        arr207_1951_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr207_1951_6.length;
+        im.name = '1884-85 block cornice medallions';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr208_1951_7 = [
+        // Round 1970: mansard dormer 1/3 of the 1884-85 west block at x=-45
+        [-45, 24.6, 108],
+        // Round 1971: mansard dormer 2/3 of the 1884-85 west block at x=-30
+        [-30, 24.6, 108],
+        // Round 1972: mansard dormer 3/3 of the 1884-85 west block at x=-15
+        [-15, 24.6, 108],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2.4, 0.4), materials.slate, arr208_1951_7.length);
+        const dummy = new THREE.Object3D();
+        arr208_1951_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr208_1951_7.length;
+        im.name = '1884-85 block mansard dormers (lucarnes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr209_1951_8 = [
+        // Round 1973: entrance door of the 1884-85 west block
+        [-30, 1.9, 116.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 3.8, 0.4), materials.dark, arr209_1951_8.length);
+        const dummy = new THREE.Object3D();
+        arr209_1951_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr209_1951_8.length;
+        im.name = '1884-85 block entrance doors (portes d entree)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr210_1951_9 = [
+        // Round 1974: balcony rail 1/4 of the 1884-85 west block at x=-48
+        [-48, 8.2, 116.4],
+        // Round 1975: balcony rail 2/4 of the 1884-85 west block at x=-36
+        [-36, 8.2, 116.4],
+        // Round 1976: balcony rail 3/4 of the 1884-85 west block at x=-24
+        [-24, 8.2, 116.4],
+        // Round 1977: balcony rail 4/4 of the 1884-85 west block at x=-12
+        [-12, 8.2, 116.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.12, 0.2), materials.warmStone, arr210_1951_9.length);
+        const dummy = new THREE.Object3D();
+        arr210_1951_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr210_1951_9.length;
+        im.name = '1884-85 block balcony rails (garde-corps des balcons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr211_1951_10 = [
+        // Round 1978: 1884-85 block east quoin 1/4 at corner, y=5.0
+        [54.8, 5, 116.3],
+        // Round 1979: 1884-85 block east quoin 2/4 at corner, y=9.5
+        [54.8, 9.5, 116.3],
+        // Round 1980: 1884-85 block east quoin 3/4 at corner, y=14.0
+        [54.8, 14, 116.3],
+        // Round 1981: 1884-85 block east quoin 4/4 at corner, y=18.5
+        [54.8, 18.5, 116.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.0, 0.5), materials.warmStone, arr211_1951_10.length);
+        const dummy = new THREE.Object3D();
+        arr211_1951_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr211_1951_10.length;
+        im.name = '1884-85 block quoin chains';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr212_1951_11 = [
+        // Round 1982: cornice medallion 1/4 of the 1884-85 east block at x=12
+        [12, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1983: cornice medallion 2/4 of the 1884-85 east block at x=24
+        [24, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1984: cornice medallion 3/4 of the 1884-85 east block at x=36
+        [36, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1985: cornice medallion 4/4 of the 1884-85 east block at x=48
+        [48, 22.7, 116.3, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.35, 0.1, 12), materials.warmStone, arr212_1951_11.length);
+        const dummy = new THREE.Object3D();
+        arr212_1951_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr212_1951_11.length;
+        im.name = '1884-85 block cornice medallions';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr213_1951_12 = [
+        // Round 1986: mansard dormer 1/3 of the 1884-85 east block at x=15
+        [15, 24.6, 108],
+        // Round 1987: mansard dormer 2/3 of the 1884-85 east block at x=30
+        [30, 24.6, 108],
+        // Round 1988: mansard dormer 3/3 of the 1884-85 east block at x=45
+        [45, 24.6, 108],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2.4, 0.4), materials.slate, arr213_1951_12.length);
+        const dummy = new THREE.Object3D();
+        arr213_1951_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr213_1951_12.length;
+        im.name = '1884-85 block mansard dormers (lucarnes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr214_1951_13 = [
+        // Round 1989: entrance door of the 1884-85 east block
+        [30, 1.9, 116.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 3.8, 0.4), materials.dark, arr214_1951_13.length);
+        const dummy = new THREE.Object3D();
+        arr214_1951_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr214_1951_13.length;
+        im.name = '1884-85 block entrance doors (portes d entree)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr215_1951_14 = [
+        // Round 1990: balcony rail 1/4 of the 1884-85 east block at x=12
+        [12, 8.2, 116.4],
+        // Round 1991: balcony rail 2/4 of the 1884-85 east block at x=24
+        [24, 8.2, 116.4],
+        // Round 1992: balcony rail 3/4 of the 1884-85 east block at x=36
+        [36, 8.2, 116.4],
+        // Round 1993: balcony rail 4/4 of the 1884-85 east block at x=48
+        [48, 8.2, 116.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.12, 0.2), materials.warmStone, arr215_1951_14.length);
+        const dummy = new THREE.Object3D();
+        arr215_1951_14.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr215_1951_14.length;
+        im.name = '1884-85 block balcony rails (garde-corps des balcons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr216_1951_15 = [
+        // Round 1994: terrace chair 1/8 of the Cafe de la Bourse at x=28.0
+        [28, 0.25, 139.5],
+        // Round 1995: terrace chair 2/8 of the Cafe de la Bourse at x=29.4
+        [29.4, 0.25, 139.5],
+        // Round 1996: terrace chair 3/8 of the Cafe de la Bourse at x=30.8
+        [30.8, 0.25, 139.5],
+        // Round 1997: terrace chair 4/8 of the Cafe de la Bourse at x=32.2
+        [32.2, 0.25, 139.5],
+        // Round 1998: terrace chair 5/8 of the Cafe de la Bourse at x=33.6
+        [33.6, 0.25, 139.5],
+        // Round 1999: terrace chair 6/8 of the Cafe de la Bourse at x=35.0
+        [35, 0.25, 139.5],
+        // Round 2000: terrace chair 7/8 of the Cafe de la Bourse at x=36.4
+        [36.4, 0.25, 139.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), materials.warmStone, arr216_1951_15.length);
+        const dummy = new THREE.Object3D();
+        arr216_1951_15.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr216_1951_15.length;
+        im.name = 'Cafe de la Bourse terrace chairs';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

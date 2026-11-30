@@ -1301,4 +1301,19 @@ testCase('rounds 1901-1950: bilingual enamel street name plaques (plaques de rue
   assert.ok(source.includes("1949 De Heu building quoin blocks"), 'missing mesh name: 1949 De Heu building quoin blocks');
 });
 
+testCase('rounds 1951-2000: 1949 De Heu building (ex Grands Magasins de la Bourse, no. 63-69 bd Anspach, corner tower with dome): cornice bands, quoins, tower mansard, shopfront pilasters', () => {
+  for (let r = 1951; r <= 2000; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("1949 De Heu building quoin blocks"), 'missing mesh name: 1949 De Heu building quoin blocks');
+  assert.ok(source.includes("1949 De Heu corner tower mansard (toit mansarde)"), 'missing mesh name: 1949 De Heu corner tower mansard (toit mansarde)');
+  assert.ok(source.includes("1949 De Heu shopfront pilasters (pilastres du rez-de-chaussee commercial)"), 'missing mesh name: 1949 De Heu shopfront pilasters (pilastres du rez-de-chaussee commercial)');
+  assert.ok(source.includes("1949 De Heu entrance canopies"), 'missing mesh name: 1949 De Heu entrance canopies');
+  assert.ok(source.includes("1949 De Heu rooftop railing (garde-corps de toiture)"), 'missing mesh name: 1949 De Heu rooftop railing (garde-corps de toiture)');
+  assert.ok(source.includes("1884-85 block quoin chains"), 'missing mesh name: 1884-85 block quoin chains');
+  assert.ok(source.includes("1884-85 block cornice medallions"), 'missing mesh name: 1884-85 block cornice medallions');
+  assert.ok(source.includes("1884-85 block mansard dormers (lucarnes)"), 'missing mesh name: 1884-85 block mansard dormers (lucarnes)');
+  assert.ok(source.includes("1884-85 block entrance doors (portes d entree)"), 'missing mesh name: 1884-85 block entrance doors (portes d entree)');
+  assert.ok(source.includes("1884-85 block balcony rails (garde-corps des balcons)"), 'missing mesh name: 1884-85 block balcony rails (garde-corps des balcons)');
+  assert.ok(source.includes("Cafe de la Bourse terrace chairs"), 'missing mesh name: Cafe de la Bourse terrace chairs');
+});
+
 // __MORE_BOURSE_TESTS__
