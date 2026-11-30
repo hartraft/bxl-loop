@@ -10264,6 +10264,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // The main door of the Place Royale facade block carries a stone lintel.
     box(g, 3.2, 5.5, 0.3, 0, 2.75, 496.0, materials.dark, 'Place Royale main door');
     box(g, 3.8, 0.25, 0.35, 0, 5.6, 496.0, materials.warmStone, 'Place Royale main door lintel');
+
+    // A gate leaf opens in the Academy Palace garden grille on the palace axis.
+    box(g, 4, 2.6, 0.12, -168, 1.3, 66, materials.dark, 'Academy garden grille gate');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3539,3 +3539,7 @@ testCase('the Place Royale facade has a main door with lintel', () => {
   assert.match(palace, /'Place Royale main door'/);
   assert.match(palace, /'Place Royale main door lintel'/);
 });
+
+testCase('a gate opens in the Academy garden grille', () => {
+  assert.match(palace, /'Academy garden grille gate'/);
+});
