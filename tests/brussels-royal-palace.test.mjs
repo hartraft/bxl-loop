@@ -2450,3 +2450,7 @@ testCase('plantings fill the wing balcony flower boxes', () => {
 testCase('a ring of setts surrounds the Godfrey statue base', () => {
   assert.match(palace, /'Godfrey base sett ring'/);
 });
+
+testCase('cap stones finish the garden walk border posts', () => {
+  assert.match(palace, /'Walk border post cap'/);
+});
