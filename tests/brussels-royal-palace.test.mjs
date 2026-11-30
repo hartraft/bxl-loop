@@ -2939,3 +2939,7 @@ testCase('bases anchor the Place Royale arcade piers', () => {
 testCase('capitals top the Place Royale arcade piers', () => {
   assert.match(palace, /'Place Royale arcade pier capital'/);
 });
+
+testCase('mown lawn strips sit inside the parterre retaining edges', () => {
+  assert.match(palace, /'Parterre lawn strip'/);
+});
