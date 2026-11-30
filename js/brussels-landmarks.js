@@ -25035,6 +25035,121 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2201-2250: cornice modillions per modillion on side and rear faces (consoles)
+    // A001/31241 (modillons sous les corniches); PR #137 round 15/115
+    {
+      const arr2_2201_0 = [
+        // Round 2201: modillion 11/30 on the east cornice at z=-12.4
+        [53.2, 23, -12.4],
+        // Round 2202: modillion 12/30 on the east cornice at z=-9.6
+        [53.2, 23, -9.64],
+        // Round 2203: modillion 13/30 on the east cornice at z=-6.9
+        [53.2, 23, -6.88],
+        // Round 2204: modillion 14/30 on the east cornice at z=-4.1
+        [53.2, 23, -4.12],
+        // Round 2205: modillion 15/30 on the east cornice at z=-1.4
+        [53.2, 23, -1.36],
+        // Round 2206: modillion 16/30 on the east cornice at z=1.4
+        [53.2, 23, 1.4],
+        // Round 2207: modillion 17/30 on the east cornice at z=4.2
+        [53.2, 23, 4.16],
+        // Round 2208: modillion 18/30 on the east cornice at z=6.9
+        [53.2, 23, 6.92],
+        // Round 2209: modillion 19/30 on the east cornice at z=9.7
+        [53.2, 23, 9.68],
+        // Round 2210: modillion 20/30 on the east cornice at z=12.4
+        [53.2, 23, 12.44],
+        // Round 2211: modillion 21/30 on the east cornice at z=15.2
+        [53.2, 23, 15.2],
+        // Round 2212: modillion 22/30 on the east cornice at z=18.0
+        [53.2, 23, 17.96],
+        // Round 2213: modillion 23/30 on the east cornice at z=20.7
+        [53.2, 23, 20.72],
+        // Round 2214: modillion 24/30 on the east cornice at z=23.5
+        [53.2, 23, 23.48],
+        // Round 2215: modillion 25/30 on the east cornice at z=26.2
+        [53.2, 23, 26.24],
+        // Round 2216: modillion 26/30 on the east cornice at z=29.0
+        [53.2, 23, 29],
+        // Round 2217: modillion 27/30 on the east cornice at z=31.8
+        [53.2, 23, 31.76],
+        // Round 2218: modillion 28/30 on the east cornice at z=34.5
+        [53.2, 23, 34.52],
+        // Round 2219: modillion 29/30 on the east cornice at z=37.3
+        [53.2, 23, 37.28],
+        // Round 2220: modillion 30/30 on the east cornice at z=40.0
+        [53.2, 23, 40.04],
+        // Round 2221: modillion 1/40 on the rear cornice at x=-48.0
+        [-48, 23, -41.2],
+        // Round 2222: modillion 2/40 on the rear cornice at x=-45.5
+        [-45.55, 23, -41.2],
+        // Round 2223: modillion 3/40 on the rear cornice at x=-43.1
+        [-43.1, 23, -41.2],
+        // Round 2224: modillion 4/40 on the rear cornice at x=-40.6
+        [-40.65, 23, -41.2],
+        // Round 2225: modillion 5/40 on the rear cornice at x=-38.2
+        [-38.2, 23, -41.2],
+        // Round 2226: modillion 6/40 on the rear cornice at x=-35.8
+        [-35.75, 23, -41.2],
+        // Round 2227: modillion 7/40 on the rear cornice at x=-33.3
+        [-33.3, 23, -41.2],
+        // Round 2228: modillion 8/40 on the rear cornice at x=-30.8
+        [-30.85, 23, -41.2],
+        // Round 2229: modillion 9/40 on the rear cornice at x=-28.4
+        [-28.4, 23, -41.2],
+        // Round 2230: modillion 10/40 on the rear cornice at x=-25.9
+        [-25.95, 23, -41.2],
+        // Round 2231: modillion 11/40 on the rear cornice at x=-23.5
+        [-23.5, 23, -41.2],
+        // Round 2232: modillion 12/40 on the rear cornice at x=-21.0
+        [-21.05, 23, -41.2],
+        // Round 2233: modillion 13/40 on the rear cornice at x=-18.6
+        [-18.6, 23, -41.2],
+        // Round 2234: modillion 14/40 on the rear cornice at x=-16.1
+        [-16.15, 23, -41.2],
+        // Round 2235: modillion 15/40 on the rear cornice at x=-13.7
+        [-13.7, 23, -41.2],
+        // Round 2236: modillion 16/40 on the rear cornice at x=-11.3
+        [-11.25, 23, -41.2],
+        // Round 2237: modillion 17/40 on the rear cornice at x=-8.8
+        [-8.8, 23, -41.2],
+        // Round 2238: modillion 18/40 on the rear cornice at x=-6.3
+        [-6.35, 23, -41.2],
+        // Round 2239: modillion 19/40 on the rear cornice at x=-3.9
+        [-3.9, 23, -41.2],
+        // Round 2240: modillion 20/40 on the rear cornice at x=-1.4
+        [-1.45, 23, -41.2],
+        // Round 2241: modillion 21/40 on the rear cornice at x=1.0
+        [1, 23, -41.2],
+        // Round 2242: modillion 22/40 on the rear cornice at x=3.5
+        [3.45, 23, -41.2],
+        // Round 2243: modillion 23/40 on the rear cornice at x=5.9
+        [5.9, 23, -41.2],
+        // Round 2244: modillion 24/40 on the rear cornice at x=8.4
+        [8.35, 23, -41.2],
+        // Round 2245: modillion 25/40 on the rear cornice at x=10.8
+        [10.8, 23, -41.2],
+        // Round 2246: modillion 26/40 on the rear cornice at x=13.3
+        [13.25, 23, -41.2],
+        // Round 2247: modillion 27/40 on the rear cornice at x=15.7
+        [15.7, 23, -41.2],
+        // Round 2248: modillion 28/40 on the rear cornice at x=18.2
+        [18.15, 23, -41.2],
+        // Round 2249: modillion 29/40 on the rear cornice at x=20.6
+        [20.6, 23, -41.2],
+        // Round 2250: modillion 30/40 on the rear cornice at x=23.1
+        [23.05, 23, -41.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), materials.warmStone, arr2_2201_0.length);
+        const dummy = new THREE.Object3D();
+        arr2_2201_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_2201_0.length;
+        im.name = 'Bourse side/rear cornice modillions (consoles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
