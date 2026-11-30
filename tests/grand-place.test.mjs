@@ -1541,3 +1541,9 @@ test('rounds 944-963: Broodhuis batch G \u2014 pier base plates, balustrade top 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 964-983: square batch G \u2014 cobble speckle pins, kerb face lines, threshold studs, tactile side dots, floodlight pole rings, junction lid lines, gully wall caps, crosswalk side rails, forecourt corner dots, central inlay ring, wear center dots, stub edge pins, chain swag rings, ramp center studs, sign post beads, UNESCO top studs, diagonal mid pins, side perimeter lines, center compass star', () => {
+  for (const s of ['cobble speckle gold pins', 'kerb face gold top lines', 'threshold gold studs', 'tactile side gold dots', 'floodlight pole base gold rings', 'junction box gold lid lines', 'gully wall gold caps', 'crosswalk side gold rails', 'Town Hall forecourt corner gold dots', 'Broodhuis forecourt corner gold dots', 'central inlay gold ring', 'wear area center gold dots', 'street stub edge gold pins', 'chain swag gold rings', 'curb ramp center gold studs', 'sign post gold mid beads', 'UNESCO plaque top gold studs', 'diagonal mid gold pins', 'side perimeter gold lines', 'center compass star gold arms']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
