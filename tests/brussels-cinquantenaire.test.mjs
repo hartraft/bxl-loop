@@ -549,3 +549,80 @@ testCase('round 79: 24 sett paving courses across the esplanade', () => {
 testCase('round 80: kerbs along the avenue de Tervueren axis', () => {
   assert.match(cinquantenaire, /box\(g, 0\.4, 0\.25, 280, side \* 9\.2, 0\.12, 145, materials\.pavingEdge, 'Avenue de Tervueren axis kerb'\)/);
 });
+
+testCase('round 81: 20 esplanade edge trees (trunks + crowns)', () => {
+  assert.match(surroundings, /'Esplanade edge tree trunks \(20\)'/);
+  assert.match(surroundings, /'Esplanade edge tree crowns \(20, plantations of 1888: elms, chestnuts\)'/);
+});
+
+testCase('round 82: 24 central allée trees east of the arcade', () => {
+  assert.match(surroundings, /'Central allée tree trunks \(24, east of the arcade\)'/);
+  assert.match(surroundings, /'Central allée tree crowns \(24\)'/);
+});
+
+testCase('round 83: 20 flower beds on the formal parterres', () => {
+  assert.match(surroundings, /'Flower beds on the formal parterres \(20, summer planting\)'/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(bedGeo, materials\.ochre, 20\)/);
+});
+
+testCase('round 84: footbridge over the N3 trench on the axis', () => {
+  assert.match(surroundings, /box\(g, 10, 0\.5, 24, 0, 0\.5, -237, materials\.pavingB, 'Footbridge deck over the N3 trench on the axis'\)/);
+  assert.match(surroundings, /'Footbridge railing'/);
+});
+
+testCase('round 85: N3 trench continuation west + Schuman underpass portal', () => {
+  assert.match(surroundings, /'N3 trench continuation west to the Schuman underpass'/);
+  assert.match(surroundings, /'Schuman roundabout N3 underpass portal/);
+});
+
+testCase('round 86: 64 trench coping stones along both retaining walls', () => {
+  assert.match(surroundings, /'N3 trench coping stones \(64 along both retaining walls\)'/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(copGeo, materials\.pavingB, 64\)/);
+});
+
+testCase('round 87: western entrance plaza between trench and roundabout', () => {
+  assert.match(surroundings, /'Western park entrance plaza \(between the N3 trench and the Schuman roundabout\)'/);
+});
+
+testCase('round 88: four bus shelters (Gaulois/Nerviens/Chevalerie/Merode, STIB 206/36/61)', () => {
+  assert.match(surroundings, /`Bus shelter \$\{name\} \(STIB 206\/36\/61\)`/);
+  assert.match(surroundings, /`Bus shelter \$\{name\} roof`/);
+  assert.ok(surroundings.includes("[50, 335, 'Gaulois']") && surroundings.includes("[-20, 345, 'Merode']"));
+});
+
+testCase('round 89: Schuman station forecourt slab', () => {
+  assert.match(surroundings, /'Schuman station forecourt \(rail \+ metro lines 1\/5\)'/);
+});
+
+testCase('round 90: avenue de la Joyeuse Entrée strip along the south-west edge', () => {
+  assert.match(surroundings, /roadStrip\(-320, -280, -345, 300, 'Avenue de la Joyeuse Entrée strip/);
+});
+
+testCase('round 91: avenue de Tervueren double tree rows beyond the east edge (16)', () => {
+  assert.match(surroundings, /'Avenue de Tervueren tree trunks beyond the park \(16, double rows\)'/);
+  assert.match(surroundings, /'Avenue de Tervueren tree crowns beyond the park \(16\)'/);
+});
+
+testCase('round 92: Cinquantenaire rail tunnel south portal (line 26, 1924-1926)', () => {
+  assert.match(surroundings, /'Cinquantenaire rail tunnel south portal \(line 26, 1924-1926\)'/);
+  assert.match(surroundings, /box\(g, 14, 9, 3, -920, 4\.5, 687, materials\.dark/);
+});
+
+testCase('round 93: square Ambiorix at the end of rue Archimède', () => {
+  assert.match(surroundings, /'Square Ambiorix \(end of rue Archimède\)'/);
+  assert.match(surroundings, /cylinder\(g, 26, 28, 0\.25, 611, 0\.12, -491/);
+});
+
+testCase('round 94: Place de Jamblinne de Meux at the end of avenue de Cortenbergh', () => {
+  assert.match(surroundings, /'Place de Jamblinne de Meux \(end of avenue de Cortenbergh\)'/);
+  assert.match(surroundings, /cylinder\(g, 30, 32, 0\.25, 731, 0\.12, -173/);
+});
+
+testCase('round 95: chaussée d’Etterbeek strip west of the roundabout', () => {
+  assert.match(surroundings, /roadStrip\(150, -604, -450, -700, 'Chaussée d’Etterbeek strip/);
+});
+
+testCase('round 96: rue de la Loi strip west of the roundabout + Charlemagne building (170)', () => {
+  assert.match(surroundings, /roadStrip\(150, -604, 150, -1100, 'Rue de la Loi strip/);
+  assert.match(surroundings, /'Charlemagne building \(170 rue de la Loi, EC foreign affairs\)'/);
+});

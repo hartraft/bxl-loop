@@ -10029,6 +10029,138 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 18, 0.1, 620, 50, 0.06, 330, materials.pavingA, 'Avenue des Gaulois strip along the park east edge');
     box(g, 18, 0.1, 600, -345, 0.06, 10, materials.pavingA, 'Avenue des Nerviens strip along the park south-east edge (parallels rue Belliard)');
     roadStrip(-345, 300, -200, 420, 'Avenue de la Chevalerie strip at the park eastern tip (Etterbeek)');
+    // Round 81: tree rows along the esplanade edges (the avenue de Tervueren was once divided
+    // into three roadways lined with double rows of trees; the arcade columns echo that layout).
+    {
+      const trunkGeo = new THREE.CylinderGeometry(0.25, 0.35, 4.5, 8);
+      const crownGeo = new THREE.SphereGeometry(2.6, 10, 8);
+      const trunks = new THREE.InstancedMesh(trunkGeo, materials.dark, 20);
+      trunks.name = 'Esplanade edge tree trunks (20)';
+      const crowns = new THREE.InstancedMesh(crownGeo, materials.green, 20);
+      crowns.name = 'Esplanade edge tree crowns (20, plantations of 1888: elms, chestnuts)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 62, 2.25, -160 + i * 15);
+          dummy.updateMatrix();
+          trunks.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+          dummy.position.set(side * 62, 6.2, -160 + i * 15);
+          dummy.updateMatrix();
+          crowns.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      trunks.castShadow = crowns.castShadow = true;
+      g.add(trunks); g.add(crowns);
+    }
+    // Round 82: tree rows along the central allée east of the arcade (24 trees).
+    {
+      const trunkGeo = new THREE.CylinderGeometry(0.28, 0.38, 5, 8);
+      const crownGeo = new THREE.SphereGeometry(3, 10, 8);
+      const trunks = new THREE.InstancedMesh(trunkGeo, materials.dark, 24);
+      trunks.name = 'Central allée tree trunks (24, east of the arcade)';
+      const crowns = new THREE.InstancedMesh(crownGeo, materials.green, 24);
+      crowns.name = 'Central allée tree crowns (24)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 12, 2.5, 25 + i * 24);
+          dummy.updateMatrix();
+          trunks.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+          dummy.position.set(side * 12, 7, 25 + i * 24);
+          dummy.updateMatrix();
+          crowns.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      trunks.castShadow = crowns.castShadow = true;
+      g.add(trunks); g.add(crowns);
+    }
+    // Round 83: flower beds along the formal parterres (20 beds, summer planting).
+    {
+      const bedGeo = new THREE.BoxGeometry(10, 0.35, 24);
+      const beds = new THREE.InstancedMesh(bedGeo, materials.ochre, 20);
+      beds.name = 'Flower beds on the formal parterres (20, summer planting)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) {
+        for (const side of [-1, 1]) {
+          for (let k = 0; k < 2; k++) {
+            dummy.position.set(side * (22 + i * 12), 0.3, 45 + i * 24 + k * 13);
+            dummy.updateMatrix();
+            beds.setMatrixAt(i * 4 + (side + 1) / 2 * 2 + k, dummy.matrix);
+          }
+        }
+      }
+      g.add(beds);
+    }
+    // Round 84: footbridge over the N3 trench on the palace axis (pedestrian crossing of the
+    // open cut in front of the arcade).
+    box(g, 10, 0.5, 24, 0, 0.5, -237, materials.pavingB, 'Footbridge deck over the N3 trench on the axis');
+    for (const side of [-1, 1]) box(g, 0.3, 1, 24, side * 5, 1, -237, materials.dark, 'Footbridge railing');
+    // Round 85: the N3 trench continues west to the Schuman roundabout underpass portal.
+    box(g, 16, 0.12, 120, 0, 0.06, -355, materials.pavingEdge, 'N3 trench continuation west to the Schuman underpass');
+    box(g, 20, 6, 2, 0, 3, -415, materials.dark, 'Schuman roundabout N3 underpass portal (tunnel under the roundabout and park)');
+    // Round 86: coping stones along the trench retaining walls (instanced).
+    {
+      const copGeo = new THREE.BoxGeometry(1.6, 0.25, 4);
+      const cops = new THREE.InstancedMesh(copGeo, materials.pavingB, 64);
+      cops.name = 'N3 trench coping stones (64 along both retaining walls)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 32; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 8.6, 0.75, -295 + i * 4);
+          dummy.updateMatrix();
+          cops.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      g.add(cops);
+    }
+    // Round 87: the western entrance plaza between the trench and the Schuman roundabout.
+    box(g, 90, 0.2, 60, 0, 0.1, -390, materials.pavingA, 'Western park entrance plaza (between the N3 trench and the Schuman roundabout)');
+    // Round 88: bus shelters at the Chevalerie / Gaulois / Nerviens / Merode stops
+    // (gardens.brussels: bus 206, 36, 61).
+    for (const [x, z, name] of [[50, 335, 'Gaulois'], [-345, 60, 'Nerviens'], [-345, -140, 'Chevalerie'], [-20, 345, 'Merode']]) {
+      box(g, 4, 2.6, 1.6, x, 1.3, z, materials.glass, `Bus shelter ${name} (STIB 206/36/61)`);
+      box(g, 4.4, 0.2, 2, x, 2.7, z, materials.dark, `Bus shelter ${name} roof`);
+    }
+    // Round 89: Schuman station forecourt slab by the roundabout (heavy rail + metro 1/5).
+    box(g, 40, 0.25, 30, 150, 0.12, -575, materials.pavingB, 'Schuman station forecourt (rail + metro lines 1/5)');
+    // Round 90: avenue de la Joyeuse Entrée strip along the park's south-west edge
+    // (Schuman → Merode, bounding the park on the south-west).
+    roadStrip(-320, -280, -345, 300, 'Avenue de la Joyeuse Entrée strip along the south-west park edge');
+    // Round 91: the avenue de Tervueren's double tree rows beyond the park's east edge.
+    {
+      const trunkGeo = new THREE.CylinderGeometry(0.3, 0.4, 5.5, 8);
+      const crownGeo = new THREE.SphereGeometry(3.2, 10, 8);
+      const trunks = new THREE.InstancedMesh(trunkGeo, materials.dark, 16);
+      trunks.name = 'Avenue de Tervueren tree trunks beyond the park (16, double rows)';
+      const crowns = new THREE.InstancedMesh(crownGeo, materials.green, 16);
+      crowns.name = 'Avenue de Tervueren tree crowns beyond the park (16)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 16, 2.75, 310 + i * 18);
+          dummy.updateMatrix();
+          trunks.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+          dummy.position.set(side * 16, 7.6, 310 + i * 18);
+          dummy.updateMatrix();
+          crowns.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      trunks.castShadow = crowns.castShadow = true;
+      g.add(trunks); g.add(crowns);
+    }
+    // Round 92: the Cinquantenaire rail tunnel (line 26, 1924-1926, 2331 m) south portal frame
+    // near Merode (50°49'58"N 4°24'08"E, fr Wikipedia Tunnel ferroviaire du Cinquantenaire).
+    box(g, 14, 9, 3, -920, 4.5, 687, materials.dark, 'Cinquantenaire rail tunnel south portal (line 26, 1924-1926)');
+    // Round 93: square Ambiorix at the north end of rue Archimède.
+    cylinder(g, 26, 28, 0.25, 611, 0.12, -491, materials.pavingA, 24).name = 'Square Ambiorix (end of rue Archimède)';
+    // Round 94: Place de Jamblinne de Meux at the north-east end of avenue de Cortenbergh.
+    cylinder(g, 30, 32, 0.25, 731, 0.12, -173, materials.pavingA, 24).name = 'Place de Jamblinne de Meux (end of avenue de Cortenbergh)';
+    // Round 95: chaussée d'Etterbeek crossing west of the roundabout.
+    roadStrip(150, -604, -450, -700, 'Chaussée d’Etterbeek strip west of the roundabout');
+    // Round 96: rue de la Loi strip west from the roundabout toward the city centre + the
+    // Charlemagne building (170 rue de la Loi, north side).
+    roadStrip(150, -604, 150, -1100, 'Rue de la Loi strip west of the Schuman roundabout (N3 toward the centre)');
+    box(g, 90, 46, 24, 210, 23, -700, materials.paleStone, 'Charlemagne building (170 rue de la Loi, EC foreign affairs)');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
