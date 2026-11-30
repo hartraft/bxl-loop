@@ -3872,3 +3872,7 @@ testCase('Rear range cornice modillions', () => {
 testCase('South avant-corps pediment cap', () => {
   assert.match(palace, /'South avant-corps pediment cap'/);
 });
+
+testCase('Rear wing window sills', () => {
+  assert.match(palace, /'Rear wing window sill'/);
+});

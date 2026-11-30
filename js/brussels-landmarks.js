@@ -7961,6 +7961,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip outlines the south avant-corps pediment.
     box(g, 16.4, 0.18, 0.3, 0, 20.9, -63.6, moulding, 'South avant-corps pediment cap');
+
+    // Sill bands sit under the rear wing windows of both registers.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const wz = -14 - i * 6.5;
+        box(g, 2.6, 0.2, 0.3, side * 45, 10.7, wz, ashlar, 'Rear wing window sill');
+        box(g, 2.6, 0.2, 0.3, side * 45, 5.2, wz, ashlar, 'Rear wing window sill');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
