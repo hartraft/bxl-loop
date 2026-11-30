@@ -14870,6 +14870,151 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
   addLandmark('gareDuNordSurroundings', (g) => {
     // Place du Nord (laid out 1956), rue du Progres, rue d'Aerschot, boulevard Simon Bolivar,
     // the CCN site (1974-1982, demolished 2024) forecourt, premetro/tram and bus infrastructure.
+    // Round 401: Place du Nord paved square (laid out 1956, fr.wikipedia Place du Nord) — local frame
+    // shares the station's: +X south, +Z west toward rue du Progrès. The square sits south-west of the
+    // station, on rue du Progrès at the height of rue des Charbonniers.
+    box(g, 80, 0.3, 56, 230, 0.15, 62, materials.pavingA, 'GdN surroundings Place du Nord paving (amenagee en 1956)');
+    // Round 402: kerbs around Place du Nord.
+    box(g, 80, 0.25, 0.5, 230, 0.32, 34.5, materials.pavingEdge, 'GdN Place du Nord kerb north');
+    box(g, 80, 0.25, 0.5, 230, 0.32, 89.5, materials.pavingEdge, 'GdN Place du Nord kerb south');
+    box(g, 0.5, 0.25, 56, 189.7, 0.32, 62, materials.pavingEdge, 'GdN Place du Nord kerb west');
+    box(g, 0.5, 0.25, 56, 270.3, 0.32, 62, materials.pavingEdge, 'GdN Place du Nord kerb east');
+    // Round 403: "Au Solstice" sculpture pedestal (Paul Jouret, since 2001, centre of the place).
+    box(g, 3.2, 1.1, 3.2, 230, 0.85, 62, materials.blueStone, 'GdN Au Solstice pedestal (Paul Jouret, 2001)');
+    // Round 404: the Au Solstice abstract bronze sculpture mass.
+    mesh(g, new THREE.SphereGeometry(1.1, 14, 10), materials.bronze, 230, 2.6, 62, 'GdN Au Solstice sculpture (Paul Jouret, bronze)');
+    // Round 405: sculpture upper element.
+    mesh(g, new THREE.ConeGeometry(0.55, 1.6, 10), materials.bronze, 230, 4.0, 62, 'GdN Au Solstice upper element');
+    // Round 406: plaque on the pedestal.
+    box(g, 0.9, 0.5, 0.08, 230, 1.6, 63.7, materials.bronze, 'GdN Au Solstice plaque (cartouche)');
+    // Round 407: Villo! bike-share station n°58 on the place (fr.wikipedia Place du Nord).
+    box(g, 6, 0.25, 2.2, 214, 0.42, 78, materials.dark, 'GdN Villo! station 58 base (station n°58)');
+    // Round 408: Villo! totem.
+    box(g, 0.5, 2.6, 0.4, 214, 1.7, 78.8, materials.enamelBlue, 'GdN Villo! 58 totem (borne)');
+    // Round 409: Villo! docking points, instanced.
+    {
+      const dk = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 1.1, 0.18), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(211 + i * 0.62, 0.85, 77.2); d.updateMatrix(); dk.setMatrixAt(i, d.matrix); }
+      dk.count = 10; dk.name = 'GdN Villo! 58 docking points (points d\'attache, 10)';
+      g.add(dk);
+    }
+    // Round 410: three shared bikes docked.
+    {
+      const bk = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.08, 0.45), materials.canvas, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(212.5 + i * 0.62, 1.35, 77.2); d.updateMatrix(); bk.setMatrixAt(i, d.matrix); }
+      bk.count = 3; bk.name = 'GdN Villo! bikes docked (velos partages)';
+      g.add(bk);
+    }
+    // Round 411: protective railing around the sculpture.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1.0, 0.07), materials.dark, 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; d.position.set(230 + Math.sin(a) * 3.4, 0.8, 62 + Math.cos(a) * 3.4); d.updateMatrix(); rp.setMatrixAt(n++, d.matrix); }
+      rp.count = n; rp.name = 'GdN Au Solstice railing posts';
+      g.add(rp);
+      mesh(g, new THREE.TorusGeometry(3.4, 0.05, 6, 24), materials.dark, 230, 1.35, 62, 'GdN Au Solstice railing ring').rotation.x = Math.PI / 2;
+    }
+    // Round 412: four lamps around Place du Nord.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [lx, lz] of [[200, 42], [260, 42], [200, 82], [260, 82]]) { d.position.set(lx, 3.5, lz); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = 4; lm.name = 'GdN Place du Nord lamp posts (4)';
+      g.add(lm);
+    }
+    // Round 413: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.35, 10, 8), materials.glass, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [lx, lz] of [[200, 42], [260, 42], [200, 82], [260, 82]]) { d.position.set(lx, 7.15, lz); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); }
+      lh.count = 4; lh.name = 'GdN Place du Nord lamp heads';
+      g.add(lh);
+    }
+    // Round 414: enamel plaque "PLACE DU NORD / NOORDPLEIN".
+    box(g, 2.6, 0.7, 0.12, 190, 2.6, 60, materials.enamelBlue, 'GdN plaque place du Nord / Noordplein');
+    // Round 415: four plane trees on the square.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.26, 3.6, 8), materials.warmStone, 4);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(2.1, 12, 10), materials.green, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) {
+        const [tx, tz] = [[206, 50], [254, 50], [206, 74], [254, 74]][i];
+        d.position.set(tx, 2.1, tz); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(tx, 5.6, tz); d.scale.set(1, 1.2, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+      }
+      tt.count = 4; tt.name = 'GdN Place du Nord tree trunks (platanes)';
+      tc.count = 4; tc.name = 'GdN Place du Nord tree crowns';
+      g.add(tt); g.add(tc);
+    }
+    // Round 416: tree grates on Place du Nord.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.12, 1.7), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { const [tx, tz] = [[206, 50], [254, 50], [206, 74], [254, 74]][i]; d.position.set(tx, 0.36, tz); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 4; tg.name = 'GdN Place du Nord tree grates';
+      g.add(tg);
+    }
+    // Round 417: bollards at the square entrances (6).
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(196 + i * 10.8, 0.45, 36.5); d.updateMatrix(); bo.setMatrixAt(i, d.matrix); }
+      bo.count = 6; bo.name = 'GdN Place du Nord entrance bollards (6)';
+      g.add(bo);
+    }
+    // Round 418: blue-stone sett border around the square.
+    {
+      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.1, 1), materials.blueStone, 96);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 40; i++) { d.position.set(190.5 + i * 2, 0.33, 34.8); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); d.position.set(190.5 + i * 2, 0.33, 89.2); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 28; i++) { d.position.set(189.8, 0.33, 35.5 + i * 2); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); d.position.set(270.2, 0.33, 35.5 + i * 2); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); }
+      sb.count = n; sb.name = 'GdN Place du Nord blue-stone sett border';
+      g.add(sb);
+    }
+    // Round 419: paving joints across the square.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 56), materials.pavingEdge, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(194 + i * 4, 0.31, 62); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 20; pj.name = 'GdN Place du Nord paving joints (sens NS)';
+      g.add(pj);
+    }
+    // Round 420: paving joints across the square (EW).
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(80, 0.04, 0.07), materials.pavingEdge, 14);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 14; i++) { d.position.set(230, 0.31, 38 + i * 4); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 14; pj.name = 'GdN Place du Nord paving joints (sens EW)';
+      g.add(pj);
+    }
+    // Round 421: gully gratings along the square kerbs.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(198 + i * 9.5, 0.33, 35.2); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      gg.count = 8; gg.name = 'GdN Place du Nord gully gratings';
+      g.add(gg);
+    }
+    // Round 422: manhole cover on the square.
+    mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.06, 14), materials.dark, 246, 0.32, 66, 'GdN Place du Nord manhole cover');
+    // Round 423: tactile paving strips at the square's west crossing (rue du Progrès).
+    box(g, 6, 0.06, 1.0, 192, 0.38, 62, materials.pavingEdge, 'GdN Place du Nord tactile strip west crossing');
+    // Round 424: zebra crossing from the square to the forecourt (east edge, toward the station).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.05, 4), materials.plaster, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(268 + (i % 2) * 0.0, 0.33, 44 + i * 3); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 7; zb.name = 'GdN Place du Nord zebra crossing (passage pieton, bandes)';
+      g.add(zb);
+    }
+    // Round 425: square lighting control box.
+    box(g, 0.9, 1.4, 0.5, 268, 0.7, 40, materials.dark, 'GdN Place du Nord lighting cabinet');
     // __GDN_SURR_ROUNDS__
   });
 

@@ -47,7 +47,7 @@ const teleports = [
   ['cinquantenaire', 'Cinquantenaire Park', 'Avenue de la Joyeuse Entrée', 50.84130, 4.39180],
   ['europeanParliament', 'European Parliament', 'Place du Luxembourg', 50.83870, 4.37480],
   ['koekelbergBasilica', 'Koekelberg Basilica', 'Parvis de la Basilique', 50.86670, 4.31635],
-  ['gareDuNord', 'Gare du Nord / Noordstation', 'Place du Nord', 50.85800, 4.36020]
+  ['gareDuNord', 'Gare du Nord / Noordstation', 'Place du Nord', 50.85820, 4.36080]
 ];
 
 export const TELEPORT_LOCATIONS = Object.fromEntries(teleports.map(([id, name, sub, lat, lon]) => {

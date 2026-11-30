@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 400;
+const EXPECTED_ROUNDS = 425;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -40,7 +40,7 @@ testCase('the teleport menu and config carry gareDuNord', () => {
   assert.match(html, /data-teleport="gareDuNord"/);
   const config = readFileSync(new URL('../js/brussels-config.js', import.meta.url), 'utf8');
   assert.match(config, /\['gareDuNord', 'Gare du Nord \/ Noordstation', 'Gare du Nord', 'Quartier Nord', 180\]/);
-  assert.match(config, /\['gareDuNord', 'Gare du Nord \/ Noordstation', 'Place du Nord', 50\.85800, 4\.36020\]/);
+  assert.match(config, /\['gareDuNord', 'Gare du Nord \/ Noordstation', 'Place du Nord', 50\.85820, 4\.36080\]/);
 });
 
 testCase('Gare du Nord colliders: hall split around the entrance, track bed split around the three corridors', () => {
@@ -605,4 +605,32 @@ testCase('rounds 395-400: socle name strip + backing, sett diamonds, wheel stops
   assert.match(gdn, /nightGlowMats\.push\(gdnGlow\)/);
   assert.match(gdn, /o\.name\.startsWith\('GdN west facade windows'\)/);
   assert.match(gdn, /g\.userData\.nightGlowRegistered = true/);
+});
+
+testCase('rounds 401-410: Place du Nord paving (1956) + kerbs, Au Solstice pedestal + sculpture + plaque, Villo! 58 base + totem + docks', () => {
+  assert.match(surroundings, /box\(g, 80, 0\.3, 56, 230, 0\.15, 62, materials\.pavingA, 'GdN surroundings Place du Nord paving/);
+  assert.match(surroundings, /'GdN Place du Nord kerb east'/);
+  assert.match(surroundings, /'GdN Au Solstice pedestal \(Paul Jouret, 2001\)'/);
+  assert.match(surroundings, /'GdN Au Solstice sculpture \(Paul Jouret, bronze\)'/);
+  assert.match(surroundings, /'GdN Au Solstice plaque/);
+  assert.match(surroundings, /'GdN Villo! station 58 base/);
+  assert.match(surroundings, /'GdN Villo! 58 totem/);
+  assert.match(surroundings, /dk\.count = 10; dk\.name = 'GdN Villo! 58 docking points/);
+});
+
+testCase('rounds 411-425: sculpture railing, lamps + heads, plaque, trees + grates, bollards, sett border, paving joints, gullies, manhole, tactile strip, zebra, cabinet', () => {
+  assert.match(surroundings, /'GdN Au Solstice railing ring'/);
+  assert.match(surroundings, /lm\.name = 'GdN Place du Nord lamp posts/);
+  assert.match(surroundings, /lh\.name = 'GdN Place du Nord lamp heads'/);
+  assert.match(surroundings, /'GdN plaque place du Nord \/ Noordplein'/);
+  assert.match(surroundings, /tt\.name = 'GdN Place du Nord tree trunks/);
+  assert.match(surroundings, /tg\.name = 'GdN Place du Nord tree grates'/);
+  assert.match(surroundings, /bo\.name = 'GdN Place du Nord entrance bollards/);
+  assert.match(surroundings, /sb\.name = 'GdN Place du Nord blue-stone sett border'/);
+  assert.match(surroundings, /'GdN Place du Nord paving joints \(sens NS\)'/);
+  assert.match(surroundings, /gg\.name = 'GdN Place du Nord gully gratings'/);
+  assert.match(surroundings, /'GdN Place du Nord manhole cover'/);
+  assert.match(surroundings, /'GdN Place du Nord tactile strip west crossing'/);
+  assert.match(surroundings, /zb\.name = 'GdN Place du Nord zebra crossing/);
+  assert.match(surroundings, /'GdN Place du Nord lighting cabinet'/);
 });
