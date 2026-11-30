@@ -4092,3 +4092,7 @@ testCase('Perron step bullnoses', () => {
 testCase('Garden railing end balls', () => {
   assert.match(palace, /'Garden railing end ball'/);
 });
+
+testCase('Central corps roof parapet', () => {
+  assert.match(palace, /'Central corps roof parapet'/);
+});

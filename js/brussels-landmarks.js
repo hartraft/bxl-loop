@@ -8106,6 +8106,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       mesh(g, new THREE.SphereGeometry(0.22, 10, 8), gilded, side * 34, 1.62, 14, 'Garden railing end ball');
     }
+
+    // A parapet edges the roof terrasson of the central corps.
+    box(g, 24.4, 0.4, 0.3, 0, 24.0, 9.9, ashlar, 'Central corps roof parapet');
+    box(g, 24.4, 0.4, 0.3, 0, 24.0, 2.1, ashlar, 'Central corps roof parapet');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
