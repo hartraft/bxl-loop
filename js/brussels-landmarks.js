@@ -7781,6 +7781,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let bx = -4; bx <= 4; bx += 0.8) {
       box(g, 0.12, 0.12, 0.7, bx, 11.45, centralFace + 0.72, ashlar, 'Central balcony baluster base');
     }
+
+    // Sills project under the four oculi of the dome drum.
+    for (const f of [[0, 7.9], [0, -9.9], [8.9, -1], [-9.9, -1]]) {
+      box(g, 1.5, 0.15, 0.2, f[0], 25.2, f[1], ashlar, 'Dome drum oculus sill');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

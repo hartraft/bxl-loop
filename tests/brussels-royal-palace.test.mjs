@@ -3572,3 +3572,7 @@ testCase('Portico arch springers', () => {
 testCase('Central balcony baluster bases', () => {
   assert.match(palace, /'Central balcony baluster base'/);
 });
+
+testCase('Dome drum oculus sills', () => {
+  assert.match(palace, /'Dome drum oculus sill'/);
+});
