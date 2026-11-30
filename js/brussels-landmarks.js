@@ -10991,6 +10991,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.6, 0.18, 0.35, 168 - 13 + i * 6.5, 13.5, 50.1, materials.warmStone, 'BELvue north window hood');
     }
+
+    // Small pediments crown the BELvue roof dormers.
+    for (const dx of [-6, 0, 6]) {
+      const bp = new THREE.Shape();
+      bp.moveTo(-0.8, 0); bp.lineTo(0.8, 0); bp.lineTo(0, 0.5); bp.closePath();
+      mesh(g, new THREE.ShapeGeometry(bp), materials.warmStone, 168 + dx, 25.2, 26.5, 'BELvue dormer pediment');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

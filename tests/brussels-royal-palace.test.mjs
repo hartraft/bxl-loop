@@ -4120,3 +4120,7 @@ testCase('Academy Rue Ducale wall piers', () => {
 testCase('BELvue north window hoods', () => {
   assert.match(palace, /'BELvue north window hood'/);
 });
+
+testCase('BELvue dormer pediments', () => {
+  assert.match(palace, /'BELvue dormer pediment'/);
+});
