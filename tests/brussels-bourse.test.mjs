@@ -967,4 +967,15 @@ testCase('rounds 501-550: frieze medallions between the garlands (medaillons)', 
   assert.ok(source.includes("Bourse peristyle base torus rings (tores)"), 'missing mesh name: Bourse peristyle base torus rings (tores)');
 });
 
+testCase('rounds 551-600: peristyle column mouldings: 12 details on each of the 8 Corinthian columns (coupled pairs)', () => {
+  for (let r = 551; r <= 600; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse peristyle base torus rings (tores)"), 'missing mesh name: Bourse peristyle base torus rings (tores)');
+  assert.ok(source.includes("Bourse peristyle echinus mouldings (echines)"), 'missing mesh name: Bourse peristyle echinus mouldings (echines)');
+  assert.ok(source.includes("Bourse peristyle lower fluting rings (cannelures basses)"), 'missing mesh name: Bourse peristyle lower fluting rings (cannelures basses)');
+  assert.ok(source.includes("Bourse peristyle entasis swell rings (entasis)"), 'missing mesh name: Bourse peristyle entasis swell rings (entasis)');
+  assert.ok(source.includes("Bourse peristyle upper fluting rings (cannelures hautes)"), 'missing mesh name: Bourse peristyle upper fluting rings (cannelures hautes)');
+  assert.ok(source.includes("Bourse peristyle necking rings (annelets)"), 'missing mesh name: Bourse peristyle necking rings (annelets)');
+  assert.ok(source.includes("Bourse peristyle acanthus collars (collarettes d acanthe)"), 'missing mesh name: Bourse peristyle acanthus collars (collarettes d acanthe)');
+});
+
 // __MORE_BOURSE_TESTS__

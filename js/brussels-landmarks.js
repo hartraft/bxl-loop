@@ -11880,6 +11880,187 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 551-600: peristyle column mouldings: 12 details on each of the 8 Corinthian columns (coupled pairs)
+    // A001/31241 (peristyle sous fronton soutenu par deux paires de colonnes corinthiennes couplees); reflexcity.net (huit colonnes corinthiennes)
+    {
+      const arr6_551 = [
+        // Round 551: peristyle column 3/8 (x=-7.71): base torus (A001/31241)
+        [-7.71, 6.35, 36, 1.571, 0, 0],
+        // Round 552: peristyle column 4/8 (x=-2.57): base torus (A001/31241)
+        [-2.57, 6.35, 36, 1.571, 0, 0],
+        // Round 553: peristyle column 5/8 (x=2.57): base torus (A001/31241)
+        [2.57, 6.35, 36, 1.571, 0, 0],
+        // Round 554: peristyle column 6/8 (x=7.71): base torus (A001/31241)
+        [7.71, 6.35, 36, 1.571, 0, 0],
+        // Round 555: peristyle column 7/8 (x=12.86): base torus (A001/31241)
+        [12.86, 6.35, 36, 1.571, 0, 0],
+        // Round 556: peristyle column 8/8 (x=18): base torus (A001/31241)
+        [18, 6.35, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.82, 0.09, 8, 18), materials.warmStone, arr6_551.length);
+        const dummy = new THREE.Object3D();
+        arr6_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr6_551.length;
+        im.name = 'Bourse peristyle base torus rings (tores)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr7_551 = [
+        // Round 557: peristyle column 1/8 (x=-18): echinus (A001/31241)
+        [-18, 6.85, 36],
+        // Round 558: peristyle column 2/8 (x=-12.86): echinus (A001/31241)
+        [-12.86, 6.85, 36],
+        // Round 559: peristyle column 3/8 (x=-7.71): echinus (A001/31241)
+        [-7.71, 6.85, 36],
+        // Round 560: peristyle column 4/8 (x=-2.57): echinus (A001/31241)
+        [-2.57, 6.85, 36],
+        // Round 561: peristyle column 5/8 (x=2.57): echinus (A001/31241)
+        [2.57, 6.85, 36],
+        // Round 562: peristyle column 6/8 (x=7.71): echinus (A001/31241)
+        [7.71, 6.85, 36],
+        // Round 563: peristyle column 7/8 (x=12.86): echinus (A001/31241)
+        [12.86, 6.85, 36],
+        // Round 564: peristyle column 8/8 (x=18): echinus (A001/31241)
+        [18, 6.85, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6, 0.95, 0.4, 12), materials.paleStone, arr7_551.length);
+        const dummy = new THREE.Object3D();
+        arr7_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr7_551.length;
+        im.name = 'Bourse peristyle echinus mouldings (echines)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr8_551 = [
+        // Round 565: peristyle column 1/8 (x=-18): lower fluting ring (A001/31241)
+        [-18, 9.5, 36, 1.571, 0, 0],
+        // Round 566: peristyle column 2/8 (x=-12.86): lower fluting ring (A001/31241)
+        [-12.86, 9.5, 36, 1.571, 0, 0],
+        // Round 567: peristyle column 3/8 (x=-7.71): lower fluting ring (A001/31241)
+        [-7.71, 9.5, 36, 1.571, 0, 0],
+        // Round 568: peristyle column 4/8 (x=-2.57): lower fluting ring (A001/31241)
+        [-2.57, 9.5, 36, 1.571, 0, 0],
+        // Round 569: peristyle column 5/8 (x=2.57): lower fluting ring (A001/31241)
+        [2.57, 9.5, 36, 1.571, 0, 0],
+        // Round 570: peristyle column 6/8 (x=7.71): lower fluting ring (A001/31241)
+        [7.71, 9.5, 36, 1.571, 0, 0],
+        // Round 571: peristyle column 7/8 (x=12.86): lower fluting ring (A001/31241)
+        [12.86, 9.5, 36, 1.571, 0, 0],
+        // Round 572: peristyle column 8/8 (x=18): lower fluting ring (A001/31241)
+        [18, 9.5, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.8, 0.05, 6, 20), materials.warmStone, arr8_551.length);
+        const dummy = new THREE.Object3D();
+        arr8_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr8_551.length;
+        im.name = 'Bourse peristyle lower fluting rings (cannelures basses)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr9_551 = [
+        // Round 573: peristyle column 1/8 (x=-18): entasis swell ring (A001/31241)
+        [-18, 12.9, 36, 1.571, 0, 0],
+        // Round 574: peristyle column 2/8 (x=-12.86): entasis swell ring (A001/31241)
+        [-12.86, 12.9, 36, 1.571, 0, 0],
+        // Round 575: peristyle column 3/8 (x=-7.71): entasis swell ring (A001/31241)
+        [-7.71, 12.9, 36, 1.571, 0, 0],
+        // Round 576: peristyle column 4/8 (x=-2.57): entasis swell ring (A001/31241)
+        [-2.57, 12.9, 36, 1.571, 0, 0],
+        // Round 577: peristyle column 5/8 (x=2.57): entasis swell ring (A001/31241)
+        [2.57, 12.9, 36, 1.571, 0, 0],
+        // Round 578: peristyle column 6/8 (x=7.71): entasis swell ring (A001/31241)
+        [7.71, 12.9, 36, 1.571, 0, 0],
+        // Round 579: peristyle column 7/8 (x=12.86): entasis swell ring (A001/31241)
+        [12.86, 12.9, 36, 1.571, 0, 0],
+        // Round 580: peristyle column 8/8 (x=18): entasis swell ring (A001/31241)
+        [18, 12.9, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.85, 0.05, 6, 20), materials.warmStone, arr9_551.length);
+        const dummy = new THREE.Object3D();
+        arr9_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr9_551.length;
+        im.name = 'Bourse peristyle entasis swell rings (entasis)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr10_551 = [
+        // Round 581: peristyle column 1/8 (x=-18): upper fluting ring (A001/31241)
+        [-18, 16.2, 36, 1.571, 0, 0],
+        // Round 582: peristyle column 2/8 (x=-12.86): upper fluting ring (A001/31241)
+        [-12.86, 16.2, 36, 1.571, 0, 0],
+        // Round 583: peristyle column 3/8 (x=-7.71): upper fluting ring (A001/31241)
+        [-7.71, 16.2, 36, 1.571, 0, 0],
+        // Round 584: peristyle column 4/8 (x=-2.57): upper fluting ring (A001/31241)
+        [-2.57, 16.2, 36, 1.571, 0, 0],
+        // Round 585: peristyle column 5/8 (x=2.57): upper fluting ring (A001/31241)
+        [2.57, 16.2, 36, 1.571, 0, 0],
+        // Round 586: peristyle column 6/8 (x=7.71): upper fluting ring (A001/31241)
+        [7.71, 16.2, 36, 1.571, 0, 0],
+        // Round 587: peristyle column 7/8 (x=12.86): upper fluting ring (A001/31241)
+        [12.86, 16.2, 36, 1.571, 0, 0],
+        // Round 588: peristyle column 8/8 (x=18): upper fluting ring (A001/31241)
+        [18, 16.2, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.79, 0.05, 6, 20), materials.warmStone, arr10_551.length);
+        const dummy = new THREE.Object3D();
+        arr10_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr10_551.length;
+        im.name = 'Bourse peristyle upper fluting rings (cannelures hautes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr11_551 = [
+        // Round 589: peristyle column 1/8 (x=-18): necking ring (A001/31241)
+        [-18, 19.25, 36, 1.571, 0, 0],
+        // Round 590: peristyle column 2/8 (x=-12.86): necking ring (A001/31241)
+        [-12.86, 19.25, 36, 1.571, 0, 0],
+        // Round 591: peristyle column 3/8 (x=-7.71): necking ring (A001/31241)
+        [-7.71, 19.25, 36, 1.571, 0, 0],
+        // Round 592: peristyle column 4/8 (x=-2.57): necking ring (A001/31241)
+        [-2.57, 19.25, 36, 1.571, 0, 0],
+        // Round 593: peristyle column 5/8 (x=2.57): necking ring (A001/31241)
+        [2.57, 19.25, 36, 1.571, 0, 0],
+        // Round 594: peristyle column 6/8 (x=7.71): necking ring (A001/31241)
+        [7.71, 19.25, 36, 1.571, 0, 0],
+        // Round 595: peristyle column 7/8 (x=12.86): necking ring (A001/31241)
+        [12.86, 19.25, 36, 1.571, 0, 0],
+        // Round 596: peristyle column 8/8 (x=18): necking ring (A001/31241)
+        [18, 19.25, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.72, 0.06, 6, 16), materials.warmStone, arr11_551.length);
+        const dummy = new THREE.Object3D();
+        arr11_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr11_551.length;
+        im.name = 'Bourse peristyle necking rings (annelets)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr12_551 = [
+        // Round 597: peristyle column 1/8 (x=-18): acanthus collar (A001/31241)
+        [-18, 19.6, 36],
+        // Round 598: peristyle column 2/8 (x=-12.86): acanthus collar (A001/31241)
+        [-12.86, 19.6, 36],
+        // Round 599: peristyle column 3/8 (x=-7.71): acanthus collar (A001/31241)
+        [-7.71, 19.6, 36],
+        // Round 600: peristyle column 4/8 (x=-2.57): acanthus collar (A001/31241)
+        [-2.57, 19.6, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.92, 0.78, 0.4, 12), materials.paleStone, arr12_551.length);
+        const dummy = new THREE.Object3D();
+        arr12_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_551.length;
+        im.name = 'Bourse peristyle acanthus collars (collarettes d acanthe)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
