@@ -3101,3 +3101,7 @@ testCase('top rails cap the east and west park railings', () => {
 testCase('a cap finishes the rear range cornice', () => {
   assert.match(palace, /'Rear range cornice cap'/);
 });
+
+testCase('a ridge strip crowns the rear range slate roof', () => {
+  assert.match(palace, /'Rear range roof ridge'/);
+});
