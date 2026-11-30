@@ -4453,3 +4453,7 @@ testCase('Rue Royale facade cornice caps', () => {
 testCase('Place Royale arcade inner rings', () => {
   assert.match(palace, /'Place Royale arcade inner ring'/);
 });
+
+testCase('Place Royale colonnade drip edges', () => {
+  assert.match(palace, /'Place Royale colonnade drip edge'/);
+});

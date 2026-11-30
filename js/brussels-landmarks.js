@@ -11408,6 +11408,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       mesh(g, new THREE.TorusGeometry(1.7, 0.09, 8, 20, Math.PI), materials.warmStone, -24 + i * 6, 2.25, 496.15, 'Place Royale arcade inner ring');
     }
+
+    // Drip edges shed water from the Place Royale colonnade roofs.
+    for (const side of [-1, 1]) {
+      box(g, 7.4, 0.1, 0.3, side * 36, 9.0, 530.5, materials.roof, 'Place Royale colonnade drip edge');
+      box(g, 7.4, 0.1, 0.3, side * 36, 9.0, 469.5, materials.roof, 'Place Royale colonnade drip edge');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
