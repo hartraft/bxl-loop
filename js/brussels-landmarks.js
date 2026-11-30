@@ -9930,6 +9930,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 2.6, 0.2, 0.3, -27 + i * 6.75, 4.1, 496.0, materials.warmStone, 'Place Royale window sill band');
     }
+
+    // The four legs of the Godfrey of Bouillon horse reach the pedestal top.
+    for (const lx of [-1.6, 1.6]) {
+      for (const lz of [-0.7, 0.7]) {
+        box(g, 0.3, 2.9, 0.3, lx, 3.55, 500 + lz, materials.bronze, 'Godfrey horse leg');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
