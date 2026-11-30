@@ -8024,6 +8024,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A service door pierces the rear face of the palace rear range.
     box(g, 2.8, 5.2, 0.25, 0, 2.6, -60.1, shadow, 'Rear range rear door');
+
+    // Stone piers flank the side gates of the Cour d'honneur at the rear wings.
+    for (const side of [-1, 1]) {
+      for (const qs of [-1, 1]) {
+        box(g, 0.8, 3.4, 0.8, side * 39 + qs * 3, 1.7, -48, ashlar, 'Cour d’honneur side gate pier');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

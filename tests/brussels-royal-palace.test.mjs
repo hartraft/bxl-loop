@@ -3980,3 +3980,7 @@ testCase('Dome base cornice water table', () => {
 testCase('Rear range rear door', () => {
   assert.match(palace, /'Rear range rear door'/);
 });
+
+testCase('Cour d’honneur side gate piers', () => {
+  assert.match(palace, /'Cour d’honneur side gate pier'/);
+});
