@@ -10267,6 +10267,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A gate leaf opens in the Academy Palace garden grille on the palace axis.
     box(g, 4, 2.6, 0.12, -168, 1.3, 66, materials.dark, 'Academy garden grille gate');
+
+    // Tree rows line the Boulevard du Régent south-east of the Place du Trône.
+    for (let tx = -250; tx <= -120; tx += 13) {
+      for (const tz of [-134.5, -115.5]) {
+        cylinder(g, 0.18, 0.24, 3.2, tx, 1.6, tz, materials.dark, 8).name = 'Boulevard du Régent tree trunk';
+        mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, tx, 4.6, tz, 'Boulevard du Régent tree crown');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

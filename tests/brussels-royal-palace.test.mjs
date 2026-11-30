@@ -3543,3 +3543,8 @@ testCase('the Place Royale facade has a main door with lintel', () => {
 testCase('a gate opens in the Academy garden grille', () => {
   assert.match(palace, /'Academy garden grille gate'/);
 });
+
+testCase('tree rows line the Boulevard du Régent', () => {
+  assert.match(palace, /'Boulevard du Régent tree trunk'/);
+  assert.match(palace, /'Boulevard du Régent tree crown'/);
+});
