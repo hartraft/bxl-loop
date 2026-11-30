@@ -3105,3 +3105,12 @@ testCase('a cap finishes the rear range cornice', () => {
 testCase('a ridge strip crowns the rear range slate roof', () => {
   assert.match(palace, /'Rear range roof ridge'/);
 });
+
+testCase('kerbs border the carriage gates of the Cour d’honneur', () => {
+  assert.match(palace, /'Cour d’honneur north kerb'/);
+  assert.match(palace, /'Cour d’honneur south kerb'/);
+});
+
+testCase('a medallion marks the centre of the Cour d’honneur', () => {
+  assert.match(palace, /'Cour d’honneur medallion'/);
+});

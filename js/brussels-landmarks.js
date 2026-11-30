@@ -7483,6 +7483,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A ridge strip crowns the slate roof of the palace rear range.
     box(g, 103.6, 0.25, 0.5, 0, 20.0, -54, roof, 'Rear range roof ridge');
+
+    // Kerbs border the north and south carriage gates of the Cour d'honneur.
+    box(g, 78.4, 0.14, 0.3, 0, 0.08, -18.8, ashlar, 'Cour d’honneur north kerb');
+    box(g, 78.4, 0.14, 0.3, 0, 0.08, -55.2, ashlar, 'Cour d’honneur south kerb');
+
+    // A circular medallion marks the centre of the Cour d'honneur gravel court.
+    cylinder(g, 3, 3, 0.1, 0, 0.1, -37, moulding, 20).name = 'Cour d’honneur medallion';
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
