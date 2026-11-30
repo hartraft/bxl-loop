@@ -912,3 +912,9 @@ test('FPS round 150: snapshot view stays within draw budget (<= 2000 draws, <= 3
   assert.ok(f.draws <= 2000, `round 150: too many view draws ${f.draws}`);
   assert.ok(f.casters <= 300, `round 150: too many shadow casters ${f.casters}`);
 });
+
+
+test('FPS round 151: palace view azimuth 54.4 deg, dist 280 m, height 56 m, night 1 renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 54.4, distance: 280, height: 56, night: 1 });
+  assert.ok(f.fps >= FPS_TARGET, `round 151: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws}, casters=${f.casters})`);
+});
