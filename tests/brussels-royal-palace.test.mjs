@@ -2811,3 +2811,7 @@ testCase('bollards mark the corners of the Place Royale square', () => {
 testCase('a mullion divides the south avant-corps door fanlight', () => {
   assert.match(palace, /'South fanlight mullion'/);
 });
+
+testCase('cap stones finish the Place Royale square bollards', () => {
+  assert.match(palace, /'Place Royale bollard cap'/);
+});

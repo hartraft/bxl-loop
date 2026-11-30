@@ -9223,6 +9223,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 1.0, 0.5, cx, 0.5, cz, materials.paleStone, 'Place Royale square bollard');
       }
     }
+
+    // Cap stones finish the Place Royale square bollards.
+    for (const cx of [-29, 29]) {
+      for (const cz of [471.5, 494.5]) {
+        box(g, 0.6, 0.08, 0.6, cx, 1.04, cz, materials.paleStone, 'Place Royale bollard cap');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
