@@ -1649,3 +1649,9 @@ test('rounds 1301-1320: square batch K \u2014 cobble alternate pins, kerb bottom
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1321-1340: guild-house set M \u2014 lintel beads, pier base mid rings, shopfront mid panel lines, door bottom hinge pins, cornice top side beads, quoin base top pins, oculus side pins, roof front corner beads, valance top beads, shutter foot pins, fanlight outer spokes, string-course base beads, attic shutter top pins, plinth top inner beads, downpipe top strap beads, chimney pot flank pins, pane top glints, keystone foot beads, hood mid bead, fascia end beads', () => {
+  for (const s of ['window lintel gold beads', 'arcade pier base mid gold rings', 'shopfront mid panel gold lines', 'door bottom hinge gold pins', 'cornice top side gold beads', 'quoin base top gold pins', 'gable oculus side gold pins', 'roof front corner gold beads', 'awning valance top gold beads', 'shutter foot gold pins', 'fanlight outer spoke gold lines', 'string course base gold beads', 'attic shutter top gold pins', 'plinth top inner gold beads', 'downpipe top strap gold beads', 'chimney pot flank gold pins', 'window pane top gold glints', 'arcade keystone foot gold beads', 'door hood mid gold bead', 'cornice fascia end gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
