@@ -203,7 +203,12 @@ const cinquantenaireSurroundings = [
   { name: 'Merode metro accesses 1+4 kiosks (west, facing Porte de Tervueren)', x: -7, z: 306, hx: 6, hz: 2.5, maxY: 3.5 },
   { name: 'Merode metro accesses 2+8 kiosks (north side, rue des Tongres)', x: 24, z: 316, hx: 7, hz: 2.5, maxY: 3.5 },
   { name: 'Merode metro access 3 kiosk (avenue des Celtes corner)', x: -30, z: 326, hx: 2.5, hz: 2.5, maxY: 3.5 },
-  { name: 'Merode metro access 7 kiosk (square Princesse Jean de Merode)', x: -48, z: 332, hx: 2.5, hz: 2.5, maxY: 3.5 }
+  { name: 'Merode metro access 7 kiosk (square Princesse Jean de Merode)', x: -48, z: 332, hx: 2.5, hz: 2.5, maxY: 3.5 },
+  // Rounds 161-168: aviation memorial, Thys monument, park pavilions.
+  { name: 'Memorial de l Aviation militaire (Rahir 2000)', x: 90, z: 82, hx: 12, hz: 4, maxY: 5.5 },
+  { name: 'Monument General Thys (1926)', x: 220, z: -100, hx: 2.5, hz: 2.5, maxY: 8 },
+  { name: 'Pavillon africain', x: 260, z: -40, hx: 3.5, hz: 3.5, maxY: 8 },
+  { name: 'Pavillon de gardien', x: 280, z: -20, hx: 3.5, hz: 3.5, maxY: 8 }
 ];
 
 // The Schuman roundabout and the EU buildings west of the park — its own landmark so its

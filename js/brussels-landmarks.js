@@ -16774,6 +16774,63 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 20, 10, 8, 380, 5, -240, stone, 'IRPA 1962 entrance portico (avenue de la Renaissance side)');
     for (const dx of [-8, -3, 3, 8]) cylinder(g, 0.5, 0.6, 10, 380 + dx, 5, -236.2, stone, 10).name = 'IRPA portico column';
     for (let i = 0; i < 5; i++) box(g, 3, 6, 0.3, 380 - 8 + i * 4, 5, -235.8, materials.glass, `IRPA portico window ${i + 1}/5`);
+    // Round 169: plaque recalling Bordiau's original single arch of the 1880 National Exhibition
+    // - only the column bases were built in stone, the rest in wooden panels, dismantled in 1900
+    // (en Wikipedia, Cinquantenaire; monument.heritage.brussels 10005026).
+    box(g, 2, 1.2, 2, -30, 0.6, -100, stone, 'Plaque plinth - arc provisoire de 1880');
+    box(g, 5, 1.1, 0.15, -30, 2.2, -98.9, materials.dark, 'Plaque - arc provisoire de Bordiau 1880 (panneaux de bois et ciment, demonte en 1900)');
+    // Round 170: plaque recalling the 1897 facsimile of the arch and the monumental canvas of the
+    // quadriga by Devis and Lynen shown at the Brussels International Exposition of 1897.
+    box(g, 2, 1.2, 2, 30, 0.6, -100, stone, 'Plaque plinth - facsimile 1897');
+    box(g, 5, 1.1, 0.15, 30, 2.2, -98.9, materials.dark, 'Plaque - facsimile de l arc et toile du quadrige (Devis et Lynen, Exposition de Bruxelles 1897)');
+    // Round 171: heritage plaque on the western entrance pedestal - the Cinquantenaire site was
+    // classified by Royal Decree of 18 November 1976, the arcade protected on 29 June 1984, the
+    // museum buildings by extension of 22 April 2004, the IRPA on 29 November 2007.
+    box(g, 2.2, 1.1, 0.12, 15, 5.15, -277.35, materials.gold, 'Plaque patrimoine - site classe le 18.11.1976, arcade protegee le 29.06.1984, extension 22.04.2004, IRPA 29.11.2007');
+    // Round 172: the city-side facade of the south wing, built 1905-1906 by Leopold Piron,
+    // inspired by the temporary materials screen of the 1888 Concours (monument.heritage.brussels).
+    box(g, 0.6, 30, 60, -174.3, 15, 196, stone, 'South wing city facade (Leopold Piron, 1905-1906)');
+    // Round 173: the rotunda and facade along the avenue des Nerviens, designed by Bordiau in 1904
+    // and built from 1905 (monument.heritage.brussels 10005026).
+    cylinder(g, 12, 13, 16, -280, 8, 230, stone, 16).name = 'Rotonda along the avenue des Nerviens (Bordiau 1904, built from 1905)';
+    mesh(g, new THREE.SphereGeometry(12, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), roof, -280, 16, 230, 'Nerviens rotunda dome');
+    // Round 174: the west-wing cloister of the Royal Museums of Art and History, built by Leopold
+    // Piron from 1908 - a colonnade with entablature on the park side of the north hall.
+    for (let i = 0; i < 8; i++) cylinder(g, 0.7, 0.85, 10, 100, 5, 20 + i * 10, stone, 12).name = 'MRAH west cloister column (Piron, from 1908)';
+    box(g, 2, 1.2, 90, 100, 10.6, 65, cutStone, 'MRAH west cloister entablature (Piron, from 1908)');
+    // Round 175: the Autoworld sign on Girault's 1908 portico of the south hall (Palais Mondial) -
+    // the automobile museum has been there since 29 September 1986.
+    box(g, 12, 1.8, 0.3, -82, 19, 66.2, materials.gold, 'Autoworld - musee de l automobile (depuis le 29 septembre 1986)');
+    // Round 176: the Royal Museum of the Armed Forces sign on the north hall park facade (sole
+    // tenant since 22 July 1923, inaugurated by Albert I) + two Belgian tricolour flag poles.
+    box(g, 12, 1.8, 0.3, 140, 22, 100.8, materials.gold, 'Musee royal de l Armee et d Histoire militaire (depuis le 22 juillet 1923)');
+    for (const fx of [120, 160]) {
+      cylinder(g, 0.07, 0.09, 9, fx, 4.5, 100, materials.dark, 6).name = 'MRAH entrance flag pole';
+      for (let s = 0; s < 3; s++) box(g, 0.02, 1.1, 1.6, fx + 0.85, 8.2, 100 - 0.8 + s * 0.53, [flagBlack, flagYellow, flagRed][s], 'MRAH entrance Belgian tricolour stripe');
+    }
+    // Round 193: heavy springing stones (voussoir end blocks) at the foot of each of the three
+    // arch rings on both faces.
+    for (const cx of [-18.667, 0, 18.667]) {
+      for (const dx of [-6.2, 6.2]) {
+        for (const face of [-1, 1]) box(arch, 2.4, 2.4, 9.6, cx + dx, 1.2, face * 4.8, stone, 'Arch ring springing stone (voussoir end block)');
+      }
+    }
+    // Round 194: an intermediate cornice band at the springing level of the three arches, both faces.
+    box(arch, 61, 0.8, 10, 0, 18.4, 0, cutStone, 'Arcade intermediate cornice at the arch springing level');
+    // Round 195: an inner architrave tube binds the two hemicycle colonnade rows at mid radius.
+    {
+      const pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 64);
+        pts.push(new THREE.Vector3(Math.cos(a) * 143, 12.6, 6 + Math.sin(a) * 143 * 0.55));
+      }
+      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.7, 8, false), cutStone, 0, 0, 0, 'Hemicycle inner architrave (between the two colonnade rows)');
+    }
+    // Round 196: arched openings pierce the masonry between the north hall's eight cast-iron
+    // buttresses.
+    for (let i = 0; i < 7; i++) box(g, 6, 10, 0.5, 104, 8, 196 - 80 + i * 23 + 11.5, shadow, 'North hall buttress arcade opening');
+    // Round 197: glazed skylights on the two 1910 link buildings between halls and colonnade.
+    for (const lx of [118, -118]) box(g, 20, 2, 30, lx, 14.9, 86, materials.glass, '1910 link building glazed skylight');
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
@@ -17460,6 +17517,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 159: a golden crescent crowns the mosque's central dome.
     mesh(g, new THREE.TorusGeometry(1.1, 0.16, 6, 20), materials.gold, 272, 20.9, -339, 'Great Mosque dome crescent finial').rotation.x = Math.PI / 2;
+    // Round 161: memorial plaque for the two Quenast porphyry columns - a gift of the Zaman
+    // company for the 1880 exhibition, topped by bronze allegories of Commerce and Industry,
+    // still standing on the city axis in 1921, demolished in 1974 by the tunnel works
+    // (cehibrux.be; monument.heritage.brussels 10005026).
+    box(g, 7, 1.3, 0.2, 0, 1.6, -170.8, materials.dark, 'Plaque - colonnes de Quenast (porphyre, don Zaman 1880, allegories du Commerce et de l Industrie, demolies en 1974 lors des travaux du tunnel)');
+    // Round 162: the Memorial of Military Aviation (Claude Rahir, inaugurated October 2000): a
+    // large arc-shaped plaque bearing the names of pilots, crew and passengers killed on duty
+    // (225 in the RAF 1940-1945, 350+ more during the Cold War), with a bronze aviator on a stele
+    // in front (cehibrux.be; gardens.brussels).
+    {
+      for (let i = 0; i < 5; i++) {
+        const seg = box(g, 5, 3.2, 0.4, 82 + i * 4.6, 2.1, 80 - Math.abs(i - 2) * 1.2, materials.paleStone, `Memorial de l'Aviation militaire - arc plaque segment ${i + 1}/5 (noms des aviateurs, Rahir 2000)`);
+        seg.rotation.y = (i - 2) * 0.18;
+      }
+      cylinder(g, 0.5, 0.7, 3.4, 90, 1.7, 84.5, materials.paleStone, 10).name = 'Aviation memorial stele';
+      mesh(g, new THREE.SphereGeometry(0.55, 10, 8), materials.bronze, 90, 4.2, 84.5, 'Bronze aviator (Claude Rahir, 2000)');
+      mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.bronze, 90, 5.1, 84.5, 'Aviator head (Rahir 2000)');
+    }
+    // Round 163: the Monument to General Albert Thys (inaugurated 1926, sculptor Frans
+    // Huygelen), pioneer of Belgian achievements in the Congo (gardens.brussels).
+    {
+      box(g, 4.5, 3, 4.5, 220, 1.5, -100, materials.euville, 'Monument General Thys pedestal (1926, Frans Huygelen)');
+      const horse = mesh(g, new THREE.SphereGeometry(1.1, 12, 10), materials.bronze, 220, 4.6, -100, 'General Thys equestrian horse');
+      horse.scale.set(1.7, 0.9, 0.75);
+      mesh(g, new THREE.SphereGeometry(0.5, 10, 8), materials.bronze, 220, 6.2, -100, 'General Thys rider (Frans Huygelen, 1926)');
+      mesh(g, new THREE.SphereGeometry(0.26, 10, 8), materials.bronze, 220, 7.0, -100, 'Rider head');
+    }
+    // Round 164: Le Faucheur (The Reaper, Constantin Meunier) on its pedestal - the reaper with
+    // his scythe.
+    {
+      mesh(g, new THREE.SphereGeometry(0.55, 10, 8), materials.bronze, -40, 3.6, -180, 'Le Faucheur - reaper body (Meunier)').scale.set(0.9, 1.3, 0.8);
+      mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.bronze, -40, 5.0, -180, 'Le Faucheur - head');
+      const scythe = box(g, 0.08, 2.6, 0.08, -39, 4.4, -180, materials.dark, 'Le Faucheur - scythe handle');
+      scythe.rotation.z = 0.5;
+      const blade = box(g, 1.6, 0.08, 0.08, -38.2, 5.5, -180, materials.dark, 'Le Faucheur - scythe blade');
+      blade.rotation.z = 0.5;
+    }
+    // Round 165: Les Batisseurs de villes (The Town Builders, Charles van der Stappen) - three
+    // builder figures on the pedestal.
+    for (const dx of [-1.1, 0, 1.1]) {
+      mesh(g, new THREE.SphereGeometry(0.42, 10, 8), materials.bronze, 40 + dx, 3.5, -150, 'Les Batisseurs de villes - builder figure (van der Stappen)').scale.set(0.9, 1.35, 0.8);
+      mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.bronze, 40 + dx, 4.85, -150, 'Builder head');
+    }
+    // Round 166: Le dogue d'Ulm (the Ulm dog) - the dog figure on its pedestal.
+    {
+      const dog = mesh(g, new THREE.SphereGeometry(0.6, 10, 8), materials.bronze, -60, 3.4, 40, 'Le dogue d Ulm - dog body');
+      dog.scale.set(1.5, 0.7, 0.7);
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.bronze, -58.9, 3.9, 40, 'Dogue d Ulm - head');
+      for (const dx of [-0.15, 0.15]) mesh(g, new THREE.ConeGeometry(0.1, 0.3, 6), materials.bronze, -58.9 + dx, 4.2, 40, 'Dogue d Ulm - ear');
+    }
+    // Round 167: the Pavillon africain and the Pavillon de gardien (keeper's pavilion) - two
+    // small park pavilions of unknown construction date (monument.heritage.brussels 10005026).
+    for (const [px, pz, name] of [[260, -40, 'Pavillon africain'], [280, -20, 'Pavillon de gardien']]) {
+      box(g, 6, 5, 6, px, 2.5, pz, materials.warmStone, `${name} (small park pavilion)`);
+      mesh(g, new THREE.ConeGeometry(4.6, 3, 4), materials.roof, px, 6.5, pz, `${name} hipped roof`);
+    }
+    // Round 168: six flag poles with Belgian tricolours along the esplanade edges for the
+    // events (military parades, concerts, festivals).
+    for (let i = 0; i < 6; i++) {
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.07, 0.09, 8, side * 58, 4, -40 - i * 20, materials.dark, 6).name = 'Esplanade event flag pole';
+      }
+      cylinder(g, 0.07, 0.09, 8, -58, 4, -40 - i * 20, materials.dark, 6).name = 'Esplanade event flag pole';
+      for (let s = 0; s < 3; s++) box(g, 0.02, 1.0, 1.5, -58 - 0.8, 7.2, -40 - i * 20 - 0.75 + s * 0.5, [materials.dark, materials.ochre, materials.canvas][s], `Esplanade event flag tricolour stripe ${s + 1}/3`);
+    }
+    // Round 177: enamel street signs around the rond-point Merode - avenue de Tervueren,
+    // avenue des Celtes, rue des Tongres (the traditional blue enamel Brussels signs).
+    for (const [x, z, name] of [[26, 318, 'avenue de Tervueren / Tervurenlaan'], [-30, 320, 'avenue des Celtes / Keltenlaan'], [24, 310, 'rue des Tongres / Tongresstraat']]) {
+      cylinder(g, 0.05, 0.07, 2.6, x, 1.3, z, materials.dark, 6).name = `Street sign pole (${name})`;
+      box(g, 2.4, 0.7, 0.08, x, 2.7, z, materials.enamelBlue, `Enamel street sign - ${name}`);
+    }
+    // Round 178: the rond-point Merode island carries a bench and a lamp.
+    box(g, 2, 0.4, 0.6, 6, 1.4, 320, materials.dark, 'Rond-point Merode island bench');
+    cylinder(g, 0.09, 0.12, 4, 13, 3.2, 322, materials.dark, 8).name = 'Rond-point Merode island lamp post';
+    mesh(g, new THREE.SphereGeometry(0.35, 10, 8), materials.plaster, 13, 5.3, 322, 'Rond-point Merode island lamp head');
+    // Round 185: plaque on the mosque entrance pavilion recalling the 99-year emphyteutic lease
+    // signed 13 June 1969 (building offered by Baudouin to King Faisal in 1967; mosque inaugurated
+    // 1978; convention terminated by Belgium in March 2018, management transferred to the Muslim
+    // Executive of Belgium in March 2019) (fr Wikipedia, Grande mosquee de Bruxelles; RTBF).
+    box(g, 6, 1.1, 0.15, 248, 4.6, -333.9, materials.dark, 'Plaque - bail emphyteotique de 99 ans (13 juin 1969, Arabie saoudite); mosquee inauguree 1978; convention resiliee mars 2018, gestion reprise par l Executif des musulmans de Belgique (mars 2019)');
+    // Round 186: string courses around the rotunda drum marking the three levels created inside by
+    // the 1975-77 works.
+    cylinder(g, 20.5, 20.5, 0.5, 272, 3.6, -339, materials.warmStone, 16).name = 'Rotunda string course level 1 (1975-77 works, three levels inside)';
+    cylinder(g, 20.5, 20.5, 0.5, 272, 7.2, -339, materials.warmStone, 16).name = 'Rotunda string course level 2 (1975-77 works)';
+    // Round 187: theme plaque beside the Horta pavilion bronze doors - "Les Passions humaines"
+    // (Jef Lambeaux, conceived 1886, carved 1891-1899).
+    box(g, 4, 0.9, 0.12, 294, 2.5, -293.45, materials.dark, 'Plaque - Les Passions humaines (Jef Lambeaux, 1886-1899)');
+    // Round 188: the torch held aloft by the Belgium figure of the Congo monument's top group.
+    cylinder(g, 0.07, 0.07, 1.5, 314.1, 12.6, -210, materials.gold, 6).name = 'Torch of the welcoming Belgium figure (Congo monument top group)';
+    // Round 189: plaque noting the chiselled-and-restored word "arabe" on the Congo monument's
+    // left end group (restored in 1992 at the request of the Cercle royal des anciens Officiers
+    // des Campagnes d'Afrique, later erased again).
+    box(g, 3.2, 0.7, 0.12, 318.5, 1.4, -192.2, materials.dark, 'Plaque - mot "arabe" martelé puis restauré en 1992 (officiers des Campagnes d Afrique)');
+    // Round 190: six benches along the central allee (east of the arcade).
+    for (let i = 0; i < 6; i++) {
+      for (const side of [-1, 1]) box(g, 2.2, 0.45, 0.6, side * 6, 0.5, 60 + i * 30, materials.warmStone, `Central allee bench ${i + 1}/6`);
+    }
+    // Round 191: paved diagonal paths from the arcade corners to the park corners (four strips).
+    for (const [cx, cz, ry] of [[-180, 60, 0.42], [180, 60, -0.42], [-180, -140, -0.42], [180, -140, 0.42]]) {
+      const strip = box(g, 2.6, 0.08, 150, cx, 0.12, cz, materials.pavingB, 'Diagonal park path arcade-to-corner');
+      strip.rotation.y = ry;
+    }
+    // Round 192: the great fountain's central jet nozzle and 24 coping stones on the basin rim.
+    cylinder(g, 0.4, 0.6, 1.0, 49, 1.4, 252, materials.dark, 10).name = 'Great fountain central jet nozzle';
+    for (let i = 0; i < 24; i++) {
+      const a = i * Math.PI / 12;
+      const cop = box(g, 2.0, 0.2, 1.0, 49 + Math.cos(a) * 26.2, 1.25, 252 + Math.sin(a) * 26.2, materials.pavingB, `Great fountain basin rim coping ${i + 1}/24`);
+      cop.rotation.y = -a;
+    }
+    // Round 200: welcome sign at the Merode east gate and the park rules board at the west
+    // entrance.
+    box(g, 3, 1.4, 0.15, 0, 2, 299, materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark (Merode east gate)');
+    box(g, 2.6, 1.2, 0.12, -15, 2.2, -277.3, materials.dark, 'Park rules board at the western entrance');
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
@@ -17657,6 +17827,68 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 149: the Charlemagne building entrance canopy on the rue de la Loi side.
     box(g, 26, 0.5, 9, 60, 6.5, -111, materials.paleStone, 'Charlemagne entrance canopy (170 rue de la Loi)');
     for (const dx of [-10, 10]) cylinder(g, 0.3, 0.3, 6.5, 60 + dx, 3.25, -111, materials.dark, 8).name = 'Charlemagne canopy column';
+    // Round 179: the Beaux-Arts building at 8-9 rond-point Schuman / 19 rue de la Loi, entered in
+    // the legal inventory on 19 August 2024 (fr Wikipedia, Rond-point Robert Schuman).
+    box(g, 30, 24, 20, -70, 12, -35, materials.warmStone, 'Beaux-Arts building 8-9 rond-point Schuman / 19 rue de la Loi (listed 19 Aug 2024)');
+    {
+      const winGeo = new THREE.BoxGeometry(3, 4, 0.2);
+      const wins = new THREE.InstancedMesh(winGeo, materials.glass, 12);
+      wins.name = 'Beaux-Arts building 8-9 rond-point Schuman windows (3x4)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 4; f++) {
+        for (let i = 0; i < 3; i++) {
+          dummy.position.set(-82 + i * 11, 4 + f * 5.5, -24.8);
+          dummy.updateMatrix();
+          wins.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      wins.count = n;
+      g.add(wins);
+    }
+    // Round 180: bollards and two lamps on the Schuman station forecourt slab.
+    for (let i = 0; i < 6; i++) cylinder(g, 0.15, 0.19, 1.0, -15 + i * 6, 0.5, 38, materials.dark, 8).name = 'Schuman forecourt bollard';
+    for (const lx of [-18, 18]) {
+      cylinder(g, 0.09, 0.12, 6, lx, 3, 29, materials.dark, 8).name = 'Schuman forecourt lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 6.2, 29, 'Schuman forecourt lamp head');
+    }
+    // Round 181: the avenue de la Joyeuse Entree side of the roundabout was redesigned as a
+    // two-way cycle zone with large flower beds (news.belgium.be, Schuman redevelopment).
+    for (let i = 0; i < 4; i++) box(g, 8, 0.4, 3, -44 + i * 11, 0.3, 60, materials.ochre, `Joyeuse Entree flower bed ${i + 1}/4 (Schuman works)`);
+    box(g, 1.6, 0.06, 70, -28, 0.18, 55, materials.green, 'Avenue de la Joyeuse Entree two-way cycle lane');
+    // Round 182: the Berlaymont main entrance canopy and two EU flags on the forecourt.
+    box(g, 16, 0.6, 10, 174, 8, 43, materials.paleStone, 'Berlaymont main entrance canopy (200 rue de la Loi)');
+    for (const dx of [-6, 6]) cylinder(g, 0.3, 0.3, 8, 174 + dx, 4, 43, materials.dark, 8).name = 'Berlaymont canopy column';
+    for (const fz of [31, 55]) {
+      cylinder(g, 0.06, 0.08, 8, 160, 4, fz, materials.dark, 6).name = 'Berlaymont forecourt EU flag pole';
+      box(g, 1.4, 0.9, 0.04, 160.75, 7.2, fz, materials.enamelBlue, 'EU flag on the Berlaymont forecourt');
+    }
+    // Round 183: the retained Art Deco facade of the Residence Palace (Michel Polak, 1922-1927,
+    // listed 22 April 2004) keeps its cornice band on the Europa building.
+    box(g, 152, 1.2, 28, -142, 33, 113, materials.warmStone, 'Europa Art Deco facade cornice band (Residence Palace, Polak 1922-1927, listed 2004)');
+    // Round 184: a low stone wall rings the Schuman bust on the roundabout island.
+    cylinder(g, 3, 3.2, 0.5, 0, 0.9, 0, materials.paleStone, 16).name = 'Schuman bust low wall ring';
+    // Round 198: the Lex building entrance canopy and sign (145 rue de la Loi).
+    box(g, 10, 0.5, 6, -210, 4, 124, materials.paleStone, 'Lex building entrance canopy (145 rue de la Loi)');
+    box(g, 4, 1, 0.2, -210, 6.2, 123.8, materials.enamelBlue, 'Sign - Lex building (145 rue de la Loi, Council of the EU)');
+    // Round 199: solar panels on the Europa building roof (the 2016 design includes solar panels
+    // and rainwater recycling) (consilium.europa.eu).
+    {
+      const panelGeo = new THREE.BoxGeometry(9, 0.15, 5);
+      const panels = new THREE.InstancedMesh(panelGeo, materials.enamelBlue, 12);
+      panels.name = 'Europa building roof solar panels (2016 eco design, with rainwater recycling)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          dummy.position.set(-170 + c * 10, 34.2, 100 + r * 7);
+          dummy.updateMatrix();
+          panels.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      panels.count = n;
+      g.add(panels);
+    }
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
