@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 600;
+const EXPECTED_ROUNDS = 625;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -827,4 +827,38 @@ testCase('rounds 588-600: kerb ramps, stop/yield/no-entry/one-way signs, bus lan
   assert.match(surroundings, /mh\.name = 'GdN street manholes \(trappes\)'/);
   assert.match(surroundings, /gu\.name = 'GdN kerb gullies \(avaloirs\)'/);
   assert.match(surroundings, /bo\.name = 'GdN forecourt bollards \(potelets\)'/);
+});
+
+testCase('rounds 601-612: forecourt joints/planters/trees/benches/tactile strip, Quartier Nord lamp posts + heads, Place du Nord bench', () => {
+  assert.match(surroundings, /pj\.name = 'GdN forecourt paving joints'/);
+  assert.match(surroundings, /jp\.name = 'GdN forecourt raised planters \(jardinieres\)'/);
+  assert.match(surroundings, /pt\.name = 'GdN forecourt planter tree trunks'/);
+  assert.match(surroundings, /pc\.name = 'GdN forecourt planter tree crowns'/);
+  assert.match(surroundings, /bn\.name = 'GdN forecourt benches'/);
+  assert.match(surroundings, /bb\.name = 'GdN forecourt bench backs'/);
+  assert.match(surroundings, /'GdN portal tactile paving strip \(bandes podotactiles\)'/);
+  assert.match(surroundings, /lp\.name = 'GdN rue du Progres lamp posts'/);
+  assert.match(surroundings, /lh\.name = 'GdN rue du Progres lamp heads'/);
+  assert.match(surroundings, /rue d'Aerschot lamp posts/);
+  assert.match(surroundings, /lp\.name = 'GdN bd Bolivar lamp posts'/);
+  assert.match(surroundings, /lp\.name = 'GdN bd Albert II lamp posts'/);
+  assert.match(surroundings, /'GdN Place du Nord bench seat'/);
+});
+
+testCase('rounds 613-625: cycle racks, cafe terrace (platform/tables/umbrella/chairs), newsstand, phone booth, Morris column, hoarding posters/seams, site sign, tower crane', () => {
+  assert.match(surroundings, /ar\.name = 'GdN Place du Nord cycle racks \(arceaux\)'/);
+  assert.match(surroundings, /'GdN rue du Progres cafe terrace platform'/);
+  assert.match(surroundings, /tt\.name = 'GdN cafe terrace tables'/);
+  assert.match(surroundings, /'GdN cafe terrace umbrella'/);
+  assert.match(surroundings, /ch\.name = 'GdN cafe terrace chairs'/);
+  assert.match(surroundings, /'GdN newsstand kiosk \(kiosque a journaux\) rue du Progres'/);
+  assert.match(surroundings, /'GdN newsstand kiosk roof'/);
+  assert.match(surroundings, /'GdN phone booth \(cabine telephonique\) forecourt'/);
+  assert.match(surroundings, /'GdN advertising column \(colonne Morris\) Place du Nord'/);
+  assert.match(surroundings, /af\.name = 'GdN hoarding poster panels \(affiches\)'/);
+  assert.match(surroundings, /hs\.name = 'GdN hoarding panel seams'/);
+  assert.match(surroundings, /'GdN NOR\.Bruxsels chantier site sign'/);
+  assert.match(surroundings, /'GdN CCN site tower crane mast'/);
+  assert.match(surroundings, /'GdN tower crane jib'/);
+  assert.match(surroundings, /'GdN tower crane hook block'/);
 });
