@@ -11732,6 +11732,154 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 501-550: frieze medallions between the garlands (medaillons)
+    // A001/31241 (medaillons entre les guirlandes d abondance)
+    {
+      const arr3_501 = [
+        // Round 501: frieze medallion 11/25 at x=-8 m
+        [-8, 21.9, 37.1, 1.571, 0, 0],
+        // Round 502: frieze medallion 12/25 at x=-4 m
+        [-4, 21.9, 37.1, 1.571, 0, 0],
+        // Round 503: frieze medallion 13/25 at x=0 m
+        [0, 21.9, 37.1, 1.571, 0, 0],
+        // Round 504: frieze medallion 14/25 at x=4 m
+        [4, 21.9, 37.1, 1.571, 0, 0],
+        // Round 505: frieze medallion 15/25 at x=8 m
+        [8, 21.9, 37.1, 1.571, 0, 0],
+        // Round 506: frieze medallion 16/25 at x=12 m
+        [12, 21.9, 37.1, 1.571, 0, 0],
+        // Round 507: frieze medallion 17/25 at x=16 m
+        [16, 21.9, 37.1, 1.571, 0, 0],
+        // Round 508: frieze medallion 18/25 at x=20 m
+        [20, 21.9, 37.1, 1.571, 0, 0],
+        // Round 509: frieze medallion 19/25 at x=24 m
+        [24, 21.9, 37.1, 1.571, 0, 0],
+        // Round 510: frieze medallion 20/25 at x=28 m
+        [28, 21.9, 37.1, 1.571, 0, 0],
+        // Round 511: frieze medallion 21/25 at x=32 m
+        [32, 21.9, 37.1, 1.571, 0, 0],
+        // Round 512: frieze medallion 22/25 at x=36 m
+        [36, 21.9, 37.1, 1.571, 0, 0],
+        // Round 513: frieze medallion 23/25 at x=40 m
+        [40, 21.9, 37.1, 1.571, 0, 0],
+        // Round 514: frieze medallion 24/25 at x=44 m
+        [44, 21.9, 37.1, 1.571, 0, 0],
+        // Round 515: frieze medallion 25/25 at x=48 m
+        [48, 21.9, 37.1, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 14), materials.warmStone, arr3_501.length);
+        const dummy = new THREE.Object3D();
+        arr3_501.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr3_501.length;
+        im.name = 'Bourse frieze medallions (medaillons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr4_501 = [
+        // Round 516: frieze palmette 1/25 at x=-46 m
+        [-46, 21.15, 37.1],
+        // Round 517: frieze palmette 2/25 at x=-42 m
+        [-42, 21.15, 37.1],
+        // Round 518: frieze palmette 3/25 at x=-38 m
+        [-38, 21.15, 37.1],
+        // Round 519: frieze palmette 4/25 at x=-34 m
+        [-34, 21.15, 37.1],
+        // Round 520: frieze palmette 5/25 at x=-30 m
+        [-30, 21.15, 37.1],
+        // Round 521: frieze palmette 6/25 at x=-26 m
+        [-26, 21.15, 37.1],
+        // Round 522: frieze palmette 7/25 at x=-22 m
+        [-22, 21.15, 37.1],
+        // Round 523: frieze palmette 8/25 at x=-18 m
+        [-18, 21.15, 37.1],
+        // Round 524: frieze palmette 9/25 at x=-14 m
+        [-14, 21.15, 37.1],
+        // Round 525: frieze palmette 10/25 at x=-10 m
+        [-10, 21.15, 37.1],
+        // Round 526: frieze palmette 11/25 at x=-6 m
+        [-6, 21.15, 37.1],
+        // Round 527: frieze palmette 12/25 at x=-2 m
+        [-2, 21.15, 37.1],
+        // Round 528: frieze palmette 13/25 at x=2 m
+        [2, 21.15, 37.1],
+        // Round 529: frieze palmette 14/25 at x=6 m
+        [6, 21.15, 37.1],
+        // Round 530: frieze palmette 15/25 at x=10 m
+        [10, 21.15, 37.1],
+        // Round 531: frieze palmette 16/25 at x=14 m
+        [14, 21.15, 37.1],
+        // Round 532: frieze palmette 17/25 at x=18 m
+        [18, 21.15, 37.1],
+        // Round 533: frieze palmette 18/25 at x=22 m
+        [22, 21.15, 37.1],
+        // Round 534: frieze palmette 19/25 at x=26 m
+        [26, 21.15, 37.1],
+        // Round 535: frieze palmette 20/25 at x=30 m
+        [30, 21.15, 37.1],
+        // Round 536: frieze palmette 21/25 at x=34 m
+        [34, 21.15, 37.1],
+        // Round 537: frieze palmette 22/25 at x=38 m
+        [38, 21.15, 37.1],
+        // Round 538: frieze palmette 23/25 at x=42 m
+        [42, 21.15, 37.1],
+        // Round 539: frieze palmette 24/25 at x=46 m
+        [46, 21.15, 37.1],
+        // Round 540: frieze palmette 25/25 at x=50 m
+        [50, 21.15, 37.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 0.55, 8), materials.warmStone, arr4_501.length);
+        const dummy = new THREE.Object3D();
+        arr4_501.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr4_501.length;
+        im.name = 'Bourse frieze palmettes (palmettes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr5_501 = [
+        // Round 541: peristyle column 1/8 (x=-18): plinth (A001/31241)
+        [-18, 5.55, 36],
+        // Round 542: peristyle column 2/8 (x=-12.86): plinth (A001/31241)
+        [-12.86, 5.55, 36],
+        // Round 543: peristyle column 3/8 (x=-7.71): plinth (A001/31241)
+        [-7.71, 5.55, 36],
+        // Round 544: peristyle column 4/8 (x=-2.57): plinth (A001/31241)
+        [-2.57, 5.55, 36],
+        // Round 545: peristyle column 5/8 (x=2.57): plinth (A001/31241)
+        [2.57, 5.55, 36],
+        // Round 546: peristyle column 6/8 (x=7.71): plinth (A001/31241)
+        [7.71, 5.55, 36],
+        // Round 547: peristyle column 7/8 (x=12.86): plinth (A001/31241)
+        [12.86, 5.55, 36],
+        // Round 548: peristyle column 8/8 (x=18): plinth (A001/31241)
+        [18, 5.55, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.28, 2.3), materials.paleStone, arr5_501.length);
+        const dummy = new THREE.Object3D();
+        arr5_501.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr5_501.length;
+        im.name = 'Bourse peristyle column plinths (plinthes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr6_501 = [
+        // Round 549: peristyle column 1/8 (x=-18): base torus (A001/31241)
+        [-18, 6.35, 36, 1.571, 0, 0],
+        // Round 550: peristyle column 2/8 (x=-12.86): base torus (A001/31241)
+        [-12.86, 6.35, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.82, 0.09, 8, 18), materials.warmStone, arr6_501.length);
+        const dummy = new THREE.Object3D();
+        arr6_501.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr6_501.length;
+        im.name = 'Bourse peristyle base torus rings (tores)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
