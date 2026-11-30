@@ -7821,6 +7821,137 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 2; i++) { kh16.position.set((i === 0 ? -1 : 1) * 0.3, height + 4.6, 0.4); kh16.updateMatrix(); os2.setMatrixAt(i, kh16.matrix); }
       os2.count = 2; os2.name = 'King’s House gable oculus sill gold beads'; root.add(os2);
     }
+    const kh17 = new THREE.Object3D();
+    // R1121: gilded beads crown every ground-arcade arch, as on the real Broodhuis arcade.
+    {
+      const at2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh17.position.set(-width / 2 + bayW * (i + 0.5), 6.55, 0.38); kh17.updateMatrix(); at2.setMatrixAt(i, kh17.matrix); }
+      at2.count = bays; at2.name = 'King’s House ground arcade top gold beads'; root.add(at2);
+    }
+    // R1122: gilded drops hang from every first-gallery window sill, as on the real gallery.
+    {
+      const gs5 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.045, 0.12, 6).rotateX(Math.PI), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh17.position.set(-width / 2 + bayW * (i + 0.5), 10.0, 0.4); kh17.updateMatrix(); gs5.setMatrixAt(i, kh17.matrix); }
+      gs5.count = bays; gs5.name = 'King’s House gallery sill gold drops'; root.add(gs5);
+    }
+    // R1123: gilded beads top every upper-storey window, as on the real upper facade.
+    {
+      const ut2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh17.position.set(-width / 2 + bayW * (i + 0.5), 19.55, 0.32); kh17.updateMatrix(); ut2.setMatrixAt(i, kh17.matrix); }
+      ut2.count = bays; ut2.name = 'King’s House upper window top gold beads'; root.add(ut2);
+    }
+    // R1124: gilded pins flank each niche shelf plate, as on the real facade niches.
+    {
+      const ns2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, (bays + 1) * 2);
+      let n = 0;
+      for (let i = 0; i <= bays; i++) { const x = -width / 2 + bayW * i; for (const side of [-1, 1]) { kh17.position.set(x + side * 0.3, 10.3, 0.36); kh17.updateMatrix(); ns2.setMatrixAt(n++, kh17.matrix); } }
+      ns2.count = n; ns2.name = 'King’s House niche shelf side gold pins'; root.add(ns2);
+    }
+    // R1125: gilded beads finish the upper cornice top corners, as on the real cornice.
+    {
+      const cc2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh17.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.5), height - 0.2, 0.42); kh17.updateMatrix(); cc2.setMatrixAt(i, kh17.matrix); }
+      cc2.count = 2; cc2.name = 'King’s House cornice top corner gold beads'; root.add(cc2);
+    }
+    // R1126: gilded balls top each roof dormer pediment, as on the real Jamaer dormers.
+    {
+      const dt5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { kh17.position.set(-width / 2 + 3 + i * 4.3, height + 3.3, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh17.updateMatrix(); dt5.setMatrixAt(i, kh17.matrix); }
+      dt5.count = 7; dt5.name = 'King’s House dormer top gold beads'; root.add(dt5);
+    }
+    // R1127: gilded pins mark the roof valleys, as on the real slate roof valleys.
+    {
+      const vp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh17.position.set((i === 0 ? -1 : 1) * (width / 2 - 2), height + 5.5, -depth / 2); kh17.updateMatrix(); vp.setMatrixAt(i, kh17.matrix); }
+      vp.count = 2; vp.name = 'King’s House roof valley gold pins'; root.add(vp);
+    }
+    // R1128: gilded beads flank each tower-shaft window on the sides, as on the real shaft.
+    {
+      const sb7 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 12);
+      let n = 0;
+      for (let i = 0; i < 6; i++) {
+        const y = [6.5, 15, 23.5, 32, 40.5, 48.5][i];
+        for (const side of [-1, 1]) { kh17.position.set(side * 1.5, y, towerZ + 1.55); kh17.updateMatrix(); sb7.setMatrixAt(n++, kh17.matrix); }
+      }
+      sb7.count = n; sb7.name = 'King’s House shaft side gold beads'; root.add(sb7);
+    }
+    // R1129: gilded beads ring the tower octagon mid-height, as on the real belfry.
+    {
+      const ob4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; kh17.position.set(Math.cos(a) * 1.55, 32, towerZ + Math.sin(a) * 1.55); kh17.updateMatrix(); ob4.setMatrixAt(i, kh17.matrix); }
+      ob4.count = 8; ob4.name = 'King’s House octagon mid gold beads'; root.add(ob4);
+    }
+    // R1130: a gilded ring crowns the tower dome apex, as on the real dome top.
+    {
+      const da = new THREE.InstancedMesh(new THREE.TorusGeometry(0.25, 0.03, 6, 14), materials.gold, 1);
+      kh17.position.set(0, 37.6, towerZ); kh17.updateMatrix(); da.setMatrixAt(0, kh17.matrix);
+      da.count = 1; da.name = 'King’s House dome apex gold ring'; root.add(da);
+    }
+    // R1131: gilded dots mark the clock numerals, as on the real clock face.
+    {
+      const nd = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 12);
+      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + Math.PI / 12; kh17.position.set(Math.cos(a) * 1.0, 29.0 + Math.sin(a) * 1.0, towerZ + 1.53); kh17.updateMatrix(); nd.setMatrixAt(i, kh17.matrix); }
+      nd.count = 12; nd.name = 'King’s House clock numeral gold dots'; root.add(nd);
+    }
+    // R1132: a gilded bead apexes the portal hood, as on the real pointed portal.
+    {
+      const ph = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 1);
+      kh17.position.set(0, 7.1, 0.55); kh17.updateMatrix(); ph.setMatrixAt(0, kh17.matrix);
+      ph.count = 1; ph.name = 'King’s House portal hood gold bead'; root.add(ph);
+    }
+    // R1133: gilded beads mid-way up the central gable sides, as on the real gable front.
+    {
+      const gm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh17.position.set((i === 0 ? -1 : 1) * (gw / 2 - 0.1), height + 4.5, 0.42); kh17.updateMatrix(); gm.setMatrixAt(i, kh17.matrix); }
+      gm.count = 2; gm.name = 'King’s House gable mid side gold beads'; root.add(gm);
+    }
+    // R1134: gilded balls end the parapet mid rail, as on the real parapet.
+    {
+      const re = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh17.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.5), height + 1.0, 0.55); kh17.updateMatrix(); re.setMatrixAt(i, kh17.matrix); }
+      re.count = 2; re.name = 'King’s House parapet rail end gold balls'; root.add(re);
+    }
+    // R1135: gilded pins bed the side-door threshold, as on the real side entrance.
+    {
+      const tp4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { kh17.position.set(width / 2 + 0.12, 0.14, -depth / 2 + 4 - 0.4 + i * 0.2); kh17.updateMatrix(); tp4.setMatrixAt(i, kh17.matrix); }
+      tp4.count = 5; tp4.name = 'King’s House side door threshold gold pins'; root.add(tp4);
+    }
+    // R1136: gilded beads spring from each first-gallery arch foot, as on the real springers.
+    {
+      const gb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh17.position.set(x + side * (bayW / 2 - 0.3), 8.7, 0.42); kh17.updateMatrix(); gb3.setMatrixAt(n++, kh17.matrix); } }
+      gb3.count = n; gb3.name = 'King’s House gallery arch foot gold beads'; root.add(gb3);
+    }
+    // R1137: gilded pins dress the plinth rustication courses, as on the real Broodhuis base.
+    {
+      const rp2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh17.position.set(side * (width / 2 - 0.4), 0.6 + i * 0.2, 0.38); kh17.updateMatrix(); rp2.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), kh17.matrix); }
+      rp2.count = 6; rp2.name = 'King’s House rustication course gold pins'; root.add(rp2);
+    }
+    // R1138: gilded beads mark the upper storey string line ends, as on the real facade.
+    {
+      const uc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh17.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.3), 15.6, 0.34); kh17.updateMatrix(); uc.setMatrixAt(i, kh17.matrix); }
+      uc.count = 2; uc.name = 'King’s House upper storey end gold beads'; root.add(uc);
+    }
+    // R1139: gilded pins shoulder each standard-bearer statue, as on the real six statues.
+    {
+      const sp4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 12);
+      let n = 0;
+      for (let i = 0; i < 6; i++) {
+        const x = -width / 2 + 1.2 + i * (width - 2.4) / 5;
+        for (const side of [-1, 1]) { kh17.position.set(x + side * 0.15, height + 1.1, 0.36); kh17.updateMatrix(); sp4.setMatrixAt(n++, kh17.matrix); }
+      }
+      sp4.count = n; sp4.name = 'King’s House bearer shoulder gold pins'; root.add(sp4);
+    }
+    // R1140: gilded dots rim the gable oculus, as on the real oculus tracery.
+    {
+      const or3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; kh17.position.set(Math.cos(a) * 0.45, height + 5.0 + Math.sin(a) * 0.45, 0.4); kh17.updateMatrix(); or3.setMatrixAt(i, kh17.matrix); }
+      or3.count = 8; or3.name = 'King’s House oculus rim gold dots'; root.add(or3);
+    }
   }
 
   function grandPlace(g) {
