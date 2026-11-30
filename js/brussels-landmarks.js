@@ -1884,6 +1884,135 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.3), height - 0.35, 0.1); gd10.updateMatrix(); sb3.setMatrixAt(i, gd10.matrix); }
       sb3.count = 2; sb3.name = name + ' cornice end scroll blocks'; root.add(sb3);
     }
+    const gd11 = new THREE.Object3D();
+    // R584: quoins alternate long/short on the facade corners, as in real chaînage d'angle.
+    {
+      const qa = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.9, 0.3), materials.warmStone, quoinRows);
+      for (let r = 0; r < quoinRows; r++) { const side = r % 2 ? 1 : -1; gd11.position.set(side * (width / 2 - 0.17), 1.3 + r * 0.85, 0.1); gd11.scale.set(1, r % 2 ? 1 : 0.62, 1); gd11.updateMatrix(); qa.setMatrixAt(r, gd11.matrix); gd11.scale.set(1, 1, 1); }
+      qa.count = quoinRows; qa.name = name + ' alternating corner quoins'; root.add(qa);
+    }
+    // R585: window glass reflection strips (diagonal glazing glints) on each window.
+    {
+      const gr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.06, 0.03), glass, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd11.position.set(wx, wy + 0.3, 0.15); gd11.rotation.z = 0.5; gd11.updateMatrix(); gr.setMatrixAt(n++, gd11.matrix); gd11.rotation.z = 0; }
+      }
+      gr.count = n; gr.name = name + ' window glazing glints'; root.add(gr);
+    }
+    // R586: arcade arch impost caps in gold.
+    {
+      const ic2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd11.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 3.32, 0.44); gd11.updateMatrix(); ic2.setMatrixAt(n++, gd11.matrix); }
+      }
+      ic2.count = n; ic2.name = name + ' arcade impost gold caps'; root.add(ic2);
+    }
+    // R587: door surround architrave lines.
+    box(root, 1.5, 0.08, 0.1, 0, 2.98, 0.46, stone, name + ' door architrave top');
+    box(root, 0.08, 2.9, 0.1, -0.68, 1.75, 0.46, stone, name + ' door architrave left');
+    box(root, 0.08, 2.9, 0.1, 0.68, 1.75, 0.46, stone, name + ' door architrave right');
+    // R588: gable crest horizontal bar.
+    box(root, Math.min(2.4, width - 3), 0.08, 0.08, 0, height + gableHeight + 0.35, 0.1, materials.gold, name + ' gable crest bar');
+    // R589: roof tile course stagger joints.
+    {
+      const sj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.06, depth + 0.2), materials.dark, 12);
+      for (let i = 0; i < 12; i++) { gd11.position.set(-width / 2 + 1 + (i % 2) * 2.4 + i * 0.4, height + 0.25, -depth / 2 + 1 + Math.floor(i / 2) * 2.2); gd11.updateMatrix(); sj.setMatrixAt(i, gd11.matrix); }
+      sj.count = 12; sj.name = name + ' roof tile stagger joints'; root.add(sj);
+    }
+    // R590: awning top hinge barrels.
+    {
+      const hb2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 8).rotateZ(Math.PI / 2), materials.dark, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd11.position.set(wx, 3.95, 0.55); gd11.updateMatrix(); hb2.setMatrixAt(bay, gd11.matrix); }
+      hb2.count = bays; hb2.name = name + ' awning top hinge barrels'; root.add(hb2);
+    }
+    // R591: shutter hinge knuckles.
+    {
+      const hk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 0.14, 6), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd11.position.set(wx + side * 0.82, wy + 0.3, 0.08); gd11.updateMatrix(); hk.setMatrixAt(n++, gd11.matrix); }
+        }
+      }
+      hk.count = n; hk.name = name + ' shutter hinge knuckles'; root.add(hk);
+    }
+    // R592: cornice drip edge under the gold cornice.
+    box(root, width + 0.9, 0.05, 0.12, 0, height - 0.72, 0.16, materials.dark, name + ' cornice drip edge');
+    // R593: plinth chamfer.
+    box(root, width + 0.55, 0.06, 0.42, 0, 1.36, 0.3, materials.dark, name + ' plinth chamfer');
+    // R594: gable oculus sill.
+    box(root, 1.1, 0.1, 0.18, 0, height + 1.28, 0.18, stone, name + ' gable oculus sill');
+    // R595: window hood side returns.
+    {
+      const hr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.3, 0.3), trim, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd11.position.set(wx + side * 0.68, wy + 0.6, 0.22); gd11.updateMatrix(); hr.setMatrixAt(n++, gd11.matrix); }
+        }
+      }
+      hr.count = n; hr.name = name + ' window hood side returns'; root.add(hr);
+    }
+    // R596: arcade pier gold base bands.
+    {
+      const gb2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.06, 0.6), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd11.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 0.55, 0.42); gd11.updateMatrix(); gb2.setMatrixAt(n++, gd11.matrix); }
+      }
+      gb2.count = n; gb2.name = name + ' arcade pier gold base bands'; root.add(gb2);
+    }
+    // R597: door threshold wear groove.
+    box(root, 1.1, 0.03, 0.06, 0, 0.1, 0.62, materials.dark, name + ' door threshold wear groove');
+    // R598: chimney smoke vent slots in the pots.
+    {
+      const vs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.06, 0.08), materials.dark, 4);
+      for (let i = 0; i < 4; i++) { const side = i < 2 ? -1 : 1; gd11.position.set(side * (width / 2 - 1.6) + (i % 2 ? 0.12 : -0.12), height + 2.34, -depth / 2 + 1.6); gd11.updateMatrix(); vs.setMatrixAt(i, gd11.matrix); }
+      vs.count = 4; vs.name = name + ' chimney pot vent slots'; root.add(vs);
+    }
+    // R599: gable pediment side urns.
+    {
+      const pu = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 0.32, 8), stone, 2);
+      for (let i = 0; i < 2; i++) { gd11.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.6), height + 0.16, 0.14); gd11.updateMatrix(); pu.setMatrixAt(i, gd11.matrix); }
+      pu.count = 2; pu.name = name + ' gable pediment side urns'; root.add(pu);
+    }
+    // R600: shopfront kick plates below the glazing.
+    {
+      const kp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.18, 0.06), materials.bronze, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd11.position.set(wx, 0.15, 0.47); gd11.updateMatrix(); kp.setMatrixAt(bay, gd11.matrix); }
+      kp.count = bays; kp.name = name + ' shopfront kick plates'; root.add(kp);
+    }
+    // R601: attic window cross bars.
+    {
+      const ab3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 0.05), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd11.position.set((i === 0 ? -1 : 1) * 0.55, height + 1.25, 0.16); gd11.updateMatrix(); ab3.setMatrixAt(i, gd11.matrix); }
+      ab3.count = 2; ab3.name = name + ' attic window cross bars'; root.add(ab3);
+    }
+    // R602: string course gold corner balls.
+    {
+      const cb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, floors * 2);
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (const side of [-1, 1]) { gd11.position.set(side * (width / 2 - 0.15), wy - 1.24, 0.24); gd11.updateMatrix(); cb3.setMatrixAt(n++, gd11.matrix); }
+      }
+      cb3.count = n; cb3.name = name + ' string course corner balls'; root.add(cb3);
+    }
+    // R603: downpipe offset brackets mid-height.
+    {
+      const ob = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.1, 0.34), materials.dark, 4);
+      for (let i = 0; i < 2; i++) for (const r of [0, 1]) { gd11.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), 4 + r * 7, 0.3); gd11.updateMatrix(); ob.setMatrixAt(i * 2 + r, gd11.matrix); }
+      ob.count = 4; ob.name = name + ' downpipe offset brackets'; root.add(ob);
+    }
     return root;
   }
 

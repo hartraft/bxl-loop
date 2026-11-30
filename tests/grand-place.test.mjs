@@ -1427,3 +1427,9 @@ test('rounds 564-583: square batch B — paving tone jitter, kerb shadow gaps, s
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 584-603: guild-house set C — alternating quoins, glazing glints, impost gold caps, door architraves, crest bar, tile stagger joints, awning hinges, hinge knuckles, cornice drip, plinth chamfer, oculus sill, hood returns, pier base bands, threshold groove, pot vents, pediment urns, shopfront kick plates, attic cross bars, course corner balls, offset brackets', () => {
+  for (const s of ["' alternating corner quoins'", "' window glazing glints'", "' arcade impost gold caps'", "' door architrave top'", "' gable crest bar'", "' roof tile stagger joints'", "' awning top hinge barrels'", "' shutter hinge knuckles'", "' cornice drip edge'", "' plinth chamfer'", "' gable oculus sill'", "' window hood side returns'", "' arcade pier gold base bands'", "' door threshold wear groove'", "' chimney pot vent slots'", "' gable pediment side urns'", "' shopfront kick plates'", "' attic window cross bars'", "' string course corner balls'", "' downpipe offset brackets'"]) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
