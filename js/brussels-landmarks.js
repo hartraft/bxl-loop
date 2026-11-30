@@ -9306,6 +9306,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap course finishes the Place Royale base plinth.
     box(g, 72, 0.08, 19.2, 0, 0.64, 505, materials.paleStone, 'Place Royale plinth cap');
+
+    // A string course bands the Place Royale facade block above its windows.
+    box(g, 71, 0.22, 18.6, 0, 11.6, 505, materials.warmStone, 'Place Royale string course');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
