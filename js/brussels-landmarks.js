@@ -9287,6 +9287,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A contrasting sett line runs down the centre of the Place Royale square.
     box(g, 0.3, 0.06, 25, 0, 0.09, 483, materials.pavingEdge, 'Place Royale square centre line');
+
+    // A cage ring holds the globe of the Place Royale square lamp.
+    cylinder(g, 0.34, 0.34, 0.05, 0, 5.2, 483, materials.dark, 10).name = 'Place Royale lamp cage';
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
