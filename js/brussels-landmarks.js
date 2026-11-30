@@ -10743,6 +10743,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A ridge strip crowns the hipped roof of the BELvue corner pavilion.
     box(g, 0.6, 0.3, 34, 168, 30.2, 36, materials.roof, 'BELvue roof ridge');
+
+    // A cap strip finishes the BELvue main cornice.
+    box(g, 38.6, 0.14, 30.6, 168, 23.05, 36, materials.warmStone, 'BELvue cornice cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

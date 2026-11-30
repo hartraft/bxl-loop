@@ -3920,3 +3920,7 @@ testCase('Academy portico entablature', () => {
 testCase('BELvue roof ridge', () => {
   assert.match(palace, /'BELvue roof ridge'/);
 });
+
+testCase('BELvue cornice cap', () => {
+  assert.match(palace, /'BELvue cornice cap'/);
+});
