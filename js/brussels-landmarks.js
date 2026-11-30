@@ -8328,6 +8328,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.1, 8, 6), bronze, side * 3.4, 1.06, 11 + s * 2.4, 'Garden walk bollard cap');
       }
     }
+
+    // Sills sit under the upper windows of the central corps.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.2, 0.3, -10 + i * 5, 17.5, centralFace + 0.26, ashlar, 'Central corps upper window sill');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

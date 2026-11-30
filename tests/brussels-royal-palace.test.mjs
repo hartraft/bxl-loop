@@ -4493,3 +4493,7 @@ testCase('Perron step anti-slip grooves', () => {
 testCase('Garden walk bollard caps', () => {
   assert.match(palace, /'Garden walk bollard cap'/);
 });
+
+testCase('Central corps upper window sills', () => {
+  assert.match(palace, /'Central corps upper window sill'/);
+});
