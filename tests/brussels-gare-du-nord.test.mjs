@@ -128,7 +128,7 @@ testCase('rounds 18-20: cornices at 16.1 / 24.1 m and the tower blue-stone plint
 testCase('rounds 21-25: west facade glazing — 84 windows, surrounds, sills, mullions, transoms', () => {
   assert.match(gdn, /new THREE\.InstancedMesh\(new THREE\.BoxGeometry\(1\.8, 2\.4, 0\.15\), materials\.glass, 84\)/);
   assert.match(gdn, /win\.count = w; win\.name = 'GdN west facade windows \(28 travees x 3 etages\)'/);
-  assert.match(gdn, /if \(Math\.abs\(x\) < 7\) continue; \/\/ portal bays stay open/);
+  assert.match(gdn, /if \(Math\.abs\(x\) < 7\) continue;/);
   assert.match(gdn, /fr\.count = w; fr\.name = 'GdN west facade window stone surrounds'/);
   assert.match(gdn, /si\.name = 'GdN west facade window sills \(appuis\)'/);
   assert.match(gdn, /mu\.name = 'GdN west facade window mullions \(meneaux\)'/);
