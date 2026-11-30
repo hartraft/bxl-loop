@@ -11264,6 +11264,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 2.2, 0.7, 0.06, rx, 0.55, rz, materials.dark, 'Park railing panel');
       }
     }
+
+    // Quoin chains strengthen the ends of the Rue Royale facade blocks.
+    for (const side of [-1, 1]) {
+      for (let qz = 411; qz <= 499; qz += 12) {
+        box(g, 0.5, 1.0, 0.9, side * 12.5, 6, qz, materials.warmStone, 'Rue Royale facade quoin');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
