@@ -10363,6 +10363,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 7; i++) {
       box(g, 2.2, 0.2, 0.3, -24 + i * 8, 18.2, 402.9, materials.warmStone, 'Palace of the Nation attic window sill');
     }
+
+    // Plinth bases anchor each Palace of the Nation peristyle column.
+    for (let i = 0; i < 8; i++) {
+      box(g, 1.9, 0.4, 1.9, -24 + i * 6.85, 0.2, 401.5, materials.warmStone, 'Palace of the Nation peristyle column base');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3608,3 +3608,7 @@ testCase('Tympanum relief garlands', () => {
 testCase('Palace of the Nation attic window sills', () => {
   assert.match(palace, /'Palace of the Nation attic window sill'/);
 });
+
+testCase('Palace of the Nation peristyle column bases', () => {
+  assert.match(palace, /'Palace of the Nation peristyle column base'/);
+});
