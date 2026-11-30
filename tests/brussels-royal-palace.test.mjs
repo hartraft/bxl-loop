@@ -3676,3 +3676,7 @@ testCase('Dome lantern cupola rim', () => {
 testCase('Dome lantern finial ball', () => {
   assert.match(palace, /'Dome lantern finial ball'/);
 });
+
+testCase('Rear wing roof ridges', () => {
+  assert.match(palace, /'Rear wing roof ridge'/);
+});

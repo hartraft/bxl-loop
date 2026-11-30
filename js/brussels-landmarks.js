@@ -7859,6 +7859,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A ball finials the cupola of the dome lantern.
     mesh(g, new THREE.SphereGeometry(0.22, 10, 8), bronze, 0, 41.55, -1, 'Dome lantern finial ball');
+
+    // Ridge strips crown the roofs of the two rear wings.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 0.3, 42.6, side * 45, 18.9, -33, roof, 'Rear wing roof ridge');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
