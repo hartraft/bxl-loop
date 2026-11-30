@@ -40,9 +40,9 @@ const palaisDeJustice = [
   // central gate (|x| < 8) aligned with the stair corridor.
   { name: 'cour d\'honneur grille west run', x: -22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
   { name: 'cour d\'honneur grille east run', x: 22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
-  // Twin Poelaert lift shafts on the esplanade west edge.
-  { name: 'ascenseur Place Poelaert shaft north', x: 88, z: 118, hx: 2.2, hz: 2.2, maxY: 14 },
-  { name: 'ascenseur Place Poelaert shaft south', x: 88, z: 124, hx: 2.2, hz: 2.2, maxY: 14 },
+  // Twin Poelaert lift shafts on the esplanade west edge (maxY = roof cap top 14.6).
+  { name: 'ascenseur Place Poelaert shaft north', x: 88, z: 118, hx: 2.2, hz: 2.2, maxY: 14.6 },
+  { name: 'ascenseur Place Poelaert shaft south', x: 88, z: 124, hx: 2.2, hz: 2.2, maxY: 14.6 },
   // Surrounding buildings of the place: Mérode-Westerloo hôtel (east side) and the former
   // hôtel La Régence (north side toward rue de la Régence).
   // maxY reaches through the rendered roof peaks (32.0 m and 30.2 m) so _roofUnder lands on the roof.
