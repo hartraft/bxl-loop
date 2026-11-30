@@ -3171,3 +3171,8 @@ testCase('a glazed fanlight crowns the Royal Stables gatehouse door', () => {
   assert.match(palace, /'Royal Stables gate fanlight'/);
   assert.match(palace, /'Royal Stables fanlight radial bar'/);
 });
+
+testCase('pilasters frame the BELvue museum entrance', () => {
+  assert.match(palace, /'BELvue entrance pilaster'/);
+  assert.match(palace, /'BELvue entrance pilaster capital'/);
+});
