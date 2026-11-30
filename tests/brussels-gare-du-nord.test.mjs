@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 60;
+const EXPECTED_ROUNDS = 85;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -193,4 +193,39 @@ testCase('rounds 55-60: cage parapets, pillar brackets, brick cladding, handrail
   assert.match(gdn, /'GdN escalator handrail housing at x=' \+ cx/);
   assert.match(gdn, /'GdN stair cage door at x=' \+ cx/);
   assert.match(gdn, /box\(g, 208, 0\.12, 0\.12, 0, 5\.5, 5\.6, materials\.glass, 'GdN canopy valley lighting strip'/);
+});
+
+testCase('rounds 61-65: tower setbacks, mid/top sections, parapet ring', () => {
+  assert.match(gdn, /box\(g, 13\.6, 0\.6, 13\.6, 98, 20\.3, -11, materials\.paleStone, 'GdN tower setback cornice at 20 m'/);
+  assert.match(gdn, /box\(g, 11, 18, 11, 98, 29, -11, materials\.paleStone, 'GdN tower mid section/);
+  assert.match(gdn, /box\(g, 11\.6, 0\.6, 11\.6, 98, 38\.3, -11/);
+  assert.match(gdn, /box\(g, 9, 13, 9, 98, 44\.5, -11, materials\.paleStone, 'GdN tower top section/);
+  assert.match(gdn, /'GdN tower parapet east'/);
+});
+
+testCase('rounds 66-72: four clock faces, hands, 12 ticks, boss, rims', () => {
+  assert.match(gdn, /'GdN clock face west \(horloge, face ouest\)'/);
+  assert.match(gdn, /'GdN clock face east'/);
+  assert.match(gdn, /'GdN clock face south'/);
+  assert.match(gdn, /'GdN clock face north'/);
+  assert.match(gdn, /'GdN clock hour hand west'/);
+  assert.match(gdn, /ticks\.count = 12; ticks\.name = 'GdN clock minute ticks west'/);
+  assert.match(gdn, /'GdN clock centre boss west'/);
+  assert.match(gdn, /'GdN clock rim west \(cadre bronze\)'/);
+});
+
+testCase('rounds 73-85: tower windows, fins, ledges, base entrance, crown, floodlight, bands, glass, plaque, quoins, sills, roof door, mechanism', () => {
+  assert.match(gdn, /tw\.count = n; tw\.name = 'GdN tower mid-section windows \(32\)'/);
+  assert.match(gdn, /fins\.count = 4; fins\.name = 'GdN tower corner fins'/);
+  assert.match(gdn, /'GdN tower ledge at 20 m'/);
+  assert.match(gdn, /'GdN tower base entrance \(entree sud, cote ouest\)'/);
+  assert.match(gdn, /'GdN tower lightning rod \(paratonnerre\)'/);
+  assert.match(gdn, /'GdN tower floodlight fixture'/);
+  assert.match(gdn, /bands\.count = 10; bands\.name = 'GdN tower top storey string bands'/);
+  assert.match(gdn, /'GdN clock glass west/);
+  assert.match(gdn, /'GdN tower date plaque 1952/);
+  assert.match(gdn, /q\.count = n; q\.name = 'GdN tower corner quoins'/);
+  assert.match(gdn, /sw\.name = 'GdN tower window sills'/);
+  assert.match(gdn, /'GdN tower roof access door'/);
+  assert.match(gdn, /'GdN clock mechanism housing'/);
 });

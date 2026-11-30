@@ -13059,6 +13059,135 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const cx of [-84, -42, 42, 84]) box(g, 1.6, 2.4, 0.12, cx + 1.6, 1.5, 2.56, materials.dark, 'GdN stair cage door at x=' + cx);
     // Round 60: continuous lighting strip under the canopy valley (glows at night like the hall).
     box(g, 208, 0.12, 0.12, 0, 5.5, 5.6, materials.glass, 'GdN canopy valley lighting strip');
+    // Round 61: first tower setback cornice at 20 m (13.6 x 0.6 x 13.6 m ledge).
+    box(g, 13.6, 0.6, 13.6, 98, 20.3, -11, materials.paleStone, 'GdN tower setback cornice at 20 m');
+    // Round 62: tower mid section, 11 x 11 m from 20 to 38 m.
+    box(g, 11, 18, 11, 98, 29, -11, materials.paleStone, 'GdN tower mid section 11 x 11 m (20-38 m)');
+    // Round 63: second setback cornice at 38 m.
+    box(g, 11.6, 0.6, 11.6, 98, 38.3, -11, materials.paleStone, 'GdN tower setback cornice at 38 m');
+    // Round 64: tower top section, 9 x 9 m from 38 to 51 m, where the clock sits.
+    box(g, 9, 13, 9, 98, 44.5, -11, materials.paleStone, 'GdN tower top section 9 x 9 m (38-51 m)');
+    // Round 65: tower top parapet ring at 51 m.
+    box(g, 9.4, 0.7, 0.4, 98, 51.35, -6.8, materials.concrete, 'GdN tower parapet north');
+    box(g, 9.4, 0.7, 0.4, 98, 51.35, -15.2, materials.concrete, 'GdN tower parapet south');
+    box(g, 0.4, 0.7, 9.4, 93.3, 51.35, -11, materials.concrete, 'GdN tower parapet west');
+    box(g, 0.4, 0.7, 9.4, 102.7, 51.35, -11, materials.concrete, 'GdN tower parapet east');
+    // Round 66: clock face on the west (+Z) side of the tower at 44 m — the iconic station clock.
+    {
+      const face = mesh(g, new THREE.CylinderGeometry(2.3, 2.3, 0.3, 32), materials.plaster, 98, 44, -6.35, 'GdN clock face west (horloge, face ouest)');
+      face.rotation.x = Math.PI / 2;
+      mesh(g, new THREE.TorusGeometry(2.3, 0.14, 8, 32), materials.bronze, 98, 44, -6.32, 'GdN clock rim west (cadre bronze)').rotation.x = Math.PI / 2;
+    }
+    // Round 67: clock face east (-Z).
+    {
+      const face = mesh(g, new THREE.CylinderGeometry(2.3, 2.3, 0.3, 32), materials.plaster, 98, 44, -15.65, 'GdN clock face east');
+      face.rotation.x = Math.PI / 2;
+    }
+    // Round 68: clock face south (+X).
+    {
+      const face = mesh(g, new THREE.CylinderGeometry(2.3, 2.3, 0.3, 32), materials.plaster, 102.85, 44, -11, 'GdN clock face south');
+      face.rotation.z = Math.PI / 2;
+    }
+    // Round 69: clock face north (-X).
+    {
+      const face = mesh(g, new THREE.CylinderGeometry(2.3, 2.3, 0.3, 32), materials.plaster, 93.15, 44, -11, 'GdN clock face north');
+      face.rotation.z = Math.PI / 2;
+    }
+    // Round 70: clock hands (hour + minute) on the west face.
+    box(g, 0.16, 1.5, 0.08, 98, 44.55, -6.28, materials.dark, 'GdN clock hour hand west');
+    box(g, 0.12, 2.0, 0.08, 98, 44.8, -6.28, materials.dark, 'GdN clock minute hand west');
+    // Round 71: twelve minute ticks around the west clock face.
+    {
+      const ticks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.4, 0.06), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        d.position.set(98 + Math.sin(a) * 1.95, 44 + Math.cos(a) * 1.95, -6.28);
+        d.rotation.z = -a; d.updateMatrix(); ticks.setMatrixAt(i, d.matrix);
+      }
+      ticks.count = 12; ticks.name = 'GdN clock minute ticks west';
+      g.add(ticks);
+    }
+    // Round 72: clock centre boss on the west face.
+    mesh(g, new THREE.CylinderGeometry(0.22, 0.22, 0.12, 16), materials.bronze, 98, 44, -6.26, 'GdN clock centre boss west').rotation.x = Math.PI / 2;
+    // Round 73: tower windows — 8 per face on the mid section, 4 faces.
+    {
+      const tw = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 2.6, 0.15), materials.glass, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [fx, fz, ry] of [[98, -5.45, 0], [98, -16.55, 0], [103.45, -11, Math.PI / 2], [92.55, -11, Math.PI / 2]]) {
+        for (let i = 0; i < 8; i++) {
+          d.position.set(fx, 21.5 + i * 2.1, fz);
+          d.rotation.set(0, ry, 0); d.updateMatrix(); tw.setMatrixAt(n++, d.matrix);
+        }
+      }
+      tw.count = n; tw.name = 'GdN tower mid-section windows (32)';
+      g.add(tw);
+    }
+    // Round 74: vertical stone fins at the tower's four corners.
+    {
+      const fins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 51, 0.5), materials.paleStone, 4);
+      const d = new THREE.Object3D();
+      for (const [fx, fz] of [[93.5, -6.5], [102.5, -6.5], [93.5, -15.5], [102.5, -15.5]]) { d.position.set(fx, 25.5, fz); d.updateMatrix(); fins.setMatrixAt(n2++, d.matrix); }
+      var n2 = 0;
+      fins.count = 4; fins.name = 'GdN tower corner fins';
+      g.add(fins);
+    }
+    // Round 75: projecting stone ledges at both setbacks (20 m and 38 m).
+    box(g, 14.2, 0.25, 14.2, 98, 20.05, -11, materials.paleStone, 'GdN tower ledge at 20 m');
+    box(g, 12.2, 0.25, 12.2, 98, 38.05, -11, materials.paleStone, 'GdN tower ledge at 38 m');
+    // Round 76: tower base entrance — dark glazed door on the west face at street level.
+    box(g, 4, 3.4, 0.2, 98, 1.7, -4.4, materials.glass, 'GdN tower base entrance (entree sud, cote ouest)');
+    box(g, 4.6, 0.4, 0.6, 98, 3.6, -4.45, materials.paleStone, 'GdN tower base entrance lintel');
+    // Round 77: crown cap + lightning rod (3 m) on the tower top.
+    box(g, 5, 0.5, 5, 98, 51.9, -11, materials.concrete, 'GdN tower crown cap');
+    mesh(g, new THREE.CylinderGeometry(0.04, 0.08, 3, 6), materials.dark, 98, 53.4, -11, 'GdN tower lightning rod (paratonnerre)');
+    // Round 78: floodlight fixture at the tower base west side (the tower is floodlit at night).
+    mesh(g, new THREE.CylinderGeometry(0.25, 0.35, 0.5, 10), materials.dark, 95.5, 1.2, -4.6, 'GdN tower floodlight fixture');
+    // Round 79: storey string-course bands on the top section (every 1.3 m over 38-51 m).
+    {
+      const bands = new THREE.InstancedMesh(new THREE.BoxGeometry(9.3, 0.12, 9.3), materials.paleStone, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(98, 38.6 + i * 1.3, -11); d.updateMatrix(); bands.setMatrixAt(i, d.matrix); }
+      bands.count = 10; bands.name = 'GdN tower top storey string bands';
+      g.add(bands);
+    }
+    // Round 80: protective clock glass over the west face.
+    {
+      const gl = mesh(g, new THREE.CylinderGeometry(2.25, 2.25, 0.06, 32), materials.glass, 98, 44, -6.2, 'GdN clock glass west (verre de protection)');
+      gl.rotation.x = Math.PI / 2;
+    }
+    // Round 81: bronze "1952" date plaque at the tower base (inauguration year of the Jonction).
+    box(g, 1.6, 0.8, 0.1, 98, 4.6, -4.42, materials.bronze, 'GdN tower date plaque 1952 (inauguration jonction Nord-Midi)');
+    // Round 82: stone quoin blocks at the tower corners (chaines d'angle), instanced.
+    {
+      const q = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), materials.warmStone, 40);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let s = 0; s < 10; s++) for (const [fx, fz] of [[93.7, -6.7], [102.3, -6.7], [93.7, -15.3], [102.3, -15.3]]) {
+        d.position.set(fx, 1 + s * 5, fz); d.updateMatrix(); q.setMatrixAt(n++, d.matrix);
+      }
+      q.count = n; q.name = 'GdN tower corner quoins';
+      g.add(q);
+    }
+    // Round 83: tower window sills under the 32 mid-section windows.
+    {
+      const sw = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.15, 0.35), materials.paleStone, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [fx, fz, ry] of [[98, -5.45, 0], [98, -16.55, 0], [103.45, -11, Math.PI / 2], [92.55, -11, Math.PI / 2]]) {
+        for (let i = 0; i < 8; i++) {
+          d.position.set(fx, 20.25 + i * 2.1, fz);
+          d.rotation.set(0, ry, 0); d.updateMatrix(); sw.setMatrixAt(n++, d.matrix);
+        }
+      }
+      sw.count = n; sw.name = 'GdN tower window sills';
+      g.add(sw);
+    }
+    // Round 84: roof access door on the tower top section east face.
+    box(g, 0.2, 2.2, 1.2, 102.56, 40, -11, materials.dark, 'GdN tower roof access door');
+    // Round 85: clock mechanism housing box behind the west clock face.
+    box(g, 1.6, 1.6, 1.2, 98, 44, -7.2, materials.dark, 'GdN clock mechanism housing');
     // __GDN_ROUNDS__
   });
 
