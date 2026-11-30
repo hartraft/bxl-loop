@@ -19,6 +19,10 @@ const palaisDeJustice = [
   // Split the entrance-facing range around the broad principal stair and portico.
   { name: 'entrance range west wing', x: -57, z: 66.5, hx: 23, hz: 8.5, maxY: 33 },
   { name: 'entrance range east wing', x: 57, z: 66.5, hx: 23, hz: 8.5, maxY: 33 },
+  // Mansard roof cap strips only (the flat zinc roofs elsewhere top out at 34.2; the strips
+  // reach 37.8), so _roofUnder is not held above the flat roofs.
+  { name: 'north mansard roof strip', x: 0, z: 61.5, hx: 76, hz: 4.3, maxY: 37.8 },
+  { name: 'south mansard roof strip', x: 0, z: -61.5, hx: 76, hz: 4.3, maxY: 37.8 },
   { name: 'west range', x: 71.5, z: 0, hx: 8.5, hz: 58, maxY: 33 },
   { name: 'east range', x: -71.5, z: 0, hx: 8.5, hz: 58, maxY: 33 },
   { name: 'central hall', x: 0, z: 0, hx: 28, hz: 11, maxY: 48 },
@@ -35,8 +39,39 @@ const palaisDeJustice = [
   // North retaining wall wings: aligned with the rendered wall (x 38..93 / -93..-38, z 88.5..91.5),
   // leaving the 76 m-wide central stair corridor open.
   { name: 'north wall west wing', x: -65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 },
-  { name: 'north wall east wing', x: 65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 }
+  { name: 'north wall east wing', x: 65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 },
+  // Cour d'honneur wrought-iron grille at the stair head (z=93.5), with a traversable
+  // central gate (|x| < 8) aligned with the stair corridor.
+  { name: 'cour d\'honneur grille west run', x: -22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
+  { name: 'cour d\'honneur grille east run', x: 22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
+  // Twin Poelaert lift shafts on the esplanade west edge (maxY = roof cap top 14.6).
+  { name: 'ascenseur Place Poelaert shaft north', x: 88, z: 118, hx: 2.2, hz: 2.2, maxY: 14.6 },
+  { name: 'ascenseur Place Poelaert shaft south', x: 88, z: 124, hx: 2.2, hz: 2.2, maxY: 14.6 },
+  // Surrounding buildings of the place: Mérode-Westerloo hôtel (east side) and the former
+  // hôtel La Régence (north side toward rue de la Régence).
+  // Hipped roofs slope from peak to eaves, so landing bounds are concentric rings whose maxY
+  // follows the cone slope (roof height at each ring's outer edge), not the peak across all.
+  // Mérode cone: peak 32, eaves 25, R 15.5. La Régence cone: peak 30.2, eaves 22.2, R 14.
+  { name: 'hôtel de Mérode-Westerloo roof r15.5', x: -88, z: 138, hx: 15.5, hz: 17, maxY: 25 },
+  { name: 'hôtel de Mérode-Westerloo roof r12', x: -88, z: 138, hx: 12, hz: 13, maxY: 26.58 },
+  { name: 'hôtel de Mérode-Westerloo roof r8.5', x: -88, z: 138, hx: 8.5, hz: 9.5, maxY: 28.19 },
+  { name: 'hôtel de Mérode-Westerloo roof r5', x: -88, z: 138, hx: 5, hz: 6, maxY: 29.74 },
+  { name: 'hôtel de Mérode-Westerloo roof r2', x: -88, z: 138, hx: 2, hz: 2.5, maxY: 31.1 },
+  { name: 'ancien hôtel La Régence roof r14', x: -30, z: 172, hx: 18, hz: 14, maxY: 22.2 },
+  { name: 'ancien hôtel La Régence roof r10.5', x: -30, z: 172, hx: 10.5, hz: 10.5, maxY: 24.2 },
+  { name: 'ancien hôtel La Régence roof r7', x: -30, z: 172, hx: 7, hz: 7, maxY: 26.2 },
+  { name: 'ancien hôtel La Régence roof r3.5', x: -30, z: 172, hx: 3.5, hz: 3.5, maxY: 28.2 },
+  { name: 'ancien hôtel La Régence roof r1', x: -30, z: 172, hx: 1, hz: 1, maxY: 29.77 }
 ];
+// Narrow landing bounds for the mansard dormer pediments (they reach 41.2 m).
+for (let x = -66; x <= 66; x += 12) for (const z of [61.5, -61.5]) {
+  palaisDeJustice.push({ name: 'mansard dormer pediment', x, z, hx: 1.2, hz: 0.9, maxY: 41.2 });
+}
+// Belvedere balustrade on the esplanade west/north edges (railing around the lift-shaft gap).
+palaisDeJustice.push({ name: 'belvedere rail west north run', x: 88.5, z: 146, hx: 0.4, hz: 16, maxY: 1.7 });
+palaisDeJustice.push({ name: 'belvedere rail west south run', x: 88.5, z: 110, hx: 0.4, hz: 4, maxY: 1.7 });
+palaisDeJustice.push({ name: 'belvedere rail north run', x: 73.5, z: 161.8, hx: 15.5, hz: 0.4, maxY: 1.7 });
+palaisDeJustice.push({ name: 'belvedere rail corner', x: 88.5, z: 161.8, hx: 0.5, hz: 0.5, maxY: 1.7 });
 
 const montDesArts = [
   // Underground garage perimeter only; do not fill the garden deck with one solid collider.

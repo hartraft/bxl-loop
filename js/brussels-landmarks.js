@@ -15444,6 +15444,22 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 160, wingH, wingD, 0, wingY, -66.5, stone, 'South range above Rue de Wynants');
     box(g, wingD, wingH, 116, 71.5, wingY, 0, stone, 'West range Rue des Minimes');
     box(g, wingD, wingH, 116, -71.5, wingY, 0, stone, 'East range Rue aux Laines');
+    // Rusticated soubassement (bossage) band on the facades — the lowest of the three
+    // horizontal registers (UNESCO 5357: "le soubassement à bossages, le rez-de-chaussée et
+    // l'étage principal, puis un large entablement... en attique").
+    // Bossage courses stay below the lower-window sills (y=6.25) on every facade.
+    for (let row = 0; row < 2; row++) {
+      for (let x = -80; x < 80; x += 4) {
+        if (Math.abs(x + 2) < 34) continue; // keep the porch opening clear on the north face
+        box(g, 3.6, 1.75, 0.55, x + 2 + (row % 2) * 2, 3.55 + row * 1.75, 75.3, weathered, 'Rusticated soubassement bossage (north facade)');
+      }
+    }
+    for (let row = 0; row < 2; row++) for (let x = -80; x < 80; x += 4) {
+      box(g, 3.6, 1.75, 0.55, x + 2 + (row % 2) * 2, 3.55 + row * 1.75, -75.3, weathered, 'Rusticated soubassement bossage (south facade, rue de Wynants)');
+    }
+    for (const sx of [-1, 1]) for (let row = 0; row < 2; row++) for (let z = -58; z < 58; z += 4) {
+      box(g, 0.55, 1.75, 3.6, sx * 80.3, 3.55 + row * 1.75, z + 2 + (row % 2) * 2, weathered, 'Rusticated soubassement bossage (side facade)');
+    }
     // Gallery runs sit outside the court outer arcades (courts reach z=±35).
     for (const z of [-39, 39]) {
       box(g, 126, 26, 6, 0, 15, z, light, 'Courthouse transverse gallery');
@@ -15467,6 +15483,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let bay = -1; bay <= 1; bay++) {
         box(g, 2.1, 8, 0.35, x + bay * 7, 18, z + (north ? 15.2 : -13.7), recess, 'Corner pavilion tall window');
       }
+      // The corner pavilions house the Cour de Cassation (west/left, +X) and the Cour d'Appel
+      // (east/right) — bronze cartouches on their principal faces (heritage inventory 30442).
+      if (north) {
+        box(g, 9, 1.4, 0.4, x, 30, z + 15.25, bronze, x > 0 ? 'Cartouche Cour de Cassation (pavillon ouest)' : 'Cartouche Cour d\'Appel (pavillon est)');
+        // The escaliers d'honneur land on each north pavilion's door (first floor).
+        box(g, 4, 6, 0.8, x, 19.5, z + 15.2, bronze, x > 0 ? 'Cour de Cassation pavilion door (honour stair landing)' : 'Cour d\'Appel pavilion door (honour stair landing)');
+      }
     }
     // North principal façade: the peristyle is preceded by an emmarchement across its
     // full width, rising from the Place Poelaert esplanade up to the entrance terrace.
@@ -15478,6 +15501,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 56 + step * 0.7, 0.46, 0.7, 0, 0.5 + step * 0.5, 95 - step * 0.6, light, 'Monumental entrance stair (full-width emmarchement)');
     }
     box(g, 58, 3.0, 20, 0, 5.0, 78, stone, 'Main entrance terrace');
+    // The peristyle floor is 3,500 m² of natural stone (Regie des Batiments, phase 1).
+    box(g, 58, 0.3, 18, 0, 6.65, 77, materials.pavingA, 'Peristyle natural stone paving (3500 m²)');
     // Four monumental marble statues of the great orators and legislators of Antiquity stand
     // at the foot of the grand stairs: Demosthenes and Lycurgus (A. Cattier) on the west side,
     // Cicero and Ulpian (A.F. Boure) on the east side.
@@ -15504,13 +15529,26 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Principal pediment over the porch with a sculptural crest, attic behind it, and the
     // full-width entablature and balustrade along the real north facade line.
     const pediment = new THREE.Shape();
-    pediment.moveTo(-26, 0); pediment.lineTo(0, 12); pediment.lineTo(26, 0); pediment.closePath();
+    pediment.moveTo(-26, 0); pediment.lineTo(0, 7); pediment.lineTo(26, 0); pediment.closePath();
     mesh(g, new THREE.ExtrudeGeometry(pediment, { depth: 4, bevelEnabled: false }), light, 0, 24.4, 75.5, 'Triangular principal pediment');
-    box(g, 3.2, 1.2, 3.2, 0, 37.0, 77.5, stone, 'Pediment crest plinth');
-    cylinder(g, 0.55, 0.7, 3.6, 0, 39.2, 77.5, stone, 12);
-    mesh(g, new THREE.SphereGeometry(0.55, 12, 10), stone, 0, 41.3, 77.5, 'Pediment crest figure head');
+    // Sculptural crest on the pediment apex, corner acroteria.
+    box(g, 3.2, 1.0, 3.2, 0, 32.0, 77.5, stone, 'Pediment crest plinth');
+    cylinder(g, 0.55, 0.7, 2.8, 0, 33.9, 77.5, stone, 12);
+    mesh(g, new THREE.SphereGeometry(0.55, 12, 10), stone, 0, 36.0, 77.5, 'Pediment crest figure head');
     for (const x of [-24.5, 24.5]) box(g, 1.2, 1.6, 1.2, x, 25.2, 77.5, stone, 'Pediment corner acroterion');
-    box(g, 58, 4.2, 12, 0, 26.1, 72, light, 'Portico attic');
+    // The porch attic rises above the pediment, closed by a frieze band up to the facade
+    // entablature, and carries a balustrade with the bust of Minerva-Athena by J. Ducaju
+    // (UNESCO tentative list 5357: "en attique, une balustrade surmontée du buste de Minerve").
+    // The attic rises from the portico entablature (y=24.4), clear of the colonnade tops (~22).
+    box(g, 58, 7.6, 12, 0, 28.2, 72, light, 'Portico attic');
+    box(g, 58, 1.4, 4, 0, 32.7, 77.5, light, 'Porch frieze above pediment');
+    for (let x = -26; x <= 26; x += 3.25) box(g, 0.5, 1.1, 0.5, x, 32.55, 72, weathered, 'Portico attic balustrade');
+    box(g, 2.6, 1.2, 2.6, 0, 32.6, 72, weathered, 'Minerva bust plinth (portico attic)');
+    cylinder(g, 0.55, 0.7, 2.8, 0, 34.6, 72, light, 12);
+    mesh(g, new THREE.SphereGeometry(0.6, 12, 10), light, 0, 37.2, 72, 'Buste de Minerve-Athena (J. Ducaju) on the portico attic');
+    // The bust is helmeted (en.wikipedia: "a helmeted bust of Themis ... by Joseph Ducaju").
+    mesh(g, new THREE.SphereGeometry(0.68, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2.4), light, 0, 37.2, 72, 'Ducaju bust helmet');
+    box(g, 0.14, 1.0, 0.5, 0, 38.3, 72, light, 'Ducaju bust helmet crest');
     box(g, 160, 1.3, 3.0, 0, 34, 75.2, light, 'North façade entablature');
     for (let x = -78; x <= 78; x += 3.2) {
       box(g, 0.55, 1.5, 0.55, x, 35.4, 75.2, weathered, 'North façade balustrade');
@@ -15573,12 +15611,28 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 29, 0.5, x, 18, z - 1.7, light, 'Side range paired pilaster');
       }
     }
-    // South facade above rue de Wynants: a pedimented central avant-corps with its own portal.
+    // South facade above rue de Wynants: like the other facades, its axis is accentuated by a
+    // tall monumental portico (UNESCO 5357: "chacune accentuée dans l'axe par un haut et
+    // monumental portique") — six columns, entablature, triangular pediment, bronze door.
     box(g, 24, 6, 3, 0, 8, -76.5, ochre, 'South avant-corps rue de Wynants');
+    for (let i = 0; i < 6; i++) {
+      const x = -10 + i * 4;
+      cylinder(g, 0.75, 0.9, 14, x, 13.5, -79.5, light, 16);
+      cylinder(g, 1.05, 1.05, 0.5, x, 20.75, -79.5, light, 16);
+      box(g, 2.0, 0.5, 2.0, x, 21.25, -79.5, light, 'South portico column abacus');
+    }
+    box(g, 26, 2.0, 4, 0, 22.5, -78, weathered, 'South portico entablature rue de Wynants');
     const sp = new THREE.Shape();
-    sp.moveTo(-13, 0); sp.lineTo(0, 6); sp.lineTo(13, 0); sp.closePath();
-    mesh(g, new THREE.ExtrudeGeometry(sp, { depth: 2, bevelEnabled: false }), light, 0, 11, -76.5, 'South portal pediment rue de Wynants');
+    sp.moveTo(-16, 0); sp.lineTo(0, 8); sp.lineTo(16, 0); sp.closePath();
+    mesh(g, new THREE.ExtrudeGeometry(sp, { depth: 2.4, bevelEnabled: false }), light, 0, 23.5, -78, 'South portal pediment rue de Wynants');
     box(g, 6, 9, 0.8, 0, 7.5, -75.8, bronze, 'South portal door rue de Wynants');
+    // Two inner courts were built over with lower annex rooms in the real building
+    // (UNESCO 5357: "certaines cours intérieures ont été occupées par des locaux annexes
+    // de moindre hauteur").
+    for (const [ax, az] of [[-15, 24], [45, -24]]) {
+      box(g, 18, 6, 16, ax, 6.5, az, light, 'Court annex block (local annexe de moindre hauteur)');
+      box(g, 19, 0.8, 17, ax, 9.8, az, zinc, 'Court annex flat roof');
+    }
     // Eight courts: low paved floors and arcaded inner galleries make the plan readable from above.
     for (let row = 0; row < 2; row++) for (let col = 0; col < 4; col++) {
       const x = -45 + col * 30;
@@ -15614,13 +15668,23 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
       box(g, 5, 9, 5, sx * 17, 58.5, sz * 17, stone, 'Square dome drum corner pier');
     }
+    // Peristyle of cannelated IONIC columns on each side of the square drum
+    // (heritage inventory 30442: "péristyle de colonnes ioniques cannelées").
     for (let side = 0; side < 4; side++) {
       const angle = side * Math.PI / 2;
       for (let i = 0; i < 7; i++) {
         const t = -15 + i * 5;
         const x = Math.cos(angle) * 20.0 + Math.cos(angle + Math.PI / 2) * t;
         const z = Math.sin(angle) * 20.0 + Math.sin(angle + Math.PI / 2) * t;
-        cylinder(g, 0.65, 0.78, 9.5, x, 58.75, z, light, 16);
+        cylinder(g, 0.62, 0.78, 9.5, x, 58.75, z, light, 16);
+        cylinder(g, 0.85, 0.9, 0.45, x, 54.2, z, light, 16);          // Ionic base
+        const capY = 63.55;
+        box(g, 1.7, 0.35, 1.7, x, capY, z, light, 'Drum Ionic column abacus');
+        for (const vs of [-1, 1]) {                                     // volutes
+          const vol = cylinder(g, 0.32, 0.32, 0.3, x + vs * 0.55 * Math.cos(angle) - 0 * 0, capY - 0.35, z + vs * 0.55 * Math.sin(angle), light, 10);
+          vol.rotation.x = Math.PI / 2;
+        }
+        cylinder(g, 0.65, 0.65, 0.3, x, capY - 0.35, z, light, 12);     // echinus under abacus
       }
     }
     box(g, 41, 1.6, 41, 0, 63.4, 0, stone, 'Square dome drum top ring');
@@ -15695,13 +15759,30 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const x of [80, -80]) {
       const side = x > 0 ? 1 : -1;
       const street = x > 0 ? 'rue des Minimes' : 'rue aux Laines';
-      box(g, 4, 3, 22, x + side * 2, 5, 0, weathered, 'Side entrance landing ' + street);
+      box(g, 4, 3, 22, x + side * 4.5, 5, 0, weathered, 'Side entrance landing ' + street);
       for (let i = 0; i < 7; i++) box(g, 1.8, 0.45, 24, side * (84 + (6 - i) * 1.3), 5 + i * 0.45, 0, light, 'Side monumental stair ' + street);
-      box(g, 3, 12, 18, x + side * 1.5, 12, 0, stone, 'Side axial portal ' + street);
+      // Each lateral facade is accentuated in its axis by a central ressaut (partie centrale
+      // en ressaut, inventory 30442) crowned with a triangular pediment. The ressaut is two
+      // side piers plus a top band, so the window bays and the entrance opening stay clear;
+      // the axial portal, columns and entablature stand on the projection's exterior face.
+      for (const pz of [-9.75, 9.75]) box(g, 4, 31, 4.5, x + side * 2, 17.5, pz, ochre, 'Side ressaut pier ' + street);
+      box(g, 4, 15, 24, x + side * 2, 25.5, 0, ochre, 'Side ressaut top band ' + street);
+      box(g, 1.5, 12, 18, x + side * 4.8, 12, 0, stone, 'Side axial portal ' + street);
       for (const z of [-6, 0, 6]) {
-        cylinder(g, 0.45, 0.55, 10, x + side * 0.8, 10.5, z, light, 12);
+        cylinder(g, 0.45, 0.55, 10, x + side * 4.55, 10.5, z, light, 12);
       }
-      box(g, 4.5, 1.6, 19, x + side * 1.5, 16.3, 0, light, 'Side portal entablature ' + street);
+      box(g, 1.6, 1.6, 19, x + side * 4.8, 16.3, 0, light, 'Side portal entablature ' + street);
+      const rp = new THREE.Shape();
+      rp.moveTo(-8, 0); rp.lineTo(0, 5); rp.lineTo(8, 0); rp.closePath();
+      const rpm = mesh(g, new THREE.ExtrudeGeometry(rp, { depth: 0.8, bevelEnabled: false }), light, x + side * 4.3, 33.2, 0, 'Side ressaut pediment ' + street);
+      rpm.rotation.y = side * Math.PI / 2;
+      // Attic allegory statues by A. Fassin and A. Cattier along each side facade
+      // (UNESCO tentative list 5357: "des sculptures de A. Fassin et A. Cattier décorent l'attique").
+      for (let z = -60; z <= 60; z += 12) {
+        box(g, 0.9, 0.7, 0.9, x + side * 0.9, 33.4, z, weathered, 'Side attic statue plinth');
+        cylinder(g, 0.3, 0.38, 2.2, x + side * 0.9, 35.2, z, stone, 8);
+        mesh(g, new THREE.SphereGeometry(0.3, 8, 6), stone, x + side * 0.9, 36.6, z, 'Side facade attic allegory (A. Fassin / A. Cattier)');
+      }
     }
     // Terrace balustrade and retaining edge, kept distinct from the surrounding streets.
     for (let x = -88; x <= 88; x += 4) {
@@ -15713,16 +15794,40 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 55, 1.8, 3, side * 65.5, 1.6, 90, weathered, 'Place Poelaert retaining wall ' + (side < 0 ? 'west' : 'east'));
     }
+    // Wrought-iron grille at the head of the emmarchement, inspired by the original fence placed
+    // before the 1883 inauguration (Regie des Batiments, phase 1 works). A central gate
+    // (|x| < 8) stays traversable and matches the stair-corridor collision opening.
+    box(g, 76, 0.25, 0.25, 0, 2.6, 93.5, bronze, 'Cour d\'honneur grille top rail');
+    for (let x = -37; x <= 37; x += 1.85) if (Math.abs(x) >= 8) box(g, 0.12, 2.5, 0.12, x, 1.55, 93.5, bronze, 'Cour d\'honneur grille bar');
+    box(g, 0.6, 3.0, 0.6, -8, 1.8, 93.5, bronze, 'Cour d\'honneur grille gate post west');
+    box(g, 0.6, 3.0, 0.6, 8, 1.8, 93.5, bronze, 'Cour d\'honneur grille gate post east');
     // Place Poelaert itself: the vast paved parvis stretching north from the palace toward
     // rue de la Regence, edged with blue-stone setts.
     box(g, 150, 0.3, 70, 0, 0.15, 126, materials.pavingA, 'Place Poelaert esplanade paving');
     box(g, 152, 0.34, 3, 0, 0.16, 89.8, materials.pavingEdge, 'Place Poelaert south sett border');
     box(g, 152, 0.34, 3, 0, 0.16, 161.2, materials.pavingEdge, 'Place Poelaert north sett border');
     for (const x of [-75, 75]) box(g, 3, 0.34, 72, x, 0.16, 126, materials.pavingEdge, 'Place Poelaert side sett border');
+    // Sett courses (pierre bleue) laid across the vast paved parvis, as on the real place.
+    for (let x = -72; x <= 72; x += 9) box(g, 0.9, 0.36, 70, x, 0.17, 126, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
+    for (let z = 94; z <= 158; z += 9) box(g, 148, 0.36, 0.9, 0, 0.17, z, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
+    // Balustrade of the belvédère de la Place Poelaert along the west and north esplanade
+    // edges — the déambulatoire 63 m above the lower city (fr.wikipedia, Belvédère).
+    // The rail leaves openings around the twin Poelaert lift shafts (z 114..128).
+    for (let z = 118; z <= 161; z += 4) {
+      if (z >= 114 && z <= 128) continue;
+      box(g, 0.5, 1.2, 0.5, 88.5, 0.9, z, weathered, 'Belvédère balustrade (west edge)');
+    }
+    box(g, 0.6, 0.35, 32, 88.5, 1.65, 146, weathered, 'Belvédère balustrade top rail (west edge, north of lifts)');
+    box(g, 0.6, 0.35, 8, 88.5, 1.65, 110, weathered, 'Belvédère balustrade top rail (west edge, south of lifts)');
+    for (let x = 58; x <= 89; x += 4) {
+      box(g, 0.5, 1.2, 0.5, x, 0.9, 161.8, weathered, 'Belvédère balustrade (north edge)');
+    }
+    box(g, 32, 0.35, 0.6, 73.5, 1.65, 161.8, weathered, 'Belvédère balustrade top rail (north edge, joined at the corner)');
     // Monument national a l'Infanterie Belge (A. De Mol / E. Vereycken, 1935) on the esplanade:
     // a great bluestone obelisk on a raised platform, crowned by a gilded royal crown ringed by
     // four soldiers, with a bronze winged Victory at its foot.
     box(g, 14, 2.5, 14, -35, 1.55, 135, bluestone, 'Infantry monument raised platform');
+    for (let i = 0; i < 3; i++) box(g, 16 - i * 2, 0.5, 1.6, -35, 0.25 + i * 0.5, 127.2 - i * 1.6, bluestone, 'Infantry monument platform steps');
     const obelisk = mesh(g, new THREE.CylinderGeometry(3.2, 5.4, 26, 4), bluestone, -35, 15.8, 135, 'Infantry monument bluestone obelisk');
     obelisk.rotation.y = Math.PI / 4;
     mesh(g, new THREE.TorusGeometry(2.6, 0.5, 10, 20), gilded, -35, 29.4, 135, 'Gilded royal crown on obelisk');
@@ -15749,12 +15854,71 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // giving the view over the lower city toward Anderlecht and Molenbeek.
     cylinder(g, 0.5, 0.7, 1.1, 48, 0.85, 118, bronze, 12);
     mesh(g, new THREE.CylinderGeometry(2.6, 2.6, 0.18, 20), bronze, 48, 1.55, 118, 'Bronze orientation table (Bouffiaux 1928)');
+    // Ascenseur de la Place Poelaert ("ascenseur des Marolles", 2011): a glazed urban lift
+    // shaft at the west edge of the esplanade, linking the belvedere down to rue des Minimes.
+    // Glazed panels so the cabin inside reads as a glass lift (Beliris "Poelaertliften").
+    const liftGlass = new THREE.MeshStandardMaterial({ color: 0x9fb6bd, transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.15 });
+    box(g, 4.4, 1.0, 4.4, 88, 0.8, 118, bluestone, 'Ascenseur Place Poelaert base');
+    box(g, 2.6, 13, 2.6, 88, 7.3, 118, liftGlass, 'Ascenseur Place Poelaert glazed shaft');
+    box(g, 2.0, 2.6, 2.0, 88, 3.2, 118, recess, 'Ascenseur Place Poelaert cabin');
+    box(g, 3.2, 0.8, 3.2, 88, 14.2, 118, zinc, 'Ascenseur Place Poelaert roof cap');
+    // The "Poelaertliften" are a twin installation: a second glazed shaft beside the first.
+    box(g, 4.4, 1.0, 4.4, 88, 0.8, 124, bluestone, 'Ascenseur Place Poelaert second base');
+    box(g, 2.6, 13, 2.6, 88, 7.3, 124, liftGlass, 'Ascenseur Place Poelaert second glazed shaft');
+    box(g, 2.0, 2.6, 2.0, 88, 5.2, 124, recess, 'Ascenseur Place Poelaert second cabin');
+    box(g, 3.2, 0.8, 3.2, 88, 14.2, 124, zinc, 'Ascenseur Place Poelaert second roof cap');
     // The real terrace rests on a massive retaining massif, plainly visible from
     // rue de Wynants (south) and rue des Minimes (west) where the plateau drops to the Marolles.
     box(g, 190, 3.5, 4, 0, -2.6, -90.5, weathered, 'South massif retaining tier (rue de Wynants)');
     box(g, 194, 3.5, 4, 0, -5.9, -92.5, weathered, 'South massif lower tier (rue de Wynants)');
     box(g, 4, 3.5, 181, 95, -2.6, 0, weathered, 'West massif retaining tier (rue des Minimes)');
     box(g, 4, 3.5, 185, 97.5, -5.9, 0, weathered, 'West massif lower tier (rue des Minimes)');
+    // The podium is ringed by terraces, sloped planes and stairs that absorb the level
+    // differences (inventory 30442: 11.10 m at rue des Minimes, 6 m at rue de Wynants,
+    // 4.80 m at rue aux Laines). West side: a plan incliné ramp from rue des Minimes
+    // (y≈-5.6) up to the terrace (y≈3.2) at z=0.
+    const ramp = mesh(g, new THREE.BoxGeometry(15.5, 0.6, 9), light, 99.2, -1.5, 0, 'Plan incliné west ramp (rue des Minimes to terrace)');
+    ramp.rotation.z = -Math.atan2(8.8, 11.6); // street end (local +X) low, terrace end high
+    // East side: a shorter plan incliné from rue aux Laines (4.80 m level difference).
+    const rampE = mesh(g, new THREE.BoxGeometry(13, 0.6, 9), light, -99.2, -0.8, 0, 'Plan incliné east ramp (rue aux Laines to terrace)');
+    rampE.rotation.z = Math.atan2(4.8, 11.6); // street end (local -X) low, terrace end high
+    // South side: an escalier descending the massif from the terrace edge to rue de Wynants.
+    for (let i = 0; i < 10; i++) {
+      box(g, 9, 0.5, 1.3, 0, 2.9 - i * 0.92, -89 - i * 1.25, weathered, 'Escalier du podium vers la rue de Wynants');
+    }
+    // Monument aux Marolles (1980) in contrebas of the rue de Wynants.
+    box(g, 6, 1.6, 6, 0, -7.2, -108, bluestone, 'Monument aux Marolles plinth (1980)');
+    cylinder(g, 0.5, 0.7, 5.2, 0, -3.4, -108, bronze, 10);
+    mesh(g, new THREE.SphereGeometry(0.55, 10, 8), bronze, 0, -0.6, -108, 'Monument aux Marolles figure');
+    // Mansard attic storey behind each range attic — real but invisible from the street
+    // (UNESCO tentative list 5357: "la plupart des ailes disposent derrière l'attique d'un
+    // étage mansardé, invisible depuis la rue").
+    for (const z of [61.5, -61.5]) {
+      box(g, 150, 3.6, 8, 0, 35.4, z, slate, 'Range mansard attic storey (invisible from the street)');
+      box(g, 152, 0.6, 8.6, 0, 37.5, z, zinc, 'Range mansard roof');
+      // Pedimented dormers (lucarnes à fronton) along the mansard roofs.
+      for (let x = -66; x <= 66; x += 12) {
+        box(g, 2.4, 2.8, 1.4, x, 38.6, z, light, 'Mansard dormer (lucarne à fronton)');
+        const dp = new THREE.Shape();
+        dp.moveTo(-1.7, 0); dp.lineTo(0, 1.2); dp.lineTo(1.7, 0); dp.closePath();
+        mesh(g, new THREE.ExtrudeGeometry(dp, { depth: 1.5, bevelEnabled: false }), light, x, 40.0, z, 'Mansard dormer pediment');
+      }
+    }
+    // Surrounding buildings of the real place: the Hôtel de Mérode-Westerloo (no 6 place
+    // Poelaert / 23 rue aux Laines, classé 1997) on the east side of the esplanade...
+    box(g, 26, 24, 34, -88, 12.3, 138, weathered, 'Hôtel de Mérode-Westerloo (6 place Poelaert / 23 rue aux Laines, classé)');
+    mesh(g, new THREE.ConeGeometry(15.5, 7, 4), slate, -88, 28.5, 138, 'Hôtel de Mérode-Westerloo hipped roof');
+    box(g, 28, 1.4, 36, -88, 24.9, 138, stone, 'Hôtel de Mérode-Westerloo cornice');
+    for (let z = 128; z <= 148; z += 5) for (const y of [6, 14, 22]) {
+      box(g, 0.35, 3.2, 1.8, -101.25, y, z, recess, 'Hôtel de Mérode-Westerloo window (rue aux Laines side)');
+      box(g, 0.35, 3.2, 1.8, -74.8, y, z, recess, 'Hôtel de Mérode-Westerloo window (place Poelaert side)');
+    }
+    // ...and the former hôtel "La Régence" (Ernest Jaspar, 1928-29, éclectique néo-Louis XIV)
+    // at no 3 place Poelaert, on the north side toward rue de la Régence.
+    box(g, 36, 22, 26, -30, 11.3, 172, ochre, 'Ancien hôtel La Régence (E. Jaspar, 1928-29, néo-Louis XIV)');
+    mesh(g, new THREE.ConeGeometry(14, 8, 4), slate, -30, 26.2, 172, 'Hôtel La Régence mansard roof');
+    box(g, 38, 1.2, 28, -30, 22.6, 172, weathered, 'Hôtel La Régence cornice');
+    for (let x = -42; x <= -18; x += 6) box(g, 1.8, 3.4, 0.35, x, 8, 185.1, recess, 'Hôtel La Régence window (place Poelaert side)');
   });
   addLandmark('cinquantenaire', (g) => {
     // Parc du Cinquantenaire: the U-shaped exhibition complex of the 1880 National Exhibition
