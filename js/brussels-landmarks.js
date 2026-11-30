@@ -10393,6 +10393,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Step rings base both park bandstands.
     cylinder(g, 6.6, 7.0, 0.3, -46, 0.15, 150, materials.paleStone, 12).name = 'Park bandstand base step';
     cylinder(g, 5.8, 6.2, 0.3, 46, 0.15, 210, materials.paleStone, 8).name = 'Park bandstand base step';
+
+    // A gate leaf closes the palace-park entrance in the Place du Trône fence.
+    box(g, 9, 3.0, 0.15, -120, 1.6, -46, materials.dark, 'Place du Trône fence gate leaf');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
