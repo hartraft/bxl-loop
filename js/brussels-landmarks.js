@@ -9322,6 +9322,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A string course bands the Place Royale facade block above its windows.
     box(g, 71, 0.22, 18.6, 0, 11.6, 505, materials.warmStone, 'Place Royale string course');
+
+    // Iron guard rails protect the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.06, 0.5, 1.8, side * 35.77, 2.3, 476 + i * 12, materials.bronze, 'Place Royale colonnade guard');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

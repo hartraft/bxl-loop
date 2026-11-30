@@ -2875,3 +2875,7 @@ testCase('a string course bands the Place Royale facade above its windows', () =
 testCase('cap strips finish the curved gallery roof segments', () => {
   assert.match(palace, /'Curved gallery roof cap'/);
 });
+
+testCase('iron guard rails protect the Place Royale colonnade windows', () => {
+  assert.match(palace, /'Place Royale colonnade guard'/);
+});
