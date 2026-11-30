@@ -10513,6 +10513,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.2, 0.26, 0.5, lx, 0.25, lz, materials.dark, 8).name = 'Place du Trône lamp plinth';
       }
     }
+
+    // Mid bars stiffen the park perimeter railing between the posts.
+    box(g, 344, 0.07, 0.1, 0, 0.62, 62, materials.dark, 'Park railing mid bar');
+    box(g, 344, 0.07, 0.1, 0, 0.62, 402, materials.dark, 'Park railing mid bar');
+    box(g, 0.1, 0.07, 340, -172, 0.62, 232, materials.dark, 'Park railing mid bar');
+    box(g, 0.1, 0.07, 340, 172, 0.62, 232, materials.dark, 'Park railing mid bar');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

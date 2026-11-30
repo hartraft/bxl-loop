@@ -3732,3 +3732,7 @@ testCase('Royal Stables courtyard kerb', () => {
 testCase('Place du Trône lamp plinths', () => {
   assert.match(palace, /'Place du Trône lamp plinth'/);
 });
+
+testCase('Park railing mid bars', () => {
+  assert.match(palace, /'Park railing mid bar'/);
+});
