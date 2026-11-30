@@ -7786,6 +7786,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const f of [[0, 7.9], [0, -9.9], [8.9, -1], [-9.9, -1]]) {
       box(g, 1.5, 0.15, 0.2, f[0], 25.2, f[1], ashlar, 'Dome drum oculus sill');
     }
+
+    // Sill bands sit under the rear range rear windows.
+    for (let rw = 0; rw < 10; rw++) {
+      box(g, 2.8, 0.2, 0.18, -45 + rw * 10, 9.2, -60.06, ashlar, 'Rear range rear window sill');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

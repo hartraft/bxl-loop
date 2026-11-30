@@ -3576,3 +3576,7 @@ testCase('Central balcony baluster bases', () => {
 testCase('Dome drum oculus sills', () => {
   assert.match(palace, /'Dome drum oculus sill'/);
 });
+
+testCase('Rear range rear window sills', () => {
+  assert.match(palace, /'Rear range rear window sill'/);
+});
