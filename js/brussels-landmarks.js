@@ -8738,6 +8738,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A contrasting sett crosswalk crosses the Rue Royale at the park exit.
     box(g, 14, 0.06, 3, 0, 0.06, 415, materials.pavingB, 'Rue Royale crosswalk');
+
+    // Keystones crown the arched arcade openings of the Place Royale.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.4, 0.5, 0.35, -24 + i * 6, 4.7, 496.0, materials.warmStone, 'Place Royale arcade keystone');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

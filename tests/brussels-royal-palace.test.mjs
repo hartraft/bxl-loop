@@ -2414,3 +2414,7 @@ testCase('a sett crosswalk crosses the Rue Royale at the park exit', () => {
 testCase('end blocks close both ends of each wing balcony rail cap', () => {
   assert.match(palace, /'Wing rail cap end block'/);
 });
+
+testCase('keystones crown the Place Royale arcade openings', () => {
+  assert.match(palace, /'Place Royale arcade keystone'/);
+});
