@@ -3776,3 +3776,7 @@ testCase('Perron landing side kerbs', () => {
 testCase('Parterre cross walks', () => {
   assert.match(palace, /'Parterre cross walk'/);
 });
+
+testCase('Garden gate piers', () => {
+  assert.match(palace, /'Garden gate pier'/);
+});

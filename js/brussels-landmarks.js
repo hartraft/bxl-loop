@@ -7910,6 +7910,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 2, 0.06, 4.6, side * 26, 0.04, 12.4, materials.pavingB, 'Parterre cross walk');
     }
+
+    // Piers flank the three gates opening onto the parterre axes.
+    for (const gx of [0, -26, 26]) {
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 2.2, 0.5, gx + side * 1.6, 1.1, 14, ashlar, 'Garden gate pier');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
