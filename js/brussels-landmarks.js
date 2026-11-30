@@ -9163,6 +9163,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       prbD.setMatrixAt(prbDi++, prbDd.matrix);
     }
     prbD.count = prbDi; prbD.name = 'Place Royale base dentil'; g.add(prbD);
+
+    // Kerbs edge both sides of the Place Royale facade door step.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.25, 1.0, side * 2.8, 0.12, 495.4, materials.pavingEdge, 'Place Royale facade step kerb');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

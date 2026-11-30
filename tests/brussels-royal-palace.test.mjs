@@ -2759,3 +2759,7 @@ testCase('a dentil course runs under the Place Royale base cornice', () => {
 testCase('alternating quoins strengthen the south avant-corps corners', () => {
   assert.match(palace, /'South avant-corps corner quoin'/);
 });
+
+testCase('kerbs edge both sides of the Place Royale facade door step', () => {
+  assert.match(palace, /'Place Royale facade step kerb'/);
+});
