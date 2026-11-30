@@ -7367,6 +7367,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const px = -30 + k * 6;
       box(g, 0.9, 0.05, 0.9, px, 0.98, 11.0, shadow, 'Flower pot soil');
     }
+
+    // Plantings crown the eleven great flower pots along the garden walk.
+    for (let k = 0; k < 11; k++) {
+      const px = -30 + k * 6;
+      mesh(g, new THREE.SphereGeometry(0.45, 10, 8), flowerMat, px, 1.2, 11.0, 'Flower pot planting');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

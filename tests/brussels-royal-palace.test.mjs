@@ -2951,3 +2951,7 @@ testCase('mullions divide the Place Royale colonnade door fanlights', () => {
 testCase('dark soil fills the eleven great flower pots', () => {
   assert.match(palace, /'Flower pot soil'/);
 });
+
+testCase('plantings crown the eleven great flower pots', () => {
+  assert.match(palace, /'Flower pot planting'/);
+});
