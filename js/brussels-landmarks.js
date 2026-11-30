@@ -10836,6 +10836,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A mane crest runs along the neck of the Godfrey horse.
     box(g, 0.24, 0.9, 0.5, 0, 6.3, 500.9, materials.bronze, 'Godfrey horse mane');
+
+    // A cap strip finishes the projecting cornice of the Palace of the Nation peristyle.
+    box(g, 54.4, 0.14, 3.3, 0, 17.1, 401.3, materials.warmStone, 'Palace of the Nation cornice cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

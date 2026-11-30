@@ -3996,3 +3996,7 @@ testCase('Parterre flower band edgings', () => {
 testCase('Perron lamp crossbars', () => {
   assert.match(palace, /'Perron lamp crossbar'/);
 });
+
+testCase('Palace of the Nation cornice cap', () => {
+  assert.match(palace, /'Palace of the Nation cornice cap'/);
+});
