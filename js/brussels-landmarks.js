@@ -8926,6 +8926,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const cz of [470.6, 495.4]) {
       box(g, 60.4, 0.14, 0.3, 0, 0.08, cz, materials.pavingEdge, 'Place Royale square kerb');
     }
+
+    // Cage rings hold the globes on the Rue Royale lamps.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.34, 0.34, 0.05, side * 3.5, 5.2, lz, materials.dark, 10).name = 'Rue Royale lamp cage';
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

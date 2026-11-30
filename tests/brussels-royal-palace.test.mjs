@@ -2565,3 +2565,7 @@ testCase('kerbs border the Place Royale sett square', () => {
 testCase('gilded finials crown the garden railing end posts', () => {
   assert.match(palace, /'Railing end post finial'/);
 });
+
+testCase('cage rings hold the Rue Royale lamp globes', () => {
+  assert.match(palace, /'Rue Royale lamp cage'/);
+});
