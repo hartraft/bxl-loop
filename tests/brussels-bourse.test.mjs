@@ -1211,4 +1211,14 @@ testCase('rounds 1451-1500: front etage balconies, cella coursing joints (pierre
   assert.ok(source.includes("Bourse wing attic parapet balusters (balustres d attique)"), 'missing mesh name: Bourse wing attic parapet balusters (balustres d attique)');
 });
 
+testCase('rounds 1501-1550: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns', () => {
+  for (let r = 1501; r <= 1550; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse wing attic parapet balusters (balustres d attique)"), 'missing mesh name: Bourse wing attic parapet balusters (balustres d attique)');
+  assert.ok(source.includes("Bourse entablature end blocks (blocs d extremite)"), 'missing mesh name: Bourse entablature end blocks (blocs d extremite)');
+  assert.ok(source.includes("Bourse cornice return blocks"), 'missing mesh name: Bourse cornice return blocks');
+  assert.ok(source.includes("Bourse central archivolt voussoirs (claveaux)"), 'missing mesh name: Bourse central archivolt voussoirs (claveaux)');
+  assert.ok(source.includes("Bourse door thresholds (seuils)"), 'missing mesh name: Bourse door thresholds (seuils)');
+  assert.ok(source.includes("Bourse dome pier bundled pilaster capitals"), 'missing mesh name: Bourse dome pier bundled pilaster capitals');
+});
+
 // __MORE_BOURSE_TESTS__

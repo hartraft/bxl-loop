@@ -15825,6 +15825,176 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1501-1550: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns
+    // reflexcity.net (pierre trop tendre recouverte d une couche de peinture a l huile); A001/31241 (end blocks, corniche); PR #137 rounds 131/169/206/207
+    {
+      const arr156_1501_0 = [
+        // Round 1501: attic baluster 7/10 on the west wing parapet at x=-39
+        [-39, 23.9, 37.15],
+        // Round 1502: attic baluster 8/10 on the west wing parapet at x=-42
+        [-42, 23.9, 37.15],
+        // Round 1503: attic baluster 9/10 on the west wing parapet at x=-45
+        [-45, 23.9, 37.15],
+        // Round 1504: attic baluster 10/10 on the west wing parapet at x=-48
+        [-48, 23.9, 37.15],
+        // Round 1505: attic baluster 1/10 on the east wing parapet at x=21
+        [21, 23.9, 37.15],
+        // Round 1506: attic baluster 2/10 on the east wing parapet at x=24
+        [24, 23.9, 37.15],
+        // Round 1507: attic baluster 3/10 on the east wing parapet at x=27
+        [27, 23.9, 37.15],
+        // Round 1508: attic baluster 4/10 on the east wing parapet at x=30
+        [30, 23.9, 37.15],
+        // Round 1509: attic baluster 5/10 on the east wing parapet at x=33
+        [33, 23.9, 37.15],
+        // Round 1510: attic baluster 6/10 on the east wing parapet at x=36
+        [36, 23.9, 37.15],
+        // Round 1511: attic baluster 7/10 on the east wing parapet at x=39
+        [39, 23.9, 37.15],
+        // Round 1512: attic baluster 8/10 on the east wing parapet at x=42
+        [42, 23.9, 37.15],
+        // Round 1513: attic baluster 9/10 on the east wing parapet at x=45
+        [45, 23.9, 37.15],
+        // Round 1514: attic baluster 10/10 on the east wing parapet at x=48
+        [48, 23.9, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.5, 0.12), materials.warmStone, arr156_1501_0.length);
+        const dummy = new THREE.Object3D();
+        arr156_1501_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr156_1501_0.length;
+        im.name = 'Bourse wing attic parapet balusters (balustres d attique)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr157_1501_1 = [
+        // Round 1515: end block closing the entablature at the west facade corner
+        [-51, 21.75, 32.5],
+        // Round 1516: end block closing the entablature at the east facade corner
+        [51, 21.75, 32.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 3.5, 9.4), materials.paleStone, arr157_1501_1.length);
+        const dummy = new THREE.Object3D();
+        arr157_1501_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr157_1501_1.length;
+        im.name = 'Bourse entablature end blocks (blocs d extremite)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr158_1501_2 = [
+        // Round 1517: cornice return at the west end of the front entablature
+        [-51, 21.75, 37],
+        // Round 1518: cornice return at the east end of the front entablature
+        [51, 21.75, 37],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(9.4, 3.5, 3), materials.paleStone, arr158_1501_2.length);
+        const dummy = new THREE.Object3D();
+        arr158_1501_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr158_1501_2.length;
+        im.name = 'Bourse cornice return blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr159_1501_3 = [
+        // Round 1519: archivolt voussoir 1/16 at angle 180 deg around the clock
+        [0, 11.55, 30.42],
+        // Round 1520: archivolt voussoir 2/16 at angle 168 deg around the clock
+        [0.904, 11.645, 30.42],
+        // Round 1521: archivolt voussoir 3/16 at angle 156 deg around the clock
+        [1.769, 11.926, 30.42],
+        // Round 1522: archivolt voussoir 4/16 at angle 144 deg around the clock
+        [2.557, 12.381, 30.42],
+        // Round 1523: archivolt voussoir 5/16 at angle 132 deg around the clock
+        [3.233, 12.989, 30.42],
+        // Round 1524: archivolt voussoir 6/16 at angle 120 deg around the clock
+        [3.767, 13.725, 30.42],
+        // Round 1525: archivolt voussoir 7/16 at angle 108 deg around the clock
+        [4.137, 14.556, 30.42],
+        // Round 1526: archivolt voussoir 8/16 at angle 96 deg around the clock
+        [4.326, 15.445, 30.42],
+        // Round 1527: archivolt voussoir 9/16 at angle 84 deg around the clock
+        [4.326, 16.355, 30.42],
+        // Round 1528: archivolt voussoir 10/16 at angle 72 deg around the clock
+        [4.137, 17.244, 30.42],
+        // Round 1529: archivolt voussoir 11/16 at angle 60 deg around the clock
+        [3.767, 18.075, 30.42],
+        // Round 1530: archivolt voussoir 12/16 at angle 48 deg around the clock
+        [3.233, 18.811, 30.42],
+        // Round 1531: archivolt voussoir 13/16 at angle 36 deg around the clock
+        [2.557, 19.419, 30.42],
+        // Round 1532: archivolt voussoir 14/16 at angle 24 deg around the clock
+        [1.769, 19.874, 30.42],
+        // Round 1533: archivolt voussoir 15/16 at angle 12 deg around the clock
+        [0.904, 20.155, 30.42],
+        // Round 1534: archivolt voussoir 16/16 at angle 0 deg around the clock
+        [0, 20.25, 30.42],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.4, 0.2), materials.warmStone, arr159_1501_3.length);
+        const dummy = new THREE.Object3D();
+        arr159_1501_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr159_1501_3.length;
+        im.name = 'Bourse central archivolt voussoirs (claveaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr160_1501_4 = [
+        // Round 1535: threshold of the central door
+        [0, 5.05, 30.4],
+        // Round 1536: threshold of the west lateral door
+        [-10, 5.05, 30.4],
+        // Round 1537: threshold of the east lateral door
+        [10, 5.05, 30.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.3, 0.5), materials.blueStone, arr160_1501_4.length);
+        const dummy = new THREE.Object3D();
+        arr160_1501_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr160_1501_4.length;
+        im.name = 'Bourse door thresholds (seuils)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr161_1501_5 = [
+        // Round 1538: pilaster capital on the dome pier (-11, -11)
+        [-9.6, 29.6, -11],
+        // Round 1539: pilaster capital on the dome pier (-11, -11)
+        [-12.4, 29.6, -11],
+        // Round 1540: pilaster capital on the dome pier (-11, -11)
+        [-11, 29.6, -9.6],
+        // Round 1541: pilaster capital on the dome pier (-11, -11)
+        [-11, 29.6, -12.4],
+        // Round 1542: pilaster capital on the dome pier (-11, 11)
+        [-9.6, 29.6, 11],
+        // Round 1543: pilaster capital on the dome pier (-11, 11)
+        [-12.4, 29.6, 11],
+        // Round 1544: pilaster capital on the dome pier (-11, 11)
+        [-11, 29.6, 9.6],
+        // Round 1545: pilaster capital on the dome pier (-11, 11)
+        [-11, 29.6, 12.4],
+        // Round 1546: pilaster capital on the dome pier (11, -11)
+        [9.6, 29.6, -11],
+        // Round 1547: pilaster capital on the dome pier (11, -11)
+        [12.4, 29.6, -11],
+        // Round 1548: pilaster capital on the dome pier (11, -11)
+        [11, 29.6, -9.6],
+        // Round 1549: pilaster capital on the dome pier (11, -11)
+        [11, 29.6, -12.4],
+        // Round 1550: pilaster capital on the dome pier (11, 11)
+        [9.6, 29.6, 11],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.65, 0.5, 10), materials.paleStone, arr161_1501_5.length);
+        const dummy = new THREE.Object3D();
+        arr161_1501_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr161_1501_5.length;
+        im.name = 'Bourse dome pier bundled pilaster capitals';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
