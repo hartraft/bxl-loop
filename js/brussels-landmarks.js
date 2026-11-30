@@ -7351,6 +7351,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const [px, pw, pd] of [[-13.5, 9, 2.6], [13.5, 9, 2.6], [-38, 34, 2.6], [38, 34, 2.6]]) {
       box(g, pw, 0.06, pd, px, 0.02, 12.4, moulding, 'Parterre retaining cap');
     }
+
+    // Inner flower bands nest inside the parterre flower bands.
+    for (const [px, pw] of [[-13.5, 9], [13.5, 9], [-38, 34], [38, 34]]) {
+      box(g, pw - 6, 0.06, 0.4, px, 0.06, 12.4, flowerMat, 'Parterre inner flower band');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

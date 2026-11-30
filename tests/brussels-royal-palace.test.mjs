@@ -2923,3 +2923,7 @@ testCase('coping courses finish the Place Royale colonnade parapets', () => {
 testCase('a sett strip runs down the centre of the Rue Royale paving', () => {
   assert.match(palace, /'Rue Royale centre sett strip'/);
 });
+
+testCase('inner flower bands nest inside the parterre flower bands', () => {
+  assert.match(palace, /'Parterre inner flower band'/);
+});
