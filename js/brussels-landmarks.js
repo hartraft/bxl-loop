@@ -10474,6 +10474,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.3, 6, 3.6, side * 91.05, 3, 413.4, materials.dark, 'Palace of the Nation wing end door');
     }
+
+    // Decorative panels divide the frieze band above the Palace of the Nation architrave.
+    for (let i = 0; i < 9; i++) {
+      box(g, 4, 0.7, 0.12, -20 + i * 5, 16.2, 401.9, materials.warmStone, 'Palace of the Nation frieze panel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
