@@ -112,11 +112,72 @@ const bourseSurroundings = [
   { name: 'Cafe de la Bourse no. 78', x: 34, z: 130, hx: 15, hz: 8, maxY: 25 }
 ];
 
+// Parc du Cinquantenaire arcade (Charles Girault, 1905). Local +X = north, local +Z = east:
+// the triple arch spans north-south, and the avenue de Tervueren axis runs through the central
+// bay, so the three arch openings (central bay x -6.6..6.6) must stay open.
+const cinquantenaire = [
+  // The four massive piers of the triple arch (60 m wide arcade, three equal 14.67 m bays;
+  // piers at x = ±28 outer / ±9.333 inner). The central bay |x| < 7.333 stays open.
+  { name: 'arcade north outer pier', x: -28, z: 0, hx: 2.5, hz: 4.5, maxY: 26 },
+  { name: 'arcade north inner pier', x: -9.333, z: 0, hx: 2.0, hz: 4.5, maxY: 26 },
+  { name: 'arcade south inner pier', x: 9.333, z: 0, hx: 2.0, hz: 4.5, maxY: 26 },
+  { name: 'arcade south outer pier', x: 28, z: 0, hx: 2.5, hz: 4.5, maxY: 26 },
+  // The U-shaped complex east of the arcade (Tervueren side): Bordiau pavilions at the
+  // hemicycle ends and the great halls running east along the north/south of the park.
+  { name: 'north Bordiau hall', x: 140, z: 196, hx: 34, hz: 95, maxY: 30 },
+  { name: 'south museum pavilion', x: -140, z: 196, hx: 34, hz: 110, maxY: 34 },
+  { name: 'north museum wing', x: 116, z: 51, hx: 30, hz: 30, maxY: 24 },
+  { name: 'south museum wing', x: -116, z: 51, hx: 30, hz: 30, maxY: 24 },
+  // Girault's 1908 portico in front of the north pavilion (cannons on its pedestals).
+  { name: 'north pavilion portico (Girault 1908)', x: 82, z: 51, hx: 17, hz: 16, maxY: 26 },
+  // The 1910 link buildings between halls and colonnade.
+  { name: '1910 link building north', x: 118, z: 86, hx: 12, hz: 17, maxY: 14 },
+  { name: '1910 link building south', x: -118, z: 86, hx: 12, hz: 17, maxY: 14 },
+  // IRPA laboratories and library (1962) on the avenue de la Renaissance side.
+  { name: 'IRPA building 1962', x: 380, z: -272, hx: 17, hz: 32, maxY: 28 }
+];
+
+// Esplanade, park grounds and north-west corner pavilions (Great Mosque, Horta pavilion,
+// Pioneers in Congo monument) — added round by round.
+const cinquantenaireSurroundings = [
+  { name: 'Great Mosque (Oriental Pavilion 1897)', x: 272, z: -339, hx: 12, hz: 10, maxY: 20 },
+  { name: 'Great Mosque minaret', x: 286, z: -351, hx: 2.6, hz: 2.6, maxY: 44 },
+  { name: 'Horta Pavilion of Human Passions', x: 300, z: -300, hx: 9, hz: 7, maxY: 11 },
+  { name: 'Congo monument curved wall', x: 315, z: -210, hx: 17, hz: 5, maxY: 11 },
+  { name: 'Congo monument basin rim', x: 315, z: -210, hx: 16.5, hz: 16.5, maxY: 1.2 },
+  { name: 'East great fountain basin rim', x: 49, z: 252, hx: 27, hz: 27, maxY: 1.2 },
+  { name: 'Retired people pavilion 1950s', x: 270, z: 70, hx: 5, hz: 4, maxY: 5 },
+  { name: 'Merode metro kiosk', x: -20, z: 316, hx: 5, hz: 5, maxY: 4 },
+  // Park statuary pedestals.
+  { name: 'Le Faucheur pedestal', x: -40, z: -180, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Les Bâtisseurs de villes pedestal', x: 40, z: -150, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Le dogue d Ulm pedestal', x: -60, z: 40, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Tour Beyaert pedestal', x: 180, z: -60, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Monument Albert Thys pedestal', x: 220, z: -100, hx: 1.4, hz: 1.4, maxY: 5 }
+];
+
+// The Schuman roundabout and the EU buildings west of the park — its own landmark so its
+// bounding-box exclusion zone stays over the roundabout block (Codex finding #4741529293).
+// Local frame: anchored at the roundabout (50.8424, 4.3839), rotation.y = PI/2 (+X = north).
+const schumanQuarter = [
+  { name: 'Schuman roundabout central island + Schuman bust', x: 0, z: 0, hx: 14, hz: 14, maxY: 4 },
+  { name: 'Schuman metro kiosk', x: 0, z: 14, hx: 4, hz: 4, maxY: 4 },
+  { name: 'Berlaymont star building (EC HQ)', x: 228, z: 43, hx: 54, hz: 54, maxY: 98 },
+  { name: 'Europa building (former Résidence Palace)', x: -142, z: 113, hx: 75, hz: 13, maxY: 36 },
+  { name: 'Europa glass extension 2016', x: -142, z: 149, hx: 20, hz: 20, maxY: 42 },
+  { name: 'Justus Lipsius building', x: -158, z: 92, hx: 65, hz: 11, maxY: 46 },
+  { name: 'Lex building', x: -210, z: 134, hx: 30, hz: 10, maxY: 32 },
+  { name: 'Charlemagne building (170 rue de la Loi)', x: 60, z: -96, hx: 45, hz: 12, maxY: 48 }
+];
+
 export const BRUSSELS_LANDMARK_COLLIDER_LAYOUT = Object.freeze({
   palaisDeJustice: Object.freeze(palaisDeJustice.map(Object.freeze)),
   montDesArts: Object.freeze(montDesArts.map(Object.freeze)),
   bourse: Object.freeze(bourse.map(Object.freeze)),
-  bourseSurroundings: Object.freeze(bourseSurroundings.map(Object.freeze))
+  bourseSurroundings: Object.freeze(bourseSurroundings.map(Object.freeze)),
+  cinquantenaire: Object.freeze(cinquantenaire.map(Object.freeze)),
+  cinquantenaireSurroundings: Object.freeze(cinquantenaireSurroundings.map(Object.freeze)),
+  schumanQuarter: Object.freeze(schumanQuarter.map(Object.freeze))
 });
 
 /** Convert local OBB descriptors into the shared world-space AABB + OBB collider format. */

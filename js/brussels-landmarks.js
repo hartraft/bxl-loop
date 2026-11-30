@@ -130,7 +130,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     if (id === 'palaceSurroundings') root.rotation.y = Math.PI; // same frame as the palace: local +Z = north toward the park
     if (id === 'palaisDeJustice') root.rotation.y = PALAIS_DE_JUSTICE_ROTATION; // monumental entrance faces Place Poelaert (facade normal bearing ~42 deg)
     if (id === 'montDesArts') root.rotation.y = MONT_DES_ARTS_ROTATION; // local +Z points southeast; the garden descends northwest
-    if (id === 'cinquantenaire') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south
+    if (id === 'cinquantenaire' || id === 'cinquantenaireSurroundings' || id === 'schumanQuarter') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south; schuman uses the same axes
     if (id === 'bourse' || id === 'bourseSurroundings') root.rotation.y = BOURSE_ROTATION; // main facade faces Place de la Bourse (bearing ~306 deg)
     build(root);
     if (id === 'grandPlace') {
@@ -12020,23 +12020,38 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 4, 3.5, 185, 97.5, -5.9, 0, weathered, 'West massif lower tier (rue des Minimes)');
   });
   addLandmark('cinquantenaire', (g) => {
-    // Parc du Cinquantenaire: a full architectural ensemble on the great east-west axis.
-    // Local +Z is the park's ceremonial front; the triple arch and hemicycle dominate the composition.
-    const stone = new THREE.MeshStandardMaterial({ color: 0xd7cdbb, roughness: 0.88 });
-    const cutStone = new THREE.MeshStandardMaterial({ color: 0xc4b9a5, roughness: 0.9 });
-    const shadow = new THREE.MeshStandardMaterial({ color: 0x343a3b, roughness: 0.85 });
+    // Parc du Cinquantenaire: the U-shaped exhibition complex of the 1880 National Exhibition
+    // (architect Gédéon Bordiau), with the monumental triple arcade redesigned by the French
+    // architect Charles Girault and inaugurated by Leopold II on 27 September 1905.
+    // Local frame: +X = north, +Z = east (rotation.y = PI/2). The arcade faces the city centre
+    // (local -Z = west, on the rue de la Loi axis); the avenue de Tervueren axis leaves the
+    // central bay toward local +Z (east). The great esplanade lies in front of the arcade (-Z).
+    //
+    // Round 2: real massing and material — the arcade is 60 m wide and over 40 m high, in blue
+    // stone (petit granit du Hainaut) on concrete, with two identical faces and three bays of
+    // equal width (en/fr Wikipedia "Arcades du Cinquantenaire"; monument.heritage.brussels
+    // 18722 "Arcade et hémicycle"; foundation stone 4 January 1905, 450 workers in 8 months,
+    // cost 7,500,000 francs-or, protected 29 June 1984).
+    const stone = materials.blueStone; // petit granit du Hainaut
+    const cutStone = new THREE.MeshStandardMaterial({ color: 0x8b939c, roughness: 0.9 });
+    const shadow = new THREE.MeshStandardMaterial({ color: 0x2f3436, roughness: 0.85 });
     const roof = new THREE.MeshStandardMaterial({ color: 0x454b49, roughness: 0.92 });
     const bronze = new THREE.MeshStandardMaterial({ color: 0x76613d, metalness: 0.58, roughness: 0.55 });
     const arch = new THREE.Group();
     arch.name = 'Cinquantenaire monumental triple triumphal arch';
     g.add(arch);
-    // Solid piers define three openings, with the central opening taller and wider.
-    for (const x of [-19, -8.4, 8.4, 19]) {
-      box(arch, x === -19 || x === 19 ? 4.2 : 3.6, 25, 8, x, 12.5, 0, stone, 'Arcade massive pier');
-      box(arch, 4.8, 1.0, 8.8, x, 24.5, 0, cutStone, 'Pier capital');
-      box(arch, 4.8, 1.1, 8.8, x, 0.55, 0, cutStone, 'Pier plinth');
+    // Four massive piers leave three bays of equal width (14.67 m); piers at x = ±28 (outer,
+    // 5 m wide) and x = ±9.333 (inner, 4 m wide). The avenue de Tervueren axis runs through the
+    // central bay (|x| < 7.333), so the colliders keep it open.
+    const pierX = [-28, -9.333, 9.333, 28];
+    for (const x of pierX) {
+      const w = Math.abs(x) > 20 ? 5 : 4;
+      box(arch, w, 26, 9, x, 13, 0, stone, 'Arcade massive pier (petit granit du Hainaut on concrete)');
+      box(arch, w + 0.6, 1.0, 9.6, x, 25.5, 0, cutStone, 'Pier capital');
+      box(arch, w + 0.6, 1.1, 9.6, x, 0.55, 0, cutStone, 'Pier plinth');
     }
-    // Three genuine arch rings, each with a dark recessed passage and radial voussoirs.
+    // Three genuine semicircular (plein cintre) arch rings of equal radius, with dark recessed
+    // passages and radial voussoirs.
     function archRing(parent, cx, spring, radius, thickness, depth, name) {
       const shape = new THREE.Shape();
       shape.moveTo(cx - radius, 0); shape.lineTo(cx - radius, spring);
@@ -12051,24 +12066,61 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       mesh(parent, geom, stone, 0, 0, -depth / 2, name);
       box(parent, radius * 2 - thickness * 2, spring * 1.95, 0.2, cx, spring * 0.96, depth / 2 + 0.12, shadow, name + ' recessed passage');
     }
-    archRing(arch, -13.2, 10.5, 5.2, 1.35, 8.6, 'West triumphal arch');
-    archRing(arch, 0, 12.4, 8.4, 1.7, 9.0, 'Central triumphal arch');
-    archRing(arch, 13.2, 10.5, 5.2, 1.35, 8.6, 'East triumphal arch');
-    // Upper attic, inscription band, cornices and balustrade.
-    box(arch, 46, 4.0, 9.2, 0, 27, 0, stone, 'Arcade attic');
-    box(arch, 48, 0.85, 10, 0, 29.4, 0, cutStone, 'Arcade upper cornice');
-    box(arch, 46, 0.7, 9.4, 0, 31.0, 0, stone, 'Arcade crown');
-    for (let i = 0; i < 23; i++) box(arch, 0.45, 1.25, 0.45, -22 + i * 2, 31.8, 0, cutStone, 'Attic baluster');
-    // Fluted engaged pilasters and paired columns articulate the monumental face.
-    for (const x of [-21.2, -16.2, -10.0, -5.0, 5.0, 10.0, 16.2, 21.2]) {
-      cylinder(arch, 0.55, 0.65, 8.4, x, 16.0, 4.35, stone, 18);
-      cylinder(arch, 0.78, 0.78, 0.45, x, 11.8, 4.35, cutStone, 18);
-      cylinder(arch, 0.78, 0.78, 0.45, x, 20.2, 4.35, cutStone, 18);
+    archRing(arch, -18.667, 18, 7.333, 1.6, 9.4, 'West triumphal arch');
+    archRing(arch, 0, 18, 7.333, 1.6, 9.4, 'Central triumphal arch');
+    archRing(arch, 18.667, 18, 7.333, 1.6, 9.4, 'East triumphal arch');
+    // Round 3: the semicircular soffits are coffered in stone caissons — half decorated with a
+    // laurel wreath, half with the siglum "Regi Lege Libertati" ("Le Roi, la Loi, la Liberté",
+    // one of Belgium's official pledges) (en/fr Wikipedia, Arcades du Cinquantenaire).
+    {
+      const laurelGeo = new THREE.BoxGeometry(1.2, 0.28, 1.5);
+      const siglumGeo = new THREE.BoxGeometry(1.2, 0.28, 1.5);
+      const laurel = new THREE.InstancedMesh(laurelGeo, cutStone, 60);
+      const siglum = new THREE.InstancedMesh(siglumGeo, cutStone, 60);
+      laurel.name = 'Arcade soffit caisson - laurel wreath (couronne de laurier)';
+      siglum.name = 'Arcade soffit caisson - Regi Lege Libertati siglum (Le Roi, la Loi, la Liberte)';
+      const dummy = new THREE.Object3D();
+      let nl = 0, ns = 0;
+      for (const cx of [-18.667, 0, 18.667]) {
+        for (let k = 0; k <= 10; k++) {
+          const a = Math.PI * (0.083 + 0.834 * k / 10); // 15 deg .. 165 deg
+          for (const zr of [-3, 0, 3]) {
+            dummy.position.set(cx + Math.cos(a) * 6.85, 18 + Math.sin(a) * 6.85, zr);
+            dummy.rotation.set(0, -a + Math.PI / 2, 0);
+            dummy.updateMatrix();
+            if ((nl + ns) % 2 === 0) { laurel.setMatrixAt(nl++, dummy.matrix); } else { siglum.setMatrixAt(ns++, dummy.matrix); }
+          }
+        }
+      }
+      laurel.count = nl; siglum.count = ns;
+      laurel.castShadow = siglum.castShadow = true;
+      arch.add(laurel); arch.add(siglum);
     }
-    // Quadriga: bronze chariot, driver and four rearing horses, modelled as a readable skyline silhouette.
+    // Upper attic (housing the exhibition room under the quadriga), cornices and balustrade.
+    box(arch, 60, 12, 9, 0, 32, 0, stone, 'Arcade attic with exhibition room under the quadriga');
+    box(arch, 62, 1.2, 10, 0, 38.6, 0, cutStone, 'Arcade upper cornice');
+    box(arch, 60, 0.8, 9.4, 0, 39.6, 0, stone, 'Arcade crown');
+    for (let i = 0; i < 30; i++) box(arch, 0.45, 1.2, 0.45, -29 + i * 2, 40.4, 0, cutStone, 'Attic baluster');
+    // Engaged fluted columns articulate both identical faces: a pair on each pier face.
+    for (const x of pierX) {
+      for (const dx of [-1.3, 1.3]) {
+        for (const face of [-1, 1]) {
+          cylinder(arch, 0.55, 0.68, 26, x + dx, 13, face * 4.85, stone, 18);
+          cylinder(arch, 0.8, 0.8, 0.45, x + dx, 0.9, face * 4.85, cutStone, 18);
+          cylinder(arch, 0.8, 0.8, 0.45, x + dx, 25.4, face * 4.85, cutStone, 18);
+        }
+      }
+    }
+    // Round 4: the bronze quadriga "Brabant Raising the National Flag" (Le Brabant élevant le
+    // drapeau national) — figures by Thomas Vinçotte, horses by Jules Lagae, cast in pieces at
+    // Karlsruhe, restored 1988; the pedestal's avenue de Tervueren (east) face bears the
+    // inscription "This monument was erected in 1905 for the glorification of the independence
+    // of Belgium" with the year in Roman numerals MCMV (en Wikipedia, Cinquantenaire Arcade).
+    box(arch, 20, 1.6, 7, 0, 40.8, 0, stone, 'Quadriga pedestal (inscription face toward avenue de Tervueren)');
+    box(arch, 6, 1.0, 0.15, 0, 41.3, 3.58, cutStone, 'Quadriga pedestal inscription plaque MCMV 1905 (avenue de Tervueren face)');
     const q = new THREE.Group();
-    q.name = 'Bronze quadriga by Thomas Vinçotte and Jules Lagae';
-    q.position.set(0, 32.1, -0.2);
+    q.name = 'Bronze quadriga "Brabant Raising the National Flag" (Thomas Vinçotte / Jules Lagae, 1905, cast at Karlsruhe, restored 1988)';
+    q.position.set(0, 41.6, 0);
     arch.add(q);
     box(q, 5.8, 1.0, 2.4, 0, 1.4, 0, bronze, 'Quadriga chariot body');
     for (const x of [-2.7, 2.7]) {
@@ -12078,74 +12130,1014 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(q, 0.055, 0.055, 1.9, x, 1.35, -0.25, bronze, 6).rotation.set(0, a, Math.PI / 2);
       }
     }
-    // Standing allegorical driver with a raised arm and a simple laurel standard.
+    // Brabant personified: a standing female charioteer raising the national flag.
     cylinder(q, 0.48, 0.62, 2.2, 0, 3.0, 0.1, bronze, 12);
-    mesh(q, new THREE.SphereGeometry(0.48, 12, 10), bronze, 0, 4.35, 0.1, 'Quadriga figure head');
+    mesh(q, new THREE.SphereGeometry(0.48, 12, 10), bronze, 0, 4.35, 0.1, 'Quadriga Brabant figure head');
     cylinder(q, 0.12, 0.12, 2.1, 0.95, 4.0, 0.1, bronze, 8).rotation.z = -0.8;
-    // Four horses across the chariot: body, raised neck/head, and separated legs.
+    const flagBlack = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9 });
+    const flagYellow = new THREE.MeshStandardMaterial({ color: 0xf2c230, roughness: 0.9 });
+    const flagRed = new THREE.MeshStandardMaterial({ color: 0xce1126, roughness: 0.9 });
+    for (let s = 0; s < 3; s++) {
+      box(q, 0.02, 0.85, 0.95, 1.95, 5.1, -0.475 + s * 0.95, [flagBlack, flagYellow, flagRed][s], 'Quadriga national flag stripe (black/yellow/red)');
+    }
+    // Round 45: chariot side panels and the flag pole base.
+    for (const s of [-1, 1]) box(q, 5.9, 0.8, 0.15, 0, 1.7, s * 1.25, bronze, 'Quadriga chariot side panel');
+    cylinder(q, 0.06, 0.06, 1.4, 0.95, 3.3, 0.1, bronze, 6).name = 'Quadriga flag pole base';
+    // Four horses across the chariot (Jules Lagae): body, raised neck/head, separated legs.
     for (let i = 0; i < 4; i++) {
       const x = -4.5 + i * 3;
-      const body = mesh(q, new THREE.SphereGeometry(1.35, 12, 10), bronze, x, 2.3, 1.2, 'Quadriga horse body');
+      const body = mesh(q, new THREE.SphereGeometry(1.35, 12, 10), bronze, x, 2.3, 1.2, 'Quadriga horse body (Jules Lagae)');
       body.scale.set(1.55, 0.78, 0.72);
-      const neck = mesh(q, new THREE.CylinderGeometry(0.48, 0.7, 2.2, 10), bronze, x + (i < 2 ? -0.45 : 0.45), 3.8, 1.1);
+      const neck = mesh(q, new THREE.CylinderGeometry(0.48, 0.7, 2.2, 10), bronze, x + (i < 2 ? -0.45 : 0.45), 3.6, 1.1);
       neck.rotation.z = i < 2 ? -0.35 : 0.35;
-      mesh(q, new THREE.SphereGeometry(0.62, 10, 8), bronze, x + (i < 2 ? -0.9 : 0.9), 4.8, 1.1, 'Horse head');
+      mesh(q, new THREE.SphereGeometry(0.62, 10, 8), bronze, x + (i < 2 ? -0.9 : 0.9), 4.5, 1.1, 'Horse head');
       for (const dx of [-0.8, 0.8]) {
         const leg = cylinder(q, 0.13, 0.18, 2.0, x + dx, 1.05, 1.25, bronze, 8);
         leg.rotation.z = dx < 0 ? -0.22 : 0.22;
       }
     }
-    // Semicircular double colonnade connecting the arch to the north and south museum pavilions.
+    // Round 4b: a huge tricolour flag is fixed under the central arch for important events
+    // (fr Wikipedia, Arcades du Cinquantenaire: "Un immense drapeau tricolore est fixé sous
+    // l'Arc lors d'événements importants").
+    for (let s = 0; s < 3; s++) {
+      box(arch, 2.4, 5.0, 0.06, -2.4 + s * 2.4, 22.6, 0, [flagBlack, flagYellow, flagRed][s], 'Tricolour flag fixed under the central arch for events (stripe ' + (s + 1) + ')');
+    }
+    // Round 7: a spiral staircase, now flanked by an elevator, reaches the exhibition room under
+    // the quadriga and the two terraces beside it (en Wikipedia, Cinquantenaire Arcade).
+    box(arch, 1.6, 6, 1.6, 0, 43.5, 3.4, materials.glass, 'Arcade elevator shaft beside the spiral staircase (exhibition room under the quadriga)');
+    for (const side of [-1, 1]) {
+      box(arch, 9, 0.3, 6.5, side * 15, 40.2, 0, cutStone, 'Arcade terrace beside the quadriga');
+      for (let i = 0; i < 5; i++) box(arch, 0.12, 1.0, 0.12, side * 15, 40.9, -2.9 + i * 1.45, cutStone, 'Terrace railing post');
+    }
+    // Round 5: at the foot of the piers, on either sidewall, eight seated statues personify the
+    // Belgian provinces (Brabant is the quadriga above): Hainaut and Limburg by Albert Desenfans,
+    // Antwerp and Liège by Charles van der Stappen, East and West Flanders by Jef Lambeaux,
+    // Namur and Luxembourg by Guillaume de Groot (en Wikipedia, Cinquantenaire Arcade).
+    const provinces = [
+      ['Hainaut', 'Albert Desenfans'], ['Limburg', 'Albert Desenfans'],
+      ['Antwerp', 'Charles van der Stappen'], ['Liège', 'Charles van der Stappen'],
+      ['East Flanders', 'Jef Lambeaux'], ['West Flanders', 'Jef Lambeaux'],
+      ['Namur', 'Guillaume de Groot'], ['Luxembourg', 'Guillaume de Groot']
+    ];
+    provinces.forEach(([province, sculptor], i) => {
+      const x = pierX[i % 4];
+      const face = i < 4 ? -1 : 1; // four on the city (west) face, four on the Tervueren (east) face
+      const z = face * 5.6;
+      box(arch, 1.8, 2.4, 1.8, x, 1.2, z, cutStone, `Province of ${province} statue pedestal (${sculptor})`);
+      const fig = mesh(arch, new THREE.SphereGeometry(0.55, 10, 8), stone, x, 3.1, z, `Province of ${province} seated statue (${sculptor})`);
+      fig.scale.set(1, 1.25, 0.9);
+      mesh(arch, new THREE.SphereGeometry(0.3, 10, 8), stone, x, 4.15, z, `Province of ${province} statue head (${sculptor})`);
+      box(arch, 1.0, 0.5, 0.9, x, 2.75, z, stone, `Province of ${province} statue lap (${sculptor})`);
+    });
+    // Round 6: twelve spandrels carry allegories of the Arts and the Industry (en Wikipedia,
+    // Cinquantenaire Arcade) — six on each of the two identical faces, alternating.
+    {
+      let n = 0;
+      for (const cx of [-18.667, 0, 18.667]) {
+        for (const dx of [-4.8, 4.8]) {
+          for (const face of [-1, 1]) {
+            const kind = n % 2 === 0 ? 'Arts' : 'Industry';
+            box(arch, 2.6, 2.2, 0.35, cx + dx, 24.7, face * 4.85, cutStone, `Spandrel allegory of ${kind} (${n + 1}/12)`);
+            n++;
+          }
+        }
+      }
+    }
+    // Round 47: frames around the twelve spandrel reliefs.
+    {
+      const frameGeo = new THREE.BoxGeometry(3.0, 2.6, 0.18);
+      const frames = new THREE.InstancedMesh(frameGeo, stone, 12);
+      frames.name = 'Spandrel relief frames (12)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-18.667, 0, 18.667]) {
+        for (const dx of [-4.8, 4.8]) {
+          for (const face of [-1, 1]) {
+            dummy.position.set(cx + dx, 24.7, face * 4.72);
+            dummy.updateMatrix();
+            frames.setMatrixAt(n++, dummy.matrix);
+          }
+        }
+      }
+      frames.castShadow = false;
+      arch.add(frames);
+    }
+    // Round 10: the hemicycle (double semicircular colonnade) at real scale, connecting the
+    // arcade to the north and south pavilions on the east (Tervueren) side — Bordiau's plan:
+    // "deux pavilions reliés entre eux par des colonnades semi-circulaires avec au centre une
+    // arcade" (fr Wikipedia, Arcades du Cinquantenaire); the colonnade was completed in 1888.
     for (let row = 0; row < 2; row++) {
-      const radius = row === 0 ? 47 : 53;
-      for (let i = 0; i <= 24; i++) {
-        const a = Math.PI * (0.12 + 0.76 * i / 24);
+      const radius = row === 0 ? 140 : 146;
+      for (let i = 0; i <= 50; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 50);
         const x = Math.cos(a) * radius;
-        const z = 6 + Math.sin(a) * radius * 0.58;
-        cylinder(g, 0.52, 0.62, 10.5, x, 5.25, z, stone, 16);
-        cylinder(g, 0.78, 0.78, 0.45, x, 0.25, z, cutStone, 16);
-        cylinder(g, 0.78, 0.78, 0.45, x, 10.5, z, cutStone, 16);
+        const z = 6 + Math.sin(a) * radius * 0.55;
+        cylinder(g, 0.9, 1.05, 12, x, 6, z, stone, 16);
+        cylinder(g, 1.3, 1.3, 0.6, x, 0.3, z, cutStone, 16);
+        cylinder(g, 1.3, 1.3, 0.6, x, 12, z, cutStone, 16);
       }
     }
     // Horizontal entablature segments visually bind the double colonnade into a hemicycle.
-    for (const radius of [47, 53]) {
+    for (const radius of [140, 146]) {
       const pts = [];
-      for (let i = 0; i <= 48; i++) {
-        const a = Math.PI * (0.12 + 0.76 * i / 48);
-        pts.push(new THREE.Vector3(Math.cos(a) * radius, 10.65, 6 + Math.sin(a) * radius * 0.58));
+      for (let i = 0; i <= 64; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 64);
+        pts.push(new THREE.Vector3(Math.cos(a) * radius, 12.6, 6 + Math.sin(a) * radius * 0.55));
       }
-      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.65, 8, false), cutStone, 0, 0, 0, 'Hemicycle entablature');
+      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.9, 8, false), cutStone, 0, 0, 0, 'Hemicycle entablature');
     }
-    // Distinct north Bordiau hall and south museum pavilion, flanking the central axis.
-    box(g, 34, 19, 26, -69, 9.5, -7, stone, 'North Bordiau exhibition hall');
-    box(g, 36, 2.0, 28, -69, 20, -7, cutStone, 'North hall cornice');
-    box(g, 36, 2.4, 28, -69, 21.8, -7, roof, 'North hall roof');
-    box(g, 33, 17, 24, 69, 8.5, -7, stone, 'South museum pavilion');
-    box(g, 35, 1.5, 26, 69, 17.3, -7, cutStone, 'South pavilion cornice');
-    box(g, 34, 2.2, 25, 69, 19.0, -7, roof, 'South pavilion roof');
-    // Long museum wings with repeated high windows, but lower and quieter than the triumphal arch.
+    // Round 9: the originally open colonnade was closed at the rear by a wall in 1905; from 1912
+    // the wall carried the 360 m² mosaic frieze "The glorification of peaceful and heroic
+    // Belgium" by Jean Delville, conceived 1922-1926 and completed 1932; six painters (Delville,
+    // Montald, Fabry, Ciamberlani, Dierickx, Vloors) each designed six cartoons, mosaics 3 m high
+    // along the top of the wall, executed by Jean Lahaye and Emile Van Asbroeck (A. Godchol).
+    const mosaicArtists = ['Jean Delville', 'Constant Montald', 'Emile Fabry', 'Albert Ciamberlani', 'Omer Dierickx', 'Emile Vloors'];
+    {
+      for (let i = 0; i <= 32; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 32);
+        const x = Math.cos(a) * 149.5;
+        const z = 6 + Math.sin(a) * 149.5 * 0.55;
+        const wall = box(g, 12.8, 14, 0.9, x, 7, z, stone, 'Hemicycle rear wall (colonnade closed at the rear by a wall in 1905)');
+        wall.rotation.y = Math.atan2(-(Math.cos(a) * 149.5 * 0.55), -Math.sin(a) * 149.5);
+      }
+      const panelGeo = new THREE.BoxGeometry(8.0, 3.0, 0.2);
+      const mosaicMat = new THREE.MeshStandardMaterial({ color: 0xc69a42, roughness: 0.4, metalness: 0.35 });
+      mosaicArtists.forEach((artist, ai) => {
+        const panels = new THREE.InstancedMesh(panelGeo, mosaicMat, 6);
+        panels.name = `Delville hemicycle mosaic panels by ${artist} (6 cartoons, 3 m high, glorification of peaceful and heroic Belgium, completed 1932)`;
+        const dummy = new THREE.Object3D();
+        for (let k = 0; k < 6; k++) {
+          const i = ai * 6 + k;
+          const a = Math.PI * (0.18 + 0.64 * i / 35);
+          dummy.position.set(Math.cos(a) * 148.4, 11.2, 6 + Math.sin(a) * 148.4 * 0.55);
+          dummy.rotation.y = Math.atan2(-(Math.cos(a) * 148.4 * 0.55), -Math.sin(a) * 148.4);
+          dummy.updateMatrix();
+          panels.setMatrixAt(k, dummy.matrix);
+        }
+        panels.castShadow = true;
+        g.add(panels);
+      });
+    }
+    // Round 11: the north Bordiau hall (1880, the oldest building of the complex — Royal Museum
+    // of the Armed Forces since 1923, inaugurated by Albert I on 22 July 1923): rectangular plan
+    // with a projection at each corner, masonry with an iron single-span frame of eight vast
+    // arches, cast-iron buttresses with arcades, and a saddleback skylight glazed on its
+    // vertical walls (en Wikipedia, Royal Museum of the Armed Forces).
+    {
+      const hx = 140, hz = 196; // north hall centre, east of the hemicycle
+      box(g, 68, 24, 190, hx, 12, hz, stone, 'North Bordiau hall (1880, oldest building; iron single-span of eight vast arches)');
+      for (const cx of [-1, 1]) for (const cz of [-1, 1]) {
+        box(g, 12, 28, 12, hx + cx * 31, 14, hz + cz * 88, stone, 'North hall corner projection');
+      }
+      box(g, 70, 7, 192, hx, 27.5, hz, roof, 'North hall saddleback roof');
+      box(g, 10, 9, 182, hx, 28.5, hz, materials.glass, 'North hall saddleback skylight (only thin vertical walls glazed)');
+      for (let i = 0; i < 8; i++) {
+        box(g, 4, 24, 8, hx - 36, 12, hz - 80 + i * 23, shadow, 'North hall cast-iron buttress with arcade on masonry buttress (8 vast arches)');
+      }
+      const winGeo = new THREE.BoxGeometry(2.2, 8, 0.25);
+      const wins = new THREE.InstancedMesh(winGeo, shadow, 36);
+      wins.name = 'North hall metal-framed windows on the park facade';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 36; i++) {
+        dummy.position.set(hx - 34.2, 8 + (i % 3) * 6, hz - 88 + Math.floor(i / 3) * 5.2);
+        dummy.updateMatrix();
+        wins.setMatrixAt(i, dummy.matrix);
+      }
+      wins.castShadow = true;
+      g.add(wins);
+    }
+    // Round 12: Girault's 1908 portico in front of the north pavilion, wider and taller than the
+    // aisles; the pedestals flanking its steps were drawn for lions and fountains (never made)
+    // and now carry cannons of the Royal Military Museum (dominikgehl.com).
+    {
+      const px = 82, pz = 51; // portico centre on the park (south) face of the north pavilion
+      for (let i = 0; i < 6; i++) {
+        cylinder(g, 0.9, 1.05, 18, px, 9, pz - 12.5 + i * 5, stone, 16);
+      }
+      box(g, 34, 3, 30, px, 19, pz, cutStone, 'North pavilion portico entablature (Girault 1908)');
+      const ped = new THREE.Shape();
+      ped.moveTo(-17, 0); ped.lineTo(17, 0); ped.lineTo(0, 6); ped.closePath();
+      const pedGeo = new THREE.ExtrudeGeometry(ped, { depth: 4, bevelEnabled: false });
+      pedGeo.translate(0, 0, -2);
+      mesh(g, pedGeo, stone, px, 22, pz, 'North pavilion portico pediment (Girault 1908)');
+      for (let i = 0; i < 5; i++) box(g, 30, 0.4, 3, px, 0.2 + i * 0.4, pz + 16.5, stone, 'North pavilion portico steps');
+      for (const dz of [-14, 14]) {
+        box(g, 3, 1.6, 3, px - 2, 0.8, pz + dz, stone, 'Cannon pedestal flanking the portico steps (lions/fountains never made)');
+        cylinder(g, 0.28, 0.34, 4.4, px - 2, 2.4, pz + dz, materials.dark, 10).rotation.x = Math.PI / 2 - 0.12;
+      }
+    }
+    // Round 13: the great South Hall ("Palais Mondial", built for the 1888 Grand Concours,
+    // housing Autoworld since 29 September 1986): a nave 48 m wide and 120 m long (extended for
+    // the 1897 fair, cut in two in 1898 with five bays removed on the arch axis, shortened by
+    // three bays in 1908), 10 m aisles with a mezzanine, metal frame of slightly pointed arches,
+    // trusses every 10 m, the first six carrying a Belgian Lion blazon in their spandrels
+    // (en Wikipedia, Autoworld; dominikgehl.com).
+    {
+      const hx = -140, hz = 196; // south hall centre
+      box(g, 48, 26, 220, hx, 13, hz, stone, 'South hall Palais Mondial nave (48 m wide, 120 m long, built 1888)');
+      box(g, 10, 26, 220, hx - 29, 13, hz, stone, 'South hall west aisle (10 m, mezzanine)');
+      box(g, 10, 26, 220, hx + 29, 13, hz, stone, 'South hall east aisle (10 m, mezzanine)');
+      box(g, 68, 8, 222, hx, 30, hz, roof, 'South hall gable roof with glazed lantern skylight');
+      box(g, 8, 9.5, 212, hx, 31, hz, materials.glass, 'South hall glazed lantern skylight in the gable');
+      const trussGeo = new THREE.BoxGeometry(1.2, 30, 4);
+      const trusses = new THREE.InstancedMesh(trussGeo, materials.dark, 22);
+      trusses.name = 'South hall metal trusses every 10 m (slightly pointed arches)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 22; i++) {
+        dummy.position.set(hx, 14, hz - 100 + i * 10);
+        dummy.updateMatrix();
+        trusses.setMatrixAt(i, dummy.matrix);
+      }
+      trusses.castShadow = true;
+      g.add(trusses);
+      const blazonGeo = new THREE.CylinderGeometry(1.6, 1.6, 0.3, 20);
+      const blazons = new THREE.InstancedMesh(blazonGeo, materials.gold, 6);
+      blazons.name = 'Belgian Lion blazons in the spandrels of the first six 1888 trusses';
+      for (let i = 0; i < 6; i++) {
+        dummy.position.set(hx, 27, hz - 100 + i * 10);
+        dummy.rotation.set(Math.PI / 2, 0, 0);
+        dummy.updateMatrix();
+        blazons.setMatrixAt(i, dummy.matrix);
+      }
+      g.add(blazons);
+      const winGeo = new THREE.BoxGeometry(2.4, 9, 0.25);
+      const wins = new THREE.InstancedMesh(winGeo, shadow, 40);
+      wins.name = 'South hall metal-framed windows on the park facade';
+      for (let i = 0; i < 40; i++) {
+        dummy.rotation.set(0, 0, 0);
+        dummy.position.set(hx + 34.2, 9 + (i % 3) * 6, hz - 102 + Math.floor(i / 3) * 5.4);
+        dummy.updateMatrix();
+        wins.setMatrixAt(i, dummy.matrix);
+      }
+      wins.castShadow = true;
+      g.add(wins);
+    }
+    // Round 14: the south wing burned in 1946 (Pavillon de l'Antiquité) and was rebuilt in a
+    // different style — only one of the two rose windows on the facade remains
+    // (en Wikipedia Cinquantenaire; brusselspictures.com).
+    {
+      const rose = mesh(g, new THREE.CylinderGeometry(4.2, 4.2, 0.4, 24), cutStone, -140, 18, 81.5, 'Remaining rose window on the south pavilion facade (twin lost in the 1946 fire)');
+      rose.rotation.x = Math.PI / 2;
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4;
+        const spoke = cylinder(g, 0.18, 0.18, 7.6, -140, 18, 81.5, materials.dark, 8);
+        spoke.rotation.x = Math.PI / 2;
+        spoke.rotation.z = -a;
+        spoke.position.set(-140, 18, 81.5);
+      }
+    }
+    // Round 15: the 1910 link buildings between the halls and the colonnade completed Bordiau's
+    // complex (pl Wikipedia, Cinquantenaire).
     for (const side of [-1, 1]) {
-      box(g, 42, 13, 22, side * 94, 6.5, -8, stone, 'Cinquantenaire museum wing');
-      for (let i = 0; i < 7; i++) {
-        const x = side * 94 - 17 + i * 5.5;
-        box(g, 2.0, 5.0, 0.2, x, 8.0, 3.2, shadow, 'Museum gallery window');
-      }
-      box(g, 44, 1.1, 23, side * 94, 13.3, -8, cutStone, 'Museum wing cornice');
-      box(g, 43, 1.8, 22, side * 94, 14.7, -8, roof, 'Museum wing roof');
+      box(g, 24, 14, 34, side * 118, 7, 86, stone, '1910 link building between hall and colonnade');
     }
-    // Axis and formal parterre; preserve open sightline beneath the triple arcade.
-    box(g, 26, 0.22, 110, 0, 0.11, 67, materials.pavingEdge, 'Ceremonial esplanade');
+    // The Bordiau pavilions at the hemicycle ends (north pavilion houses the Royal Military
+    // Museum; the southern twin burned in 1946).
+    box(g, 60, 22, 60, 116, 11, 51, stone, 'North museum wing (Bordiau pavilion 1880, Royal Military Museum)');
+    box(g, 62, 2, 62, 116, 23, 51, roof, 'North museum wing roof');
+    box(g, 60, 22, 60, -116, 11, 51, stone, 'South museum wing (Bordiau pavilion, burned 1946 and rebuilt)');
+    box(g, 62, 2, 62, -116, 23, 51, roof, 'South museum wing roof');
+    // Round 16: the IRPA (Institut royal du patrimoine artistique) laboratories and library,
+    // built 1962 on the avenue de la Renaissance side of the park (brusselspictures.com).
+    box(g, 34, 26, 64, 380, 13, -272, stone, 'IRPA laboratories and library (built 1962, avenue de la Renaissance side)');
+    box(g, 36, 1.6, 66, 380, 27, -272, roof, 'IRPA roof');
+    // Round 8: the great esplanade lies IN FRONT of the arcade, on the city side (local -Z, west)
+    // — the event surface, start/finish of the 20 km of Brussels, summer drive-in cinema
+    // (en Wikipedia: "In front of the arch lies a large esplanade cutting through the park").
+    box(g, 120, 0.22, 165, 0, 0.11, -87, materials.pavingEdge, 'Cinquantenaire great esplanade in front of the arcade (city side, west)');
+    // The avenue de Tervueren axis leaves the central bay toward local +Z (east) and crosses the
+    // park toward Merode; Bordiau's formal garden lies on this axis behind the arcade.
+    box(g, 18, 0.18, 280, 0, 0.09, 145, materials.pavingA, 'Avenue de Tervueren axis through the central arch bay (east)');
     for (let side of [-1, 1]) {
       for (let i = 0; i < 5; i++) {
-        box(g, 10, 0.18, 22, side * (21 + i * 15), 0.09, 68 + (i % 2) * 2, materials.green, 'Formal garden parterre');
+        box(g, 12, 0.18, 26, side * (22 + i * 12), 0.09, 45 + i * 24, materials.green, 'Formal garden parterre on the palace axis (east of the arcade)');
       }
       for (let i = 0; i < 7; i++) {
-        const x = side * (28 + i * 10);
-        cylinder(g, 1.8, 2.1, 5.5, x, 2.75, 35 + (i % 2) * 6, materials.green, 12);
+        const z = 30 + i * 30;
+        cylinder(g, 1.8, 2.1, 5.5, side * 14, 2.75, z, materials.green, 12).name = 'Allée tree crown on the palace axis';
       }
     }
-    // Tunnel cut-through: leave a visible open corridor on the western approach rather than filling it with park lawn.
-    box(g, 18, 0.12, 52, -115, 0.06, 38, materials.pavingEdge, 'Belliard tunnel approach hardscape');
+    // The N3 (rue de la Loi ↔ avenue de Tervueren) crosses the western park in an open-cut
+    // trench — the Cinquantenaire/Belliard tunnel open section of the early 1970s, a ~440 m
+    // surface section that divides the park in two (fr Wikipedia "Parc du Cinquantenaire").
+    box(g, 16, 0.12, 125, 0, 0.06, -237, materials.pavingEdge, 'N3 open-cut trench (Cinquantenaire tunnel open section, 1970s) west of the esplanade');
+    // Round 36: radial voussoir joints in the three arch rings (instanced wedges along each intrados).
+    {
+      const vousGeo = new THREE.BoxGeometry(0.5, 0.35, 9.6);
+      const vous = new THREE.InstancedMesh(vousGeo, shadow, 90);
+      vous.name = 'Arcade radial voussoir joints (three semicircular rings)';
+      const dummy = new THREE.Object3D();
+      let nv = 0;
+      for (const cx of [-18.667, 0, 18.667]) {
+        for (let k = 0; k <= 14; k++) {
+          const a = Math.PI * (0.067 + 0.866 * k / 14);
+          dummy.position.set(cx + Math.cos(a) * 6.55, 18 + Math.sin(a) * 6.55, 0);
+          dummy.rotation.set(0, -a + Math.PI / 2, 0);
+          dummy.updateMatrix();
+          vous.setMatrixAt(nv++, dummy.matrix);
+        }
+      }
+      vous.count = nv;
+      vous.castShadow = false;
+      arch.add(vous);
+    }
+    // Round 37: fluted grooves on the sixteen engaged columns (instanced thin strips per column).
+    {
+      const fluteGeo = new THREE.BoxGeometry(0.09, 24, 0.09);
+      const flutes = new THREE.InstancedMesh(fluteGeo, shadow, 128);
+      flutes.name = 'Engaged column fluting (16 columns x 8 grooves)';
+      const dummy = new THREE.Object3D();
+      let nf = 0;
+      for (const x of pierX) {
+        for (const dx of [-1.3, 1.3]) {
+          for (const face of [-1, 1]) {
+            for (let k = 0; k < 8; k++) {
+              const a = k * Math.PI / 4;
+              dummy.position.set(x + dx + Math.cos(a) * 0.62, 13, face * 4.85 + Math.sin(a) * 0.62);
+              dummy.updateMatrix();
+              flutes.setMatrixAt(nf++, dummy.matrix);
+            }
+          }
+        }
+      }
+      flutes.count = nf;
+      flutes.castShadow = false;
+      arch.add(flutes);
+    }
+    // Round 41: a keystone crowns each of the three arch rings.
+    for (const cx of [-18.667, 0, 18.667]) {
+      box(arch, 1.4, 1.8, 9.6, cx, 25.6, 0, cutStone, 'Arch keystone (voussoir de clef)');
+    }
+    // Round 42: impost blocks at the springs of each ring.
+    for (const cx of [-18.667, 0, 18.667]) {
+      for (const s of [-1, 1]) box(arch, 1.6, 1.2, 9.6, cx + s * 7.333, 18.6, 0, cutStone, 'Arch impost block (sommiers)');
+    }
+    // Round 43: recessed panel frames in the attic faces (instanced).
+    {
+      const panelGeo = new THREE.BoxGeometry(6, 8, 0.3);
+      const panels = new THREE.InstancedMesh(panelGeo, shadow, 16);
+      panels.name = 'Arcade attic recessed panel frames (two identical faces)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        for (const face of [-1, 1]) {
+          dummy.position.set(-24.5 + i * 7, 32, face * 4.65);
+          dummy.updateMatrix();
+          panels.setMatrixAt(i * 2 + (face + 1) / 2, dummy.matrix);
+        }
+      }
+      panels.castShadow = false;
+      arch.add(panels);
+    }
+    // Round 44: dentils under the upper cornice (instanced).
+    {
+      const dentilGeo = new THREE.BoxGeometry(0.5, 0.7, 0.5);
+      const dentils = new THREE.InstancedMesh(dentilGeo, cutStone, 120);
+      dentils.name = 'Arcade upper cornice dentils';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 60; i++) {
+        for (const face of [-1, 1]) {
+          dummy.position.set(-29.5 + i, 38.1, face * 5.1);
+          dummy.updateMatrix();
+          dentils.setMatrixAt(i * 2 + (face + 1) / 2, dummy.matrix);
+        }
+      }
+      dentils.castShadow = false;
+      arch.add(dentils);
+    }
+    // Round 46: inscription plaques on the eight province statue pedestals.
+    provinces.forEach(([province, sculptor], i) => {
+      const x = pierX[i % 4];
+      const face = i < 4 ? -1 : 1;
+      box(arch, 1.2, 0.5, 0.1, x, 1.6, face * 5.62, cutStone, `Province of ${province} pedestal inscription plaque (${sculptor})`);
+    });
+    // Round 48: plinth course and three steps at each pier base (both faces).
+    for (const x of pierX) {
+      for (const face of [-1, 1]) {
+        box(arch, 6.2, 0.5, 1.6, x, 0.25, face * 5.4, cutStone, 'Pier base plinth course');
+        for (let s = 0; s < 3; s++) box(arch, 5.6 - s * 0.6, 0.3, 0.8, x, 0.15 + s * 0.3, face * (6.3 + s * 0.8), cutStone, 'Pier base steps');
+      }
+    }
+    // Round 49: fluting on the hemicycle colonnade columns (4 grooves x 102 columns).
+    {
+      const fluteGeo = new THREE.BoxGeometry(0.12, 10.5, 0.12);
+      const flutes = new THREE.InstancedMesh(fluteGeo, shadow, 408);
+      flutes.name = 'Hemicycle colonnade column fluting (102 columns x 4 grooves)';
+      const dummy = new THREE.Object3D();
+      let nf = 0;
+      for (let row = 0; row < 2; row++) {
+        const radius = row === 0 ? 140 : 146;
+        for (let i = 0; i <= 50; i++) {
+          const a = Math.PI * (0.18 + 0.64 * i / 50);
+          const x = Math.cos(a) * radius;
+          const z = 6 + Math.sin(a) * radius * 0.55;
+          for (let k = 0; k < 4; k++) {
+            const b = a + (k - 1.5) * 0.5;
+            dummy.position.set(x + Math.cos(b) * 0.95, 6, z + Math.sin(b) * 0.95);
+            dummy.updateMatrix();
+            flutes.setMatrixAt(nf++, dummy.matrix);
+          }
+        }
+      }
+      flutes.count = nf;
+      flutes.castShadow = false;
+      g.add(flutes);
+    }
+    // Round 50: modillions under the hemicycle entablature (both rows).
+    {
+      const modGeo = new THREE.BoxGeometry(0.6, 0.8, 0.6);
+      const mods = new THREE.InstancedMesh(modGeo, cutStone, 132);
+      mods.name = 'Hemicycle entablature modillions (132, both colonnade rows)';
+      const dummy = new THREE.Object3D();
+      let nm = 0;
+      for (const radius of [140, 146]) {
+        for (let i = 0; i <= 65; i++) {
+          const a = Math.PI * (0.18 + 0.64 * i / 65);
+          dummy.position.set(Math.cos(a) * radius, 11.9, 6 + Math.sin(a) * radius * 0.55);
+          dummy.updateMatrix();
+          mods.setMatrixAt(nm++, dummy.matrix);
+        }
+      }
+      mods.count = nm;
+      mods.castShadow = false;
+      g.add(mods);
+    }
+    // Round 51: the rear wall's arcade niches between the colonnade columns (closed 1905 wall).
+    {
+      const nicheGeo = new THREE.BoxGeometry(5.5, 9, 0.5);
+      const niches = new THREE.InstancedMesh(nicheGeo, shadow, 33);
+      niches.name = 'Hemicycle rear wall arcade niches between columns (wall of 1905)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i <= 32; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 32);
+        dummy.position.set(Math.cos(a) * 148.2, 5.4, 6 + Math.sin(a) * 148.2 * 0.55);
+        dummy.rotation.y = Math.atan2(-(Math.cos(a) * 148.2 * 0.55), -Math.sin(a) * 148.2);
+        dummy.updateMatrix();
+        niches.setMatrixAt(i, dummy.matrix);
+      }
+      niches.castShadow = false;
+      g.add(niches);
+    }
+    // Round 52: border frames around the 36 Delville mosaic panels.
+    {
+      const frameGeo = new THREE.BoxGeometry(8.4, 3.4, 0.12);
+      const frames = new THREE.InstancedMesh(frameGeo, stone, 36);
+      frames.name = 'Delville mosaic panel border frames (36)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 36; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 35);
+        dummy.position.set(Math.cos(a) * 148.3, 11.2, 6 + Math.sin(a) * 148.3 * 0.55);
+        dummy.rotation.y = Math.atan2(-(Math.cos(a) * 148.3 * 0.55), -Math.sin(a) * 148.3);
+        dummy.updateMatrix();
+        frames.setMatrixAt(i, dummy.matrix);
+      }
+      frames.castShadow = false;
+      g.add(frames);
+    }
+    // Round 53: the eight vast arch openings recessed into the north hall's park facade
+    // (single-span iron frame of eight arches, cast-iron buttresses with arcades).
+    {
+      const archGeo = new THREE.BoxGeometry(12, 20, 0.5);
+      const openings = new THREE.InstancedMesh(archGeo, shadow, 8);
+      openings.name = 'North hall eight vast arch openings on the park facade (iron single-span frame)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        dummy.position.set(140 - 34.4, 10, 196 - 80 + i * 23);
+        dummy.updateMatrix();
+        openings.setMatrixAt(i, dummy.matrix);
+      }
+      openings.castShadow = false;
+      g.add(openings);
+    }
+    // Round 54: Girault's 1908 portico in front of the south hall (Palais Mondial / Autoworld
+    // entrance from the esplanade side), with steps.
+    {
+      const px = -82, pz = 51;
+      for (let i = 0; i < 6; i++) cylinder(g, 0.9, 1.05, 18, px, 9, pz - 12.5 + i * 5, stone, 16);
+      box(g, 34, 3, 30, px, 19, pz, cutStone, 'South hall portico entablature (Girault 1908, Autoworld entrance)');
+      const ped = new THREE.Shape();
+      ped.moveTo(-17, 0); ped.lineTo(17, 0); ped.lineTo(0, 6); ped.closePath();
+      const pedGeo = new THREE.ExtrudeGeometry(ped, { depth: 4, bevelEnabled: false });
+      pedGeo.translate(0, 0, -2);
+      mesh(g, pedGeo, stone, px, 22, pz, 'South hall portico pediment (Girault 1908)');
+      for (let i = 0; i < 5; i++) box(g, 30, 0.4, 3, px, 0.2 + i * 0.4, pz - 16.5, stone, 'South hall portico steps');
+    }
+    // Round 55: glazing bars on the two hall skylights (lantern glazing mullions).
+    {
+      const barGeo = new THREE.BoxGeometry(0.15, 9, 0.15);
+      const bars = new THREE.InstancedMesh(barGeo, materials.dark, 60);
+      bars.name = 'Hall skylight glazing bars (north saddleback + south lantern)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) {
+        dummy.position.set(140 + (i % 2 === 0 ? -4 : 4), 29, 196 - 85 + i * 6);
+        dummy.updateMatrix();
+        bars.setMatrixAt(i, dummy.matrix);
+        dummy.position.set(-140 + (i % 2 === 0 ? -3.5 : 3.5), 31.5, 196 - 100 + i * 7);
+        dummy.updateMatrix();
+        bars.setMatrixAt(30 + i, dummy.matrix);
+      }
+      bars.castShadow = false;
+      g.add(bars);
+    }
+    // Round 56: small pediments on the four north hall corner projections.
+    for (const cx of [-1, 1]) for (const cz of [-1, 1]) {
+      const ped = new THREE.Shape();
+      ped.moveTo(-6, 0); ped.lineTo(6, 0); ped.lineTo(0, 3); ped.closePath();
+      const pedGeo = new THREE.ExtrudeGeometry(ped, { depth: 12, bevelEnabled: false });
+      pedGeo.rotateY(Math.PI / 2);
+      pedGeo.translate(0, 0, -6);
+      mesh(g, pedGeo, stone, 140 + cx * 31, 28, 196 + cz * 88, 'North hall corner projection pediment');
+    }
+    // Round 65: archivolt mouldings around each of the three arch openings (both faces).
+    for (const cx of [-18.667, 0, 18.667]) {
+      for (const face of [-1, 1]) {
+        const ring = mesh(arch, new THREE.TorusGeometry(7.9, 0.35, 8, 40, Math.PI), cutStone, cx, 18, face * 4.75, `Archivolt moulding ring (arch at x=${cx}, ${face < 0 ? 'west' : 'east'} face)`);
+        ring.rotation.y = Math.PI / 2;
+        ring.rotation.z = Math.PI;
+      }
+    }
+    // Round 66: acroteria at the four attic corners + a central attic finial.
+    for (const cx of [-1, 1]) for (const face of [-1, 1]) {
+      mesh(arch, new THREE.ConeGeometry(0.7, 2.2, 8), cutStone, cx * 29, 41.2, face * 4.4, 'Attic corner acroterion');
+    }
+    mesh(arch, new THREE.ConeGeometry(0.8, 2.6, 8), cutStone, 0, 41.2, 0, 'Attic central finial');
+    // Round 67: pilaster strips on the pier faces between the engaged column pairs.
+    for (const x of pierX) {
+      for (const face of [-1, 1]) {
+        box(arch, 0.7, 24, 0.5, x, 12.5, face * 4.6, cutStone, 'Pier face pilaster strip');
+      }
+    }
+    // Round 68: a carved boss at the crown of each soffit barrel.
+    for (const cx of [-18.667, 0, 18.667]) {
+      mesh(arch, new THREE.SphereGeometry(0.9, 14, 10), cutStone, cx, 24.6, 0, 'Soffit crown boss (rosette)');
+    }
+    // Round 69: transverse ribs across the central bay barrel (the ceiling's stone caissons are
+    // carried on ribs, plein cintre arches).
+    for (let i = 0; i < 5; i++) {
+      box(arch, 14.6, 0.5, 0.5, 0, 24.9 - Math.abs(i - 2) * 0.0, -3.6 + i * 1.8, cutStone, 'Central barrel transverse rib');
+    }
+    // Round 70: transverse ribs across the two side bay barrels.
+    for (const cx of [-18.667, 18.667]) {
+      for (let i = 0; i < 5; i++) {
+        box(arch, 14.6, 0.45, 0.45, cx, 24.6, -3.6 + i * 1.8, cutStone, 'Side barrel transverse rib');
+      }
+    }
+    // Round 71: a continuous stylobate platform under both hemicycle colonnade rows.
+    {
+      for (const radius of [140, 146]) {
+        const pts = [];
+        for (let i = 0; i <= 64; i++) {
+          const a = Math.PI * (0.18 + 0.64 * i / 64);
+          pts.push(new THREE.Vector3(Math.cos(a) * radius, 0.5, 6 + Math.sin(a) * radius * 0.55));
+        }
+        mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 1.6, 6, false), cutStone, 0, 0, 0, 'Hemicycle stylobate platform (both rows)');
+      }
+    }
+    // Round 72: cornice + parapet on the hemicycle rear wall.
+    {
+      for (let i = 0; i <= 32; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 32);
+        const x = Math.cos(a) * 149.5;
+        const z = 6 + Math.sin(a) * 149.5 * 0.55;
+        const cornice = box(g, 13.2, 0.8, 1.6, x, 14.4, z, cutStone, 'Hemicycle rear wall cornice (1905)');
+        cornice.rotation.y = Math.atan2(-(Math.cos(a) * 149.5 * 0.55), -Math.sin(a) * 149.5);
+        const parapet = box(g, 13.2, 0.9, 0.5, x, 15.2, z, stone, 'Hemicycle rear wall parapet');
+        parapet.rotation.y = cornice.rotation.y;
+      }
+    }
+    // Round 73: inscription band above the mosaic panels (title of the Delville cycle).
+    {
+      const bandGeo = new THREE.BoxGeometry(8.4, 0.7, 0.12);
+      const band = new THREE.InstancedMesh(bandGeo, cutStone, 36);
+      band.name = 'Mosaic inscription band above each panel (La glorification de la Belgique pacifique et héroïque)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 36; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 35);
+        dummy.position.set(Math.cos(a) * 148.3, 13.0, 6 + Math.sin(a) * 148.3 * 0.55);
+        dummy.rotation.y = Math.atan2(-(Math.cos(a) * 148.3 * 0.55), -Math.sin(a) * 148.3);
+        dummy.updateMatrix();
+        band.setMatrixAt(i, dummy.matrix);
+      }
+      band.castShadow = false;
+      g.add(band);
+    }
+    // Round 74: mullion cross-bars on the 36 north hall facade windows.
+    {
+      const mullGeo = new THREE.BoxGeometry(2.2, 0.12, 0.3);
+      const mulls = new THREE.InstancedMesh(mullGeo, materials.dark, 72);
+      mulls.name = 'North hall window mullion bars (2 per window x 36)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 36; i++) {
+        for (let k = 0; k < 2; k++) {
+          dummy.position.set(140 - 34.15, 6.5 + (i % 3) * 6 + k * 3, 196 - 88 + Math.floor(i / 3) * 5.2);
+          dummy.updateMatrix();
+          mulls.setMatrixAt(i * 2 + k, dummy.matrix);
+        }
+      }
+      mulls.castShadow = false;
+      g.add(mulls);
+    }
+    // Round 75: mullion cross-bars on the 40 south hall facade windows.
+    {
+      const mullGeo = new THREE.BoxGeometry(2.4, 0.12, 0.3);
+      const mulls = new THREE.InstancedMesh(mullGeo, materials.dark, 80);
+      mulls.name = 'South hall window mullion bars (2 per window x 40)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) {
+        for (let k = 0; k < 2; k++) {
+          dummy.position.set(-140 + 34.15, 7.5 + (i % 3) * 6 + k * 3, 196 - 102 + Math.floor(i / 3) * 5.4);
+          dummy.updateMatrix();
+          mulls.setMatrixAt(i * 2 + k, dummy.matrix);
+        }
+      }
+      mulls.castShadow = false;
+      g.add(mulls);
+    }
+    // Round 76: ground-floor door portals recessed in both halls' park faces.
+    for (const [hx, name] of [[140, 'north'], [-140, 'south']]) {
+      for (let i = 0; i < 4; i++) {
+        const side = hx > 0 ? -34.3 : 34.3;
+        box(g, 4, 7, 0.5, hx + side, 3.5, 196 - 60 + i * 40, shadow, `${name} hall park-face door portal ${i + 1}/4`);
+      }
+    }
+    // Round 77: tracery ring on the remaining rose window.
+    mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), materials.dark, -140, 18, 81.7, 'Rose window tracery ring (surviving window of the two, south wing rebuilt after 1946)');
+    // Round 78: cannon wheels on the two portico cannons.
+    for (const dz of [-14, 14]) {
+      for (const dx of [-1.6, 1.6]) {
+        mesh(g, new THREE.CylinderGeometry(0.7, 0.7, 0.25, 12), materials.dark, 80, 0.7, 51 + dz + dx * 0, 'Cannon wheel');
+      }
+    }
+    // Round 79: sett paving courses across the great esplanade (instanced joints).
+    {
+      const jointGeo = new THREE.BoxGeometry(0.08, 0.03, 160);
+      const joints = new THREE.InstancedMesh(jointGeo, materials.dark, 24);
+      joints.name = 'Esplanade sett paving courses (24 joints across the esplanade)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 24; i++) {
+        dummy.position.set(-56 + i * 5, 0.225, -87);
+        dummy.updateMatrix();
+        joints.setMatrixAt(i, dummy.matrix);
+      }
+      joints.castShadow = false;
+      g.add(joints);
+    }
+    // Round 80: kerbs along the avenue de Tervueren axis strip through the park.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.25, 280, side * 9.2, 0.12, 145, materials.pavingEdge, 'Avenue de Tervueren axis kerb');
+    }
+  });
+  addLandmark('cinquantenaireSurroundings', (g) => {
+    // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
+    // the arcade faces the city centre (local -Z, west, rue de la Loi axis) and the avenue de
+    // Tervueren axis leaves the central bay toward local +Z (east). The great esplanade lies
+    // in front of the arch on the -Z side; the hemicycle colonnade and museum wings are on +Z.
+    // Round 17: the park ground — a 30 ha urban park (34 ha per the Buildings Agency) laid out on
+    // the old Linthout Garde Civique parade ground, designed by Louis Fuchs, reserved as a leisure
+    // park in 1930 (en/pl Wikipedia, Cinquantenaire; cinquantenaire.brussels).
+    box(g, 820, 0.1, 580, 50, 0.05, 10, materials.green, 'Parc du Cinquantenaire lawn (30 ha park on the old Linthout parade ground, park designed by Louis Fuchs)');
+    // Round 18: the park is enclosed by railings (grilles) with gates at the entrances.
+    for (const [w, d, x, z, name] of [
+      [580, 1, 420, -280, 'north perimeter railing (avenue de l’Yser side)'],
+      [580, 1, -320, -280, 'west perimeter railing (avenue de la Renaissance side)'],
+      [740, 1, 50, 300, 'east perimeter railing (avenue des Gaulois side)'],
+      [820, 1, 50, -280, 'south perimeter railing (avenue de la Joyeuse Entrée / Nerviens side)']
+    ]) {
+      box(g, w, 1.1, d, x, 0.55, z, materials.dark, `Park perimeter railing - ${name}`);
+    }
+    for (const [x, z, name] of [[0, 300, 'Merode east gate'], [-320, -140, 'avenue de la Joyeuse Entrée south-west gate'], [420, -60, 'avenue de l’Yser north gate']]) {
+      for (const dx of [-3, 3]) box(g, 1.4, 3.2, 1.4, x + dx, 1.6, z, materials.paleStone, `Park gate pier (${name})`);
+      box(g, 7, 0.9, 1.2, x, 3.4, z, materials.dark, `Park gate lintel (${name})`);
+    }
+    // Round 19: the N3 open-cut through the western park — retaining walls of the trench
+    // (Cinquantenaire/Belliard tunnel open section, dug in the first half of the 1970s; the
+    // Quenast columns were destroyed by these works) (monument.heritage.brussels 10005026).
+    for (const side of [-1, 1]) {
+      box(g, 1.2, 7, 130, side * 8.6, -2.6, -237, materials.dark, 'N3 trench retaining wall (open cut, early 1970s)');
+    }
+    box(g, 20, 5, 2, 0, -2, -172, materials.dark, 'N3 trench east portal frame (toward the arcade)');
+    // Round 20: the Great Mosque of Brussels in the north-western corner — the neo-Moorish
+    // Oriental Pavilion of the 1897 Exposition by Ernest Van Humbeeck (bricks, marble, iron;
+    // housed Emile Wauters' Panorama of Cairo), lent in 1967 by Baudouin to King Faisal of Saudi
+    // Arabia and converted into a mosque inaugurated in 1978 (rebuilt by Tunisian architect
+    // Mongi Boubaker); seat of the Islamic Cultural Centre of Belgium, oldest mosque in Brussels
+    // (en Wikipedia, Great Mosque of Brussels; IRCICA 32-2-1, 50\u00b050'36.6"N 4\u00b023'15.61"E).
+    {
+      const mx = 272, mz = -339;
+      box(g, 24, 8, 20, mx, 4, mz, materials.warmStone, 'Great Mosque of Brussels (Oriental Pavilion 1897, Ernest Van Humbeeck, neo-Moorish bricks/marble/iron)');
+      cylinder(g, 8, 9.5, 4, mx, 10, mz, materials.warmStone, 20);
+      mesh(g, new THREE.SphereGeometry(8, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), materials.warmStone, mx, 12, mz, 'Great Mosque central dome (round structure preserved in the 1978 conversion)');
+      cylinder(g, 2.2, 2.8, 40, mx + 14, 20, mz - 12, materials.warmStone, 12).name = 'Great Mosque minaret (~40 m, added in the 1978 Boubaker conversion)';
+      mesh(g, new THREE.ConeGeometry(2.6, 4, 12), materials.roof, mx + 14, 42, mz - 12, 'Great Mosque minaret lantern');
+      for (let i = 0; i < 5; i++) {
+        box(g, 2.6, 4.4, 0.4, mx - 9.5 + i * 4.75, 3.4, mz + 10.2, materials.dark, 'Great Mosque horseshoe-arched opening (neo-Moorish)');
+      }
+    }
+    // Round 21: the Pavilion of Human Passions (Horta-Lambeaux Pavilion) next to the mosque — a
+    // Greek-temple pavilion by Victor Horta built 1891-1897 (his first public commission),
+    // inaugurated 1 October 1899; after the scandal the facade behind the colonnade was walled
+    // up and closed with bronze doors in 1909; it houses Lambeaux's The Human Passions, a marble
+    // relief 11.17 x 6.32 m carved from seventeen blocks of Carrara marble (en/fr Wikipedia).
+    {
+      const hx = 300, hz = -300;
+      box(g, 18, 1, 14, hx, 0.5, hz, materials.paleStone, 'Horta Pavilion of Human Passions stylobate (Greek temple, built 1891-1897)');
+      for (let i = 0; i < 6; i++) cylinder(g, 0.5, 0.58, 6.5, hx - 7.5 + i * 3, 4.25, hz + 6.2, materials.paleStone, 12);
+      box(g, 18, 1, 14, hx, 7.8, hz, materials.paleStone, 'Horta pavilion entablature');
+      const tp = new THREE.Shape();
+      tp.moveTo(-9, 0); tp.lineTo(9, 0); tp.lineTo(0, 3.2); tp.closePath();
+      const tpGeo = new THREE.ExtrudeGeometry(tp, { depth: 13, bevelEnabled: false });
+      tpGeo.translate(0, 0, -6.5);
+      mesh(g, tpGeo, materials.paleStone, hx, 8.3, hz, 'Horta pavilion pediment');
+      box(g, 17, 8, 0.6, hx, 4.5, hz - 6.6, materials.paleStone, 'Horta pavilion rear wall (walled up after the 1899 scandal; bronze doors added 1909)');
+      box(g, 11.17, 6.32, 0.4, hx, 4.2, hz - 6.2, materials.plaster, 'The Human Passions relief (Jef Lambeaux, 11.17 x 6.32 m, seventeen Carrara marble blocks)');
+      box(g, 2.2, 4.4, 0.3, hx, 2.2, hz + 6.4, materials.bronze, 'Horta pavilion bronze doors (1909)');
+    }
+    // Round 22: the Monument to the Belgian Pioneers in Congo (Monument du Congo), white Euville
+    // limestone by Thomas Vinçotte, designed from 1912, unveiled 1921 — in the north-western
+    // part of the park near the central allée, ~150 m from the Great Mosque: a big curved wall
+    // of five sculptural groups around a basin, bilingual inscriptions (fr/nl), the Leopold II
+    // quote of 3 June 1906 on the entablature, and "La race noire accueillie par la Belgique"
+    // group on the cornice (en Wikipedia, Monument to the Belgian Pioneers in Congo).
+    {
+      const cx = 315, cz = -210;
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i - 2) * 0.42;
+        const x = cx + Math.cos(a) * 16;
+        const z = cz + Math.sin(a) * 16;
+        const seg = box(g, 7.5, 8, 1.4, x, 4, z, materials.euville, `Congo monument curved wall segment ${i + 1}/5 (five sculptural scenes, Euville stone, Vincotte 1912-1921)`);
+        seg.rotation.y = -a;
+      }
+      box(g, 30, 1.6, 3, cx, 8.6, cz, materials.euville, 'Congo monument entablature (Leopold II quote, 3 juin 1906, bilingual FR/NL)');
+      box(g, 32, 1.2, 3.4, cx, 9.8, cz, materials.euville, 'Congo monument cornice (Opgericht ter eere der eerste belgische baanbrekers / Monument aux premiers pionniers belges)');
+      const grp = new THREE.Group();
+      grp.name = 'La race noire accueillie par la Belgique (central group on the cornice)';
+      grp.position.set(cx, 10.4, cz);
+      g.add(grp);
+      mesh(grp, new THREE.SphereGeometry(0.6, 10, 8), materials.euville, -0.9, 1.6, 0, 'Welcoming Belgium figure (torch raised, veil lifted)');
+      mesh(grp, new THREE.SphereGeometry(0.55, 10, 8), materials.euville, 0.8, 1.4, 0, 'Welcomed African woman presenting her children');
+      mesh(grp, new THREE.SphereGeometry(0.3, 8, 6), materials.euville, 1.5, 0.7, 0, 'Child figure');
+      cylinder(g, 15, 16.5, 1.0, cx, 0.5, cz, materials.pavingB, 28).name = 'Congo monument basin (vasque) rim';
+      cylinder(g, 14.6, 14.6, 0.25, cx, 0.98, cz, materials.glass, 28).name = 'Congo monument basin water';
+      const river = mesh(g, new THREE.SphereGeometry(1.1, 10, 8), materials.euville, cx, 1.6, cz + 14, 'Le fleuve Congo allegory (languishing youth at the basin edge)');
+      river.scale.set(1.8, 0.5, 0.9);
+      cylinder(g, 0.35, 0.5, 3.2, cx + 1.8, 1.2, cz + 14.6, materials.euville, 8).rotation.x = Math.PI / 2 - 0.15;
+    }
+    // Round 23: beyond the museums the park draws a triangle centred on a vast basin with
+    // multiple fountains at the east (Merode) end; a flower carpet is planted before the fountain
+    // in summer (gardens.brussels, Parc du Cinquantenaire).
+    {
+      const fx = 49, fz = 252;
+      cylinder(g, 25, 27, 1.2, fx, 0.6, fz, materials.pavingB, 36).name = 'East park great fountain basin rim (vaste bassin aux multiples fontaines)';
+      cylinder(g, 24.4, 24.4, 0.3, fx, 1.15, fz, materials.glass, 36).name = 'East park great fountain basin water';
+      cylinder(g, 1.2, 1.6, 9, fx, 5.5, fz, materials.glass, 12).name = 'East park great fountain central jet';
+      const jetGeo = new THREE.CylinderGeometry(0.3, 0.45, 4.5, 8);
+      const jets = new THREE.InstancedMesh(jetGeo, materials.glass, 12);
+      jets.name = 'East park fountain ring jets (multiple fountains around the great basin)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        dummy.position.set(fx + Math.cos(a) * 18, 2.6, fz + Math.sin(a) * 18);
+        dummy.updateMatrix();
+        jets.setMatrixAt(i, dummy.matrix);
+      }
+      g.add(jets);
+      box(g, 40, 0.1, 14, fx, 1.35, fz - 34, materials.green, 'Summer flower carpet planted before the Merode fountain');
+    }
+    // Round 24: after 1945 a children's playground opened in the northern part of the park,
+    // accompanied in the 1950s by a pavilion for retired people and a pétanque track
+    // (monument.heritage.brussels 10005026).
+    box(g, 34, 0.2, 22, 250, 0.1, 90, materials.pavingB, 'Children’s playground (opened after 1945, northern part of the park)');
+    box(g, 10, 4.5, 8, 270, 2.25, 70, materials.paleStone, 'Retired people’s pavilion (1950s)');
+    box(g, 22, 0.16, 12, 250, 0.08, 120, materials.pavingA, 'Pétanque track (1950s)');
+    // Round 31: the Merode metro station (lines 1/5) immediately east of the park, and the
+    // avenue de Tervueren leaving the park toward the east (en Wikipedia, Cinquantenaire).
+    box(g, 10, 4, 10, -20, 2, 316, materials.paleStone, 'Merode metro station entrance kiosk (lines 1/5, east of the park)');
+    box(g, 24, 0.18, 36, 0, 0.09, 282, materials.pavingA, 'Avenue de Tervueren axis at the park east edge (the avenue beyond renders from the baked geodata)');
+    // Round 32: park statuary along the allées — Le Faucheur (Constantin Meunier), Les Bâtisseurs
+    // de villes (Charles van der Stappen), Le dogue d'Ulm, the four season allegories at the
+    // western entrance, the Tour Beyaert and the monument to Albert Thys
+    // (pl Wikipedia Cinquantenaire; brusselspictures.com).
+    const stat = (x, z, name) => {
+      box(g, 2.6, 2.2, 2.6, x, 1.1, z, materials.paleStone, name + ' pedestal');
+      const f = mesh(g, new THREE.SphereGeometry(0.7, 10, 8), materials.bronze, x, 3.3, z, name);
+      f.scale.set(0.9, 1.6, 0.9);
+      mesh(g, new THREE.SphereGeometry(0.38, 10, 8), materials.bronze, x, 4.7, z, name + ' head');
+    };
+    stat(-40, -180, 'Le Faucheur (Constantin Meunier)');
+    stat(40, -150, 'Les Bâtisseurs de villes (Charles van der Stappen)');
+    stat(-60, 40, "Le dogue d'Ulm");
+    const seasons = ['spring', 'summer', 'autumn', 'winter'];
+    for (let i = 0; i < 4; i++) stat(-14 + i * 9.3, -262, `Allegory of the seasons at the western entrance (${seasons[i]})`);
+    stat(180, -60, 'Tour Beyaert');
+    stat(220, -100, 'Monument Albert Thys');
+    // Round 33: double-headed lamp posts along the great esplanade (instanced).
+    {
+      const lampMat = materials.dark;
+      const postGeo = new THREE.CylinderGeometry(0.12, 0.16, 7.5, 8);
+      const posts = new THREE.InstancedMesh(postGeo, lampMat, 24);
+      posts.name = 'Esplanade double-headed lamp posts (24 along the esplanade edges)';
+      const headGeo = new THREE.SphereGeometry(0.42, 10, 8);
+      const heads = new THREE.InstancedMesh(headGeo, materials.plaster, 48);
+      heads.name = 'Esplanade lamp heads (double per post)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) {
+        for (const side of [-1, 1]) {
+          const z = -155 + i * 14;
+          dummy.position.set(side * 56, 3.75, z);
+          dummy.updateMatrix();
+          posts.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+          dummy.position.set(side * 56 - 0.7, 7.9, z);
+          dummy.updateMatrix();
+          heads.setMatrixAt(i * 4 + (side + 1) / 2 * 2, dummy.matrix);
+          dummy.position.set(side * 56 + 0.7, 7.9, z);
+          dummy.updateMatrix();
+          heads.setMatrixAt(i * 4 + (side + 1) / 2 * 2 + 1, dummy.matrix);
+        }
+      }
+      posts.castShadow = true;
+      g.add(posts); g.add(heads);
+    }
+    // Round 34: benches along the east allées (instanced).
+    {
+      const benchGeo = new THREE.BoxGeometry(2.2, 0.45, 0.6);
+      const benches = new THREE.InstancedMesh(benchGeo, materials.warmStone, 16);
+      benches.name = 'Park benches along the allées (16)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 20, 0.55, 40 + i * 26);
+          dummy.rotation.set(0, 0, 0);
+          dummy.updateMatrix();
+          benches.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      benches.castShadow = true;
+      g.add(benches);
+    }
+    // Round 35: bollards around the arcade pier bases and the park gates (instanced).
+    {
+      const bollGeo = new THREE.CylinderGeometry(0.14, 0.18, 0.9, 8);
+      const bolls = new THREE.InstancedMesh(bollGeo, materials.dark, 24);
+      bolls.name = 'Bollards at the arcade bases and gates (24)';
+      const dummy = new THREE.Object3D();
+      let nb = 0;
+      for (const x of [-28, -9.333, 9.333, 28]) { // arcade pier x positions (local frame)
+        for (const dx of [-4.4, 4.4]) {
+          for (const face of [-1, 1]) {
+            dummy.position.set(x + dx, 0.45, face * 7.6);
+            dummy.updateMatrix();
+            bolls.setMatrixAt(nb++, dummy.matrix);
+          }
+        }
+      }
+      for (const [x, z] of [[-3, 300], [3, 300], [-320, -143], [-320, -137], [420, -63], [420, -57]]) {
+        dummy.position.set(x, 0.45, z);
+        dummy.updateMatrix();
+        bolls.setMatrixAt(nb++, dummy.matrix);
+      }
+      bolls.count = nb;
+      g.add(bolls);
+    }
+    // Round 39: diagonal paths from the arcade to the four park corners (paving strips).
+    for (const [tx, tz] of [[420, -280], [-320, -280], [420, 300], [-320, 300]]) {
+      const len = Math.hypot(tx, tz);
+      const path = box(g, 6, 0.1, len, tx / 2, 0.1, tz / 2, materials.pavingB, `Diagonal park path from the arcade to the corner (${tx}, ${tz})`);
+      path.rotation.y = Math.atan2(tx, tz);
+    }
+    // Round 40: the small hill at the east end of the park giving views back toward the arcade
+    // (opentravelguide.com, Parc du Cinquantenaire).
+    mesh(g, new THREE.SphereGeometry(30, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), materials.green, 0, -4, 285, 'East park belvedere hill (views back to the arcade)');
+    // Round 81: tree rows along the esplanade edges (the avenue de Tervueren was once divided
+    // into three roadways lined with double rows of trees; the arcade columns echo that layout).
+    {
+      const trunkGeo = new THREE.CylinderGeometry(0.25, 0.35, 4.5, 8);
+      const crownGeo = new THREE.SphereGeometry(2.6, 10, 8);
+      const trunks = new THREE.InstancedMesh(trunkGeo, materials.dark, 20);
+      trunks.name = 'Esplanade edge tree trunks (20)';
+      const crowns = new THREE.InstancedMesh(crownGeo, materials.green, 20);
+      crowns.name = 'Esplanade edge tree crowns (20, plantations of 1888: elms, chestnuts)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 62, 2.25, -160 + i * 15);
+          dummy.updateMatrix();
+          trunks.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+          dummy.position.set(side * 62, 6.2, -160 + i * 15);
+          dummy.updateMatrix();
+          crowns.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      trunks.castShadow = crowns.castShadow = true;
+      g.add(trunks); g.add(crowns);
+    }
+    // Round 82: tree rows along the central allée east of the arcade (24 trees).
+    {
+      const trunkGeo = new THREE.CylinderGeometry(0.28, 0.38, 5, 8);
+      const crownGeo = new THREE.SphereGeometry(3, 10, 8);
+      const trunks = new THREE.InstancedMesh(trunkGeo, materials.dark, 24);
+      trunks.name = 'Central allée tree trunks (24, east of the arcade)';
+      const crowns = new THREE.InstancedMesh(crownGeo, materials.green, 24);
+      crowns.name = 'Central allée tree crowns (24)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 12, 2.5, 25 + i * 24);
+          dummy.updateMatrix();
+          trunks.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+          dummy.position.set(side * 12, 7, 25 + i * 24);
+          dummy.updateMatrix();
+          crowns.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      trunks.castShadow = crowns.castShadow = true;
+      g.add(trunks); g.add(crowns);
+    }
+    // Round 83: flower beds along the formal parterres (20 beds, summer planting).
+    {
+      const bedGeo = new THREE.BoxGeometry(10, 0.35, 24);
+      const beds = new THREE.InstancedMesh(bedGeo, materials.ochre, 20);
+      beds.name = 'Flower beds on the formal parterres (20, summer planting)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) {
+        for (const side of [-1, 1]) {
+          for (let k = 0; k < 2; k++) {
+            dummy.position.set(side * (22 + i * 12), 0.3, 45 + i * 24 + k * 13);
+            dummy.updateMatrix();
+            beds.setMatrixAt(i * 4 + (side + 1) / 2 * 2 + k, dummy.matrix);
+          }
+        }
+      }
+      g.add(beds);
+    }
+    // Round 84: footbridge over the N3 trench on the palace axis (pedestrian crossing of the
+    // open cut in front of the arcade).
+    box(g, 24, 0.5, 10, 0, 0.5, -237, materials.pavingB, 'Footbridge deck over the N3 trench on the axis (spans the cut along X)');
+    for (const side of [-1, 1]) box(g, 0.3, 1, 10, side * 12, 1, -237, materials.dark, 'Footbridge railing');
+    // Round 86: coping stones along the trench retaining walls (instanced).
+    {
+      const copGeo = new THREE.BoxGeometry(1.6, 0.25, 4);
+      const cops = new THREE.InstancedMesh(copGeo, materials.pavingB, 64);
+      cops.name = 'N3 trench coping stones (64 along both retaining walls)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 32; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 8.6, 0.75, -295 + i * 4);
+          dummy.updateMatrix();
+          cops.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      g.add(cops);
+    }
+    // Round 87: the western entrance plaza between the trench and the Schuman roundabout.
+    box(g, 90, 0.2, 30, 0, 0.1, -262, materials.pavingA, 'Western park entrance plaza (between the N3 trench and the park west edge)');
+    // Round 88: bus shelters at the Chevalerie / Gaulois / Nerviens / Merode stops
+    // (gardens.brussels: bus 206, 36, 61).
+    for (const [x, z, name] of [[50, 316, 'Gaulois'], [-345, 60, 'Nerviens'], [-345, -140, 'Chevalerie'], [-20, 316, 'Merode']]) {
+      box(g, 4, 2.6, 1.6, x, 1.3, z, materials.glass, `Bus shelter ${name} (STIB 206/36/61)`);
+      box(g, 4.4, 0.2, 2, x, 2.7, z, materials.dark, `Bus shelter ${name} roof`);
+    }
+        // Note (review rework of rounds 30, 57-64, 85, 90-96): the surrounding road strips, tunnel
+    // portals, place Jourdan and the outer squares are NOT modelled here — they render from the
+    // baked OSM geodata, and modelling them here would balloon this landmark's bounding-box
+    // exclusion zone across city blocks (Codex finding #4741529293). The Schuman roundabout and
+    // the EU buildings west of the park live in the separate 'schumanQuarter' landmark.
+  });
+  addLandmark('schumanQuarter', (g) => {
+    // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
+    // Local frame matches the cinquantenaire one (rotation.y = PI/2: +X = north, +Z = east),
+    // anchored at the roundabout (50.8424, 4.3839). Kept as its own landmark so its bounding-box
+    // exclusion zone stays over the roundabout block (Codex finding #4741529293).
+// Round 25: the Robert Schuman Roundabout at the west end of the rue de la Loi
+    // (50.8424, 4.3839) — ring and central island (en Wikipedia, Robert Schuman Roundabout).
+    cylinder(g, 46, 48, 0.3, 0, 0.15, 0, materials.pavingA, 40).name = 'Robert Schuman roundabout ring';
+    cylinder(g, 13, 14, 1.2, 0, 0.6, 0, materials.green, 24).name = 'Schuman roundabout central island';
+    // Round 26: bust of Robert Schuman (1987, Nat Neujean) on the roundabout (gardens.brussels).
+    box(g, 2.4, 1.6, 2.4, 0, 0.8, 0, materials.paleStone, 'Robert Schuman bust pedestal (1987, Nat Neujean)');
+    const schumanBust = mesh(g, new THREE.SphereGeometry(0.55, 12, 10), materials.bronze, 0, 2.6, 0, 'Bust of Robert Schuman (Nat Neujean, 1987)');
+    schumanBust.scale.set(0.8, 1.3, 0.8);
+    // Round 27: the Berlaymont building (European Commission HQ, 200 rue de la Loi) — a star
+    // plan of two crossed slabs, topped by a cupola that replaced the helipad
+    // (en Wikipedia, Berlaymont building).
+    box(g, 76, 88, 76, 228, 44, 43, materials.glass, 'Berlaymont star slab A (200 rue de la Loi, European Commission HQ)');
+    const slabB = box(g, 76, 88, 76, 228, 44, 43, materials.glass, 'Berlaymont star slab B (crossed, star plan)');
+    slabB.rotation.y = Math.PI / 4;
+    cylinder(g, 6, 8, 10, 228, 93, 43, materials.paleStone, 16).name = 'Berlaymont cupola (replaced the helipad; EC meeting room overlooking the roundabout)';
+    // Round 28: the Europa building — the former Résidence Palace at 155 rue de la Loi, south of
+    // the roundabout, extended 2011-2016 by Philippe Samyn & Partners (en Wikipedia).
+    box(g, 150, 34, 26, -142, 17, 113, materials.paleStone, 'Europa building (former Résidence Palace, 155 rue de la Loi, extended 2016 by Samyn & Partners)');
+    box(g, 40, 40, 40, -142, 20, 149, materials.glass, 'Europa building glass extension (2016)');
+    // Round 29: the Justus Lipsius building (175 rue de la Loi, inaugurated 1995) and the Lex
+    // building (145 rue de la Loi) on the south side of the roundabout (en Wikipedia).
+    box(g, 130, 44, 22, -158, 22, 92, materials.paleStone, 'Justus Lipsius building (175 rue de la Loi, 1995, Council of the EU)');
+    box(g, 60, 30, 20, -210, 15, 134, materials.paleStone, 'Lex building (145 rue de la Loi, Council of the EU)');
+    // Round 38: Schuman metro station entrance kiosk (lines 1/5 under the rue de la Loi, at the
+    // roundabout) — en Wikipedia, Schuman metro station.
+    box(g, 8, 3.6, 8, 0, 1.8, 14, materials.paleStone, 'Schuman metro station entrance kiosk (lines 1/5, at the roundabout)');
+    box(g, 6, 0.5, 6, 0, 3.8, 14, materials.glass, 'Schuman metro kiosk glazed canopy');
+    // Round 89: Schuman station forecourt slab by the roundabout (heavy rail + metro 1/5).
+    box(g, 40, 0.25, 30, 0, 0.12, 29, materials.pavingB, 'Schuman station forecourt (rail + metro lines 1/5)');
+        // Round 96 (moved): the Charlemagne building (170 rue de la Loi, north side).
+    // Charlemagne building (170 rue de la Loi, north side).
+    box(g, 90, 46, 24, 60, 23, -96, materials.paleStone, 'Charlemagne building (170 rue de la Loi, EC foreign affairs)');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
