@@ -8096,6 +8096,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         rg.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
       }
     }
+
+    // Bullnose strips round the front edge of each perron step.
+    for (let s = 0; s < 4; s++) {
+      box(g, 16, 0.1, 0.15, 0, 0.35 + s * 0.32, centralFace + 0.28 + s * 0.62, moulding, 'Perron step bullnose');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

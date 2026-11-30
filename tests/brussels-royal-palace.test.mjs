@@ -4084,3 +4084,7 @@ testCase('South avant-corps window mullions', () => {
 testCase('Curved gallery roof ridges', () => {
   assert.match(palace, /'Curved gallery roof ridge'/);
 });
+
+testCase('Perron step bullnoses', () => {
+  assert.match(palace, /'Perron step bullnose'/);
+});
