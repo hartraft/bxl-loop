@@ -19798,6 +19798,4772 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       acr.count = n; acr.name = 'Bourse main cornice corner acroteria (acroteres dorees)';
       g.add(acr);
     }
+    // Fidelity batch 301-350: front cornice dentils (denticules) 1-100, ~1.04 m apart over the 104 m facade
+    // monument.heritage.brussels A001/31241 (corniche a denticules); reflexcity.net bourse
+    {
+      const arr0_301 = [
+        // Round 301: front cornice dentil 1/100 at x=-51.48 m under the main corona
+        [-51.48, 23.28, 37.15],
+        // Round 302: front cornice dentil 2/100 at x=-50.44 m under the main corona
+        [-50.44, 23.28, 37.15],
+        // Round 303: front cornice dentil 3/100 at x=-49.40 m under the main corona
+        [-49.4, 23.28, 37.15],
+        // Round 304: front cornice dentil 4/100 at x=-48.36 m under the main corona
+        [-48.36, 23.28, 37.15],
+        // Round 305: front cornice dentil 5/100 at x=-47.32 m under the main corona
+        [-47.32, 23.28, 37.15],
+        // Round 306: front cornice dentil 6/100 at x=-46.28 m under the main corona
+        [-46.28, 23.28, 37.15],
+        // Round 307: front cornice dentil 7/100 at x=-45.24 m under the main corona
+        [-45.24, 23.28, 37.15],
+        // Round 308: front cornice dentil 8/100 at x=-44.20 m under the main corona
+        [-44.2, 23.28, 37.15],
+        // Round 309: front cornice dentil 9/100 at x=-43.16 m under the main corona
+        [-43.16, 23.28, 37.15],
+        // Round 310: front cornice dentil 10/100 at x=-42.12 m under the main corona
+        [-42.12, 23.28, 37.15],
+        // Round 311: front cornice dentil 11/100 at x=-41.08 m under the main corona
+        [-41.08, 23.28, 37.15],
+        // Round 312: front cornice dentil 12/100 at x=-40.04 m under the main corona
+        [-40.04, 23.28, 37.15],
+        // Round 313: front cornice dentil 13/100 at x=-39.00 m under the main corona
+        [-39, 23.28, 37.15],
+        // Round 314: front cornice dentil 14/100 at x=-37.96 m under the main corona
+        [-37.96, 23.28, 37.15],
+        // Round 315: front cornice dentil 15/100 at x=-36.92 m under the main corona
+        [-36.92, 23.28, 37.15],
+        // Round 316: front cornice dentil 16/100 at x=-35.88 m under the main corona
+        [-35.88, 23.28, 37.15],
+        // Round 317: front cornice dentil 17/100 at x=-34.84 m under the main corona
+        [-34.84, 23.28, 37.15],
+        // Round 318: front cornice dentil 18/100 at x=-33.80 m under the main corona
+        [-33.8, 23.28, 37.15],
+        // Round 319: front cornice dentil 19/100 at x=-32.76 m under the main corona
+        [-32.76, 23.28, 37.15],
+        // Round 320: front cornice dentil 20/100 at x=-31.72 m under the main corona
+        [-31.72, 23.28, 37.15],
+        // Round 321: front cornice dentil 21/100 at x=-30.68 m under the main corona
+        [-30.68, 23.28, 37.15],
+        // Round 322: front cornice dentil 22/100 at x=-29.64 m under the main corona
+        [-29.64, 23.28, 37.15],
+        // Round 323: front cornice dentil 23/100 at x=-28.60 m under the main corona
+        [-28.6, 23.28, 37.15],
+        // Round 324: front cornice dentil 24/100 at x=-27.56 m under the main corona
+        [-27.56, 23.28, 37.15],
+        // Round 325: front cornice dentil 25/100 at x=-26.52 m under the main corona
+        [-26.52, 23.28, 37.15],
+        // Round 326: front cornice dentil 26/100 at x=-25.48 m under the main corona
+        [-25.48, 23.28, 37.15],
+        // Round 327: front cornice dentil 27/100 at x=-24.44 m under the main corona
+        [-24.44, 23.28, 37.15],
+        // Round 328: front cornice dentil 28/100 at x=-23.40 m under the main corona
+        [-23.4, 23.28, 37.15],
+        // Round 329: front cornice dentil 29/100 at x=-22.36 m under the main corona
+        [-22.36, 23.28, 37.15],
+        // Round 330: front cornice dentil 30/100 at x=-21.32 m under the main corona
+        [-21.32, 23.28, 37.15],
+        // Round 331: front cornice dentil 31/100 at x=-20.28 m under the main corona
+        [-20.28, 23.28, 37.15],
+        // Round 332: front cornice dentil 32/100 at x=-19.24 m under the main corona
+        [-19.24, 23.28, 37.15],
+        // Round 333: front cornice dentil 33/100 at x=-18.20 m under the main corona
+        [-18.2, 23.28, 37.15],
+        // Round 334: front cornice dentil 34/100 at x=-17.16 m under the main corona
+        [-17.16, 23.28, 37.15],
+        // Round 335: front cornice dentil 35/100 at x=-16.12 m under the main corona
+        [-16.12, 23.28, 37.15],
+        // Round 336: front cornice dentil 36/100 at x=-15.08 m under the main corona
+        [-15.08, 23.28, 37.15],
+        // Round 337: front cornice dentil 37/100 at x=-14.04 m under the main corona
+        [-14.04, 23.28, 37.15],
+        // Round 338: front cornice dentil 38/100 at x=-13.00 m under the main corona
+        [-13, 23.28, 37.15],
+        // Round 339: front cornice dentil 39/100 at x=-11.96 m under the main corona
+        [-11.96, 23.28, 37.15],
+        // Round 340: front cornice dentil 40/100 at x=-10.92 m under the main corona
+        [-10.92, 23.28, 37.15],
+        // Round 341: front cornice dentil 41/100 at x=-9.88 m under the main corona
+        [-9.88, 23.28, 37.15],
+        // Round 342: front cornice dentil 42/100 at x=-8.84 m under the main corona
+        [-8.84, 23.28, 37.15],
+        // Round 343: front cornice dentil 43/100 at x=-7.80 m under the main corona
+        [-7.8, 23.28, 37.15],
+        // Round 344: front cornice dentil 44/100 at x=-6.76 m under the main corona
+        [-6.76, 23.28, 37.15],
+        // Round 345: front cornice dentil 45/100 at x=-5.72 m under the main corona
+        [-5.72, 23.28, 37.15],
+        // Round 346: front cornice dentil 46/100 at x=-4.68 m under the main corona
+        [-4.68, 23.28, 37.15],
+        // Round 347: front cornice dentil 47/100 at x=-3.64 m under the main corona
+        [-3.64, 23.28, 37.15],
+        // Round 348: front cornice dentil 48/100 at x=-2.60 m under the main corona
+        [-2.6, 23.28, 37.15],
+        // Round 349: front cornice dentil 49/100 at x=-1.56 m under the main corona
+        [-1.56, 23.28, 37.15],
+        // Round 350: front cornice dentil 50/100 at x=-0.52 m under the main corona
+        [-0.52, 23.28, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr0_301.length);
+        const dummy = new THREE.Object3D();
+        arr0_301.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr0_301.length;
+        im.name = 'Bourse front cornice dentils (denticules)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 351-400: front cornice dentils (denticules) 1-100, ~1.04 m apart over the 104 m facade
+    // monument.heritage.brussels A001/31241 (corniche a denticules); reflexcity.net bourse
+    {
+      const arr0_351 = [
+        // Round 351: front cornice dentil 51/100 at x=0.52 m under the main corona
+        [0.52, 23.28, 37.15],
+        // Round 352: front cornice dentil 52/100 at x=1.56 m under the main corona
+        [1.56, 23.28, 37.15],
+        // Round 353: front cornice dentil 53/100 at x=2.60 m under the main corona
+        [2.6, 23.28, 37.15],
+        // Round 354: front cornice dentil 54/100 at x=3.64 m under the main corona
+        [3.64, 23.28, 37.15],
+        // Round 355: front cornice dentil 55/100 at x=4.68 m under the main corona
+        [4.68, 23.28, 37.15],
+        // Round 356: front cornice dentil 56/100 at x=5.72 m under the main corona
+        [5.72, 23.28, 37.15],
+        // Round 357: front cornice dentil 57/100 at x=6.76 m under the main corona
+        [6.76, 23.28, 37.15],
+        // Round 358: front cornice dentil 58/100 at x=7.80 m under the main corona
+        [7.8, 23.28, 37.15],
+        // Round 359: front cornice dentil 59/100 at x=8.84 m under the main corona
+        [8.84, 23.28, 37.15],
+        // Round 360: front cornice dentil 60/100 at x=9.88 m under the main corona
+        [9.88, 23.28, 37.15],
+        // Round 361: front cornice dentil 61/100 at x=10.92 m under the main corona
+        [10.92, 23.28, 37.15],
+        // Round 362: front cornice dentil 62/100 at x=11.96 m under the main corona
+        [11.96, 23.28, 37.15],
+        // Round 363: front cornice dentil 63/100 at x=13.00 m under the main corona
+        [13, 23.28, 37.15],
+        // Round 364: front cornice dentil 64/100 at x=14.04 m under the main corona
+        [14.04, 23.28, 37.15],
+        // Round 365: front cornice dentil 65/100 at x=15.08 m under the main corona
+        [15.08, 23.28, 37.15],
+        // Round 366: front cornice dentil 66/100 at x=16.12 m under the main corona
+        [16.12, 23.28, 37.15],
+        // Round 367: front cornice dentil 67/100 at x=17.16 m under the main corona
+        [17.16, 23.28, 37.15],
+        // Round 368: front cornice dentil 68/100 at x=18.20 m under the main corona
+        [18.2, 23.28, 37.15],
+        // Round 369: front cornice dentil 69/100 at x=19.24 m under the main corona
+        [19.24, 23.28, 37.15],
+        // Round 370: front cornice dentil 70/100 at x=20.28 m under the main corona
+        [20.28, 23.28, 37.15],
+        // Round 371: front cornice dentil 71/100 at x=21.32 m under the main corona
+        [21.32, 23.28, 37.15],
+        // Round 372: front cornice dentil 72/100 at x=22.36 m under the main corona
+        [22.36, 23.28, 37.15],
+        // Round 373: front cornice dentil 73/100 at x=23.40 m under the main corona
+        [23.4, 23.28, 37.15],
+        // Round 374: front cornice dentil 74/100 at x=24.44 m under the main corona
+        [24.44, 23.28, 37.15],
+        // Round 375: front cornice dentil 75/100 at x=25.48 m under the main corona
+        [25.48, 23.28, 37.15],
+        // Round 376: front cornice dentil 76/100 at x=26.52 m under the main corona
+        [26.52, 23.28, 37.15],
+        // Round 377: front cornice dentil 77/100 at x=27.56 m under the main corona
+        [27.56, 23.28, 37.15],
+        // Round 378: front cornice dentil 78/100 at x=28.60 m under the main corona
+        [28.6, 23.28, 37.15],
+        // Round 379: front cornice dentil 79/100 at x=29.64 m under the main corona
+        [29.64, 23.28, 37.15],
+        // Round 380: front cornice dentil 80/100 at x=30.68 m under the main corona
+        [30.68, 23.28, 37.15],
+        // Round 381: front cornice dentil 81/100 at x=31.72 m under the main corona
+        [31.72, 23.28, 37.15],
+        // Round 382: front cornice dentil 82/100 at x=32.76 m under the main corona
+        [32.76, 23.28, 37.15],
+        // Round 383: front cornice dentil 83/100 at x=33.80 m under the main corona
+        [33.8, 23.28, 37.15],
+        // Round 384: front cornice dentil 84/100 at x=34.84 m under the main corona
+        [34.84, 23.28, 37.15],
+        // Round 385: front cornice dentil 85/100 at x=35.88 m under the main corona
+        [35.88, 23.28, 37.15],
+        // Round 386: front cornice dentil 86/100 at x=36.92 m under the main corona
+        [36.92, 23.28, 37.15],
+        // Round 387: front cornice dentil 87/100 at x=37.96 m under the main corona
+        [37.96, 23.28, 37.15],
+        // Round 388: front cornice dentil 88/100 at x=39.00 m under the main corona
+        [39, 23.28, 37.15],
+        // Round 389: front cornice dentil 89/100 at x=40.04 m under the main corona
+        [40.04, 23.28, 37.15],
+        // Round 390: front cornice dentil 90/100 at x=41.08 m under the main corona
+        [41.08, 23.28, 37.15],
+        // Round 391: front cornice dentil 91/100 at x=42.12 m under the main corona
+        [42.12, 23.28, 37.15],
+        // Round 392: front cornice dentil 92/100 at x=43.16 m under the main corona
+        [43.16, 23.28, 37.15],
+        // Round 393: front cornice dentil 93/100 at x=44.20 m under the main corona
+        [44.2, 23.28, 37.15],
+        // Round 394: front cornice dentil 94/100 at x=45.24 m under the main corona
+        [45.24, 23.28, 37.15],
+        // Round 395: front cornice dentil 95/100 at x=46.28 m under the main corona
+        [46.28, 23.28, 37.15],
+        // Round 396: front cornice dentil 96/100 at x=47.32 m under the main corona
+        [47.32, 23.28, 37.15],
+        // Round 397: front cornice dentil 97/100 at x=48.36 m under the main corona
+        [48.36, 23.28, 37.15],
+        // Round 398: front cornice dentil 98/100 at x=49.40 m under the main corona
+        [49.4, 23.28, 37.15],
+        // Round 399: front cornice dentil 99/100 at x=50.44 m under the main corona
+        [50.44, 23.28, 37.15],
+        // Round 400: front cornice dentil 100/100 at x=51.48 m under the main corona
+        [51.48, 23.28, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr0_351.length);
+        const dummy = new THREE.Object3D();
+        arr0_351.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr0_351.length;
+        im.name = 'Bourse front cornice dentils (denticules)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 401-450: pediment raking-cornice dentils, 20 per slope (fronton denticules)
+    // A001/31241 (fronton triangulaire date 1873 a corniche denticulee)
+    {
+      const arr1_401 = [
+        // Round 401: raking-cornice dentil 1/20 on the west slope of the pediment (t=0.00)
+        [-19, 23.55, 37.15],
+        // Round 402: raking-cornice dentil 2/20 on the west slope of the pediment (t=0.05)
+        [-18, 23.997, 37.15],
+        // Round 403: raking-cornice dentil 3/20 on the west slope of the pediment (t=0.11)
+        [-17, 24.445, 37.15],
+        // Round 404: raking-cornice dentil 4/20 on the west slope of the pediment (t=0.16)
+        [-16, 24.892, 37.15],
+        // Round 405: raking-cornice dentil 5/20 on the west slope of the pediment (t=0.21)
+        [-15, 25.339, 37.15],
+        // Round 406: raking-cornice dentil 6/20 on the west slope of the pediment (t=0.26)
+        [-14, 25.787, 37.15],
+        // Round 407: raking-cornice dentil 7/20 on the west slope of the pediment (t=0.32)
+        [-13, 26.234, 37.15],
+        // Round 408: raking-cornice dentil 8/20 on the west slope of the pediment (t=0.37)
+        [-12, 26.682, 37.15],
+        // Round 409: raking-cornice dentil 9/20 on the west slope of the pediment (t=0.42)
+        [-11, 27.129, 37.15],
+        // Round 410: raking-cornice dentil 10/20 on the west slope of the pediment (t=0.47)
+        [-10, 27.576, 37.15],
+        // Round 411: raking-cornice dentil 11/20 on the west slope of the pediment (t=0.53)
+        [-9, 28.024, 37.15],
+        // Round 412: raking-cornice dentil 12/20 on the west slope of the pediment (t=0.58)
+        [-8, 28.471, 37.15],
+        // Round 413: raking-cornice dentil 13/20 on the west slope of the pediment (t=0.63)
+        [-7, 28.918, 37.15],
+        // Round 414: raking-cornice dentil 14/20 on the west slope of the pediment (t=0.68)
+        [-6, 29.366, 37.15],
+        // Round 415: raking-cornice dentil 15/20 on the west slope of the pediment (t=0.74)
+        [-5, 29.813, 37.15],
+        // Round 416: raking-cornice dentil 16/20 on the west slope of the pediment (t=0.79)
+        [-4, 30.261, 37.15],
+        // Round 417: raking-cornice dentil 17/20 on the west slope of the pediment (t=0.84)
+        [-3, 30.708, 37.15],
+        // Round 418: raking-cornice dentil 18/20 on the west slope of the pediment (t=0.89)
+        [-2, 31.155, 37.15],
+        // Round 419: raking-cornice dentil 19/20 on the west slope of the pediment (t=0.95)
+        [-1, 31.603, 37.15],
+        // Round 420: raking-cornice dentil 20/20 on the west slope of the pediment (t=1.00)
+        [0, 32.05, 37.15],
+        // Round 421: raking-cornice dentil 1/20 on the east slope of the pediment (t=0.00)
+        [19, 23.55, 37.15],
+        // Round 422: raking-cornice dentil 2/20 on the east slope of the pediment (t=0.05)
+        [18, 23.997, 37.15],
+        // Round 423: raking-cornice dentil 3/20 on the east slope of the pediment (t=0.11)
+        [17, 24.445, 37.15],
+        // Round 424: raking-cornice dentil 4/20 on the east slope of the pediment (t=0.16)
+        [16, 24.892, 37.15],
+        // Round 425: raking-cornice dentil 5/20 on the east slope of the pediment (t=0.21)
+        [15, 25.339, 37.15],
+        // Round 426: raking-cornice dentil 6/20 on the east slope of the pediment (t=0.26)
+        [14, 25.787, 37.15],
+        // Round 427: raking-cornice dentil 7/20 on the east slope of the pediment (t=0.32)
+        [13, 26.234, 37.15],
+        // Round 428: raking-cornice dentil 8/20 on the east slope of the pediment (t=0.37)
+        [12, 26.682, 37.15],
+        // Round 429: raking-cornice dentil 9/20 on the east slope of the pediment (t=0.42)
+        [11, 27.129, 37.15],
+        // Round 430: raking-cornice dentil 10/20 on the east slope of the pediment (t=0.47)
+        [10, 27.576, 37.15],
+        // Round 431: raking-cornice dentil 11/20 on the east slope of the pediment (t=0.53)
+        [9, 28.024, 37.15],
+        // Round 432: raking-cornice dentil 12/20 on the east slope of the pediment (t=0.58)
+        [8, 28.471, 37.15],
+        // Round 433: raking-cornice dentil 13/20 on the east slope of the pediment (t=0.63)
+        [7, 28.918, 37.15],
+        // Round 434: raking-cornice dentil 14/20 on the east slope of the pediment (t=0.68)
+        [6, 29.366, 37.15],
+        // Round 435: raking-cornice dentil 15/20 on the east slope of the pediment (t=0.74)
+        [5, 29.813, 37.15],
+        // Round 436: raking-cornice dentil 16/20 on the east slope of the pediment (t=0.79)
+        [4, 30.261, 37.15],
+        // Round 437: raking-cornice dentil 17/20 on the east slope of the pediment (t=0.84)
+        [3, 30.708, 37.15],
+        // Round 438: raking-cornice dentil 18/20 on the east slope of the pediment (t=0.89)
+        [2, 31.155, 37.15],
+        // Round 439: raking-cornice dentil 19/20 on the east slope of the pediment (t=0.95)
+        [1, 31.603, 37.15],
+        // Round 440: raking-cornice dentil 20/20 on the east slope of the pediment (t=1.00)
+        [0, 32.05, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.24, 0.24), materials.warmStone, arr1_401.length);
+        const dummy = new THREE.Object3D();
+        arr1_401.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr1_401.length;
+        im.name = 'Bourse pediment raking cornice dentils';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr2_401 = [
+        // Round 441: abundance garland swag 1/50 on the frieze at x=-49.0 m
+        [-49, 21.15, 37.1, 0, 0, 3.142],
+        // Round 442: abundance garland swag 2/50 on the frieze at x=-47.0 m
+        [-47, 21.15, 37.1, 0, 0, 3.142],
+        // Round 443: abundance garland swag 3/50 on the frieze at x=-45.0 m
+        [-45, 21.15, 37.1, 0, 0, 3.142],
+        // Round 444: abundance garland swag 4/50 on the frieze at x=-43.0 m
+        [-43, 21.15, 37.1, 0, 0, 3.142],
+        // Round 445: abundance garland swag 5/50 on the frieze at x=-41.0 m
+        [-41, 21.15, 37.1, 0, 0, 3.142],
+        // Round 446: abundance garland swag 6/50 on the frieze at x=-39.0 m
+        [-39, 21.15, 37.1, 0, 0, 3.142],
+        // Round 447: abundance garland swag 7/50 on the frieze at x=-37.0 m
+        [-37, 21.15, 37.1, 0, 0, 3.142],
+        // Round 448: abundance garland swag 8/50 on the frieze at x=-35.0 m
+        [-35, 21.15, 37.1, 0, 0, 3.142],
+        // Round 449: abundance garland swag 9/50 on the frieze at x=-33.0 m
+        [-33, 21.15, 37.1, 0, 0, 3.142],
+        // Round 450: abundance garland swag 10/50 on the frieze at x=-31.0 m
+        [-31, 21.15, 37.1, 0, 0, 3.142],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.09, 6, 14, Math.PI), materials.paleStone, arr2_401.length);
+        const dummy = new THREE.Object3D();
+        arr2_401.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_401.length;
+        im.name = 'Bourse frieze abundance garland swags (festons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 451-500: frieze abundance garland swags, 50 festons along the 104 m frieze (Abondance)
+    // reflexcity.net: entablement orned une guirlande de fleurs et de fruits, symbole de l Abondance
+    {
+      const arr2_451 = [
+        // Round 451: abundance garland swag 11/50 on the frieze at x=-29.0 m
+        [-29, 21.15, 37.1, 0, 0, 3.142],
+        // Round 452: abundance garland swag 12/50 on the frieze at x=-27.0 m
+        [-27, 21.15, 37.1, 0, 0, 3.142],
+        // Round 453: abundance garland swag 13/50 on the frieze at x=-25.0 m
+        [-25, 21.15, 37.1, 0, 0, 3.142],
+        // Round 454: abundance garland swag 14/50 on the frieze at x=-23.0 m
+        [-23, 21.15, 37.1, 0, 0, 3.142],
+        // Round 455: abundance garland swag 15/50 on the frieze at x=-21.0 m
+        [-21, 21.15, 37.1, 0, 0, 3.142],
+        // Round 456: abundance garland swag 16/50 on the frieze at x=-19.0 m
+        [-19, 21.15, 37.1, 0, 0, 3.142],
+        // Round 457: abundance garland swag 17/50 on the frieze at x=-17.0 m
+        [-17, 21.15, 37.1, 0, 0, 3.142],
+        // Round 458: abundance garland swag 18/50 on the frieze at x=-15.0 m
+        [-15, 21.15, 37.1, 0, 0, 3.142],
+        // Round 459: abundance garland swag 19/50 on the frieze at x=-13.0 m
+        [-13, 21.15, 37.1, 0, 0, 3.142],
+        // Round 460: abundance garland swag 20/50 on the frieze at x=-11.0 m
+        [-11, 21.15, 37.1, 0, 0, 3.142],
+        // Round 461: abundance garland swag 21/50 on the frieze at x=-9.0 m
+        [-9, 21.15, 37.1, 0, 0, 3.142],
+        // Round 462: abundance garland swag 22/50 on the frieze at x=-7.0 m
+        [-7, 21.15, 37.1, 0, 0, 3.142],
+        // Round 463: abundance garland swag 23/50 on the frieze at x=-5.0 m
+        [-5, 21.15, 37.1, 0, 0, 3.142],
+        // Round 464: abundance garland swag 24/50 on the frieze at x=-3.0 m
+        [-3, 21.15, 37.1, 0, 0, 3.142],
+        // Round 465: abundance garland swag 25/50 on the frieze at x=-1.0 m
+        [-1, 21.15, 37.1, 0, 0, 3.142],
+        // Round 466: abundance garland swag 26/50 on the frieze at x=1.0 m
+        [1, 21.15, 37.1, 0, 0, 3.142],
+        // Round 467: abundance garland swag 27/50 on the frieze at x=3.0 m
+        [3, 21.15, 37.1, 0, 0, 3.142],
+        // Round 468: abundance garland swag 28/50 on the frieze at x=5.0 m
+        [5, 21.15, 37.1, 0, 0, 3.142],
+        // Round 469: abundance garland swag 29/50 on the frieze at x=7.0 m
+        [7, 21.15, 37.1, 0, 0, 3.142],
+        // Round 470: abundance garland swag 30/50 on the frieze at x=9.0 m
+        [9, 21.15, 37.1, 0, 0, 3.142],
+        // Round 471: abundance garland swag 31/50 on the frieze at x=11.0 m
+        [11, 21.15, 37.1, 0, 0, 3.142],
+        // Round 472: abundance garland swag 32/50 on the frieze at x=13.0 m
+        [13, 21.15, 37.1, 0, 0, 3.142],
+        // Round 473: abundance garland swag 33/50 on the frieze at x=15.0 m
+        [15, 21.15, 37.1, 0, 0, 3.142],
+        // Round 474: abundance garland swag 34/50 on the frieze at x=17.0 m
+        [17, 21.15, 37.1, 0, 0, 3.142],
+        // Round 475: abundance garland swag 35/50 on the frieze at x=19.0 m
+        [19, 21.15, 37.1, 0, 0, 3.142],
+        // Round 476: abundance garland swag 36/50 on the frieze at x=21.0 m
+        [21, 21.15, 37.1, 0, 0, 3.142],
+        // Round 477: abundance garland swag 37/50 on the frieze at x=23.0 m
+        [23, 21.15, 37.1, 0, 0, 3.142],
+        // Round 478: abundance garland swag 38/50 on the frieze at x=25.0 m
+        [25, 21.15, 37.1, 0, 0, 3.142],
+        // Round 479: abundance garland swag 39/50 on the frieze at x=27.0 m
+        [27, 21.15, 37.1, 0, 0, 3.142],
+        // Round 480: abundance garland swag 40/50 on the frieze at x=29.0 m
+        [29, 21.15, 37.1, 0, 0, 3.142],
+        // Round 481: abundance garland swag 41/50 on the frieze at x=31.0 m
+        [31, 21.15, 37.1, 0, 0, 3.142],
+        // Round 482: abundance garland swag 42/50 on the frieze at x=33.0 m
+        [33, 21.15, 37.1, 0, 0, 3.142],
+        // Round 483: abundance garland swag 43/50 on the frieze at x=35.0 m
+        [35, 21.15, 37.1, 0, 0, 3.142],
+        // Round 484: abundance garland swag 44/50 on the frieze at x=37.0 m
+        [37, 21.15, 37.1, 0, 0, 3.142],
+        // Round 485: abundance garland swag 45/50 on the frieze at x=39.0 m
+        [39, 21.15, 37.1, 0, 0, 3.142],
+        // Round 486: abundance garland swag 46/50 on the frieze at x=41.0 m
+        [41, 21.15, 37.1, 0, 0, 3.142],
+        // Round 487: abundance garland swag 47/50 on the frieze at x=43.0 m
+        [43, 21.15, 37.1, 0, 0, 3.142],
+        // Round 488: abundance garland swag 48/50 on the frieze at x=45.0 m
+        [45, 21.15, 37.1, 0, 0, 3.142],
+        // Round 489: abundance garland swag 49/50 on the frieze at x=47.0 m
+        [47, 21.15, 37.1, 0, 0, 3.142],
+        // Round 490: abundance garland swag 50/50 on the frieze at x=49.0 m
+        [49, 21.15, 37.1, 0, 0, 3.142],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.09, 6, 14, Math.PI), materials.paleStone, arr2_451.length);
+        const dummy = new THREE.Object3D();
+        arr2_451.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_451.length;
+        im.name = 'Bourse frieze abundance garland swags (festons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr3_451 = [
+        // Round 491: frieze medallion 1/25 at x=-48 m
+        [-48, 21.9, 37.1, 1.571, 0, 0],
+        // Round 492: frieze medallion 2/25 at x=-44 m
+        [-44, 21.9, 37.1, 1.571, 0, 0],
+        // Round 493: frieze medallion 3/25 at x=-40 m
+        [-40, 21.9, 37.1, 1.571, 0, 0],
+        // Round 494: frieze medallion 4/25 at x=-36 m
+        [-36, 21.9, 37.1, 1.571, 0, 0],
+        // Round 495: frieze medallion 5/25 at x=-32 m
+        [-32, 21.9, 37.1, 1.571, 0, 0],
+        // Round 496: frieze medallion 6/25 at x=-28 m
+        [-28, 21.9, 37.1, 1.571, 0, 0],
+        // Round 497: frieze medallion 7/25 at x=-24 m
+        [-24, 21.9, 37.1, 1.571, 0, 0],
+        // Round 498: frieze medallion 8/25 at x=-20 m
+        [-20, 21.9, 37.1, 1.571, 0, 0],
+        // Round 499: frieze medallion 9/25 at x=-16 m
+        [-16, 21.9, 37.1, 1.571, 0, 0],
+        // Round 500: frieze medallion 10/25 at x=-12 m
+        [-12, 21.9, 37.1, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 14), materials.warmStone, arr3_451.length);
+        const dummy = new THREE.Object3D();
+        arr3_451.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr3_451.length;
+        im.name = 'Bourse frieze medallions (medaillons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 501-550: frieze medallions between the garlands (medaillons)
+    // A001/31241 (medaillons entre les guirlandes d abondance)
+    {
+      const arr3_501 = [
+        // Round 501: frieze medallion 11/25 at x=-8 m
+        [-8, 21.9, 37.1, 1.571, 0, 0],
+        // Round 502: frieze medallion 12/25 at x=-4 m
+        [-4, 21.9, 37.1, 1.571, 0, 0],
+        // Round 503: frieze medallion 13/25 at x=0 m
+        [0, 21.9, 37.1, 1.571, 0, 0],
+        // Round 504: frieze medallion 14/25 at x=4 m
+        [4, 21.9, 37.1, 1.571, 0, 0],
+        // Round 505: frieze medallion 15/25 at x=8 m
+        [8, 21.9, 37.1, 1.571, 0, 0],
+        // Round 506: frieze medallion 16/25 at x=12 m
+        [12, 21.9, 37.1, 1.571, 0, 0],
+        // Round 507: frieze medallion 17/25 at x=16 m
+        [16, 21.9, 37.1, 1.571, 0, 0],
+        // Round 508: frieze medallion 18/25 at x=20 m
+        [20, 21.9, 37.1, 1.571, 0, 0],
+        // Round 509: frieze medallion 19/25 at x=24 m
+        [24, 21.9, 37.1, 1.571, 0, 0],
+        // Round 510: frieze medallion 20/25 at x=28 m
+        [28, 21.9, 37.1, 1.571, 0, 0],
+        // Round 511: frieze medallion 21/25 at x=32 m
+        [32, 21.9, 37.1, 1.571, 0, 0],
+        // Round 512: frieze medallion 22/25 at x=36 m
+        [36, 21.9, 37.1, 1.571, 0, 0],
+        // Round 513: frieze medallion 23/25 at x=40 m
+        [40, 21.9, 37.1, 1.571, 0, 0],
+        // Round 514: frieze medallion 24/25 at x=44 m
+        [44, 21.9, 37.1, 1.571, 0, 0],
+        // Round 515: frieze medallion 25/25 at x=48 m
+        [48, 21.9, 37.1, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 14), materials.warmStone, arr3_501.length);
+        const dummy = new THREE.Object3D();
+        arr3_501.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr3_501.length;
+        im.name = 'Bourse frieze medallions (medaillons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr4_501 = [
+        // Round 516: frieze palmette 1/25 at x=-46 m
+        [-46, 21.15, 37.1],
+        // Round 517: frieze palmette 2/25 at x=-42 m
+        [-42, 21.15, 37.1],
+        // Round 518: frieze palmette 3/25 at x=-38 m
+        [-38, 21.15, 37.1],
+        // Round 519: frieze palmette 4/25 at x=-34 m
+        [-34, 21.15, 37.1],
+        // Round 520: frieze palmette 5/25 at x=-30 m
+        [-30, 21.15, 37.1],
+        // Round 521: frieze palmette 6/25 at x=-26 m
+        [-26, 21.15, 37.1],
+        // Round 522: frieze palmette 7/25 at x=-22 m
+        [-22, 21.15, 37.1],
+        // Round 523: frieze palmette 8/25 at x=-18 m
+        [-18, 21.15, 37.1],
+        // Round 524: frieze palmette 9/25 at x=-14 m
+        [-14, 21.15, 37.1],
+        // Round 525: frieze palmette 10/25 at x=-10 m
+        [-10, 21.15, 37.1],
+        // Round 526: frieze palmette 11/25 at x=-6 m
+        [-6, 21.15, 37.1],
+        // Round 527: frieze palmette 12/25 at x=-2 m
+        [-2, 21.15, 37.1],
+        // Round 528: frieze palmette 13/25 at x=2 m
+        [2, 21.15, 37.1],
+        // Round 529: frieze palmette 14/25 at x=6 m
+        [6, 21.15, 37.1],
+        // Round 530: frieze palmette 15/25 at x=10 m
+        [10, 21.15, 37.1],
+        // Round 531: frieze palmette 16/25 at x=14 m
+        [14, 21.15, 37.1],
+        // Round 532: frieze palmette 17/25 at x=18 m
+        [18, 21.15, 37.1],
+        // Round 533: frieze palmette 18/25 at x=22 m
+        [22, 21.15, 37.1],
+        // Round 534: frieze palmette 19/25 at x=26 m
+        [26, 21.15, 37.1],
+        // Round 535: frieze palmette 20/25 at x=30 m
+        [30, 21.15, 37.1],
+        // Round 536: frieze palmette 21/25 at x=34 m
+        [34, 21.15, 37.1],
+        // Round 537: frieze palmette 22/25 at x=38 m
+        [38, 21.15, 37.1],
+        // Round 538: frieze palmette 23/25 at x=42 m
+        [42, 21.15, 37.1],
+        // Round 539: frieze palmette 24/25 at x=46 m
+        [46, 21.15, 37.1],
+        // Round 540: frieze palmette 25/25 at x=50 m
+        [50, 21.15, 37.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 0.55, 8), materials.warmStone, arr4_501.length);
+        const dummy = new THREE.Object3D();
+        arr4_501.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr4_501.length;
+        im.name = 'Bourse frieze palmettes (palmettes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr5_501 = [
+        // Round 541: peristyle column 1/8 (x=-18): plinth (A001/31241)
+        [-18, 5.55, 36],
+        // Round 542: peristyle column 2/8 (x=-12.86): plinth (A001/31241)
+        [-12.86, 5.55, 36],
+        // Round 543: peristyle column 3/8 (x=-7.71): plinth (A001/31241)
+        [-7.71, 5.55, 36],
+        // Round 544: peristyle column 4/8 (x=-2.57): plinth (A001/31241)
+        [-2.57, 5.55, 36],
+        // Round 545: peristyle column 5/8 (x=2.57): plinth (A001/31241)
+        [2.57, 5.55, 36],
+        // Round 546: peristyle column 6/8 (x=7.71): plinth (A001/31241)
+        [7.71, 5.55, 36],
+        // Round 547: peristyle column 7/8 (x=12.86): plinth (A001/31241)
+        [12.86, 5.55, 36],
+        // Round 548: peristyle column 8/8 (x=18): plinth (A001/31241)
+        [18, 5.55, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.28, 2.3), materials.paleStone, arr5_501.length);
+        const dummy = new THREE.Object3D();
+        arr5_501.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr5_501.length;
+        im.name = 'Bourse peristyle column plinths (plinthes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr6_501 = [
+        // Round 549: peristyle column 1/8 (x=-18): base torus (A001/31241)
+        [-18, 6.35, 36, 1.571, 0, 0],
+        // Round 550: peristyle column 2/8 (x=-12.86): base torus (A001/31241)
+        [-12.86, 6.35, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.82, 0.09, 8, 18), materials.warmStone, arr6_501.length);
+        const dummy = new THREE.Object3D();
+        arr6_501.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr6_501.length;
+        im.name = 'Bourse peristyle base torus rings (tores)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 551-600: peristyle column mouldings: 12 details on each of the 8 Corinthian columns (coupled pairs)
+    // A001/31241 (peristyle sous fronton soutenu par deux paires de colonnes corinthiennes couplees); reflexcity.net (huit colonnes corinthiennes)
+    {
+      const arr6_551 = [
+        // Round 551: peristyle column 3/8 (x=-7.71): base torus (A001/31241)
+        [-7.71, 6.35, 36, 1.571, 0, 0],
+        // Round 552: peristyle column 4/8 (x=-2.57): base torus (A001/31241)
+        [-2.57, 6.35, 36, 1.571, 0, 0],
+        // Round 553: peristyle column 5/8 (x=2.57): base torus (A001/31241)
+        [2.57, 6.35, 36, 1.571, 0, 0],
+        // Round 554: peristyle column 6/8 (x=7.71): base torus (A001/31241)
+        [7.71, 6.35, 36, 1.571, 0, 0],
+        // Round 555: peristyle column 7/8 (x=12.86): base torus (A001/31241)
+        [12.86, 6.35, 36, 1.571, 0, 0],
+        // Round 556: peristyle column 8/8 (x=18): base torus (A001/31241)
+        [18, 6.35, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.82, 0.09, 8, 18), materials.warmStone, arr6_551.length);
+        const dummy = new THREE.Object3D();
+        arr6_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr6_551.length;
+        im.name = 'Bourse peristyle base torus rings (tores)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr7_551 = [
+        // Round 557: peristyle column 1/8 (x=-18): echinus (A001/31241)
+        [-18, 6.85, 36],
+        // Round 558: peristyle column 2/8 (x=-12.86): echinus (A001/31241)
+        [-12.86, 6.85, 36],
+        // Round 559: peristyle column 3/8 (x=-7.71): echinus (A001/31241)
+        [-7.71, 6.85, 36],
+        // Round 560: peristyle column 4/8 (x=-2.57): echinus (A001/31241)
+        [-2.57, 6.85, 36],
+        // Round 561: peristyle column 5/8 (x=2.57): echinus (A001/31241)
+        [2.57, 6.85, 36],
+        // Round 562: peristyle column 6/8 (x=7.71): echinus (A001/31241)
+        [7.71, 6.85, 36],
+        // Round 563: peristyle column 7/8 (x=12.86): echinus (A001/31241)
+        [12.86, 6.85, 36],
+        // Round 564: peristyle column 8/8 (x=18): echinus (A001/31241)
+        [18, 6.85, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.6, 0.95, 0.4, 12), materials.paleStone, arr7_551.length);
+        const dummy = new THREE.Object3D();
+        arr7_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr7_551.length;
+        im.name = 'Bourse peristyle echinus mouldings (echines)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr8_551 = [
+        // Round 565: peristyle column 1/8 (x=-18): lower fluting ring (A001/31241)
+        [-18, 9.5, 36, 1.571, 0, 0],
+        // Round 566: peristyle column 2/8 (x=-12.86): lower fluting ring (A001/31241)
+        [-12.86, 9.5, 36, 1.571, 0, 0],
+        // Round 567: peristyle column 3/8 (x=-7.71): lower fluting ring (A001/31241)
+        [-7.71, 9.5, 36, 1.571, 0, 0],
+        // Round 568: peristyle column 4/8 (x=-2.57): lower fluting ring (A001/31241)
+        [-2.57, 9.5, 36, 1.571, 0, 0],
+        // Round 569: peristyle column 5/8 (x=2.57): lower fluting ring (A001/31241)
+        [2.57, 9.5, 36, 1.571, 0, 0],
+        // Round 570: peristyle column 6/8 (x=7.71): lower fluting ring (A001/31241)
+        [7.71, 9.5, 36, 1.571, 0, 0],
+        // Round 571: peristyle column 7/8 (x=12.86): lower fluting ring (A001/31241)
+        [12.86, 9.5, 36, 1.571, 0, 0],
+        // Round 572: peristyle column 8/8 (x=18): lower fluting ring (A001/31241)
+        [18, 9.5, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.8, 0.05, 6, 20), materials.warmStone, arr8_551.length);
+        const dummy = new THREE.Object3D();
+        arr8_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr8_551.length;
+        im.name = 'Bourse peristyle lower fluting rings (cannelures basses)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr9_551 = [
+        // Round 573: peristyle column 1/8 (x=-18): entasis swell ring (A001/31241)
+        [-18, 12.9, 36, 1.571, 0, 0],
+        // Round 574: peristyle column 2/8 (x=-12.86): entasis swell ring (A001/31241)
+        [-12.86, 12.9, 36, 1.571, 0, 0],
+        // Round 575: peristyle column 3/8 (x=-7.71): entasis swell ring (A001/31241)
+        [-7.71, 12.9, 36, 1.571, 0, 0],
+        // Round 576: peristyle column 4/8 (x=-2.57): entasis swell ring (A001/31241)
+        [-2.57, 12.9, 36, 1.571, 0, 0],
+        // Round 577: peristyle column 5/8 (x=2.57): entasis swell ring (A001/31241)
+        [2.57, 12.9, 36, 1.571, 0, 0],
+        // Round 578: peristyle column 6/8 (x=7.71): entasis swell ring (A001/31241)
+        [7.71, 12.9, 36, 1.571, 0, 0],
+        // Round 579: peristyle column 7/8 (x=12.86): entasis swell ring (A001/31241)
+        [12.86, 12.9, 36, 1.571, 0, 0],
+        // Round 580: peristyle column 8/8 (x=18): entasis swell ring (A001/31241)
+        [18, 12.9, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.85, 0.05, 6, 20), materials.warmStone, arr9_551.length);
+        const dummy = new THREE.Object3D();
+        arr9_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr9_551.length;
+        im.name = 'Bourse peristyle entasis swell rings (entasis)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr10_551 = [
+        // Round 581: peristyle column 1/8 (x=-18): upper fluting ring (A001/31241)
+        [-18, 16.2, 36, 1.571, 0, 0],
+        // Round 582: peristyle column 2/8 (x=-12.86): upper fluting ring (A001/31241)
+        [-12.86, 16.2, 36, 1.571, 0, 0],
+        // Round 583: peristyle column 3/8 (x=-7.71): upper fluting ring (A001/31241)
+        [-7.71, 16.2, 36, 1.571, 0, 0],
+        // Round 584: peristyle column 4/8 (x=-2.57): upper fluting ring (A001/31241)
+        [-2.57, 16.2, 36, 1.571, 0, 0],
+        // Round 585: peristyle column 5/8 (x=2.57): upper fluting ring (A001/31241)
+        [2.57, 16.2, 36, 1.571, 0, 0],
+        // Round 586: peristyle column 6/8 (x=7.71): upper fluting ring (A001/31241)
+        [7.71, 16.2, 36, 1.571, 0, 0],
+        // Round 587: peristyle column 7/8 (x=12.86): upper fluting ring (A001/31241)
+        [12.86, 16.2, 36, 1.571, 0, 0],
+        // Round 588: peristyle column 8/8 (x=18): upper fluting ring (A001/31241)
+        [18, 16.2, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.79, 0.05, 6, 20), materials.warmStone, arr10_551.length);
+        const dummy = new THREE.Object3D();
+        arr10_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr10_551.length;
+        im.name = 'Bourse peristyle upper fluting rings (cannelures hautes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr11_551 = [
+        // Round 589: peristyle column 1/8 (x=-18): necking ring (A001/31241)
+        [-18, 19.25, 36, 1.571, 0, 0],
+        // Round 590: peristyle column 2/8 (x=-12.86): necking ring (A001/31241)
+        [-12.86, 19.25, 36, 1.571, 0, 0],
+        // Round 591: peristyle column 3/8 (x=-7.71): necking ring (A001/31241)
+        [-7.71, 19.25, 36, 1.571, 0, 0],
+        // Round 592: peristyle column 4/8 (x=-2.57): necking ring (A001/31241)
+        [-2.57, 19.25, 36, 1.571, 0, 0],
+        // Round 593: peristyle column 5/8 (x=2.57): necking ring (A001/31241)
+        [2.57, 19.25, 36, 1.571, 0, 0],
+        // Round 594: peristyle column 6/8 (x=7.71): necking ring (A001/31241)
+        [7.71, 19.25, 36, 1.571, 0, 0],
+        // Round 595: peristyle column 7/8 (x=12.86): necking ring (A001/31241)
+        [12.86, 19.25, 36, 1.571, 0, 0],
+        // Round 596: peristyle column 8/8 (x=18): necking ring (A001/31241)
+        [18, 19.25, 36, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.72, 0.06, 6, 16), materials.warmStone, arr11_551.length);
+        const dummy = new THREE.Object3D();
+        arr11_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr11_551.length;
+        im.name = 'Bourse peristyle necking rings (annelets)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr12_551 = [
+        // Round 597: peristyle column 1/8 (x=-18): acanthus collar (A001/31241)
+        [-18, 19.6, 36],
+        // Round 598: peristyle column 2/8 (x=-12.86): acanthus collar (A001/31241)
+        [-12.86, 19.6, 36],
+        // Round 599: peristyle column 3/8 (x=-7.71): acanthus collar (A001/31241)
+        [-7.71, 19.6, 36],
+        // Round 600: peristyle column 4/8 (x=-2.57): acanthus collar (A001/31241)
+        [-2.57, 19.6, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.92, 0.78, 0.4, 12), materials.paleStone, arr12_551.length);
+        const dummy = new THREE.Object3D();
+        arr12_551.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_551.length;
+        im.name = 'Bourse peristyle acanthus collars (collarettes d acanthe)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 601-650: peristyle column mouldings: 12 details on each of the 8 Corinthian columns (coupled pairs)
+    // A001/31241 (peristyle sous fronton soutenu par deux paires de colonnes corinthiennes couplees); reflexcity.net (huit colonnes corinthiennes)
+    {
+      const arr12_601 = [
+        // Round 601: peristyle column 5/8 (x=2.57): acanthus collar (A001/31241)
+        [2.57, 19.6, 36],
+        // Round 602: peristyle column 6/8 (x=7.71): acanthus collar (A001/31241)
+        [7.71, 19.6, 36],
+        // Round 603: peristyle column 7/8 (x=12.86): acanthus collar (A001/31241)
+        [12.86, 19.6, 36],
+        // Round 604: peristyle column 8/8 (x=18): acanthus collar (A001/31241)
+        [18, 19.6, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.92, 0.78, 0.4, 12), materials.paleStone, arr12_601.length);
+        const dummy = new THREE.Object3D();
+        arr12_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_601.length;
+        im.name = 'Bourse peristyle acanthus collars (collarettes d acanthe)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr13_601 = [
+        // Round 605: peristyle column 1/8 (x=-18): west volute (A001/31241)
+        [-18.72, 19.9, 36.72],
+        // Round 606: peristyle column 2/8 (x=-12.86): west volute (A001/31241)
+        [-13.58, 19.9, 36.72],
+        // Round 607: peristyle column 3/8 (x=-7.71): west volute (A001/31241)
+        [-8.43, 19.9, 36.72],
+        // Round 608: peristyle column 4/8 (x=-2.57): west volute (A001/31241)
+        [-3.29, 19.9, 36.72],
+        // Round 609: peristyle column 5/8 (x=2.57): west volute (A001/31241)
+        [1.85, 19.9, 36.72],
+        // Round 610: peristyle column 6/8 (x=7.71): west volute (A001/31241)
+        [6.99, 19.9, 36.72],
+        // Round 611: peristyle column 7/8 (x=12.86): west volute (A001/31241)
+        [12.14, 19.9, 36.72],
+        // Round 612: peristyle column 8/8 (x=18): west volute (A001/31241)
+        [17.28, 19.9, 36.72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), materials.warmStone, arr13_601.length);
+        const dummy = new THREE.Object3D();
+        arr13_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr13_601.length;
+        im.name = 'Bourse peristyle capital volutes west (volutes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr14_601 = [
+        // Round 613: peristyle column 1/8 (x=-18): east volute (A001/31241)
+        [-17.28, 19.9, 36.72],
+        // Round 614: peristyle column 2/8 (x=-12.86): east volute (A001/31241)
+        [-12.14, 19.9, 36.72],
+        // Round 615: peristyle column 3/8 (x=-7.71): east volute (A001/31241)
+        [-6.99, 19.9, 36.72],
+        // Round 616: peristyle column 4/8 (x=-2.57): east volute (A001/31241)
+        [-1.85, 19.9, 36.72],
+        // Round 617: peristyle column 5/8 (x=2.57): east volute (A001/31241)
+        [3.29, 19.9, 36.72],
+        // Round 618: peristyle column 6/8 (x=7.71): east volute (A001/31241)
+        [8.43, 19.9, 36.72],
+        // Round 619: peristyle column 7/8 (x=12.86): east volute (A001/31241)
+        [13.58, 19.9, 36.72],
+        // Round 620: peristyle column 8/8 (x=18): east volute (A001/31241)
+        [18.72, 19.9, 36.72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), materials.warmStone, arr14_601.length);
+        const dummy = new THREE.Object3D();
+        arr14_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr14_601.length;
+        im.name = 'Bourse peristyle capital volutes east (volutes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr15_601 = [
+        // Round 621: peristyle column 1/8 (x=-18): abacus floral band (A001/31241)
+        [-18, 20.42, 36],
+        // Round 622: peristyle column 2/8 (x=-12.86): abacus floral band (A001/31241)
+        [-12.86, 20.42, 36],
+        // Round 623: peristyle column 3/8 (x=-7.71): abacus floral band (A001/31241)
+        [-7.71, 20.42, 36],
+        // Round 624: peristyle column 4/8 (x=-2.57): abacus floral band (A001/31241)
+        [-2.57, 20.42, 36],
+        // Round 625: peristyle column 5/8 (x=2.57): abacus floral band (A001/31241)
+        [2.57, 20.42, 36],
+        // Round 626: peristyle column 6/8 (x=7.71): abacus floral band (A001/31241)
+        [7.71, 20.42, 36],
+        // Round 627: peristyle column 7/8 (x=12.86): abacus floral band (A001/31241)
+        [12.86, 20.42, 36],
+        // Round 628: peristyle column 8/8 (x=18): abacus floral band (A001/31241)
+        [18, 20.42, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.1, 1.7), materials.paleStone, arr15_601.length);
+        const dummy = new THREE.Object3D();
+        arr15_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr15_601.length;
+        im.name = 'Bourse peristyle abacus floral bands (fleurons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr16_601 = [
+        // Round 629: peristyle column 1/8 (x=-18): capital bell (A001/31241)
+        [-18, 20.05, 36],
+        // Round 630: peristyle column 2/8 (x=-12.86): capital bell (A001/31241)
+        [-12.86, 20.05, 36],
+        // Round 631: peristyle column 3/8 (x=-7.71): capital bell (A001/31241)
+        [-7.71, 20.05, 36],
+        // Round 632: peristyle column 4/8 (x=-2.57): capital bell (A001/31241)
+        [-2.57, 20.05, 36],
+        // Round 633: peristyle column 5/8 (x=2.57): capital bell (A001/31241)
+        [2.57, 20.05, 36],
+        // Round 634: peristyle column 6/8 (x=7.71): capital bell (A001/31241)
+        [7.71, 20.05, 36],
+        // Round 635: peristyle column 7/8 (x=12.86): capital bell (A001/31241)
+        [12.86, 20.05, 36],
+        // Round 636: peristyle column 8/8 (x=18): capital bell (A001/31241)
+        [18, 20.05, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.98, 0.72, 0.45, 12), materials.paleStone, arr16_601.length);
+        const dummy = new THREE.Object3D();
+        arr16_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr16_601.length;
+        im.name = 'Bourse peristyle capital bells (cloches des chapiteaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr17_601 = [
+        // Round 637: aedicule colonnette at x=-3.6: detail 1/6
+        [-3.6, 5.55, 31],
+        // Round 638: aedicule colonnette at x=3.6: detail 1/6
+        [3.6, 5.55, 31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.25, 1.4), materials.paleStone, arr17_601.length);
+        const dummy = new THREE.Object3D();
+        arr17_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr17_601.length;
+        im.name = 'Bourse aedicule column plinths';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr18_601 = [
+        // Round 639: aedicule colonnette at x=-3.6: detail 2/6
+        [-3.6, 6.2, 31, 1.571, 0, 0],
+        // Round 640: aedicule colonnette at x=3.6: detail 2/6
+        [3.6, 6.2, 31, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.5, 0.07, 6, 14), materials.warmStone, arr18_601.length);
+        const dummy = new THREE.Object3D();
+        arr18_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr18_601.length;
+        im.name = 'Bourse aedicule base tori';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr19_601 = [
+        // Round 641: aedicule colonnette at x=-3.6: detail 3/6
+        [-3.6, 13.3, 31, 1.571, 0, 0],
+        // Round 642: aedicule colonnette at x=3.6: detail 3/6
+        [3.6, 13.3, 31, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.42, 0.05, 6, 12), materials.warmStone, arr19_601.length);
+        const dummy = new THREE.Object3D();
+        arr19_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr19_601.length;
+        im.name = 'Bourse aedicule necking rings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr20_601 = [
+        // Round 643: aedicule colonnette at x=-3.6: detail 4/6
+        [-3.6, 13.75, 31],
+        // Round 644: aedicule colonnette at x=3.6: detail 4/6
+        [3.6, 13.75, 31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.45, 0.35, 10), materials.paleStone, arr20_601.length);
+        const dummy = new THREE.Object3D();
+        arr20_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr20_601.length;
+        im.name = 'Bourse aedicule capital collars';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr21_601 = [
+        // Round 645: aedicule colonnette at x=-3.6: detail 5/6
+        [-3.6, 14.1, 31],
+        // Round 646: aedicule colonnette at x=3.6: detail 5/6
+        [3.6, 14.1, 31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.12, 1.2), materials.paleStone, arr21_601.length);
+        const dummy = new THREE.Object3D();
+        arr21_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr21_601.length;
+        im.name = 'Bourse aedicule abaci';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr22_601 = [
+        // Round 647: aedicule colonnette at x=-3.6: detail 6/6
+        [-3.6, 13.9, 31.45],
+        // Round 648: aedicule colonnette at x=3.6: detail 6/6
+        [3.6, 13.9, 31.45],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 6, 5), materials.warmStone, arr22_601.length);
+        const dummy = new THREE.Object3D();
+        arr22_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr22_601.length;
+        im.name = 'Bourse aedicule volutes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr23_601 = [
+        // Round 649: keystone over wing window at (-24, 10)
+        [-24, 12.65, 30.3],
+        // Round 650: keystone over wing window at (-24, 17.5)
+        [-24, 20.15, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.6, 0.2), materials.warmStone, arr23_601.length);
+        const dummy = new THREE.Object3D();
+        arr23_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr23_601.length;
+        im.name = 'Bourse facade window keystones (clefs de fenetre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 651-700: front cella window dressings: keystones, sills, hood moulds, mullions, brackets, balcony rails on the 8 wing windows
+    // A001/31241 (fenetres a encadrement de pierre, larmiers); PR #137 rounds 12/48/49/131/132
+    {
+      const arr23_651 = [
+        // Round 651: keystone over wing window at (-31, 10)
+        [-31, 12.65, 30.3],
+        // Round 652: keystone over wing window at (-31, 17.5)
+        [-31, 20.15, 30.3],
+        // Round 653: keystone over wing window at (24, 10)
+        [24, 12.65, 30.3],
+        // Round 654: keystone over wing window at (24, 17.5)
+        [24, 20.15, 30.3],
+        // Round 655: keystone over wing window at (31, 10)
+        [31, 12.65, 30.3],
+        // Round 656: keystone over wing window at (31, 17.5)
+        [31, 20.15, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.6, 0.2), materials.warmStone, arr23_651.length);
+        const dummy = new THREE.Object3D();
+        arr23_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr23_651.length;
+        im.name = 'Bourse facade window keystones (clefs de fenetre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr24_651 = [
+        // Round 657: sill under wing window at (-24, 10)
+        [-24, 7.5, 30.35],
+        // Round 658: sill under wing window at (-24, 17.5)
+        [-24, 15, 30.35],
+        // Round 659: sill under wing window at (-31, 10)
+        [-31, 7.5, 30.35],
+        // Round 660: sill under wing window at (-31, 17.5)
+        [-31, 15, 30.35],
+        // Round 661: sill under wing window at (24, 10)
+        [24, 7.5, 30.35],
+        // Round 662: sill under wing window at (24, 17.5)
+        [24, 15, 30.35],
+        // Round 663: sill under wing window at (31, 10)
+        [31, 7.5, 30.35],
+        // Round 664: sill under wing window at (31, 17.5)
+        [31, 15, 30.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.2, 0.4), materials.paleStone, arr24_651.length);
+        const dummy = new THREE.Object3D();
+        arr24_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr24_651.length;
+        im.name = 'Bourse facade window sills (appuis)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr25_651 = [
+        // Round 665: hood mould above wing window at (-24, 10)
+        [-24, 12.45, 30.3],
+        // Round 666: hood mould above wing window at (-24, 17.5)
+        [-24, 19.95, 30.3],
+        // Round 667: hood mould above wing window at (-31, 10)
+        [-31, 12.45, 30.3],
+        // Round 668: hood mould above wing window at (-31, 17.5)
+        [-31, 19.95, 30.3],
+        // Round 669: hood mould above wing window at (24, 10)
+        [24, 12.45, 30.3],
+        // Round 670: hood mould above wing window at (24, 17.5)
+        [24, 19.95, 30.3],
+        // Round 671: hood mould above wing window at (31, 10)
+        [31, 12.45, 30.3],
+        // Round 672: hood mould above wing window at (31, 17.5)
+        [31, 19.95, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.0, 0.25, 0.3), materials.warmStone, arr25_651.length);
+        const dummy = new THREE.Object3D();
+        arr25_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr25_651.length;
+        im.name = 'Bourse window hood moulds (larmiers)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr26_651 = [
+        // Round 673: mullion bar of wing window at (-24, 10)
+        [-24, 10, 30.3],
+        // Round 674: mullion bar of wing window at (-24, 17.5)
+        [-24, 17.5, 30.3],
+        // Round 675: mullion bar of wing window at (-31, 10)
+        [-31, 10, 30.3],
+        // Round 676: mullion bar of wing window at (-31, 17.5)
+        [-31, 17.5, 30.3],
+        // Round 677: mullion bar of wing window at (24, 10)
+        [24, 10, 30.3],
+        // Round 678: mullion bar of wing window at (24, 17.5)
+        [24, 17.5, 30.3],
+        // Round 679: mullion bar of wing window at (31, 10)
+        [31, 10, 30.3],
+        // Round 680: mullion bar of wing window at (31, 17.5)
+        [31, 17.5, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 4.6, 0.1), materials.dark, arr26_651.length);
+        const dummy = new THREE.Object3D();
+        arr26_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr26_651.length;
+        im.name = 'Bourse window mullion bars (meneaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr27_651 = [
+        // Round 681: sill bracket west of window at (-24, 10)
+        [-25.1, 7.38, 30.3],
+        // Round 682: sill bracket east of window at (-24, 10)
+        [-22.9, 7.38, 30.3],
+        // Round 683: sill bracket west of window at (-24, 17.5)
+        [-25.1, 14.88, 30.3],
+        // Round 684: sill bracket east of window at (-24, 17.5)
+        [-22.9, 14.88, 30.3],
+        // Round 685: sill bracket west of window at (-31, 10)
+        [-32.1, 7.38, 30.3],
+        // Round 686: sill bracket east of window at (-31, 10)
+        [-29.9, 7.38, 30.3],
+        // Round 687: sill bracket west of window at (-31, 17.5)
+        [-32.1, 14.88, 30.3],
+        // Round 688: sill bracket east of window at (-31, 17.5)
+        [-29.9, 14.88, 30.3],
+        // Round 689: sill bracket west of window at (24, 10)
+        [22.9, 7.38, 30.3],
+        // Round 690: sill bracket east of window at (24, 10)
+        [25.1, 7.38, 30.3],
+        // Round 691: sill bracket west of window at (24, 17.5)
+        [22.9, 14.88, 30.3],
+        // Round 692: sill bracket east of window at (24, 17.5)
+        [25.1, 14.88, 30.3],
+        // Round 693: sill bracket west of window at (31, 10)
+        [29.9, 7.38, 30.3],
+        // Round 694: sill bracket east of window at (31, 10)
+        [32.1, 7.38, 30.3],
+        // Round 695: sill bracket west of window at (31, 17.5)
+        [29.9, 14.88, 30.3],
+        // Round 696: sill bracket east of window at (31, 17.5)
+        [32.1, 14.88, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.25, 0.35), materials.warmStone, arr27_651.length);
+        const dummy = new THREE.Object3D();
+        arr27_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr27_651.length;
+        im.name = 'Bourse window sill brackets (corbeaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr28_651 = [
+        // Round 697: balcony rail of etage window at (-24, 17.5)
+        [-24, 14.7, 30.5],
+        // Round 698: balcony rail of etage window at (-31, 17.5)
+        [-31, 14.7, 30.5],
+        // Round 699: balcony rail of etage window at (24, 17.5)
+        [24, 14.7, 30.5],
+        // Round 700: balcony rail of etage window at (31, 17.5)
+        [31, 14.7, 30.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.8, 0.12, 0.15), materials.warmStone, arr28_651.length);
+        const dummy = new THREE.Object3D();
+        arr28_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr28_651.length;
+        im.name = 'Bourse etage window balcony rails (garde-corps)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 701-750: front facade quoin chain blocks up both front corners (chaines d angle)
+    // A001/31241 (facade fortement structuree, chaines d angle)
+    {
+      const arr29_701 = [
+        // Round 701: quoin block 1/8 on the west front corner at y=6.0 m
+        [-52.7, 6, 37.2],
+        // Round 702: quoin block 2/8 on the west front corner at y=8.2 m
+        [-52.7, 8.2, 37.2],
+        // Round 703: quoin block 3/8 on the west front corner at y=10.4 m
+        [-52.7, 10.4, 37.2],
+        // Round 704: quoin block 4/8 on the west front corner at y=12.6 m
+        [-52.7, 12.6, 37.2],
+        // Round 705: quoin block 5/8 on the west front corner at y=14.8 m
+        [-52.7, 14.8, 37.2],
+        // Round 706: quoin block 6/8 on the west front corner at y=17.0 m
+        [-52.7, 17, 37.2],
+        // Round 707: quoin block 7/8 on the west front corner at y=19.2 m
+        [-52.7, 19.2, 37.2],
+        // Round 708: quoin block 8/8 on the west front corner at y=21.4 m
+        [-52.7, 21.4, 37.2],
+        // Round 709: quoin block 1/8 on the east front corner at y=6.0 m
+        [52.7, 6, 37.2],
+        // Round 710: quoin block 2/8 on the east front corner at y=8.2 m
+        [52.7, 8.2, 37.2],
+        // Round 711: quoin block 3/8 on the east front corner at y=10.4 m
+        [52.7, 10.4, 37.2],
+        // Round 712: quoin block 4/8 on the east front corner at y=12.6 m
+        [52.7, 12.6, 37.2],
+        // Round 713: quoin block 5/8 on the east front corner at y=14.8 m
+        [52.7, 14.8, 37.2],
+        // Round 714: quoin block 6/8 on the east front corner at y=17.0 m
+        [52.7, 17, 37.2],
+        // Round 715: quoin block 7/8 on the east front corner at y=19.2 m
+        [52.7, 19.2, 37.2],
+        // Round 716: quoin block 8/8 on the east front corner at y=21.4 m
+        [52.7, 21.4, 37.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.9, 0.4), materials.warmStone, arr29_701.length);
+        const dummy = new THREE.Object3D();
+        arr29_701.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr29_701.length;
+        im.name = 'Bourse front facade quoin chain blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr30_701 = [
+        // Round 717: pavilion window at pavilion (-42, -31), bay x=-48, y=10
+        [-48, 10, -41.15],
+        // Round 718: pavilion window at pavilion (-42, -31), bay x=-48, y=17
+        [-48, 17, -41.15],
+        // Round 719: pavilion window at pavilion (-42, -31), bay x=-42, y=10
+        [-42, 10, -41.15],
+        // Round 720: pavilion window at pavilion (-42, -31), bay x=-42, y=17
+        [-42, 17, -41.15],
+        // Round 721: pavilion window at pavilion (-42, -31), bay x=-36, y=10
+        [-36, 10, -41.15],
+        // Round 722: pavilion window at pavilion (-42, -31), bay x=-36, y=17
+        [-36, 17, -41.15],
+        // Round 723: pavilion window at pavilion (-42, 31), bay x=-48, y=10
+        [-48, 10, 41.15],
+        // Round 724: pavilion window at pavilion (-42, 31), bay x=-48, y=17
+        [-48, 17, 41.15],
+        // Round 725: pavilion window at pavilion (-42, 31), bay x=-42, y=10
+        [-42, 10, 41.15],
+        // Round 726: pavilion window at pavilion (-42, 31), bay x=-42, y=17
+        [-42, 17, 41.15],
+        // Round 727: pavilion window at pavilion (-42, 31), bay x=-36, y=10
+        [-36, 10, 41.15],
+        // Round 728: pavilion window at pavilion (-42, 31), bay x=-36, y=17
+        [-36, 17, 41.15],
+        // Round 729: pavilion window at pavilion (42, -31), bay x=36, y=10
+        [36, 10, -41.15],
+        // Round 730: pavilion window at pavilion (42, -31), bay x=36, y=17
+        [36, 17, -41.15],
+        // Round 731: pavilion window at pavilion (42, -31), bay x=42, y=10
+        [42, 10, -41.15],
+        // Round 732: pavilion window at pavilion (42, -31), bay x=42, y=17
+        [42, 17, -41.15],
+        // Round 733: pavilion window at pavilion (42, -31), bay x=48, y=10
+        [48, 10, -41.15],
+        // Round 734: pavilion window at pavilion (42, -31), bay x=48, y=17
+        [48, 17, -41.15],
+        // Round 735: pavilion window at pavilion (42, 31), bay x=36, y=10
+        [36, 10, 41.15],
+        // Round 736: pavilion window at pavilion (42, 31), bay x=36, y=17
+        [36, 17, 41.15],
+        // Round 737: pavilion window at pavilion (42, 31), bay x=42, y=10
+        [42, 10, 41.15],
+        // Round 738: pavilion window at pavilion (42, 31), bay x=42, y=17
+        [42, 17, 41.15],
+        // Round 739: pavilion window at pavilion (42, 31), bay x=48, y=10
+        [48, 10, 41.15],
+        // Round 740: pavilion window at pavilion (42, 31), bay x=48, y=17
+        [48, 17, 41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 3, 0.3), materials.glass, arr30_701.length);
+        const dummy = new THREE.Object3D();
+        arr30_701.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr30_701.length;
+        im.name = 'Bourse corner pavilion windows';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr31_701 = [
+        // Round 741: pavilion (-42, -31) quoin 1/4 at y=8
+        [-52.8, 8, -40.8],
+        // Round 742: pavilion (-42, -31) quoin 2/4 at y=11
+        [-52.8, 11, -40.8],
+        // Round 743: pavilion (-42, -31) quoin 3/4 at y=14
+        [-52.8, 14, -40.8],
+        // Round 744: pavilion (-42, -31) quoin 4/4 at y=17
+        [-52.8, 17, -40.8],
+        // Round 745: pavilion (-42, 31) quoin 1/4 at y=8
+        [-52.8, 8, 40.8],
+        // Round 746: pavilion (-42, 31) quoin 2/4 at y=11
+        [-52.8, 11, 40.8],
+        // Round 747: pavilion (-42, 31) quoin 3/4 at y=14
+        [-52.8, 14, 40.8],
+        // Round 748: pavilion (-42, 31) quoin 4/4 at y=17
+        [-52.8, 17, 40.8],
+        // Round 749: pavilion (42, -31) quoin 1/4 at y=8
+        [52.8, 8, -40.8],
+        // Round 750: pavilion (42, -31) quoin 2/4 at y=11
+        [52.8, 11, -40.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.9, 0.45), materials.warmStone, arr31_701.length);
+        const dummy = new THREE.Object3D();
+        arr31_701.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr31_701.length;
+        im.name = 'Bourse corner pavilion quoin blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 751-800: corner pavilion dressings: windows, quoins, attic oculi, doors (4 pavilions)
+    // A001/31241 (pavillons d angle, deuxieme etage subdivise); en.wikipedia Bourse Palace
+    {
+      const arr31_751 = [
+        // Round 751: pavilion (42, -31) quoin 3/4 at y=14
+        [52.8, 14, -40.8],
+        // Round 752: pavilion (42, -31) quoin 4/4 at y=17
+        [52.8, 17, -40.8],
+        // Round 753: pavilion (42, 31) quoin 1/4 at y=8
+        [52.8, 8, 40.8],
+        // Round 754: pavilion (42, 31) quoin 2/4 at y=11
+        [52.8, 11, 40.8],
+        // Round 755: pavilion (42, 31) quoin 3/4 at y=14
+        [52.8, 14, 40.8],
+        // Round 756: pavilion (42, 31) quoin 4/4 at y=17
+        [52.8, 17, 40.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.9, 0.45), materials.warmStone, arr31_751.length);
+        const dummy = new THREE.Object3D();
+        arr31_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr31_751.length;
+        im.name = 'Bourse corner pavilion quoin blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr32_751 = [
+        // Round 757: attic oculus in pavilion (-42, -31) pediment
+        [-42, 26.6, -40.8, 1.571, 0, 0],
+        // Round 758: attic oculus in pavilion (-42, 31) pediment
+        [-42, 26.6, 40.8, 1.571, 0, 0],
+        // Round 759: attic oculus in pavilion (42, -31) pediment
+        [42, 26.6, -40.8, 1.571, 0, 0],
+        // Round 760: attic oculus in pavilion (42, 31) pediment
+        [42, 26.6, 40.8, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.55, 0.2, 14), materials.dark, arr32_751.length);
+        const dummy = new THREE.Object3D();
+        arr32_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr32_751.length;
+        im.name = 'Bourse corner pavilion attic oculi (oeil-de-boeuf)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr33_751 = [
+        // Round 761: ground-floor door of pavilion (-42, -31)
+        [-42, 2.2, -41.15],
+        // Round 762: ground-floor door of pavilion (-42, 31)
+        [-42, 2.2, 41.15],
+        // Round 763: ground-floor door of pavilion (42, -31)
+        [42, 2.2, -41.15],
+        // Round 764: ground-floor door of pavilion (42, 31)
+        [42, 2.2, 41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 4, 0.4), materials.dark, arr33_751.length);
+        const dummy = new THREE.Object3D();
+        arr33_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr33_751.length;
+        im.name = 'Bourse corner pavilion doors';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr34_751 = [
+        // Round 765: nosing strip on stair tread 1/24 (z=34.60)
+        [0, 4.91, 34.32],
+        // Round 766: nosing strip on stair tread 2/24 (z=34.89)
+        [0, 4.71, 34.61],
+        // Round 767: nosing strip on stair tread 3/24 (z=35.18)
+        [0, 4.51, 34.9],
+        // Round 768: nosing strip on stair tread 4/24 (z=35.47)
+        [0, 4.31, 35.19],
+        // Round 769: nosing strip on stair tread 5/24 (z=35.76)
+        [0, 4.11, 35.48],
+        // Round 770: nosing strip on stair tread 6/24 (z=36.05)
+        [0, 3.91, 35.77],
+        // Round 771: nosing strip on stair tread 7/24 (z=36.34)
+        [0, 3.71, 36.06],
+        // Round 772: nosing strip on stair tread 8/24 (z=36.63)
+        [0, 3.51, 36.35],
+        // Round 773: nosing strip on stair tread 9/24 (z=36.92)
+        [0, 3.31, 36.64],
+        // Round 774: nosing strip on stair tread 10/24 (z=37.21)
+        [0, 3.11, 36.93],
+        // Round 775: nosing strip on stair tread 11/24 (z=37.50)
+        [0, 2.91, 37.22],
+        // Round 776: nosing strip on stair tread 12/24 (z=37.79)
+        [0, 2.71, 37.51],
+        // Round 777: nosing strip on stair tread 13/24 (z=38.08)
+        [0, 2.51, 37.8],
+        // Round 778: nosing strip on stair tread 14/24 (z=38.37)
+        [0, 2.31, 38.09],
+        // Round 779: nosing strip on stair tread 15/24 (z=38.66)
+        [0, 2.11, 38.38],
+        // Round 780: nosing strip on stair tread 16/24 (z=38.95)
+        [0, 1.91, 38.67],
+        // Round 781: nosing strip on stair tread 17/24 (z=39.24)
+        [0, 1.71, 38.96],
+        // Round 782: nosing strip on stair tread 18/24 (z=39.53)
+        [0, 1.51, 39.25],
+        // Round 783: nosing strip on stair tread 19/24 (z=39.82)
+        [0, 1.31, 39.54],
+        // Round 784: nosing strip on stair tread 20/24 (z=40.11)
+        [0, 1.11, 39.83],
+        // Round 785: nosing strip on stair tread 21/24 (z=40.40)
+        [0, 0.91, 40.12],
+        // Round 786: nosing strip on stair tread 22/24 (z=40.69)
+        [0, 0.71, 40.41],
+        // Round 787: nosing strip on stair tread 23/24 (z=40.98)
+        [0, 0.51, 40.7],
+        // Round 788: nosing strip on stair tread 24/24 (z=41.27)
+        [0, 0.31, 40.99],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 0.06, 0.18), materials.paleStone, arr34_751.length);
+        const dummy = new THREE.Object3D();
+        arr34_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr34_751.length;
+        im.name = 'Bourse stair tread nosing strips (bandes de rive)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr35_751 = [
+        // Round 789: parapet baluster 1/9 on the west stair parapet
+        [-14.2, 0.5, 41],
+        // Round 790: parapet baluster 2/9 on the west stair parapet
+        [-14.2, 1, 40.15],
+        // Round 791: parapet baluster 3/9 on the west stair parapet
+        [-14.2, 1.5, 39.3],
+        // Round 792: parapet baluster 4/9 on the west stair parapet
+        [-14.2, 2, 38.45],
+        // Round 793: parapet baluster 5/9 on the west stair parapet
+        [-14.2, 2.5, 37.6],
+        // Round 794: parapet baluster 6/9 on the west stair parapet
+        [-14.2, 3, 36.75],
+        // Round 795: parapet baluster 7/9 on the west stair parapet
+        [-14.2, 3.5, 35.9],
+        // Round 796: parapet baluster 8/9 on the west stair parapet
+        [-14.2, 4, 35.05],
+        // Round 797: parapet baluster 9/9 on the west stair parapet
+        [-14.2, 4.5, 34.2],
+        // Round 798: parapet baluster 1/9 on the east stair parapet
+        [14.2, 0.5, 41],
+        // Round 799: parapet baluster 2/9 on the east stair parapet
+        [14.2, 1, 40.15],
+        // Round 800: parapet baluster 3/9 on the east stair parapet
+        [14.2, 1.5, 39.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 0.8, 8), materials.warmStone, arr35_751.length);
+        const dummy = new THREE.Object3D();
+        arr35_751.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr35_751.length;
+        im.name = 'Bourse stair parapet balusters (balustres)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 801-850: monumental stair dressings: tread nosings, parapet balusters, newel urns, side landings (escalier monumental)
+    // sites.heritage.brussels site 30 (escalier monumental garde de lions); A001/31241
+    {
+      const arr35_801_0 = [
+        // Round 801: parapet baluster 4/9 on the east stair parapet
+        [14.2, 2, 38.45],
+        // Round 802: parapet baluster 5/9 on the east stair parapet
+        [14.2, 2.5, 37.6],
+        // Round 803: parapet baluster 6/9 on the east stair parapet
+        [14.2, 3, 36.75],
+        // Round 804: parapet baluster 7/9 on the east stair parapet
+        [14.2, 3.5, 35.9],
+        // Round 805: parapet baluster 8/9 on the east stair parapet
+        [14.2, 4, 35.05],
+        // Round 806: parapet baluster 9/9 on the east stair parapet
+        [14.2, 4.5, 34.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 0.8, 8), materials.warmStone, arr35_801_0.length);
+        const dummy = new THREE.Object3D();
+        arr35_801_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr35_801_0.length;
+        im.name = 'Bourse stair parapet balusters (balustres)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr36_801_1 = [
+        // Round 807: newel urn 1/4 at the stair foot, west
+        [-14.2, 1.25, 41.3],
+        // Round 808: newel urn 2/4 at the stair foot, east
+        [14.2, 1.25, 41.3],
+        // Round 809: newel urn 3/4 at the stair head, west
+        [-14.2, 5.5, 33.8],
+        // Round 810: newel urn 4/4 at the stair head, east
+        [14.2, 5.5, 33.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.35, 10, 8), materials.warmStone, arr36_801_1.length);
+        const dummy = new THREE.Object3D();
+        arr36_801_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr36_801_1.length;
+        im.name = 'Bourse stair newel urns (vases des poteaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr37_801_2 = [
+        // Round 811: side landing 1/2 on the west cheek wall at mid-height
+        [-15.6, 2.4, 37],
+        // Round 812: side landing 2/2 on the east cheek wall at mid-height
+        [15.6, 2.4, 37],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.25, 4), materials.pavingEdge, arr37_801_2.length);
+        const dummy = new THREE.Object3D();
+        arr37_801_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr37_801_2.length;
+        im.name = 'Bourse stair side landings (paliers intermediaires)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr38_801_3 = [
+        // Round 813: bull lion eye west
+        [-14.2, 3.45, 45.03],
+        // Round 814: bull lion eye east
+        [-13.8, 3.45, 45.03],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.dark, arr38_801_3.length);
+        const dummy = new THREE.Object3D();
+        arr38_801_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr38_801_3.length;
+        im.name = 'Bourse lion eyes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr39_801_4 = [
+        // Round 815: bull lion ear west
+        [-14.35, 3.8, 44.65],
+        // Round 816: bull lion ear east
+        [-13.65, 3.8, 44.65],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.warmStone, arr39_801_4.length);
+        const dummy = new THREE.Object3D();
+        arr39_801_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr39_801_4.length;
+        im.name = 'Bourse lion ears';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr40_801_5 = [
+        // Round 817: bull (head raised) lion nose
+        [-14, 3.25, 45.25],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 6, 5), materials.dark, arr40_801_5.length);
+        const dummy = new THREE.Object3D();
+        arr40_801_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr40_801_5.length;
+        im.name = 'Bourse lion noses';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr41_801_6 = [
+        // Round 818: bull lion open raised jaw
+        [-14, 3.05, 45.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.25, 0.3), materials.warmStone, arr41_801_6.length);
+        const dummy = new THREE.Object3D();
+        arr41_801_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr41_801_6.length;
+        im.name = 'Bourse lion jaws';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr42_801_7 = [
+        // Round 819: bull lion mane tuft 1/4
+        [-14.375, 3.65, 44.5, 0, 0, 0],
+        // Round 820: bull lion mane tuft 2/4
+        [-14.125, 3.65, 44.5, 0, 1.2, 0],
+        // Round 821: bull lion mane tuft 3/4
+        [-13.875, 3.65, 44.5, 0, 2.4, 0],
+        // Round 822: bull lion mane tuft 4/4
+        [-13.625, 3.65, 44.5, 0, 3.6, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.3, 6), materials.warmStone, arr42_801_7.length);
+        const dummy = new THREE.Object3D();
+        arr42_801_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr42_801_7.length;
+        im.name = 'Bourse lion mane tufts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr43_801_8 = [
+        // Round 823: bull curled lion tail
+        [-14, 1.9, 43.4, 0.6, 0, 0.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.25, 0.05, 6, 10), materials.warmStone, arr43_801_8.length);
+        const dummy = new THREE.Object3D();
+        arr43_801_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr43_801_8.length;
+        im.name = 'Bourse lion tails';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr44_801_9 = [
+        // Round 824: bull raised foreleg (cours en hausse)
+        [-14.9, 1.9, 44.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.8, 0.3), materials.warmStone, arr44_801_9.length);
+        const dummy = new THREE.Object3D();
+        arr44_801_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr44_801_9.length;
+        im.name = 'Bourse lion forelegs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr38_801_10 = [
+        // Round 825: bear lion eye west
+        [13.8, 2.55, 45.08],
+        // Round 826: bear lion eye east
+        [14.2, 2.55, 45.08],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.dark, arr38_801_10.length);
+        const dummy = new THREE.Object3D();
+        arr38_801_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr38_801_10.length;
+        im.name = 'Bourse lion eyes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr39_801_11 = [
+        // Round 827: bear lion ear west
+        [13.65, 2.9, 44.7],
+        // Round 828: bear lion ear east
+        [14.35, 2.9, 44.7],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.warmStone, arr39_801_11.length);
+        const dummy = new THREE.Object3D();
+        arr39_801_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr39_801_11.length;
+        im.name = 'Bourse lion ears';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr40_801_12 = [
+        // Round 829: bear (head bowed) lion nose
+        [14, 2.35, 45.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 6, 5), materials.dark, arr40_801_12.length);
+        const dummy = new THREE.Object3D();
+        arr40_801_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr40_801_12.length;
+        im.name = 'Bourse lion noses';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr41_801_13 = [
+        // Round 830: bear lion lowered jaw
+        [14, 2.15, 45.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.25, 0.3), materials.warmStone, arr41_801_13.length);
+        const dummy = new THREE.Object3D();
+        arr41_801_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr41_801_13.length;
+        im.name = 'Bourse lion jaws';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr42_801_14 = [
+        // Round 831: bear lion mane tuft 1/4
+        [13.625, 2.75, 44.55, 0, 0, 0],
+        // Round 832: bear lion mane tuft 2/4
+        [13.875, 2.75, 44.55, 0, 1.2, 0],
+        // Round 833: bear lion mane tuft 3/4
+        [14.125, 2.75, 44.55, 0, 2.4, 0],
+        // Round 834: bear lion mane tuft 4/4
+        [14.375, 2.75, 44.55, 0, 3.6, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.3, 6), materials.warmStone, arr42_801_14.length);
+        const dummy = new THREE.Object3D();
+        arr42_801_14.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr42_801_14.length;
+        im.name = 'Bourse lion mane tufts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr43_801_15 = [
+        // Round 835: bear planted lion tail
+        [14, 1.9, 43.4, 0.6, 0, 0.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.25, 0.05, 6, 10), materials.warmStone, arr43_801_15.length);
+        const dummy = new THREE.Object3D();
+        arr43_801_15.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr43_801_15.length;
+        im.name = 'Bourse lion tails';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr44_801_16 = [
+        // Round 836: bear planted foreleg (cours en baisse)
+        [14.9, 1, 44.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.8, 0.3), materials.warmStone, arr44_801_16.length);
+        const dummy = new THREE.Object3D();
+        arr44_801_16.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr44_801_16.length;
+        im.name = 'Bourse lion forelegs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr45_801_17 = [
+        // Round 837: torch genius at x=-14: wing west
+        [-14.5, 1.6, 46.5, 0, 0.3, 0],
+        // Round 838: torch genius at x=-14: wing east
+        [-13.5, 1.6, 46.7, 0, -0.3, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.2, 0.2), materials.warmStone, arr45_801_17.length);
+        const dummy = new THREE.Object3D();
+        arr45_801_17.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr45_801_17.length;
+        im.name = 'Bourse torch genius wings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr46_801_18 = [
+        // Round 839: torch genius at x=-14: torch bowl
+        [-14.55, 2, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.1, 0.15, 8), materials.bronze, arr46_801_18.length);
+        const dummy = new THREE.Object3D();
+        arr46_801_18.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr46_801_18.length;
+        im.name = 'Bourse torch bowls (coupes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr47_801_19 = [
+        // Round 840: torch genius at x=-14: flame
+        [-14.55, 2.25, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.4, 6), materials.gold, arr47_801_19.length);
+        const dummy = new THREE.Object3D();
+        arr47_801_19.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr47_801_19.length;
+        im.name = 'Bourse torch flames (flammes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr48_801_20 = [
+        // Round 841: torch genius at x=-14: arm holding the torch
+        [-14.4, 1.55, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.15, 0.15), materials.warmStone, arr48_801_20.length);
+        const dummy = new THREE.Object3D();
+        arr48_801_20.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr48_801_20.length;
+        im.name = 'Bourse torch genius arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr49_801_21 = [
+        // Round 842: lead chain collar from genius to bull lion
+        [-15.2, 1.2, 45.7, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.3, 0.03, 6, 12), materials.bronze, arr49_801_21.length);
+        const dummy = new THREE.Object3D();
+        arr49_801_21.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr49_801_21.length;
+        im.name = 'Bourse genius-lion lead chains (chaines)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr50_801_22 = [
+        // Round 843: torch genius at x=-14: hand
+        [-14.55, 1.85, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.warmStone, arr50_801_22.length);
+        const dummy = new THREE.Object3D();
+        arr50_801_22.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr50_801_22.length;
+        im.name = 'Bourse torch genius hands';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr51_801_23 = [
+        // Round 844: torch genius at x=-14: leg
+        [-14, 0.35, 46.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.7, 0.3), materials.warmStone, arr51_801_23.length);
+        const dummy = new THREE.Object3D();
+        arr51_801_23.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr51_801_23.length;
+        im.name = 'Bourse torch genius legs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr52_801_24 = [
+        // Round 845: torch genius at x=-14: belt
+        [-14, 1.1, 46.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.15, 0.45), materials.warmStone, arr52_801_24.length);
+        const dummy = new THREE.Object3D();
+        arr52_801_24.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr52_801_24.length;
+        im.name = 'Bourse torch genius belts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr45_801_25 = [
+        // Round 846: torch genius at x=14: wing west
+        [13.5, 1.6, 46.5, 0, 0.3, 0],
+        // Round 847: torch genius at x=14: wing east
+        [14.5, 1.6, 46.7, 0, -0.3, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.2, 0.2), materials.warmStone, arr45_801_25.length);
+        const dummy = new THREE.Object3D();
+        arr45_801_25.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr45_801_25.length;
+        im.name = 'Bourse torch genius wings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr46_801_26 = [
+        // Round 848: torch genius at x=14: torch bowl
+        [14.55, 2, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.1, 0.15, 8), materials.bronze, arr46_801_26.length);
+        const dummy = new THREE.Object3D();
+        arr46_801_26.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr46_801_26.length;
+        im.name = 'Bourse torch bowls (coupes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr47_801_27 = [
+        // Round 849: torch genius at x=14: flame
+        [14.55, 2.25, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.4, 6), materials.gold, arr47_801_27.length);
+        const dummy = new THREE.Object3D();
+        arr47_801_27.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr47_801_27.length;
+        im.name = 'Bourse torch flames (flammes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr48_801_28 = [
+        // Round 850: torch genius at x=14: arm holding the torch
+        [14.4, 1.55, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.15, 0.15), materials.warmStone, arr48_801_28.length);
+        const dummy = new THREE.Object3D();
+        arr48_801_28.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr48_801_28.length;
+        im.name = 'Bourse torch genius arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 851-900: stair lions (Jaquet brothers) and torch geniuses anatomy: bull head up, bear head down (cours en hausse/baisse)
+    // fr.wikipedia Palais de la Bourse (lions des freres Jaquet, tete dressee/courbee; genies au flambeau); en.wikipedia Bourse Palace
+    {
+      const arr49_851_0 = [
+        // Round 851: lead chain collar from genius to bear lion
+        [15.2, 1.2, 45.7, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.3, 0.03, 6, 12), materials.bronze, arr49_851_0.length);
+        const dummy = new THREE.Object3D();
+        arr49_851_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr49_851_0.length;
+        im.name = 'Bourse genius-lion lead chains (chaines)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr50_851_1 = [
+        // Round 852: torch genius at x=14: hand
+        [14.55, 1.85, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.warmStone, arr50_851_1.length);
+        const dummy = new THREE.Object3D();
+        arr50_851_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr50_851_1.length;
+        im.name = 'Bourse torch genius hands';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr51_851_2 = [
+        // Round 853: torch genius at x=14: leg
+        [14, 0.35, 46.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.7, 0.3), materials.warmStone, arr51_851_2.length);
+        const dummy = new THREE.Object3D();
+        arr51_851_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr51_851_2.length;
+        im.name = 'Bourse torch genius legs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr52_851_3 = [
+        // Round 854: torch genius at x=14: belt
+        [14, 1.1, 46.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.15, 0.45), materials.warmStone, arr52_851_3.length);
+        const dummy = new THREE.Object3D();
+        arr52_851_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr52_851_3.length;
+        im.name = 'Bourse torch genius belts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr53_851_4 = [
+        // Round 855: radiant gilded halo disc behind la Belgique in the tympanum
+        [0, 26.6, 36.7, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.6, 1.6, 0.15, 24), materials.gold, arr53_851_4.length);
+        const dummy = new THREE.Object3D();
+        arr53_851_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr53_851_4.length;
+        im.name = 'Bourse tympanum radiant halo behind la Belgique';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr54_851_5 = [
+        // Round 856: la Belgique drapery fold 1/4
+        [-0.75, 26.2, 36.75],
+        // Round 857: la Belgique drapery fold 2/4
+        [-0.25, 26.2, 36.75],
+        // Round 858: la Belgique drapery fold 3/4
+        [0.25, 26.2, 36.75],
+        // Round 859: la Belgique drapery fold 4/4
+        [0.75, 26.2, 36.75],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 2.2, 0.25), materials.warmStone, arr54_851_5.length);
+        const dummy = new THREE.Object3D();
+        arr54_851_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr54_851_5.length;
+        im.name = 'Bourse la Belgique robe folds';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr55_851_6 = [
+        // Round 860: la Belgique raised west arm
+        [-1.1, 27.2, 36.75],
+        // Round 861: la Belgique raised east arm
+        [1.1, 27.2, 36.75],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.25, 0.25), materials.warmStone, arr55_851_6.length);
+        const dummy = new THREE.Object3D();
+        arr55_851_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr55_851_6.length;
+        im.name = 'Bourse tympanum figure arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr56_851_7 = [
+        // Round 862: genius du Commerce purse attribute (Jacquet)
+        [-9.9, 25.9, 36.7],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 6), materials.bronze, arr56_851_7.length);
+        const dummy = new THREE.Object3D();
+        arr56_851_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr56_851_7.length;
+        im.name = 'Bourse Commerce purse attribute';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr57_851_8 = [
+        // Round 863: genius de l Industrie cogwheel attribute (Jacquet)
+        [9.9, 25.9, 36.7, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.35, 0.12, 12), materials.bronze, arr57_851_8.length);
+        const dummy = new THREE.Object3D();
+        arr57_851_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr57_851_8.length;
+        im.name = 'Bourse Industrie gear attribute';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr58_851_9 = [
+        // Round 864: bolt 1/4 of the 1873 date plaque
+        [-0.9, 32.2, 37.3],
+        // Round 865: bolt 2/4 of the 1873 date plaque
+        [0.9, 32.2, 37.3],
+        // Round 866: bolt 3/4 of the 1873 date plaque
+        [-0.9, 32.2, 37.3],
+        // Round 867: bolt 4/4 of the 1873 date plaque
+        [0.9, 32.2, 37.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.gold, arr58_851_9.length);
+        const dummy = new THREE.Object3D();
+        arr58_851_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr58_851_9.length;
+        im.name = 'Bourse date plaque 1873 bolts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr59_851_10 = [
+        // Round 868: apex acroterion palmette fan on the pediment
+        [0, 32.4, 37.05],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.45, 1.1, 8), materials.warmStone, arr59_851_10.length);
+        const dummy = new THREE.Object3D();
+        arr59_851_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr59_851_10.length;
+        im.name = 'Bourse pediment apex acroterion (palmette)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr60_851_11 = [
+        // Round 869: antefix at the west eave corner of the pediment
+        [-19, 23.8, 37.05],
+        // Round 870: antefix at the east eave corner of the pediment
+        [19, 23.8, 37.05],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.7, 0.25), materials.warmStone, arr60_851_11.length);
+        const dummy = new THREE.Object3D();
+        arr60_851_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr60_851_11.length;
+        im.name = 'Bourse pediment eave antefixes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr61_851_12 = [
+        // Round 871: inner frame moulding segment 1/4 inside the pediment triangle
+        [-9, 24.2, 37.1],
+        // Round 872: inner frame moulding segment 2/4 inside the pediment triangle
+        [9, 24.2, 37.1],
+        // Round 873: inner frame moulding segment 3/4 inside the pediment triangle
+        [-4, 28.4, 37.1],
+        // Round 874: inner frame moulding segment 4/4 inside the pediment triangle
+        [4, 28.4, 37.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 0.2), materials.warmStone, arr61_851_12.length);
+        const dummy = new THREE.Object3D();
+        arr61_851_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr61_851_12.length;
+        im.name = 'Bourse tympanum inner frame segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr62_851_13 = [
+        // Round 875: cyma band along the pediment base (fronton a corniche mouluree)
+        [0, 23.62, 37.05],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(38.4, 0.18, 0.2), materials.warmStone, arr62_851_13.length);
+        const dummy = new THREE.Object3D();
+        arr62_851_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr62_851_13.length;
+        im.name = 'Bourse pediment base cyma band';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr63_851_14 = [
+        // Round 876: pedestal of the allegory of Art (De Groot)
+        [-30, 24.1, 37.15],
+        // Round 877: pedestal of the allegory of Agriculture (De Groot)
+        [-24, 24.1, 37.15],
+        // Round 878: pedestal of the allegory of Industrie (De Groot)
+        [24, 24.1, 37.15],
+        // Round 879: pedestal of the allegory of Science (De Groot)
+        [30, 24.1, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.2, 1.2), materials.paleStone, arr63_851_14.length);
+        const dummy = new THREE.Object3D();
+        arr63_851_14.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr63_851_14.length;
+        im.name = 'Bourse De Groot allegory pedestals';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr64_851_15 = [
+        // Round 880: body of the allegory of Art
+        [-30, 25.8, 37.15],
+        // Round 881: body of the allegory of Agriculture
+        [-24, 25.8, 37.15],
+        // Round 882: body of the allegory of Industrie
+        [24, 25.8, 37.15],
+        // Round 883: body of the allegory of Science
+        [30, 25.8, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 2.2, 0.5), materials.warmStone, arr64_851_15.length);
+        const dummy = new THREE.Object3D();
+        arr64_851_15.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr64_851_15.length;
+        im.name = 'Bourse De Groot allegory bodies';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr65_851_16 = [
+        // Round 884: head of the allegory of Art
+        [-30, 27.3, 37.15],
+        // Round 885: head of the allegory of Agriculture
+        [-24, 27.3, 37.15],
+        // Round 886: head of the allegory of Industrie
+        [24, 27.3, 37.15],
+        // Round 887: head of the allegory of Science
+        [30, 27.3, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 10, 8), materials.warmStone, arr65_851_16.length);
+        const dummy = new THREE.Object3D();
+        arr65_851_16.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr65_851_16.length;
+        im.name = 'Bourse De Groot allegory heads';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr66_851_17 = [
+        // Round 888: Art allegory west arm
+        [-30.65, 26.4, 37.2],
+        // Round 889: Art allegory east arm
+        [-29.35, 26.4, 37.2],
+        // Round 890: Agriculture allegory west arm
+        [-24.65, 26.4, 37.2],
+        // Round 891: Agriculture allegory east arm
+        [-23.35, 26.4, 37.2],
+        // Round 892: Industrie allegory west arm
+        [23.35, 26.4, 37.2],
+        // Round 893: Industrie allegory east arm
+        [24.65, 26.4, 37.2],
+        // Round 894: Science allegory west arm
+        [29.35, 26.4, 37.2],
+        // Round 895: Science allegory east arm
+        [30.65, 26.4, 37.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.22, 0.22), materials.warmStone, arr66_851_17.length);
+        const dummy = new THREE.Object3D();
+        arr66_851_17.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr66_851_17.length;
+        im.name = 'Bourse De Groot allegory arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr67_851_18 = [
+        // Round 896: drapery of the allegory of Art
+        [-30, 25.4, 37.25],
+        // Round 897: drapery of the allegory of Agriculture
+        [-24, 25.4, 37.25],
+        // Round 898: drapery of the allegory of Industrie
+        [24, 25.4, 37.25],
+        // Round 899: drapery of the allegory of Science
+        [30, 25.4, 37.25],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 1.6, 0.15), materials.warmStone, arr67_851_18.length);
+        const dummy = new THREE.Object3D();
+        arr67_851_18.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr67_851_18.length;
+        im.name = 'Bourse De Groot allegory drapery';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr68_851_19 = [
+        // Round 900: palette attribute of L Art (De Groot)
+        [-30, 26.2, 37.3, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.1, 14), materials.bronze, arr68_851_19.length);
+        const dummy = new THREE.Object3D();
+        arr68_851_19.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr68_851_19.length;
+        im.name = 'Bourse allegory Art palette (attribute)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 901-950: Guillaume De Groot four facade allegories: Art, Agriculture, Industrie, Science (vers 1870)
+    // en.wikipedia Bourse Palace (four allegorical figures by Guillaume de Groot: Art, Agriculture, Industry, Science); fr.wikipedia Guillaume De Groot
+    {
+      const arr69_901_0 = [
+        // Round 901: wheat sheaf attribute of L Agriculture (De Groot)
+        [-24, 26.2, 37.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.3, 0.9, 8), materials.gold, arr69_901_0.length);
+        const dummy = new THREE.Object3D();
+        arr69_901_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr69_901_0.length;
+        im.name = 'Bourse allegory Agriculture wheat sheaf';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr70_901_1 = [
+        // Round 902: cogwheel attribute of L Industrie (De Groot)
+        [24, 26.2, 37.3, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.4, 0.12, 12), materials.bronze, arr70_901_1.length);
+        const dummy = new THREE.Object3D();
+        arr70_901_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr70_901_1.length;
+        im.name = 'Bourse allegory Industrie cogwheel';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr71_901_2 = [
+        // Round 903: open book attribute of La Science (De Groot)
+        [30, 26.2, 37.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.1, 0.55), materials.dark, arr71_901_2.length);
+        const dummy = new THREE.Object3D();
+        arr71_901_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr71_901_2.length;
+        im.name = 'Bourse allegory Science open book';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr72_901_3 = [
+        // Round 904: reclining figure Le Travail on the pediment of window x=-31
+        [-31, 20.1, 30.35],
+        // Round 905: reclining figure L Abondance on the pediment of window x=-24
+        [-24, 20.1, 30.35],
+        // Round 906: reclining figure La Poste on the pediment of window x=24
+        [24, 20.1, 30.35],
+        // Round 907: reclining figure Le Telegraphe on the pediment of window x=31
+        [31, 20.1, 30.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.6, 0.4), materials.warmStone, arr72_901_3.length);
+        const dummy = new THREE.Object3D();
+        arr72_901_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr72_901_3.length;
+        im.name = 'Bourse reclining figures on window pediments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr73_901_4 = [
+        // Round 908: head of reclining figure Le Travail
+        [-30.2, 20.35, 30.35],
+        // Round 909: head of reclining figure L Abondance
+        [-23.2, 20.35, 30.35],
+        // Round 910: head of reclining figure La Poste
+        [24.8, 20.35, 30.35],
+        // Round 911: head of reclining figure Le Telegraphe
+        [31.8, 20.35, 30.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.28, 8, 6), materials.warmStone, arr73_901_4.length);
+        const dummy = new THREE.Object3D();
+        arr73_901_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr73_901_4.length;
+        im.name = 'Bourse reclining figure heads';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr74_901_5 = [
+        // Round 912: pediment cap over window x=-31 carrying Le Travail
+        [-31, 20.65, 30.35],
+        // Round 913: pediment cap over window x=-24 carrying L Abondance
+        [-24, 20.65, 30.35],
+        // Round 914: pediment cap over window x=24 carrying La Poste
+        [24, 20.65, 30.35],
+        // Round 915: pediment cap over window x=31 carrying Le Telegraphe
+        [31, 20.65, 30.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 0.2, 0.45), materials.paleStone, arr74_901_5.length);
+        const dummy = new THREE.Object3D();
+        arr74_901_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr74_901_5.length;
+        im.name = 'Bourse window pediment caps';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr75_901_6 = [
+        // Round 916: putto 1/50 of the Carrier-Belleuse frieze at x=-49.0 m
+        [-49, 21.62, 37.12],
+        // Round 917: putto 2/50 of the Carrier-Belleuse frieze at x=-47.0 m
+        [-46.96, 21.62, 37.12],
+        // Round 918: putto 3/50 of the Carrier-Belleuse frieze at x=-44.9 m
+        [-44.92, 21.62, 37.12],
+        // Round 919: putto 4/50 of the Carrier-Belleuse frieze at x=-42.9 m
+        [-42.88, 21.62, 37.12],
+        // Round 920: putto 5/50 of the Carrier-Belleuse frieze at x=-40.8 m
+        [-40.84, 21.62, 37.12],
+        // Round 921: putto 6/50 of the Carrier-Belleuse frieze at x=-38.8 m
+        [-38.8, 21.62, 37.12],
+        // Round 922: putto 7/50 of the Carrier-Belleuse frieze at x=-36.8 m
+        [-36.76, 21.62, 37.12],
+        // Round 923: putto 8/50 of the Carrier-Belleuse frieze at x=-34.7 m
+        [-34.72, 21.62, 37.12],
+        // Round 924: putto 9/50 of the Carrier-Belleuse frieze at x=-32.7 m
+        [-32.68, 21.62, 37.12],
+        // Round 925: putto 10/50 of the Carrier-Belleuse frieze at x=-30.6 m
+        [-30.64, 21.62, 37.12],
+        // Round 926: putto 11/50 of the Carrier-Belleuse frieze at x=-28.6 m
+        [-28.6, 21.62, 37.12],
+        // Round 927: putto 12/50 of the Carrier-Belleuse frieze at x=-26.6 m
+        [-26.56, 21.62, 37.12],
+        // Round 928: putto 13/50 of the Carrier-Belleuse frieze at x=-24.5 m
+        [-24.52, 21.62, 37.12],
+        // Round 929: putto 14/50 of the Carrier-Belleuse frieze at x=-22.5 m
+        [-22.48, 21.62, 37.12],
+        // Round 930: putto 15/50 of the Carrier-Belleuse frieze at x=-20.4 m
+        [-20.44, 21.62, 37.12],
+        // Round 931: putto 16/50 of the Carrier-Belleuse frieze at x=-18.4 m
+        [-18.4, 21.62, 37.12],
+        // Round 932: putto 17/50 of the Carrier-Belleuse frieze at x=-16.4 m
+        [-16.36, 21.62, 37.12],
+        // Round 933: putto 18/50 of the Carrier-Belleuse frieze at x=-14.3 m
+        [-14.32, 21.62, 37.12],
+        // Round 934: putto 19/50 of the Carrier-Belleuse frieze at x=-12.3 m
+        [-12.28, 21.62, 37.12],
+        // Round 935: putto 20/50 of the Carrier-Belleuse frieze at x=-10.2 m
+        [-10.24, 21.62, 37.12],
+        // Round 936: putto 21/50 of the Carrier-Belleuse frieze at x=-8.2 m
+        [-8.2, 21.62, 37.12],
+        // Round 937: putto 22/50 of the Carrier-Belleuse frieze at x=-6.2 m
+        [-6.16, 21.62, 37.12],
+        // Round 938: putto 23/50 of the Carrier-Belleuse frieze at x=-4.1 m
+        [-4.12, 21.62, 37.12],
+        // Round 939: putto 24/50 of the Carrier-Belleuse frieze at x=-2.1 m
+        [-2.08, 21.62, 37.12],
+        // Round 940: putto 25/50 of the Carrier-Belleuse frieze at x=-0.0 m
+        [-0.04, 21.62, 37.12],
+        // Round 941: putto 26/50 of the Carrier-Belleuse frieze at x=2.0 m
+        [2, 21.62, 37.12],
+        // Round 942: putto 27/50 of the Carrier-Belleuse frieze at x=4.0 m
+        [4.04, 21.62, 37.12],
+        // Round 943: putto 28/50 of the Carrier-Belleuse frieze at x=6.1 m
+        [6.08, 21.62, 37.12],
+        // Round 944: putto 29/50 of the Carrier-Belleuse frieze at x=8.1 m
+        [8.12, 21.62, 37.12],
+        // Round 945: putto 30/50 of the Carrier-Belleuse frieze at x=10.2 m
+        [10.16, 21.62, 37.12],
+        // Round 946: putto 31/50 of the Carrier-Belleuse frieze at x=12.2 m
+        [12.2, 21.62, 37.12],
+        // Round 947: putto 32/50 of the Carrier-Belleuse frieze at x=14.2 m
+        [14.24, 21.62, 37.12],
+        // Round 948: putto 33/50 of the Carrier-Belleuse frieze at x=16.3 m
+        [16.28, 21.62, 37.12],
+        // Round 949: putto 34/50 of the Carrier-Belleuse frieze at x=18.3 m
+        [18.32, 21.62, 37.12],
+        // Round 950: putto 35/50 of the Carrier-Belleuse frieze at x=20.4 m
+        [20.36, 21.62, 37.12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.18, 0.5, 8), materials.paleStone, arr75_901_6.length);
+        const dummy = new THREE.Object3D();
+        arr75_901_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr75_901_6.length;
+        im.name = 'Bourse Carrier-Belleuse putti band (putti de la frise)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 951-1000: Carrier-Belleuse frieze band of putti (naked children), Rodin possibly contributed (1871-1873)
+    // en/nl.wikipedia (frises by Carrier-Belleuse, to which Rodin may have contributed); nl.wikipedia Carrier-Belleuse (work at the Beurs van Brussel c. 1870 with assistant Rodin)
+    {
+      const arr75_951_0 = [
+        // Round 951: putto 36/50 of the Carrier-Belleuse frieze at x=22.4 m
+        [22.4, 21.62, 37.12],
+        // Round 952: putto 37/50 of the Carrier-Belleuse frieze at x=24.4 m
+        [24.44, 21.62, 37.12],
+        // Round 953: putto 38/50 of the Carrier-Belleuse frieze at x=26.5 m
+        [26.48, 21.62, 37.12],
+        // Round 954: putto 39/50 of the Carrier-Belleuse frieze at x=28.5 m
+        [28.52, 21.62, 37.12],
+        // Round 955: putto 40/50 of the Carrier-Belleuse frieze at x=30.6 m
+        [30.56, 21.62, 37.12],
+        // Round 956: putto 41/50 of the Carrier-Belleuse frieze at x=32.6 m
+        [32.6, 21.62, 37.12],
+        // Round 957: putto 42/50 of the Carrier-Belleuse frieze at x=34.6 m
+        [34.64, 21.62, 37.12],
+        // Round 958: putto 43/50 of the Carrier-Belleuse frieze at x=36.7 m
+        [36.68, 21.62, 37.12],
+        // Round 959: putto 44/50 of the Carrier-Belleuse frieze at x=38.7 m
+        [38.72, 21.62, 37.12],
+        // Round 960: putto 45/50 of the Carrier-Belleuse frieze at x=40.8 m
+        [40.76, 21.62, 37.12],
+        // Round 961: putto 46/50 of the Carrier-Belleuse frieze at x=42.8 m
+        [42.8, 21.62, 37.12],
+        // Round 962: putto 47/50 of the Carrier-Belleuse frieze at x=44.8 m
+        [44.84, 21.62, 37.12],
+        // Round 963: putto 48/50 of the Carrier-Belleuse frieze at x=46.9 m
+        [46.88, 21.62, 37.12],
+        // Round 964: putto 49/50 of the Carrier-Belleuse frieze at x=48.9 m
+        [48.92, 21.62, 37.12],
+        // Round 965: putto 50/50 of the Carrier-Belleuse frieze at x=51.0 m
+        [50.96, 21.62, 37.12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.18, 0.5, 8), materials.paleStone, arr75_951_0.length);
+        const dummy = new THREE.Object3D();
+        arr75_951_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr75_951_0.length;
+        im.name = 'Bourse Carrier-Belleuse putti band (putti de la frise)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr76_951_1 = [
+        // Round 966: gilded bezel ring around the facade clock
+        [0, 15.9, 30.62],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1.35, 0.08, 8, 24), materials.gold, arr76_951_1.length);
+        const dummy = new THREE.Object3D();
+        arr76_951_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr76_951_1.length;
+        im.name = 'Bourse clock bezel ring';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr77_951_2 = [
+        // Round 967: clock minute tick 1/12 at 0 deg
+        [0, 17.08, 30.68],
+        // Round 968: clock minute tick 2/12 at 30 deg
+        [0.59, 16.922, 30.68],
+        // Round 969: clock minute tick 3/12 at 60 deg
+        [1.022, 16.49, 30.68],
+        // Round 970: clock minute tick 4/12 at 90 deg
+        [1.18, 15.9, 30.68],
+        // Round 971: clock minute tick 5/12 at 120 deg
+        [1.022, 15.31, 30.68],
+        // Round 972: clock minute tick 6/12 at 150 deg
+        [0.59, 14.878, 30.68],
+        // Round 973: clock minute tick 7/12 at 180 deg
+        [0, 14.72, 30.68],
+        // Round 974: clock minute tick 8/12 at 210 deg
+        [-0.59, 14.878, 30.68],
+        // Round 975: clock minute tick 9/12 at 240 deg
+        [-1.022, 15.31, 30.68],
+        // Round 976: clock minute tick 10/12 at 270 deg
+        [-1.18, 15.9, 30.68],
+        // Round 977: clock minute tick 11/12 at 300 deg
+        [-1.022, 16.49, 30.68],
+        // Round 978: clock minute tick 12/12 at 330 deg
+        [-0.59, 16.922, 30.68],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.22, 0.05), materials.gold, arr77_951_2.length);
+        const dummy = new THREE.Object3D();
+        arr77_951_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr77_951_2.length;
+        im.name = 'Bourse clock minute ticks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr78_951_3 = [
+        // Round 979: clock minute hand (with the hour hand of PR #137 round 225)
+        [0.04, 15.9, 30.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.8, 0.06), materials.dark, arr78_951_3.length);
+        const dummy = new THREE.Object3D();
+        arr78_951_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr78_951_3.length;
+        im.name = 'Bourse clock hands';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr79_951_4 = [
+        // Round 980: centre boss of the facade clock
+        [0, 15.9, 30.85],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.gold, arr79_951_4.length);
+        const dummy = new THREE.Object3D();
+        arr79_951_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr79_951_4.length;
+        im.name = 'Bourse clock centre boss';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr80_951_5 = [
+        // Round 981: second wing of the Bien figure (De Haen)
+        [-3.95, 16.7, 30.8, 0, 0, 0.4],
+        // Round 982: second wing of the Mal figure (De Haen)
+        [3.95, 16.7, 30.8, 0, 0, -0.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.2, 0.2), materials.bronze, arr80_951_5.length);
+        const dummy = new THREE.Object3D();
+        arr80_951_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr80_951_5.length;
+        im.name = 'Bourse Bien/Mal second wings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr81_951_6 = [
+        // Round 983: rim of the arms-of-Brussels shield on the archivolt
+        [0, 18.6, 30.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1.3, 0.06, 6, 20), materials.gold, arr81_951_6.length);
+        const dummy = new THREE.Object3D();
+        arr81_951_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr81_951_6.length;
+        im.name = 'Bourse arms of Brussels shield rim';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr82_951_7 = [
+        // Round 984: boss of the arms-of-Brussels shield
+        [0, 18.6, 30.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 8, 6), materials.gold, arr82_951_7.length);
+        const dummy = new THREE.Object3D();
+        arr82_951_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr82_951_7.length;
+        im.name = 'Bourse arms shield boss';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr83_951_8 = [
+        // Round 985: vertical bar of the cross on the gilded shield
+        [0, 18.6, 30.5],
+        // Round 986: horizontal bar of the cross on the gilded shield
+        [0, 18.6, 30.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.18, 0.08), materials.gold, arr83_951_8.length);
+        const dummy = new THREE.Object3D();
+        arr83_951_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr83_951_8.length;
+        im.name = 'Bourse arms cross bars';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr84_951_9 = [
+        // Round 987: drum oculus 1/12 at angle 0 deg (A001/31241)
+        [0, 34, 13.4, 1.571, 0, 0],
+        // Round 988: drum oculus 2/12 at angle 30 deg (A001/31241)
+        [6.7, 34, 11.605, 1.571, 0.524, 0],
+        // Round 989: drum oculus 3/12 at angle 60 deg (A001/31241)
+        [11.605, 34, 6.7, 1.571, 1.047, 0],
+        // Round 990: drum oculus 4/12 at angle 90 deg (A001/31241)
+        [13.4, 34, 0, 1.571, 1.571, 0],
+        // Round 991: drum oculus 5/12 at angle 120 deg (A001/31241)
+        [11.605, 34, -6.7, 1.571, 2.094, 0],
+        // Round 992: drum oculus 6/12 at angle 150 deg (A001/31241)
+        [6.7, 34, -11.605, 1.571, 2.618, 0],
+        // Round 993: drum oculus 7/12 at angle 180 deg (A001/31241)
+        [0, 34, -13.4, 1.571, 3.142, 0],
+        // Round 994: drum oculus 8/12 at angle 210 deg (A001/31241)
+        [-6.7, 34, -11.605, 1.571, 3.665, 0],
+        // Round 995: drum oculus 9/12 at angle 240 deg (A001/31241)
+        [-11.605, 34, -6.7, 1.571, 4.189, 0],
+        // Round 996: drum oculus 10/12 at angle 270 deg (A001/31241)
+        [-13.4, 34, 0, 1.571, 4.712, 0],
+        // Round 997: drum oculus 11/12 at angle 300 deg (A001/31241)
+        [-11.605, 34, 6.7, 1.571, 5.236, 0],
+        // Round 998: drum oculus 12/12 at angle 330 deg (A001/31241)
+        [-6.7, 34, 11.605, 1.571, 5.76, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.7, 0.7, 0.25, 12), materials.glass, arr84_951_9.length);
+        const dummy = new THREE.Object3D();
+        arr84_951_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr84_951_9.length;
+        im.name = 'Bourse dome drum oculi (oeil-de-boeuf du tambour)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr85_951_10 = [
+        // Round 999: dentil 1/20 around the drum cornice at 0 deg
+        [0, 37.6, 13.9],
+        // Round 1000: dentil 2/20 around the drum cornice at 18 deg
+        [4.295, 37.6, 13.22],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.24, 0.2), materials.warmStone, arr85_951_10.length);
+        const dummy = new THREE.Object3D();
+        arr85_951_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr85_951_10.length;
+        im.name = 'Bourse drum cornice dentils';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1001-1050: dome group: drum oculi, dentils, modillions, glazing mullions (1893 verriere), girders, meridian ribs, lantern columns, oculi, orb and cross
+    // en.wikipedia Bourse Palace (roof on four piers with attached Corinthian columns; glazed since 1893); A001/31241 (coupole sur tambour, lanterneau circulaire); reflexcity/CRMS (oeil-de-boeuf du tambour, charpente bois d origine)
+    {
+      const arr85_1001_0 = [
+        // Round 1001: dentil 3/20 around the drum cornice at 36 deg
+        [8.17, 37.6, 11.245],
+        // Round 1002: dentil 4/20 around the drum cornice at 54 deg
+        [11.245, 37.6, 8.17],
+        // Round 1003: dentil 5/20 around the drum cornice at 72 deg
+        [13.22, 37.6, 4.295],
+        // Round 1004: dentil 6/20 around the drum cornice at 90 deg
+        [13.9, 37.6, 0],
+        // Round 1005: dentil 7/20 around the drum cornice at 108 deg
+        [13.22, 37.6, -4.295],
+        // Round 1006: dentil 8/20 around the drum cornice at 126 deg
+        [11.245, 37.6, -8.17],
+        // Round 1007: dentil 9/20 around the drum cornice at 144 deg
+        [8.17, 37.6, -11.245],
+        // Round 1008: dentil 10/20 around the drum cornice at 162 deg
+        [4.295, 37.6, -13.22],
+        // Round 1009: dentil 11/20 around the drum cornice at 180 deg
+        [0, 37.6, -13.9],
+        // Round 1010: dentil 12/20 around the drum cornice at 198 deg
+        [-4.295, 37.6, -13.22],
+        // Round 1011: dentil 13/20 around the drum cornice at 216 deg
+        [-8.17, 37.6, -11.245],
+        // Round 1012: dentil 14/20 around the drum cornice at 234 deg
+        [-11.245, 37.6, -8.17],
+        // Round 1013: dentil 15/20 around the drum cornice at 252 deg
+        [-13.22, 37.6, -4.295],
+        // Round 1014: dentil 16/20 around the drum cornice at 270 deg
+        [-13.9, 37.6, 0],
+        // Round 1015: dentil 17/20 around the drum cornice at 288 deg
+        [-13.22, 37.6, 4.295],
+        // Round 1016: dentil 18/20 around the drum cornice at 306 deg
+        [-11.245, 37.6, 8.17],
+        // Round 1017: dentil 19/20 around the drum cornice at 324 deg
+        [-8.17, 37.6, 11.245],
+        // Round 1018: dentil 20/20 around the drum cornice at 342 deg
+        [-4.295, 37.6, 13.22],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.24, 0.2), materials.warmStone, arr85_1001_0.length);
+        const dummy = new THREE.Object3D();
+        arr85_1001_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr85_1001_0.length;
+        im.name = 'Bourse drum cornice dentils';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr86_1001_1 = [
+        // Round 1019: modillion 1/10 under the drum entablature at 0 deg
+        [0, 38.35, 13.9],
+        // Round 1020: modillion 2/10 under the drum entablature at 36 deg
+        [8.17, 38.35, 11.245],
+        // Round 1021: modillion 3/10 under the drum entablature at 72 deg
+        [13.22, 38.35, 4.295],
+        // Round 1022: modillion 4/10 under the drum entablature at 108 deg
+        [13.22, 38.35, -4.295],
+        // Round 1023: modillion 5/10 under the drum entablature at 144 deg
+        [8.17, 38.35, -11.245],
+        // Round 1024: modillion 6/10 under the drum entablature at 180 deg
+        [0, 38.35, -13.9],
+        // Round 1025: modillion 7/10 under the drum entablature at 216 deg
+        [-8.17, 38.35, -11.245],
+        // Round 1026: modillion 8/10 under the drum entablature at 252 deg
+        [-13.22, 38.35, -4.295],
+        // Round 1027: modillion 9/10 under the drum entablature at 288 deg
+        [-13.22, 38.35, 4.295],
+        // Round 1028: modillion 10/10 under the drum entablature at 324 deg
+        [-8.17, 38.35, 11.245],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 0.4, 0.35), materials.warmStone, arr86_1001_1.length);
+        const dummy = new THREE.Object3D();
+        arr86_1001_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr86_1001_1.length;
+        im.name = 'Bourse drum modillions (modillons du tambour)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr87_1001_2 = [
+        // Round 1029: vertical glazing bar 1/18 of the 1893 verriere at angle 0 deg
+        [0, 45.5, 12.3],
+        // Round 1030: vertical glazing bar 2/18 of the 1893 verriere at angle 20 deg
+        [4.207, 45.5, 11.558],
+        // Round 1031: vertical glazing bar 3/18 of the 1893 verriere at angle 40 deg
+        [7.906, 45.5, 9.422],
+        // Round 1032: vertical glazing bar 4/18 of the 1893 verriere at angle 60 deg
+        [10.652, 45.5, 6.15],
+        // Round 1033: vertical glazing bar 5/18 of the 1893 verriere at angle 80 deg
+        [12.113, 45.5, 2.136],
+        // Round 1034: vertical glazing bar 6/18 of the 1893 verriere at angle 100 deg
+        [12.113, 45.5, -2.136],
+        // Round 1035: vertical glazing bar 7/18 of the 1893 verriere at angle 120 deg
+        [10.652, 45.5, -6.15],
+        // Round 1036: vertical glazing bar 8/18 of the 1893 verriere at angle 140 deg
+        [7.906, 45.5, -9.422],
+        // Round 1037: vertical glazing bar 9/18 of the 1893 verriere at angle 160 deg
+        [4.207, 45.5, -11.558],
+        // Round 1038: vertical glazing bar 10/18 of the 1893 verriere at angle 180 deg
+        [0, 45.5, -12.3],
+        // Round 1039: vertical glazing bar 11/18 of the 1893 verriere at angle 200 deg
+        [-4.207, 45.5, -11.558],
+        // Round 1040: vertical glazing bar 12/18 of the 1893 verriere at angle 220 deg
+        [-7.906, 45.5, -9.422],
+        // Round 1041: vertical glazing bar 13/18 of the 1893 verriere at angle 240 deg
+        [-10.652, 45.5, -6.15],
+        // Round 1042: vertical glazing bar 14/18 of the 1893 verriere at angle 260 deg
+        [-12.113, 45.5, -2.136],
+        // Round 1043: vertical glazing bar 15/18 of the 1893 verriere at angle 280 deg
+        [-12.113, 45.5, 2.136],
+        // Round 1044: vertical glazing bar 16/18 of the 1893 verriere at angle 300 deg
+        [-10.652, 45.5, 6.15],
+        // Round 1045: vertical glazing bar 17/18 of the 1893 verriere at angle 320 deg
+        [-7.906, 45.5, 9.422],
+        // Round 1046: vertical glazing bar 18/18 of the 1893 verriere at angle 340 deg
+        [-4.207, 45.5, 11.558],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 9, 0.14), materials.dark, arr87_1001_2.length);
+        const dummy = new THREE.Object3D();
+        arr87_1001_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr87_1001_2.length;
+        im.name = 'Bourse glazed dome mullion bars (meneaux de la verriere 1893)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr88_1001_3 = [
+        // Round 1047: horizontal girder 1/3 of the glazed dome at y=43.0
+        [0, 43, 0, 1.571, 0, 0],
+        // Round 1048: horizontal girder 2/3 of the glazed dome at y=47.5
+        [0, 47.5, 0, 1.571, 0, 0],
+        // Round 1049: horizontal girder 3/3 of the glazed dome at y=52.0
+        [0, 52, 0, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14, 0.12, 6, 32), materials.dark, arr88_1001_3.length);
+        const dummy = new THREE.Object3D();
+        arr88_1001_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr88_1001_3.length;
+        im.name = 'Bourse dome horizontal girders (arceaux horizontaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr89_1001_4 = [
+        // Round 1050: meridian rib 1/8 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14, 0.16, 6, 24, Math.PI), materials.paleStone, arr89_1001_4.length);
+        const dummy = new THREE.Object3D();
+        arr89_1001_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr89_1001_4.length;
+        im.name = 'Bourse dome meridian ribs (arcs transversaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1051-1100: dome group: drum oculi, dentils, modillions, glazing mullions (1893 verriere), girders, meridian ribs, lantern columns, oculi, orb and cross
+    // en.wikipedia Bourse Palace (roof on four piers with attached Corinthian columns; glazed since 1893); A001/31241 (coupole sur tambour, lanterneau circulaire); reflexcity/CRMS (oeil-de-boeuf du tambour, charpente bois d origine)
+    {
+      const arr89_1051_0 = [
+        // Round 1051: meridian rib 2/8 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.393, 0],
+        // Round 1052: meridian rib 3/8 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.785, 0],
+        // Round 1053: meridian rib 4/8 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.178, 0],
+        // Round 1054: meridian rib 5/8 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.571, 0],
+        // Round 1055: meridian rib 6/8 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 1.963, 0],
+        // Round 1056: meridian rib 7/8 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.356, 0],
+        // Round 1057: meridian rib 8/8 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.749, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14, 0.16, 6, 24, Math.PI), materials.paleStone, arr89_1051_0.length);
+        const dummy = new THREE.Object3D();
+        arr89_1051_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr89_1051_0.length;
+        im.name = 'Bourse dome meridian ribs (arcs transversaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr90_1051_1 = [
+        // Round 1058: lantern column 1/8 at 0 deg
+        [0, 53, 4.1],
+        // Round 1059: lantern column 2/8 at 45 deg
+        [2.899, 53, 2.899],
+        // Round 1060: lantern column 3/8 at 90 deg
+        [4.1, 53, 0],
+        // Round 1061: lantern column 4/8 at 135 deg
+        [2.899, 53, -2.899],
+        // Round 1062: lantern column 5/8 at 180 deg
+        [0, 53, -4.1],
+        // Round 1063: lantern column 6/8 at 225 deg
+        [-2.899, 53, -2.899],
+        // Round 1064: lantern column 7/8 at 270 deg
+        [-4.1, 53, 0],
+        // Round 1065: lantern column 8/8 at 315 deg
+        [-2.899, 53, 2.899],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.22, 5, 8), materials.paleStone, arr90_1051_1.length);
+        const dummy = new THREE.Object3D();
+        arr90_1051_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr90_1051_1.length;
+        im.name = 'Bourse lantern columns (colonnettes du lanterneau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr91_1051_2 = [
+        // Round 1066: lantern oculus 1/8 between the columns at 23 deg
+        [1.531, 53.5, 3.696, 1.571, 0.393, 0],
+        // Round 1067: lantern oculus 2/8 between the columns at 68 deg
+        [3.696, 53.5, 1.531, 1.571, 1.178, 0],
+        // Round 1068: lantern oculus 3/8 between the columns at 113 deg
+        [3.696, 53.5, -1.531, 1.571, 1.963, 0],
+        // Round 1069: lantern oculus 4/8 between the columns at 158 deg
+        [1.531, 53.5, -3.696, 1.571, 2.749, 0],
+        // Round 1070: lantern oculus 5/8 between the columns at 202 deg
+        [-1.531, 53.5, -3.696, 1.571, 3.534, 0],
+        // Round 1071: lantern oculus 6/8 between the columns at 247 deg
+        [-3.696, 53.5, -1.531, 1.571, 4.32, 0],
+        // Round 1072: lantern oculus 7/8 between the columns at 293 deg
+        [-3.696, 53.5, 1.531, 1.571, 5.105, 0],
+        // Round 1073: lantern oculus 8/8 between the columns at 337 deg
+        [-1.531, 53.5, 3.696, 1.571, 5.89, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.4, 0.15, 8), materials.glass, arr91_1051_2.length);
+        const dummy = new THREE.Object3D();
+        arr91_1051_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr91_1051_2.length;
+        im.name = 'Bourse lantern oculi (vitres du lanterneau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr92_1051_3 = [
+        // Round 1074: cornice ring crowning the circular lantern
+        [0, 56.6, 0, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(4.7, 0.15, 6, 20), materials.warmStone, arr92_1051_3.length);
+        const dummy = new THREE.Object3D();
+        arr92_1051_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr92_1051_3.length;
+        im.name = 'Bourse lantern cornice ring';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr93_1051_4 = [
+        // Round 1075: gilded orb above the lantern
+        [0, 58.9, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 12, 8), materials.gold, arr93_1051_4.length);
+        const dummy = new THREE.Object3D();
+        arr93_1051_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr93_1051_4.length;
+        im.name = 'Bourse lantern orb (boule)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr94_1051_5 = [
+        // Round 1076: vertical bar of the lantern cross
+        [0, 59.9, 0],
+        // Round 1077: horizontal bar of the lantern cross
+        [0, 60.2, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.2, 0.08), materials.gold, arr94_1051_5.length);
+        const dummy = new THREE.Object3D();
+        arr94_1051_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr94_1051_5.length;
+        im.name = 'Bourse lantern cross (croix sommitale)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr95_1051_6 = [
+        // Round 1078: base ring where the glazed dome springs from the drum
+        [0, 39.7, 0, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14.2, 0.2, 6, 32), materials.warmStone, arr95_1051_6.length);
+        const dummy = new THREE.Object3D();
+        arr95_1051_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr95_1051_6.length;
+        im.name = 'Bourse dome base ring (cercle de base)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr96_1051_7 = [
+        // Round 1079: pendentive moulding NW (coupole a pendentifs)
+        [-8, 33, -8, 0, 0.785, 0],
+        // Round 1080: pendentive moulding SE (coupole a pendentifs)
+        [8, 33, 8, 0, -0.785, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 12), materials.paleStone, arr96_1051_7.length);
+        const dummy = new THREE.Object3D();
+        arr96_1051_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr96_1051_7.length;
+        im.name = 'Bourse pendentive mouldings (pendentifs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr97_1051_8 = [
+        // Round 1081: slate course 1/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 26.3, 40],
+        // Round 1082: slate course 2/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 26.85, 38.7],
+        // Round 1083: slate course 3/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 27.4, 37.4],
+        // Round 1084: slate course 4/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 27.95, 36.1],
+        // Round 1085: slate course 5/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 28.5, 34.8],
+        // Round 1086: slate course 6/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 29.05, 33.5],
+        // Round 1087: slate course 7/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 29.6, 32.2],
+        // Round 1088: slate course 8/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 30.15, 30.9],
+        // Round 1089: slate course 1/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 26.3, -40],
+        // Round 1090: slate course 2/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 26.85, -38.7],
+        // Round 1091: slate course 3/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 27.4, -37.4],
+        // Round 1092: slate course 4/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 27.95, -36.1],
+        // Round 1093: slate course 5/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 28.5, -34.8],
+        // Round 1094: slate course 6/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 29.05, -33.5],
+        // Round 1095: slate course 7/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 29.6, -32.2],
+        // Round 1096: slate course 8/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 30.15, -30.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(33, 0.08, 1.2), materials.slate, arr97_1051_8.length);
+        const dummy = new THREE.Object3D();
+        arr97_1051_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr97_1051_8.length;
+        im.name = 'Bourse arm roof slate tile courses (ardoises, front/rear arms)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr98_1051_9 = [
+        // Round 1097: slate course 1/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-52, 26.3, 0],
+        // Round 1098: slate course 2/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-50.6, 26.85, 0],
+        // Round 1099: slate course 3/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-49.2, 27.4, 0],
+        // Round 1100: slate course 4/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-47.8, 27.95, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.08, 33), materials.slate, arr98_1051_9.length);
+        const dummy = new THREE.Object3D();
+        arr98_1051_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr98_1051_9.length;
+        im.name = 'Bourse arm roof slate tile courses (ardoises, west/east arms)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1101-1150: arm roofs: slate tile courses on the four Greek-cross arms, dormer panes/pediments, chimney pots, ridge cresting, lead flashings
+    // A001/31241 (toits d ardoise); fr.wikipedia (toiture ardoise); PR #137 rounds 31-34/109/110
+    {
+      const arr98_1101_0 = [
+        // Round 1101: slate course 5/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-46.4, 28.5, 0],
+        // Round 1102: slate course 6/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-45, 29.05, 0],
+        // Round 1103: slate course 7/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-43.6, 29.6, 0],
+        // Round 1104: slate course 8/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-42.2, 30.15, 0],
+        // Round 1105: slate course 1/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [52, 26.3, 0],
+        // Round 1106: slate course 2/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [50.6, 26.85, 0],
+        // Round 1107: slate course 3/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [49.2, 27.4, 0],
+        // Round 1108: slate course 4/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [47.8, 27.95, 0],
+        // Round 1109: slate course 5/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [46.4, 28.5, 0],
+        // Round 1110: slate course 6/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [45, 29.05, 0],
+        // Round 1111: slate course 7/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [43.6, 29.6, 0],
+        // Round 1112: slate course 8/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [42.2, 30.15, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.08, 33), materials.slate, arr98_1101_0.length);
+        const dummy = new THREE.Object3D();
+        arr98_1101_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr98_1101_0.length;
+        im.name = 'Bourse arm roof slate tile courses (ardoises, west/east arms)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr99_1101_1 = [
+        // Round 1113: glazing pane of dormer at (-10, 31)
+        [-10, 28, 31],
+        // Round 1114: glazing pane of dormer at (10, 31)
+        [10, 28, 31],
+        // Round 1115: glazing pane of dormer at (-10, -31)
+        [-10, 28, -31],
+        // Round 1116: glazing pane of dormer at (10, -31)
+        [10, 28, -31],
+        // Round 1117: glazing pane of dormer at (-42, -10)
+        [-42, 28, -10],
+        // Round 1118: glazing pane of dormer at (-42, 10)
+        [-42, 28, 10],
+        // Round 1119: glazing pane of dormer at (42, -10)
+        [42, 28, -10],
+        // Round 1120: glazing pane of dormer at (42, 10)
+        [42, 28, 10],
+        // Round 1121: glazing pane of dormer at (-46, 31)
+        [-46, 24.6, 31],
+        // Round 1122: glazing pane of dormer at (46, 31)
+        [46, 24.6, 31],
+        // Round 1123: glazing pane of dormer at (-46, -31)
+        [-46, 24.6, -31],
+        // Round 1124: glazing pane of dormer at (46, -31)
+        [46, 24.6, -31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 1.6, 0.15), materials.glass, arr99_1101_1.length);
+        const dummy = new THREE.Object3D();
+        arr99_1101_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr99_1101_1.length;
+        im.name = 'Bourse dormer glazing panes (vitres des lucarnes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr100_1101_2 = [
+        // Round 1125: pediment over dormer at (-10, 31)
+        [-10, 28.95, 31],
+        // Round 1126: pediment over dormer at (10, 31)
+        [10, 28.95, 31],
+        // Round 1127: pediment over dormer at (-10, -31)
+        [-10, 28.95, -31],
+        // Round 1128: pediment over dormer at (10, -31)
+        [10, 28.95, -31],
+        // Round 1129: pediment over dormer at (-42, -10)
+        [-42, 28.95, -10],
+        // Round 1130: pediment over dormer at (-42, 10)
+        [-42, 28.95, 10],
+        // Round 1131: pediment over dormer at (42, -10)
+        [42, 28.95, -10],
+        // Round 1132: pediment over dormer at (42, 10)
+        [42, 28.95, 10],
+        // Round 1133: pediment over dormer at (-46, 31)
+        [-46, 25.55, 31],
+        // Round 1134: pediment over dormer at (46, 31)
+        [46, 25.55, 31],
+        // Round 1135: pediment over dormer at (-46, -31)
+        [-46, 25.55, -31],
+        // Round 1136: pediment over dormer at (46, -31)
+        [46, 25.55, -31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.5, 1.8), materials.paleStone, arr100_1101_2.length);
+        const dummy = new THREE.Object3D();
+        arr100_1101_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr100_1101_2.length;
+        im.name = 'Bourse dormer pediments (frontons des lucarnes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr101_1101_3 = [
+        // Round 1137: chimney pot on the stack at (-14, 24)
+        [-14, 31.4, 24],
+        // Round 1138: chimney pot on the stack at (14, 24)
+        [14, 31.4, 24],
+        // Round 1139: chimney pot on the stack at (-14, -24)
+        [-14, 31.4, -24],
+        // Round 1140: chimney pot on the stack at (14, -24)
+        [14, 31.4, -24],
+        // Round 1141: chimney pot on the stack at (-46, 6)
+        [-46, 31.4, 6],
+        // Round 1142: chimney pot on the stack at (46, -6)
+        [46, 31.4, -6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 6), materials.dark, arr101_1101_3.length);
+        const dummy = new THREE.Object3D();
+        arr101_1101_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr101_1101_3.length;
+        im.name = 'Bourse chimney pots (pots de cheminee)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr102_1101_4 = [
+        // Round 1143: ridge cresting along the front arm roof ridge
+        [0, 30.9, 31],
+        // Round 1144: ridge cresting along the rear arm roof ridge
+        [0, 30.9, -31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 30), materials.gold, arr102_1101_4.length);
+        const dummy = new THREE.Object3D();
+        arr102_1101_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr102_1101_4.length;
+        im.name = 'Bourse gilded ridge cresting (cretes dorees)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr103_1101_5 = [
+        // Round 1145: ridge cresting along the west arm roof ridge
+        [-42, 30.9, 0],
+        // Round 1146: ridge cresting along the east arm roof ridge
+        [42, 30.9, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.25, 0.25), materials.gold, arr103_1101_5.length);
+        const dummy = new THREE.Object3D();
+        arr103_1101_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr103_1101_5.length;
+        im.name = 'Bourse gilded ridge cresting EW (cretes dorees)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr104_1101_6 = [
+        // Round 1147: lead flashing at the valley -20, -10
+        [-20, 27.2, -10, 0, 0.785, 0],
+        // Round 1148: lead flashing at the valley -20, 10
+        [-20, 27.2, 10, 0, -0.785, 0],
+        // Round 1149: lead flashing at the valley 20, -10
+        [20, 27.2, -10, 0, -0.785, 0],
+        // Round 1150: lead flashing at the valley 20, 10
+        [20, 27.2, 10, 0, 0.785, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.1, 20), materials.dark, arr104_1101_6.length);
+        const dummy = new THREE.Object3D();
+        arr104_1101_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr104_1101_6.length;
+        im.name = 'Bourse lead valley flashings (solins en plomb)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1151-1200: rear facade (rue du Midi): caryatids Protection/Commerce/Art/Victoire (Rodin design, Van Rasbourgh), L Asie/L Afrique groups, curved pediment, window surrounds
+    // en/nl.wikipedia Bourse Palace (four caryatids by Rodin and Van Rasbourg: Protection, Trade, Art, Victory; Asie/Afrique groups); A001/31241 (facade arriere cantonnee de pilastres, fronton courbe)
+    {
+      const arr105_1151_0 = [
+        // Round 1151: Protection caryatid drapery fold 1/3
+        [-7.75, 20.8, -41.42],
+        // Round 1152: Protection caryatid drapery fold 2/3
+        [-7.5, 21.6, -41.42],
+        // Round 1153: Protection caryatid drapery fold 3/3
+        [-7.25, 22.4, -41.42],
+        // Round 1154: Commerce caryatid drapery fold 1/3
+        [-2.75, 20.8, -41.42],
+        // Round 1155: Commerce caryatid drapery fold 2/3
+        [-2.5, 21.6, -41.42],
+        // Round 1156: Commerce caryatid drapery fold 3/3
+        [-2.25, 22.4, -41.42],
+        // Round 1157: Art caryatid drapery fold 1/3
+        [2.25, 20.8, -41.42],
+        // Round 1158: Art caryatid drapery fold 2/3
+        [2.5, 21.6, -41.42],
+        // Round 1159: Art caryatid drapery fold 3/3
+        [2.75, 22.4, -41.42],
+        // Round 1160: Victoire caryatid drapery fold 1/3
+        [7.25, 20.8, -41.42],
+        // Round 1161: Victoire caryatid drapery fold 2/3
+        [7.5, 21.6, -41.42],
+        // Round 1162: Victoire caryatid drapery fold 3/3
+        [7.75, 22.4, -41.42],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 3.2, 0.1), materials.paleStone, arr105_1151_0.length);
+        const dummy = new THREE.Object3D();
+        arr105_1151_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr105_1151_0.length;
+        im.name = 'Bourse caryatid drapery folds (plis du drape)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr106_1151_1 = [
+        // Round 1163: Protection caryatid arm west raised to the entablature
+        [-7.9, 22.6, -41.35],
+        // Round 1164: Protection caryatid arm east raised to the entablature
+        [-7.1, 22.6, -41.35],
+        // Round 1165: Commerce caryatid arm west raised to the entablature
+        [-2.9, 22.6, -41.35],
+        // Round 1166: Commerce caryatid arm east raised to the entablature
+        [-2.1, 22.6, -41.35],
+        // Round 1167: Art caryatid arm west raised to the entablature
+        [2.1, 22.6, -41.35],
+        // Round 1168: Art caryatid arm east raised to the entablature
+        [2.9, 22.6, -41.35],
+        // Round 1169: Victoire caryatid arm west raised to the entablature
+        [7.1, 22.6, -41.35],
+        // Round 1170: Victoire caryatid arm east raised to the entablature
+        [7.9, 22.6, -41.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.2, 0.2), materials.warmStone, arr106_1151_1.length);
+        const dummy = new THREE.Object3D();
+        arr106_1151_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr106_1151_1.length;
+        im.name = 'Bourse caryatid arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr107_1151_2 = [
+        // Round 1171: Protection capital volute west
+        [-8, 23.55, -41.3],
+        // Round 1172: Protection capital volute east
+        [-7, 23.55, -41.3],
+        // Round 1173: Commerce capital volute west
+        [-3, 23.55, -41.3],
+        // Round 1174: Commerce capital volute east
+        [-2, 23.55, -41.3],
+        // Round 1175: Art capital volute west
+        [2, 23.55, -41.3],
+        // Round 1176: Art capital volute east
+        [3, 23.55, -41.3],
+        // Round 1177: Victoire capital volute west
+        [7, 23.55, -41.3],
+        // Round 1178: Victoire capital volute east
+        [8, 23.55, -41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 6, 5), materials.warmStone, arr107_1151_2.length);
+        const dummy = new THREE.Object3D();
+        arr107_1151_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr107_1151_2.length;
+        im.name = 'Bourse caryatid capital volutes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr108_1151_3 = [
+        // Round 1179: base plinth of the Protection caryatid
+        [-7.5, 20.15, -41.3],
+        // Round 1180: base plinth of the Commerce caryatid
+        [-2.5, 20.15, -41.3],
+        // Round 1181: base plinth of the Art caryatid
+        [2.5, 20.15, -41.3],
+        // Round 1182: base plinth of the Victoire caryatid
+        [7.5, 20.15, -41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.3, 0.6), materials.paleStone, arr108_1151_3.length);
+        const dummy = new THREE.Object3D();
+        arr108_1151_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr108_1151_3.length;
+        im.name = 'Bourse caryatid base plinths';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr109_1151_4 = [
+        // Round 1183: elephant body of the L Asie group (rear pediment, rue du Midi)
+        [-10.2, 28.2, -40.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.7, 10, 8), materials.warmStone, arr109_1151_4.length);
+        const dummy = new THREE.Object3D();
+        arr109_1151_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr109_1151_4.length;
+        im.name = 'Bourse L Asie elephant body (Van Rasbourg/Rodin 1871)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr110_1151_5 = [
+        // Round 1184: elephant head of the L Asie group
+        [-11.2, 28.35, -40.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.34, 8, 6), materials.warmStone, arr110_1151_5.length);
+        const dummy = new THREE.Object3D();
+        arr110_1151_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr110_1151_5.length;
+        im.name = 'Bourse L Asie elephant head';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr111_1151_6 = [
+        // Round 1185: elephant trunk of the L Asie group
+        [-11.7, 27.9, -40.5, 0.5, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.08, 0.9, 6), materials.warmStone, arr111_1151_6.length);
+        const dummy = new THREE.Object3D();
+        arr111_1151_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr111_1151_6.length;
+        im.name = 'Bourse L Asie elephant trunk';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr112_1151_7 = [
+        // Round 1186: attendant figure of the L Afrique group (Van Rasbourg/Rodin 1871)
+        [9.4, 28.4, -40.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 1.8, 0.4), materials.warmStone, arr112_1151_7.length);
+        const dummy = new THREE.Object3D();
+        arr112_1151_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr112_1151_7.length;
+        im.name = 'Bourse L Afrique attendant figure';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr113_1151_8 = [
+        // Round 1187: pedestal of the L Asie group
+        [-8, 27.4, -40.6],
+        // Round 1188: pedestal of the L Afrique group
+        [8, 27.4, -40.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.4, 0.4, 1.0), materials.paleStone, arr113_1151_8.length);
+        const dummy = new THREE.Object3D();
+        arr113_1151_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr113_1151_8.length;
+        im.name = 'Bourse rear pediment group pedestals';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr114_1151_9 = [
+        // Round 1189: cyma arc over the rear curved pediment (rue du Midi)
+        [0, 30.2, -40.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(34.4, 0.3, 0.6), materials.warmStone, arr114_1151_9.length);
+        const dummy = new THREE.Object3D();
+        arr114_1151_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr114_1151_9.length;
+        im.name = 'Bourse rear facade curved pediment cyma (fronton courbe)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr115_1151_10 = [
+        // Round 1190: stone surround of rear window (-12.5, y=9)
+        [-12.5, 9, -41.35],
+        // Round 1191: stone surround of rear window (-7.5, y=9)
+        [-7.5, 9, -41.35],
+        // Round 1192: stone surround of rear window (-2.5, y=9)
+        [-2.5, 9, -41.35],
+        // Round 1193: stone surround of rear window (2.5, y=9)
+        [2.5, 9, -41.35],
+        // Round 1194: stone surround of rear window (7.5, y=9)
+        [7.5, 9, -41.35],
+        // Round 1195: stone surround of rear window (12.5, y=9)
+        [12.5, 9, -41.35],
+        // Round 1196: stone surround of rear window (-12.5, y=15)
+        [-12.5, 15, -41.35],
+        // Round 1197: stone surround of rear window (-7.5, y=15)
+        [-7.5, 15, -41.35],
+        // Round 1198: stone surround of rear window (-2.5, y=15)
+        [-2.5, 15, -41.35],
+        // Round 1199: stone surround of rear window (2.5, y=15)
+        [2.5, 15, -41.35],
+        // Round 1200: stone surround of rear window (7.5, y=15)
+        [7.5, 15, -41.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.9, 4.9, 0.25), materials.warmStone, arr115_1151_10.length);
+        const dummy = new THREE.Object3D();
+        arr115_1151_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr115_1151_10.length;
+        im.name = 'Bourse rear facade window surrounds';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1201-1250: rear facade (rue du Midi): caryatids Protection/Commerce/Art/Victoire (Rodin design, Van Rasbourgh), L Asie/L Afrique groups, curved pediment, window surrounds
+    // en/nl.wikipedia Bourse Palace (four caryatids by Rodin and Van Rasbourg: Protection, Trade, Art, Victory; Asie/Afrique groups); A001/31241 (facade arriere cantonnee de pilastres, fronton courbe)
+    {
+      const arr115_1201_0 = [
+        // Round 1201: stone surround of rear window (12.5, y=15)
+        [12.5, 15, -41.35],
+        // Round 1202: stone surround of rear window (-12.5, y=21)
+        [-12.5, 21, -41.35],
+        // Round 1203: stone surround of rear window (-7.5, y=21)
+        [-7.5, 21, -41.35],
+        // Round 1204: stone surround of rear window (-2.5, y=21)
+        [-2.5, 21, -41.35],
+        // Round 1205: stone surround of rear window (2.5, y=21)
+        [2.5, 21, -41.35],
+        // Round 1206: stone surround of rear window (7.5, y=21)
+        [7.5, 21, -41.35],
+        // Round 1207: stone surround of rear window (12.5, y=21)
+        [12.5, 21, -41.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.9, 4.9, 0.25), materials.warmStone, arr115_1201_0.length);
+        const dummy = new THREE.Object3D();
+        arr115_1201_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr115_1201_0.length;
+        im.name = 'Bourse rear facade window surrounds';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr116_1201_1 = [
+        // Round 1208: rear cornice segment west (rue du Midi)
+        [-8, 26.75, -41.3],
+        // Round 1209: rear cornice segment east (rue du Midi)
+        [8, 26.75, -41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(34, 0.25, 0.3), materials.warmStone, arr116_1201_1.length);
+        const dummy = new THREE.Object3D();
+        arr116_1201_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr116_1201_1.length;
+        im.name = 'Bourse rear facade cornice segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr117_1201_2 = [
+        // Round 1210: voussoir 1/4 of the great arch at (-53.4, z=-8)
+        [-53.4, 16.5, -10.4],
+        // Round 1211: voussoir 2/4 of the great arch at (-53.4, z=-8)
+        [-53.4, 17.4, -8.8],
+        // Round 1212: voussoir 3/4 of the great arch at (-53.4, z=-8)
+        [-53.4, 18.3, -7.2],
+        // Round 1213: voussoir 4/4 of the great arch at (-53.4, z=-8)
+        [-53.4, 19.2, -5.6],
+        // Round 1214: voussoir 1/4 of the great arch at (-53.4, z=0)
+        [-53.4, 16.5, -2.4],
+        // Round 1215: voussoir 2/4 of the great arch at (-53.4, z=0)
+        [-53.4, 17.4, -0.8],
+        // Round 1216: voussoir 3/4 of the great arch at (-53.4, z=0)
+        [-53.4, 18.3, 0.8],
+        // Round 1217: voussoir 4/4 of the great arch at (-53.4, z=0)
+        [-53.4, 19.2, 2.4],
+        // Round 1218: voussoir 1/4 of the great arch at (-53.4, z=8)
+        [-53.4, 16.5, 5.6],
+        // Round 1219: voussoir 2/4 of the great arch at (-53.4, z=8)
+        [-53.4, 17.4, 7.2],
+        // Round 1220: voussoir 3/4 of the great arch at (-53.4, z=8)
+        [-53.4, 18.3, 8.8],
+        // Round 1221: voussoir 4/4 of the great arch at (-53.4, z=8)
+        [-53.4, 19.2, 10.4],
+        // Round 1222: voussoir 1/4 of the great arch at (53.4, z=-8)
+        [53.4, 16.5, -10.4],
+        // Round 1223: voussoir 2/4 of the great arch at (53.4, z=-8)
+        [53.4, 17.4, -8.8],
+        // Round 1224: voussoir 3/4 of the great arch at (53.4, z=-8)
+        [53.4, 18.3, -7.2],
+        // Round 1225: voussoir 4/4 of the great arch at (53.4, z=-8)
+        [53.4, 19.2, -5.6],
+        // Round 1226: voussoir 1/4 of the great arch at (53.4, z=0)
+        [53.4, 16.5, -2.4],
+        // Round 1227: voussoir 2/4 of the great arch at (53.4, z=0)
+        [53.4, 17.4, -0.8],
+        // Round 1228: voussoir 3/4 of the great arch at (53.4, z=0)
+        [53.4, 18.3, 0.8],
+        // Round 1229: voussoir 4/4 of the great arch at (53.4, z=0)
+        [53.4, 19.2, 2.4],
+        // Round 1230: voussoir 1/4 of the great arch at (53.4, z=8)
+        [53.4, 16.5, 5.6],
+        // Round 1231: voussoir 2/4 of the great arch at (53.4, z=8)
+        [53.4, 17.4, 7.2],
+        // Round 1232: voussoir 3/4 of the great arch at (53.4, z=8)
+        [53.4, 18.3, 8.8],
+        // Round 1233: voussoir 4/4 of the great arch at (53.4, z=8)
+        [53.4, 19.2, 10.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.4, 0.25), materials.warmStone, arr117_1201_2.length);
+        const dummy = new THREE.Object3D();
+        arr117_1201_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr117_1201_2.length;
+        im.name = 'Bourse great arch voussoirs (voussoirs des grandes baies)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr118_1201_3 = [
+        // Round 1234: keystone of the great arch at (-53.4, z=-8)
+        [-53.4, 18.6, -8],
+        // Round 1235: keystone of the great arch at (-53.4, z=0)
+        [-53.4, 18.6, 0],
+        // Round 1236: keystone of the great arch at (-53.4, z=8)
+        [-53.4, 18.6, 8],
+        // Round 1237: keystone of the great arch at (53.4, z=-8)
+        [53.4, 18.6, -8],
+        // Round 1238: keystone of the great arch at (53.4, z=0)
+        [53.4, 18.6, 0],
+        // Round 1239: keystone of the great arch at (53.4, z=8)
+        [53.4, 18.6, 8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.9, 0.3), materials.paleStone, arr118_1201_3.length);
+        const dummy = new THREE.Object3D();
+        arr118_1201_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr118_1201_3.length;
+        im.name = 'Bourse great arch keystones (clefs des grandes baies)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr119_1201_4 = [
+        // Round 1240: impost west of great arch at (-53.4, z=-8)
+        [-53.4, 13.2, -10.1],
+        // Round 1241: impost east of great arch at (-53.4, z=-8)
+        [-53.4, 13.2, -5.9],
+        // Round 1242: impost west of great arch at (-53.4, z=0)
+        [-53.4, 13.2, -2.1],
+        // Round 1243: impost east of great arch at (-53.4, z=0)
+        [-53.4, 13.2, 2.1],
+        // Round 1244: impost west of great arch at (-53.4, z=8)
+        [-53.4, 13.2, 5.9],
+        // Round 1245: impost east of great arch at (-53.4, z=8)
+        [-53.4, 13.2, 10.1],
+        // Round 1246: impost west of great arch at (53.4, z=-8)
+        [53.4, 13.2, -10.1],
+        // Round 1247: impost east of great arch at (53.4, z=-8)
+        [53.4, 13.2, -5.9],
+        // Round 1248: impost west of great arch at (53.4, z=0)
+        [53.4, 13.2, -2.1],
+        // Round 1249: impost east of great arch at (53.4, z=0)
+        [53.4, 13.2, 2.1],
+        // Round 1250: impost west of great arch at (53.4, z=8)
+        [53.4, 13.2, 5.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 0.5, 0.4), materials.paleStone, arr119_1201_4.length);
+        const dummy = new THREE.Object3D();
+        arr119_1201_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr119_1201_4.length;
+        im.name = 'Bourse great arch impost blocks (impostes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1251-1300: lateral facades ajourees (Brunfaut 1890-1898): great arch voussoirs, keystones, imposts, mullions, grilles, colossal pilasters, bay pediments, balcony balustrades
+    // reflexcity.net (faourees laterales rue Henri Maus / rue de la Bourse ajourees, Brunfaut 1890-1893; 1930-1950); en.wikipedia (large arched skylight pierced by Brunfaut 1893)
+    {
+      const arr119_1251_0 = [
+        // Round 1251: impost east of great arch at (53.4, z=8)
+        [53.4, 13.2, 10.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 0.5, 0.4), materials.paleStone, arr119_1251_0.length);
+        const dummy = new THREE.Object3D();
+        arr119_1251_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr119_1251_0.length;
+        im.name = 'Bourse great arch impost blocks (impostes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr120_1251_1 = [
+        // Round 1252: mullion of great arch at (-53.4, z=-8)
+        [-53.4, 13, -8],
+        // Round 1253: mullion of great arch at (-53.4, z=0)
+        [-53.4, 13, 0],
+        // Round 1254: mullion of great arch at (-53.4, z=8)
+        [-53.4, 13, 8],
+        // Round 1255: mullion of great arch at (53.4, z=-8)
+        [53.4, 13, -8],
+        // Round 1256: mullion of great arch at (53.4, z=0)
+        [53.4, 13, 0],
+        // Round 1257: mullion of great arch at (53.4, z=8)
+        [53.4, 13, 8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 10, 0.12), materials.dark, arr120_1251_1.length);
+        const dummy = new THREE.Object3D();
+        arr120_1251_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr120_1251_1.length;
+        im.name = 'Bourse great arch mullions (meneaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr121_1251_2 = [
+        // Round 1258: iron grille closing the ground-floor arcade at (-53.4, z=-8)
+        [-53.4, 2.2, -8],
+        // Round 1259: iron grille closing the ground-floor arcade at (-53.4, z=0)
+        [-53.4, 2.2, 0],
+        // Round 1260: iron grille closing the ground-floor arcade at (-53.4, z=8)
+        [-53.4, 2.2, 8],
+        // Round 1261: iron grille closing the ground-floor arcade at (53.4, z=-8)
+        [53.4, 2.2, -8],
+        // Round 1262: iron grille closing the ground-floor arcade at (53.4, z=0)
+        [53.4, 2.2, 0],
+        // Round 1263: iron grille closing the ground-floor arcade at (53.4, z=8)
+        [53.4, 2.2, 8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.6, 4, 0.15), materials.dark, arr121_1251_2.length);
+        const dummy = new THREE.Object3D();
+        arr121_1251_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr121_1251_2.length;
+        im.name = 'Bourse ground-floor arcade grilles (grilles en fer forge)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr122_1251_3 = [
+        // Round 1264: colossal pilaster 1/4 on the side facade at x=-53.2, z=-12
+        [-53.2, 13, -12],
+        // Round 1265: colossal pilaster 2/4 on the side facade at x=-53.2, z=-4
+        [-53.2, 13, -4],
+        // Round 1266: colossal pilaster 3/4 on the side facade at x=-53.2, z=4
+        [-53.2, 13, 4],
+        // Round 1267: colossal pilaster 4/4 on the side facade at x=-53.2, z=12
+        [-53.2, 13, 12],
+        // Round 1268: colossal pilaster 1/4 on the side facade at x=53.2, z=-12
+        [53.2, 13, -12],
+        // Round 1269: colossal pilaster 2/4 on the side facade at x=53.2, z=-4
+        [53.2, 13, -4],
+        // Round 1270: colossal pilaster 3/4 on the side facade at x=53.2, z=4
+        [53.2, 13, 4],
+        // Round 1271: colossal pilaster 4/4 on the side facade at x=53.2, z=12
+        [53.2, 13, 12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 16, 0.8), materials.paleStone, arr122_1251_3.length);
+        const dummy = new THREE.Object3D();
+        arr122_1251_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr122_1251_3.length;
+        im.name = 'Bourse side facade colossal pilasters (pilastres colossaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr123_1251_4 = [
+        // Round 1272: pediment over the side bay at (-53.4, z=-8)
+        [-53.4, 19.2, -8],
+        // Round 1273: pediment over the side bay at (-53.4, z=0)
+        [-53.4, 19.2, 0],
+        // Round 1274: pediment over the side bay at (-53.4, z=8)
+        [-53.4, 19.2, 8],
+        // Round 1275: pediment over the side bay at (53.4, z=-8)
+        [53.4, 19.2, -8],
+        // Round 1276: pediment over the side bay at (53.4, z=0)
+        [53.4, 19.2, 0],
+        // Round 1277: pediment over the side bay at (53.4, z=8)
+        [53.4, 19.2, 8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 1.2, 0.6), materials.warmStone, arr123_1251_4.length);
+        const dummy = new THREE.Object3D();
+        arr123_1251_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr123_1251_4.length;
+        im.name = 'Bourse side bay pediments (frontons sur baies)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr124_1251_5 = [
+        // Round 1278: balustrade post 1/4 of the etage balcony at x=-53.2, z=-12
+        [-53.2, 15.6, -12],
+        // Round 1279: balustrade post 2/4 of the etage balcony at x=-53.2, z=-4
+        [-53.2, 15.6, -4],
+        // Round 1280: balustrade post 3/4 of the etage balcony at x=-53.2, z=4
+        [-53.2, 15.6, 4],
+        // Round 1281: balustrade post 4/4 of the etage balcony at x=-53.2, z=12
+        [-53.2, 15.6, 12],
+        // Round 1282: balustrade post 1/4 of the etage balcony at x=53.2, z=-12
+        [53.2, 15.6, -12],
+        // Round 1283: balustrade post 2/4 of the etage balcony at x=53.2, z=-4
+        [53.2, 15.6, -4],
+        // Round 1284: balustrade post 3/4 of the etage balcony at x=53.2, z=4
+        [53.2, 15.6, 4],
+        // Round 1285: balustrade post 4/4 of the etage balcony at x=53.2, z=12
+        [53.2, 15.6, 12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.9, 6), materials.warmStone, arr124_1251_5.length);
+        const dummy = new THREE.Object3D();
+        arr124_1251_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr124_1251_5.length;
+        im.name = 'Bourse side facade balcony balusters';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr125_1251_6 = [
+        // Round 1286: string course segment 1/4 on the side facade at y=8
+        [-53.3, 8, 0],
+        // Round 1287: string course segment 2/4 on the side facade at y=13
+        [-53.3, 13, 0],
+        // Round 1288: string course segment 3/4 on the side facade at y=18
+        [-53.3, 18, 0],
+        // Round 1289: string course segment 4/4 on the side facade at y=23
+        [-53.3, 23, 0],
+        // Round 1290: string course segment 1/4 on the side facade at y=8
+        [53.3, 8, 0],
+        // Round 1291: string course segment 2/4 on the side facade at y=13
+        [53.3, 13, 0],
+        // Round 1292: string course segment 3/4 on the side facade at y=18
+        [53.3, 18, 0],
+        // Round 1293: string course segment 4/4 on the side facade at y=23
+        [53.3, 23, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.15, 30), materials.warmStone, arr125_1251_6.length);
+        const dummy = new THREE.Object3D();
+        arr125_1251_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr125_1251_6.length;
+        im.name = 'Bourse side facade string course segments (bandeaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr126_1251_7 = [
+        // Round 1294: black granito panel -2.6 of the 2023 entrance recess (rue de Tabora side, opposite Saint-Nicolas)
+        [-2.6, 2.1, -41.55],
+        // Round 1295: black granito panel -0.9 of the 2023 entrance recess (rue de Tabora side, opposite Saint-Nicolas)
+        [-0.9, 2.1, -41.55],
+        // Round 1296: black granito panel 0.9 of the 2023 entrance recess (rue de Tabora side, opposite Saint-Nicolas)
+        [0.9, 2.1, -41.55],
+        // Round 1297: black granito panel 2.6 of the 2023 entrance recess (rue de Tabora side, opposite Saint-Nicolas)
+        [2.6, 2.1, -41.55],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 3.8, 0.1), materials.dark, arr126_1251_7.length);
+        const dummy = new THREE.Object3D();
+        arr126_1251_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr126_1251_7.length;
+        im.name = 'Bourse 2023 entrance black granito panels (granito noir)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr127_1251_8 = [
+        // Round 1298: west brass door leaf of the 2023 entrance
+        [-0.5, 2.1, -41.5],
+        // Round 1299: east brass door leaf of the 2023 entrance
+        [0.5, 2.1, -41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 3.6, 0.08), materials.gold, arr127_1251_8.length);
+        const dummy = new THREE.Object3D();
+        arr127_1251_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr127_1251_8.length;
+        im.name = 'Bourse 2023 entrance gilded brass door leaves (laiton dore)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr128_1251_9 = [
+        // Round 1300: brass handle west leaf
+        [-0.15, 2.1, -41.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 6, 5), materials.gold, arr128_1251_9.length);
+        const dummy = new THREE.Object3D();
+        arr128_1251_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr128_1251_9.length;
+        im.name = 'Bourse 2023 entrance door handles';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1301-1350: 2020-2023 restoration (Robbrecht en Daem, BEAU, Popoff): new entrance opposite Saint-Nicolas in black granito + gilded brass, Bruxella 1238 oculi with brass corbeilles, rooftop 350 m2 terrace with lattice tempietto canopy
+    // La Libre 2023-09-25 & 2023-09-12 (entree granito noir et laiton face a Saint-Nicolas, escalier suspendu, toit-terrasse 350 m2, tempietto); robbrechtendaem.com BeursBourse; popoffarchitectes.be (oculi de verre + corbeilles de laiton, marbres belges, site Bruxella 1238 sous la rue de la Bourse); kahle.be (cout 25 M, travaux 2017-2023, ouvert sept 2023)
+    {
+      const arr128_1301_0 = [
+        // Round 1301: brass handle east leaf
+        [0.15, 2.1, -41.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 6, 5), materials.gold, arr128_1301_0.length);
+        const dummy = new THREE.Object3D();
+        arr128_1301_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr128_1301_0.length;
+        im.name = 'Bourse 2023 entrance door handles';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr129_1301_1 = [
+        // Round 1302: enamel signage band over the 2023 entrance (Beer Palace, ouvert sept 2023)
+        [0, 4.7, -41.55],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.8, 0.15), materials.enamelBlue, arr129_1301_1.length);
+        const dummy = new THREE.Object3D();
+        arr129_1301_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr129_1301_1.length;
+        im.name = 'Bourse 2023 entrance signage band (Beer Palace / Belgian Beer World)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr130_1301_2 = [
+        // Round 1303: brass stud on jamb x=-3.9 at y=1.0
+        [-3.9, 1, -41.5],
+        // Round 1304: brass stud on jamb x=-3.9 at y=2.4
+        [-3.9, 2.4, -41.5],
+        // Round 1305: brass stud on jamb x=-3.9 at y=3.8
+        [-3.9, 3.8, -41.5],
+        // Round 1306: brass stud on jamb x=3.9 at y=1.0
+        [3.9, 1, -41.5],
+        // Round 1307: brass stud on jamb x=3.9 at y=2.4
+        [3.9, 2.4, -41.5],
+        // Round 1308: brass stud on jamb x=3.9 at y=3.8
+        [3.9, 3.8, -41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 4.2, 0.15), materials.gold, arr130_1301_2.length);
+        const dummy = new THREE.Object3D();
+        arr130_1301_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr130_1301_2.length;
+        im.name = 'Bourse 2023 entrance brass jamb studs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr131_1301_3 = [
+        // Round 1309: mosaic strip of the pink granito hall floor at the 2023 entrance, x=-2
+        [-2, 0.06, -42.8],
+        // Round 1310: mosaic strip of the pink granito hall floor at the 2023 entrance, x=0
+        [0, 0.06, -42.8],
+        // Round 1311: mosaic strip of the pink granito hall floor at the 2023 entrance, x=2
+        [2, 0.06, -42.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 0.04, 0.5), materials.gold, arr131_1301_3.length);
+        const dummy = new THREE.Object3D();
+        arr131_1301_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr131_1301_3.length;
+        im.name = 'Bourse 2023 entrance floor mosaic strips (mosaique, Valerie Mannaerts)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr132_1301_4 = [
+        // Round 1312: glass oculus 1/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [-25, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1313: glass oculus 2/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [-15, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1314: glass oculus 3/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [-5, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1315: glass oculus 4/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [5, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1316: glass oculus 5/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [15, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1317: glass oculus 6/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [25, 0.8, -41.75, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.8, 0.8, 0.12, 16), materials.glass, arr132_1301_4.length);
+        const dummy = new THREE.Object3D();
+        arr132_1301_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr132_1301_4.length;
+        im.name = 'Bourse Bruxella 1238 glass oculi (oculi de verre, vestiges visibles depuis les rues laterales)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr133_1301_5 = [
+        // Round 1318: brass corbeille (basket railing) 1/6 protecting oculus 1 of Bruxella 1238
+        [-25, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1319: brass corbeille (basket railing) 2/6 protecting oculus 2 of Bruxella 1238
+        [-15, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1320: brass corbeille (basket railing) 3/6 protecting oculus 3 of Bruxella 1238
+        [-5, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1321: brass corbeille (basket railing) 4/6 protecting oculus 4 of Bruxella 1238
+        [5, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1322: brass corbeille (basket railing) 5/6 protecting oculus 5 of Bruxella 1238
+        [15, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1323: brass corbeille (basket railing) 6/6 protecting oculus 6 of Bruxella 1238
+        [25, 1.5, -41.8, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.9, 0.08, 6, 14), materials.gold, arr133_1301_5.length);
+        const dummy = new THREE.Object3D();
+        arr133_1301_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr133_1301_5.length;
+        im.name = 'Bourse Bruxella 1238 brass corbeilles (garde-corps ajoures en laiton)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr134_1301_6 = [
+        // Round 1324: marble tablet 1/6 on corbeille 1 of the Bruxella 1238 site
+        [-24.2, 1.5, -41.8],
+        // Round 1325: marble tablet 2/6 on corbeille 2 of the Bruxella 1238 site
+        [-14.2, 1.5, -41.8],
+        // Round 1326: marble tablet 3/6 on corbeille 3 of the Bruxella 1238 site
+        [-4.2, 1.5, -41.8],
+        // Round 1327: marble tablet 4/6 on corbeille 4 of the Bruxella 1238 site
+        [5.8, 1.5, -41.8],
+        // Round 1328: marble tablet 5/6 on corbeille 5 of the Bruxella 1238 site
+        [15.8, 1.5, -41.8],
+        // Round 1329: marble tablet 6/6 on corbeille 6 of the Bruxella 1238 site
+        [25.8, 1.5, -41.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.9, 0.1), materials.plaster, arr134_1301_6.length);
+        const dummy = new THREE.Object3D();
+        arr134_1301_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr134_1301_6.length;
+        im.name = 'Bourse Bruxella 1238 Belgian marble tablets (tablettes en marbres belges)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr135_1301_7 = [
+        // Round 1330: lattice beam x=-8 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [-8, 46.8, 0],
+        // Round 1331: lattice beam x=-4 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [-4, 46.8, 0],
+        // Round 1332: lattice beam x=0 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [0, 46.8, 0],
+        // Round 1333: lattice beam x=4 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [4, 46.8, 0],
+        // Round 1334: lattice beam x=8 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [8, 46.8, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.15, 20), materials.gold, arr135_1301_7.length);
+        const dummy = new THREE.Object3D();
+        arr135_1301_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr135_1301_7.length;
+        im.name = 'Bourse rooftop tempietto lattice canopy beams (auvent metallique ajoure, 2023)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr136_1301_8 = [
+        // Round 1335: urn finial on the roof terrace balustrade corner (-14.5, -38)
+        [-14.5, 32.3, -38],
+        // Round 1336: urn finial on the roof terrace balustrade corner (14.5, -38)
+        [14.5, 32.3, -38],
+        // Round 1337: urn finial on the roof terrace balustrade corner (-14.5, -24)
+        [-14.5, 32.3, -24],
+        // Round 1338: urn finial on the roof terrace balustrade corner (14.5, -24)
+        [14.5, 32.3, -24],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 6), materials.warmStone, arr136_1301_8.length);
+        const dummy = new THREE.Object3D();
+        arr136_1301_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr136_1301_8.length;
+        im.name = 'Bourse roof terrace balustrade urns (jardinieres 2023)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr137_1301_9 = [
+        // Round 1339: bar counter of the panoramic skybar under the tempietto
+        [0, 31.6, -27],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 1, 1.2), materials.dark, arr137_1301_9.length);
+        const dummy = new THREE.Object3D();
+        arr137_1301_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr137_1301_9.length;
+        im.name = 'Bourse rooftop panoramic bar counter (skybar, 2023)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr138_1301_10 = [
+        // Round 1340: planter 1/6 along the roof terrace edge
+        [-12.5, 31.1, -38.2],
+        // Round 1341: planter 2/6 along the roof terrace edge
+        [-7.5, 31.1, -38.2],
+        // Round 1342: planter 3/6 along the roof terrace edge
+        [-2.5, 31.1, -38.2],
+        // Round 1343: planter 4/6 along the roof terrace edge
+        [2.5, 31.1, -38.2],
+        // Round 1344: planter 5/6 along the roof terrace edge
+        [7.5, 31.1, -38.2],
+        // Round 1345: planter 6/6 along the roof terrace edge
+        [12.5, 31.1, -38.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.5, 1), materials.pavingEdge, arr138_1301_10.length);
+        const dummy = new THREE.Object3D();
+        arr138_1301_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr138_1301_10.length;
+        im.name = 'Bourse roof terrace planters (jardinieres)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr139_1301_11 = [
+        // Round 1346: glazed panel of the Beer Lab skybar at x=-3
+        [-3, 47.6, 0],
+        // Round 1347: glazed panel of the Beer Lab skybar at x=3
+        [3, 47.6, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 2, 0.2), materials.glass, arr139_1301_11.length);
+        const dummy = new THREE.Object3D();
+        arr139_1301_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr139_1301_11.length;
+        im.name = 'Bourse Beer Lab glazing on the tempietto (bar panoramique entierement vitre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr140_1301_12 = [
+        // Round 1348: refend joint groove 1/10 on the west socle face at z=-36
+        [-53.06, 2.5, -36],
+        // Round 1349: refend joint groove 2/10 on the west socle face at z=-28
+        [-53.06, 2.5, -28],
+        // Round 1350: refend joint groove 3/10 on the west socle face at z=-20
+        [-53.06, 2.5, -20],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 4.7, 0.05), materials.dark, arr140_1301_12.length);
+        const dummy = new THREE.Object3D();
+        arr140_1301_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr140_1301_12.length;
+        im.name = 'Bourse socle refend grooves side faces (refends)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1351-1400: blue-stone socle dressings: refend grooves on the side faces, cellar grates, utility doors, water table, corner quoins
+    // A001/31241 (soubassement en pierre bleue, portes a linteau droit des locaux utilitaires, soupiraux); PR #137 rounds 43-45/205/230
+    {
+      const arr140_1351_0 = [
+        // Round 1351: refend joint groove 4/10 on the west socle face at z=-12
+        [-53.06, 2.5, -12],
+        // Round 1352: refend joint groove 5/10 on the west socle face at z=-4
+        [-53.06, 2.5, -4],
+        // Round 1353: refend joint groove 6/10 on the west socle face at z=4
+        [-53.06, 2.5, 4],
+        // Round 1354: refend joint groove 7/10 on the west socle face at z=12
+        [-53.06, 2.5, 12],
+        // Round 1355: refend joint groove 8/10 on the west socle face at z=20
+        [-53.06, 2.5, 20],
+        // Round 1356: refend joint groove 9/10 on the west socle face at z=28
+        [-53.06, 2.5, 28],
+        // Round 1357: refend joint groove 10/10 on the west socle face at z=36
+        [-53.06, 2.5, 36],
+        // Round 1358: refend joint groove 1/10 on the east socle face at z=-36
+        [53.06, 2.5, -36],
+        // Round 1359: refend joint groove 2/10 on the east socle face at z=-28
+        [53.06, 2.5, -28],
+        // Round 1360: refend joint groove 3/10 on the east socle face at z=-20
+        [53.06, 2.5, -20],
+        // Round 1361: refend joint groove 4/10 on the east socle face at z=-12
+        [53.06, 2.5, -12],
+        // Round 1362: refend joint groove 5/10 on the east socle face at z=-4
+        [53.06, 2.5, -4],
+        // Round 1363: refend joint groove 6/10 on the east socle face at z=4
+        [53.06, 2.5, 4],
+        // Round 1364: refend joint groove 7/10 on the east socle face at z=12
+        [53.06, 2.5, 12],
+        // Round 1365: refend joint groove 8/10 on the east socle face at z=20
+        [53.06, 2.5, 20],
+        // Round 1366: refend joint groove 9/10 on the east socle face at z=28
+        [53.06, 2.5, 28],
+        // Round 1367: refend joint groove 10/10 on the east socle face at z=36
+        [53.06, 2.5, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 4.7, 0.05), materials.dark, arr140_1351_0.length);
+        const dummy = new THREE.Object3D();
+        arr140_1351_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr140_1351_0.length;
+        im.name = 'Bourse socle refend grooves side faces (refends)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr141_1351_1 = [
+        // Round 1368: cellar grate 1/4 beside the stair on the west side at x=-20
+        [-20, 0.06, 41.6],
+        // Round 1369: cellar grate 2/4 beside the stair on the west side at x=-25
+        [-25, 0.06, 41.6],
+        // Round 1370: cellar grate 3/4 beside the stair on the west side at x=-30
+        [-30, 0.06, 41.6],
+        // Round 1371: cellar grate 4/4 beside the stair on the west side at x=-35
+        [-35, 0.06, 41.6],
+        // Round 1372: cellar grate 1/4 beside the stair on the east side at x=20
+        [20, 0.06, 41.6],
+        // Round 1373: cellar grate 2/4 beside the stair on the east side at x=25
+        [25, 0.06, 41.6],
+        // Round 1374: cellar grate 3/4 beside the stair on the east side at x=30
+        [30, 0.06, 41.6],
+        // Round 1375: cellar grate 4/4 beside the stair on the east side at x=35
+        [35, 0.06, 41.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.08, 0.6), materials.dark, arr141_1351_1.length);
+        const dummy = new THREE.Object3D();
+        arr141_1351_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr141_1351_1.length;
+        im.name = 'Bourse cellar areaway grates (soupiraux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr142_1351_2 = [
+        // Round 1376: utility door with straight lintel in the socle at x=-40
+        [-40, 1.6, 41.3],
+        // Round 1377: utility door with straight lintel in the socle at x=-32
+        [-32, 1.6, 41.3],
+        // Round 1378: utility door with straight lintel in the socle at x=-24
+        [-24, 1.6, 41.3],
+        // Round 1379: utility door with straight lintel in the socle at x=24
+        [24, 1.6, 41.3],
+        // Round 1380: utility door with straight lintel in the socle at x=32
+        [32, 1.6, 41.3],
+        // Round 1381: utility door with straight lintel in the socle at x=40
+        [40, 1.6, 41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 2.6, 0.3), materials.dark, arr142_1351_2.length);
+        const dummy = new THREE.Object3D();
+        arr142_1351_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr142_1351_2.length;
+        im.name = 'Bourse socle utility doors (portes a linteau droit)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr143_1351_3 = [
+        // Round 1382: water-table moulding segment 1/4 on the west socle face
+        [-53.2, 5.08, -24],
+        // Round 1383: water-table moulding segment 2/4 on the west socle face
+        [-53.2, 5.08, -8],
+        // Round 1384: water-table moulding segment 3/4 on the west socle face
+        [-53.2, 5.08, 8],
+        // Round 1385: water-table moulding segment 4/4 on the west socle face
+        [-53.2, 5.08, 24],
+        // Round 1386: water-table moulding segment 1/4 on the east socle face
+        [53.2, 5.08, -24],
+        // Round 1387: water-table moulding segment 2/4 on the east socle face
+        [53.2, 5.08, -8],
+        // Round 1388: water-table moulding segment 3/4 on the east socle face
+        [53.2, 5.08, 8],
+        // Round 1389: water-table moulding segment 4/4 on the east socle face
+        [53.2, 5.08, 24],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.15, 12), materials.blueStone, arr143_1351_3.length);
+        const dummy = new THREE.Object3D();
+        arr143_1351_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr143_1351_3.length;
+        im.name = 'Bourse socle water table moulding segments (bandeau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr144_1351_4 = [
+        // Round 1390: big blue-stone quoin at socle corner (-52.8, -40.8)
+        [-52.8, 2.5, -40.8],
+        // Round 1391: big blue-stone quoin at socle corner (-52.8, 40.8)
+        [-52.8, 2.5, 40.8],
+        // Round 1392: big blue-stone quoin at socle corner (52.8, -40.8)
+        [52.8, 2.5, -40.8],
+        // Round 1393: big blue-stone quoin at socle corner (52.8, 40.8)
+        [52.8, 2.5, 40.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 5, 1.2), materials.blueStone, arr144_1351_4.length);
+        const dummy = new THREE.Object3D();
+        arr144_1351_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr144_1351_4.length;
+        im.name = 'Bourse socle corner quoin blocks (blocs d angle)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr145_1351_5 = [
+        // Round 1394: bracket-mounted floodlight head 1/12 on the cella front at x=-49.5
+        [-49.5, 19.6, 30.6],
+        // Round 1395: bracket-mounted floodlight head 2/12 on the cella front at x=-40.5
+        [-40.5, 19.6, 30.6],
+        // Round 1396: bracket-mounted floodlight head 3/12 on the cella front at x=-31.5
+        [-31.5, 19.6, 30.6],
+        // Round 1397: bracket-mounted floodlight head 4/12 on the cella front at x=-22.5
+        [-22.5, 19.6, 30.6],
+        // Round 1398: bracket-mounted floodlight head 5/12 on the cella front at x=-13.5
+        [-13.5, 19.6, 30.6],
+        // Round 1399: bracket-mounted floodlight head 6/12 on the cella front at x=-4.5
+        [-4.5, 19.6, 30.6],
+        // Round 1400: bracket-mounted floodlight head 7/12 on the cella front at x=4.5
+        [4.5, 19.6, 30.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.3, 0.2), materials.dark, arr145_1351_5.length);
+        const dummy = new THREE.Object3D();
+        arr145_1351_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr145_1351_5.length;
+        im.name = 'Bourse cella bracket floodlights (projecteurs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1401-1450: floodlighting of the classified monument (AR 19 nov 1986): cella bracket floodlights, ground troughs on the square, pavilion uplights
+    // PR #137 rounds 46/221 (palais classe, eclarage nocturne); A001/31241 (eclairage du monument)
+    {
+      const arr145_1401_0 = [
+        // Round 1401: bracket-mounted floodlight head 8/12 on the cella front at x=13.5
+        [13.5, 19.6, 30.6],
+        // Round 1402: bracket-mounted floodlight head 9/12 on the cella front at x=22.5
+        [22.5, 19.6, 30.6],
+        // Round 1403: bracket-mounted floodlight head 10/12 on the cella front at x=31.5
+        [31.5, 19.6, 30.6],
+        // Round 1404: bracket-mounted floodlight head 11/12 on the cella front at x=40.5
+        [40.5, 19.6, 30.6],
+        // Round 1405: bracket-mounted floodlight head 12/12 on the cella front at x=49.5
+        [49.5, 19.6, 30.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.3, 0.2), materials.dark, arr145_1401_0.length);
+        const dummy = new THREE.Object3D();
+        arr145_1401_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr145_1401_0.length;
+        im.name = 'Bourse cella bracket floodlights (projecteurs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr146_1401_1 = [
+        // Round 1406: ground trough 1/4 aiming up at the facade, west side at x=-20
+        [-20, 0.08, 43.2],
+        // Round 1407: ground trough 2/4 aiming up at the facade, west side at x=-28
+        [-28, 0.08, 43.2],
+        // Round 1408: ground trough 3/4 aiming up at the facade, west side at x=-36
+        [-36, 0.08, 43.2],
+        // Round 1409: ground trough 4/4 aiming up at the facade, west side at x=-44
+        [-44, 0.08, 43.2],
+        // Round 1410: ground trough 1/4 aiming up at the facade, east side at x=20
+        [20, 0.08, 43.2],
+        // Round 1411: ground trough 2/4 aiming up at the facade, east side at x=28
+        [28, 0.08, 43.2],
+        // Round 1412: ground trough 3/4 aiming up at the facade, east side at x=36
+        [36, 0.08, 43.2],
+        // Round 1413: ground trough 4/4 aiming up at the facade, east side at x=44
+        [44, 0.08, 43.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.15, 0.4), materials.dark, arr146_1401_1.length);
+        const dummy = new THREE.Object3D();
+        arr146_1401_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr146_1401_1.length;
+        im.name = 'Bourse ground floodlight troughs on the square';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr147_1401_2 = [
+        // Round 1414: uplight 1/4 at the base of avant-corps pavilion x=-44
+        [-38, 0.1, 41.5],
+        // Round 1415: uplight 2/4 at the base of avant-corps pavilion x=-44
+        [-40.5, 0.1, 41.5],
+        // Round 1416: uplight 3/4 at the base of avant-corps pavilion x=-44
+        [-43, 0.1, 41.5],
+        // Round 1417: uplight 4/4 at the base of avant-corps pavilion x=-44
+        [-45.5, 0.1, 41.5],
+        // Round 1418: uplight 1/4 at the base of avant-corps pavilion x=44
+        [38, 0.1, 41.5],
+        // Round 1419: uplight 2/4 at the base of avant-corps pavilion x=44
+        [40.5, 0.1, 41.5],
+        // Round 1420: uplight 3/4 at the base of avant-corps pavilion x=44
+        [43, 0.1, 41.5],
+        // Round 1421: uplight 4/4 at the base of avant-corps pavilion x=44
+        [45.5, 0.1, 41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.2, 0.3), materials.dark, arr147_1401_2.length);
+        const dummy = new THREE.Object3D();
+        arr147_1401_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr147_1401_2.length;
+        im.name = 'Bourse pavilion base uplights';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr148_1401_3 = [
+        // Round 1422: lead downpipe at (-52.9, -40.9)
+        [-52.9, 11, -40.9],
+        // Round 1423: lead downpipe at (-30, -41.05)
+        [-30, 11, -41.05],
+        // Round 1424: lead downpipe at (-52.9, 40.9)
+        [-52.9, 11, 40.9],
+        // Round 1425: lead downpipe at (-30, 41.05)
+        [-30, 11, 41.05],
+        // Round 1426: lead downpipe at (52.9, -40.9)
+        [52.9, 11, -40.9],
+        // Round 1427: lead downpipe at (30, -41.05)
+        [30, 11, -41.05],
+        // Round 1428: lead downpipe at (52.9, 40.9)
+        [52.9, 11, 40.9],
+        // Round 1429: lead downpipe at (30, 41.05)
+        [30, 11, 41.05],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.06, 22, 6), materials.dark, arr148_1401_3.length);
+        const dummy = new THREE.Object3D();
+        arr148_1401_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr148_1401_3.length;
+        im.name = 'Bourse rainwater downpipes (descentes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr149_1401_4 = [
+        // Round 1430: hopper head at the top of the downpipe (-52.9, -40.9)
+        [-52.9, 22.6, -40.9],
+        // Round 1431: hopper head at the top of the downpipe (-52.9, 40.9)
+        [-52.9, 22.6, 40.9],
+        // Round 1432: hopper head at the top of the downpipe (52.9, -40.9)
+        [52.9, 22.6, -40.9],
+        // Round 1433: hopper head at the top of the downpipe (52.9, 40.9)
+        [52.9, 22.6, 40.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.07, 0.25, 8), materials.dark, arr149_1401_4.length);
+        const dummy = new THREE.Object3D();
+        arr149_1401_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr149_1401_4.length;
+        im.name = 'Bourse downpipe hopper heads (cueillettes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr150_1401_5 = [
+        // Round 1434: wall bracket 1/12 at (-52.9, y=6, 20)
+        [-52.9, 6, 20],
+        // Round 1435: wall bracket 2/12 at (-52.9, y=12, -20)
+        [-52.9, 12, -20],
+        // Round 1436: wall bracket 3/12 at (52.9, y=18, 20)
+        [52.9, 18, 20],
+        // Round 1437: wall bracket 4/12 at (52.9, y=6, -20)
+        [52.9, 6, -20],
+        // Round 1438: wall bracket 5/12 at (-30, y=12, 41.05)
+        [-30, 12, 41.05],
+        // Round 1439: wall bracket 6/12 at (30, y=18, 41.05)
+        [30, 18, 41.05],
+        // Round 1440: wall bracket 7/12 at (-52.9, y=6, 0)
+        [-52.9, 6, 0],
+        // Round 1441: wall bracket 8/12 at (52.9, y=12, 0)
+        [52.9, 12, 0],
+        // Round 1442: wall bracket 9/12 at (-30, y=18, -41.3)
+        [-30, 18, -41.3],
+        // Round 1443: wall bracket 10/12 at (30, y=6, -41.3)
+        [30, 6, -41.3],
+        // Round 1444: wall bracket 11/12 at (-53, y=12, 41)
+        [-53, 12, 41],
+        // Round 1445: wall bracket 12/12 at (53, y=18, -41)
+        [53, 18, -41],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 0.3), materials.dark, arr150_1401_5.length);
+        const dummy = new THREE.Object3D();
+        arr150_1401_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr150_1401_5.length;
+        im.name = 'Bourse downpipe wall brackets (colliers)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr151_1401_6 = [
+        // Round 1446: eave gutter along the front cornice west half
+        [-25, 23.65, 37.3],
+        // Round 1447: eave gutter along the front cornice east half
+        [25, 23.65, 37.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.2, 20), materials.dark, arr151_1401_6.length);
+        const dummy = new THREE.Object3D();
+        arr151_1401_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr151_1401_6.length;
+        im.name = 'Bourse eave gutter segments (gouttieres)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr152_1401_7 = [
+        // Round 1448: eave gutter along the west cornice at x=-53.1
+        [-53.1, 23.65, 0],
+        // Round 1449: eave gutter along the east cornice at x=53.1
+        [53.1, 23.65, 0],
+        // Round 1450: eave gutter along the rear cornice
+        [0, 23.65, -41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(20, 0.2, 0.25), materials.dark, arr152_1401_7.length);
+        const dummy = new THREE.Object3D();
+        arr152_1401_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr152_1401_7.length;
+        im.name = 'Bourse eave gutter segments side faces';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1451-1500: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns
+    // reflexcity.net (pierre trop tendre recouverte d une couche de peinture a l huile); A001/31241 (end blocks, corniche); PR #137 rounds 131/169/206/207
+    {
+      const arr153_1451_0 = [
+        // Round 1451: balustrade post 1/4 of the etage balcony at x=-31, z=30.6
+        [-32.2, 15.15, 30.6],
+        // Round 1452: balustrade post 2/4 of the etage balcony at x=-31, z=30.6
+        [-31.4, 15.15, 30.6],
+        // Round 1453: balustrade post 3/4 of the etage balcony at x=-31, z=30.6
+        [-30.6, 15.15, 30.6],
+        // Round 1454: balustrade post 4/4 of the etage balcony at x=-31, z=30.6
+        [-29.8, 15.15, 30.6],
+        // Round 1455: balustrade post 1/4 of the etage balcony at x=-24, z=30.6
+        [-25.2, 15.15, 30.6],
+        // Round 1456: balustrade post 2/4 of the etage balcony at x=-24, z=30.6
+        [-24.4, 15.15, 30.6],
+        // Round 1457: balustrade post 3/4 of the etage balcony at x=-24, z=30.6
+        [-23.6, 15.15, 30.6],
+        // Round 1458: balustrade post 4/4 of the etage balcony at x=-24, z=30.6
+        [-22.8, 15.15, 30.6],
+        // Round 1459: balustrade post 1/4 of the etage balcony at x=24, z=30.6
+        [22.8, 15.15, 30.6],
+        // Round 1460: balustrade post 2/4 of the etage balcony at x=24, z=30.6
+        [23.6, 15.15, 30.6],
+        // Round 1461: balustrade post 3/4 of the etage balcony at x=24, z=30.6
+        [24.4, 15.15, 30.6],
+        // Round 1462: balustrade post 4/4 of the etage balcony at x=24, z=30.6
+        [25.2, 15.15, 30.6],
+        // Round 1463: balustrade post 1/4 of the etage balcony at x=31, z=30.6
+        [29.8, 15.15, 30.6],
+        // Round 1464: balustrade post 2/4 of the etage balcony at x=31, z=30.6
+        [30.6, 15.15, 30.6],
+        // Round 1465: balustrade post 3/4 of the etage balcony at x=31, z=30.6
+        [31.4, 15.15, 30.6],
+        // Round 1466: balustrade post 4/4 of the etage balcony at x=31, z=30.6
+        [32.2, 15.15, 30.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.9, 6), materials.warmStone, arr153_1451_0.length);
+        const dummy = new THREE.Object3D();
+        arr153_1451_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr153_1451_0.length;
+        im.name = 'Bourse etage balcony balustrade posts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr154_1451_1 = [
+        // Round 1467: top rail of the etage balcony at x=-31
+        [-31, 15.95, 30.62],
+        // Round 1468: top rail of the etage balcony at x=-24
+        [-24, 15.95, 30.62],
+        // Round 1469: top rail of the etage balcony at x=24
+        [24, 15.95, 30.62],
+        // Round 1470: top rail of the etage balcony at x=31
+        [31, 15.95, 30.62],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.8, 0.1, 0.08), materials.warmStone, arr154_1451_1.length);
+        const dummy = new THREE.Object3D();
+        arr154_1451_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr154_1451_1.length;
+        im.name = 'Bourse etage balcony top rails';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr155_1451_2 = [
+        // Round 1471: horizontal coursing joint 1/24 on the painted cella stone at y=6.0
+        [0, 6, 30.16],
+        // Round 1472: horizontal coursing joint 2/24 on the painted cella stone at y=6.6
+        [0, 6.6, 30.16],
+        // Round 1473: horizontal coursing joint 3/24 on the painted cella stone at y=7.2
+        [0, 7.2, 30.16],
+        // Round 1474: horizontal coursing joint 4/24 on the painted cella stone at y=7.8
+        [0, 7.8, 30.16],
+        // Round 1475: horizontal coursing joint 5/24 on the painted cella stone at y=8.4
+        [0, 8.4, 30.16],
+        // Round 1476: horizontal coursing joint 6/24 on the painted cella stone at y=9.0
+        [0, 9, 30.16],
+        // Round 1477: horizontal coursing joint 7/24 on the painted cella stone at y=9.6
+        [0, 9.6, 30.16],
+        // Round 1478: horizontal coursing joint 8/24 on the painted cella stone at y=10.2
+        [0, 10.2, 30.16],
+        // Round 1479: horizontal coursing joint 9/24 on the painted cella stone at y=10.8
+        [0, 10.8, 30.16],
+        // Round 1480: horizontal coursing joint 10/24 on the painted cella stone at y=11.4
+        [0, 11.4, 30.16],
+        // Round 1481: horizontal coursing joint 11/24 on the painted cella stone at y=12.0
+        [0, 12, 30.16],
+        // Round 1482: horizontal coursing joint 12/24 on the painted cella stone at y=12.6
+        [0, 12.6, 30.16],
+        // Round 1483: horizontal coursing joint 13/24 on the painted cella stone at y=13.2
+        [0, 13.2, 30.16],
+        // Round 1484: horizontal coursing joint 14/24 on the painted cella stone at y=13.8
+        [0, 13.8, 30.16],
+        // Round 1485: horizontal coursing joint 15/24 on the painted cella stone at y=14.4
+        [0, 14.4, 30.16],
+        // Round 1486: horizontal coursing joint 16/24 on the painted cella stone at y=15.0
+        [0, 15, 30.16],
+        // Round 1487: horizontal coursing joint 17/24 on the painted cella stone at y=15.6
+        [0, 15.6, 30.16],
+        // Round 1488: horizontal coursing joint 18/24 on the painted cella stone at y=16.2
+        [0, 16.2, 30.16],
+        // Round 1489: horizontal coursing joint 19/24 on the painted cella stone at y=16.8
+        [0, 16.8, 30.16],
+        // Round 1490: horizontal coursing joint 20/24 on the painted cella stone at y=17.4
+        [0, 17.4, 30.16],
+        // Round 1491: horizontal coursing joint 21/24 on the painted cella stone at y=18.0
+        [0, 18, 30.16],
+        // Round 1492: horizontal coursing joint 22/24 on the painted cella stone at y=18.6
+        [0, 18.6, 30.16],
+        // Round 1493: horizontal coursing joint 23/24 on the painted cella stone at y=19.2
+        [0, 19.2, 30.16],
+        // Round 1494: horizontal coursing joint 24/24 on the painted cella stone at y=19.8
+        [0, 19.8, 30.16],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(100.4, 0.06, 0.06), materials.dark, arr155_1451_2.length);
+        const dummy = new THREE.Object3D();
+        arr155_1451_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr155_1451_2.length;
+        im.name = 'Bourse painted cella coursing joints (joints de la pierre peinte)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr156_1451_3 = [
+        // Round 1495: attic baluster 1/10 on the west wing parapet at x=-21
+        [-21, 23.9, 37.15],
+        // Round 1496: attic baluster 2/10 on the west wing parapet at x=-24
+        [-24, 23.9, 37.15],
+        // Round 1497: attic baluster 3/10 on the west wing parapet at x=-27
+        [-27, 23.9, 37.15],
+        // Round 1498: attic baluster 4/10 on the west wing parapet at x=-30
+        [-30, 23.9, 37.15],
+        // Round 1499: attic baluster 5/10 on the west wing parapet at x=-33
+        [-33, 23.9, 37.15],
+        // Round 1500: attic baluster 6/10 on the west wing parapet at x=-36
+        [-36, 23.9, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.5, 0.12), materials.warmStone, arr156_1451_3.length);
+        const dummy = new THREE.Object3D();
+        arr156_1451_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr156_1451_3.length;
+        im.name = 'Bourse wing attic parapet balusters (balustres d attique)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1501-1550: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns
+    // reflexcity.net (pierre trop tendre recouverte d une couche de peinture a l huile); A001/31241 (end blocks, corniche); PR #137 rounds 131/169/206/207
+    {
+      const arr156_1501_0 = [
+        // Round 1501: attic baluster 7/10 on the west wing parapet at x=-39
+        [-39, 23.9, 37.15],
+        // Round 1502: attic baluster 8/10 on the west wing parapet at x=-42
+        [-42, 23.9, 37.15],
+        // Round 1503: attic baluster 9/10 on the west wing parapet at x=-45
+        [-45, 23.9, 37.15],
+        // Round 1504: attic baluster 10/10 on the west wing parapet at x=-48
+        [-48, 23.9, 37.15],
+        // Round 1505: attic baluster 1/10 on the east wing parapet at x=21
+        [21, 23.9, 37.15],
+        // Round 1506: attic baluster 2/10 on the east wing parapet at x=24
+        [24, 23.9, 37.15],
+        // Round 1507: attic baluster 3/10 on the east wing parapet at x=27
+        [27, 23.9, 37.15],
+        // Round 1508: attic baluster 4/10 on the east wing parapet at x=30
+        [30, 23.9, 37.15],
+        // Round 1509: attic baluster 5/10 on the east wing parapet at x=33
+        [33, 23.9, 37.15],
+        // Round 1510: attic baluster 6/10 on the east wing parapet at x=36
+        [36, 23.9, 37.15],
+        // Round 1511: attic baluster 7/10 on the east wing parapet at x=39
+        [39, 23.9, 37.15],
+        // Round 1512: attic baluster 8/10 on the east wing parapet at x=42
+        [42, 23.9, 37.15],
+        // Round 1513: attic baluster 9/10 on the east wing parapet at x=45
+        [45, 23.9, 37.15],
+        // Round 1514: attic baluster 10/10 on the east wing parapet at x=48
+        [48, 23.9, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.5, 0.12), materials.warmStone, arr156_1501_0.length);
+        const dummy = new THREE.Object3D();
+        arr156_1501_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr156_1501_0.length;
+        im.name = 'Bourse wing attic parapet balusters (balustres d attique)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr157_1501_1 = [
+        // Round 1515: end block closing the entablature at the west facade corner
+        [-51, 21.75, 32.5],
+        // Round 1516: end block closing the entablature at the east facade corner
+        [51, 21.75, 32.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 3.5, 9.4), materials.paleStone, arr157_1501_1.length);
+        const dummy = new THREE.Object3D();
+        arr157_1501_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr157_1501_1.length;
+        im.name = 'Bourse entablature end blocks (blocs d extremite)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr158_1501_2 = [
+        // Round 1517: cornice return at the west end of the front entablature
+        [-51, 21.75, 37],
+        // Round 1518: cornice return at the east end of the front entablature
+        [51, 21.75, 37],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(9.4, 3.5, 3), materials.paleStone, arr158_1501_2.length);
+        const dummy = new THREE.Object3D();
+        arr158_1501_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr158_1501_2.length;
+        im.name = 'Bourse cornice return blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr159_1501_3 = [
+        // Round 1519: archivolt voussoir 1/16 at angle 180 deg around the clock
+        [0, 11.55, 30.42],
+        // Round 1520: archivolt voussoir 2/16 at angle 168 deg around the clock
+        [0.904, 11.645, 30.42],
+        // Round 1521: archivolt voussoir 3/16 at angle 156 deg around the clock
+        [1.769, 11.926, 30.42],
+        // Round 1522: archivolt voussoir 4/16 at angle 144 deg around the clock
+        [2.557, 12.381, 30.42],
+        // Round 1523: archivolt voussoir 5/16 at angle 132 deg around the clock
+        [3.233, 12.989, 30.42],
+        // Round 1524: archivolt voussoir 6/16 at angle 120 deg around the clock
+        [3.767, 13.725, 30.42],
+        // Round 1525: archivolt voussoir 7/16 at angle 108 deg around the clock
+        [4.137, 14.556, 30.42],
+        // Round 1526: archivolt voussoir 8/16 at angle 96 deg around the clock
+        [4.326, 15.445, 30.42],
+        // Round 1527: archivolt voussoir 9/16 at angle 84 deg around the clock
+        [4.326, 16.355, 30.42],
+        // Round 1528: archivolt voussoir 10/16 at angle 72 deg around the clock
+        [4.137, 17.244, 30.42],
+        // Round 1529: archivolt voussoir 11/16 at angle 60 deg around the clock
+        [3.767, 18.075, 30.42],
+        // Round 1530: archivolt voussoir 12/16 at angle 48 deg around the clock
+        [3.233, 18.811, 30.42],
+        // Round 1531: archivolt voussoir 13/16 at angle 36 deg around the clock
+        [2.557, 19.419, 30.42],
+        // Round 1532: archivolt voussoir 14/16 at angle 24 deg around the clock
+        [1.769, 19.874, 30.42],
+        // Round 1533: archivolt voussoir 15/16 at angle 12 deg around the clock
+        [0.904, 20.155, 30.42],
+        // Round 1534: archivolt voussoir 16/16 at angle 0 deg around the clock
+        [0, 20.25, 30.42],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.4, 0.2), materials.warmStone, arr159_1501_3.length);
+        const dummy = new THREE.Object3D();
+        arr159_1501_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr159_1501_3.length;
+        im.name = 'Bourse central archivolt voussoirs (claveaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr160_1501_4 = [
+        // Round 1535: threshold of the central door
+        [0, 5.05, 30.4],
+        // Round 1536: threshold of the west lateral door
+        [-10, 5.05, 30.4],
+        // Round 1537: threshold of the east lateral door
+        [10, 5.05, 30.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.3, 0.5), materials.blueStone, arr160_1501_4.length);
+        const dummy = new THREE.Object3D();
+        arr160_1501_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr160_1501_4.length;
+        im.name = 'Bourse door thresholds (seuils)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr161_1501_5 = [
+        // Round 1538: pilaster capital on the dome pier (-11, -11)
+        [-9.6, 29.6, -11],
+        // Round 1539: pilaster capital on the dome pier (-11, -11)
+        [-12.4, 29.6, -11],
+        // Round 1540: pilaster capital on the dome pier (-11, -11)
+        [-11, 29.6, -9.6],
+        // Round 1541: pilaster capital on the dome pier (-11, -11)
+        [-11, 29.6, -12.4],
+        // Round 1542: pilaster capital on the dome pier (-11, 11)
+        [-9.6, 29.6, 11],
+        // Round 1543: pilaster capital on the dome pier (-11, 11)
+        [-12.4, 29.6, 11],
+        // Round 1544: pilaster capital on the dome pier (-11, 11)
+        [-11, 29.6, 9.6],
+        // Round 1545: pilaster capital on the dome pier (-11, 11)
+        [-11, 29.6, 12.4],
+        // Round 1546: pilaster capital on the dome pier (11, -11)
+        [9.6, 29.6, -11],
+        // Round 1547: pilaster capital on the dome pier (11, -11)
+        [12.4, 29.6, -11],
+        // Round 1548: pilaster capital on the dome pier (11, -11)
+        [11, 29.6, -9.6],
+        // Round 1549: pilaster capital on the dome pier (11, -11)
+        [11, 29.6, -12.4],
+        // Round 1550: pilaster capital on the dome pier (11, 11)
+        [9.6, 29.6, 11],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.65, 0.5, 10), materials.paleStone, arr161_1501_5.length);
+        const dummy = new THREE.Object3D();
+        arr161_1501_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr161_1501_5.length;
+        im.name = 'Bourse dome pier bundled pilaster capitals';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1551-1600: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns
+    // reflexcity.net (pierre trop tendre recouverte d une couche de peinture a l huile); A001/31241 (end blocks, corniche); PR #137 rounds 131/169/206/207
+    {
+      const arr161_1551_0 = [
+        // Round 1551: pilaster capital on the dome pier (11, 11)
+        [12.4, 29.6, 11],
+        // Round 1552: pilaster capital on the dome pier (11, 11)
+        [11, 29.6, 9.6],
+        // Round 1553: pilaster capital on the dome pier (11, 11)
+        [11, 29.6, 12.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.65, 0.5, 10), materials.paleStone, arr161_1551_0.length);
+        const dummy = new THREE.Object3D();
+        arr161_1551_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr161_1551_0.length;
+        im.name = 'Bourse dome pier bundled pilaster capitals';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
@@ -21312,6 +26078,1629 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 299: stone coping ring around the Fontaine Orts basin (bordure du bassin).
     mesh(g, new THREE.TorusGeometry(2.45, 0.16, 6, 24), materials.blueStone, -52, 0.78, 78, 'Fontaine Orts basin rim coping (bordure du bassin)');
+    // Fidelity batch 1551-1600: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns
+    // reflexcity.net (pierre trop tendre recouverte d une couche de peinture a l huile); A001/31241 (end blocks, corniche); PR #137 rounds 131/169/206/207
+    {
+      const arr162_1551_0 = [
+        // Round 1554: sett course band 1/60 across the square at z=44.0 m
+        [0, 0.03, 44],
+        // Round 1555: sett course band 2/60 across the square at z=45.5 m
+        [0, 0.03, 45.5],
+        // Round 1556: sett course band 3/60 across the square at z=47.0 m
+        [0, 0.03, 47],
+        // Round 1557: sett course band 4/60 across the square at z=48.5 m
+        [0, 0.03, 48.5],
+        // Round 1558: sett course band 5/60 across the square at z=50.0 m
+        [0, 0.03, 50],
+        // Round 1559: sett course band 6/60 across the square at z=51.5 m
+        [0, 0.03, 51.5],
+        // Round 1560: sett course band 7/60 across the square at z=53.0 m
+        [0, 0.03, 53],
+        // Round 1561: sett course band 8/60 across the square at z=54.5 m
+        [0, 0.03, 54.5],
+        // Round 1562: sett course band 9/60 across the square at z=56.0 m
+        [0, 0.03, 56],
+        // Round 1563: sett course band 10/60 across the square at z=57.5 m
+        [0, 0.03, 57.5],
+        // Round 1564: sett course band 11/60 across the square at z=59.0 m
+        [0, 0.03, 59],
+        // Round 1565: sett course band 12/60 across the square at z=60.5 m
+        [0, 0.03, 60.5],
+        // Round 1566: sett course band 13/60 across the square at z=62.0 m
+        [0, 0.03, 62],
+        // Round 1567: sett course band 14/60 across the square at z=63.5 m
+        [0, 0.03, 63.5],
+        // Round 1568: sett course band 15/60 across the square at z=65.0 m
+        [0, 0.03, 65],
+        // Round 1569: sett course band 16/60 across the square at z=66.5 m
+        [0, 0.03, 66.5],
+        // Round 1570: sett course band 17/60 across the square at z=68.0 m
+        [0, 0.03, 68],
+        // Round 1571: sett course band 18/60 across the square at z=69.5 m
+        [0, 0.03, 69.5],
+        // Round 1572: sett course band 19/60 across the square at z=71.0 m
+        [0, 0.03, 71],
+        // Round 1573: sett course band 20/60 across the square at z=72.5 m
+        [0, 0.03, 72.5],
+        // Round 1574: sett course band 21/60 across the square at z=74.0 m
+        [0, 0.03, 74],
+        // Round 1575: sett course band 22/60 across the square at z=75.5 m
+        [0, 0.03, 75.5],
+        // Round 1576: sett course band 23/60 across the square at z=77.0 m
+        [0, 0.03, 77],
+        // Round 1577: sett course band 24/60 across the square at z=78.5 m
+        [0, 0.03, 78.5],
+        // Round 1578: sett course band 25/60 across the square at z=80.0 m
+        [0, 0.03, 80],
+        // Round 1579: sett course band 26/60 across the square at z=81.5 m
+        [0, 0.03, 81.5],
+        // Round 1580: sett course band 27/60 across the square at z=83.0 m
+        [0, 0.03, 83],
+        // Round 1581: sett course band 28/60 across the square at z=84.5 m
+        [0, 0.03, 84.5],
+        // Round 1582: sett course band 29/60 across the square at z=86.0 m
+        [0, 0.03, 86],
+        // Round 1583: sett course band 30/60 across the square at z=87.5 m
+        [0, 0.03, 87.5],
+        // Round 1584: sett course band 31/60 across the square at z=89.0 m
+        [0, 0.03, 89],
+        // Round 1585: sett course band 32/60 across the square at z=90.5 m
+        [0, 0.03, 90.5],
+        // Round 1586: sett course band 33/60 across the square at z=92.0 m
+        [0, 0.03, 92],
+        // Round 1587: sett course band 34/60 across the square at z=93.5 m
+        [0, 0.03, 93.5],
+        // Round 1588: sett course band 35/60 across the square at z=95.0 m
+        [0, 0.03, 95],
+        // Round 1589: sett course band 36/60 across the square at z=96.5 m
+        [0, 0.03, 96.5],
+        // Round 1590: sett course band 37/60 across the square at z=98.0 m
+        [0, 0.03, 98],
+        // Round 1591: sett course band 38/60 across the square at z=99.5 m
+        [0, 0.03, 99.5],
+        // Round 1592: sett course band 39/60 across the square at z=101.0 m
+        [0, 0.03, 101],
+        // Round 1593: sett course band 40/60 across the square at z=102.5 m
+        [0, 0.03, 102.5],
+        // Round 1594: sett course band 41/60 across the square at z=104.0 m
+        [0, 0.03, 104],
+        // Round 1595: sett course band 42/60 across the square at z=105.5 m
+        [0, 0.03, 105.5],
+        // Round 1596: sett course band 43/60 across the square at z=107.0 m
+        [0, 0.03, 107],
+        // Round 1597: sett course band 44/60 across the square at z=108.5 m
+        [0, 0.03, 108.5],
+        // Round 1598: sett course band 45/60 across the square at z=110.0 m
+        [0, 0.03, 110],
+        // Round 1599: sett course band 46/60 across the square at z=111.5 m
+        [0, 0.03, 111.5],
+        // Round 1600: sett course band 47/60 across the square at z=113.0 m
+        [0, 0.03, 113],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(130, 0.05, 1.4), materials.pavingB, arr162_1551_0.length);
+        const dummy = new THREE.Object3D();
+        arr162_1551_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr162_1551_0.length;
+        im.name = 'Place de la Bourse granite sett courses (pavage 2015)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1601-1650: Place de la Bourse granite sett courses across the 130 m square (repaved 2015, car-free since 29 June 2015)
+    // en.wikipedia Place de la Bourse (created after the covering of the Senne 1867-1871; pedestrianised 2015); centreville.bruxelles.be (revêtement pierre bleue/pavés 2015-2019)
+    {
+      const arr162_1601_0 = [
+        // Round 1601: sett course band 48/60 across the square at z=114.5 m
+        [0, 0.03, 114.5],
+        // Round 1602: sett course band 49/60 across the square at z=116.0 m
+        [0, 0.03, 116],
+        // Round 1603: sett course band 50/60 across the square at z=117.5 m
+        [0, 0.03, 117.5],
+        // Round 1604: sett course band 51/60 across the square at z=119.0 m
+        [0, 0.03, 119],
+        // Round 1605: sett course band 52/60 across the square at z=120.5 m
+        [0, 0.03, 120.5],
+        // Round 1606: sett course band 53/60 across the square at z=122.0 m
+        [0, 0.03, 122],
+        // Round 1607: sett course band 54/60 across the square at z=123.5 m
+        [0, 0.03, 123.5],
+        // Round 1608: sett course band 55/60 across the square at z=125.0 m
+        [0, 0.03, 125],
+        // Round 1609: sett course band 56/60 across the square at z=126.5 m
+        [0, 0.03, 126.5],
+        // Round 1610: sett course band 57/60 across the square at z=128.0 m
+        [0, 0.03, 128],
+        // Round 1611: sett course band 58/60 across the square at z=129.5 m
+        [0, 0.03, 129.5],
+        // Round 1612: sett course band 59/60 across the square at z=131.0 m
+        [0, 0.03, 131],
+        // Round 1613: sett course band 60/60 across the square at z=132.5 m
+        [0, 0.03, 132.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(130, 0.05, 1.4), materials.pavingB, arr162_1601_0.length);
+        const dummy = new THREE.Object3D();
+        arr162_1601_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr162_1601_0.length;
+        im.name = 'Place de la Bourse granite sett courses (pavage 2015)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr163_1601_1 = [
+        // Round 1614: blue-stone paving strip 1/20 of the boulevard at z=113.5 m
+        [0, 0, 113.5],
+        // Round 1615: blue-stone paving strip 2/20 of the boulevard at z=114.4 m
+        [0, 0, 114.4],
+        // Round 1616: blue-stone paving strip 3/20 of the boulevard at z=115.3 m
+        [0, 0, 115.3],
+        // Round 1617: blue-stone paving strip 4/20 of the boulevard at z=116.2 m
+        [0, 0, 116.2],
+        // Round 1618: blue-stone paving strip 5/20 of the boulevard at z=117.1 m
+        [0, 0, 117.1],
+        // Round 1619: blue-stone paving strip 6/20 of the boulevard at z=118.0 m
+        [0, 0, 118],
+        // Round 1620: blue-stone paving strip 7/20 of the boulevard at z=118.9 m
+        [0, 0, 118.9],
+        // Round 1621: blue-stone paving strip 8/20 of the boulevard at z=119.8 m
+        [0, 0, 119.8],
+        // Round 1622: blue-stone paving strip 9/20 of the boulevard at z=120.7 m
+        [0, 0, 120.7],
+        // Round 1623: blue-stone paving strip 10/20 of the boulevard at z=121.6 m
+        [0, 0, 121.6],
+        // Round 1624: blue-stone paving strip 11/20 of the boulevard at z=122.5 m
+        [0, 0, 122.5],
+        // Round 1625: blue-stone paving strip 12/20 of the boulevard at z=123.4 m
+        [0, 0, 123.4],
+        // Round 1626: blue-stone paving strip 13/20 of the boulevard at z=124.3 m
+        [0, 0, 124.3],
+        // Round 1627: blue-stone paving strip 14/20 of the boulevard at z=125.2 m
+        [0, 0, 125.2],
+        // Round 1628: blue-stone paving strip 15/20 of the boulevard at z=126.1 m
+        [0, 0, 126.1],
+        // Round 1629: blue-stone paving strip 16/20 of the boulevard at z=127.0 m
+        [0, 0, 127],
+        // Round 1630: blue-stone paving strip 17/20 of the boulevard at z=127.9 m
+        [0, 0, 127.9],
+        // Round 1631: blue-stone paving strip 18/20 of the boulevard at z=128.8 m
+        [0, 0, 128.8],
+        // Round 1632: blue-stone paving strip 19/20 of the boulevard at z=129.7 m
+        [0, 0, 129.7],
+        // Round 1633: blue-stone paving strip 20/20 of the boulevard at z=130.6 m
+        [0, 0, 130.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(170, 0.06, 1.6), materials.blueStone, arr163_1601_1.length);
+        const dummy = new THREE.Object3D();
+        arr163_1601_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr163_1601_1.length;
+        im.name = 'Boulevard Anspach blue-stone paving strips (pierre bleue 2015-2019)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr164_1601_2 = [
+        // Round 1634: kerb ramp at (-30, 43)
+        [-30, 0.05, 43],
+        // Round 1635: kerb ramp at (30, 43)
+        [30, 0.05, 43],
+        // Round 1636: kerb ramp at (-30, 133)
+        [-30, 0.05, 133],
+        // Round 1637: kerb ramp at (30, 133)
+        [30, 0.05, 133],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.1, 1.1), materials.pavingEdge, arr164_1601_2.length);
+        const dummy = new THREE.Object3D();
+        arr164_1601_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr164_1601_2.length;
+        im.name = 'Kerb ramps at the square crossings (abaisses de trottoir)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr165_1601_3 = [
+        // Round 1638: tactile bump 1/3 at crossing (-8, 108)
+        [-8.4, 0.06, 106.2],
+        // Round 1639: tactile bump 1/3 at crossing (8, 108)
+        [7.6, 0.06, 109.8],
+        // Round 1640: tactile bump 1/3 at crossing (-8, 134)
+        [-8.4, 0.06, 132.2],
+        // Round 1641: tactile bump 1/3 at crossing (8, 134)
+        [7.6, 0.06, 135.8],
+        // Round 1642: tactile bump 2/3 at crossing (-8, 108)
+        [-8, 0.06, 106.2],
+        // Round 1643: tactile bump 2/3 at crossing (8, 108)
+        [8, 0.06, 109.8],
+        // Round 1644: tactile bump 2/3 at crossing (-8, 134)
+        [-8, 0.06, 132.2],
+        // Round 1645: tactile bump 2/3 at crossing (8, 134)
+        [8, 0.06, 135.8],
+        // Round 1646: tactile bump 3/3 at crossing (-8, 108)
+        [-7.6, 0.06, 106.2],
+        // Round 1647: tactile bump 3/3 at crossing (8, 108)
+        [8.4, 0.06, 109.8],
+        // Round 1648: tactile bump 3/3 at crossing (-8, 134)
+        [-7.6, 0.06, 132.2],
+        // Round 1649: tactile bump 3/3 at crossing (8, 134)
+        [8.4, 0.06, 135.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.03, 0.3), materials.dark, arr165_1601_3.length);
+        const dummy = new THREE.Object3D();
+        arr165_1601_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr165_1601_3.length;
+        im.name = 'Tactile paving bumps at the crossings (bandes podotactiles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr166_1601_4 = [
+        // Round 1650: bollard 1/20 on the stair-foot kerb (z=43.2) at x=-63.0
+        [-63, 0.45, 43.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 0.9, 8), materials.dark, arr166_1601_4.length);
+        const dummy = new THREE.Object3D();
+        arr166_1601_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr166_1601_4.length;
+        im.name = 'Place de la Bourse bollards (bornes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1651-1700: bollard ring (bornes) around the Place de la Bourse kerb
+    // Brussels pietonnier standard (bornes sur le pourtour de la place); centreville.bruxelles.be
+    {
+      const arr166_1651_0 = [
+        // Round 1651: bollard 2/20 on the stair-foot kerb (z=43.2) at x=-56.4
+        [-56.4, 0.45, 43.2],
+        // Round 1652: bollard 3/20 on the stair-foot kerb (z=43.2) at x=-49.8
+        [-49.8, 0.45, 43.2],
+        // Round 1653: bollard 4/20 on the stair-foot kerb (z=43.2) at x=-43.2
+        [-43.2, 0.45, 43.2],
+        // Round 1654: bollard 5/20 on the stair-foot kerb (z=43.2) at x=-36.6
+        [-36.6, 0.45, 43.2],
+        // Round 1655: bollard 6/20 on the stair-foot kerb (z=43.2) at x=-30.0
+        [-30, 0.45, 43.2],
+        // Round 1656: bollard 7/20 on the stair-foot kerb (z=43.2) at x=-23.4
+        [-23.4, 0.45, 43.2],
+        // Round 1657: bollard 8/20 on the stair-foot kerb (z=43.2) at x=-16.8
+        [-16.8, 0.45, 43.2],
+        // Round 1658: bollard 9/20 on the stair-foot kerb (z=43.2) at x=-10.2
+        [-10.2, 0.45, 43.2],
+        // Round 1659: bollard 10/20 on the stair-foot kerb (z=43.2) at x=-3.6
+        [-3.6, 0.45, 43.2],
+        // Round 1660: bollard 11/20 on the stair-foot kerb (z=43.2) at x=3.0
+        [3, 0.45, 43.2],
+        // Round 1661: bollard 12/20 on the stair-foot kerb (z=43.2) at x=9.6
+        [9.6, 0.45, 43.2],
+        // Round 1662: bollard 13/20 on the stair-foot kerb (z=43.2) at x=16.2
+        [16.2, 0.45, 43.2],
+        // Round 1663: bollard 14/20 on the stair-foot kerb (z=43.2) at x=22.8
+        [22.8, 0.45, 43.2],
+        // Round 1664: bollard 15/20 on the stair-foot kerb (z=43.2) at x=29.4
+        [29.4, 0.45, 43.2],
+        // Round 1665: bollard 16/20 on the stair-foot kerb (z=43.2) at x=36.0
+        [36, 0.45, 43.2],
+        // Round 1666: bollard 17/20 on the stair-foot kerb (z=43.2) at x=42.6
+        [42.6, 0.45, 43.2],
+        // Round 1667: bollard 18/20 on the stair-foot kerb (z=43.2) at x=49.2
+        [49.2, 0.45, 43.2],
+        // Round 1668: bollard 19/20 on the stair-foot kerb (z=43.2) at x=55.8
+        [55.8, 0.45, 43.2],
+        // Round 1669: bollard 20/20 on the stair-foot kerb (z=43.2) at x=62.4
+        [62.4, 0.45, 43.2],
+        // Round 1670: bollard 1/20 on the boulevard kerb (z=132.8) at x=-63.0
+        [-63, 0.45, 132.8],
+        // Round 1671: bollard 2/20 on the boulevard kerb (z=132.8) at x=-56.4
+        [-56.4, 0.45, 132.8],
+        // Round 1672: bollard 3/20 on the boulevard kerb (z=132.8) at x=-49.8
+        [-49.8, 0.45, 132.8],
+        // Round 1673: bollard 4/20 on the boulevard kerb (z=132.8) at x=-43.2
+        [-43.2, 0.45, 132.8],
+        // Round 1674: bollard 5/20 on the boulevard kerb (z=132.8) at x=-36.6
+        [-36.6, 0.45, 132.8],
+        // Round 1675: bollard 6/20 on the boulevard kerb (z=132.8) at x=-30.0
+        [-30, 0.45, 132.8],
+        // Round 1676: bollard 7/20 on the boulevard kerb (z=132.8) at x=-23.4
+        [-23.4, 0.45, 132.8],
+        // Round 1677: bollard 8/20 on the boulevard kerb (z=132.8) at x=-16.8
+        [-16.8, 0.45, 132.8],
+        // Round 1678: bollard 9/20 on the boulevard kerb (z=132.8) at x=-10.2
+        [-10.2, 0.45, 132.8],
+        // Round 1679: bollard 10/20 on the boulevard kerb (z=132.8) at x=-3.6
+        [-3.6, 0.45, 132.8],
+        // Round 1680: bollard 11/20 on the boulevard kerb (z=132.8) at x=3.0
+        [3, 0.45, 132.8],
+        // Round 1681: bollard 12/20 on the boulevard kerb (z=132.8) at x=9.6
+        [9.6, 0.45, 132.8],
+        // Round 1682: bollard 13/20 on the boulevard kerb (z=132.8) at x=16.2
+        [16.2, 0.45, 132.8],
+        // Round 1683: bollard 14/20 on the boulevard kerb (z=132.8) at x=22.8
+        [22.8, 0.45, 132.8],
+        // Round 1684: bollard 15/20 on the boulevard kerb (z=132.8) at x=29.4
+        [29.4, 0.45, 132.8],
+        // Round 1685: bollard 16/20 on the boulevard kerb (z=132.8) at x=36.0
+        [36, 0.45, 132.8],
+        // Round 1686: bollard 17/20 on the boulevard kerb (z=132.8) at x=42.6
+        [42.6, 0.45, 132.8],
+        // Round 1687: bollard 18/20 on the boulevard kerb (z=132.8) at x=49.2
+        [49.2, 0.45, 132.8],
+        // Round 1688: bollard 19/20 on the boulevard kerb (z=132.8) at x=55.8
+        [55.8, 0.45, 132.8],
+        // Round 1689: bollard 20/20 on the boulevard kerb (z=132.8) at x=62.4
+        [62.4, 0.45, 132.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 0.9, 8), materials.dark, arr166_1651_0.length);
+        const dummy = new THREE.Object3D();
+        arr166_1651_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr166_1651_0.length;
+        im.name = 'Place de la Bourse bollards (bornes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr167_1651_1 = [
+        // Round 1690: jet 1/12 of the water mirror at (-44.0, 68.5)
+        [-44, 0.72, 68.5],
+        // Round 1691: jet 2/12 of the water mirror at (-44.0, 70)
+        [-44, 0.72, 70],
+        // Round 1692: jet 3/12 of the water mirror at (-44.0, 71.5)
+        [-44, 0.72, 71.5],
+        // Round 1693: jet 4/12 of the water mirror at (-42.8, 68.5)
+        [-42.8, 0.72, 68.5],
+        // Round 1694: jet 5/12 of the water mirror at (-42.8, 70)
+        [-42.8, 0.72, 70],
+        // Round 1695: jet 6/12 of the water mirror at (-42.8, 71.5)
+        [-42.8, 0.72, 71.5],
+        // Round 1696: jet 7/12 of the water mirror at (-41.6, 68.5)
+        [-41.6, 0.72, 68.5],
+        // Round 1697: jet 8/12 of the water mirror at (-41.6, 70)
+        [-41.6, 0.72, 70],
+        // Round 1698: jet 9/12 of the water mirror at (-41.6, 71.5)
+        [-41.6, 0.72, 71.5],
+        // Round 1699: jet 10/12 of the water mirror at (-40.4, 68.5)
+        [-40.4, 0.72, 68.5],
+        // Round 1700: jet 11/12 of the water mirror at (-40.4, 70)
+        [-40.4, 0.72, 70],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.08, 0.7, 6), materials.glass, arr167_1651_1.length);
+        const dummy = new THREE.Object3D();
+        arr167_1651_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr167_1651_1.length;
+        im.name = 'Water mirror jets on the rue Orts axis (jets du miroir d eau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1701-1750: water mirror on the rue Auguste Orts axis (miroir d eau, pietonnier): jets grid and stone frame coping
+    // centreville.bruxelles.be (miroir d eau au sol valorisant la perspective de la rue Orts, fontaine pour enfants); L Echo (miroir d eau rue Orts)
+    {
+      const arr167_1701_0 = [
+        // Round 1701: jet 12/12 of the water mirror at (-40.4, 71.5)
+        [-40.4, 0.72, 71.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.08, 0.7, 6), materials.glass, arr167_1701_0.length);
+        const dummy = new THREE.Object3D();
+        arr167_1701_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr167_1701_0.length;
+        im.name = 'Water mirror jets on the rue Orts axis (jets du miroir d eau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr168_1701_1 = [
+        // Round 1702: stone frame coping segment at (-38, 67.6)
+        [-38, 0.12, 67.6, 0, 0, 0],
+        // Round 1703: stone frame coping segment at (-38, 72.4)
+        [-38, 0.12, 72.4, 0, 0, 0],
+        // Round 1704: stone frame coping segment at (-45.2, 70)
+        [-45.2, 0.12, 70, 0, 1.571, 0],
+        // Round 1705: stone frame coping segment at (-30.8, 70)
+        [-30.8, 0.12, 70, 0, 1.571, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(14.8, 0.12, 0.5), materials.pavingEdge, arr168_1701_1.length);
+        const dummy = new THREE.Object3D();
+        arr168_1701_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr168_1701_1.length;
+        im.name = 'Water mirror frame coping segments (bordure)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr169_1701_2 = [
+        // Round 1706: blue enamel M disc over premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 2.4, 127.9, 1.571, 0, 0],
+        // Round 1707: blue enamel M disc over premetro access no.2 (facing Ancienne Belgique)
+        [-14, 2.4, 123.9, 1.571, 0, 0],
+        // Round 1708: blue enamel M disc over premetro access no.5 (facing Ancienne Belgique)
+        [14, 2.4, 123.9, 1.571, 0, 0],
+        // Round 1709: blue enamel M disc over premetro access no.3 (Plattesteen, escalator)
+        [-8, 2.4, 138.9, 1.571, 0, 0],
+        // Round 1710: blue enamel M disc over premetro access no.4 (Plattesteen, escalator)
+        [8, 2.4, 138.9, 1.571, 0, 0],
+        // Round 1711: blue enamel M disc over premetro access no.6 (south of the square, elevator)
+        [18, 2.4, 101.9, 1.571, 0, 0],
+        // Round 1712: blue enamel M disc over premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 2.4, 104.9, 1.571, 0, 0],
+        // Round 1713: blue enamel M disc over premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 2.4, 104.9, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.5, 0.08, 16), materials.enamelBlue, arr169_1701_2.length);
+        const dummy = new THREE.Object3D();
+        arr169_1701_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr169_1701_2.length;
+        im.name = 'Premetro access metro M discs (disque M email bleu)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr170_1701_3 = [
+        // Round 1714: glass canopy panel of premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 1.9, 127.75],
+        // Round 1715: glass canopy panel of premetro access no.2 (facing Ancienne Belgique)
+        [-14, 1.9, 123.75],
+        // Round 1716: glass canopy panel of premetro access no.5 (facing Ancienne Belgique)
+        [14, 1.9, 123.75],
+        // Round 1717: glass canopy panel of premetro access no.3 (Plattesteen, escalator)
+        [-8, 1.9, 138.75],
+        // Round 1718: glass canopy panel of premetro access no.4 (Plattesteen, escalator)
+        [8, 1.9, 138.75],
+        // Round 1719: glass canopy panel of premetro access no.6 (south of the square, elevator)
+        [18, 1.9, 101.75],
+        // Round 1720: glass canopy panel of premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 1.9, 104.75],
+        // Round 1721: glass canopy panel of premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 1.9, 104.75],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 2.4, 0.1), materials.glass, arr170_1701_3.length);
+        const dummy = new THREE.Object3D();
+        arr170_1701_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr170_1701_3.length;
+        im.name = 'Premetro access glass canopy panels';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr171_1701_4 = [
+        // Round 1722: escalator/elevator front of premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 0.45, 127.75],
+        // Round 1723: escalator/elevator front of premetro access no.2 (facing Ancienne Belgique)
+        [-14, 0.45, 123.75],
+        // Round 1724: escalator/elevator front of premetro access no.5 (facing Ancienne Belgique)
+        [14, 0.45, 123.75],
+        // Round 1725: escalator/elevator front of premetro access no.3 (Plattesteen, escalator)
+        [-8, 0.45, 138.75],
+        // Round 1726: escalator/elevator front of premetro access no.4 (Plattesteen, escalator)
+        [8, 0.45, 138.75],
+        // Round 1727: escalator/elevator front of premetro access no.6 (south of the square, elevator)
+        [18, 0.45, 101.75],
+        // Round 1728: escalator/elevator front of premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 0.45, 104.75],
+        // Round 1729: escalator/elevator front of premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 0.45, 104.75],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.4, 0.9, 0.3), materials.dark, arr171_1701_4.length);
+        const dummy = new THREE.Object3D();
+        arr171_1701_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr171_1701_4.length;
+        im.name = 'Premetro access escalator/elevator fronts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr172_1701_5 = [
+        // Round 1730: roof slab edge of premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 3.12, 126],
+        // Round 1731: roof slab edge of premetro access no.2 (facing Ancienne Belgique)
+        [-14, 3.12, 122],
+        // Round 1732: roof slab edge of premetro access no.5 (facing Ancienne Belgique)
+        [14, 3.12, 122],
+        // Round 1733: roof slab edge of premetro access no.3 (Plattesteen, escalator)
+        [-8, 3.12, 137],
+        // Round 1734: roof slab edge of premetro access no.4 (Plattesteen, escalator)
+        [8, 3.12, 137],
+        // Round 1735: roof slab edge of premetro access no.6 (south of the square, elevator)
+        [18, 3.12, 100],
+        // Round 1736: roof slab edge of premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 3.12, 103],
+        // Round 1737: roof slab edge of premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 3.12, 103],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.8, 0.1, 3.8), materials.dark, arr172_1701_5.length);
+        const dummy = new THREE.Object3D();
+        arr172_1701_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr172_1701_5.length;
+        im.name = 'Premetro access roof slab edges';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr173_1701_6 = [
+        // Round 1738: lighting strip under the canopy of premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 2.95, 126],
+        // Round 1739: lighting strip under the canopy of premetro access no.2 (facing Ancienne Belgique)
+        [-14, 2.95, 122],
+        // Round 1740: lighting strip under the canopy of premetro access no.5 (facing Ancienne Belgique)
+        [14, 2.95, 122],
+        // Round 1741: lighting strip under the canopy of premetro access no.3 (Plattesteen, escalator)
+        [-8, 2.95, 137],
+        // Round 1742: lighting strip under the canopy of premetro access no.4 (Plattesteen, escalator)
+        [8, 2.95, 137],
+        // Round 1743: lighting strip under the canopy of premetro access no.6 (south of the square, elevator)
+        [18, 2.95, 100],
+        // Round 1744: lighting strip under the canopy of premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 2.95, 103],
+        // Round 1745: lighting strip under the canopy of premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 2.95, 103],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.12, 0.12), materials.gold, arr173_1701_6.length);
+        const dummy = new THREE.Object3D();
+        arr173_1701_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr173_1701_6.length;
+        im.name = 'Premetro access canopy lighting strips';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr174_1701_7 = [
+        // Round 1746: tunnel ventilation grille 1/6 on the boulevard at x=-30
+        [-30, 0.25, 122],
+        // Round 1747: tunnel ventilation grille 2/6 on the boulevard at x=-18
+        [-18, 0.25, 122],
+        // Round 1748: tunnel ventilation grille 3/6 on the boulevard at x=-6
+        [-6, 0.25, 122],
+        // Round 1749: tunnel ventilation grille 4/6 on the boulevard at x=6
+        [6, 0.25, 122],
+        // Round 1750: tunnel ventilation grille 5/6 on the boulevard at x=18
+        [18, 0.25, 122],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.5, 0.2), materials.dark, arr174_1701_7.length);
+        const dummy = new THREE.Object3D();
+        arr174_1701_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr174_1701_7.length;
+        im.name = 'Premetro tunnel ventilation grilles (grilles de ventilation)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1751-1800: premetro tunnel ventilation grilles on the boulevard and the Bourse bike parking (parking velo)
+    // fr.wikipedia Bourse-Grand-Place (station equipped with a bike parking); STIB Bourse station plan
+    {
+      const arr174_1751_0 = [
+        // Round 1751: tunnel ventilation grille 6/6 on the boulevard at x=30
+        [30, 0.25, 122],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.5, 0.2), materials.dark, arr174_1751_0.length);
+        const dummy = new THREE.Object3D();
+        arr174_1751_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr174_1751_0.length;
+        im.name = 'Premetro tunnel ventilation grilles (grilles de ventilation)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr175_1751_1 = [
+        // Round 1752: bike parking sign west of the boulevard mouth
+        [-30, 1.6, 122, 0, 0, 0],
+        // Round 1753: bike parking sign east of the boulevard mouth
+        [30, 1.6, 122, 0, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.06, 0.9), materials.enamelBlue, arr175_1751_1.length);
+        const dummy = new THREE.Object3D();
+        arr175_1751_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr175_1751_1.length;
+        im.name = 'Bourse bike parking signs (parking velo Bourse, Bd Anspach 106/86)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr176_1751_2 = [
+        // Round 1754: zebra stripe 1/6 at the rue Orts crossing (x=-48.5, z=96)
+        [-48.5, 0.05, 96],
+        // Round 1755: zebra stripe 2/6 at the rue Orts crossing (x=-47.5, z=96)
+        [-47.5, 0.05, 96],
+        // Round 1756: zebra stripe 3/6 at the rue Orts crossing (x=-46.5, z=96)
+        [-46.5, 0.05, 96],
+        // Round 1757: zebra stripe 4/6 at the rue Orts crossing (x=-45.5, z=96)
+        [-45.5, 0.05, 96],
+        // Round 1758: zebra stripe 5/6 at the rue Orts crossing (x=-44.5, z=96)
+        [-44.5, 0.05, 96],
+        // Round 1759: zebra stripe 6/6 at the rue Orts crossing (x=-43.5, z=96)
+        [-43.5, 0.05, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 4.2), materials.paleStone, arr176_1751_2.length);
+        const dummy = new THREE.Object3D();
+        arr176_1751_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr176_1751_2.length;
+        im.name = 'Zebra stripes at the rue Orts mouth of the square';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr177_1751_3 = [
+        // Round 1760: Belisha pole west side of the rue Orts crossing
+        [-51, 1.7, 96],
+        // Round 1761: Belisha pole east side of the rue Orts crossing
+        [-25, 1.7, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 3.4, 8), materials.dark, arr177_1751_3.length);
+        const dummy = new THREE.Object3D();
+        arr177_1751_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr177_1751_3.length;
+        im.name = 'Belisha beacon poles at the rue Orts crossing';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr178_1751_4 = [
+        // Round 1762: globe of the west Belisha pole (rue Orts crossing)
+        [-51, 3.6, 96],
+        // Round 1763: globe of the east Belisha pole (rue Orts crossing)
+        [-25, 3.6, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.28, 10, 8), materials.enamelBlue, arr178_1751_4.length);
+        const dummy = new THREE.Object3D();
+        arr178_1751_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr178_1751_4.length;
+        im.name = 'Belisha beacon globes at the rue Orts crossing';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr179_1751_5 = [
+        // Round 1764: bench at (-55, 60) on the square
+        [-55, 0.5, 60],
+        // Round 1765: bench at (-40, 55) on the square
+        [-40, 0.5, 55],
+        // Round 1766: bench at (-25, 60) on the square
+        [-25, 0.5, 60],
+        // Round 1767: bench at (-10, 55) on the square
+        [-10, 0.5, 55],
+        // Round 1768: bench at (10, 60) on the square
+        [10, 0.5, 60],
+        // Round 1769: bench at (25, 55) on the square
+        [25, 0.5, 55],
+        // Round 1770: bench at (40, 60) on the square
+        [40, 0.5, 60],
+        // Round 1771: bench at (55, 62) on the square
+        [55, 0.5, 62],
+        // Round 1772: bench at (-55, 90) on the square
+        [-55, 0.5, 90],
+        // Round 1773: bench at (-40, 95) on the square
+        [-40, 0.5, 95],
+        // Round 1774: bench at (55, 90) on the square
+        [55, 0.5, 90],
+        // Round 1775: bench at (40, 95) on the square
+        [40, 0.5, 95],
+        // Round 1776: bench at (-20, 88) on the square
+        [-20, 0.5, 88],
+        // Round 1777: bench at (20, 88) on the square
+        [20, 0.5, 88],
+        // Round 1778: bench at (-5, 90) on the square
+        [-5, 0.5, 90],
+        // Round 1779: bench at (5, 55) on the square
+        [5, 0.5, 55],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.09, 0.6), materials.warmStone, arr179_1751_5.length);
+        const dummy = new THREE.Object3D();
+        arr179_1751_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr179_1751_5.length;
+        im.name = 'Square edge benches (bancs supplementaires)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr180_1751_6 = [
+        // Round 1780: public bin 1/12 at (-55, 125)
+        [-55, 0.43, 125],
+        // Round 1781: public bin 2/12 at (-45, 100)
+        [-45, 0.43, 100],
+        // Round 1782: public bin 3/12 at (-35, 125)
+        [-35, 0.43, 125],
+        // Round 1783: public bin 4/12 at (-25, 100)
+        [-25, 0.43, 100],
+        // Round 1784: public bin 5/12 at (-15, 125)
+        [-15, 0.43, 125],
+        // Round 1785: public bin 6/12 at (-5, 100)
+        [-5, 0.43, 100],
+        // Round 1786: public bin 7/12 at (5, 125)
+        [5, 0.43, 125],
+        // Round 1787: public bin 8/12 at (15, 100)
+        [15, 0.43, 100],
+        // Round 1788: public bin 9/12 at (25, 125)
+        [25, 0.43, 125],
+        // Round 1789: public bin 10/12 at (35, 100)
+        [35, 0.43, 100],
+        // Round 1790: public bin 11/12 at (45, 125)
+        [45, 0.43, 125],
+        // Round 1791: public bin 12/12 at (55, 100)
+        [55, 0.43, 100],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.28, 0.85, 10), materials.green, arr180_1751_6.length);
+        const dummy = new THREE.Object3D();
+        arr180_1751_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr180_1751_6.length;
+        im.name = 'Square litter bins (poubelles publiques)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr181_1751_7 = [
+        // Round 1792: bike arch 1/10 at x=50.0, z=50
+        [50, 0, 50, 1.571, 0, 0],
+        // Round 1793: bike arch 2/10 at x=51.4, z=50
+        [51.4, 0, 50, 1.571, 0, 0],
+        // Round 1794: bike arch 3/10 at x=52.8, z=50
+        [52.8, 0, 50, 1.571, 0, 0],
+        // Round 1795: bike arch 4/10 at x=54.2, z=50
+        [54.2, 0, 50, 1.571, 0, 0],
+        // Round 1796: bike arch 5/10 at x=55.6, z=50
+        [55.6, 0, 50, 1.571, 0, 0],
+        // Round 1797: bike arch 6/10 at x=57.0, z=50
+        [57, 0, 50, 1.571, 0, 0],
+        // Round 1798: bike arch 7/10 at x=58.4, z=50
+        [58.4, 0, 50, 1.571, 0, 0],
+        // Round 1799: bike arch 8/10 at x=59.8, z=50
+        [59.8, 0, 50, 1.571, 0, 0],
+        // Round 1800: bike arch 9/10 at x=61.2, z=50
+        [61.2, 0, 50, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.035, 6, 12, Math.PI), materials.dark, arr181_1751_7.length);
+        const dummy = new THREE.Object3D();
+        arr181_1751_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr181_1751_7.length;
+        im.name = 'Bicycle arches at the east square edge (arceaux velo)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1801-1850: pietonnier furniture: benches, litter bins, bicycle arches around the square
+    // centreville.bruxelles.be (bancs, poubelles publiques, arceaux pour les velos, nouvel eclairage); PR #137 rounds 65-67
+    {
+      const arr181_1801_0 = [
+        // Round 1801: bike arch 10/10 at x=62.6, z=50
+        [62.6, 0, 50, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.035, 6, 12, Math.PI), materials.dark, arr181_1801_0.length);
+        const dummy = new THREE.Object3D();
+        arr181_1801_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr181_1801_0.length;
+        im.name = 'Bicycle arches at the east square edge (arceaux velo)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr182_1801_1 = [
+        // Round 1802: lamp column 1/14 on the boulevard at x=-81.0, z=125.8
+        [-81, 3.75, 125.8],
+        // Round 1803: lamp column 2/14 on the boulevard at x=-68.6, z=125.8
+        [-68.6, 3.75, 125.8],
+        // Round 1804: lamp column 3/14 on the boulevard at x=-56.2, z=125.8
+        [-56.2, 3.75, 125.8],
+        // Round 1805: lamp column 4/14 on the boulevard at x=-43.8, z=125.8
+        [-43.8, 3.75, 125.8],
+        // Round 1806: lamp column 5/14 on the boulevard at x=-31.4, z=125.8
+        [-31.4, 3.75, 125.8],
+        // Round 1807: lamp column 6/14 on the boulevard at x=-19.0, z=125.8
+        [-19, 3.75, 125.8],
+        // Round 1808: lamp column 7/14 on the boulevard at x=-6.6, z=125.8
+        [-6.6, 3.75, 125.8],
+        // Round 1809: lamp column 8/14 on the boulevard at x=5.8, z=125.8
+        [5.8, 3.75, 125.8],
+        // Round 1810: lamp column 9/14 on the boulevard at x=18.2, z=125.8
+        [18.2, 3.75, 125.8],
+        // Round 1811: lamp column 10/14 on the boulevard at x=30.6, z=125.8
+        [30.6, 3.75, 125.8],
+        // Round 1812: lamp column 11/14 on the boulevard at x=43.0, z=125.8
+        [43, 3.75, 125.8],
+        // Round 1813: lamp column 12/14 on the boulevard at x=55.4, z=125.8
+        [55.4, 3.75, 125.8],
+        // Round 1814: lamp column 13/14 on the boulevard at x=67.8, z=125.8
+        [67.8, 3.75, 125.8],
+        // Round 1815: lamp column 14/14 on the boulevard at x=80.2, z=125.8
+        [80.2, 3.75, 125.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 7.5, 8), materials.dark, arr182_1801_1.length);
+        const dummy = new THREE.Object3D();
+        arr182_1801_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr182_1801_1.length;
+        im.name = 'Pietonnier lamp columns (poteaux d eclairage)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr183_1801_2 = [
+        // Round 1816: lamp arm 1/14 reaching over the pavement
+        [-81, 7.4, 125.8, 0, 0, 0],
+        // Round 1817: lamp arm 2/14 reaching over the pavement
+        [-68.6, 7.4, 125.8, 0, 0, 0],
+        // Round 1818: lamp arm 3/14 reaching over the pavement
+        [-56.2, 7.4, 125.8, 0, 0, 0],
+        // Round 1819: lamp arm 4/14 reaching over the pavement
+        [-43.8, 7.4, 125.8, 0, 0, 0],
+        // Round 1820: lamp arm 5/14 reaching over the pavement
+        [-31.4, 7.4, 125.8, 0, 0, 0],
+        // Round 1821: lamp arm 6/14 reaching over the pavement
+        [-19, 7.4, 125.8, 0, 0, 0],
+        // Round 1822: lamp arm 7/14 reaching over the pavement
+        [-6.6, 7.4, 125.8, 0, 0, 0],
+        // Round 1823: lamp arm 8/14 reaching over the pavement
+        [5.8, 7.4, 125.8, 0, 0, 0],
+        // Round 1824: lamp arm 9/14 reaching over the pavement
+        [18.2, 7.4, 125.8, 0, 0, 0],
+        // Round 1825: lamp arm 10/14 reaching over the pavement
+        [30.6, 7.4, 125.8, 0, 0, 0],
+        // Round 1826: lamp arm 11/14 reaching over the pavement
+        [43, 7.4, 125.8, 0, 0, 0],
+        // Round 1827: lamp arm 12/14 reaching over the pavement
+        [55.4, 7.4, 125.8, 0, 0, 0],
+        // Round 1828: lamp arm 13/14 reaching over the pavement
+        [67.8, 7.4, 125.8, 0, 0, 0],
+        // Round 1829: lamp arm 14/14 reaching over the pavement
+        [80.2, 7.4, 125.8, 0, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.08, 0.08), materials.dark, arr183_1801_2.length);
+        const dummy = new THREE.Object3D();
+        arr183_1801_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr183_1801_2.length;
+        im.name = 'Pietonnier lamp arms (bras)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr184_1801_3 = [
+        // Round 1830: lamp head 1/14 (night glow registered)
+        [-80, 7.35, 125.8],
+        // Round 1831: lamp head 2/14 (night glow registered)
+        [-67.6, 7.35, 125.8],
+        // Round 1832: lamp head 3/14 (night glow registered)
+        [-55.2, 7.35, 125.8],
+        // Round 1833: lamp head 4/14 (night glow registered)
+        [-42.8, 7.35, 125.8],
+        // Round 1834: lamp head 5/14 (night glow registered)
+        [-30.4, 7.35, 125.8],
+        // Round 1835: lamp head 6/14 (night glow registered)
+        [-18, 7.35, 125.8],
+        // Round 1836: lamp head 7/14 (night glow registered)
+        [-5.6, 7.35, 125.8],
+        // Round 1837: lamp head 8/14 (night glow registered)
+        [6.8, 7.35, 125.8],
+        // Round 1838: lamp head 9/14 (night glow registered)
+        [19.2, 7.35, 125.8],
+        // Round 1839: lamp head 10/14 (night glow registered)
+        [31.6, 7.35, 125.8],
+        // Round 1840: lamp head 11/14 (night glow registered)
+        [44, 7.35, 125.8],
+        // Round 1841: lamp head 12/14 (night glow registered)
+        [56.4, 7.35, 125.8],
+        // Round 1842: lamp head 13/14 (night glow registered)
+        [68.8, 7.35, 125.8],
+        // Round 1843: lamp head 14/14 (night glow registered)
+        [81.2, 7.35, 125.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.15, 0.3), materials.glowGlass, arr184_1801_3.length);
+        const dummy = new THREE.Object3D();
+        arr184_1801_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr184_1801_3.length;
+        im.name = 'Pietonnier lamp heads (tetes de lampadaire)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr185_1801_4 = [
+        // Round 1844: flower bed in planter 1/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-77, 0.62, 118.5],
+        // Round 1845: flower bed in planter 2/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-63, 0.62, 118.5],
+        // Round 1846: flower bed in planter 3/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-49, 0.62, 118.5],
+        // Round 1847: flower bed in planter 4/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-35, 0.62, 118.5],
+        // Round 1848: flower bed in planter 5/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-21, 0.62, 118.5],
+        // Round 1849: flower bed in planter 6/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [-7, 0.62, 118.5],
+        // Round 1850: flower bed in planter 7/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [7, 0.62, 118.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(5.6, 0.3, 1.8), materials.green, arr185_1801_4.length);
+        const dummy = new THREE.Object3D();
+        arr185_1801_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr185_1801_4.length;
+        im.name = 'Boulevard planter flower beds (parterres fleuris)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1851-1900: boulevard planters: flower beds (parterres fleuris) and tree guards (grilles d arbre) around the 12 embedded bacs encastres
+    // centreville.bruxelles.be (parterres et plantations fleuries entre les grands arbres); PR #137 round 10 planters
+    {
+      const arr185_1851_0 = [
+        // Round 1851: flower bed in planter 8/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [21, 0.62, 118.5],
+        // Round 1852: flower bed in planter 9/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [35, 0.62, 118.5],
+        // Round 1853: flower bed in planter 10/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [49, 0.62, 118.5],
+        // Round 1854: flower bed in planter 11/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [63, 0.62, 118.5],
+        // Round 1855: flower bed in planter 12/12 (bacs encastres, verdure 200 -> 3000 m2)
+        [77, 0.62, 118.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(5.6, 0.3, 1.8), materials.green, arr185_1851_0.length);
+        const dummy = new THREE.Object3D();
+        arr185_1851_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr185_1851_0.length;
+        im.name = 'Boulevard planter flower beds (parterres fleuris)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr186_1851_1 = [
+        // Round 1856: tree guard ring around planter tree 1/12
+        [-77, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1857: tree guard ring around planter tree 2/12
+        [-63, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1858: tree guard ring around planter tree 3/12
+        [-49, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1859: tree guard ring around planter tree 4/12
+        [-35, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1860: tree guard ring around planter tree 5/12
+        [-21, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1861: tree guard ring around planter tree 6/12
+        [-7, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1862: tree guard ring around planter tree 7/12
+        [7, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1863: tree guard ring around planter tree 8/12
+        [21, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1864: tree guard ring around planter tree 9/12
+        [35, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1865: tree guard ring around planter tree 10/12
+        [49, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1866: tree guard ring around planter tree 11/12
+        [63, 0.1, 118.5, 1.571, 0, 0],
+        // Round 1867: tree guard ring around planter tree 12/12
+        [77, 0.1, 118.5, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1.9, 0.08, 6, 16), materials.dark, arr186_1851_1.length);
+        const dummy = new THREE.Object3D();
+        arr186_1851_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr186_1851_1.length;
+        im.name = 'Boulevard planter tree guards (grilles d arbre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr187_1851_2 = [
+        // Round 1868: basin rim coping of the Fontaine Orts
+        [-52, 0.72, 78, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(2.8, 0.15, 6, 20), materials.blueStone, arr187_1851_2.length);
+        const dummy = new THREE.Object3D();
+        arr187_1851_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr187_1851_2.length;
+        im.name = 'Fontaine Orts basin rim (bordure du bassin)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr188_1851_3 = [
+        // Round 1869: bronze spout 1/4 of the Fontaine Orts at 0 deg
+        [-52, 3.4, 79.1],
+        // Round 1870: bronze spout 2/4 of the Fontaine Orts at 90 deg
+        [-50.9, 3.4, 78],
+        // Round 1871: bronze spout 3/4 of the Fontaine Orts at 180 deg
+        [-52, 3.4, 76.9],
+        // Round 1872: bronze spout 4/4 of the Fontaine Orts at 270 deg
+        [-53.1, 3.4, 78],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.05, 0.5, 6), materials.bronze, arr188_1851_3.length);
+        const dummy = new THREE.Object3D();
+        arr188_1851_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr188_1851_3.length;
+        im.name = 'Fontaine Orts spouts (becs cracheurs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr189_1851_4 = [
+        // Round 1873: central jet of the high-flow drinking fountain
+        [-52, 1.1, 78],
+        // Round 1874: secondary jet of the fountain
+        [-52.4, 1, 78.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.08, 0.6, 6), materials.glass, arr189_1851_4.length);
+        const dummy = new THREE.Object3D();
+        arr189_1851_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr189_1851_4.length;
+        im.name = 'Fontaine Orts water jets (jets d eau potable)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr190_1851_5 = [
+        // Round 1875: fluting ring 1/4 of the Fontaine Orts column
+        [-52, 1.2, 78, 1.571, 0, 0],
+        // Round 1876: fluting ring 2/4 of the Fontaine Orts column
+        [-52, 1.9, 78, 1.571, 0, 0],
+        // Round 1877: fluting ring 3/4 of the Fontaine Orts column
+        [-52, 2.6, 78, 1.571, 0, 0],
+        // Round 1878: fluting ring 4/4 of the Fontaine Orts column
+        [-52, 3.3, 78, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.95, 0.05, 6, 14), materials.blueStone, arr190_1851_5.length);
+        const dummy = new THREE.Object3D();
+        arr190_1851_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr190_1851_5.length;
+        im.name = 'Fontaine Orts column fluting rings (cannelures)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr191_1851_6 = [
+        // Round 1879: volute west of the Fontaine Orts capital
+        [-52.9, 4.1, 78],
+        // Round 1880: volute east of the Fontaine Orts capital
+        [-51.1, 4.1, 78],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.18, 6, 5), materials.blueStone, arr191_1851_6.length);
+        const dummy = new THREE.Object3D();
+        arr191_1851_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr191_1851_6.length;
+        im.name = 'Fontaine Orts capital volutes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr192_1851_7 = [
+        // Round 1881: bronze plaque on the Fontaine Orts pedestal (Vinootte bust)
+        [-52, 2.2, 78.85],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.5, 0.08), materials.bronze, arr192_1851_7.length);
+        const dummy = new THREE.Object3D();
+        arr192_1851_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr192_1851_7.length;
+        im.name = 'Fontaine Orts commemorative plaques';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr193_1851_8 = [
+        // Round 1882: pedestal chamfer 1/4 of the Orts monument
+        [-48.9, 0.12, 72],
+        // Round 1883: pedestal chamfer 2/4 of the Orts monument
+        [-48.3, 0.12, 72],
+        // Round 1884: pedestal chamfer 3/4 of the Orts monument
+        [-47.7, 0.12, 72],
+        // Round 1885: pedestal chamfer 4/4 of the Orts monument
+        [-47.1, 0.12, 72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.9, 0.25, 1.5), materials.blueStone, arr193_1851_8.length);
+        const dummy = new THREE.Object3D();
+        arr193_1851_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr193_1851_8.length;
+        im.name = 'Orts monument pedestal chamfers';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr194_1851_9 = [
+        // Round 1886: urn finial on the cap of the Orts monument
+        [-48, 2.7, 72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 6), materials.warmStone, arr194_1851_9.length);
+        const dummy = new THREE.Object3D();
+        arr194_1851_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr194_1851_9.length;
+        im.name = 'Orts monument cap urn';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr195_1851_10 = [
+        // Round 1887: inscription line 1/2 on the Orts monument plaque
+        [-48, 1.35, 72.63],
+        // Round 1888: inscription line 2/2 on the Orts monument plaque
+        [-48, 1.1, 72.63],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.08, 0.06), materials.bronze, arr195_1851_10.length);
+        const dummy = new THREE.Object3D();
+        arr195_1851_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr195_1851_10.length;
+        im.name = 'Orts monument inscription lines (lignes de l inscription)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr196_1851_11 = [
+        // Round 1889: raised arm of the Auguste Orts statue (orateur)
+        [-48.4, 4.2, 72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.4, 0.3), materials.warmStone, arr196_1851_11.length);
+        const dummy = new THREE.Object3D();
+        arr196_1851_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr196_1851_11.length;
+        im.name = 'Orts monument statue arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr197_1851_12 = [
+        // Round 1890: scroll in the hand of the Orts statue
+        [-47.7, 4.6, 72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.5, 0.25), materials.warmStone, arr197_1851_12.length);
+        const dummy = new THREE.Object3D();
+        arr197_1851_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr197_1851_12.length;
+        im.name = 'Orts monument statue scroll (rouleau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr198_1851_13 = [
+        // Round 1891: enamel plaque "place de la Bourse/Beursplein" at (-65.5, 60)
+        [-65.5, 1.9, 60.35, 0, 1.571, 0],
+        // Round 1892: enamel plaque "boulevard Anspach/Anspachlaan" at (-65.5, 120)
+        [-65.5, 1.9, 120.35, 0, 1.571, 0],
+        // Round 1893: enamel plaque "rue Auguste Orts/Auguste Ortsstraat" at (65.5, 60)
+        [65.5, 1.9, 60.35, 0, -1.571, 0],
+        // Round 1894: enamel plaque "rue de la Bourse/Beursstraat" at (65.5, 120)
+        [65.5, 1.9, 120.35, 0, -1.571, 0],
+        // Round 1895: enamel plaque "rue Henri Maus/Henri Mausstraat" at (-52, 101)
+        [-52, 1.9, 101.35, 0, 1.571, 0],
+        // Round 1896: enamel plaque "rue du Midi/Zuidstraat" at (-40, 101)
+        [-40, 1.9, 101.35, 0, 1.571, 0],
+        // Round 1897: enamel plaque "rue Paul Devaux" at (18, 98)
+        [18, 1.9, 98.35, 0, -1.571, 0],
+        // Round 1898: enamel plaque "rue Jules Van Praet" at (-58, 90)
+        [-58, 1.9, 90.35, 0, 1.571, 0],
+        // Round 1899: enamel plaque "Plattesteen" at (-28, 105)
+        [-28, 1.9, 105.35, 0, 1.571, 0],
+        // Round 1900: enamel plaque "rue du Marche aux Poulets" at (45, 108)
+        [45, 1.9, 108.35, 0, -1.571, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.5, 0.06), materials.enamelBlue, arr198_1851_13.length);
+        const dummy = new THREE.Object3D();
+        arr198_1851_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr198_1851_13.length;
+        im.name = 'Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1901-1950: bilingual enamel street name plaques (plaques de rue en email bleu, FR/NL) on the square ring and flanking streets
+    // Brussels bilingual enamel street signs standard; PR #137 round 62; street names: place de la Bourse/Beursplein, boulevard Anspach/Anspachlaan, rue Auguste Orts, rue de la Bourse/Beursstraat, rue Henri Maus, rue du Midi, rue Paul Devaux, rue Jules Van Praet, Plattesteen
+    {
+      const arr198_1901_0 = [
+        // Round 1901: enamel plaque "place de la Bourse/Beursplein" at (0, 41.5)
+        [0, 1.9, 41.85, 0, -1.571, 0],
+        // Round 1902: enamel plaque "boulevard Anspach/Anspachlaan" at (-38, 68)
+        [-38, 1.9, 68.35, 0, 1.571, 0],
+        // Round 1903: enamel plaque "rue Auguste Orts/Auguste Ortsstraat" at (-65.5, 88)
+        [-65.5, 1.9, 88.35, 0, 1.571, 0],
+        // Round 1904: enamel plaque "rue de la Bourse/Beursstraat" at (65.5, 88)
+        [65.5, 1.9, 88.35, 0, -1.571, 0],
+        // Round 1905: enamel plaque "rue Henri Maus/Henri Mausstraat" at (-20, 133)
+        [-20, 1.9, 133.35, 0, 1.571, 0],
+        // Round 1906: enamel plaque "rue du Midi/Zuidstraat" at (20, 133)
+        [20, 1.9, 133.35, 0, -1.571, 0],
+        // Round 1907: enamel plaque "rue Paul Devaux" at (-75, 122)
+        [-75, 1.9, 122.35, 0, 1.571, 0],
+        // Round 1908: enamel plaque "rue Jules Van Praet" at (75, 122)
+        [75, 1.9, 122.35, 0, -1.571, 0],
+        // Round 1909: enamel plaque "Plattesteen" at (34, 138)
+        [34, 1.9, 138.35, 0, -1.571, 0],
+        // Round 1910: enamel plaque "rue du Marche aux Poulets" at (-34, 148)
+        [-34, 1.9, 148.35, 0, 1.571, 0],
+        // Round 1911: enamel plaque "place de la Bourse/Beursplein" at (12, 41.5)
+        [12, 1.9, 41.85, 0, -1.571, 0],
+        // Round 1912: enamel plaque "boulevard Anspach/Anspachlaan" at (-12, 133)
+        [-12, 1.9, 133.35, 0, 1.571, 0],
+        // Round 1913: enamel plaque "rue Auguste Orts/Auguste Ortsstraat" at (55, 60)
+        [55, 1.9, 60.35, 0, -1.571, 0],
+        // Round 1914: enamel plaque "rue de la Bourse/Beursstraat" at (-55, 134)
+        [-55, 1.9, 134.35, 0, 1.571, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.5, 0.06), materials.enamelBlue, arr198_1901_0.length);
+        const dummy = new THREE.Object3D();
+        arr198_1901_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr198_1901_0.length;
+        im.name = 'Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr199_1901_1 = [
+        // Round 1915: bracket of plaque 1/24 at (-65.5, 60)
+        [-65.5, 1.9, 60],
+        // Round 1916: bracket of plaque 2/24 at (-65.5, 120)
+        [-65.5, 1.9, 120],
+        // Round 1917: bracket of plaque 3/24 at (65.5, 60)
+        [65.5, 1.9, 60],
+        // Round 1918: bracket of plaque 4/24 at (65.5, 120)
+        [65.5, 1.9, 120],
+        // Round 1919: bracket of plaque 5/24 at (-52, 101)
+        [-52, 1.9, 101],
+        // Round 1920: bracket of plaque 6/24 at (-40, 101)
+        [-40, 1.9, 101],
+        // Round 1921: bracket of plaque 7/24 at (18, 98)
+        [18, 1.9, 98],
+        // Round 1922: bracket of plaque 8/24 at (-58, 90)
+        [-58, 1.9, 90],
+        // Round 1923: bracket of plaque 9/24 at (-28, 105)
+        [-28, 1.9, 105],
+        // Round 1924: bracket of plaque 10/24 at (45, 108)
+        [45, 1.9, 108],
+        // Round 1925: bracket of plaque 11/24 at (0, 41.5)
+        [0, 1.9, 41.5],
+        // Round 1926: bracket of plaque 12/24 at (-38, 68)
+        [-38, 1.9, 68],
+        // Round 1927: bracket of plaque 13/24 at (-65.5, 88)
+        [-65.5, 1.9, 88],
+        // Round 1928: bracket of plaque 14/24 at (65.5, 88)
+        [65.5, 1.9, 88],
+        // Round 1929: bracket of plaque 15/24 at (-20, 133)
+        [-20, 1.9, 133],
+        // Round 1930: bracket of plaque 16/24 at (20, 133)
+        [20, 1.9, 133],
+        // Round 1931: bracket of plaque 17/24 at (-75, 122)
+        [-75, 1.9, 122],
+        // Round 1932: bracket of plaque 18/24 at (75, 122)
+        [75, 1.9, 122],
+        // Round 1933: bracket of plaque 19/24 at (34, 138)
+        [34, 1.9, 138],
+        // Round 1934: bracket of plaque 20/24 at (-34, 148)
+        [-34, 1.9, 148],
+        // Round 1935: bracket of plaque 21/24 at (12, 41.5)
+        [12, 1.9, 41.5],
+        // Round 1936: bracket of plaque 22/24 at (-12, 133)
+        [-12, 1.9, 133],
+        // Round 1937: bracket of plaque 23/24 at (55, 60)
+        [55, 1.9, 60],
+        // Round 1938: bracket of plaque 24/24 at (-55, 134)
+        [-55, 1.9, 134],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.5, 0.3), materials.dark, arr199_1901_1.length);
+        const dummy = new THREE.Object3D();
+        arr199_1901_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr199_1901_1.length;
+        im.name = 'Street plaque wall brackets (consoles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr200_1901_2 = [
+        // Round 1939: cornice band 1/5 of the 1949 De Heu building at y=5
+        [-62, 5, 96],
+        // Round 1940: cornice band 2/5 of the 1949 De Heu building at y=10
+        [-62, 10, 96],
+        // Round 1941: cornice band 3/5 of the 1949 De Heu building at y=15
+        [-62, 15, 96],
+        // Round 1942: cornice band 4/5 of the 1949 De Heu building at y=20
+        [-62, 20, 96],
+        // Round 1943: cornice band 5/5 of the 1949 De Heu building at y=25
+        [-62, 25, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(26.4, 0.5, 22.4), materials.warmStone, arr200_1901_2.length);
+        const dummy = new THREE.Object3D();
+        arr200_1901_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr200_1901_2.length;
+        im.name = '1949 De Heu building cornice bands';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr201_1901_3 = [
+        // Round 1944: quoin 1/8 at the De Heu corner x=-62, y=4
+        [-62, 4, 107.3],
+        // Round 1945: quoin 2/8 at the De Heu corner x=-36.6, y=4
+        [-36.6, 4, 107.3],
+        // Round 1946: quoin 3/8 at the De Heu corner x=-62, y=11
+        [-62, 11, 107.3],
+        // Round 1947: quoin 4/8 at the De Heu corner x=-36.6, y=11
+        [-36.6, 11, 107.3],
+        // Round 1948: quoin 5/8 at the De Heu corner x=-62, y=18
+        [-62, 18, 107.3],
+        // Round 1949: quoin 6/8 at the De Heu corner x=-36.6, y=18
+        [-36.6, 18, 107.3],
+        // Round 1950: quoin 7/8 at the De Heu corner x=-62, y=25
+        [-62, 25, 107.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.1, 0.5), materials.paleStone, arr201_1901_3.length);
+        const dummy = new THREE.Object3D();
+        arr201_1901_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr201_1901_3.length;
+        im.name = '1949 De Heu building quoin blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 1951-2000: 1949 De Heu building (ex Grands Magasins de la Bourse, no. 63-69 bd Anspach, corner tower with dome): cornice bands, quoins, tower mansard, shopfront pilasters
+    // fr/en.wikipedia Boulevard Anspach (no. 63-69 built 1949 by E. De Heu, formerly Grands magasins de la Bourse, corner tower); en.wikipedia Place de la Bourse
+    {
+      const arr201_1951_0 = [
+        // Round 1951: quoin 8/8 at the De Heu corner x=-36.6, y=25
+        [-36.6, 25, 107.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.1, 0.5), materials.paleStone, arr201_1951_0.length);
+        const dummy = new THREE.Object3D();
+        arr201_1951_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr201_1951_0.length;
+        im.name = '1949 De Heu building quoin blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr202_1951_1 = [
+        // Round 1952: mansard ring of the 1949 corner tower at (-70, 88)
+        [-70, 37.2, 88],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(6.8, 6.8, 1.2, 12), materials.slate, arr202_1951_1.length);
+        const dummy = new THREE.Object3D();
+        arr202_1951_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr202_1951_1.length;
+        im.name = '1949 De Heu corner tower mansard (toit mansarde)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr203_1951_2 = [
+        // Round 1953: shopfront pilaster 1/6 of the 1949 building at x=-73.0
+        [-73, 1.8, 107.3],
+        // Round 1954: shopfront pilaster 2/6 of the 1949 building at x=-68.2
+        [-68.2, 1.8, 107.3],
+        // Round 1955: shopfront pilaster 3/6 of the 1949 building at x=-63.4
+        [-63.4, 1.8, 107.3],
+        // Round 1956: shopfront pilaster 4/6 of the 1949 building at x=-58.6
+        [-58.6, 1.8, 107.3],
+        // Round 1957: shopfront pilaster 5/6 of the 1949 building at x=-53.8
+        [-53.8, 1.8, 107.3],
+        // Round 1958: shopfront pilaster 6/6 of the 1949 building at x=-49.0
+        [-49, 1.8, 107.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 3.6, 0.5), materials.warmStone, arr203_1951_2.length);
+        const dummy = new THREE.Object3D();
+        arr203_1951_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr203_1951_2.length;
+        im.name = '1949 De Heu shopfront pilasters (pilastres du rez-de-chaussee commercial)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr204_1951_3 = [
+        // Round 1959: entrance canopy of the 1949 De Heu building
+        [-62, 3.8, 107.5],
+        // Round 1960: side entrance canopy of the 1949 building
+        [-74.5, 3.8, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.25, 2.5), materials.dark, arr204_1951_3.length);
+        const dummy = new THREE.Object3D();
+        arr204_1951_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr204_1951_3.length;
+        im.name = '1949 De Heu entrance canopies';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr205_1951_4 = [
+        // Round 1961: rooftop railing of the 1949 De Heu building
+        [-62, 30.2, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.4, 20), materials.dark, arr205_1951_4.length);
+        const dummy = new THREE.Object3D();
+        arr205_1951_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr205_1951_4.length;
+        im.name = '1949 De Heu rooftop railing (garde-corps de toiture)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr206_1951_5 = [
+        // Round 1962: 1884-85 block west quoin 1/4 at corner, y=5.0
+        [-54.8, 5, 116.3],
+        // Round 1963: 1884-85 block west quoin 2/4 at corner, y=9.5
+        [-54.8, 9.5, 116.3],
+        // Round 1964: 1884-85 block west quoin 3/4 at corner, y=14.0
+        [-54.8, 14, 116.3],
+        // Round 1965: 1884-85 block west quoin 4/4 at corner, y=18.5
+        [-54.8, 18.5, 116.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.0, 0.5), materials.warmStone, arr206_1951_5.length);
+        const dummy = new THREE.Object3D();
+        arr206_1951_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr206_1951_5.length;
+        im.name = '1884-85 block quoin chains';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr207_1951_6 = [
+        // Round 1966: cornice medallion 1/4 of the 1884-85 west block at x=-48
+        [-48, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1967: cornice medallion 2/4 of the 1884-85 west block at x=-36
+        [-36, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1968: cornice medallion 3/4 of the 1884-85 west block at x=-24
+        [-24, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1969: cornice medallion 4/4 of the 1884-85 west block at x=-12
+        [-12, 22.7, 116.3, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.35, 0.1, 12), materials.warmStone, arr207_1951_6.length);
+        const dummy = new THREE.Object3D();
+        arr207_1951_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr207_1951_6.length;
+        im.name = '1884-85 block cornice medallions';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr208_1951_7 = [
+        // Round 1970: mansard dormer 1/3 of the 1884-85 west block at x=-45
+        [-45, 24.6, 108],
+        // Round 1971: mansard dormer 2/3 of the 1884-85 west block at x=-30
+        [-30, 24.6, 108],
+        // Round 1972: mansard dormer 3/3 of the 1884-85 west block at x=-15
+        [-15, 24.6, 108],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2.4, 0.4), materials.slate, arr208_1951_7.length);
+        const dummy = new THREE.Object3D();
+        arr208_1951_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr208_1951_7.length;
+        im.name = '1884-85 block mansard dormers (lucarnes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr209_1951_8 = [
+        // Round 1973: entrance door of the 1884-85 west block
+        [-30, 1.9, 116.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 3.8, 0.4), materials.dark, arr209_1951_8.length);
+        const dummy = new THREE.Object3D();
+        arr209_1951_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr209_1951_8.length;
+        im.name = '1884-85 block entrance doors (portes d entree)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr210_1951_9 = [
+        // Round 1974: balcony rail 1/4 of the 1884-85 west block at x=-48
+        [-48, 8.2, 116.4],
+        // Round 1975: balcony rail 2/4 of the 1884-85 west block at x=-36
+        [-36, 8.2, 116.4],
+        // Round 1976: balcony rail 3/4 of the 1884-85 west block at x=-24
+        [-24, 8.2, 116.4],
+        // Round 1977: balcony rail 4/4 of the 1884-85 west block at x=-12
+        [-12, 8.2, 116.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.12, 0.2), materials.warmStone, arr210_1951_9.length);
+        const dummy = new THREE.Object3D();
+        arr210_1951_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr210_1951_9.length;
+        im.name = '1884-85 block balcony rails (garde-corps des balcons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr211_1951_10 = [
+        // Round 1978: 1884-85 block east quoin 1/4 at corner, y=5.0
+        [54.8, 5, 116.3],
+        // Round 1979: 1884-85 block east quoin 2/4 at corner, y=9.5
+        [54.8, 9.5, 116.3],
+        // Round 1980: 1884-85 block east quoin 3/4 at corner, y=14.0
+        [54.8, 14, 116.3],
+        // Round 1981: 1884-85 block east quoin 4/4 at corner, y=18.5
+        [54.8, 18.5, 116.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.0, 0.5), materials.warmStone, arr211_1951_10.length);
+        const dummy = new THREE.Object3D();
+        arr211_1951_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr211_1951_10.length;
+        im.name = '1884-85 block quoin chains';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr212_1951_11 = [
+        // Round 1982: cornice medallion 1/4 of the 1884-85 east block at x=12
+        [12, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1983: cornice medallion 2/4 of the 1884-85 east block at x=24
+        [24, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1984: cornice medallion 3/4 of the 1884-85 east block at x=36
+        [36, 22.7, 116.3, 1.571, 0, 0],
+        // Round 1985: cornice medallion 4/4 of the 1884-85 east block at x=48
+        [48, 22.7, 116.3, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.35, 0.1, 12), materials.warmStone, arr212_1951_11.length);
+        const dummy = new THREE.Object3D();
+        arr212_1951_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr212_1951_11.length;
+        im.name = '1884-85 block cornice medallions';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr213_1951_12 = [
+        // Round 1986: mansard dormer 1/3 of the 1884-85 east block at x=15
+        [15, 24.6, 108],
+        // Round 1987: mansard dormer 2/3 of the 1884-85 east block at x=30
+        [30, 24.6, 108],
+        // Round 1988: mansard dormer 3/3 of the 1884-85 east block at x=45
+        [45, 24.6, 108],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2.4, 0.4), materials.slate, arr213_1951_12.length);
+        const dummy = new THREE.Object3D();
+        arr213_1951_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr213_1951_12.length;
+        im.name = '1884-85 block mansard dormers (lucarnes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr214_1951_13 = [
+        // Round 1989: entrance door of the 1884-85 east block
+        [30, 1.9, 116.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 3.8, 0.4), materials.dark, arr214_1951_13.length);
+        const dummy = new THREE.Object3D();
+        arr214_1951_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr214_1951_13.length;
+        im.name = '1884-85 block entrance doors (portes d entree)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr215_1951_14 = [
+        // Round 1990: balcony rail 1/4 of the 1884-85 east block at x=12
+        [12, 8.2, 116.4],
+        // Round 1991: balcony rail 2/4 of the 1884-85 east block at x=24
+        [24, 8.2, 116.4],
+        // Round 1992: balcony rail 3/4 of the 1884-85 east block at x=36
+        [36, 8.2, 116.4],
+        // Round 1993: balcony rail 4/4 of the 1884-85 east block at x=48
+        [48, 8.2, 116.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.12, 0.2), materials.warmStone, arr215_1951_14.length);
+        const dummy = new THREE.Object3D();
+        arr215_1951_14.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr215_1951_14.length;
+        im.name = '1884-85 block balcony rails (garde-corps des balcons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr216_1951_15 = [
+        // Round 1994: terrace chair 1/8 of the Cafe de la Bourse at x=28.0
+        [28, 0.25, 139.5],
+        // Round 1995: terrace chair 2/8 of the Cafe de la Bourse at x=29.4
+        [29.4, 0.25, 139.5],
+        // Round 1996: terrace chair 3/8 of the Cafe de la Bourse at x=30.8
+        [30.8, 0.25, 139.5],
+        // Round 1997: terrace chair 4/8 of the Cafe de la Bourse at x=32.2
+        [32.2, 0.25, 139.5],
+        // Round 1998: terrace chair 5/8 of the Cafe de la Bourse at x=33.6
+        [33.6, 0.25, 139.5],
+        // Round 1999: terrace chair 6/8 of the Cafe de la Bourse at x=35.0
+        [35, 0.25, 139.5],
+        // Round 2000: terrace chair 7/8 of the Cafe de la Bourse at x=36.4
+        [36.4, 0.25, 139.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), materials.warmStone, arr216_1951_15.length);
+        const dummy = new THREE.Object3D();
+        arr216_1951_15.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr216_1951_15.length;
+        im.name = 'Cafe de la Bourse terrace chairs';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
