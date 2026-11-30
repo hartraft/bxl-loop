@@ -3404,6 +3404,131 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     cylinder(tower, 0.62, 0.7, 0.18, 0, 95.72, 0, trim, 12).name = 'Spire orb base moulding';
     // An iron base plate seats the orb finial at the spire apex.
     cylinder(tower, 0.55, 0.55, 0.08, 0, 95.62, 0, materials.dark, 12).name = 'Spire apex base plate';
+    const th9 = new THREE.Object3D();
+    // R444: gilded bands ring the tower shaft at each string course.
+    {
+      const bands = new THREE.InstancedMesh(new THREE.CylinderGeometry(towerW / 2 + 0.42, towerW / 2 + 0.42, 0.08, 8), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th9.position.set(0, [9, 19, 29, 39, 49][i] + 0.28, 0); th9.updateMatrix(); bands.setMatrixAt(i, th9.matrix); }
+      bands.count = 5; bands.name = 'Tower string-course gold bands'; tower.add(bands);
+    }
+    // R445: gilded balls cap the tower's side lancet hoods.
+    {
+      const hb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 12);
+      let n = 0;
+      for (const y of [6.5, 15, 23.5, 32, 40.5, 48.5]) for (const side of [-1, 1]) { th9.position.set(towerW / 2 + 0.14, y + 2.3, side * 2.3); th9.updateMatrix(); hb.setMatrixAt(n++, th9.matrix); }
+      hb.count = n; hb.name = 'Tower side lancet hood balls'; tower.add(hb);
+    }
+    // R446: crocket rings mid-way up the openwork spire ribs.
+    {
+      const cr = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 2.6, 88, Math.sin(a) * 2.6); th9.updateMatrix(); cr.setMatrixAt(i, th9.matrix); }
+      cr.count = 8; cr.name = 'Spire mid-height crocket rings'; tower.add(cr);
+    }
+    // R447: gilded newel balls on the gallery balustrade panels.
+    {
+      const nb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th9.position.set(Math.cos(a) * 5.7, 58.9, Math.sin(a) * 5.7); th9.updateMatrix(); nb2.setMatrixAt(i, th9.matrix); }
+      nb2.count = 8; nb2.name = 'Gallery balustrade newel balls'; tower.add(nb2);
+    }
+    // R448: dark spandrel panels between the belfry arches.
+    {
+      const sp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.2, 0.12), materials.dark, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) { const y0 = 60.6 + level * 6.6; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 4.35, y0 + 3.2, Math.sin(a) * 4.35); th9.rotation.y = -a; th9.updateMatrix(); sp.setMatrixAt(n++, th9.matrix); th9.rotation.y = 0; } }
+      sp.count = n; sp.name = 'Belfry spandrel panels'; tower.add(sp);
+    }
+    // R449: stone urns at the lantern base corners.
+    {
+      const urn = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.3, 0.7, 8), trim, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 5.2, 58.9, Math.sin(a) * 5.2); th9.updateMatrix(); urn.setMatrixAt(i, th9.matrix); }
+      urn.count = 8; urn.name = 'Lantern base corner urns'; tower.add(urn);
+    }
+    // R450: finial rods on each roof dormer.
+    {
+      const fr = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 6), materials.gold, 11);
+      for (let i = 0; i < 11; i++) { th9.position.set(-width / 2 + 2.8 + i * 4.25, height + 4.95, -depth / 2 + (i % 2 ? -3.1 : 3.1)); th9.updateMatrix(); fr.setMatrixAt(i, th9.matrix); }
+      fr.count = 11; fr.name = 'Dormer finial rods'; root.add(fr);
+    }
+    // R451: gilded volute scrolls at the wing cornice ends.
+    {
+      const vol = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th9.position.set((i === 0 ? eastWingX : westWingX) + (i === 0 ? -7.6 : 16.1), height - 0.35, 0.3); th9.updateMatrix(); vol.setMatrixAt(i, th9.matrix); }
+      vol.count = 2; vol.name = 'Wing cornice end volutes'; root.add(vol);
+    }
+    // R452: gilded spear tips on the arcade knights.
+    {
+      const st = new THREE.InstancedMesh(new THREE.ConeGeometry(0.04, 0.3, 6), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) for (const side of [-1, 1]) { th9.position.set(x + side * (segW / 2 - 0.17) + 0.1, 8.35, 0.3); th9.updateMatrix(); st.setMatrixAt(n++, th9.matrix); }
+      st.count = n; st.name = 'Knight spear tips'; root.add(st);
+    }
+    // R453: shelf stones under the ground-floor statue niches.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.12, 0.3), darkStone, arcBays);
+      let n = 0;
+      for (const [x] of arcBaysList) { th9.position.set(x, 8.28, 0.2); th9.updateMatrix(); sh.setMatrixAt(n++, th9.matrix); }
+      sh.count = n; sh.name = 'Ground niche shelf stones'; root.add(sh);
+    }
+    // R454: upstand mouldings on the upper window hoods.
+    {
+      const up = new THREE.InstancedMesh(new THREE.BoxGeometry(2.75, 0.1, 0.1), trim, bays * 2);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i < bays; i++) { th9.position.set(-width / 2 + bayW * (i + 0.5), y + 2.55, 0.24); th9.updateMatrix(); up.setMatrixAt(n++, th9.matrix); } }
+      up.count = n; up.name = 'Upper window hood upstands'; root.add(up);
+    }
+    // R455: small niches in the buttress faces.
+    {
+      const bn = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.8, 0.14), materials.dark, pin);
+      let n = 0;
+      for (let i = 0, p = 0; i <= bays; i++) if (i % 2 === 0) { th9.position.set(-width / 2 + i * bayW, 10 + (p % 3) * 5, 0.2); th9.updateMatrix(); bn.setMatrixAt(p++, th9.matrix); n = p; }
+      bn.count = n; bn.name = 'Buttress face niches'; root.add(bn);
+    }
+    // R456: gilded nosings on the portal steps.
+    {
+      const no = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.7), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { th9.position.set(0, 0.24 + i * 0.22, towerW / 2 + 0.55 + i * 0.55 + 0.3); th9.updateMatrix(); no.setMatrixAt(i, th9.matrix); }
+      no.count = 3; no.name = 'Portal step gilded nosings'; tower.add(no);
+    }
+    // R457: pedestal blocks under the five tympanum saints.
+    {
+      const pb2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.16, 0.24), darkStone, 5);
+      for (let i = 0; i < 5; i++) { th9.position.set(-1.6 + i * 0.8, 9.62, towerW / 2 + 0.24); th9.updateMatrix(); pb2.setMatrixAt(i, th9.matrix); }
+      pb2.count = 5; pb2.name = 'Tympanum saint pedestals'; tower.add(pb2);
+    }
+    // R458: plinth blocks under the eight archivolt prophets.
+    {
+      const ap2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.26, 0.14, 0.22), darkStone, 8);
+      let n = 0;
+      for (const side of [-1, 1]) for (const f of [0.15, 0.4, 0.65, 0.9]) { th9.position.set(side * (1.75 + 0.92 * (2 * f - 1)), 9.2, towerW / 2 + 0.26); th9.updateMatrix(); ap2.setMatrixAt(n++, th9.matrix); }
+      ap2.count = n; ap2.name = 'Archivolt prophet plinths'; tower.add(ap2);
+    }
+    // R459: water table on the tower base plinth.
+    box(tower, towerW + 1.8, 0.08, towerW + 1.8, 0, 1.04, 0, materials.dark, 'Tower base plinth water table');
+    // R460: sills under the wing side-elevation windows.
+    {
+      const sw = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 1.7), darkStone, 8);
+      let n = 0;
+      for (const [wx, ww, sx] of [[eastWingX, 15, -1], [westWingX, 32, 1]]) for (let r = 0; r < 4; r++) { th9.position.set(wx + sx * (ww / 2 + 0.1), 5.4 + r * 5.5, -depth / 2 + 3 + r * 3.2); th9.updateMatrix(); sw.setMatrixAt(n++, th9.matrix); }
+      sw.count = n; sw.name = 'Wing side window sills'; root.add(sw);
+    }
+    // R461: ornaments at the roof ridge tile ends.
+    {
+      const ro = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th9.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.6), ridgeY + 0.45, -depth / 2); th9.updateMatrix(); ro.setMatrixAt(i, th9.matrix); }
+      ro.count = 2; ro.name = 'Ridge tile end ornaments'; root.add(ro);
+    }
+    // R462: crocket balls at the spire base pinnacles.
+    {
+      const cb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th9.position.set(Math.cos(a) * 4.0, 82.2, Math.sin(a) * 4.0); th9.updateMatrix(); cb2.setMatrixAt(i, th9.matrix); }
+      cb2.count = 8; cb2.name = 'Spire base pinnacle crocket balls'; tower.add(cb2);
+    }
+    // R463: gilded tips on the lantern parapet.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.ConeGeometry(0.08, 0.25, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 4.75, 73.9, Math.sin(a) * 4.75); th9.updateMatrix(); lp.setMatrixAt(i, th9.matrix); }
+      lp.count = 8; lp.name = 'Lantern parapet gold tips'; tower.add(lp);
+    }
   }
 
   function kingsHouse(parent) {

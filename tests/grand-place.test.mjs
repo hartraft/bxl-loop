@@ -1385,3 +1385,9 @@ test('rounds 424-443: guild-house coursing grooves, pilaster capitals, hood labe
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 444-463: Town Hall tower gold bands, side lancet hood balls, spire crocket rings, gallery newels, belfry spandrels, lantern urns, dormer rods, cornice volutes, knight spears, niche shelves, hood upstands, buttress niches, step nosings, tympanum pedestals, prophet plinths, plinth water table, side sills, ridge ornaments, spire crockets, parapet tips', () => {
+  for (const s of ['Tower string-course gold bands', 'Tower side lancet hood balls', 'Spire mid-height crocket rings', 'Gallery balustrade newel balls', 'Belfry spandrel panels', 'Lantern base corner urns', 'Dormer finial rods', 'Wing cornice end volutes', 'Knight spear tips', 'Ground niche shelf stones', 'Upper window hood upstands', 'Buttress face niches', 'Portal step gilded nosings', 'Tympanum saint pedestals', 'Archivolt prophet plinths', 'Tower base plinth water table', 'Wing side window sills', 'Ridge tile end ornaments', 'Spire base pinnacle crocket balls', 'Lantern parapet gold tips']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
