@@ -7431,6 +7431,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A base course runs under the piers of the palace central arcade.
     box(g, 36.5, 0.3, 0.75, 0, 0.15, centralFace + 0.2, ashlar, 'Central arcade pier base course');
+
+    // Recessed apron panels fill the wall beneath each wing window apron.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const [floorY, winH] of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 1.8, 0.8, 0.1, bx, floorY - winH / 2 - 0.75, facadeZ + 0.16, ashlar, 'Wing apron panel');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

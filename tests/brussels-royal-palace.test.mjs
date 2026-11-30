@@ -3031,3 +3031,7 @@ testCase('drum joint rings mark the Academy portico column shafts', () => {
 testCase('a base course runs under the central arcade piers', () => {
   assert.match(palace, /'Central arcade pier base course'/);
 });
+
+testCase('recessed apron panels fill the wall beneath each wing window', () => {
+  assert.match(palace, /'Wing apron panel'/);
+});
