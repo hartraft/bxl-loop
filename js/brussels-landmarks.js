@@ -9567,6 +9567,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 10; i++) {
       cylinder(g, 0.98, 0.98, 0.12, -174 + i * 4, 6, 19.5, materials.warmStone, 10).name = 'Academy portico drum joint';
     }
+
+    // Windows pierce the end faces of both Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        box(g, 0.2, 3.0, 1.8, side * 91, 8, 414 + i * 6, materials.glass, 'Palace of the Nation wing end window');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

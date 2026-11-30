@@ -3035,3 +3035,7 @@ testCase('a base course runs under the central arcade piers', () => {
 testCase('recessed apron panels fill the wall beneath each wing window', () => {
   assert.match(palace, /'Wing apron panel'/);
 });
+
+testCase('windows pierce the end faces of both Palace of the Nation wings', () => {
+  assert.match(palace, /'Palace of the Nation wing end window'/);
+});
