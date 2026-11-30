@@ -4213,3 +4213,7 @@ testCase('Academy Palace main door', () => {
 testCase('Academy portico capital blocks', () => {
   assert.match(palace, /'Academy portico capital block'/);
 });
+
+testCase('Academy garden south wall', () => {
+  assert.match(palace, /'Academy garden south wall'/);
+});

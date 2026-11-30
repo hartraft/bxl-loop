@@ -11116,6 +11116,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 8; i++) {
       box(g, 1.5, 0.4, 1.5, -174 + i * 4, 12.2, 19.5, materials.paleStone, 'Academy portico capital block');
     }
+
+    // A low wall closes the Academy Palace garden to the south toward the square.
+    box(g, 64, 2.8, 0.8, -168, 1.4, 56, materials.paleStone, 'Academy garden south wall');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
