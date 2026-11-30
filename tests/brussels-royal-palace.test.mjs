@@ -3672,3 +3672,7 @@ testCase('Terrasson balustrade corner posts', () => {
 testCase('Dome lantern cupola rim', () => {
   assert.match(palace, /'Dome lantern cupola rim'/);
 });
+
+testCase('Dome lantern finial ball', () => {
+  assert.match(palace, /'Dome lantern finial ball'/);
+});
