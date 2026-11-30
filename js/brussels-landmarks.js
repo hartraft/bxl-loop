@@ -12851,6 +12851,28 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         quoin.rotation.y = Math.atan2(-(Math.cos(endA) * r * 0.55), -Math.sin(endA) * r);
       }
     }
+    // Round 153: the city (west) face of the quadriga pedestal carries the access door to the
+    // exhibition room under the quadriga (spiral staircase flanked by the elevator).
+    box(arch, 2, 3, 0.15, 0, 42.6, -3.55, bronze, 'Quadriga pedestal city-face access door (to the exhibition room under the quadriga)');
+    // Round 154: twelve bluestone buttresses stiffen the outside of the 1905 hemicycle rear wall.
+    for (let k = 0; k < 12; k++) {
+      const a = Math.PI * (0.18 + 0.64 * (k + 0.5) / 12);
+      const but = box(g, 2.2, 14, 1.8, Math.cos(a) * 150.8, 7, 6 + Math.sin(a) * 150.8 * 0.55, stone, `Hemicycle rear wall outer buttress ${k + 1}/12 (bluestone)`);
+      but.rotation.y = Math.atan2(-(Math.cos(a) * 150.8 * 0.55), -Math.sin(a) * 150.8);
+    }
+    // Round 155: a ridge lantern runs along the north hall's saddleback skylight, with eight crest
+    // ornaments (Royal Museum of the Armed Forces, sole tenant since 1923).
+    box(g, 70, 2.6, 3, 140, 33, 196, roof, 'North hall skylight ridge lantern');
+    for (let i = 0; i < 8; i++) mesh(g, new THREE.SphereGeometry(0.6, 8, 6), cutStone, 140, 34.6, 196 - 77 + i * 22, 'North hall skylight ridge crest ornament');
+    // Round 156: the south hall (Palais Mondial, Autoworld since 1986) carries its own ridge
+    // lantern on the saddleback roof.
+    box(g, 70, 3, 3, -140, 33.5, 196, roof, 'South hall (Palais Mondial) skylight ridge lantern');
+    for (let i = 0; i < 8; i++) mesh(g, new THREE.SphereGeometry(0.6, 8, 6), cutStone, -140, 35.2, 196 - 77 + i * 22, 'South hall skylight ridge crest ornament');
+    // Round 160: the IRPA building (1962, avenue de la Renaissance side) has an entrance portico
+    // with four columns and a row of five windows on its park face.
+    box(g, 20, 10, 8, 380, 5, -240, stone, 'IRPA 1962 entrance portico (avenue de la Renaissance side)');
+    for (const dx of [-8, -3, 3, 8]) cylinder(g, 0.5, 0.6, 10, 380 + dx, 5, -236.2, stone, 10).name = 'IRPA portico column';
+    for (let i = 0; i < 5; i++) box(g, 3, 6, 0.3, 380 - 8 + i * 4, 5, -235.8, materials.glass, `IRPA portico window ${i + 1}/5`);
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
@@ -13495,6 +13517,48 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.14, 0.2, 3.2, 10 + dx, 2.2, 322, materials.dark, 8).name = 'Rond-point Merode tree trunk';
       mesh(g, new THREE.SphereGeometry(1.8, 10, 8), materials.lawn, 10 + dx, 5.4, 322, 'Rond-point Merode tree crown');
     }
+    // Round 157: glass globes on the 48 esplanade lamp heads (double per post).
+    {
+      const globeGeo = new THREE.SphereGeometry(0.5, 10, 8);
+      const globes = new THREE.InstancedMesh(globeGeo, materials.glass, 48);
+      globes.name = 'Esplanade lamp glass globes (48 heads)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 12; i++) {
+        for (const side of [-1, 1]) {
+          const z = -155 + i * 14;
+          dummy.position.set(side * 56 - 0.7, 7.9, z);
+          dummy.updateMatrix();
+          globes.setMatrixAt(n++, dummy.matrix);
+          dummy.position.set(side * 56 + 0.7, 7.9, z);
+          dummy.updateMatrix();
+          globes.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      globes.count = n;
+      g.add(globes);
+    }
+    // Round 158: slat lines on the 16 park benches (3 slats per bench = 48).
+    {
+      const slatGeo = new THREE.BoxGeometry(2.2, 0.06, 0.14);
+      const slats = new THREE.InstancedMesh(slatGeo, materials.dark, 48);
+      slats.name = 'Park bench slats (3 per bench x 16 benches)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) {
+        for (const side of [-1, 1]) {
+          for (let k = 0; k < 3; k++) {
+            dummy.position.set(side * 20, 0.84 + k * 0.07, 40 + i * 26);
+            dummy.updateMatrix();
+            slats.setMatrixAt(n++, dummy.matrix);
+          }
+        }
+      }
+      slats.count = n;
+      g.add(slats);
+    }
+    // Round 159: a golden crescent crowns the mosque's central dome.
+    mesh(g, new THREE.TorusGeometry(1.1, 0.16, 6, 20), materials.gold, 272, 20.9, -339, 'Great Mosque dome crescent finial').rotation.x = Math.PI / 2;
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.

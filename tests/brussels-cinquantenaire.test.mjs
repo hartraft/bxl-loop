@@ -919,3 +919,42 @@ testCase('round 152: rond-point Merode ring + planted island + 2 trees at the ea
   assert.ok(surroundings.includes('Rond-point Merode planted island'));
   assert.ok(surroundings.includes('Rond-point Merode tree crown'));
 });
+
+testCase('round 153: city-face access door to the exhibition room under the quadriga', () => {
+  assert.match(cinquantenaire, /box\(arch, 2, 3, 0\.15, 0, 42\.6, -3\.55, bronze, 'Quadriga pedestal city-face access door/);
+});
+
+testCase('round 154: 12 bluestone outer buttresses on the hemicycle rear wall', () => {
+  assert.match(cinquantenaire, /for \(let k = 0; k < 12; k\+\+\)/);
+  assert.match(cinquantenaire, /Hemicycle rear wall outer buttress \$\{k \+ 1\}\/12 \(bluestone\)/);
+});
+
+testCase('round 155: north hall skylight ridge lantern + 8 crest ornaments', () => {
+  assert.ok(cinquantenaire.includes('North hall skylight ridge lantern'));
+  assert.ok(cinquantenaire.includes('North hall skylight ridge crest ornament'));
+});
+
+testCase('round 156: south hall (Palais Mondial / Autoworld) skylight ridge lantern + crests', () => {
+  assert.ok(cinquantenaire.includes('South hall (Palais Mondial) skylight ridge lantern'));
+  assert.ok(cinquantenaire.includes('South hall skylight ridge crest ornament'));
+});
+
+testCase('round 157: 48 glass globes on the esplanade lamp heads', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(globeGeo, materials\.glass, 48\)/);
+  assert.ok(surroundings.includes('Esplanade lamp glass globes (48 heads)'));
+});
+
+testCase('round 158: 48 bench slats (3 x 16 park benches)', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(slatGeo, materials\.dark, 48\)/);
+  assert.ok(surroundings.includes('Park bench slats (3 per bench x 16 benches)'));
+});
+
+testCase('round 159: golden crescent on the mosque dome', () => {
+  assert.ok(surroundings.includes('Great Mosque dome crescent finial'));
+});
+
+testCase('round 160: IRPA 1962 entrance portico (4 columns, 5 windows, Renaissance side)', () => {
+  assert.ok(cinquantenaire.includes('IRPA 1962 entrance portico (avenue de la Renaissance side)'));
+  assert.ok(cinquantenaire.includes('IRPA portico column'));
+  assert.match(cinquantenaire, /IRPA portico window \$\{i \+ 1\}\/5/);
+});
