@@ -2738,3 +2738,7 @@ testCase('mullions divide the Place Royale colonnade windows', () => {
 testCase('keystones crown the Place Royale colonnade windows', () => {
   assert.match(palace, /'Place Royale colonnade window keystone'/);
 });
+
+testCase('a cap finishes the south avant-corps cornice', () => {
+  assert.match(palace, /'South avant-corps cornice cap'/);
+});
