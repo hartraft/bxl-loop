@@ -3158,3 +3158,7 @@ testCase('gravel cross paths traverse the park east and west of the avenue', () 
   assert.match(palace, /'Park west cross path'/);
   assert.match(palace, /'Park east cross path'/);
 });
+
+testCase('stone benches ring the octagonal Hermes basin', () => {
+  assert.match(palace, /'Park octagonal basin bench'/);
+});

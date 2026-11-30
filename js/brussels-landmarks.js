@@ -9738,6 +9738,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Gravel cross paths traverse the park lawn east and west of the central avenue.
     box(g, 6, 0.08, 336, -60, 0.05, 232, materials.pavingA, 'Park west cross path');
     box(g, 6, 0.08, 336, 60, 0.05, 232, materials.pavingA, 'Park east cross path');
+
+    // Stone benches ring the octagonal Hermes basin where visitors sit.
+    for (let bk = 0; bk < 4; bk++) {
+      const ba = bk * Math.PI / 2 + Math.PI / 4;
+      const bench = box(g, 2.4, 0.14, 0.7, Math.cos(ba) * 15.8, 0.5, 262 + Math.sin(ba) * 15.8, materials.warmStone, 'Park octagonal basin bench');
+      bench.rotation.y = -ba;
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
