@@ -3584,3 +3584,7 @@ testCase('Rear range rear window sills', () => {
 testCase('South avant-corps window sills', () => {
   assert.match(palace, /'South avant-corps window sill'/);
 });
+
+testCase('Curved gallery entablature dentils', () => {
+  assert.match(palace, /'Curved gallery entablature dentil'/);
+});
