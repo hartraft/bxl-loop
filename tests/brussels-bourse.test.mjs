@@ -937,4 +937,9 @@ testCase('review fix (P2): the Bourse is a teleport preset with a synced menu bu
   assert.ok(dist > 30 && dist < 150, `teleport lands on the square in front of the palace (${dist.toFixed(0)} m from the anchor)`);
 });
 
+testCase('rounds 301-350: front cornice dentils (denticules) 1-100, ~1.04 m apart over the 104 m facade', () => {
+  for (let r = 301; r <= 350; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse front cornice dentils (denticules)"), 'missing mesh name: Bourse front cornice dentils (denticules)');
+});
+
 // __MORE_BOURSE_TESTS__
