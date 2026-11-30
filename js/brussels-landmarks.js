@@ -5563,6 +5563,136 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     signBrackets.count = plaques.length;
     signBrackets.name = 'Street sign wall brackets';
     plaza.add(signBrackets);
+    const gp9 = new THREE.Object3D();
+    // R484: alternating paving tone bands run the length of the square, as in the real
+    // 1883/1899 calepinage's banded courses.
+    {
+      const bands = new THREE.InstancedMesh(new THREE.BoxGeometry(107, 0.02, 4.4), materials.pavingB, 7);
+      for (let i = 0; i < 7; i++) { gp9.position.set(0, -0.045, -27 + i * 9); gp9.updateMatrix(); bands.setMatrixAt(i, gp9.matrix); }
+      bands.count = 7; bands.name = 'Grand-Place banded paving courses'; plaza.add(bands);
+    }
+    // R485: chamfer cap stones along the facade kerbs.
+    {
+      const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.05, 0.24), materials.warmStone, 60);
+      let n = 0;
+      for (let i = 0; i < 30; i++) { gp9.position.set(-54 + i * 3.7, 0.1, 35.42); gp9.updateMatrix(); caps.setMatrixAt(n++, gp9.matrix); gp9.position.set(-54 + i * 3.7, 0.1, -35.42); gp9.updateMatrix(); caps.setMatrixAt(n++, gp9.matrix); }
+      caps.count = n; caps.name = 'Grand-Place kerb chamfer caps'; plaza.add(caps);
+    }
+    // R486: bronze street-name strips set into the paving at each mouth.
+    {
+      const nm = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.04, 0.3), materials.bronze, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp9.position.set(mx + dx * 3.4, 0.01, mz + dz * 3.4); gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); nm.setMatrixAt(m, gp9.matrix); gp9.rotation.y = 0; }
+      nm.count = mouths.length; nm.name = 'Grand-Place street-name paving strips'; plaza.add(nm);
+    }
+    // R487: crosswalk sett bands across each street mouth.
+    {
+      const cw = new THREE.InstancedMesh(new THREE.BoxGeometry(6.8, 0.06, 0.5), materials.warmStone, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { gp9.position.set(mx + dx * (1.2 + k * 1.5), 0.02, mz + dz * (1.2 + k * 1.5)); gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); cw.setMatrixAt(n++, gp9.matrix); gp9.rotation.y = 0; }
+      cw.count = n; cw.name = 'Grand-Place mouth crosswalk sett bands'; plaza.add(cw);
+    }
+    // R488: diagonal wear patches at the four corners of the paved field.
+    {
+      const wp = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.02, 4), materials.pavingEdge, 4);
+      for (const [cx, cz] of [[-52, -32], [52, -32], [-52, 32], [52, 32]]) { gp9.position.set(cx, 0.01, cz); gp9.rotation.y = 0.78; gp9.updateMatrix(); wp.setMatrixAt((cx < 0 ? 0 : 2) + (cz < 0 ? 0 : 1), gp9.matrix); gp9.rotation.y = 0; }
+      wp.count = 4; wp.name = 'Grand-Place corner wear patches'; plaza.add(wp);
+    }
+    // R489: junction boxes for the floodlight cables along the kerbs.
+    {
+      const jb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.24, 0.2), materials.dark, 8);
+      for (let i = 0; i < 4; i++) { gp9.position.set(-42 + i * 28, 0.12, 35.3); gp9.updateMatrix(); jb.setMatrixAt(i, gp9.matrix); gp9.position.set(-42 + i * 28, 0.12, -35.3); gp9.updateMatrix(); jb.setMatrixAt(4 + i, gp9.matrix); }
+      jb.count = 8; jb.name = 'Grand-Place floodlight junction boxes'; plaza.add(jb);
+    }
+    // R490: base plates under each street sign post.
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.06, 0.3), materials.dark, plaques.length);
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); sv.set(x, 0.03, 1.68).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); bp.setMatrixAt(i, sgd.matrix); }
+      bp.count = plaques.length; bp.name = 'Street sign post base plates'; plaza.add(bp);
+    }
+    // R491: side returns of the bronze UNESCO plaque hoods.
+    {
+      const sr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.12, 0.18), materials.bronze, plaques.length * 2);
+      let n = 0;
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); for (const side of [-1, 1]) { sv.set(x + side * 0.35, 1.68, 0.18).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); sr.setMatrixAt(n++, sgd.matrix); } }
+      sr.count = n; sr.name = 'UNESCO plaque hood side returns'; plaza.add(sr);
+    }
+    // R492: base plates under the entrance bollards.
+    {
+      const bp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.08, 0.4), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp9.position.set(mx + dx * 0.8 + (dz !== 0 ? side * 3.2 : 0), 0.04, mz + dz * 0.8 + (dx !== 0 ? side * 3.2 : 0)); gp9.updateMatrix(); bp2.setMatrixAt(n++, gp9.matrix); }
+      bp2.count = n; bp2.name = 'Grand-Place bollard base plates'; plaza.add(bp2);
+    }
+    // R493: end caps on the tactile guidance strips.
+    {
+      const ec2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.06, 0.6), materials.warmStone, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const end of [0, 1]) { gp9.position.set(mx + dx * (end ? 4.6 : 2.2), 0.03, mz + dz * (end ? 4.6 : 2.2)); gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); ec2.setMatrixAt(n++, gp9.matrix); gp9.rotation.y = 0; }
+      ec2.count = n; ec2.name = 'Grand-Place tactile strip end caps'; plaza.add(ec2);
+    }
+    // R494: diamond setts at the corners of each sett patch.
+    {
+      const dm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.07, 0.7), materials.pavingEdge, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; gp9.position.set(mx + dx * 2.2 + Math.cos(a) * 2.6, -0.02, mz + dz * 2.2 + Math.sin(a) * 2.6); gp9.rotation.y = a; gp9.updateMatrix(); dm.setMatrixAt(n++, gp9.matrix); gp9.rotation.y = 0; }
+      dm.count = n; dm.name = 'Grand-Place sett patch corner diamonds'; plaza.add(dm);
+    }
+    // R495: grate bars across the kerb drainage gullies.
+    {
+      const gb3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.03, 0.06), materials.warmStone, 28);
+      let n = 0;
+      for (let i = 0; i < 14; i++) for (const z of [35.35, -35.35]) { gp9.position.set(-53 + i * 8.2, 0.06, z); gp9.updateMatrix(); gb3.setMatrixAt(n++, gp9.matrix); }
+      gb3.count = n; gb3.name = 'Grand-Place gully grate bars'; plaza.add(gb3);
+    }
+    // R496: expansion joints across the central paved field.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.02, 66), materials.pavingEdge, 2);
+      for (let i = 0; i < 2; i++) { gp9.position.set(-8 + i * 16, 0.008, 0); gp9.updateMatrix(); ej.setMatrixAt(i, gp9.matrix); }
+      ej.count = 2; ej.name = 'Grand-Place central expansion joints'; plaza.add(ej);
+    }
+    // R497: bolts ring the Town Hall portal sett ring.
+    {
+      const bt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.dark, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp9.position.set(8.5 + Math.cos(a) * 5.2, 0.05, 28.6 + Math.sin(a) * 3.4); gp9.updateMatrix(); bt.setMatrixAt(i, gp9.matrix); }
+      bt.count = 8; bt.name = 'Grand-Place portal sett ring bolts'; plaza.add(bt);
+    }
+    // R498: bolts ring the Broodhuis forecourt sett star.
+    {
+      const bt2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.dark, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp9.position.set(Math.cos(a) * 2.6, 0.05, -25.4 + Math.sin(a) * 1.8); gp9.updateMatrix(); bt2.setMatrixAt(i, gp9.matrix); }
+      bt2.count = 8; bt2.name = 'Grand-Place Broodhuis sett star bolts'; plaza.add(bt2);
+    }
+    // R499: sett rows inside each cobbled street stub.
+    {
+      const sr2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.08, 0.9), materials.pavingB, mouths.length * 3);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 3; k++) { gp9.position.set(mx - dx * (4 + k * 2), -0.02, mz - dz * (4 + k * 2)); gp9.updateMatrix(); sr2.setMatrixAt(n++, gp9.matrix); }
+      sr2.count = n; sr2.name = 'Grand-Place street stub sett rows'; plaza.add(sr2);
+    }
+    // R500: sloped curb ramps at each street mouth for accessibility.
+    {
+      const cr = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.14, 0.8), materials.pavingEdge, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp9.position.set(mx + dx * 1.2, 0.05, mz + dz * 1.2); gp9.rotation.x = dz !== 0 ? -0.15 : 0; gp9.rotation.z = dx !== 0 ? 0.15 : 0; gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); cr.setMatrixAt(m, gp9.matrix); gp9.rotation.set(0, 0, 0); }
+      cr.count = mouths.length; cr.name = 'Grand-Place curb ramps at street mouths'; plaza.add(cr);
+    }
+    // R501: radial joint circle at the centre of the square's paved field.
+    {
+      const rc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.02, 0.5), materials.pavingEdge, 16);
+      for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; gp9.position.set(Math.cos(a) * 6, 0.007, Math.sin(a) * 6); gp9.rotation.y = a; gp9.updateMatrix(); rc.setMatrixAt(i, gp9.matrix); gp9.rotation.y = 0; }
+      rc.count = 16; rc.name = 'Grand-Place central radial joints'; plaza.add(rc);
+    }
+    // R502: street-name stones set into the kerb line at each mouth.
+    {
+      const sn = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.16, 0.2), materials.warmStone, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp9.position.set(mx + dx * 0.9, 0.1, mz + dz * 0.9); gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); sn.setMatrixAt(m, gp9.matrix); gp9.rotation.y = 0; }
+      sn.count = mouths.length; sn.name = 'Grand-Place kerb street-name stones'; plaza.add(sn);
+    }
+    // R503: cable clips fastening the floodlight conduits.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.05, 0.14), materials.dark, 24);
+      for (let i = 0; i < 12; i++) { gp9.position.set(-48 + i * 8.7, 0.05, 35.15); gp9.updateMatrix(); cc.setMatrixAt(i, gp9.matrix); gp9.position.set(-48 + i * 8.7, 0.05, -35.15); gp9.updateMatrix(); cc.setMatrixAt(12 + i, gp9.matrix); }
+      cc.count = 24; cc.name = 'Grand-Place conduit cable clips'; plaza.add(cc);
+    }
   }
 
   addLandmark('grandPlace', grandPlace);

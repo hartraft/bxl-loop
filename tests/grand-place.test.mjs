@@ -1397,3 +1397,9 @@ test('rounds 464-483: Broodhuis details — arch impost blocks, hood label stops
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 484-503: square paving and street-furniture details — banded courses, kerb caps, name strips, crosswalks, wear patches, junction boxes, sign base plates, plaque hood returns, bollard plates, tactile end caps, patch diamonds, gully bars, expansion joints, sett bolts, stub rows, curb ramps, radial joints, kerb name stones, cable clips', () => {
+  for (const s of ['banded paving courses', 'kerb chamfer caps', 'street-name paving strips', 'mouth crosswalk sett bands', 'corner wear patches', 'floodlight junction boxes', 'post base plates', 'plaque hood side returns', 'bollard base plates', 'tactile strip end caps', 'sett patch corner diamonds', 'gully grate bars', 'central expansion joints', 'portal sett ring bolts', 'sett star bolts', 'street stub sett rows', 'curb ramps at street mouths', 'central radial joints', 'kerb street-name stones', 'conduit cable clips']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
