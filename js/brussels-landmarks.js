@@ -11027,6 +11027,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.52, 0.52, 0.06, side * 9, 0.18, 425 + i * 15, materials.dark, 8).name = 'Rue Royale tree guard cap';
       }
     }
+
+    // Ridge strips crown the colonnade roofs of the Place Royale.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.2, 61, side * 36, 9.6, 500, materials.roof, 'Place Royale colonnade roof ridge');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

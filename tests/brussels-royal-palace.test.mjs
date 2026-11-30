@@ -4144,3 +4144,7 @@ testCase('Park corner pier finials', () => {
 testCase('Rue Royale tree guard caps', () => {
   assert.match(palace, /'Rue Royale tree guard cap'/);
 });
+
+testCase('Place Royale colonnade roof ridges', () => {
+  assert.match(palace, /'Place Royale colonnade roof ridge'/);
+});
