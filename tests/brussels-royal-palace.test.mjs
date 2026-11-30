@@ -2410,3 +2410,7 @@ testCase('a transom bar crosses the portico door fanlight', () => {
 testCase('a sett crosswalk crosses the Rue Royale at the park exit', () => {
   assert.match(palace, /'Rue Royale crosswalk'/);
 });
+
+testCase('end blocks close both ends of each wing balcony rail cap', () => {
+  assert.match(palace, /'Wing rail cap end block'/);
+});

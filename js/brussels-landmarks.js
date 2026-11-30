@@ -7087,6 +7087,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A transom bar crosses the portico door fanlight.
     box(g, 2.6, 0.05, 0.04, 0, 8.3, centralFace + 0.3, bronze, 'Fanlight transom bar');
+
+    // End blocks close both ends of each wing balcony rail cap.
+    for (const side of wingXs) {
+      for (const e of [-1, 1]) {
+        box(g, 0.14, 0.08, 0.62, side + e * (wingW / 2 + 0.02), 8.0, facadeZ + 0.62, bronze, 'Wing rail cap end block');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
