@@ -10500,6 +10500,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the gatehouse cornice of the Royal Stables.
     box(g, 13.4, 0.12, 5.4, -70, 15.85, -71, materials.warmStone, 'Royal Stables gatehouse cornice cap');
+
+    // A kerb ring edges the Royal Stables courtyard paving.
+    box(g, 36.6, 0.18, 0.4, -70, 0.1, -68, materials.pavingEdge, 'Royal Stables courtyard kerb');
+    box(g, 36.6, 0.18, 0.4, -70, 0.1, -108, materials.pavingEdge, 'Royal Stables courtyard kerb');
+    box(g, 0.4, 0.18, 40.6, -88, 0.1, -88, materials.pavingEdge, 'Royal Stables courtyard kerb');
+    box(g, 0.4, 0.18, 40.6, -52, 0.1, -88, materials.pavingEdge, 'Royal Stables courtyard kerb');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
