@@ -7877,6 +7877,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -11; dx <= 11; dx += 1.1) {
       box(g, 0.4, 0.5, 0.5, dx, 22.9, 10.2, moulding, 'Central corps cornice modillion');
     }
+
+    // Parapet strips edge the facade tops of both wing mansards.
+    for (const x of wingXs) {
+      box(g, wingW + 0.6, 0.35, 0.5, x, 20.6, facadeZ + 0.2, moulding, 'Wing mansard parapet');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

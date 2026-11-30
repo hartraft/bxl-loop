@@ -3692,3 +3692,7 @@ testCase('South pediment tympanum panel', () => {
 testCase('Central corps cornice modillions', () => {
   assert.match(palace, /'Central corps cornice modillion'/);
 });
+
+testCase('Wing mansard parapets', () => {
+  assert.match(palace, /'Wing mansard parapet'/);
+});
