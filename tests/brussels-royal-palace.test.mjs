@@ -3816,3 +3816,7 @@ testCase('Academy boundary wall cap', () => {
 testCase('BELvue pavilion pediment', () => {
   assert.match(palace, /'BELvue pavilion pediment'/);
 });
+
+testCase('BELvue dormer sills', () => {
+  assert.match(palace, /'BELvue dormer sill'/);
+});

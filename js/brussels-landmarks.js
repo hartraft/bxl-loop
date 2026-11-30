@@ -10619,6 +10619,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const bvPed = new THREE.Shape();
     bvPed.moveTo(-6, 0); bvPed.lineTo(6, 0); bvPed.lineTo(0, 2.2); bvPed.closePath();
     mesh(g, new THREE.ShapeGeometry(bvPed), materials.warmStone, 168, 23.2, 21.3, 'BELvue pavilion pediment');
+
+    // Sills sit under the BELvue roof dormer windows.
+    for (const dx of [-6, 0, 6]) {
+      box(g, 1.4, 0.15, 0.4, 168 + dx, 24.0, 26.5, materials.warmStone, 'BELvue dormer sill');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
