@@ -4377,3 +4377,7 @@ testCase('Dome clock ticks', () => {
 testCase('Rear range cornice dentils', () => {
   assert.match(palace, /'Rear range cornice dentil'/);
 });
+
+testCase('South avant-corps cornice dentil course', () => {
+  assert.match(palace, /'South avant-corps cornice dentil course'/);
+});

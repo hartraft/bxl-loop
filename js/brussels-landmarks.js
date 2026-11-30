@@ -8248,6 +8248,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -50; dx <= 50; dx += 1.6) {
       box(g, 0.3, 0.3, 0.4, dx, 17.95, -47.7, moulding, 'Rear range cornice dentil');
     }
+
+    // A dentil course runs under the south avant-corps cornice.
+    for (let dx = -12; dx <= 12; dx += 1.2) {
+      box(g, 0.3, 0.3, 0.4, dx, 19.85, -63.55, moulding, 'South avant-corps cornice dentil course');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
