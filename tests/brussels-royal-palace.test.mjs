@@ -4168,3 +4168,7 @@ testCase('Wing bay pilaster neckings', () => {
 testCase('Dome drum oculus frames', () => {
   assert.match(palace, /'Dome drum oculus frame'/);
 });
+
+testCase('Rear wing cornice modillions', () => {
+  assert.match(palace, /'Rear wing cornice modillion'/);
+});

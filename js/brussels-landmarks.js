@@ -8126,6 +8126,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const f of [[0, 7.95], [0, -9.95], [8.95, -1], [-9.95, -1]]) {
       box(g, 1.7, 1.7, 0.15, f[0], 26.0, f[1], ashlar, 'Dome drum oculus frame');
     }
+
+    // Modillions line the underside of the rear wing cornices.
+    for (const side of [-1, 1]) {
+      for (let dz = -20; dz <= 20; dz += 2) {
+        box(g, 0.35, 0.45, 0.45, side * 45, 17.9, -33 + dz, moulding, 'Rear wing cornice modillion');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
