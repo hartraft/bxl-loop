@@ -11368,6 +11368,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A grille panel closes the east side of the Academy Palace garden.
     box(g, 0.08, 2.6, 24, -136, 1.3, 64, materials.dark, 'Academy garden east grille panel');
+
+    // A stone surround frames the BELvue north-face door.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 4.8, 0.5, 168 + side * 2.2, 2.4, 50.25, materials.warmStone, 'BELvue north door surround');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

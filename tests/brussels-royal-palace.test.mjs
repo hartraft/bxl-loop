@@ -4421,3 +4421,7 @@ testCase('Academy portico pediment cap', () => {
 testCase('Academy garden east grille panel', () => {
   assert.match(palace, /'Academy garden east grille panel'/);
 });
+
+testCase('BELvue north door surround', () => {
+  assert.match(palace, /'BELvue north door surround'/);
+});
