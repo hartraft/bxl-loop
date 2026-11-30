@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 135;
+const EXPECTED_ROUNDS = 160;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -281,4 +281,30 @@ testCase('rounds 121-135: seven 305 m platforms, safety lines, tactile strips, n
   assert.match(gdn, /'GdN deck west safety top rail'/);
   assert.match(gdn, /'GdN deck east safety top rail'/);
   assert.match(gdn, /'GdN signal head \(feu de signalisation\)'/);
+});
+
+testCase('rounds 136-143: 112 canopy columns + 7 platform canopy roofs (300 m each)', () => {
+  assert.match(gdn, /cols\.count = n; cols\.name = 'GdN platform canopy columns \(112 piliers d\\'auvent\)'/);
+  assert.match(gdn, /box\(g, 300, 0\.3, 8, 0, 12, -34, materials\.concrete, 'GdN platform 1 canopy roof/);
+  assert.match(gdn, /box\(g, 300, 0\.3, 8, 0, 12, -106, materials\.concrete, 'GdN platform 7 canopy roof/);
+});
+
+testCase('rounds 144-160: fascia, gutters, downpipes, lighting, brackets, joints, wind screens, hangers, hatches, kerbs, coffers, gables, beams, sleeves, upstands', () => {
+  assert.match(gdn, /fa\.count = 7; fa\.name = 'GdN canopy fascia beams/);
+  assert.match(gdn, /gu\.count = 7; gu\.name = 'GdN canopy gutters/);
+  assert.match(gdn, /dp\.name = 'GdN canopy downpipes/);
+  assert.match(gdn, /'GdN canopy ' \+ \(p \+ 1\) \+ ' lighting strip'/);
+  assert.match(gdn, /br\.count = n; br\.name = 'GdN canopy column brackets'/);
+  assert.match(gdn, /ej\.name = 'GdN canopy roof expansion joints'/);
+  assert.match(gdn, /'GdN platform ' \+ \(p \+ 1\) \+ ' south wind screen'/);
+  assert.match(gdn, /sh\.count = 7; sh\.name = 'GdN canopy sign hangers'/);
+  assert.match(gdn, /'GdN canopy ' \+ \(p \+ 1\) \+ ' roof access hatch'/);
+  assert.match(gdn, /ke\.count = 7; ke\.name = 'GdN platform deck kerbs'/);
+  assert.match(gdn, /cof\.name = 'GdN canopy coffered underside panels'/);
+  assert.match(gdn, /'GdN canopy ' \+ \(p \+ 1\) \+ ' south gable infill'/);
+  assert.match(gdn, /'GdN canopy ' \+ \(p \+ 1\) \+ ' north gable infill'/);
+  assert.match(gdn, /'GdN canopy ' \+ \(p \+ 1\) \+ ' longitudinal beam'/);
+  assert.match(gdn, /tb\.name = 'GdN canopy transverse beams'/);
+  assert.match(gdn, /sl\.name = 'GdN canopy column sleeves'/);
+  assert.match(gdn, /up\.name = 'GdN canopy roof waterproofing upstands'/);
 });

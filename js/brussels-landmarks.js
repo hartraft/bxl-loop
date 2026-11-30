@@ -13415,6 +13415,137 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 28.6, 0.5, 0.5, 0, 17.2, -71, materials.dark, 'GdN signal gantry beam');
       box(g, 1.2, 1.8, 0.4, 0, 16, -71, materials.dark, 'GdN signal head (feu de signalisation)');
     }
+    // Round 136: platform canopy columns — 16 per platform, every 20 m (auvents des quais, protected 2025).
+    {
+      const cols = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28, 0.34, 4.4, 10), materials.concrete, 7 * 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 9.8, -34 - p * 12); d.updateMatrix(); cols.setMatrixAt(n++, d.matrix); }
+      cols.count = n; cols.name = 'GdN platform canopy columns (112 piliers d\'auvent)';
+      g.add(cols);
+    }
+    // Rounds 137-143: one canopy roof per platform — 300 m long slabs at 12 m over each quai.
+    // Round 137: platform 1 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -34, materials.concrete, 'GdN platform 1 canopy roof (auvent quai 1)');
+    // Round 138: platform 2 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -46, materials.concrete, 'GdN platform 2 canopy roof (auvent quai 2)');
+    // Round 139: platform 3 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -58, materials.concrete, 'GdN platform 3 canopy roof (auvent quai 3)');
+    // Round 140: platform 4 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -70, materials.concrete, 'GdN platform 4 canopy roof (auvent quai 4)');
+    // Round 141: platform 5 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -82, materials.concrete, 'GdN platform 5 canopy roof (auvent quai 5)');
+    // Round 142: platform 6 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -94, materials.concrete, 'GdN platform 6 canopy roof (auvent quai 6)');
+    // Round 143: platform 7 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -106, materials.concrete, 'GdN platform 7 canopy roof (auvent quai 7)');
+    // Round 144: canopy fascia beams along the track edge of each roof.
+    {
+      const fa = new THREE.InstancedMesh(new THREE.BoxGeometry(300, 0.5, 0.3), materials.concrete, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 11.95, -34 - p * 12 + 4.1); d.updateMatrix(); fa.setMatrixAt(p, d.matrix); }
+      fa.count = 7; fa.name = 'GdN canopy fascia beams (bandeaux d\'auvent)';
+      g.add(fa);
+    }
+    // Round 145: gutter along each canopy fascia.
+    {
+      const gu = new THREE.InstancedMesh(new THREE.BoxGeometry(300, 0.12, 0.25), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 11.8, -34 - p * 12 + 4.35); d.updateMatrix(); gu.setMatrixAt(p, d.matrix); }
+      gu.count = 7; gu.name = 'GdN canopy gutters (gouttieres d\'auvent)';
+      g.add(gu);
+    }
+    // Round 146: downpipes at canopy fascia, every 40 m.
+    {
+      const dp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.07, 4.6, 6), materials.dark, 7 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 8; k++) { d.position.set(-140 + k * 40, 9.8, -34 - p * 12 + 4.4); d.updateMatrix(); dp.setMatrixAt(n++, d.matrix); }
+      dp.count = n; dp.name = 'GdN canopy downpipes (descentes)';
+      g.add(dp);
+    }
+    // Round 147: lighting strips under each canopy roof.
+    for (let p = 0; p < 7; p++) box(g, 298, 0.1, 0.15, 0, 11.8, -34 - p * 12, materials.glass, 'GdN canopy ' + (p + 1) + ' lighting strip');
+    // Round 148: steel brackets tying columns to canopy roofs.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.4, 1.4), materials.dark, 112);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 12.1, -34 - p * 12); d.updateMatrix(); br.setMatrixAt(n++, d.matrix); }
+      br.count = n; br.name = 'GdN canopy column brackets';
+      g.add(br);
+    }
+    // Round 149: canopy roof expansion joints every 50 m.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.06, 8), materials.dark, 7 * 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 6; k++) { d.position.set(-125 + k * 50, 12.16, -34 - p * 12); d.updateMatrix(); ej.setMatrixAt(n++, d.matrix); }
+      ej.count = n; ej.name = 'GdN canopy roof expansion joints';
+      g.add(ej);
+    }
+    // Round 150: wind screens (glass) at the south end of each platform under the canopy.
+    for (let p = 0; p < 7; p++) box(g, 0.15, 2.6, 8, 146, 9.2, -34 - p * 12, materials.glass, 'GdN platform ' + (p + 1) + ' south wind screen');
+    // Round 151: sign hangers under canopies for the quai number signs.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.8, 0.06), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(148, 11.4, -34 - p * 12); d.updateMatrix(); sh.setMatrixAt(p, d.matrix); }
+      sh.count = 7; sh.name = 'GdN canopy sign hangers';
+      g.add(sh);
+    }
+    // Round 152: roof access hatches on each canopy.
+    for (let p = 0; p < 7; p++) box(g, 1.2, 0.1, 1.2, -100 + p * 30, 12.18, -34 - p * 12, materials.dark, 'GdN canopy ' + (p + 1) + ' roof access hatch');
+    // Round 153: kerb along the hall-side edge of each canopy roofline on the deck.
+    {
+      const ke = new THREE.InstancedMesh(new THREE.BoxGeometry(300, 0.25, 0.25), materials.pavingEdge, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 7.75, -34 - p * 12 - 4.4); d.updateMatrix(); ke.setMatrixAt(p, d.matrix); }
+      ke.count = 7; ke.name = 'GdN platform deck kerbs';
+      g.add(ke);
+    }
+    // Round 154: coffered underside panels under each canopy, instanced.
+    {
+      const cof = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.12, 1.6), materials.concrete, 7 * 15);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 15; k++) { d.position.set(-145 + k * 20, 11.78, -34 - p * 12 - 2 + (k % 2) * 3); d.updateMatrix(); cof.setMatrixAt(n++, d.matrix); }
+      cof.count = n; cof.name = 'GdN canopy coffered underside panels';
+      g.add(cof);
+    }
+    // Round 155: south gable infill walls at the end of each canopy.
+    for (let p = 0; p < 7; p++) box(g, 0.3, 4.4, 8, 150, 9.8, -34 - p * 12, materials.concrete, 'GdN canopy ' + (p + 1) + ' south gable infill');
+    // Round 156: north gable infill walls at the end of each canopy.
+    for (let p = 0; p < 7; p++) box(g, 0.3, 4.4, 8, -150, 9.8, -34 - p * 12, materials.concrete, 'GdN canopy ' + (p + 1) + ' north gable infill');
+    // Round 157: longitudinal beam over the column line of each canopy.
+    for (let p = 0; p < 7; p++) box(g, 300, 0.5, 0.5, 0, 12.25, -34 - p * 12, materials.concrete, 'GdN canopy ' + (p + 1) + ' longitudinal beam');
+    // Round 158: transverse canopy beams every 20 m, instanced.
+    {
+      const tb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.4, 8), materials.concrete, 7 * 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 12.1, -34 - p * 12); d.updateMatrix(); tb.setMatrixAt(n++, d.matrix); }
+      tb.count = n; tb.name = 'GdN canopy transverse beams';
+      g.add(tb);
+    }
+    // Round 159: column sleeves at mid-height, instanced.
+    {
+      const sl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.36, 0.36, 0.6, 10), materials.dark, 112);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 9.8, -34 - p * 12); d.updateMatrix(); sl.setMatrixAt(n++, d.matrix); }
+      sl.count = n; sl.name = 'GdN canopy column sleeves';
+      g.add(sl);
+    }
+    // Round 160: waterproofing upstand around each canopy roof edge.
+    {
+      const up = new THREE.InstancedMesh(new THREE.BoxGeometry(300, 0.2, 0.12), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const e of [-4.05, 4.05]) { d.position.set(0, 12.28, -34 - p * 12 + e); d.updateMatrix(); up.setMatrixAt(n++, d.matrix); }
+      up.count = n; up.name = 'GdN canopy roof waterproofing upstands';
+      g.add(up);
+    }
     // __GDN_ROUNDS__
   });
 
