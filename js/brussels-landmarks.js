@@ -13474,6 +13474,147 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       gp22.position.set(0, 0.032, 0); gp22.updateMatrix(); ot5.setMatrixAt(0, gp22.matrix);
       ot5.count = 1; ot5.name = 'Grand-Place center star outer tip gold ring'; plaza.add(ot5);
     }
+    const gp23 = new THREE.Object3D();
+    // R1621: gilded pins inner-line two cobble rows, as in the real calepinage.
+    {
+      const ip = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.gold, 32);
+      let n = 0;
+      for (const r of [4, 9]) for (let c = 0; c < 16; c++) { gp23.position.set(-43 + c * 6.9, 0.03, -29 + r * 4.9 + (r % 2) * 0.45); gp23.updateMatrix(); ip.setMatrixAt(n++, gp23.matrix); }
+      ip.count = n; ip.name = 'Grand-Place cobble inner gold pins'; plaza.add(ip);
+    }
+    // R1622: a gilded bead row runs along the kerb face mid, as on the real kerb stones.
+    {
+      const kf2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 18);
+      let n = 0;
+      for (let i = 0; i < 9; i++) for (const z of [34.8, -34.8]) { gp23.position.set(-47 + i * 11.75, 0.25, z); gp23.updateMatrix(); kf2.setMatrixAt(n++, gp23.matrix); }
+      kf2.count = n; kf2.name = 'Grand-Place kerb face mid gold beads'; plaza.add(kf2);
+    }
+    // R1623: gilded beads top each street-mouth threshold, as on the real thresholds.
+    {
+      const tt3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp23.position.set(mx + dx * 1.0, 0.4, mz + dz * 1.0); gp23.updateMatrix(); tt3.setMatrixAt(n++, gp23.matrix); }
+      tt3.count = n; tt3.name = 'Grand-Place threshold top gold beads'; plaza.add(tt3);
+    }
+    // R1624: gilded beads base each tactile strip, as on the real guidance strips.
+    {
+      const tb7 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, mouths.length * 3);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (let d = 3.5; d <= 10.5; d += 3.5) { gp23.position.set(mx + dx * d, 0.045, mz + dz * d); gp23.updateMatrix(); tb7.setMatrixAt(n++, gp23.matrix); }
+      }
+      tb7.count = n; tb7.name = 'Grand-Place tactile base gold beads'; plaza.add(tb7);
+    }
+    // R1625: gilded beads mid-way up each floodlight bracket, as on the real brackets.
+    {
+      const bm7 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 24);
+      let n = 0;
+      for (let i = 0; i < 8; i++) for (const z of [35.75, -35.75]) { gp23.position.set(-48 + i * 13.7, 0.85, z); gp23.updateMatrix(); bm7.setMatrixAt(n++, gp23.matrix); }
+      for (let i = 0; i < 4; i++) for (const x of [-54.75, 54.75]) { gp23.position.set(x, 0.85, -24 + i * 16); gp23.updateMatrix(); bm7.setMatrixAt(n++, gp23.matrix); }
+      bm7.count = n; bm7.name = 'Grand-Place floodlight bracket mid gold beads'; plaza.add(bm7);
+    }
+    // R1626: gilded beads top each junction box, as on the real wiring boxes.
+    {
+      const jt3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { gp23.position.set(-48 + i * 13.7 + 0.5, 0.7, 35.62); gp23.updateMatrix(); jt3.setMatrixAt(i, gp23.matrix); }
+      jt3.count = 8; jt3.name = 'Grand-Place junction top gold beads'; plaza.add(jt3);
+    }
+    // R1627: gilded beads top each gully grate, as on the real grates.
+    {
+      const gt2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { gp23.position.set(-40 + i * 26.7, 0.065, (i % 2 ? 1 : -1) * 33.5); gp23.updateMatrix(); gt2.setMatrixAt(i, gp23.matrix); }
+      gt2.count = 4; gt2.name = 'Grand-Place gully top gold beads'; plaza.add(gt2);
+    }
+    // R1628: gilded dots top-edge each crosswalk, as on the real crossings.
+    {
+      const ce5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-2.4, 2.4]) { gp23.position.set(mx + dx * 7 + (dz !== 0 ? w : 0), 0.04, mz + dz * 7 + (dx !== 0 ? w : 0)); gp23.updateMatrix(); ce5.setMatrixAt(n++, gp23.matrix); }
+      }
+      ce5.count = n; ce5.name = 'Grand-Place crosswalk top edge gold dots'; plaza.add(ce5);
+    }
+    // R1629: a gilded mid ring marks the Town Hall forecourt, as in the real portal paving.
+    {
+      const mr6 = new THREE.InstancedMesh(new THREE.TorusGeometry(3.5, 0.04, 6, 30).rotateX(Math.PI / 2), materials.gold, 1);
+      gp23.position.set(8.5, 0.032, 27.6); gp23.updateMatrix(); mr6.setMatrixAt(0, gp23.matrix);
+      mr6.count = 1; mr6.name = 'Grand-Place Town Hall forecourt mid gold ring'; plaza.add(mr6);
+    }
+    // R1630: a gilded mid ring marks the Broodhuis forecourt, as in the real paving.
+    {
+      const mr7 = new THREE.InstancedMesh(new THREE.TorusGeometry(3.5, 0.04, 6, 30).rotateX(Math.PI / 2), materials.gold, 1);
+      gp23.position.set(0, 0.032, -33); gp23.updateMatrix(); mr7.setMatrixAt(0, gp23.matrix);
+      mr7.count = 1; mr7.name = 'Grand-Place Broodhuis forecourt mid gold ring'; plaza.add(mr7);
+    }
+    // R1631: gilded dots base the central ring at sixteen points, as in the real pattern.
+    {
+      const bd = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 16);
+      for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; gp23.position.set(Math.cos(a) * 7.5, 0.028, Math.sin(a) * 7.5); gp23.updateMatrix(); bd.setMatrixAt(i, gp23.matrix); }
+      bd.count = 16; bd.name = 'Grand-Place central ring base gold dots'; plaza.add(bd);
+    }
+    // R1632: gilded pins top mid each wear patch, as on the real worn paving.
+    {
+      const wm2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 4);
+      const pts = [[25, 8], [-25, 8], [25, -8], [-25, -8]];
+      for (let i = 0; i < 4; i++) { gp23.position.set(pts[i][0], 0.025, pts[i][1] + 2.3); gp23.updateMatrix(); wm2.setMatrixAt(i, gp23.matrix); }
+      wm2.count = 4; wm2.name = 'Grand-Place wear patch top mid gold pins'; plaza.add(wm2);
+    }
+    // R1633: gilded dots top mid each street stub, as on the real street ends.
+    {
+      const sm5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp23.position.set(mx + dx * 7, 0.035, mz + dz * 7); gp23.updateMatrix(); sm5.setMatrixAt(n++, gp23.matrix); }
+      sm5.count = n; sm5.name = 'Grand-Place stub top mid gold dots'; plaza.add(sm5);
+    }
+    // R1634: gilded beads top mid each bollard chain span, as on the real chains.
+    {
+      const ct4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-1.6, 1.6]) { gp23.position.set(mx + dx * 0.8 + (dz !== 0 ? w : 0), 0.62, mz + dz * 0.8 + (dx !== 0 ? w : 0)); gp23.updateMatrix(); ct4.setMatrixAt(n++, gp23.matrix); }
+      }
+      ct4.count = n; ct4.name = 'Grand-Place chain top mid gold beads'; plaza.add(ct4);
+    }
+    // R1635: gilded studs top mid each curb ramp, as on the real ramps.
+    {
+      const rm6 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp23.position.set(mx + dx * 1.4, 0.13, mz + dz * 1.4); gp23.updateMatrix(); rm6.setMatrixAt(n++, gp23.matrix); }
+      rm6.count = n; rm6.name = 'Grand-Place ramp top mid gold studs'; plaza.add(rm6);
+    }
+    // R1636: gilded studs edge the top of each enamel street sign board, as on the real signs.
+    {
+      const st6 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, plaques.length);
+      let n = 0;
+      for (const [front, x] of plaques) { front.updateWorldMatrix(true, false); sv.set(x, 2.74, 1.72).applyMatrix4(front.matrixWorld); gp23.position.copy(sv); gp23.rotation.set(0, front.rotation.y, 0); gp23.updateMatrix(); st6.setMatrixAt(n++, gp23.matrix); gp23.rotation.set(0, 0, 0); }
+      st6.count = n; st6.name = 'Grand-Place sign board top edge gold studs'; plaza.add(st6);
+    }
+    // R1637: gilded studs rim the top of each 2018 bronze UNESCO plaque, as on the real plaques.
+    {
+      const ur2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, plaques.length);
+      let n = 0;
+      for (const [front, x] of plaques) { front.updateWorldMatrix(true, false); sv.set(x, 4.48, 1.92).applyMatrix4(front.matrixWorld); gp23.position.copy(sv); gp23.rotation.set(0, front.rotation.y, 0); gp23.updateMatrix(); ur2.setMatrixAt(n++, gp23.matrix); gp23.rotation.set(0, 0, 0); }
+      ur2.count = n; ur2.name = 'Grand-Place UNESCO plaque top rim gold studs'; plaza.add(ur2);
+    }
+    // R1638: gilded beads top mid the diagonal joints, as in the real diagonals.
+    {
+      const dm7 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { gp23.position.set(-42 + i * 16.8, 0.018, -25 + i * 10); gp23.updateMatrix(); dm7.setMatrixAt(i, gp23.matrix); }
+      dm7.count = 6; dm7.name = 'Grand-Place diagonal top mid gold beads'; plaza.add(dm7);
+    }
+    // R1639: a gilded bead row tops the side perimeter face, as on the real boundary.
+    {
+      const pb13 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 10);
+      let n = 0;
+      for (const x of [-54.4, 54.4]) for (let i = 0; i < 5; i++) { gp23.position.set(x, 0.032, -14 + i * 7); gp23.updateMatrix(); pb13.setMatrixAt(n++, gp23.matrix); }
+      pb13.count = n; pb13.name = 'Grand-Place perimeter top face gold beads'; plaza.add(pb13);
+    }
+    // R1640: a gilded mid ring frames the centre compass star.
+    {
+      const mr8 = new THREE.InstancedMesh(new THREE.TorusGeometry(1.9, 0.035, 6, 26).rotateX(Math.PI / 2), materials.gold, 1);
+      gp23.position.set(0, 0.031, 0); gp23.updateMatrix(); mr8.setMatrixAt(0, gp23.matrix);
+      mr8.count = 1; mr8.name = 'Grand-Place center star mid gold ring'; plaza.add(mr8);
+    }
   }
 
   addLandmark('grandPlace', grandPlace);
