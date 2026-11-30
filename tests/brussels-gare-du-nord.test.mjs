@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 85;
+const EXPECTED_ROUNDS = 110;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -228,4 +228,32 @@ testCase('rounds 73-85: tower windows, fins, ledges, base entrance, crown, flood
   assert.match(gdn, /sw\.name = 'GdN tower window sills'/);
   assert.match(gdn, /'GdN tower roof access door'/);
   assert.match(gdn, /'GdN clock mechanism housing'/);
+});
+
+testCase('rounds 86-91: museum avant-corps with two setbacks, coffered ceiling, verriere', () => {
+  assert.match(gdn, /box\(g, 14, 8, 8, -98, 4, 4, materials\.paleStone, 'GdN museum avant-corps base/);
+  assert.match(gdn, /box\(g, 10, 5, 6, -98, 10\.5, 3, materials\.paleStone, 'GdN museum avant-corps second setback/);
+  assert.match(gdn, /cof\.count = n; cof\.name = 'GdN museum avant-corps coffered ceiling/);
+  assert.match(gdn, /'GdN verriere west pane/);
+  assert.match(gdn, /'GdN verriere ridge beam'/);
+  assert.match(gdn, /bars\.count = 10; bars\.name = 'GdN verriere glazing bars/);
+});
+
+testCase('rounds 92-96: monumental U-stair — landing, 20 treads, nosing, cheek walls, handrails', () => {
+  assert.match(gdn, /'GdN U-stair landing slab \(palier\)'/);
+  assert.match(gdn, /tr\.count = n; tr\.name = 'GdN U-stair treads/);
+  assert.match(gdn, /'GdN U-stair landing nosing'/);
+  assert.match(gdn, /'GdN U-stair west cheek wall'/);
+  assert.match(gdn, /'GdN U-stair handrail east'/);
+});
+
+testCase('rounds 97-110: museum hall, glazed end, columns, salon-royal pavilion, avant-corps details, skylights', () => {
+  assert.match(gdn, /box\(g, 25, 14, 22, -92\.5, 7, -11, materials\.beigeBrick, 'GdN former train-museum hall/);
+  assert.match(gdn, /'GdN museum hall glazed north end/);
+  assert.match(gdn, /cols\.count = 6; cols\.name = 'GdN museum hall columns'/);
+  assert.match(gdn, /pw\.name = 'GdN salon-royal pavilion windows/);
+  assert.match(gdn, /'GdN north end face piers'/);
+  assert.match(gdn, /'GdN museum entrance glazed doors'/);
+  assert.match(gdn, /'GdN avant-corps plinth \(pierre bleue\)'/);
+  assert.match(gdn, /'GdN museum hall skylight strip ' \+ \(i \+ 1\)/);
 });

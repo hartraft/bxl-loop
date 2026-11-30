@@ -13128,8 +13128,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     {
       const fins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 51, 0.5), materials.paleStone, 4);
       const d = new THREE.Object3D();
+      let n2 = 0;
       for (const [fx, fz] of [[93.5, -6.5], [102.5, -6.5], [93.5, -15.5], [102.5, -15.5]]) { d.position.set(fx, 25.5, fz); d.updateMatrix(); fins.setMatrixAt(n2++, d.matrix); }
-      var n2 = 0;
       fins.count = 4; fins.name = 'GdN tower corner fins';
       g.add(fins);
     }
@@ -13188,6 +13188,111 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 0.2, 2.2, 1.2, 102.56, 40, -11, materials.dark, 'GdN tower roof access door');
     // Round 85: clock mechanism housing box behind the west clock face.
     box(g, 1.6, 1.6, 1.2, 98, 44, -7.2, materials.dark, 'GdN clock mechanism housing');
+    // Round 86: the museum avant-corps projecting from the north end of the facade
+    // (monument.heritage.brussels 24192: "au nord, donnant acces au musee, ... avant-corps a deux retraits").
+    box(g, 14, 8, 8, -98, 4, 4, materials.paleStone, 'GdN museum avant-corps base (avant-corps du musee, 1er retrait)');
+    // Round 87: second setback of the avant-corps, 10 m wide, 5 m higher.
+    box(g, 10, 5, 6, -98, 10.5, 3, materials.paleStone, 'GdN museum avant-corps second setback (2e retrait)');
+    // Round 88: coffered ceiling (plafond a caissons) under the glazed roof, 5 x 3 coffers.
+    {
+      const cof = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.25, 1.1), materials.paleStone, 15);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { d.position.set(-102 + i * 2.1, 12.6, 1.2 + j * 1.8); d.updateMatrix(); cof.setMatrixAt(n++, d.matrix); }
+      cof.count = n; cof.name = 'GdN museum avant-corps coffered ceiling (plafond a caissons)';
+      g.add(cof);
+    }
+    // Round 89: the glazed roof (verriere) over the avant-corps — two sloped glass panes.
+    {
+      const pane = new THREE.BoxGeometry(10, 0.1, 4.4);
+      const p1 = mesh(g, pane, materials.glass, -98, 13.6, 1.4, 'GdN verriere west pane (verriere, aile ouest)');
+      p1.rotation.x = -0.35;
+      const p2 = mesh(g, pane, materials.glass, -98, 13.6, 4.6, 'GdN verriere east pane (verriere, aile est)');
+      p2.rotation.x = 0.35;
+    }
+    // Round 90: verriere ridge beam along the top.
+    box(g, 10.2, 0.3, 0.3, -98, 14.55, 3, materials.concrete, 'GdN verriere ridge beam');
+    // Round 91: verriere glazing bars (muntins), instanced across both panes.
+    {
+      const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 0.08, 0.08), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-98, 13.62, 0.4 + i * 0.46); d.updateMatrix(); bars.setMatrixAt(i, d.matrix); }
+      bars.count = 10; bars.name = 'GdN verriere glazing bars (meneaux de la verriere)';
+      g.add(bars);
+    }
+    // Round 92: the monumental U-shaped staircase in front of the museum avant-corps — two flights + landing
+    // ("escalier en U amenage dans un avant-corps", RTBF/BX1 2025).
+    box(g, 12, 0.5, 3, -98, 0.25, 11, materials.paleStone, 'GdN U-stair landing slab (palier)');
+    // Round 93: U-stair flight treads, 10 per flight, instanced.
+    {
+      const tr = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.22, 0.45), materials.paleStone, 20);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const s of [-1, 1]) for (let i = 0; i < 10; i++) {
+        d.position.set(-98 + s * 4.5, 0.11 + i * 0.22, 9.6 - i * 0.45 * s * -1);
+        d.position.z = 9.6 + (s < 0 ? i * 0.45 : -i * 0.45);
+        d.updateMatrix(); tr.setMatrixAt(n++, d.matrix);
+      }
+      tr.count = n; tr.name = 'GdN U-stair treads (marches de l\'escalier en U)';
+      g.add(tr);
+    }
+    // Round 94: landing edge nosing strip.
+    box(g, 12, 0.08, 0.2, -98, 0.52, 9.55, materials.blueStone, 'GdN U-stair landing nosing');
+    // Round 95: blue-stone cheek walls along both U-stair flights.
+    box(g, 0.5, 1.6, 5.4, -103.6, 0.8, 10.4, materials.blueStone, 'GdN U-stair west cheek wall');
+    box(g, 0.5, 1.6, 5.4, -92.4, 0.8, 10.4, materials.blueStone, 'GdN U-stair east cheek wall');
+    // Round 96: dark steel handrails along the flights.
+    box(g, 0.08, 0.08, 5.2, -103.2, 2.2, 10.4, materials.dark, 'GdN U-stair handrail west');
+    box(g, 0.08, 0.08, 5.2, -92.8, 2.2, 10.4, materials.dark, 'GdN U-stair handrail east');
+    // Round 97: the former train-museum hall volume at the north end (protected 2025).
+    box(g, 25, 14, 22, -92.5, 7, -11, materials.beigeBrick, 'GdN former train-museum hall (salle de l\'ancien musee du train)');
+    // Round 98: museum hall roof slab and parapet.
+    box(g, 25, 0.7, 22, -92.5, 14.35, -11, materials.concrete, 'GdN museum hall roof');
+    box(g, 25, 0.8, 0.4, -92.5, 15, -0.2, materials.concrete, 'GdN museum hall parapet west');
+    // Round 99: great glazed end wall of the museum hall on its north face.
+    box(g, 24, 11, 0.3, -92.5, 6.5, -21.85, materials.glass, 'GdN museum hall glazed north end (verriere du musee)');
+    // Round 100: hall columns along the museum hall west edge, 6 instanced.
+    {
+      const cols = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.4, 13, 10), materials.paleStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-103 + i * 4.2, 6.5, -1.2); d.updateMatrix(); cols.setMatrixAt(i, d.matrix); }
+      cols.count = 6; cols.name = 'GdN museum hall columns';
+      g.add(cols);
+    }
+    // Round 101: salon-royal pavilion windows — 3 per storey, 2 storeys.
+    {
+      const pw = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 2.2, 0.15), materials.glass, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 2; f++) for (let i = 0; i < 3; i++) { d.position.set(-103.5 + i * 4.5, 2.6 + f * 4, -1.1); d.updateMatrix(); pw.setMatrixAt(n++, d.matrix); }
+      pw.count = n; pw.name = 'GdN salon-royal pavilion windows (pavillon du salon royal)';
+      g.add(pw);
+    }
+    // Round 102: salon-royal pavilion entrance door.
+    box(g, 2.2, 3, 0.2, -98, 1.5, -1.05, materials.dark, 'GdN salon-royal pavilion door');
+    // Round 103: pavilion cornice above the 2 storeys.
+    box(g, 14.6, 0.5, 18.6, -98, 9.5, -10, materials.paleStone, 'GdN salon-royal pavilion cornice');
+    // Round 104: north end face piers (x = -105 plane) — 4 piers.
+    {
+      const np = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 16, 0.9), materials.paleStone, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-105.35, 8, -18 + i * 6); d.rotation.y = Math.PI / 2; d.updateMatrix(); np.setMatrixAt(i, d.matrix); }
+      np.count = 4; np.name = 'GdN north end face piers';
+      g.add(np);
+    }
+    // Round 105: north end stone base band.
+    box(g, 0.5, 3.2, 22, -105.25, 1.6, -11, materials.paleStone, 'GdN north end stone base band');
+    // Round 106: museum entrance — glazed double door on the avant-corps front (z = 8 face).
+    box(g, 5, 3.6, 0.2, -98, 1.8, 8.05, materials.glass, 'GdN museum entrance glazed doors');
+    // Round 107: avant-corps flanking windows.
+    box(g, 2, 3, 0.15, -103, 5.5, 8.02, materials.glass, 'GdN avant-corps window west');
+    box(g, 2, 3, 0.15, -93, 5.5, 8.02, materials.glass, 'GdN avant-corps window east');
+    // Round 108: avant-corps cornice under the coffered ceiling.
+    box(g, 14.4, 0.4, 8.4, -98, 8.2, 4, materials.paleStone, 'GdN avant-corps cornice');
+    // Round 109: avant-corps blue-stone plinth.
+    box(g, 14.4, 0.5, 8.4, -98, 0.25, 4, materials.blueStone, 'GdN avant-corps plinth (pierre bleue)');
+    // Round 110: museum hall roof skylight strips (3).
+    for (let i = 0; i < 3; i++) box(g, 20, 0.12, 1.6, -92.5, 14.75, -6 + i * 5, materials.glass, 'GdN museum hall skylight strip ' + (i + 1));
     // __GDN_ROUNDS__
   });
 
