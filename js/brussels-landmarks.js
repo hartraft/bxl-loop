@@ -10117,6 +10117,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.4, 0.35, 2.2, side * 25.5, 0.18, 400.3, materials.pavingEdge, 'Palace of the Nation peristyle step kerb');
     }
+
+    // Gilded balls finial the heads of the park avenue lamps.
+    for (let lz = 70; lz <= 390; lz += 32) {
+      for (const lx of [-7, 7]) {
+        mesh(g, new THREE.SphereGeometry(0.16, 8, 6), materials.gold, lx, 5.15, lz, 'Park avenue lamp finial');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3424,3 +3424,7 @@ testCase('shutters flank the central French doors', () => {
 testCase('modillions line the south avant-corps cornice', () => {
   assert.match(palace, /'South avant-corps cornice modillion'/);
 });
+
+testCase('gilded finials top the park avenue lamps', () => {
+  assert.match(palace, /'Park avenue lamp finial'/);
+});
