@@ -2434,3 +2434,7 @@ testCase('kerbs edge both sides of the Rue Royale paving', () => {
 testCase('a cap closes the top of the second stylobate step', () => {
   assert.match(palace, /'Stylobate second step cap'/);
 });
+
+testCase('a projecting plinth bases the Place Royale facade block', () => {
+  assert.match(palace, /'Place Royale base plinth'/);
+});
