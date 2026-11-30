@@ -4433,3 +4433,7 @@ testCase('BELvue roof terrace finial', () => {
 testCase('Royal Stables gatehouse finial', () => {
   assert.match(palace, /'Royal Stables gatehouse finial'/);
 });
+
+testCase('Royal Stables courtyard corner piers', () => {
+  assert.match(palace, /'Royal Stables courtyard corner pier'/);
+});
