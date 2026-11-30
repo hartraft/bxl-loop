@@ -9593,6 +9593,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.07, 0.11, 5, -120 + side * 7, 2.5, -52, materials.dark, 8).name = 'Place du Trone lamp';
       mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, -120 + side * 7, 5.2, -52, 'Place du Trone lamp globe');
     }
+
+    // Stone bases anchor the Place du Trone lamp standards.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.2, 0.3, -120 + side * 7, 0.1, -52, materials.paleStone, 'Place du Trone lamp base');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
