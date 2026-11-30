@@ -11536,6 +11536,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.34, 0.34, 0.7, side * 3.5, 5.2, 430 + i * 20, materials.glass, 8).name = 'Rue Royale lamp glass cage';
       }
     }
+
+    // Reveal blocks frame the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      const wx = -27 + i * 6.75;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 6.5, 0.3, wx + side * 1.2, 7.5, 496.0, materials.warmStone, 'Place Royale window reveal');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

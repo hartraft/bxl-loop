@@ -4546,3 +4546,7 @@ testCase('Park side gate finials', () => {
 testCase('Rue Royale lamp glass cages', () => {
   assert.match(palace, /'Rue Royale lamp glass cage'/);
 });
+
+testCase('Place Royale window reveals', () => {
+  assert.match(palace, /'Place Royale window reveal'/);
+});
