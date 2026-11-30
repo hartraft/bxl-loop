@@ -11362,6 +11362,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 7; i++) {
       box(g, 2.6, 0.18, 0.35, -168 - 24 + i * 8, 14.4, 20.9, materials.warmStone, 'Academy Palace window hood');
     }
+
+    // A cap strip outlines the Academy Palace portico pediment.
+    box(g, 12, 0.16, 0.3, -168, 14.6, 19.65, materials.warmStone, 'Academy portico pediment cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -4413,3 +4413,7 @@ testCase('Palace of the Nation main door surround', () => {
 testCase('Academy Palace window hoods', () => {
   assert.match(palace, /'Academy Palace window hood'/);
 });
+
+testCase('Academy portico pediment cap', () => {
+  assert.match(palace, /'Academy portico pediment cap'/);
+});
