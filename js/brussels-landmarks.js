@@ -11216,6 +11216,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 17; i++) {
       box(g, 0.5, 0.8, 0.2, -24 + i * 3, 16.15, 402.0, materials.warmStone, 'Palace of the Nation frieze triglyph');
     }
+
+    // Cap strips outline the wing pediments of the Palace of the Nation.
+    for (const side of [-1, 1]) {
+      box(g, 12, 0.18, 0.4, side * 70, 16.15, 406.85, materials.warmStone, 'Palace of the Nation wing pediment cap');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -4299,3 +4299,7 @@ testCase('Portico column base rings', () => {
 testCase('Palace of the Nation frieze triglyphs', () => {
   assert.match(palace, /'Palace of the Nation frieze triglyph'/);
 });
+
+testCase('Palace of the Nation wing pediment caps', () => {
+  assert.match(palace, /'Palace of the Nation wing pediment cap'/);
+});
