@@ -8289,6 +8289,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Mullion bars divide the four oculi of the dome drum.
+    for (const f of [[0, 7.95], [0, -9.95], [8.95, -1], [-9.95, -1]]) {
+      box(g, 0.06, 1.2, 0.1, f[0], 26.0, f[1], bronze, 'Dome drum oculus mullion');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

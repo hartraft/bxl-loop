@@ -4469,3 +4469,7 @@ testCase('Portico arch spandrel panels', () => {
 testCase('Wing ground opening reveals', () => {
   assert.match(palace, /'Wing ground opening reveal'/);
 });
+
+testCase('Dome drum oculus mullions', () => {
+  assert.match(palace, /'Dome drum oculus mullion'/);
+});
