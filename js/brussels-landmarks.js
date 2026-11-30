@@ -15897,6 +15897,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 26, 0.3, 18, 0, 0.15, 170.5, materials.pavingA, 'Rue de la Régence stub (axis on the palace portico)');
     box(g, 28, 0.34, 1.6, 0, 0.16, 162.2, materials.pavingEdge, 'Rue de la Régence stub south edge');
     for (const x of [-12.5, 12.5]) box(g, 1.6, 0.34, 18, x, 0.16, 170.5, materials.pavingEdge, 'Rue de la Régence stub side edge');
+    // The three surrounding streets at their real lower levels (inventory 30442: 11.10 m
+    // below the place at rue des Minimes, 6 m at rue de Wynants, 4.80 m at rue aux Laines).
+    box(g, 12, 0.25, 190, 103, -8.0, 0, materials.pavingB, 'Rue des Minimes roadway (11.10 m below the place)');
+    box(g, 170, 0.25, 12, 0, -6.4, -101, materials.pavingB, 'Rue de Wynants roadway (6 m below the place)');
+    box(g, 12, 0.25, 190, -103, -5.0, 0, materials.pavingB, 'Rue aux Laines roadway (4.80 m below the place)');
     // Place Jean Jacobs, the small square at the foot of rue de Wynants in the Marolles.
     box(g, 34, 0.3, 26, 0, -7.35, -122, materials.pavingA, 'Place Jean Jacobs paving (foot of rue de Wynants)');
     box(g, 36, 0.34, 1.6, 0, -7.34, -134, materials.pavingEdge, 'Place Jean Jacobs south sett border');
