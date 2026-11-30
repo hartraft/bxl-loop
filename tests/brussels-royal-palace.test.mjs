@@ -3588,3 +3588,7 @@ testCase('South avant-corps window sills', () => {
 testCase('Curved gallery entablature dentils', () => {
   assert.match(palace, /'Curved gallery entablature dentil'/);
 });
+
+testCase('Perron step side strings', () => {
+  assert.match(palace, /'Perron step side string'/);
+});

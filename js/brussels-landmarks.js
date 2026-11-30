@@ -7812,6 +7812,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Cheek strings close the sides of the perron flight.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 1.1, 3.4, side * 8.6, 0.55, centralFace + 1.2, ashlar, 'Perron step side string');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
