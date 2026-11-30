@@ -7684,6 +7684,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.1, 3.4, 0.1, -10 + i * 5 + side * 2.3, 13.5, centralFace + 0.22, shadow, 'Central window shutter');
       }
     }
+
+    // Modillions line the underside of the south avant-corps cornice.
+    for (let dx = -12; dx <= 12; dx += 1.2) {
+      box(g, 0.4, 0.5, 0.5, dx, 19.9, -63.55, moulding, 'South avant-corps cornice modillion');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

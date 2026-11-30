@@ -3420,3 +3420,7 @@ testCase('sett borders edge the garden walk', () => {
 testCase('shutters flank the central French doors', () => {
   assert.match(palace, /'Central window shutter'/);
 });
+
+testCase('modillions line the south avant-corps cornice', () => {
+  assert.match(palace, /'South avant-corps cornice modillion'/);
+});
