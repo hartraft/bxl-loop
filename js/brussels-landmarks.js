@@ -8719,6 +8719,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 56 + step * 0.7, 0.46, 0.7, 0, 0.5 + step * 0.5, 95 - step * 0.6, light, 'Monumental entrance stair (full-width emmarchement)');
     }
     box(g, 58, 3.0, 20, 0, 5.0, 78, stone, 'Main entrance terrace');
+    // The peristyle floor is 3,500 m² of natural stone (Regie des Batiments, phase 1).
+    box(g, 58, 0.3, 18, 0, 6.65, 77, materials.pavingA, 'Peristyle natural stone paving (3500 m²)');
     // Four monumental marble statues of the great orators and legislators of Antiquity stand
     // at the foot of the grand stairs: Demosthenes and Lycurgus (A. Cattier) on the west side,
     // Cicero and Ulpian (A.F. Boure) on the east side.
@@ -9006,6 +9008,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 152, 0.34, 3, 0, 0.16, 89.8, materials.pavingEdge, 'Place Poelaert south sett border');
     box(g, 152, 0.34, 3, 0, 0.16, 161.2, materials.pavingEdge, 'Place Poelaert north sett border');
     for (const x of [-75, 75]) box(g, 3, 0.34, 72, x, 0.16, 126, materials.pavingEdge, 'Place Poelaert side sett border');
+    // Balustrade of the belvédère de la Place Poelaert along the west and north esplanade
+    // edges — the déambulatoire 63 m above the lower city (fr.wikipedia, Belvédère).
+    for (let z = 118; z <= 160; z += 4) {
+      box(g, 0.5, 1.2, 0.5, 88.5, 0.9, z, weathered, 'Belvédère balustrade (west edge)');
+    }
+    box(g, 0.6, 0.35, 44, 88.5, 1.65, 139, weathered, 'Belvédère balustrade top rail (west edge)');
+    for (let x = 58; x <= 88; x += 4) {
+      box(g, 0.5, 1.2, 0.5, x, 0.9, 161.8, weathered, 'Belvédère balustrade (north edge)');
+    }
+    box(g, 32, 0.35, 0.6, 73, 1.65, 161.8, weathered, 'Belvédère balustrade top rail (north edge)');
     // Monument national a l'Infanterie Belge (A. De Mol / E. Vereycken, 1935) on the esplanade:
     // a great bluestone obelisk on a raised platform, crowned by a gilded royal crown ringed by
     // four soldiers, with a bronze winged Victory at its foot.

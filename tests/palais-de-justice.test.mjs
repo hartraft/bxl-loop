@@ -113,6 +113,8 @@ test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur gr
   assert.ok(palace.includes("'Monument aux Marolles plinth (1980)'"), 'Monument aux Marolles below rue de Wynants');
   assert.ok(palace.includes("'South portico entablature rue de Wynants'"), 'south facade gets its tall monumental axial portico');
   assert.ok(palace.includes('sp.moveTo(-16, 0); sp.lineTo(0, 8); sp.lineTo(16, 0);'), 'south pediment enlarged');
+  assert.ok(palace.includes("'Peristyle natural stone paving (3500 m²)'"), 'peristyle stone floor');
+  assert.ok(palace.includes("'Belvédère balustrade (west edge)'"), 'belvedere balustrade on the esplanade edges');
   const grilles = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => c.name.startsWith("cour d'honneur grille"));
   assert.equal(grilles.length, 2);
   for (const gr of grilles) assert.equal(gr.z, 93.5, 'grille colliders match the rendered grille at the stair head');
