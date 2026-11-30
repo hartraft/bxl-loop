@@ -7198,6 +7198,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.3, 7, 0.35, side * 2.1, 3.5, -63.6, ashlar, 'South door jamb');
     }
     box(g, 4.6, 0.3, 0.4, 0, 7.2, -63.6, ashlar, 'South door lintel');
+
+    // A bronze kick plate protects the foot of the south avant-corps axial door.
+    box(g, 3.8, 0.5, 0.06, 0, 0.4, -63.58, bronze, 'South door kick plate');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
