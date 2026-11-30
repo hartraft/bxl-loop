@@ -4076,3 +4076,7 @@ testCase('Dome clock surround cap', () => {
 testCase('Rear range window mullions', () => {
   assert.match(palace, /'Rear range window mullion'/);
 });
+
+testCase('South avant-corps window mullions', () => {
+  assert.match(palace, /'South avant-corps window mullion'/);
+});

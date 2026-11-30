@@ -8077,6 +8077,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let rw = 0; rw < 10; rw++) {
       box(g, 0.06, 3.2, 0.05, -45 + rw * 10, 11, -60.02, bronze, 'Rear range window mullion');
     }
+
+    // Muntin bars divide both window registers of the south avant-corps.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 0.06, 3.4, 0.05, wx, 13.5, -63.45, bronze, 'South avant-corps window mullion');
+      box(g, 0.06, 2.6, 0.05, wx, 7.0, -63.45, bronze, 'South avant-corps window mullion');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
