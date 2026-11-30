@@ -2480,3 +2480,7 @@ testCase('stone bases anchor the garden walk border posts', () => {
 testCase('a tympanum panel fills the Place Royale pediment', () => {
   assert.match(palace, /'Place Royale tympanum'/);
 });
+
+testCase('an acroterion crowns the Place Royale pediment apex', () => {
+  assert.match(palace, /'Place Royale acroterion'/);
+});

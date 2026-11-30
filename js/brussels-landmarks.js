@@ -8822,6 +8822,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A tympanum panel fills the Place Royale pediment.
     box(g, 14, 1.6, 0.1, 0, 13.2, 496.45, materials.paleStone, 'Place Royale tympanum');
+
+    // An acroterion crowns the apex of the Place Royale pediment.
+    mesh(g, new THREE.SphereGeometry(0.45, 10, 8), materials.warmStone, 0, 15.2, 496.4, 'Place Royale acroterion');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
