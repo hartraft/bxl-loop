@@ -10253,6 +10253,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett field paves the west side of the Place du Trône.
     box(g, 60, 0.1, 20, -150, 0.02, -60, materials.pavingA, 'Place du Trône west sett field');
+
+    // Modillions line the underside of the Rue Royale hotel cornices.
+    for (const side of [-1, 1]) {
+      for (let fz = 416; fz <= 494; fz += 3) {
+        box(g, 0.5, 0.4, 0.5, side * 12.5, 12.0, fz, materials.warmStone, 'Rue Royale facade modillion');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
