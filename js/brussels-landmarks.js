@@ -9113,6 +9113,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.7, 0.5, 0.8, side * 33.4, 0.25, 476 + i * 12, materials.paleStone, 'Place Royale colonnade pilaster base');
       }
     }
+
+    // Capitals finish the Place Royale colonnade pilasters.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.7, 0.4, 0.8, side * 33.4, 9.0, 476 + i * 12, materials.paleStone, 'Place Royale colonnade pilaster capital');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
