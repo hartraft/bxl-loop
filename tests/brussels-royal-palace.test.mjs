@@ -2592,3 +2592,7 @@ testCase('a lamp stands at the centre of the Place Royale square', () => {
   assert.match(palace, /'Place Royale square lamp'/);
   assert.match(palace, /'Place Royale square lamp globe'/);
 });
+
+testCase('a tympanum panel fills the south avant-corps pediment', () => {
+  assert.match(palace, /'South pediment tympanum'/);
+});

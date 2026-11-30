@@ -7163,6 +7163,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // String courses band the south rear avant-corps (Throne Room) of the palace.
     box(g, 24, 0.22, 0.3, 0, 15.5, -63.55, ashlar, 'South string course piano');
     box(g, 24, 0.22, 0.3, 0, 8.5, -63.55, ashlar, 'South string course ground');
+
+    // A tympanum panel fills the pediment of the palace south rear avant-corps.
+    box(g, 16, 1.6, 0.1, 0, 21.6, -63.62, ashlar, 'South pediment tympanum');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
