@@ -3356,3 +3356,7 @@ testCase('scrolls finish the perron side rails', () => {
 testCase('modillions ring the dome base cornice', () => {
   assert.match(palace, /'Dome base cornice modillion'/);
 });
+
+testCase('modillions line the BELvue main cornice', () => {
+  assert.match(palace, /'BELvue main cornice modillion'/);
+});

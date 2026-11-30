@@ -10019,6 +10019,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(2.1, 10, 8), materials.lawn, side * 100, 5.0, tz, 'Place des Palais tree crown');
       }
     }
+
+    // Modillions line the underside of the BELvue main cornice on the square facade.
+    for (let dx = -18; dx <= 18; dx += 1.5) {
+      box(g, 0.4, 0.5, 0.5, 168 + dx, 21.9, 20.9, materials.warmStone, 'BELvue main cornice modillion');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
