@@ -8746,6 +8746,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 2.6, 1.2, 2.6, 0, 32.6, 72, weathered, 'Minerva bust plinth (portico attic)');
     cylinder(g, 0.55, 0.7, 2.8, 0, 34.6, 72, light, 12);
     mesh(g, new THREE.SphereGeometry(0.6, 12, 10), light, 0, 37.2, 72, 'Buste de Minerve-Athena (J. Ducaju) on the portico attic');
+    // The bust is helmeted (en.wikipedia: "a helmeted bust of Themis ... by Joseph Ducaju").
+    mesh(g, new THREE.SphereGeometry(0.68, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2.4), light, 0, 37.2, 72, 'Ducaju bust helmet');
+    box(g, 0.14, 1.0, 0.5, 0, 38.3, 72, light, 'Ducaju bust helmet crest');
     box(g, 160, 1.3, 3.0, 0, 34, 75.2, light, 'North façade entablature');
     for (let x = -78; x <= 78; x += 3.2) {
       box(g, 0.55, 1.5, 0.55, x, 35.4, 75.2, weathered, 'North façade balustrade');
@@ -9006,12 +9009,38 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 2.6, 13, 2.6, 88, 7.3, 118, liftGlass, 'Ascenseur Place Poelaert glazed shaft');
     box(g, 2.0, 2.6, 2.0, 88, 3.2, 118, recess, 'Ascenseur Place Poelaert cabin');
     box(g, 3.2, 0.8, 3.2, 88, 14.2, 118, zinc, 'Ascenseur Place Poelaert roof cap');
+    // The "Poelaertliften" are a twin installation: a second glazed shaft beside the first.
+    box(g, 4.4, 1.0, 4.4, 88, 0.8, 124, bluestone, 'Ascenseur Place Poelaert second base');
+    box(g, 2.6, 13, 2.6, 88, 7.3, 124, liftGlass, 'Ascenseur Place Poelaert second glazed shaft');
+    box(g, 2.0, 2.6, 2.0, 88, 5.2, 124, recess, 'Ascenseur Place Poelaert second cabin');
+    box(g, 3.2, 0.8, 3.2, 88, 14.2, 124, zinc, 'Ascenseur Place Poelaert second roof cap');
     // The real terrace rests on a massive retaining massif, plainly visible from
     // rue de Wynants (south) and rue des Minimes (west) where the plateau drops to the Marolles.
     box(g, 190, 3.5, 4, 0, -2.6, -90.5, weathered, 'South massif retaining tier (rue de Wynants)');
     box(g, 194, 3.5, 4, 0, -5.9, -92.5, weathered, 'South massif lower tier (rue de Wynants)');
     box(g, 4, 3.5, 181, 95, -2.6, 0, weathered, 'West massif retaining tier (rue des Minimes)');
     box(g, 4, 3.5, 185, 97.5, -5.9, 0, weathered, 'West massif lower tier (rue des Minimes)');
+    // Mansard attic storey behind each range attic — real but invisible from the street
+    // (UNESCO tentative list 5357: "la plupart des ailes disposent derrière l'attique d'un
+    // étage mansardé, invisible depuis la rue").
+    for (const z of [61.5, -61.5]) {
+      box(g, 150, 3.6, 8, 0, 35.4, z, slate, 'Range mansard attic storey (invisible from the street)');
+      box(g, 152, 0.6, 8.6, 0, 37.5, z, zinc, 'Range mansard roof');
+    }
+    // Surrounding buildings of the real place: the Hôtel de Mérode-Westerloo (no 6 place
+    // Poelaert / 23 rue aux Laines, classé 1997) on the east side of the esplanade...
+    box(g, 26, 24, 34, -88, 12.3, 138, weathered, 'Hôtel de Mérode-Westerloo (6 place Poelaert / 23 rue aux Laines, classé)');
+    mesh(g, new THREE.ConeGeometry(15.5, 7, 4), slate, -88, 28.5, 138, 'Hôtel de Mérode-Westerloo hipped roof');
+    box(g, 28, 1.4, 36, -88, 24.9, 138, stone, 'Hôtel de Mérode-Westerloo cornice');
+    for (let z = 128; z <= 148; z += 5) for (const y of [6, 14, 22]) {
+      box(g, 0.35, 3.2, 1.8, -75.9, y, z, recess, 'Hôtel de Mérode-Westerloo window (rue aux Laines side)');
+    }
+    // ...and the former hôtel "La Régence" (Ernest Jaspar, 1928-29, éclectique néo-Louis XIV)
+    // at no 3 place Poelaert, on the north side toward rue de la Régence.
+    box(g, 36, 22, 26, -30, 11.3, 172, ochre, 'Ancien hôtel La Régence (E. Jaspar, 1928-29, néo-Louis XIV)');
+    mesh(g, new THREE.ConeGeometry(14, 8, 4), slate, -30, 26.2, 172, 'Hôtel La Régence mansard roof');
+    box(g, 38, 1.2, 28, -30, 22.6, 172, weathered, 'Hôtel La Régence cornice');
+    for (let x = -42; x <= -18; x += 6) box(g, 1.8, 3.4, 0.35, x, 8, 185.1, recess, 'Hôtel La Régence window (place Poelaert side)');
   });
   addLandmark('cinquantenaire', (g) => {
     // Parc du Cinquantenaire: a full architectural ensemble on the great east-west axis.
