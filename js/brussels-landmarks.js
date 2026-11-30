@@ -7776,6 +7776,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 0.6, 0.3, -10 + i * 5 + side * 2.6, 8.5, centralFace + 0.3, ashlar, 'Portico arch springer');
       }
     }
+
+    // Small plinths base each baluster of the central balcony rail.
+    for (let bx = -4; bx <= 4; bx += 0.8) {
+      box(g, 0.12, 0.12, 0.7, bx, 11.45, centralFace + 0.72, ashlar, 'Central balcony baluster base');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

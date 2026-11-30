@@ -3568,3 +3568,7 @@ testCase('Wing arcade keystone garlands', () => {
 testCase('Portico arch springers', () => {
   assert.match(palace, /'Portico arch springer'/);
 });
+
+testCase('Central balcony baluster bases', () => {
+  assert.match(palace, /'Central balcony baluster base'/);
+});
