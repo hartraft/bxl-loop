@@ -9549,6 +9549,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 8; i++) {
       cylinder(g, 0.78, 0.78, 0.12, -24 + i * 6.85, 5, 401.5, materials.warmStone, 10).name = 'Peristyle column drum joint';
     }
+
+    // Drum joint rings mark the shafts of the Academy Palace portico columns.
+    for (let i = 0; i < 10; i++) {
+      cylinder(g, 0.98, 0.98, 0.12, -174 + i * 4, 6, 19.5, materials.warmStone, 10).name = 'Academy portico drum joint';
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3023,3 +3023,7 @@ testCase('a cap finishes the central arcade impost course', () => {
 testCase('drum joint rings mark the peristyle column shafts', () => {
   assert.match(palace, /'Peristyle column drum joint'/);
 });
+
+testCase('drum joint rings mark the Academy portico column shafts', () => {
+  assert.match(palace, /'Academy portico drum joint'/);
+});
