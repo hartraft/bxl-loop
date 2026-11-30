@@ -7677,6 +7677,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.25, 0.07, 3.4, side * 3.1, 0.05, 12.2, ashlar, 'Garden walk sett border');
     }
+
+    // Shutters flank each central piano nobile French door.
+    for (let i = 0; i < 5; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 1.1, 3.4, 0.1, -10 + i * 5 + side * 2.3, 13.5, centralFace + 0.22, shadow, 'Central window shutter');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

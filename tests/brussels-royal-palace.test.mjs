@@ -3416,3 +3416,7 @@ testCase('a top rail rings the dome crown balustrade', () => {
 testCase('sett borders edge the garden walk', () => {
   assert.match(palace, /'Garden walk sett border'/);
 });
+
+testCase('shutters flank the central French doors', () => {
+  assert.match(palace, /'Central window shutter'/);
+});
