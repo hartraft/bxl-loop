@@ -1799,3 +1799,9 @@ test('rounds 1801-1820: guild-house set S — arc opening reveal dots, lintel ce
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1821-1840: Town Hall batch R — lancet glass top pins, lancet mullion lower beads, buttress sloped top pins, arcade pier capital beads, wing glass mid dots, balcony baluster top pins, merlon top face beads, tower string front lower dots, belfry louver slat beads, lantern pier mid pins, spire rib mid beads, dragon shield bead, halo upper arc pins, portal arch inner dots, portal column bases, shaft corner pins, wing gable apex beads, cornice dentil mid dots, niche statue base pins, parapet coping joint beads', () => {
+  for (const s of ['Lancet glass top gold pins', 'Lancet mullion lower gold beads', 'Buttress sloped top gold pins', 'Wing arcade pier capital gold beads', 'Wing window glass mid gold dots', 'Balcony baluster top gold pins', 'Merlon top face gold beads', 'Tower string front lower gold dots', 'Belfry louver slat gold beads', 'Lantern pier mid gold pins', 'Spire rib mid gold beads', 'Dragon shield center gold bead', 'Halo upper arc gold pins', 'Portal arch inner gold dots', 'Portal column base gold beads', 'Tower shaft corner gold pins', 'Wing gable apex gold bead', 'Cornice dentil mid gold dots', 'Facade niche statue base gold pins', 'Parapet coping joint gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
