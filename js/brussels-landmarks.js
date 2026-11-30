@@ -6378,6 +6378,170 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 2; i++) { th18.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.9), eaveY + 1.0, 0.65); th18.updateMatrix(); ic.setMatrixAt(i, th18.matrix); }
       ic.count = 2; ic.name = 'Parapet inner corner gold balls'; root.add(ic);
     }
+    const th19 = new THREE.Object3D();
+    // R1261: gilded horizontal glints cross each lancet pane, as on the real glazing.
+    {
+      const hg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.05, 0.02), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th19.position.set(x, y + 1.2, 0.28); th19.updateMatrix(); hg.setMatrixAt(n++, th19.matrix); }
+      }
+      hg.count = n; hg.name = 'Lancet glass horizontal gold glints'; root.add(hg);
+    }
+    // R1262: gilded pins cap each buttress top, as on the real pinnacle weatherings.
+    {
+      const pinN4 = bays / 2 + 1;
+      const tp6 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, pinN4);
+      let n = 0;
+      for (let i = 0; i <= bays; i += 2) { th19.position.set(-width / 2 + i * bayW, height + 0.35, 0.18); th19.updateMatrix(); tp6.setMatrixAt(n++, th19.matrix); }
+      tp6.count = n; tp6.name = 'Buttress top cap gold pins'; root.add(tp6);
+    }
+    // R1263: gilded beads bed the top of every arcade pier base, as on the real pier feet.
+    {
+      const pb5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) {
+        const pierOff = segW / 2 - 0.17;
+        for (const px of [x - pierOff, x + pierOff]) { th19.position.set(px, 0.22, 0.5); th19.updateMatrix(); pb5.setMatrixAt(n++, th19.matrix); }
+      }
+      pb5.count = n; pb5.name = 'Arcade pier base top gold beads'; root.add(pb5);
+    }
+    // R1264: gilded beads butt each knight statue's spear, as on the real arcade figures.
+    {
+      const sb9 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) {
+        const pierOff = segW / 2 - 0.17;
+        for (const px of [x - pierOff, x + pierOff]) { th19.position.set(px - 0.18, 7.5, 0.32); th19.updateMatrix(); sb9.setMatrixAt(n++, th19.matrix); }
+      }
+      sb9.count = n; sb9.name = 'Knight spear butt gold beads'; root.add(sb9);
+    }
+    // R1265: gilded balls end both wing cornice tops, as on the real wing cornices.
+    {
+      const we = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 4);
+      let n = 0;
+      for (const [wx0, ww] of [[eastWingX, 15], [westWingX, 32]]) {
+        for (const side of [-1, 1]) { th19.position.set(wx0 + side * ww / 2, height - 0.25, 0.45); th19.updateMatrix(); we.setMatrixAt(n++, th19.matrix); }
+      }
+      we.count = n; we.name = 'Wing cornice top end gold balls'; root.add(we);
+    }
+    // R1266: gilded balls end every tower string course on the sides, as on the real shaft.
+    {
+      const se4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 10);
+      let n = 0;
+      for (const y of [9, 19, 29, 39, 49]) {
+        for (const side of [-1, 1]) { th19.position.set(side * (towerW / 2 + 0.45), y + 0.28, 0); th19.updateMatrix(); se4.setMatrixAt(n++, th19.matrix); }
+      }
+      se4.count = n; se4.name = 'Tower string course side end gold balls'; tower.add(se4);
+    }
+    // R1267: a gilded top rail crosses the portal door leaves, as on the real bronze doors.
+    {
+      const tr2 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.06, 0.06), materials.gold, 1);
+      th19.position.set(0, 3.5, towerW / 2 + 0.3); th19.updateMatrix(); tr2.setMatrixAt(0, th19.matrix);
+      tr2.count = 1; tr2.name = 'Portal door top gold rail'; tower.add(tr2);
+    }
+    // R1268: gilded bottom rails stiffen each belfry louver, as on the real lantern louvers.
+    {
+      const bl = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.05, 0.08), materials.gold, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) {
+        const y0 = 60.6 + level * 6.6;
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th19.position.set(Math.cos(a) * 3.7, y0 + 1.0, Math.sin(a) * 3.7); th19.rotation.y = -a; th19.updateMatrix(); bl.setMatrixAt(n++, th19.matrix); th19.rotation.y = 0; }
+      }
+      bl.count = n; bl.name = 'Belfry louver bottom gold rails'; tower.add(bl);
+    }
+    // R1269: gilded beads top each lantern parapet panel, as on the real lantern parapet.
+    {
+      const pt7 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 6, 5), materials.gold, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) {
+        const y0 = 60.6 + level * 6.6;
+        for (let i = 0; i < 8; i++) { const a = (i + 0.5) * Math.PI / 4; th19.position.set(Math.cos(a) * 4.8, y0 + 6.6, Math.sin(a) * 4.8); th19.updateMatrix(); pt7.setMatrixAt(n++, th19.matrix); }
+      }
+      pt7.count = n; pt7.name = 'Lantern parapet top gold beads'; tower.add(pt7);
+    }
+    // R1270: gilded balls ring the spire ribs low, as on the real openwork spire.
+    {
+      const lr5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th19.position.set(Math.cos(a) * 3.6, 84, Math.sin(a) * 3.6); th19.updateMatrix(); lr5.setMatrixAt(i, th19.matrix); }
+      lr5.count = 8; lr5.name = 'Spire low rib gold ring balls'; tower.add(lr5);
+    }
+    // R1271: a gilded bead tips the dragon's tail, as on the real Van Rode statue.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 1);
+      th19.position.set(0, 94.6, 0.5); th19.updateMatrix(); tt.setMatrixAt(0, th19.matrix);
+      tt.count = 1; tt.name = 'Dragon tail tip gold bead'; tower.add(tt);
+    }
+    // R1272: gilded beads dot Saint Michael's halo mid-ring, as on the real statue.
+    {
+      const hm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th19.position.set(Math.cos(a) * 0.5, 99.85 + Math.sin(a) * 0.5, -0.24); th19.updateMatrix(); hm.setMatrixAt(i, th19.matrix); }
+      hm.count = 8; hm.name = 'Saint Michael halo mid gold beads'; tower.add(hm);
+    }
+    // R1273: gilded beads centre each parapet merlon top, as on the real crenellation.
+    {
+      const mt5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, merlonCount);
+      for (let i = 0; i < merlonCount; i++) { th19.position.set(-width / 2 + 1.2 + i * 1.2, eaveY + 1.02, 0.6); th19.updateMatrix(); mt5.setMatrixAt(i, th19.matrix); }
+      mt5.count = merlonCount; mt5.name = 'Merlon top center gold beads'; root.add(mt5);
+    }
+    // R1274: gilded beads mark the inner curve of every arcade arch, as on the real arches.
+    {
+      const ib = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) {
+        const ribX = Math.min(0.52, segW / 2 - 0.06);
+        for (const side of [-1, 1]) { th19.position.set(x + side * ribX * 0.4, 7.3, 0.26); th19.updateMatrix(); ib.setMatrixAt(n++, th19.matrix); }
+      }
+      ib.count = n; ib.name = 'Arcade arch inner gold beads'; root.add(ib);
+    }
+    // R1275: gilded beads top each lancet hood, as on the real hoods.
+    {
+      const ht2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th19.position.set(x, y + 2.62, 0.46); th19.updateMatrix(); ht2.setMatrixAt(n++, th19.matrix); }
+      }
+      ht2.count = n; ht2.name = 'Lancet hood top gold beads'; root.add(ht2);
+    }
+    // R1276: gilded beads mid-way along each stone balcony top, as on the real balconies.
+    {
+      const bm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th19.position.set(x, y - 2.48, 1.08); th19.updateMatrix(); bm.setMatrixAt(n++, th19.matrix); }
+      }
+      bm.count = n; bm.name = 'Stone balcony top mid gold beads'; root.add(bm);
+    }
+    // R1277: gilded pins mark the mid of each facade niche, as on the real niches.
+    {
+      const nm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 1; i <= bays; i += 2) { const x = -width / 2 + i * bayW; th19.position.set(x, y + 0.1, 0.22); th19.updateMatrix(); nm.setMatrixAt(n++, th19.matrix); }
+      }
+      nm.count = n; nm.name = 'Facade niche mid gold pins'; root.add(nm);
+    }
+    // R1278: gilded beads bed each tower-shaft window, as on the real shaft windows.
+    {
+      const wb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th19.position.set(0, [9, 19, 29, 39, 49][i] - 2.0, towerW / 2 + 0.35); th19.updateMatrix(); wb3.setMatrixAt(i, th19.matrix); }
+      wb3.count = 5; wb3.name = 'Tower shaft window base gold beads'; tower.add(wb3);
+    }
+    // R1279: gilded pins run along the bottom of both wing plinths, as on the real plinths.
+    {
+      const bp3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 18);
+      let n = 0;
+      for (const [wx0, ww] of [[eastWingX, 15], [westWingX, 32]]) {
+        for (let i = 0; i < 9; i++) { th19.position.set(wx0 - ww / 2 + 1 + i * (ww - 2) / 8, 0.2, 0.44); th19.updateMatrix(); bp3.setMatrixAt(n++, th19.matrix); }
+      }
+      bp3.count = n; bp3.name = 'Wing plinth bottom gold pins'; root.add(bp3);
+    }
+    // R1280: gilded blocks end the parapet crest line, as on the real roofline.
+    {
+      const ce4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.12), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th19.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.9), eaveY + 1.15, 0.6); th19.updateMatrix(); ce4.setMatrixAt(i, th19.matrix); }
+      ce4.count = 2; ce4.name = 'Parapet crest line end gold blocks'; root.add(ce4);
+    }
   }
 
   function kingsHouse(parent) {
