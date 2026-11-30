@@ -7598,6 +7598,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.4, 0.5, 0.6, x + dx, 22.5, 9.9, moulding, 'Terminal pavilion cornice modillion');
       }
     }
+
+    // A carriage gate with an arched head opens the Cour d'honneur through the rear range.
+    box(g, 5.2, 6.4, 0.3, 0, 3.2, -48.05, shadow, 'Cour d’honneur rear gate');
+    mesh(g, new THREE.TorusGeometry(2.6, 0.18, 8, 20, Math.PI), ashlar, 0, 6.4, -48.05, 'Cour d’honneur rear gate arch');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

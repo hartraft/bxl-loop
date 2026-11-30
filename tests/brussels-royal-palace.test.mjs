@@ -3326,3 +3326,8 @@ testCase('lintels crown the rear wing windows', () => {
 testCase('modillions line the terminal pavilion cornices', () => {
   assert.match(palace, /'Terminal pavilion cornice modillion'/);
 });
+
+testCase('a carriage gate opens the Cour d’honneur to the south', () => {
+  assert.match(palace, /'Cour d’honneur rear gate'/);
+  assert.match(palace, /'Cour d’honneur rear gate arch'/);
+});
