@@ -1342,4 +1342,10 @@ testCase('rounds 2201-2250: cornice modillions per modillion on side and rear fa
   assert.ok(source.includes("Bourse side/rear cornice modillions (consoles)"), 'missing mesh name: Bourse side/rear cornice modillions (consoles)');
 });
 
+testCase('rounds 2251-2300: cornice modillions per modillion on side and rear faces (consoles)', () => {
+  for (let r = 2251; r <= 2300; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse side/rear cornice modillions (consoles)"), 'missing mesh name: Bourse side/rear cornice modillions (consoles)');
+  assert.ok(source.includes("Bourse side/rear lion-mouth dripstones (mufles de lion)"), 'missing mesh name: Bourse side/rear lion-mouth dripstones (mufles de lion)');
+});
+
 // __MORE_BOURSE_TESTS__

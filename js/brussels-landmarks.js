@@ -25150,6 +25150,132 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2251-2300: cornice modillions per modillion on side and rear faces (consoles)
+    // A001/31241 (modillons sous les corniches); PR #137 round 15/115
+    {
+      const arr2_2251_0 = [
+        // Round 2251: modillion 31/40 on the rear cornice at x=25.5
+        [25.5, 23, -41.2],
+        // Round 2252: modillion 32/40 on the rear cornice at x=28.0
+        [27.95, 23, -41.2],
+        // Round 2253: modillion 33/40 on the rear cornice at x=30.4
+        [30.4, 23, -41.2],
+        // Round 2254: modillion 34/40 on the rear cornice at x=32.9
+        [32.85, 23, -41.2],
+        // Round 2255: modillion 35/40 on the rear cornice at x=35.3
+        [35.3, 23, -41.2],
+        // Round 2256: modillion 36/40 on the rear cornice at x=37.8
+        [37.75, 23, -41.2],
+        // Round 2257: modillion 37/40 on the rear cornice at x=40.2
+        [40.2, 23, -41.2],
+        // Round 2258: modillion 38/40 on the rear cornice at x=42.7
+        [42.65, 23, -41.2],
+        // Round 2259: modillion 39/40 on the rear cornice at x=45.1
+        [45.1, 23, -41.2],
+        // Round 2260: modillion 40/40 on the rear cornice at x=47.6
+        [47.55, 23, -41.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), materials.warmStone, arr2_2251_0.length);
+        const dummy = new THREE.Object3D();
+        arr2_2251_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_2251_0.length;
+        im.name = 'Bourse side/rear cornice modillions (consoles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr3_2251_1 = [
+        // Round 2261: mufle 1/16 on the west cornice at z=-36.0
+        [-53.25, 23.5, -36],
+        // Round 2262: mufle 2/16 on the west cornice at z=-31.2
+        [-53.25, 23.5, -31.2],
+        // Round 2263: mufle 3/16 on the west cornice at z=-26.4
+        [-53.25, 23.5, -26.4],
+        // Round 2264: mufle 4/16 on the west cornice at z=-21.6
+        [-53.25, 23.5, -21.6],
+        // Round 2265: mufle 5/16 on the west cornice at z=-16.8
+        [-53.25, 23.5, -16.8],
+        // Round 2266: mufle 6/16 on the west cornice at z=-12.0
+        [-53.25, 23.5, -12],
+        // Round 2267: mufle 7/16 on the west cornice at z=-7.2
+        [-53.25, 23.5, -7.2],
+        // Round 2268: mufle 8/16 on the west cornice at z=-2.4
+        [-53.25, 23.5, -2.4],
+        // Round 2269: mufle 9/16 on the west cornice at z=2.4
+        [-53.25, 23.5, 2.4],
+        // Round 2270: mufle 10/16 on the west cornice at z=7.2
+        [-53.25, 23.5, 7.2],
+        // Round 2271: mufle 11/16 on the west cornice at z=12.0
+        [-53.25, 23.5, 12],
+        // Round 2272: mufle 12/16 on the west cornice at z=16.8
+        [-53.25, 23.5, 16.8],
+        // Round 2273: mufle 13/16 on the west cornice at z=21.6
+        [-53.25, 23.5, 21.6],
+        // Round 2274: mufle 14/16 on the west cornice at z=26.4
+        [-53.25, 23.5, 26.4],
+        // Round 2275: mufle 15/16 on the west cornice at z=31.2
+        [-53.25, 23.5, 31.2],
+        // Round 2276: mufle 16/16 on the west cornice at z=36.0
+        [-53.25, 23.5, 36],
+        // Round 2277: mufle 1/16 on the east cornice at z=-36.0
+        [53.25, 23.5, -36],
+        // Round 2278: mufle 2/16 on the east cornice at z=-31.2
+        [53.25, 23.5, -31.2],
+        // Round 2279: mufle 3/16 on the east cornice at z=-26.4
+        [53.25, 23.5, -26.4],
+        // Round 2280: mufle 4/16 on the east cornice at z=-21.6
+        [53.25, 23.5, -21.6],
+        // Round 2281: mufle 5/16 on the east cornice at z=-16.8
+        [53.25, 23.5, -16.8],
+        // Round 2282: mufle 6/16 on the east cornice at z=-12.0
+        [53.25, 23.5, -12],
+        // Round 2283: mufle 7/16 on the east cornice at z=-7.2
+        [53.25, 23.5, -7.2],
+        // Round 2284: mufle 8/16 on the east cornice at z=-2.4
+        [53.25, 23.5, -2.4],
+        // Round 2285: mufle 9/16 on the east cornice at z=2.4
+        [53.25, 23.5, 2.4],
+        // Round 2286: mufle 10/16 on the east cornice at z=7.2
+        [53.25, 23.5, 7.2],
+        // Round 2287: mufle 11/16 on the east cornice at z=12.0
+        [53.25, 23.5, 12],
+        // Round 2288: mufle 12/16 on the east cornice at z=16.8
+        [53.25, 23.5, 16.8],
+        // Round 2289: mufle 13/16 on the east cornice at z=21.6
+        [53.25, 23.5, 21.6],
+        // Round 2290: mufle 14/16 on the east cornice at z=26.4
+        [53.25, 23.5, 26.4],
+        // Round 2291: mufle 15/16 on the east cornice at z=31.2
+        [53.25, 23.5, 31.2],
+        // Round 2292: mufle 16/16 on the east cornice at z=36.0
+        [53.25, 23.5, 36],
+        // Round 2293: mufle 1/8 on the rear cornice at x=-42
+        [-42, 23.5, -41.25],
+        // Round 2294: mufle 2/8 on the rear cornice at x=-30
+        [-30, 23.5, -41.25],
+        // Round 2295: mufle 3/8 on the rear cornice at x=-18
+        [-18, 23.5, -41.25],
+        // Round 2296: mufle 4/8 on the rear cornice at x=-6
+        [-6, 23.5, -41.25],
+        // Round 2297: mufle 5/8 on the rear cornice at x=6
+        [6, 23.5, -41.25],
+        // Round 2298: mufle 6/8 on the rear cornice at x=18
+        [18, 23.5, -41.25],
+        // Round 2299: mufle 7/8 on the rear cornice at x=30
+        [30, 23.5, -41.25],
+        // Round 2300: mufle 8/8 on the rear cornice at x=42
+        [42, 23.5, -41.25],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.16, 0.34, 8), materials.warmStone, arr3_2251_1.length);
+        const dummy = new THREE.Object3D();
+        arr3_2251_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr3_2251_1.length;
+        im.name = 'Bourse side/rear lion-mouth dripstones (mufles de lion)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
