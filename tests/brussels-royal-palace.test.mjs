@@ -3209,3 +3209,7 @@ testCase('lamp standards line the Place des Palais edges', () => {
   assert.match(palace, /'Place des Palais lamp standard'/);
   assert.match(palace, /'Place des Palais lamp globe'/);
 });
+
+testCase('lintels crown the Academy stables windows', () => {
+  assert.match(palace, /'Academy stables window lintel'/);
+});

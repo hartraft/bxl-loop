@@ -9818,6 +9818,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, side * 160, 5.2, lz, 'Place des Palais lamp globe');
       }
     }
+
+    // Stone lintels crown the arched windows of the Academy Palace stables facade.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.24, 0.3, -168 - 16 + i * 8, 8.7, 71.9, materials.warmStone, 'Academy stables window lintel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
