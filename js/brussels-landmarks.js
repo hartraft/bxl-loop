@@ -9615,6 +9615,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.28, 0.16, 2.2, side * 91.02, 6.4, 414 + i * 6, materials.warmStone, 'Palace of the Nation wing end sill');
       }
     }
+
+    // Cap strips finish the east and west park railing plinths.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 0.08, 340.2, side * 172, 0.34, 232, materials.warmStone, 'Park railing plinth cap');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
