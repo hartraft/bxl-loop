@@ -9544,6 +9544,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A coping course finishes the BELvue parapet.
     box(g, 38.4, 0.1, 31, 168, 23.8, 36, materials.paleStone, 'BELvue parapet coping');
+
+    // Drum joint rings mark the shafts of the Palace of the Nation peristyle columns.
+    for (let i = 0; i < 8; i++) {
+      cylinder(g, 0.78, 0.78, 0.12, -24 + i * 6.85, 5, 401.5, materials.warmStone, 10).name = 'Peristyle column drum joint';
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

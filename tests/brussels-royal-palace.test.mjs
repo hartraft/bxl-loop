@@ -3019,3 +3019,7 @@ testCase('a coping course finishes the BELvue parapet', () => {
 testCase('a cap finishes the central arcade impost course', () => {
   assert.match(palace, /'Central arcade impost cap'/);
 });
+
+testCase('drum joint rings mark the peristyle column shafts', () => {
+  assert.match(palace, /'Peristyle column drum joint'/);
+});
