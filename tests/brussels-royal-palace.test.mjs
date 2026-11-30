@@ -3461,3 +3461,7 @@ testCase('an edging strip frames the Place Royale sett square', () => {
 testCase('a carriage door pierces the Academy stables', () => {
   assert.match(palace, /'Academy stables carriage door'/);
 });
+
+testCase('flower dots brighten the park lawn panels', () => {
+  assert.match(palace, /'Park lawn panel flower'/);
+});

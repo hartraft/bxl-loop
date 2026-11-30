@@ -10160,6 +10160,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A carriage door pierces the Academy Palace stables facade.
     box(g, 4, 6, 0.3, -168, 3, 71.85, materials.dark, 'Academy stables carriage door');
+
+    // Flower dots brighten the lawn panels around the main pond.
+    for (const f of [[-30, 140], [-26, 145], [-34, 135], [30, 160], [26, 165], [34, 155], [-30, 160], [30, 140]]) {
+      box(g, 0.7, 0.14, 0.7, f[0], 0.12, f[1], materials.gold, 'Park lawn panel flower');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
