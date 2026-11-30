@@ -2537,3 +2537,7 @@ testCase('arms carry the globes on the Rue Royale lamp standards', () => {
 testCase('a slate cap roofs the dome lantern', () => {
   assert.match(palace, /'Dome lantern cap'/);
 });
+
+testCase('pilasters strengthen the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade pilaster'/);
+});

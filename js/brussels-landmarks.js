@@ -8890,6 +8890,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.6, 0.05, 0.05, side * 3.5 + side * 0.3, 5.0, lz, materials.dark, 'Rue Royale lamp arm');
       }
     }
+
+    // Pilasters strengthen the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.5, 9, 0.6, side * 33.4, 4.5, 476 + i * 12, materials.paleStone, 'Place Royale colonnade pilaster');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
