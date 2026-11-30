@@ -4265,3 +4265,7 @@ testCase('Portico rear wall', () => {
 testCase('Wing window keystones', () => {
   assert.match(palace, /'Wing window keystone'/);
 });
+
+testCase('Dome drum base ring', () => {
+  assert.match(palace, /'Dome drum base ring'/);
+});

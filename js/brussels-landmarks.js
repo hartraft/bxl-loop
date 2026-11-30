@@ -8183,6 +8183,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // A base ring moulds the foot of the dome drum.
+    cylinder(g, 8.95, 9.1, 0.4, 0, 24.9, -1, ashlar, 32).name = 'Dome drum base ring';
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
