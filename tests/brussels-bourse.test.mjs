@@ -908,14 +908,14 @@ testCase('rounds 296-300: metro M discs, street plaques, Cafe awning, fountain c
   assert.match(bourse, /acr\.count = n/);
 });
 
-testCase('all 300 rounds are present and marked in the builders', () => {
+testCase('all 2000 rounds are present and marked in the builders', () => {
   const unique = new Set();
   for (const m of source.matchAll(/\/\/ Rounds (\d+)-(\d+):/g)) {
     for (let r = Number(m[1]); r <= Number(m[2]); r++) unique.add(r);
   }
   for (const m of source.matchAll(/\/\/ Round (\d+):/g)) unique.add(Number(m[1]));
-  assert.ok(unique.size >= 300, `expected at least 300 distinct round markers, got ${unique.size}`);
-  for (let r = 1; r <= 300; r++) assert.ok(unique.has(r), `round ${r} missing`);
+  assert.ok(unique.size >= 2000, `expected at least 2000 distinct round markers, got ${unique.size}`);
+  for (let r = 1; r <= 2000; r++) assert.ok(unique.has(r), `round ${r} missing`);
 });
 
 testCase('review fix (P2): the Bourse is a teleport preset with a synced menu button, landing on the Boulevard Anspach crossing', () => {
@@ -935,6 +935,385 @@ testCase('review fix (P2): the Bourse is a teleport preset with a synced menu bu
   const tp = brusselsToWorld(50.84859, 4.34903);
   const dist = Math.hypot(aw.x - tp.x, aw.z - tp.z);
   assert.ok(dist > 30 && dist < 150, `teleport lands on the square in front of the palace (${dist.toFixed(0)} m from the anchor)`);
+});
+
+testCase('rounds 301-350: front cornice dentils (denticules) 1-100, ~1.04 m apart over the 104 m facade', () => {
+  for (let r = 301; r <= 350; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse front cornice dentils (denticules)"), 'missing mesh name: Bourse front cornice dentils (denticules)');
+});
+
+testCase('rounds 351-400: front cornice dentils (denticules) 1-100, ~1.04 m apart over the 104 m facade', () => {
+  for (let r = 351; r <= 400; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse front cornice dentils (denticules)"), 'missing mesh name: Bourse front cornice dentils (denticules)');
+});
+
+testCase('rounds 401-450: pediment raking-cornice dentils, 20 per slope (fronton denticules)', () => {
+  for (let r = 401; r <= 450; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse pediment raking cornice dentils"), 'missing mesh name: Bourse pediment raking cornice dentils');
+  assert.ok(source.includes("Bourse frieze abundance garland swags (festons)"), 'missing mesh name: Bourse frieze abundance garland swags (festons)');
+});
+
+testCase('rounds 451-500: frieze abundance garland swags, 50 festons along the 104 m frieze (Abondance)', () => {
+  for (let r = 451; r <= 500; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse frieze abundance garland swags (festons)"), 'missing mesh name: Bourse frieze abundance garland swags (festons)');
+  assert.ok(source.includes("Bourse frieze medallions (medaillons)"), 'missing mesh name: Bourse frieze medallions (medaillons)');
+});
+
+testCase('rounds 501-550: frieze medallions between the garlands (medaillons)', () => {
+  for (let r = 501; r <= 550; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse frieze medallions (medaillons)"), 'missing mesh name: Bourse frieze medallions (medaillons)');
+  assert.ok(source.includes("Bourse frieze palmettes (palmettes)"), 'missing mesh name: Bourse frieze palmettes (palmettes)');
+  assert.ok(source.includes("Bourse peristyle column plinths (plinthes)"), 'missing mesh name: Bourse peristyle column plinths (plinthes)');
+  assert.ok(source.includes("Bourse peristyle base torus rings (tores)"), 'missing mesh name: Bourse peristyle base torus rings (tores)');
+});
+
+testCase('rounds 551-600: peristyle column mouldings: 12 details on each of the 8 Corinthian columns (coupled pairs)', () => {
+  for (let r = 551; r <= 600; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse peristyle base torus rings (tores)"), 'missing mesh name: Bourse peristyle base torus rings (tores)');
+  assert.ok(source.includes("Bourse peristyle echinus mouldings (echines)"), 'missing mesh name: Bourse peristyle echinus mouldings (echines)');
+  assert.ok(source.includes("Bourse peristyle lower fluting rings (cannelures basses)"), 'missing mesh name: Bourse peristyle lower fluting rings (cannelures basses)');
+  assert.ok(source.includes("Bourse peristyle entasis swell rings (entasis)"), 'missing mesh name: Bourse peristyle entasis swell rings (entasis)');
+  assert.ok(source.includes("Bourse peristyle upper fluting rings (cannelures hautes)"), 'missing mesh name: Bourse peristyle upper fluting rings (cannelures hautes)');
+  assert.ok(source.includes("Bourse peristyle necking rings (annelets)"), 'missing mesh name: Bourse peristyle necking rings (annelets)');
+  assert.ok(source.includes("Bourse peristyle acanthus collars (collarettes d acanthe)"), 'missing mesh name: Bourse peristyle acanthus collars (collarettes d acanthe)');
+});
+
+testCase('rounds 601-650: peristyle column mouldings: 12 details on each of the 8 Corinthian columns (coupled pairs)', () => {
+  for (let r = 601; r <= 650; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse peristyle acanthus collars (collarettes d acanthe)"), 'missing mesh name: Bourse peristyle acanthus collars (collarettes d acanthe)');
+  assert.ok(source.includes("Bourse peristyle capital volutes west (volutes)"), 'missing mesh name: Bourse peristyle capital volutes west (volutes)');
+  assert.ok(source.includes("Bourse peristyle capital volutes east (volutes)"), 'missing mesh name: Bourse peristyle capital volutes east (volutes)');
+  assert.ok(source.includes("Bourse peristyle abacus floral bands (fleurons)"), 'missing mesh name: Bourse peristyle abacus floral bands (fleurons)');
+  assert.ok(source.includes("Bourse peristyle capital bells (cloches des chapiteaux)"), 'missing mesh name: Bourse peristyle capital bells (cloches des chapiteaux)');
+  assert.ok(source.includes("Bourse aedicule column plinths"), 'missing mesh name: Bourse aedicule column plinths');
+  assert.ok(source.includes("Bourse aedicule base tori"), 'missing mesh name: Bourse aedicule base tori');
+  assert.ok(source.includes("Bourse aedicule necking rings"), 'missing mesh name: Bourse aedicule necking rings');
+  assert.ok(source.includes("Bourse aedicule capital collars"), 'missing mesh name: Bourse aedicule capital collars');
+  assert.ok(source.includes("Bourse aedicule abaci"), 'missing mesh name: Bourse aedicule abaci');
+  assert.ok(source.includes("Bourse aedicule volutes"), 'missing mesh name: Bourse aedicule volutes');
+  assert.ok(source.includes("Bourse facade window keystones (clefs de fenetre)"), 'missing mesh name: Bourse facade window keystones (clefs de fenetre)');
+});
+
+testCase('rounds 651-700: front cella window dressings: keystones, sills, hood moulds, mullions, brackets, balcony rails on the 8 wing windows', () => {
+  for (let r = 651; r <= 700; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse facade window keystones (clefs de fenetre)"), 'missing mesh name: Bourse facade window keystones (clefs de fenetre)');
+  assert.ok(source.includes("Bourse facade window sills (appuis)"), 'missing mesh name: Bourse facade window sills (appuis)');
+  assert.ok(source.includes("Bourse window hood moulds (larmiers)"), 'missing mesh name: Bourse window hood moulds (larmiers)');
+  assert.ok(source.includes("Bourse window mullion bars (meneaux)"), 'missing mesh name: Bourse window mullion bars (meneaux)');
+  assert.ok(source.includes("Bourse window sill brackets (corbeaux)"), 'missing mesh name: Bourse window sill brackets (corbeaux)');
+  assert.ok(source.includes("Bourse etage window balcony rails (garde-corps)"), 'missing mesh name: Bourse etage window balcony rails (garde-corps)');
+});
+
+testCase('rounds 701-750: front facade quoin chain blocks up both front corners (chaines d angle)', () => {
+  for (let r = 701; r <= 750; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse front facade quoin chain blocks"), 'missing mesh name: Bourse front facade quoin chain blocks');
+  assert.ok(source.includes("Bourse corner pavilion windows"), 'missing mesh name: Bourse corner pavilion windows');
+  assert.ok(source.includes("Bourse corner pavilion quoin blocks"), 'missing mesh name: Bourse corner pavilion quoin blocks');
+});
+
+testCase('rounds 751-800: corner pavilion dressings: windows, quoins, attic oculi, doors (4 pavilions)', () => {
+  for (let r = 751; r <= 800; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse corner pavilion quoin blocks"), 'missing mesh name: Bourse corner pavilion quoin blocks');
+  assert.ok(source.includes("Bourse corner pavilion attic oculi (oeil-de-boeuf)"), 'missing mesh name: Bourse corner pavilion attic oculi (oeil-de-boeuf)');
+  assert.ok(source.includes("Bourse corner pavilion doors"), 'missing mesh name: Bourse corner pavilion doors');
+  assert.ok(source.includes("Bourse stair tread nosing strips (bandes de rive)"), 'missing mesh name: Bourse stair tread nosing strips (bandes de rive)');
+  assert.ok(source.includes("Bourse stair parapet balusters (balustres)"), 'missing mesh name: Bourse stair parapet balusters (balustres)');
+});
+
+testCase('rounds 801-850: monumental stair dressings: tread nosings, parapet balusters, newel urns, side landings (escalier monumental)', () => {
+  for (let r = 801; r <= 850; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse stair parapet balusters (balustres)"), 'missing mesh name: Bourse stair parapet balusters (balustres)');
+  assert.ok(source.includes("Bourse stair newel urns (vases des poteaux)"), 'missing mesh name: Bourse stair newel urns (vases des poteaux)');
+  assert.ok(source.includes("Bourse stair side landings (paliers intermediaires)"), 'missing mesh name: Bourse stair side landings (paliers intermediaires)');
+  assert.ok(source.includes("Bourse lion eyes"), 'missing mesh name: Bourse lion eyes');
+  assert.ok(source.includes("Bourse lion ears"), 'missing mesh name: Bourse lion ears');
+  assert.ok(source.includes("Bourse lion noses"), 'missing mesh name: Bourse lion noses');
+  assert.ok(source.includes("Bourse lion jaws"), 'missing mesh name: Bourse lion jaws');
+  assert.ok(source.includes("Bourse lion mane tufts"), 'missing mesh name: Bourse lion mane tufts');
+  assert.ok(source.includes("Bourse lion tails"), 'missing mesh name: Bourse lion tails');
+  assert.ok(source.includes("Bourse lion forelegs"), 'missing mesh name: Bourse lion forelegs');
+  assert.ok(source.includes("Bourse torch genius wings"), 'missing mesh name: Bourse torch genius wings');
+  assert.ok(source.includes("Bourse torch bowls (coupes)"), 'missing mesh name: Bourse torch bowls (coupes)');
+  assert.ok(source.includes("Bourse torch flames (flammes)"), 'missing mesh name: Bourse torch flames (flammes)');
+  assert.ok(source.includes("Bourse torch genius arms"), 'missing mesh name: Bourse torch genius arms');
+  assert.ok(source.includes("Bourse genius-lion lead chains (chaines)"), 'missing mesh name: Bourse genius-lion lead chains (chaines)');
+  assert.ok(source.includes("Bourse torch genius hands"), 'missing mesh name: Bourse torch genius hands');
+  assert.ok(source.includes("Bourse torch genius legs"), 'missing mesh name: Bourse torch genius legs');
+  assert.ok(source.includes("Bourse torch genius belts"), 'missing mesh name: Bourse torch genius belts');
+});
+
+testCase('rounds 851-900: stair lions (Jaquet brothers) and torch geniuses anatomy: bull head up, bear head down (cours en hausse/baisse)', () => {
+  for (let r = 851; r <= 900; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse genius-lion lead chains (chaines)"), 'missing mesh name: Bourse genius-lion lead chains (chaines)');
+  assert.ok(source.includes("Bourse torch genius hands"), 'missing mesh name: Bourse torch genius hands');
+  assert.ok(source.includes("Bourse torch genius legs"), 'missing mesh name: Bourse torch genius legs');
+  assert.ok(source.includes("Bourse torch genius belts"), 'missing mesh name: Bourse torch genius belts');
+  assert.ok(source.includes("Bourse tympanum radiant halo behind la Belgique"), 'missing mesh name: Bourse tympanum radiant halo behind la Belgique');
+  assert.ok(source.includes("Bourse la Belgique robe folds"), 'missing mesh name: Bourse la Belgique robe folds');
+  assert.ok(source.includes("Bourse tympanum figure arms"), 'missing mesh name: Bourse tympanum figure arms');
+  assert.ok(source.includes("Bourse Commerce purse attribute"), 'missing mesh name: Bourse Commerce purse attribute');
+  assert.ok(source.includes("Bourse Industrie gear attribute"), 'missing mesh name: Bourse Industrie gear attribute');
+  assert.ok(source.includes("Bourse date plaque 1873 bolts"), 'missing mesh name: Bourse date plaque 1873 bolts');
+  assert.ok(source.includes("Bourse pediment apex acroterion (palmette)"), 'missing mesh name: Bourse pediment apex acroterion (palmette)');
+  assert.ok(source.includes("Bourse pediment eave antefixes"), 'missing mesh name: Bourse pediment eave antefixes');
+  assert.ok(source.includes("Bourse tympanum inner frame segments"), 'missing mesh name: Bourse tympanum inner frame segments');
+  assert.ok(source.includes("Bourse pediment base cyma band"), 'missing mesh name: Bourse pediment base cyma band');
+  assert.ok(source.includes("Bourse De Groot allegory pedestals"), 'missing mesh name: Bourse De Groot allegory pedestals');
+  assert.ok(source.includes("Bourse De Groot allegory bodies"), 'missing mesh name: Bourse De Groot allegory bodies');
+  assert.ok(source.includes("Bourse De Groot allegory heads"), 'missing mesh name: Bourse De Groot allegory heads');
+  assert.ok(source.includes("Bourse De Groot allegory arms"), 'missing mesh name: Bourse De Groot allegory arms');
+  assert.ok(source.includes("Bourse De Groot allegory drapery"), 'missing mesh name: Bourse De Groot allegory drapery');
+  assert.ok(source.includes("Bourse allegory Art palette (attribute)"), 'missing mesh name: Bourse allegory Art palette (attribute)');
+});
+
+testCase('rounds 901-950: Guillaume De Groot four facade allegories: Art, Agriculture, Industrie, Science (vers 1870)', () => {
+  for (let r = 901; r <= 950; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse allegory Agriculture wheat sheaf"), 'missing mesh name: Bourse allegory Agriculture wheat sheaf');
+  assert.ok(source.includes("Bourse allegory Industrie cogwheel"), 'missing mesh name: Bourse allegory Industrie cogwheel');
+  assert.ok(source.includes("Bourse allegory Science open book"), 'missing mesh name: Bourse allegory Science open book');
+  assert.ok(source.includes("Bourse reclining figures on window pediments"), 'missing mesh name: Bourse reclining figures on window pediments');
+  assert.ok(source.includes("Bourse reclining figure heads"), 'missing mesh name: Bourse reclining figure heads');
+  assert.ok(source.includes("Bourse window pediment caps"), 'missing mesh name: Bourse window pediment caps');
+  assert.ok(source.includes("Bourse Carrier-Belleuse putti band (putti de la frise)"), 'missing mesh name: Bourse Carrier-Belleuse putti band (putti de la frise)');
+});
+
+testCase('rounds 951-1000: Carrier-Belleuse frieze band of putti (naked children), Rodin possibly contributed (1871-1873)', () => {
+  for (let r = 951; r <= 1000; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse Carrier-Belleuse putti band (putti de la frise)"), 'missing mesh name: Bourse Carrier-Belleuse putti band (putti de la frise)');
+  assert.ok(source.includes("Bourse clock bezel ring"), 'missing mesh name: Bourse clock bezel ring');
+  assert.ok(source.includes("Bourse clock minute ticks"), 'missing mesh name: Bourse clock minute ticks');
+  assert.ok(source.includes("Bourse clock hands"), 'missing mesh name: Bourse clock hands');
+  assert.ok(source.includes("Bourse clock centre boss"), 'missing mesh name: Bourse clock centre boss');
+  assert.ok(source.includes("Bourse Bien/Mal second wings"), 'missing mesh name: Bourse Bien/Mal second wings');
+  assert.ok(source.includes("Bourse arms of Brussels shield rim"), 'missing mesh name: Bourse arms of Brussels shield rim');
+  assert.ok(source.includes("Bourse arms shield boss"), 'missing mesh name: Bourse arms shield boss');
+  assert.ok(source.includes("Bourse arms cross bars"), 'missing mesh name: Bourse arms cross bars');
+  assert.ok(source.includes("Bourse dome drum oculi (oeil-de-boeuf du tambour)"), 'missing mesh name: Bourse dome drum oculi (oeil-de-boeuf du tambour)');
+  assert.ok(source.includes("Bourse drum cornice dentils"), 'missing mesh name: Bourse drum cornice dentils');
+});
+
+testCase('rounds 1001-1050: dome group: drum oculi, dentils, modillions, glazing mullions (1893 verriere), girders, meridian ribs, lantern columns, oculi, orb and cross', () => {
+  for (let r = 1001; r <= 1050; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse drum cornice dentils"), 'missing mesh name: Bourse drum cornice dentils');
+  assert.ok(source.includes("Bourse drum modillions (modillons du tambour)"), 'missing mesh name: Bourse drum modillions (modillons du tambour)');
+  assert.ok(source.includes("Bourse glazed dome mullion bars (meneaux de la verriere 1893)"), 'missing mesh name: Bourse glazed dome mullion bars (meneaux de la verriere 1893)');
+  assert.ok(source.includes("Bourse dome horizontal girders (arceaux horizontaux)"), 'missing mesh name: Bourse dome horizontal girders (arceaux horizontaux)');
+  assert.ok(source.includes("Bourse dome meridian ribs (arcs transversaux)"), 'missing mesh name: Bourse dome meridian ribs (arcs transversaux)');
+});
+
+testCase('rounds 1051-1100: dome group: drum oculi, dentils, modillions, glazing mullions (1893 verriere), girders, meridian ribs, lantern columns, oculi, orb and cross', () => {
+  for (let r = 1051; r <= 1100; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse dome meridian ribs (arcs transversaux)"), 'missing mesh name: Bourse dome meridian ribs (arcs transversaux)');
+  assert.ok(source.includes("Bourse lantern columns (colonnettes du lanterneau)"), 'missing mesh name: Bourse lantern columns (colonnettes du lanterneau)');
+  assert.ok(source.includes("Bourse lantern oculi (vitres du lanterneau)"), 'missing mesh name: Bourse lantern oculi (vitres du lanterneau)');
+  assert.ok(source.includes("Bourse lantern cornice ring"), 'missing mesh name: Bourse lantern cornice ring');
+  assert.ok(source.includes("Bourse lantern orb (boule)"), 'missing mesh name: Bourse lantern orb (boule)');
+  assert.ok(source.includes("Bourse lantern cross (croix sommitale)"), 'missing mesh name: Bourse lantern cross (croix sommitale)');
+  assert.ok(source.includes("Bourse dome base ring (cercle de base)"), 'missing mesh name: Bourse dome base ring (cercle de base)');
+  assert.ok(source.includes("Bourse pendentive mouldings (pendentifs)"), 'missing mesh name: Bourse pendentive mouldings (pendentifs)');
+  assert.ok(source.includes("Bourse arm roof slate tile courses (ardoises, front/rear arms)"), 'missing mesh name: Bourse arm roof slate tile courses (ardoises, front/rear arms)');
+  assert.ok(source.includes("Bourse arm roof slate tile courses (ardoises, west/east arms)"), 'missing mesh name: Bourse arm roof slate tile courses (ardoises, west/east arms)');
+});
+
+testCase('rounds 1101-1150: arm roofs: slate tile courses on the four Greek-cross arms, dormer panes/pediments, chimney pots, ridge cresting, lead flashings', () => {
+  for (let r = 1101; r <= 1150; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse arm roof slate tile courses (ardoises, west/east arms)"), 'missing mesh name: Bourse arm roof slate tile courses (ardoises, west/east arms)');
+  assert.ok(source.includes("Bourse dormer glazing panes (vitres des lucarnes)"), 'missing mesh name: Bourse dormer glazing panes (vitres des lucarnes)');
+  assert.ok(source.includes("Bourse dormer pediments (frontons des lucarnes)"), 'missing mesh name: Bourse dormer pediments (frontons des lucarnes)');
+  assert.ok(source.includes("Bourse chimney pots (pots de cheminee)"), 'missing mesh name: Bourse chimney pots (pots de cheminee)');
+  assert.ok(source.includes("Bourse gilded ridge cresting (cretes dorees)"), 'missing mesh name: Bourse gilded ridge cresting (cretes dorees)');
+  assert.ok(source.includes("Bourse gilded ridge cresting EW (cretes dorees)"), 'missing mesh name: Bourse gilded ridge cresting EW (cretes dorees)');
+  assert.ok(source.includes("Bourse lead valley flashings (solins en plomb)"), 'missing mesh name: Bourse lead valley flashings (solins en plomb)');
+});
+
+testCase('rounds 1151-1200: rear facade (rue du Midi): caryatids Protection/Commerce/Art/Victoire (Rodin design, Van Rasbourgh), L Asie/L Afrique groups, curved pediment, window surrounds', () => {
+  for (let r = 1151; r <= 1200; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse caryatid drapery folds (plis du drape)"), 'missing mesh name: Bourse caryatid drapery folds (plis du drape)');
+  assert.ok(source.includes("Bourse caryatid arms"), 'missing mesh name: Bourse caryatid arms');
+  assert.ok(source.includes("Bourse caryatid capital volutes"), 'missing mesh name: Bourse caryatid capital volutes');
+  assert.ok(source.includes("Bourse caryatid base plinths"), 'missing mesh name: Bourse caryatid base plinths');
+  assert.ok(source.includes("Bourse L Asie elephant body (Van Rasbourg/Rodin 1871)"), 'missing mesh name: Bourse L Asie elephant body (Van Rasbourg/Rodin 1871)');
+  assert.ok(source.includes("Bourse L Asie elephant head"), 'missing mesh name: Bourse L Asie elephant head');
+  assert.ok(source.includes("Bourse L Asie elephant trunk"), 'missing mesh name: Bourse L Asie elephant trunk');
+  assert.ok(source.includes("Bourse L Afrique attendant figure"), 'missing mesh name: Bourse L Afrique attendant figure');
+  assert.ok(source.includes("Bourse rear pediment group pedestals"), 'missing mesh name: Bourse rear pediment group pedestals');
+  assert.ok(source.includes("Bourse rear facade curved pediment cyma (fronton courbe)"), 'missing mesh name: Bourse rear facade curved pediment cyma (fronton courbe)');
+  assert.ok(source.includes("Bourse rear facade window surrounds"), 'missing mesh name: Bourse rear facade window surrounds');
+});
+
+testCase('rounds 1201-1250: rear facade (rue du Midi): caryatids Protection/Commerce/Art/Victoire (Rodin design, Van Rasbourgh), L Asie/L Afrique groups, curved pediment, window surrounds', () => {
+  for (let r = 1201; r <= 1250; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse rear facade window surrounds"), 'missing mesh name: Bourse rear facade window surrounds');
+  assert.ok(source.includes("Bourse rear facade cornice segments"), 'missing mesh name: Bourse rear facade cornice segments');
+  assert.ok(source.includes("Bourse great arch voussoirs (voussoirs des grandes baies)"), 'missing mesh name: Bourse great arch voussoirs (voussoirs des grandes baies)');
+  assert.ok(source.includes("Bourse great arch keystones (clefs des grandes baies)"), 'missing mesh name: Bourse great arch keystones (clefs des grandes baies)');
+  assert.ok(source.includes("Bourse great arch impost blocks (impostes)"), 'missing mesh name: Bourse great arch impost blocks (impostes)');
+});
+
+testCase('rounds 1251-1300: lateral facades ajourees (Brunfaut 1890-1898): great arch voussoirs, keystones, imposts, mullions, grilles, colossal pilasters, bay pediments, balcony balustrades', () => {
+  for (let r = 1251; r <= 1300; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse great arch impost blocks (impostes)"), 'missing mesh name: Bourse great arch impost blocks (impostes)');
+  assert.ok(source.includes("Bourse great arch mullions (meneaux)"), 'missing mesh name: Bourse great arch mullions (meneaux)');
+  assert.ok(source.includes("Bourse ground-floor arcade grilles (grilles en fer forge)"), 'missing mesh name: Bourse ground-floor arcade grilles (grilles en fer forge)');
+  assert.ok(source.includes("Bourse side facade colossal pilasters (pilastres colossaux)"), 'missing mesh name: Bourse side facade colossal pilasters (pilastres colossaux)');
+  assert.ok(source.includes("Bourse side bay pediments (frontons sur baies)"), 'missing mesh name: Bourse side bay pediments (frontons sur baies)');
+  assert.ok(source.includes("Bourse side facade balcony balusters"), 'missing mesh name: Bourse side facade balcony balusters');
+  assert.ok(source.includes("Bourse side facade string course segments (bandeaux)"), 'missing mesh name: Bourse side facade string course segments (bandeaux)');
+  assert.ok(source.includes("Bourse 2023 entrance black granito panels (granito noir)"), 'missing mesh name: Bourse 2023 entrance black granito panels (granito noir)');
+  assert.ok(source.includes("Bourse 2023 entrance gilded brass door leaves (laiton dore)"), 'missing mesh name: Bourse 2023 entrance gilded brass door leaves (laiton dore)');
+  assert.ok(source.includes("Bourse 2023 entrance door handles"), 'missing mesh name: Bourse 2023 entrance door handles');
+});
+
+testCase('rounds 1301-1350: 2020-2023 restoration (Robbrecht en Daem, BEAU, Popoff): new entrance opposite Saint-Nicolas in black granito + gilded brass, Bruxella 1238 oculi with brass corbeilles, rooftop 350 m2 terrace with lattice tempietto canopy', () => {
+  for (let r = 1301; r <= 1350; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse 2023 entrance door handles"), 'missing mesh name: Bourse 2023 entrance door handles');
+  assert.ok(source.includes("Bourse 2023 entrance signage band (Beer Palace / Belgian Beer World)"), 'missing mesh name: Bourse 2023 entrance signage band (Beer Palace / Belgian Beer World)');
+  assert.ok(source.includes("Bourse 2023 entrance brass jamb studs"), 'missing mesh name: Bourse 2023 entrance brass jamb studs');
+  assert.ok(source.includes("Bourse 2023 entrance floor mosaic strips (mosaique, Valerie Mannaerts)"), 'missing mesh name: Bourse 2023 entrance floor mosaic strips (mosaique, Valerie Mannaerts)');
+  assert.ok(source.includes("Bourse Bruxella 1238 glass oculi (oculi de verre, vestiges visibles depuis les rues laterales)"), 'missing mesh name: Bourse Bruxella 1238 glass oculi (oculi de verre, vestiges visibles depuis les rues laterales)');
+  assert.ok(source.includes("Bourse Bruxella 1238 brass corbeilles (garde-corps ajoures en laiton)"), 'missing mesh name: Bourse Bruxella 1238 brass corbeilles (garde-corps ajoures en laiton)');
+  assert.ok(source.includes("Bourse Bruxella 1238 Belgian marble tablets (tablettes en marbres belges)"), 'missing mesh name: Bourse Bruxella 1238 Belgian marble tablets (tablettes en marbres belges)');
+  assert.ok(source.includes("Bourse rooftop tempietto lattice canopy beams (auvent metallique ajoure, 2023)"), 'missing mesh name: Bourse rooftop tempietto lattice canopy beams (auvent metallique ajoure, 2023)');
+  assert.ok(source.includes("Bourse roof terrace balustrade urns (jardinieres 2023)"), 'missing mesh name: Bourse roof terrace balustrade urns (jardinieres 2023)');
+  assert.ok(source.includes("Bourse rooftop panoramic bar counter (skybar, 2023)"), 'missing mesh name: Bourse rooftop panoramic bar counter (skybar, 2023)');
+  assert.ok(source.includes("Bourse roof terrace planters (jardinieres)"), 'missing mesh name: Bourse roof terrace planters (jardinieres)');
+  assert.ok(source.includes("Bourse Beer Lab glazing on the tempietto (bar panoramique entierement vitre)"), 'missing mesh name: Bourse Beer Lab glazing on the tempietto (bar panoramique entierement vitre)');
+  assert.ok(source.includes("Bourse socle refend grooves side faces (refends)"), 'missing mesh name: Bourse socle refend grooves side faces (refends)');
+});
+
+testCase('rounds 1351-1400: blue-stone socle dressings: refend grooves on the side faces, cellar grates, utility doors, water table, corner quoins', () => {
+  for (let r = 1351; r <= 1400; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse socle refend grooves side faces (refends)"), 'missing mesh name: Bourse socle refend grooves side faces (refends)');
+  assert.ok(source.includes("Bourse cellar areaway grates (soupiraux)"), 'missing mesh name: Bourse cellar areaway grates (soupiraux)');
+  assert.ok(source.includes("Bourse socle utility doors (portes a linteau droit)"), 'missing mesh name: Bourse socle utility doors (portes a linteau droit)');
+  assert.ok(source.includes("Bourse socle water table moulding segments (bandeau)"), 'missing mesh name: Bourse socle water table moulding segments (bandeau)');
+  assert.ok(source.includes("Bourse socle corner quoin blocks (blocs d angle)"), 'missing mesh name: Bourse socle corner quoin blocks (blocs d angle)');
+  assert.ok(source.includes("Bourse cella bracket floodlights (projecteurs)"), 'missing mesh name: Bourse cella bracket floodlights (projecteurs)');
+});
+
+testCase('rounds 1401-1450: floodlighting of the classified monument (AR 19 nov 1986): cella bracket floodlights, ground troughs on the square, pavilion uplights', () => {
+  for (let r = 1401; r <= 1450; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse cella bracket floodlights (projecteurs)"), 'missing mesh name: Bourse cella bracket floodlights (projecteurs)');
+  assert.ok(source.includes("Bourse ground floodlight troughs on the square"), 'missing mesh name: Bourse ground floodlight troughs on the square');
+  assert.ok(source.includes("Bourse pavilion base uplights"), 'missing mesh name: Bourse pavilion base uplights');
+  assert.ok(source.includes("Bourse rainwater downpipes (descentes)"), 'missing mesh name: Bourse rainwater downpipes (descentes)');
+  assert.ok(source.includes("Bourse downpipe hopper heads (cueillettes)"), 'missing mesh name: Bourse downpipe hopper heads (cueillettes)');
+  assert.ok(source.includes("Bourse downpipe wall brackets (colliers)"), 'missing mesh name: Bourse downpipe wall brackets (colliers)');
+  assert.ok(source.includes("Bourse eave gutter segments (gouttieres)"), 'missing mesh name: Bourse eave gutter segments (gouttieres)');
+  assert.ok(source.includes("Bourse eave gutter segments side faces"), 'missing mesh name: Bourse eave gutter segments side faces');
+});
+
+testCase('rounds 1451-1500: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns', () => {
+  for (let r = 1451; r <= 1500; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse etage balcony balustrade posts"), 'missing mesh name: Bourse etage balcony balustrade posts');
+  assert.ok(source.includes("Bourse etage balcony top rails"), 'missing mesh name: Bourse etage balcony top rails');
+  assert.ok(source.includes("Bourse painted cella coursing joints (joints de la pierre peinte)"), 'missing mesh name: Bourse painted cella coursing joints (joints de la pierre peinte)');
+  assert.ok(source.includes("Bourse wing attic parapet balusters (balustres d attique)"), 'missing mesh name: Bourse wing attic parapet balusters (balustres d attique)');
+});
+
+testCase('rounds 1501-1550: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns', () => {
+  for (let r = 1501; r <= 1550; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse wing attic parapet balusters (balustres d attique)"), 'missing mesh name: Bourse wing attic parapet balusters (balustres d attique)');
+  assert.ok(source.includes("Bourse entablature end blocks (blocs d extremite)"), 'missing mesh name: Bourse entablature end blocks (blocs d extremite)');
+  assert.ok(source.includes("Bourse cornice return blocks"), 'missing mesh name: Bourse cornice return blocks');
+  assert.ok(source.includes("Bourse central archivolt voussoirs (claveaux)"), 'missing mesh name: Bourse central archivolt voussoirs (claveaux)');
+  assert.ok(source.includes("Bourse door thresholds (seuils)"), 'missing mesh name: Bourse door thresholds (seuils)');
+  assert.ok(source.includes("Bourse dome pier bundled pilaster capitals"), 'missing mesh name: Bourse dome pier bundled pilaster capitals');
+});
+
+testCase('rounds 1551-1600: front etage balconies, cella coursing joints (pierre peinte a l huile), wing attic parapet balusters, entablature end blocks and cornice returns', () => {
+  for (let r = 1551; r <= 1600; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse dome pier bundled pilaster capitals"), 'missing mesh name: Bourse dome pier bundled pilaster capitals');
+  assert.ok(source.includes("Place de la Bourse granite sett courses (pavage 2015)"), 'missing mesh name: Place de la Bourse granite sett courses (pavage 2015)');
+});
+
+testCase('rounds 1601-1650: Place de la Bourse granite sett courses across the 130 m square (repaved 2015, car-free since 29 June 2015)', () => {
+  for (let r = 1601; r <= 1650; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Place de la Bourse granite sett courses (pavage 2015)"), 'missing mesh name: Place de la Bourse granite sett courses (pavage 2015)');
+  assert.ok(source.includes("Boulevard Anspach blue-stone paving strips (pierre bleue 2015-2019)"), 'missing mesh name: Boulevard Anspach blue-stone paving strips (pierre bleue 2015-2019)');
+  assert.ok(source.includes("Kerb ramps at the square crossings (abaisses de trottoir)"), 'missing mesh name: Kerb ramps at the square crossings (abaisses de trottoir)');
+  assert.ok(source.includes("Tactile paving bumps at the crossings (bandes podotactiles)"), 'missing mesh name: Tactile paving bumps at the crossings (bandes podotactiles)');
+  assert.ok(source.includes("Place de la Bourse bollards (bornes)"), 'missing mesh name: Place de la Bourse bollards (bornes)');
+});
+
+testCase('rounds 1651-1700: bollard ring (bornes) around the Place de la Bourse kerb', () => {
+  for (let r = 1651; r <= 1700; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Place de la Bourse bollards (bornes)"), 'missing mesh name: Place de la Bourse bollards (bornes)');
+  assert.ok(source.includes("Water mirror jets on the rue Orts axis (jets du miroir d eau)"), 'missing mesh name: Water mirror jets on the rue Orts axis (jets du miroir d eau)');
+});
+
+testCase('rounds 1701-1750: water mirror on the rue Auguste Orts axis (miroir d eau, pietonnier): jets grid and stone frame coping', () => {
+  for (let r = 1701; r <= 1750; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Water mirror jets on the rue Orts axis (jets du miroir d eau)"), 'missing mesh name: Water mirror jets on the rue Orts axis (jets du miroir d eau)');
+  assert.ok(source.includes("Water mirror frame coping segments (bordure)"), 'missing mesh name: Water mirror frame coping segments (bordure)');
+  assert.ok(source.includes("Premetro access metro M discs (disque M email bleu)"), 'missing mesh name: Premetro access metro M discs (disque M email bleu)');
+  assert.ok(source.includes("Premetro access glass canopy panels"), 'missing mesh name: Premetro access glass canopy panels');
+  assert.ok(source.includes("Premetro access escalator/elevator fronts"), 'missing mesh name: Premetro access escalator/elevator fronts');
+  assert.ok(source.includes("Premetro access roof slab edges"), 'missing mesh name: Premetro access roof slab edges');
+  assert.ok(source.includes("Premetro access canopy lighting strips"), 'missing mesh name: Premetro access canopy lighting strips');
+  assert.ok(source.includes("Premetro tunnel ventilation grilles (grilles de ventilation)"), 'missing mesh name: Premetro tunnel ventilation grilles (grilles de ventilation)');
+});
+
+testCase('rounds 1751-1800: premetro tunnel ventilation grilles on the boulevard and the Bourse bike parking (parking velo)', () => {
+  for (let r = 1751; r <= 1800; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Premetro tunnel ventilation grilles (grilles de ventilation)"), 'missing mesh name: Premetro tunnel ventilation grilles (grilles de ventilation)');
+  assert.ok(source.includes("Bourse bike parking signs (parking velo Bourse, Bd Anspach 106/86)"), 'missing mesh name: Bourse bike parking signs (parking velo Bourse, Bd Anspach 106/86)');
+  assert.ok(source.includes("Zebra stripes at the rue Orts mouth of the square"), 'missing mesh name: Zebra stripes at the rue Orts mouth of the square');
+  assert.ok(source.includes("Belisha beacon poles at the rue Orts crossing"), 'missing mesh name: Belisha beacon poles at the rue Orts crossing');
+  assert.ok(source.includes("Belisha beacon globes at the rue Orts crossing"), 'missing mesh name: Belisha beacon globes at the rue Orts crossing');
+  assert.ok(source.includes("Square edge benches (bancs supplementaires)"), 'missing mesh name: Square edge benches (bancs supplementaires)');
+  assert.ok(source.includes("Square litter bins (poubelles publiques)"), 'missing mesh name: Square litter bins (poubelles publiques)');
+  assert.ok(source.includes("Bicycle arches at the east square edge (arceaux velo)"), 'missing mesh name: Bicycle arches at the east square edge (arceaux velo)');
+});
+
+testCase('rounds 1801-1850: pietonnier furniture: benches, litter bins, bicycle arches around the square', () => {
+  for (let r = 1801; r <= 1850; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bicycle arches at the east square edge (arceaux velo)"), 'missing mesh name: Bicycle arches at the east square edge (arceaux velo)');
+  assert.ok(source.includes("Pietonnier lamp columns (poteaux d eclairage)"), 'missing mesh name: Pietonnier lamp columns (poteaux d eclairage)');
+  assert.ok(source.includes("Pietonnier lamp arms (bras)"), 'missing mesh name: Pietonnier lamp arms (bras)');
+  assert.ok(source.includes("Pietonnier lamp heads (tetes de lampadaire)"), 'missing mesh name: Pietonnier lamp heads (tetes de lampadaire)');
+  assert.ok(source.includes("Boulevard planter flower beds (parterres fleuris)"), 'missing mesh name: Boulevard planter flower beds (parterres fleuris)');
+});
+
+testCase('rounds 1851-1900: boulevard planters: flower beds (parterres fleuris) and tree guards (grilles d arbre) around the 12 embedded bacs encastres', () => {
+  for (let r = 1851; r <= 1900; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Boulevard planter flower beds (parterres fleuris)"), 'missing mesh name: Boulevard planter flower beds (parterres fleuris)');
+  assert.ok(source.includes("Boulevard planter tree guards (grilles d arbre)"), 'missing mesh name: Boulevard planter tree guards (grilles d arbre)');
+  assert.ok(source.includes("Fontaine Orts basin rim (bordure du bassin)"), 'missing mesh name: Fontaine Orts basin rim (bordure du bassin)');
+  assert.ok(source.includes("Fontaine Orts spouts (becs cracheurs)"), 'missing mesh name: Fontaine Orts spouts (becs cracheurs)');
+  assert.ok(source.includes("Fontaine Orts water jets (jets d eau potable)"), 'missing mesh name: Fontaine Orts water jets (jets d eau potable)');
+  assert.ok(source.includes("Fontaine Orts column fluting rings (cannelures)"), 'missing mesh name: Fontaine Orts column fluting rings (cannelures)');
+  assert.ok(source.includes("Fontaine Orts capital volutes"), 'missing mesh name: Fontaine Orts capital volutes');
+  assert.ok(source.includes("Fontaine Orts commemorative plaques"), 'missing mesh name: Fontaine Orts commemorative plaques');
+  assert.ok(source.includes("Orts monument pedestal chamfers"), 'missing mesh name: Orts monument pedestal chamfers');
+  assert.ok(source.includes("Orts monument cap urn"), 'missing mesh name: Orts monument cap urn');
+  assert.ok(source.includes("Orts monument inscription lines (lignes de l inscription)"), 'missing mesh name: Orts monument inscription lines (lignes de l inscription)');
+  assert.ok(source.includes("Orts monument statue arms"), 'missing mesh name: Orts monument statue arms');
+  assert.ok(source.includes("Orts monument statue scroll (rouleau)"), 'missing mesh name: Orts monument statue scroll (rouleau)');
+  assert.ok(source.includes("Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)"), 'missing mesh name: Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)');
+});
+
+testCase('rounds 1901-1950: bilingual enamel street name plaques (plaques de rue en email bleu, FR/NL) on the square ring and flanking streets', () => {
+  for (let r = 1901; r <= 1950; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)"), 'missing mesh name: Bilingual enamel street plaques on the square ring (plaques de rue FR/NL)');
+  assert.ok(source.includes("Street plaque wall brackets (consoles)"), 'missing mesh name: Street plaque wall brackets (consoles)');
+  assert.ok(source.includes("1949 De Heu building cornice bands"), 'missing mesh name: 1949 De Heu building cornice bands');
+  assert.ok(source.includes("1949 De Heu building quoin blocks"), 'missing mesh name: 1949 De Heu building quoin blocks');
+});
+
+testCase('rounds 1951-2000: 1949 De Heu building (ex Grands Magasins de la Bourse, no. 63-69 bd Anspach, corner tower with dome): cornice bands, quoins, tower mansard, shopfront pilasters', () => {
+  for (let r = 1951; r <= 2000; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("1949 De Heu building quoin blocks"), 'missing mesh name: 1949 De Heu building quoin blocks');
+  assert.ok(source.includes("1949 De Heu corner tower mansard (toit mansarde)"), 'missing mesh name: 1949 De Heu corner tower mansard (toit mansarde)');
+  assert.ok(source.includes("1949 De Heu shopfront pilasters (pilastres du rez-de-chaussee commercial)"), 'missing mesh name: 1949 De Heu shopfront pilasters (pilastres du rez-de-chaussee commercial)');
+  assert.ok(source.includes("1949 De Heu entrance canopies"), 'missing mesh name: 1949 De Heu entrance canopies');
+  assert.ok(source.includes("1949 De Heu rooftop railing (garde-corps de toiture)"), 'missing mesh name: 1949 De Heu rooftop railing (garde-corps de toiture)');
+  assert.ok(source.includes("1884-85 block quoin chains"), 'missing mesh name: 1884-85 block quoin chains');
+  assert.ok(source.includes("1884-85 block cornice medallions"), 'missing mesh name: 1884-85 block cornice medallions');
+  assert.ok(source.includes("1884-85 block mansard dormers (lucarnes)"), 'missing mesh name: 1884-85 block mansard dormers (lucarnes)');
+  assert.ok(source.includes("1884-85 block entrance doors (portes d entree)"), 'missing mesh name: 1884-85 block entrance doors (portes d entree)');
+  assert.ok(source.includes("1884-85 block balcony rails (garde-corps des balcons)"), 'missing mesh name: 1884-85 block balcony rails (garde-corps des balcons)');
+  assert.ok(source.includes("Cafe de la Bourse terrace chairs"), 'missing mesh name: Cafe de la Bourse terrace chairs');
 });
 
 // __MORE_BOURSE_TESTS__

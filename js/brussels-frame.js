@@ -65,6 +65,10 @@ export const BRUSSELS_LANDMARK_ANCHORS = {
   cathedral: { lat: 50.84667, lon: 4.36000, name: 'Cathedral of St Michael and St Gudula' },
   palaisDeJustice: { lat: 50.83662, lon: 4.35173, name: 'Palace of Justice' },
   cinquantenaire: { lat: 50.84105, lon: 4.39248, name: 'Parc du Cinquantenaire' },
+  cinquantenaireSurroundings: { lat: 50.84105, lon: 4.39248, name: 'Cinquantenaire surroundings (esplanade, park, north-west pavilions)' },
+  // The Robert Schuman roundabout at the west end of the rue de la Loi, with the EU buildings
+  // around it (Berlaymont, Europa/ex-Résidence Palace, Justus Lipsius, Lex, Charlemagne).
+  schumanQuarter: { lat: 50.8424, lon: 4.3839, name: 'Robert Schuman roundabout and EU quarter edge' },
   europeanParliament: { lat: 50.83890, lon: 4.37560, name: 'European Parliament' },
   atomium: { lat: 50.89492, lon: 4.34155, name: 'Atomium' },
   koekelbergBasilica: { lat: 50.86684, lon: 4.31640, name: 'National Basilica of the Sacred Heart' },

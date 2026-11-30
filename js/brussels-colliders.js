@@ -19,6 +19,10 @@ const palaisDeJustice = [
   // Split the entrance-facing range around the broad principal stair and portico.
   { name: 'entrance range west wing', x: -57, z: 66.5, hx: 23, hz: 8.5, maxY: 33 },
   { name: 'entrance range east wing', x: 57, z: 66.5, hx: 23, hz: 8.5, maxY: 33 },
+  // Mansard roof cap strips only (the flat zinc roofs elsewhere top out at 34.2; the strips
+  // reach 37.8), so _roofUnder is not held above the flat roofs.
+  { name: 'north mansard roof strip', x: 0, z: 61.5, hx: 76, hz: 4.3, maxY: 37.8 },
+  { name: 'south mansard roof strip', x: 0, z: -61.5, hx: 76, hz: 4.3, maxY: 37.8 },
   { name: 'west range', x: 71.5, z: 0, hx: 8.5, hz: 58, maxY: 33 },
   { name: 'east range', x: -71.5, z: 0, hx: 8.5, hz: 58, maxY: 33 },
   { name: 'central hall', x: 0, z: 0, hx: 28, hz: 11, maxY: 48 },
@@ -35,8 +39,39 @@ const palaisDeJustice = [
   // North retaining wall wings: aligned with the rendered wall (x 38..93 / -93..-38, z 88.5..91.5),
   // leaving the 76 m-wide central stair corridor open.
   { name: 'north wall west wing', x: -65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 },
-  { name: 'north wall east wing', x: 65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 }
+  { name: 'north wall east wing', x: 65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 },
+  // Cour d'honneur wrought-iron grille at the stair head (z=93.5), with a traversable
+  // central gate (|x| < 8) aligned with the stair corridor.
+  { name: 'cour d\'honneur grille west run', x: -22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
+  { name: 'cour d\'honneur grille east run', x: 22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
+  // Twin Poelaert lift shafts on the esplanade west edge (maxY = roof cap top 14.6).
+  { name: 'ascenseur Place Poelaert shaft north', x: 88, z: 118, hx: 2.2, hz: 2.2, maxY: 14.6 },
+  { name: 'ascenseur Place Poelaert shaft south', x: 88, z: 124, hx: 2.2, hz: 2.2, maxY: 14.6 },
+  // Surrounding buildings of the place: Mérode-Westerloo hôtel (east side) and the former
+  // hôtel La Régence (north side toward rue de la Régence).
+  // Hipped roofs slope from peak to eaves, so landing bounds are concentric rings whose maxY
+  // follows the cone slope (roof height at each ring's outer edge), not the peak across all.
+  // Mérode cone: peak 32, eaves 25, R 15.5. La Régence cone: peak 30.2, eaves 22.2, R 14.
+  { name: 'hôtel de Mérode-Westerloo roof r15.5', x: -88, z: 138, hx: 15.5, hz: 17, maxY: 25 },
+  { name: 'hôtel de Mérode-Westerloo roof r12', x: -88, z: 138, hx: 12, hz: 13, maxY: 26.58 },
+  { name: 'hôtel de Mérode-Westerloo roof r8.5', x: -88, z: 138, hx: 8.5, hz: 9.5, maxY: 28.19 },
+  { name: 'hôtel de Mérode-Westerloo roof r5', x: -88, z: 138, hx: 5, hz: 6, maxY: 29.74 },
+  { name: 'hôtel de Mérode-Westerloo roof r2', x: -88, z: 138, hx: 2, hz: 2.5, maxY: 31.1 },
+  { name: 'ancien hôtel La Régence roof r14', x: -30, z: 172, hx: 18, hz: 14, maxY: 22.2 },
+  { name: 'ancien hôtel La Régence roof r10.5', x: -30, z: 172, hx: 10.5, hz: 10.5, maxY: 24.2 },
+  { name: 'ancien hôtel La Régence roof r7', x: -30, z: 172, hx: 7, hz: 7, maxY: 26.2 },
+  { name: 'ancien hôtel La Régence roof r3.5', x: -30, z: 172, hx: 3.5, hz: 3.5, maxY: 28.2 },
+  { name: 'ancien hôtel La Régence roof r1', x: -30, z: 172, hx: 1, hz: 1, maxY: 29.77 }
 ];
+// Narrow landing bounds for the mansard dormer pediments (they reach 41.2 m).
+for (let x = -66; x <= 66; x += 12) for (const z of [61.5, -61.5]) {
+  palaisDeJustice.push({ name: 'mansard dormer pediment', x, z, hx: 1.2, hz: 0.9, maxY: 41.2 });
+}
+// Belvedere balustrade on the esplanade west/north edges (railing around the lift-shaft gap).
+palaisDeJustice.push({ name: 'belvedere rail west north run', x: 88.5, z: 146, hx: 0.4, hz: 16, maxY: 1.7 });
+palaisDeJustice.push({ name: 'belvedere rail west south run', x: 88.5, z: 110, hx: 0.4, hz: 4, maxY: 1.7 });
+palaisDeJustice.push({ name: 'belvedere rail north run', x: 73.5, z: 161.8, hx: 15.5, hz: 0.4, maxY: 1.7 });
+palaisDeJustice.push({ name: 'belvedere rail corner', x: 88.5, z: 161.8, hx: 0.5, hz: 0.5, maxY: 1.7 });
 
 const montDesArts = [
   // Underground garage perimeter only; do not fill the garden deck with one solid collider.
@@ -112,11 +147,92 @@ const bourseSurroundings = [
   { name: 'Cafe de la Bourse no. 78', x: 34, z: 130, hx: 15, hz: 8, maxY: 25 }
 ];
 
+// Parc du Cinquantenaire arcade (Charles Girault, 1905). Local +X = north, local +Z = east:
+// the triple arch spans north-south, and the avenue de Tervueren axis runs through the central
+// bay, so the three arch openings (central bay x -6.6..6.6) must stay open.
+const cinquantenaire = [
+  // The four massive piers of the triple arch (60 m wide arcade, three equal 14.67 m bays;
+  // piers at x = ±28 outer / ±9.333 inner). The central bay |x| < 7.333 stays open.
+  { name: 'arcade north outer pier', x: -28, z: 0, hx: 2.5, hz: 4.5, maxY: 26 },
+  { name: 'arcade north inner pier', x: -9.333, z: 0, hx: 2.0, hz: 4.5, maxY: 26 },
+  { name: 'arcade south inner pier', x: 9.333, z: 0, hx: 2.0, hz: 4.5, maxY: 26 },
+  { name: 'arcade south outer pier', x: 28, z: 0, hx: 2.5, hz: 4.5, maxY: 26 },
+  // The U-shaped complex east of the arcade (Tervueren side): Bordiau pavilions at the
+  // hemicycle ends and the great halls running east along the north/south of the park.
+  { name: 'north Bordiau hall', x: 140, z: 196, hx: 34, hz: 95, maxY: 30 },
+  { name: 'south museum pavilion', x: -140, z: 196, hx: 34, hz: 110, maxY: 34 },
+  { name: 'north museum wing', x: 116, z: 51, hx: 30, hz: 30, maxY: 24 },
+  { name: 'south museum wing', x: -116, z: 51, hx: 30, hz: 30, maxY: 24 },
+  // Girault's 1908 portico in front of the north pavilion (cannons on its pedestals).
+  { name: 'north pavilion portico (Girault 1908)', x: 82, z: 51, hx: 17, hz: 16, maxY: 26 },
+  // The 1910 link buildings between halls and colonnade.
+  { name: '1910 link building north', x: 118, z: 86, hx: 12, hz: 17, maxY: 14 },
+  { name: '1910 link building south', x: -118, z: 86, hx: 12, hz: 17, maxY: 14 },
+  // IRPA laboratories and library (1962) on the avenue de la Renaissance side.
+  { name: 'IRPA building 1962', x: 380, z: -272, hx: 17, hz: 32, maxY: 28 }
+];
+
+// Esplanade, park grounds and north-west corner pavilions (Great Mosque, Horta pavilion,
+// Pioneers in Congo monument) — added round by round.
+const cinquantenaireSurroundings = [
+  { name: 'Great Mosque (Oriental Pavilion 1897)', x: 272, z: -339, hx: 12, hz: 10, maxY: 20 },
+  { name: 'Great Mosque minaret', x: 286, z: -351, hx: 2.6, hz: 2.6, maxY: 44 },
+  { name: 'Horta Pavilion of Human Passions', x: 300, z: -300, hx: 9, hz: 7, maxY: 11 },
+  { name: 'Congo monument curved wall', x: 315, z: -210, hx: 17, hz: 5, maxY: 11 },
+  { name: 'Congo monument basin rim', x: 315, z: -210, hx: 16.5, hz: 16.5, maxY: 1.2 },
+  { name: 'East great fountain basin rim', x: 49, z: 252, hx: 27, hz: 27, maxY: 1.2 },
+  { name: 'Retired people pavilion 1950s', x: 270, z: 70, hx: 5, hz: 4, maxY: 5 },
+  { name: 'Merode metro kiosk', x: -20, z: 316, hx: 5, hz: 5, maxY: 4 },
+  // Park statuary pedestals.
+  { name: 'Le Faucheur pedestal', x: -40, z: -180, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Les Bâtisseurs de villes pedestal', x: 40, z: -150, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Le dogue d Ulm pedestal', x: -60, z: 40, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Tour Beyaert pedestal', x: 180, z: -60, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Monument Albert Thys pedestal', x: 220, z: -100, hx: 1.4, hz: 1.4, maxY: 5 },
+  // Rounds 105-112: western entrance pedestal row, Tour Beyaert tower, Congo monument estrade.
+  { name: 'Western entrance pedestal row (Bordiau 1902, six bluestone pedestals)', x: 0, z: -276, hx: 27, hz: 2.5, maxY: 5 },
+  { name: 'Tour Beyaert tower (Tour de Tournai, 1880)', x: -290, z: 170, hx: 4.5, hz: 4.5, maxY: 19 },
+  { name: 'Congo monument estrade (three steps)', x: 315, z: -208, hx: 19, hz: 11, maxY: 1.2 },
+  // Rounds 113-120: mosque rotunda drum + annexes, Horta pavilion enclosure.
+  { name: 'Great Mosque rotunda drum (16 pans, 38 m)', x: 272, z: -339, hx: 20.5, hz: 20.5, maxY: 9 },
+  { name: 'Mosque entrance pavilion + vestibule annexes', x: 251, z: -341, hx: 7, hz: 6, maxY: 7 },
+  { name: 'Mosque Sobieski annex museum', x: 294, z: -331, hx: 5.5, hz: 4.5, maxY: 8 },
+  { name: 'Horta pavilion enclosure wall', x: 300, z: -300, hx: 16, hz: 12.5, maxY: 3 },
+  // Rounds 121-128: playground equipment, Merode metro accesses.
+  { name: 'Children playground equipment (swing/slide/spring rider)', x: 250, z: 90, hx: 18, hz: 12, maxY: 4 },
+  { name: 'Merode metro accesses 1+4 kiosks (west, facing Porte de Tervueren)', x: -7, z: 306, hx: 6, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro accesses 2+8 kiosks (north side, rue des Tongres)', x: 24, z: 316, hx: 7, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro access 3 kiosk (avenue des Celtes corner)', x: -30, z: 326, hx: 2.5, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro access 7 kiosk (square Princesse Jean de Merode)', x: -48, z: 332, hx: 2.5, hz: 2.5, maxY: 3.5 },
+  // Rounds 161-168: aviation memorial, Thys monument, park pavilions.
+  { name: 'Memorial de l Aviation militaire (Rahir 2000)', x: 90, z: 82, hx: 12, hz: 4, maxY: 5.5 },
+  { name: 'Monument General Thys (1926)', x: 220, z: -100, hx: 2.5, hz: 2.5, maxY: 8 },
+  { name: 'Pavillon africain', x: 260, z: -40, hx: 3.5, hz: 3.5, maxY: 8 },
+  { name: 'Pavillon de gardien', x: 280, z: -20, hx: 3.5, hz: 3.5, maxY: 8 }
+];
+
+// The Schuman roundabout and the EU buildings west of the park — its own landmark so its
+// bounding-box exclusion zone stays over the roundabout block (Codex finding #4741529293).
+// Local frame: anchored at the roundabout (50.8424, 4.3839), rotation.y = PI/2 (+X = north).
+const schumanQuarter = [
+  { name: 'Schuman roundabout central island + Schuman bust', x: 0, z: 0, hx: 14, hz: 14, maxY: 4 },
+  { name: 'Schuman metro kiosk', x: 0, z: 14, hx: 4, hz: 4, maxY: 4 },
+  { name: 'Berlaymont star building (EC HQ)', x: 228, z: 43, hx: 54, hz: 54, maxY: 106 },
+  { name: 'Europa building (former Résidence Palace)', x: -142, z: 113, hx: 75, hz: 13, maxY: 36 },
+  { name: 'Europa glass extension 2016', x: -142, z: 149, hx: 20, hz: 20, maxY: 42 },
+  { name: 'Justus Lipsius building', x: -158, z: 92, hx: 65, hz: 11, maxY: 46 },
+  { name: 'Lex building', x: -210, z: 134, hx: 30, hz: 10, maxY: 32 },
+  { name: 'Charlemagne building (170 rue de la Loi)', x: 60, z: -96, hx: 45, hz: 12, maxY: 48 }
+];
+
 export const BRUSSELS_LANDMARK_COLLIDER_LAYOUT = Object.freeze({
   palaisDeJustice: Object.freeze(palaisDeJustice.map(Object.freeze)),
   montDesArts: Object.freeze(montDesArts.map(Object.freeze)),
   bourse: Object.freeze(bourse.map(Object.freeze)),
-  bourseSurroundings: Object.freeze(bourseSurroundings.map(Object.freeze))
+  bourseSurroundings: Object.freeze(bourseSurroundings.map(Object.freeze)),
+  cinquantenaire: Object.freeze(cinquantenaire.map(Object.freeze)),
+  cinquantenaireSurroundings: Object.freeze(cinquantenaireSurroundings.map(Object.freeze)),
+  schumanQuarter: Object.freeze(schumanQuarter.map(Object.freeze))
 });
 
 /** Convert local OBB descriptors into the shared world-space AABB + OBB collider format. */
