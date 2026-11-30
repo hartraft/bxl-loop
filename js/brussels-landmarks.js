@@ -12061,6 +12061,242 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 601-650: peristyle column mouldings: 12 details on each of the 8 Corinthian columns (coupled pairs)
+    // A001/31241 (peristyle sous fronton soutenu par deux paires de colonnes corinthiennes couplees); reflexcity.net (huit colonnes corinthiennes)
+    {
+      const arr12_601 = [
+        // Round 601: peristyle column 5/8 (x=2.57): acanthus collar (A001/31241)
+        [2.57, 19.6, 36],
+        // Round 602: peristyle column 6/8 (x=7.71): acanthus collar (A001/31241)
+        [7.71, 19.6, 36],
+        // Round 603: peristyle column 7/8 (x=12.86): acanthus collar (A001/31241)
+        [12.86, 19.6, 36],
+        // Round 604: peristyle column 8/8 (x=18): acanthus collar (A001/31241)
+        [18, 19.6, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.92, 0.78, 0.4, 12), materials.paleStone, arr12_601.length);
+        const dummy = new THREE.Object3D();
+        arr12_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_601.length;
+        im.name = 'Bourse peristyle acanthus collars (collarettes d acanthe)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr13_601 = [
+        // Round 605: peristyle column 1/8 (x=-18): west volute (A001/31241)
+        [-18.72, 19.9, 36.72],
+        // Round 606: peristyle column 2/8 (x=-12.86): west volute (A001/31241)
+        [-13.58, 19.9, 36.72],
+        // Round 607: peristyle column 3/8 (x=-7.71): west volute (A001/31241)
+        [-8.43, 19.9, 36.72],
+        // Round 608: peristyle column 4/8 (x=-2.57): west volute (A001/31241)
+        [-3.29, 19.9, 36.72],
+        // Round 609: peristyle column 5/8 (x=2.57): west volute (A001/31241)
+        [1.85, 19.9, 36.72],
+        // Round 610: peristyle column 6/8 (x=7.71): west volute (A001/31241)
+        [6.99, 19.9, 36.72],
+        // Round 611: peristyle column 7/8 (x=12.86): west volute (A001/31241)
+        [12.14, 19.9, 36.72],
+        // Round 612: peristyle column 8/8 (x=18): west volute (A001/31241)
+        [17.28, 19.9, 36.72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), materials.warmStone, arr13_601.length);
+        const dummy = new THREE.Object3D();
+        arr13_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr13_601.length;
+        im.name = 'Bourse peristyle capital volutes west (volutes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr14_601 = [
+        // Round 613: peristyle column 1/8 (x=-18): east volute (A001/31241)
+        [-17.28, 19.9, 36.72],
+        // Round 614: peristyle column 2/8 (x=-12.86): east volute (A001/31241)
+        [-12.14, 19.9, 36.72],
+        // Round 615: peristyle column 3/8 (x=-7.71): east volute (A001/31241)
+        [-6.99, 19.9, 36.72],
+        // Round 616: peristyle column 4/8 (x=-2.57): east volute (A001/31241)
+        [-1.85, 19.9, 36.72],
+        // Round 617: peristyle column 5/8 (x=2.57): east volute (A001/31241)
+        [3.29, 19.9, 36.72],
+        // Round 618: peristyle column 6/8 (x=7.71): east volute (A001/31241)
+        [8.43, 19.9, 36.72],
+        // Round 619: peristyle column 7/8 (x=12.86): east volute (A001/31241)
+        [13.58, 19.9, 36.72],
+        // Round 620: peristyle column 8/8 (x=18): east volute (A001/31241)
+        [18.72, 19.9, 36.72],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), materials.warmStone, arr14_601.length);
+        const dummy = new THREE.Object3D();
+        arr14_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr14_601.length;
+        im.name = 'Bourse peristyle capital volutes east (volutes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr15_601 = [
+        // Round 621: peristyle column 1/8 (x=-18): abacus floral band (A001/31241)
+        [-18, 20.42, 36],
+        // Round 622: peristyle column 2/8 (x=-12.86): abacus floral band (A001/31241)
+        [-12.86, 20.42, 36],
+        // Round 623: peristyle column 3/8 (x=-7.71): abacus floral band (A001/31241)
+        [-7.71, 20.42, 36],
+        // Round 624: peristyle column 4/8 (x=-2.57): abacus floral band (A001/31241)
+        [-2.57, 20.42, 36],
+        // Round 625: peristyle column 5/8 (x=2.57): abacus floral band (A001/31241)
+        [2.57, 20.42, 36],
+        // Round 626: peristyle column 6/8 (x=7.71): abacus floral band (A001/31241)
+        [7.71, 20.42, 36],
+        // Round 627: peristyle column 7/8 (x=12.86): abacus floral band (A001/31241)
+        [12.86, 20.42, 36],
+        // Round 628: peristyle column 8/8 (x=18): abacus floral band (A001/31241)
+        [18, 20.42, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.1, 1.7), materials.paleStone, arr15_601.length);
+        const dummy = new THREE.Object3D();
+        arr15_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr15_601.length;
+        im.name = 'Bourse peristyle abacus floral bands (fleurons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr16_601 = [
+        // Round 629: peristyle column 1/8 (x=-18): capital bell (A001/31241)
+        [-18, 20.05, 36],
+        // Round 630: peristyle column 2/8 (x=-12.86): capital bell (A001/31241)
+        [-12.86, 20.05, 36],
+        // Round 631: peristyle column 3/8 (x=-7.71): capital bell (A001/31241)
+        [-7.71, 20.05, 36],
+        // Round 632: peristyle column 4/8 (x=-2.57): capital bell (A001/31241)
+        [-2.57, 20.05, 36],
+        // Round 633: peristyle column 5/8 (x=2.57): capital bell (A001/31241)
+        [2.57, 20.05, 36],
+        // Round 634: peristyle column 6/8 (x=7.71): capital bell (A001/31241)
+        [7.71, 20.05, 36],
+        // Round 635: peristyle column 7/8 (x=12.86): capital bell (A001/31241)
+        [12.86, 20.05, 36],
+        // Round 636: peristyle column 8/8 (x=18): capital bell (A001/31241)
+        [18, 20.05, 36],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.98, 0.72, 0.45, 12), materials.paleStone, arr16_601.length);
+        const dummy = new THREE.Object3D();
+        arr16_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr16_601.length;
+        im.name = 'Bourse peristyle capital bells (cloches des chapiteaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr17_601 = [
+        // Round 637: aedicule colonnette at x=-3.6: detail 1/6
+        [-3.6, 5.55, 31],
+        // Round 638: aedicule colonnette at x=3.6: detail 1/6
+        [3.6, 5.55, 31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.25, 1.4), materials.paleStone, arr17_601.length);
+        const dummy = new THREE.Object3D();
+        arr17_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr17_601.length;
+        im.name = 'Bourse aedicule column plinths';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr18_601 = [
+        // Round 639: aedicule colonnette at x=-3.6: detail 2/6
+        [-3.6, 6.2, 31, 1.571, 0, 0],
+        // Round 640: aedicule colonnette at x=3.6: detail 2/6
+        [3.6, 6.2, 31, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.5, 0.07, 6, 14), materials.warmStone, arr18_601.length);
+        const dummy = new THREE.Object3D();
+        arr18_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr18_601.length;
+        im.name = 'Bourse aedicule base tori';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr19_601 = [
+        // Round 641: aedicule colonnette at x=-3.6: detail 3/6
+        [-3.6, 13.3, 31, 1.571, 0, 0],
+        // Round 642: aedicule colonnette at x=3.6: detail 3/6
+        [3.6, 13.3, 31, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.42, 0.05, 6, 12), materials.warmStone, arr19_601.length);
+        const dummy = new THREE.Object3D();
+        arr19_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr19_601.length;
+        im.name = 'Bourse aedicule necking rings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr20_601 = [
+        // Round 643: aedicule colonnette at x=-3.6: detail 4/6
+        [-3.6, 13.75, 31],
+        // Round 644: aedicule colonnette at x=3.6: detail 4/6
+        [3.6, 13.75, 31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.45, 0.35, 10), materials.paleStone, arr20_601.length);
+        const dummy = new THREE.Object3D();
+        arr20_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr20_601.length;
+        im.name = 'Bourse aedicule capital collars';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr21_601 = [
+        // Round 645: aedicule colonnette at x=-3.6: detail 5/6
+        [-3.6, 14.1, 31],
+        // Round 646: aedicule colonnette at x=3.6: detail 5/6
+        [3.6, 14.1, 31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.12, 1.2), materials.paleStone, arr21_601.length);
+        const dummy = new THREE.Object3D();
+        arr21_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr21_601.length;
+        im.name = 'Bourse aedicule abaci';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr22_601 = [
+        // Round 647: aedicule colonnette at x=-3.6: detail 6/6
+        [-3.6, 13.9, 31.45],
+        // Round 648: aedicule colonnette at x=3.6: detail 6/6
+        [3.6, 13.9, 31.45],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 6, 5), materials.warmStone, arr22_601.length);
+        const dummy = new THREE.Object3D();
+        arr22_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr22_601.length;
+        im.name = 'Bourse aedicule volutes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr23_601 = [
+        // Round 649: keystone over wing window at (-24, 10)
+        [-24, 12.65, 30.3],
+        // Round 650: keystone over wing window at (-24, 17.5)
+        [-24, 20.15, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.6, 0.2), materials.warmStone, arr23_601.length);
+        const dummy = new THREE.Object3D();
+        arr23_601.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr23_601.length;
+        im.name = 'Bourse facade window keystones (clefs de fenetre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

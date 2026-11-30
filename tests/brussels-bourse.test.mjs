@@ -978,4 +978,20 @@ testCase('rounds 551-600: peristyle column mouldings: 12 details on each of the 
   assert.ok(source.includes("Bourse peristyle acanthus collars (collarettes d acanthe)"), 'missing mesh name: Bourse peristyle acanthus collars (collarettes d acanthe)');
 });
 
+testCase('rounds 601-650: peristyle column mouldings: 12 details on each of the 8 Corinthian columns (coupled pairs)', () => {
+  for (let r = 601; r <= 650; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse peristyle acanthus collars (collarettes d acanthe)"), 'missing mesh name: Bourse peristyle acanthus collars (collarettes d acanthe)');
+  assert.ok(source.includes("Bourse peristyle capital volutes west (volutes)"), 'missing mesh name: Bourse peristyle capital volutes west (volutes)');
+  assert.ok(source.includes("Bourse peristyle capital volutes east (volutes)"), 'missing mesh name: Bourse peristyle capital volutes east (volutes)');
+  assert.ok(source.includes("Bourse peristyle abacus floral bands (fleurons)"), 'missing mesh name: Bourse peristyle abacus floral bands (fleurons)');
+  assert.ok(source.includes("Bourse peristyle capital bells (cloches des chapiteaux)"), 'missing mesh name: Bourse peristyle capital bells (cloches des chapiteaux)');
+  assert.ok(source.includes("Bourse aedicule column plinths"), 'missing mesh name: Bourse aedicule column plinths');
+  assert.ok(source.includes("Bourse aedicule base tori"), 'missing mesh name: Bourse aedicule base tori');
+  assert.ok(source.includes("Bourse aedicule necking rings"), 'missing mesh name: Bourse aedicule necking rings');
+  assert.ok(source.includes("Bourse aedicule capital collars"), 'missing mesh name: Bourse aedicule capital collars');
+  assert.ok(source.includes("Bourse aedicule abaci"), 'missing mesh name: Bourse aedicule abaci');
+  assert.ok(source.includes("Bourse aedicule volutes"), 'missing mesh name: Bourse aedicule volutes');
+  assert.ok(source.includes("Bourse facade window keystones (clefs de fenetre)"), 'missing mesh name: Bourse facade window keystones (clefs de fenetre)');
+});
+
 // __MORE_BOURSE_TESTS__
