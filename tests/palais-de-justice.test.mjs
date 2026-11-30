@@ -124,6 +124,7 @@ test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur gr
   assert.ok(palace.includes("'Infantry monument platform steps'"), 'steps up the Infantry monument platform');
   assert.ok(palace.includes("'Mansard dormer (lucarne à fronton)'"), 'pedimented dormers on the mansard roofs');
   assert.ok(palace.includes("'Plan incliné east ramp (rue aux Laines to terrace)'"), 'east ramp absorbs the 4.80 m Laines level difference');
+  assert.ok(palace.includes("'Cour de Cassation pavilion door (honour stair landing)'"), 'honour stairs land on the pavilion doors');
   const grilles = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => c.name.startsWith("cour d'honneur grille"));
   assert.equal(grilles.length, 2);
   for (const gr of grilles) assert.equal(gr.z, 93.5, 'grille colliders match the rendered grille at the stair head');

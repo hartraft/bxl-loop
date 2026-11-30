@@ -63,6 +63,10 @@ const palaisDeJustice = [
   { name: 'ancien hôtel La Régence roof r3.5', x: -30, z: 172, hx: 3.5, hz: 3.5, maxY: 28.2 },
   { name: 'ancien hôtel La Régence roof r1', x: -30, z: 172, hx: 1, hz: 1, maxY: 29.77 }
 ];
+// Narrow landing bounds for the mansard dormer pediments (they reach 41.2 m).
+for (let x = -66; x <= 66; x += 12) for (const z of [61.5, -61.5]) {
+  palaisDeJustice.push({ name: 'mansard dormer pediment', x, z, hx: 1.2, hz: 0.9, maxY: 41.2 });
+}
 
 const montDesArts = [
   // Underground garage perimeter only; do not fill the garden deck with one solid collider.

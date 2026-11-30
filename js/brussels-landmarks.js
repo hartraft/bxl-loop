@@ -8673,17 +8673,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Rusticated soubassement (bossage) band on the facades — the lowest of the three
     // horizontal registers (UNESCO 5357: "le soubassement à bossages, le rez-de-chaussée et
     // l'étage principal, puis un large entablement... en attique").
+    // Bossage courses stay below the lower-window sills (y=6.25) on every facade.
     for (let row = 0; row < 2; row++) {
       for (let x = -80; x < 80; x += 4) {
         if (Math.abs(x + 2) < 34) continue; // keep the porch opening clear on the north face
-        box(g, 3.6, 1.85, 0.55, x + 2 + (row % 2) * 2, 7.75 + row * 1.85, 75.3, weathered, 'Rusticated soubassement bossage (north facade)');
+        box(g, 3.6, 1.75, 0.55, x + 2 + (row % 2) * 2, 3.55 + row * 1.75, 75.3, weathered, 'Rusticated soubassement bossage (north facade)');
       }
     }
     for (let row = 0; row < 2; row++) for (let x = -80; x < 80; x += 4) {
-      box(g, 3.6, 1.85, 0.55, x + 2 + (row % 2) * 2, 7.75 + row * 1.85, -75.3, weathered, 'Rusticated soubassement bossage (south facade, rue de Wynants)');
+      box(g, 3.6, 1.75, 0.55, x + 2 + (row % 2) * 2, 3.55 + row * 1.75, -75.3, weathered, 'Rusticated soubassement bossage (south facade, rue de Wynants)');
     }
     for (const sx of [-1, 1]) for (let row = 0; row < 2; row++) for (let z = -58; z < 58; z += 4) {
-      box(g, 0.55, 1.85, 3.6, sx * 80.3, 7.75 + row * 1.85, z + 2 + (row % 2) * 2, weathered, 'Rusticated soubassement bossage (side facade)');
+      box(g, 0.55, 1.75, 3.6, sx * 80.3, 3.55 + row * 1.75, z + 2 + (row % 2) * 2, weathered, 'Rusticated soubassement bossage (side facade)');
     }
     // Gallery runs sit outside the court outer arcades (courts reach z=±35).
     for (const z of [-39, 39]) {
@@ -8712,6 +8713,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       // (east/right) — bronze cartouches on their principal faces (heritage inventory 30442).
       if (north) {
         box(g, 9, 1.4, 0.4, x, 30, z + 15.25, bronze, x > 0 ? 'Cartouche Cour de Cassation (pavillon ouest)' : 'Cartouche Cour d\'Appel (pavillon est)');
+        // The escaliers d'honneur land on each north pavilion's door (first floor).
+        box(g, 4, 6, 0.8, x, 19.5, z + 15.2, bronze, x > 0 ? 'Cour de Cassation pavilion door (honour stair landing)' : 'Cour d\'Appel pavilion door (honour stair landing)');
       }
     }
     // North principal façade: the peristyle is preceded by an emmarchement across its
