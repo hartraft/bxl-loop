@@ -1781,3 +1781,9 @@ test('rounds 1741-1760: Town Hall batch Q — lancet sill/hood lower details, bu
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1761-1780: Broodhuis batch Q — pier capital studs, arch soffit beads, gallery arch crown pins, niche hood cap dots, upper sill band studs, pavilion side beads, gable apex finial, gable oculus rim dots, tower lancet sills, clock boss, dome finial, dormer cheek studs, roof valley beads, bearer shoulder pins, plinth corners, gallery base studs, upper frame beads, cornice return pins, parapet mid urns, facade center bead', () => {
+  for (const s of ['King’s House pier capital gold studs', 'King’s House arch soffit gold beads', 'King’s House gallery arch crown gold pins', 'King’s House niche hood cap gold dots', 'King’s House upper sill band gold studs', 'King’s House pavilion side gold beads', 'King’s House gable apex finial gold bead', 'King’s House gable oculus upper rim gold dots', 'King’s House tower lancet sill gold studs', 'King’s House clock center boss gold bead', 'King’s House dome finial ball gold bead', 'King’s House dormer cheek gold studs', 'King’s House roof valley gold beads', 'King’s House bearer shoulder gold pins', 'King’s House plinth corner gold dots', 'King’s House gallery base line gold studs', 'King’s House upper window frame gold beads', 'King’s House cornice return gold pins', 'King’s House parapet mid urn gold dots', 'King’s House facade center line gold bead']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
