@@ -9186,6 +9186,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       mesh(g, new THREE.CircleGeometry(1.1, 14, 0, Math.PI), materials.glass, side * 35.7, 5.1, 500, 'Place Royale colonnade door fanlight');
     }
+
+    // A mullion divides the Place Royale facade door fanlight.
+    box(g, 0.05, 1.6, 0.05, 0, 8.1, 496.08, materials.bronze, 'Place Royale fanlight mullion');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
