@@ -8819,6 +8819,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       prcD.setMatrixAt(prcDi++, prcDd.matrix);
     }
     prcD.count = prcDi; prcD.name = 'Place Royale cornice dentil'; g.add(prcD);
+
+    // A tympanum panel fills the Place Royale pediment.
+    box(g, 14, 1.6, 0.1, 0, 13.2, 496.45, materials.paleStone, 'Place Royale tympanum');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

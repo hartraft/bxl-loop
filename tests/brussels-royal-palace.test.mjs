@@ -2476,3 +2476,7 @@ testCase('a dentil course runs under the Place Royale cornice', () => {
 testCase('stone bases anchor the garden walk border posts', () => {
   assert.match(palace, /'Walk border post base'/);
 });
+
+testCase('a tympanum panel fills the Place Royale pediment', () => {
+  assert.match(palace, /'Place Royale tympanum'/);
+});
