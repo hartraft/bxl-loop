@@ -2309,3 +2309,2354 @@ testCase('border posts mark the start of the central garden walk', () => {
 testCase('a sett ring borders the axis medallion of the Place des Palais', () => {
   assert.match(palace, /'Square axis medallion ring'/);
 });
+
+testCase('the Place Royale facade block closes the south end of the Rue Royale', () => {
+  assert.match(palace, /'Place Royale facade block'/);
+  assert.match(palace, /'Place Royale window'/);
+});
+
+testCase('Godfrey of Bouillon statue stands at the centre of the Place Royale', () => {
+  assert.match(palace, /'Godfrey pedestal'/);
+  assert.match(palace, /'Godfrey horse'/);
+  assert.match(palace, /'Godfrey rider'/);
+});
+
+testCase('a bronze medallion is set into the top perron step', () => {
+  assert.match(palace, /'Perron step medallion'/);
+});
+
+testCase('taller corner piers strengthen the park railing corners', () => {
+  assert.match(palace, /'Park railing corner pier'/);
+});
+
+testCase('front rails finish the wing balcony flower boxes', () => {
+  assert.match(palace, /'Wing flower box front rail'/);
+});
+
+testCase('colonnade blocks flank the sides of the Place Royale', () => {
+  assert.match(palace, /'Place Royale side colonnade'/);
+});
+
+testCase('a front rail finishes the central balcony flower box', () => {
+  assert.match(palace, /'Central flower box front rail'/);
+});
+
+testCase('a triangular pediment crowns the Place Royale facade block', () => {
+  assert.match(palace, /'Place Royale pediment'/);
+});
+
+testCase('lamp standards line the Rue Royale axis south of the park', () => {
+  assert.match(palace, /'Rue Royale lamp standard'/);
+  assert.match(palace, /'Rue Royale lamp globe'/);
+});
+
+testCase('keystones crown the wing end windows on both gable ends', () => {
+  assert.match(palace, /'Wing end window keystone'/);
+  assert.match(palace, /'Wing end ground window keystone'/);
+});
+
+testCase('arched arcade openings pierce the Place Royale ground floor', () => {
+  assert.match(palace, /'Place Royale arcade opening'/);
+});
+
+testCase('side rails close the ends of the central balcony flower box', () => {
+  assert.match(palace, /'Central flower box side rail'/);
+});
+
+testCase('a projecting cornice crowns the Place Royale facade block', () => {
+  assert.match(palace, /'Place Royale cornice'/);
+});
+
+testCase('blue-stone setts pave the Rue Royale south of the park', () => {
+  assert.match(palace, /'Rue Royale sett paving'/);
+});
+
+testCase('a moulded rim rings the perron step medallion', () => {
+  assert.match(palace, /'Perron medallion rim'/);
+});
+
+testCase('stone lintels crown the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window lintel'/);
+});
+
+testCase('stone sills sit under the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window sill'/);
+});
+
+testCase('a centre mullion divides the portico door fanlight', () => {
+  assert.match(palace, /'Fanlight centre mullion'/);
+});
+
+testCase('a step leads up to the Godfrey pedestal on the Place Royale', () => {
+  assert.match(palace, /'Godfrey plinth step'/);
+});
+
+testCase('side rails close the ends of the wing balcony flower boxes', () => {
+  assert.match(palace, /'Wing flower box side rail'/);
+});
+
+testCase('alternating quoins strengthen the Place Royale front corners', () => {
+  assert.match(palace, /'Place Royale corner quoin'/);
+});
+
+testCase('centre mullions divide the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window mullion'/);
+});
+
+testCase('a transom bar crosses the portico door fanlight', () => {
+  assert.match(palace, /'Fanlight transom bar'/);
+});
+
+testCase('a sett crosswalk crosses the Rue Royale at the park exit', () => {
+  assert.match(palace, /'Rue Royale crosswalk'/);
+});
+
+testCase('end blocks close both ends of each wing balcony rail cap', () => {
+  assert.match(palace, /'Wing rail cap end block'/);
+});
+
+testCase('keystones crown the Place Royale arcade openings', () => {
+  assert.match(palace, /'Place Royale arcade keystone'/);
+});
+
+testCase('impost blocks spring the arches of the Place Royale arcade', () => {
+  assert.match(palace, /'Place Royale impost block'/);
+});
+
+testCase('a bronze frame borders the portico door fanlight', () => {
+  assert.match(palace, /'Fanlight frame'/);
+});
+
+testCase('kerbs edge both sides of the Rue Royale paving', () => {
+  assert.match(palace, /'Rue Royale kerb'/);
+});
+
+testCase('a cap closes the top of the second stylobate step', () => {
+  assert.match(palace, /'Stylobate second step cap'/);
+});
+
+testCase('a projecting plinth bases the Place Royale facade block', () => {
+  assert.match(palace, /'Place Royale base plinth'/);
+});
+
+testCase('a parapet wall hides the Place Royale roof', () => {
+  assert.match(palace, /'Place Royale parapet'/);
+});
+
+testCase('plantings fill the wing balcony flower boxes', () => {
+  assert.match(palace, /'Wing flower box planting'/);
+});
+
+testCase('a ring of setts surrounds the Godfrey statue base', () => {
+  assert.match(palace, /'Godfrey base sett ring'/);
+});
+
+testCase('cap stones finish the garden walk border posts', () => {
+  assert.match(palace, /'Walk border post cap'/);
+});
+
+testCase('apron panels fill the wall beneath the Place Royale windows', () => {
+  assert.match(palace, /'Place Royale window apron'/);
+});
+
+testCase('tree rows line the Rue Royale south of the park', () => {
+  assert.match(palace, /'Rue Royale tree trunk'/);
+  assert.match(palace, /'Rue Royale tree crown'/);
+});
+
+testCase('a planting fills the central balcony flower box', () => {
+  assert.match(palace, /'Central flower box planting'/);
+});
+
+testCase('a dentil course runs under the Place Royale cornice', () => {
+  assert.match(palace, /'Place Royale cornice dentil'/);
+  assert.match(palace, /prcD\.count = prcDi/);
+});
+
+testCase('stone bases anchor the garden walk border posts', () => {
+  assert.match(palace, /'Walk border post base'/);
+});
+
+testCase('a tympanum panel fills the Place Royale pediment', () => {
+  assert.match(palace, /'Place Royale tympanum'/);
+});
+
+testCase('an acroterion crowns the Place Royale pediment apex', () => {
+  assert.match(palace, /'Place Royale acroterion'/);
+});
+
+testCase('a lantern and gilded finial crown the palace dome', () => {
+  assert.match(palace, /'Dome lantern'/);
+  assert.match(palace, /'Dome finial'/);
+});
+
+testCase('a cap strip finishes the top rail of the garden railing', () => {
+  assert.match(palace, /'Garden railing top cap'/);
+});
+
+testCase('iron guards ring the Rue Royale tree trunks', () => {
+  assert.match(palace, /'Rue Royale tree guard'/);
+});
+
+testCase('a glazed oculus pierces the front of the dome lantern', () => {
+  assert.match(palace, /'Dome lantern oculus'/);
+});
+
+testCase('keystones crown the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window keystone'/);
+});
+
+testCase('stone bases anchor the Rue Royale lamp standards', () => {
+  assert.match(palace, /'Rue Royale lamp base'/);
+});
+
+testCase('a cap strip finishes the mid rail of the garden railing', () => {
+  assert.match(palace, /'Garden railing mid cap'/);
+});
+
+testCase('windows pierce the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade window'/);
+});
+
+testCase('cornices crown the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade cornice'/);
+});
+
+testCase('plinths base the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade plinth'/);
+});
+
+testCase('a cap strip finishes the bottom rail of the garden railing', () => {
+  assert.match(palace, /'Garden railing bottom cap'/);
+});
+
+testCase('arms carry the globes on the Rue Royale lamp standards', () => {
+  assert.match(palace, /'Rue Royale lamp arm'/);
+});
+
+testCase('a slate cap roofs the dome lantern', () => {
+  assert.match(palace, /'Dome lantern cap'/);
+});
+
+testCase('pilasters strengthen the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade pilaster'/);
+});
+
+testCase('a cap finishes the dome base cornice', () => {
+  assert.match(palace, /'Dome base cap'/);
+});
+
+testCase('finials crown the Rue Royale lamp standards', () => {
+  assert.match(palace, /'Rue Royale lamp finial'/);
+});
+
+testCase('a sett square paves the Place Royale', () => {
+  assert.match(palace, /'Place Royale sett square'/);
+});
+
+testCase('caps finish the end posts of the garden railing', () => {
+  assert.match(palace, /'Railing end post cap'/);
+});
+
+testCase('kerbs border the Place Royale sett square', () => {
+  assert.match(palace, /'Place Royale square kerb'/);
+});
+
+testCase('gilded finials crown the garden railing end posts', () => {
+  assert.match(palace, /'Railing end post finial'/);
+});
+
+testCase('cage rings hold the Rue Royale lamp globes', () => {
+  assert.match(palace, /'Rue Royale lamp cage'/);
+});
+
+testCase('doors pierce the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade door'/);
+});
+
+testCase('a ring bases the dome lantern on the dome crown', () => {
+  assert.match(palace, /'Dome lantern base ring'/);
+});
+
+testCase('jambs and lintel frame the Place Royale colonnade doors', () => {
+  assert.match(palace, /'Place Royale door jamb'/);
+  assert.match(palace, /'Place Royale door lintel'/);
+});
+
+testCase('string courses band the south rear avant-corps', () => {
+  assert.match(palace, /'South string course piano'/);
+  assert.match(palace, /'South string course ground'/);
+});
+
+testCase('a lamp stands at the centre of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square lamp'/);
+  assert.match(palace, /'Place Royale square lamp globe'/);
+});
+
+testCase('a tympanum panel fills the south avant-corps pediment', () => {
+  assert.match(palace, /'South pediment tympanum'/);
+});
+
+testCase('dentil courses run under the Place Royale colonnade cornices', () => {
+  assert.match(palace, /'Place Royale colonnade dentil'/);
+  assert.match(palace, /prcdD\.count = prcdi/);
+});
+
+testCase('sill bands run under the south avant-corps windows', () => {
+  assert.match(palace, /'South window sill band'/);
+  assert.match(palace, /'South ground sill band'/);
+});
+
+testCase('a stone base anchors the Place Royale square lamp', () => {
+  assert.match(palace, /'Place Royale lamp base'/);
+});
+
+testCase('an arm and finial finish the Place Royale square lamp', () => {
+  assert.match(palace, /'Place Royale lamp arm'/);
+  assert.match(palace, /'Place Royale lamp finial'/);
+});
+
+testCase('raking cornices follow both slopes of the south pediment', () => {
+  assert.match(palace, /'South pediment raking cornice'/);
+});
+
+testCase('steps lead up to the Place Royale colonnade doors', () => {
+  assert.match(palace, /'Place Royale door step'/);
+});
+
+testCase('a dentil course runs under the south avant-corps cornice', () => {
+  assert.match(palace, /'South avant-corps cornice dentil'/);
+  assert.match(palace, /saDn\.count = saDi/);
+});
+
+testCase('kerbs edge both sides of the Place Royale door steps', () => {
+  assert.match(palace, /'Place Royale door step kerb'/);
+});
+
+testCase('a sett crosswalk crosses the Rue Royale at the Place Royale end', () => {
+  assert.match(palace, /'Place Royale crosswalk'/);
+});
+
+testCase('an acroterion crowns the south avant-corps pediment apex', () => {
+  assert.match(palace, /'South pediment acroterion'/);
+});
+
+testCase('cap strips finish the Place Royale colonnade plinths', () => {
+  assert.match(palace, /'Place Royale colonnade plinth cap'/);
+});
+
+testCase('cap strips finish the Place Royale colonnade cornices', () => {
+  assert.match(palace, /'Place Royale colonnade cornice cap'/);
+});
+
+testCase('a ridge strip crowns the south avant-corps slate roof', () => {
+  assert.match(palace, /'South avant-corps roof ridge'/);
+});
+
+testCase('a door with lintel pierces the Place Royale facade block', () => {
+  assert.match(palace, /'Place Royale facade door'/);
+  assert.match(palace, /'Place Royale facade door lintel'/);
+});
+
+testCase('a step leads up to the Place Royale facade door', () => {
+  assert.match(palace, /'Place Royale facade door step'/);
+});
+
+testCase('jambs and lintel frame the south avant-corps axial door', () => {
+  assert.match(palace, /'South door jamb'/);
+  assert.match(palace, /'South door lintel'/);
+});
+
+testCase('a glazed fanlight crowns the Place Royale facade door', () => {
+  assert.match(palace, /'Place Royale door fanlight'/);
+});
+
+testCase('a bronze kick plate protects the Place Royale facade door', () => {
+  assert.match(palace, /'Place Royale door kick plate'/);
+});
+
+testCase('a bronze kick plate protects the south avant-corps door', () => {
+  assert.match(palace, /'South door kick plate'/);
+});
+
+testCase('lintels crown the Place Royale colonnade windows', () => {
+  assert.match(palace, /'Place Royale colonnade window lintel'/);
+});
+
+testCase('mullions divide the south avant-corps windows', () => {
+  assert.match(palace, /'South window mullion'/);
+  assert.match(palace, /'South ground window mullion'/);
+});
+
+testCase('keystones crown the south avant-corps windows', () => {
+  assert.match(palace, /'South window keystone'/);
+  assert.match(palace, /'South ground window keystone'/);
+});
+
+testCase('sills sit under the Place Royale colonnade windows', () => {
+  assert.match(palace, /'Place Royale colonnade window sill'/);
+});
+
+testCase('jambs frame the Place Royale facade door', () => {
+  assert.match(palace, /'Place Royale facade door jamb'/);
+});
+
+testCase('stone surrounds frame the south avant-corps windows', () => {
+  assert.match(palace, /'South window surround'/);
+  assert.match(palace, /'South ground window surround'/);
+});
+
+testCase('a circular medallion marks the centre of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square medallion'/);
+});
+
+testCase('a sett ring borders the Place Royale square medallion', () => {
+  assert.match(palace, /'Place Royale medallion ring'/);
+});
+
+testCase('apron panels fill the wall beneath the south avant-corps windows', () => {
+  assert.match(palace, /'South window apron'/);
+  assert.match(palace, /'South ground window apron'/);
+});
+
+testCase('bases finish the Place Royale colonnade pilasters', () => {
+  assert.match(palace, /'Place Royale colonnade pilaster base'/);
+});
+
+testCase('capitals finish the Place Royale colonnade pilasters', () => {
+  assert.match(palace, /'Place Royale colonnade pilaster capital'/);
+});
+
+testCase('a projecting plinth bases the south rear avant-corps', () => {
+  assert.match(palace, /'South avant-corps plinth'/);
+});
+
+testCase('mullions divide the Place Royale colonnade windows', () => {
+  assert.match(palace, /'Place Royale colonnade window mullion'/);
+});
+
+testCase('keystones crown the Place Royale colonnade windows', () => {
+  assert.match(palace, /'Place Royale colonnade window keystone'/);
+});
+
+testCase('a cap finishes the south avant-corps cornice', () => {
+  assert.match(palace, /'South avant-corps cornice cap'/);
+});
+
+testCase('a projecting eave band rings the south avant-corps roof', () => {
+  assert.match(palace, /'South avant-corps roof eave'/);
+});
+
+testCase('a projecting base cornice sits above the Place Royale plinth', () => {
+  assert.match(palace, /'Place Royale base cornice'/);
+});
+
+testCase('a dentil course runs under the Place Royale base cornice', () => {
+  assert.match(palace, /'Place Royale base dentil'/);
+  assert.match(palace, /prbD\.count = prbDi/);
+});
+
+testCase('alternating quoins strengthen the south avant-corps corners', () => {
+  assert.match(palace, /'South avant-corps corner quoin'/);
+});
+
+testCase('kerbs edge both sides of the Place Royale facade door step', () => {
+  assert.match(palace, /'Place Royale facade step kerb'/);
+});
+
+testCase('entablature bands crown the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade entablature'/);
+});
+
+testCase('a step leads up to the south avant-corps axial door', () => {
+  assert.match(palace, /'South door step'/);
+});
+
+testCase('glazed fanlights crown the Place Royale colonnade doors', () => {
+  assert.match(palace, /'Place Royale colonnade door fanlight'/);
+});
+
+testCase('kerbs edge both sides of the south avant-corps door step', () => {
+  assert.match(palace, /'South door step kerb'/);
+});
+
+testCase('a mullion divides the Place Royale facade door fanlight', () => {
+  assert.match(palace, /'Place Royale fanlight mullion'/);
+});
+
+testCase('iron guard rails protect the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window guard'/);
+});
+
+testCase('a bed moulding sits under the south avant-corps pediment', () => {
+  assert.match(palace, /'South pediment bed moulding'/);
+});
+
+testCase('uprights support the Place Royale window guard rails', () => {
+  assert.match(palace, /'Place Royale guard upright'/);
+});
+
+testCase('a glazed fanlight crowns the south avant-corps axial door', () => {
+  assert.match(palace, /'South door fanlight'/);
+});
+
+testCase('kick plates protect the Place Royale colonnade doors', () => {
+  assert.match(palace, /'Place Royale colonnade door kick plate'/);
+});
+
+testCase('bollards mark the corners of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square bollard'/);
+});
+
+testCase('a mullion divides the south avant-corps door fanlight', () => {
+  assert.match(palace, /'South fanlight mullion'/);
+});
+
+testCase('cap stones finish the Place Royale square bollards', () => {
+  assert.match(palace, /'Place Royale bollard cap'/);
+});
+
+testCase('threshold stones span the Place Royale colonnade doors', () => {
+  assert.match(palace, /'Place Royale colonnade threshold'/);
+});
+
+testCase('a bronze threshold plate spans the south avant-corps door', () => {
+  assert.match(palace, /'South door threshold plate'/);
+});
+
+testCase('stone sills close the feet of the Place Royale arcade openings', () => {
+  assert.match(palace, /'Place Royale arcade sill'/);
+});
+
+testCase('a bed moulding runs under the south avant-corps cornice', () => {
+  assert.match(palace, /'South cornice bed moulding'/);
+});
+
+testCase('hinge straps secure the Place Royale colonnade door leaves', () => {
+  assert.match(palace, /'Place Royale door hinge'/);
+});
+
+testCase('hinge straps secure the south avant-corps axial door', () => {
+  assert.match(palace, /'South door hinge'/);
+});
+
+testCase('a coping course finishes the Place Royale parapet', () => {
+  assert.match(palace, /'Place Royale parapet coping'/);
+});
+
+testCase('a sett line runs down the centre of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square centre line'/);
+});
+
+testCase('bases anchor the curved gallery columns', () => {
+  assert.match(palace, /'Curved gallery column base'/);
+});
+
+testCase('balustrade panels run between the curved gallery columns', () => {
+  assert.match(palace, /'Curved gallery balustrade'/);
+});
+
+testCase('a cage ring holds the Place Royale square lamp globe', () => {
+  assert.match(palace, /'Place Royale lamp cage'/);
+});
+
+testCase('a cap course finishes the Place Royale base plinth', () => {
+  assert.match(palace, /'Place Royale plinth cap'/);
+});
+
+testCase('cap strips finish the curved gallery entablatures', () => {
+  assert.match(palace, /'Curved gallery entablature cap'/);
+});
+
+testCase('a string course bands the Place Royale facade above its windows', () => {
+  assert.match(palace, /'Place Royale string course'/);
+});
+
+testCase('cap strips finish the curved gallery roof segments', () => {
+  assert.match(palace, /'Curved gallery roof cap'/);
+});
+
+testCase('iron guard rails protect the Place Royale colonnade windows', () => {
+  assert.match(palace, /'Place Royale colonnade guard'/);
+});
+
+testCase('side kerbs close the east and west edges of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square side kerb'/);
+});
+
+testCase('abacus blocks top the curved gallery capitals', () => {
+  assert.match(palace, /'Curved gallery abacus'/);
+});
+
+testCase('raking cornices follow both slopes of the Place Royale pediment', () => {
+  assert.match(palace, /'Place Royale raking cornice'/);
+});
+
+testCase('flower tufts mark the corners of the four sunken parterres', () => {
+  assert.match(palace, /'Parterre corner tuft'/);
+});
+
+testCase('uprights support the Place Royale colonnade guard rails', () => {
+  assert.match(palace, /'Place Royale colonnade guard upright'/);
+});
+
+testCase('a ground string course bands the Place Royale facade above the arcade', () => {
+  assert.match(palace, /'Place Royale ground string course'/);
+});
+
+testCase('a central flower tuft fills each sunken parterre', () => {
+  assert.match(palace, /'Parterre centre tuft'/);
+});
+
+testCase('parapets hide the roofs of the Place Royale colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade parapet'/);
+});
+
+testCase('cap stones finish the retaining edges of the sunken parterres', () => {
+  assert.match(palace, /'Parterre retaining cap'/);
+});
+
+testCase('coping courses finish the Place Royale colonnade parapets', () => {
+  assert.match(palace, /'Place Royale colonnade coping'/);
+});
+
+testCase('a sett strip runs down the centre of the Rue Royale paving', () => {
+  assert.match(palace, /'Rue Royale centre sett strip'/);
+});
+
+testCase('inner flower bands nest inside the parterre flower bands', () => {
+  assert.match(palace, /'Parterre inner flower band'/);
+});
+
+testCase('piers divide the Place Royale arcade openings', () => {
+  assert.match(palace, /'Place Royale arcade pier'/);
+});
+
+testCase('bases anchor the Place Royale arcade piers', () => {
+  assert.match(palace, /'Place Royale arcade pier base'/);
+});
+
+testCase('capitals top the Place Royale arcade piers', () => {
+  assert.match(palace, /'Place Royale arcade pier capital'/);
+});
+
+testCase('mown lawn strips sit inside the parterre retaining edges', () => {
+  assert.match(palace, /'Parterre lawn strip'/);
+});
+
+testCase('mullions divide the Place Royale colonnade door fanlights', () => {
+  assert.match(palace, /'Place Royale colonnade fanlight mullion'/);
+});
+
+testCase('dark soil fills the eleven great flower pots', () => {
+  assert.match(palace, /'Flower pot soil'/);
+});
+
+testCase('plantings crown the eleven great flower pots', () => {
+  assert.match(palace, /'Flower pot planting'/);
+});
+
+testCase('sett pits surround the Rue Royale tree trunks', () => {
+  assert.match(palace, /'Rue Royale tree pit'/);
+});
+
+testCase('a cap course finishes the Place Royale main cornice', () => {
+  assert.match(palace, /'Place Royale cornice cap'/);
+});
+
+testCase('sills sit under the pavilion outer-face windows', () => {
+  assert.match(palace, /'Pavilion window sill'/);
+});
+
+testCase('highlights crown the Rue Royale tree crowns', () => {
+  assert.match(palace, /'Rue Royale crown highlight'/);
+});
+
+testCase('lintels crown the pavilion outer-face windows', () => {
+  assert.match(palace, /'Pavilion window lintel'/);
+});
+
+testCase('stone archivolt rings crown the Place Royale arcade openings', () => {
+  assert.match(palace, /'Place Royale arcade archivolt'/);
+});
+
+testCase('mullions divide the pavilion outer-face windows', () => {
+  assert.match(palace, /'Pavilion window mullion'/);
+});
+
+testCase('nosing strips edge both peristyle steps of the Palace of the Nation', () => {
+  assert.match(palace, /'Peristyle step nosing'/);
+});
+
+testCase('boxwood corner blocks close the parterre boxwood borders', () => {
+  assert.match(palace, /'Parterre boxwood corner'/);
+});
+
+testCase('keystones crown the pavilion outer-face windows', () => {
+  assert.match(palace, /'Pavilion window keystone'/);
+});
+
+testCase('a bed moulding runs under the Palace of the Nation pediment', () => {
+  assert.match(palace, /'Palace of the Nation pediment bed'/);
+});
+
+testCase('lintels crown the Academy stables hayloft windows', () => {
+  assert.match(palace, /'Academy hayloft lintel'/);
+});
+
+testCase('abacus blocks top the wing end pilasters', () => {
+  assert.match(palace, /'Wing end pilaster abacus'/);
+});
+
+testCase('a parapet hides the BELvue pavilion roof', () => {
+  assert.match(palace, /'BELvue parapet'/);
+});
+
+testCase('a coping course finishes the BELvue parapet', () => {
+  assert.match(palace, /'BELvue parapet coping'/);
+});
+
+testCase('a cap finishes the central arcade impost course', () => {
+  assert.match(palace, /'Central arcade impost cap'/);
+});
+
+testCase('drum joint rings mark the peristyle column shafts', () => {
+  assert.match(palace, /'Peristyle column drum joint'/);
+});
+
+testCase('drum joint rings mark the Academy portico column shafts', () => {
+  assert.match(palace, /'Academy portico drum joint'/);
+});
+
+testCase('a base course runs under the central arcade piers', () => {
+  assert.match(palace, /'Central arcade pier base course'/);
+});
+
+testCase('recessed apron panels fill the wall beneath each wing window', () => {
+  assert.match(palace, /'Wing apron panel'/);
+});
+
+testCase('windows pierce the end faces of both Palace of the Nation wings', () => {
+  assert.match(palace, /'Palace of the Nation wing end window'/);
+});
+
+testCase('continuous plinths carry the east and west park railings', () => {
+  assert.match(palace, /'Park railing plinth'/);
+});
+
+testCase('caps finish the imposts of the wing ground-floor arcades', () => {
+  assert.match(palace, /'Wing arcade impost cap'/);
+});
+
+testCase('lamp standards light the Place du Trone', () => {
+  assert.match(palace, /'Place du Trone lamp'/);
+  assert.match(palace, /'Place du Trone lamp globe'/);
+});
+
+testCase('stone bases anchor the Place du Trone lamp standards', () => {
+  assert.match(palace, /'Place du Trone lamp base'/);
+});
+
+testCase('collars decorate the wing balcony balusters', () => {
+  assert.match(palace, /'Wing balcony baluster collar'/);
+});
+
+testCase('sills sit under the Palace of the Nation wing end windows', () => {
+  assert.match(palace, /'Palace of the Nation wing end sill'/);
+});
+
+testCase('cap strips finish the park railing plinths', () => {
+  assert.match(palace, /'Park railing plinth cap'/);
+});
+
+testCase('thin caps finish the first string courses of both wings', () => {
+  assert.match(palace, /'Wing first string course cap'/);
+});
+
+testCase('thin caps finish the second string courses of both wings', () => {
+  assert.match(palace, /'Wing second string course cap'/);
+});
+
+testCase('mid rails run between the east and west park railing posts', () => {
+  assert.match(palace, /'Park railing mid rail'/);
+});
+
+testCase('mullions divide the Palace of the Nation wing end windows', () => {
+  assert.match(palace, /'Palace of the Nation wing end mullion'/);
+});
+
+testCase('abacus blocks top the pilasters between the wing bays', () => {
+  assert.match(palace, /'Wing pilaster abacus'/);
+});
+
+testCase('arms and finials finish the Place du Trone lamps', () => {
+  assert.match(palace, /'Place du Trone lamp arm'/);
+  assert.match(palace, /'Place du Trone lamp finial'/);
+});
+
+testCase('top rails cap the east and west park railings', () => {
+  assert.match(palace, /'Park railing top rail'/);
+});
+
+testCase('a cap finishes the rear range cornice', () => {
+  assert.match(palace, /'Rear range cornice cap'/);
+});
+
+testCase('a ridge strip crowns the rear range slate roof', () => {
+  assert.match(palace, /'Rear range roof ridge'/);
+});
+
+testCase('kerbs border the carriage gates of the Cour d’honneur', () => {
+  assert.match(palace, /'Cour d’honneur north kerb'/);
+  assert.match(palace, /'Cour d’honneur south kerb'/);
+});
+
+testCase('a medallion marks the centre of the Cour d’honneur', () => {
+  assert.match(palace, /'Cour d’honneur medallion'/);
+});
+
+testCase('wrought-iron leaves close the park axis gates', () => {
+  assert.match(palace, /'Park axis gate leaf'/);
+  assert.match(palace, /'Park axis gate leaf top rail'/);
+});
+
+testCase('a stone bench furnishes the Academy Palace garden', () => {
+  assert.match(palace, /'Academy garden bench seat'/);
+  assert.match(palace, /'Academy garden bench back'/);
+});
+
+testCase('abacus blocks cap the Palace of the Nation peristyle columns', () => {
+  assert.match(palace, /'Palace of the Nation peristyle column abacus'/);
+});
+
+testCase('gilded bosses cap the central fanlight radial bars', () => {
+  assert.match(palace, /'Central fanlight radial bar cap'/);
+});
+
+testCase('glazed windows light the rear range rear wall', () => {
+  assert.match(palace, /'Rear range rear window'/);
+  assert.match(palace, /'Rear range rear window lintel'/);
+});
+
+testCase('the curved galleries are glazed between their columns', () => {
+  assert.match(palace, /'Curved gallery glazed opening'/);
+});
+
+testCase('glazed openings light the dome lantern drum', () => {
+  assert.match(palace, /'Dome lantern window'/);
+});
+
+testCase('acroteria finish the central pediment corners and apex', () => {
+  assert.match(palace, /'Central pediment acroterion'/);
+});
+
+testCase('wrought-iron leaves close the park side gates', () => {
+  assert.match(palace, /'Park side gate leaf'/);
+});
+
+testCase('gravel cross paths traverse the park east and west of the avenue', () => {
+  assert.match(palace, /'Park west cross path'/);
+  assert.match(palace, /'Park east cross path'/);
+});
+
+testCase('stone benches ring the octagonal Hermes basin', () => {
+  assert.match(palace, /'Park octagonal basin bench'/);
+});
+
+testCase('the equestrian horse of Leopold II stands on four legs', () => {
+  assert.match(palace, /'Leopold II horse leg'/);
+});
+
+testCase('a glazed fanlight crowns the Royal Stables gatehouse door', () => {
+  assert.match(palace, /'Royal Stables gate fanlight'/);
+  assert.match(palace, /'Royal Stables fanlight radial bar'/);
+});
+
+testCase('pilasters frame the BELvue museum entrance', () => {
+  assert.match(palace, /'BELvue entrance pilaster'/);
+  assert.match(palace, /'BELvue entrance pilaster capital'/);
+});
+
+testCase('laurel urns mark the corners of the sunken parterres', () => {
+  assert.match(palace, /'Parterre corner urn'/);
+  assert.match(palace, /'Parterre corner urn foliage'/);
+});
+
+testCase('the south avant-corps carries a glazed door with fanlight', () => {
+  assert.match(palace, /'South avant-corps door'/);
+  assert.match(palace, /'South avant-corps door fanlight'/);
+});
+
+testCase('quoin chains strengthen the outer wing corners', () => {
+  assert.match(palace, /'Wing corner quoin'/);
+});
+
+testCase('sill bands sit under every wing window', () => {
+  assert.match(palace, /'Wing window sill band'/);
+});
+
+testCase('lime trees line the Rue de la Loi', () => {
+  assert.match(palace, /'Rue de la Loi tree trunk'/);
+  assert.match(palace, /'Rue de la Loi tree crown'/);
+});
+
+testCase('lamp standards light the Rue de la Loi', () => {
+  assert.match(palace, /'Rue de la Loi lamp standard'/);
+  assert.match(palace, /'Rue de la Loi lamp globe'/);
+});
+
+testCase('lamp standards line the Place des Palais edges', () => {
+  assert.match(palace, /'Place des Palais lamp standard'/);
+  assert.match(palace, /'Place des Palais lamp globe'/);
+});
+
+testCase('lintels crown the Academy stables windows', () => {
+  assert.match(palace, /'Academy stables window lintel'/);
+});
+
+testCase('lintels and sills frame the BELvue north windows', () => {
+  assert.match(palace, /'BELvue north window lintel'/);
+  assert.match(palace, /'BELvue north window sill'/);
+});
+
+testCase('pitched roofs cap the Place Royale colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade roof'/);
+});
+
+testCase('a sett path crosses the Cour d’honneur on the axis', () => {
+  assert.match(palace, /'Cour d’honneur sett path'/);
+});
+
+testCase('a sett medallion centres the perron landing', () => {
+  assert.match(palace, /'Perron landing medallion'/);
+});
+
+testCase('an upper basin tier crowns the main pond fountain', () => {
+  assert.match(palace, /'Park fountain upper basin'/);
+  assert.match(palace, /'Park fountain upper tier'/);
+});
+
+testCase('pedestals carry the eight Hermes busts of the octagonal basin', () => {
+  assert.match(palace, /'Park Hermes bust pedestal'/);
+});
+
+testCase('twelve columns ring the 1841 bandstand kiosk', () => {
+  assert.match(palace, /'Park main bandstand column'/);
+});
+
+testCase('soffit bands close the wing arcade openings', () => {
+  assert.match(palace, /'Wing arcade soffit'/);
+});
+
+testCase('tree rows line the Rue Ducale', () => {
+  assert.match(palace, /'Rue Ducale tree trunk'/);
+  assert.match(palace, /'Rue Ducale tree crown'/);
+});
+
+testCase('boxwood borders edge the Place du Trône parterres', () => {
+  assert.match(palace, /'Place du Trône parterre border'/);
+});
+
+testCase('corner blocks armour the Leopold II pedestal', () => {
+  assert.match(palace, /'Leopold II pedestal corner block'/);
+});
+
+testCase('colonnettes divide the oculi of the dome drum', () => {
+  assert.match(palace, /'Dome drum colonnette'/);
+});
+
+testCase('a granite kerb ring edges the main pond', () => {
+  assert.match(palace, /'Park pond edge kerb'/);
+});
+
+testCase('a fanlight crowns the Palace of the Nation main door', () => {
+  assert.match(palace, /'Palace of the Nation main door fanlight'/);
+  assert.match(palace, /'Palace of the Nation fanlight bar'/);
+});
+
+testCase('a relief panel fills the Palace of the Nation tympanum', () => {
+  assert.match(palace, /'Palace of the Nation tympanum relief'/);
+});
+
+testCase('hotel facades line the Rue Royale sett street', () => {
+  assert.match(palace, /'Rue Royale facade block'/);
+});
+
+testCase('windows pierce the Rue Royale facades', () => {
+  assert.match(palace, /'Rue Royale facade window'/);
+});
+
+testCase('columns stand along the Place Royale colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade column'/);
+});
+
+testCase('sill bands sit under the Place Royale windows', () => {
+  assert.match(palace, /'Place Royale window sill band'/);
+});
+
+testCase('the Godfrey horse stands on four legs', () => {
+  assert.match(palace, /'Godfrey horse leg'/);
+});
+
+testCase('an oculus lights the Royal Stables gatehouse', () => {
+  assert.match(palace, /'Royal Stables gatehouse oculus'/);
+});
+
+testCase('a ridge strip crowns the Royal Stables roof', () => {
+  assert.match(palace, /'Royal Stables roof ridge'/);
+});
+
+testCase('a relief fills the Academy portico tympanum', () => {
+  assert.match(palace, /'Academy tympanum relief'/);
+});
+
+testCase('chestnut trees line the Place des Palais edges', () => {
+  assert.match(palace, /'Place des Palais tree trunk'/);
+  assert.match(palace, /'Place des Palais tree crown'/);
+});
+
+testCase('lintels crown the south avant-corps windows', () => {
+  assert.match(palace, /'South avant-corps window lintel'/);
+});
+
+testCase('lintels crown the rear wing windows', () => {
+  assert.match(palace, /'Rear wing window lintel'/);
+});
+
+testCase('modillions line the terminal pavilion cornices', () => {
+  assert.match(palace, /'Terminal pavilion cornice modillion'/);
+});
+
+testCase('a carriage gate opens the Cour d’honneur to the south', () => {
+  assert.match(palace, /'Cour d’honneur rear gate'/);
+  assert.match(palace, /'Cour d’honneur rear gate arch'/);
+});
+
+testCase('chimney stacks with pots rise from the rear range roof', () => {
+  assert.match(palace, /'Palace chimney'/);
+  assert.match(palace, /'Palace chimney pot'/);
+});
+
+testCase('end blocks terminate the wing string courses', () => {
+  assert.match(palace, /'Wing string course end block'/);
+});
+
+testCase('gilded mid panels fill the garden railing', () => {
+  assert.match(palace, /'Gilded garden railing mid panel'/);
+});
+
+testCase('end caps close the central balcony flower box', () => {
+  assert.match(palace, /'Central balcony flower box cap'/);
+});
+
+testCase('scrolls finish the perron side rails', () => {
+  assert.match(palace, /'Perron side rail scroll'/);
+});
+
+testCase('modillions ring the dome base cornice', () => {
+  assert.match(palace, /'Dome base cornice modillion'/);
+});
+
+testCase('modillions line the BELvue main cornice', () => {
+  assert.match(palace, /'BELvue main cornice modillion'/);
+});
+
+testCase('sill bands sit under the Academy ground windows', () => {
+  assert.match(palace, /'Academy ground window sill band'/);
+});
+
+testCase('a nosing strip finishes the Palace of the Nation stylobate', () => {
+  assert.match(palace, /'Palace of the Nation stylobate nosing'/);
+});
+
+testCase('eight columns ring the 1913 Vauxhall bandstand', () => {
+  assert.match(palace, /'Park Vauxhall bandstand column'/);
+});
+
+testCase('planted beds flank the main pond', () => {
+  assert.match(palace, /'Park pond marginal bed'/);
+});
+
+testCase('gilded finials crown the Place du Trône fence posts', () => {
+  assert.match(palace, /'Place du Trône fence finial'/);
+});
+
+testCase('bollards guard the Rue Royale crosswalk', () => {
+  assert.match(palace, /'Rue Royale crosswalk bollard'/);
+});
+
+testCase('a statue figure stands in the Academy Palace garden', () => {
+  assert.match(palace, /'Academy garden statue'/);
+});
+
+testCase('kerbs flank the Palace of the Nation peristyle steps', () => {
+  assert.match(palace, /'Palace of the Nation peristyle step kerb'/);
+});
+
+testCase('lintels crown the central piano nobile doors', () => {
+  assert.match(palace, /'Central corps window lintel'/);
+});
+
+testCase('impost bands run above the wing arcades', () => {
+  assert.match(palace, /'Wing arcade impost band'/);
+});
+
+testCase('mid rails stiffen the curved gallery balustrades', () => {
+  assert.match(palace, /'Curved gallery balustrade mid rail'/);
+});
+
+testCase('cap strips finish the rear wing cornices', () => {
+  assert.match(palace, /'Rear wing cornice cap'/);
+});
+
+testCase('a top rail rings the dome crown balustrade', () => {
+  assert.match(palace, /'Dome crown balustrade top rail'/);
+});
+
+testCase('sett borders edge the garden walk', () => {
+  assert.match(palace, /'Garden walk sett border'/);
+});
+
+testCase('shutters flank the central French doors', () => {
+  assert.match(palace, /'Central window shutter'/);
+});
+
+testCase('modillions line the south avant-corps cornice', () => {
+  assert.match(palace, /'South avant-corps cornice modillion'/);
+});
+
+testCase('gilded finials top the park avenue lamps', () => {
+  assert.match(palace, /'Park avenue lamp finial'/);
+});
+
+testCase('a lamp lights the Royal Stables courtyard', () => {
+  assert.match(palace, /'Royal Stables courtyard lamp'/);
+  assert.match(palace, /'Royal Stables courtyard lamp globe'/);
+});
+
+testCase('a kerb ring edges the Leopold II statue ring', () => {
+  assert.match(palace, /'Place du Trône statue ring kerb'/);
+});
+
+testCase('kerbs edge the Rue de la Loi', () => {
+  assert.match(palace, /'Rue de la Loi kerb'/);
+});
+
+testCase('cap stones finish the park corner piers', () => {
+  assert.match(palace, /'Park corner pier cap'/);
+});
+
+testCase('a step ring bases the Godfrey pedestal', () => {
+  assert.match(palace, /'Godfrey pedestal step'/);
+});
+
+testCase('sill bands sit under the BELvue piano nobile windows', () => {
+  assert.match(palace, /'BELvue piano nobile sill band'/);
+});
+
+testCase('an edging strip frames the Place Royale sett square', () => {
+  assert.match(palace, /'Place Royale sett square edging'/);
+});
+
+testCase('a carriage door pierces the Academy stables', () => {
+  assert.match(palace, /'Academy stables carriage door'/);
+});
+
+testCase('flower dots brighten the park lawn panels', () => {
+  assert.match(palace, /'Park lawn panel flower'/);
+});
+
+testCase('hoods cap the wing mansard dormers', () => {
+  assert.match(palace, /'Wing mansard dormer hood'/);
+});
+
+testCase('a gilded ball crowns the palace flag staff', () => {
+  assert.match(palace, /'Flag staff ball'/);
+});
+
+testCase('quoin chains strengthen the terminal pavilion corners', () => {
+  assert.match(palace, /'Pavilion quoin'/);
+});
+
+testCase('caps finish the dome clock hand tips', () => {
+  assert.match(palace, /'Dome clock hand cap'/);
+});
+
+testCase('muntins divide the central door side lights', () => {
+  assert.match(palace, /'Side light muntin'/);
+});
+
+testCase('sill bands close the wing arcades', () => {
+  assert.match(palace, /'Wing arcade sill'/);
+});
+
+testCase('speckles texture the Cour d’honneur gravel', () => {
+  assert.match(palace, /'Cour d’honneur gravel speckle'/);
+});
+
+testCase('a cap ring finishes the dome base cornice', () => {
+  assert.match(palace, /'Dome base cornice cap'/);
+});
+
+testCase('windows pierce the terminal pavilion facades', () => {
+  assert.match(palace, /'Pavilion front window'/);
+});
+
+testCase('mullions divide the wing windows', () => {
+  assert.match(palace, /'Wing window mullion'/);
+});
+
+testCase('a peephole plate is set in the central door', () => {
+  assert.match(palace, /'Central door peephole'/);
+});
+
+testCase('relief panels fill the Palace of the Nation wing tympana', () => {
+  assert.match(palace, /'Palace of the Nation wing tympanum panel'/);
+});
+
+testCase('mullions divide the Academy ground windows', () => {
+  assert.match(palace, /'Academy ground window mullion'/);
+});
+
+testCase('lintels crown the Royal Stables arched windows', () => {
+  assert.match(palace, /'Royal Stables arched window lintel'/);
+});
+
+testCase('a jet plays in the octagonal basin', () => {
+  assert.match(palace, /'Park octagonal basin jet'/);
+  assert.match(palace, /'Park octagonal basin spray'/);
+});
+
+testCase('a sett field paves the west side of the Place du Trône', () => {
+  assert.match(palace, /'Place du Trône west sett field'/);
+});
+
+testCase('modillions line the Rue Royale hotel cornices', () => {
+  assert.match(palace, /'Rue Royale facade modillion'/);
+});
+
+testCase('the Place Royale facade has a main door with lintel', () => {
+  assert.match(palace, /'Place Royale main door'/);
+  assert.match(palace, /'Place Royale main door lintel'/);
+});
+
+testCase('a gate opens in the Academy garden grille', () => {
+  assert.match(palace, /'Academy garden grille gate'/);
+});
+
+testCase('tree rows line the Boulevard du Régent', () => {
+  assert.match(palace, /'Boulevard du Régent tree trunk'/);
+  assert.match(palace, /'Boulevard du Régent tree crown'/);
+});
+
+testCase('architraves span the Place Royale colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade architrave'/);
+});
+
+testCase('a cap strip crowns the south avant-corps roof', () => {
+  assert.match(palace, /'South avant-corps roof cap'/);
+});
+
+testCase('Central fanlight gold ring', () => {
+  assert.match(palace, /'Central fanlight gold ring'/);
+});
+
+testCase('Wing arcade keystone garlands', () => {
+  assert.match(palace, /'Wing arcade keystone garland'/);
+});
+
+testCase('Portico arch springers', () => {
+  assert.match(palace, /'Portico arch springer'/);
+});
+
+testCase('Central balcony baluster bases', () => {
+  assert.match(palace, /'Central balcony baluster base'/);
+});
+
+testCase('Dome drum oculus sills', () => {
+  assert.match(palace, /'Dome drum oculus sill'/);
+});
+
+testCase('Rear range rear window sills', () => {
+  assert.match(palace, /'Rear range rear window sill'/);
+});
+
+testCase('South avant-corps window sills', () => {
+  assert.match(palace, /'South avant-corps window sill'/);
+});
+
+testCase('Curved gallery entablature dentils', () => {
+  assert.match(palace, /'Curved gallery entablature dentil'/);
+});
+
+testCase('Perron step side strings', () => {
+  assert.match(palace, /'Perron step side string'/);
+});
+
+testCase('Wing grille top rails', () => {
+  assert.match(palace, /'Wing grille top rail'/);
+});
+
+testCase('Garden walk sett strip', () => {
+  assert.match(palace, /'Garden walk sett strip'/);
+});
+
+testCase('Tympanum relief garlands', () => {
+  assert.match(palace, /'Tympanum relief garland'/);
+});
+
+testCase('Palace of the Nation attic window sills', () => {
+  assert.match(palace, /'Palace of the Nation attic window sill'/);
+});
+
+testCase('Palace of the Nation peristyle column bases', () => {
+  assert.match(palace, /'Palace of the Nation peristyle column base'/);
+});
+
+testCase('Academy portico door fanlight', () => {
+  assert.match(palace, /'Academy portico door fanlight'/);
+});
+
+testCase('Academy portico column plinths', () => {
+  assert.match(palace, /'Academy portico column plinth'/);
+});
+
+testCase('BELvue north door fanlight', () => {
+  assert.match(palace, /'BELvue north door fanlight'/);
+});
+
+testCase('Royal Stables rear windows', () => {
+  assert.match(palace, /'Royal Stables rear window'/);
+});
+
+testCase('Royal Stables west windows', () => {
+  assert.match(palace, /'Royal Stables west window'/);
+});
+
+testCase('Park bandstand base steps', () => {
+  assert.match(palace, /'Park bandstand base step'/);
+});
+
+testCase('Place du Trône fence gate leaf', () => {
+  assert.match(palace, /'Place du Trône fence gate leaf'/);
+});
+
+testCase('Place du Trône parterre flowers', () => {
+  assert.match(palace, /'Place du Trône parterre flower'/);
+});
+
+testCase('Rue Royale lamp plinths', () => {
+  assert.match(palace, /'Rue Royale lamp plinth'/);
+});
+
+testCase('Place Royale window muntins', () => {
+  assert.match(palace, /'Place Royale window muntin'/);
+});
+
+testCase('Place Royale colonnade base steps', () => {
+  assert.match(palace, /'Place Royale colonnade base step'/);
+});
+
+testCase('Portico arch archivolts', () => {
+  assert.match(palace, /'Portico arch archivolt'/);
+});
+
+testCase('Wing plinth corner blocks', () => {
+  assert.match(palace, /'Wing plinth corner block'/);
+});
+
+testCase('Terrasson balustrade corner posts', () => {
+  assert.match(palace, /'Terrasson balustrade corner post'/);
+});
+
+testCase('Dome lantern cupola rim', () => {
+  assert.match(palace, /'Dome lantern cupola rim'/);
+});
+
+testCase('Dome lantern finial ball', () => {
+  assert.match(palace, /'Dome lantern finial ball'/);
+});
+
+testCase('Rear wing roof ridges', () => {
+  assert.match(palace, /'Rear wing roof ridge'/);
+});
+
+testCase('Cour d’honneur side kerbs', () => {
+  assert.match(palace, /'Cour d’honneur side kerb'/);
+});
+
+testCase('South pediment tympanum panel', () => {
+  assert.match(palace, /'South pediment tympanum panel'/);
+});
+
+testCase('Central corps cornice modillions', () => {
+  assert.match(palace, /'Central corps cornice modillion'/);
+});
+
+testCase('Wing mansard parapets', () => {
+  assert.match(palace, /'Wing mansard parapet'/);
+});
+
+testCase('Palace of the Nation wing end doors', () => {
+  assert.match(palace, /'Palace of the Nation wing end door'/);
+});
+
+testCase('Palace of the Nation frieze panels', () => {
+  assert.match(palace, /'Palace of the Nation frieze panel'/);
+});
+
+testCase('Academy main cornice modillions', () => {
+  assert.match(palace, /'Academy main cornice modillion'/);
+});
+
+testCase('Academy garden walk', () => {
+  assert.match(palace, /'Academy garden walk'/);
+});
+
+testCase('BELvue cornice dentil course', () => {
+  assert.match(palace, /'BELvue cornice dentil course'/);
+});
+
+testCase('BELvue north window mullions', () => {
+  assert.match(palace, /'BELvue north window mullion'/);
+});
+
+testCase('Royal Stables gatehouse cornice cap', () => {
+  assert.match(palace, /'Royal Stables gatehouse cornice cap'/);
+});
+
+testCase('Royal Stables courtyard kerb', () => {
+  assert.match(palace, /'Royal Stables courtyard kerb'/);
+});
+
+testCase('Place du Trône lamp plinths', () => {
+  assert.match(palace, /'Place du Trône lamp plinth'/);
+});
+
+testCase('Park railing mid bars', () => {
+  assert.match(palace, /'Park railing mid bar'/);
+});
+
+testCase('Park main gate pier caps', () => {
+  assert.match(palace, /'Park main gate pier cap'/);
+});
+
+testCase('Rue de la Loi sett apron', () => {
+  assert.match(palace, /'Rue de la Loi sett apron'/);
+});
+
+testCase('Godfrey rider sword', () => {
+  assert.match(palace, /'Godfrey rider sword'/);
+});
+
+testCase('Place Royale square lamp arm', () => {
+  assert.match(palace, /'Place Royale square lamp arm'/);
+});
+
+testCase('Academy stables roof cap', () => {
+  assert.match(palace, /'Academy stables roof cap'/);
+});
+
+testCase('Central arch keystones', () => {
+  assert.match(palace, /'Central arch keystone'/);
+});
+
+testCase('Wing window hood moulds', () => {
+  assert.match(palace, /'Wing window hood mould'/);
+});
+
+testCase('Central door architrave', () => {
+  assert.match(palace, /'Central door architrave'/);
+});
+
+testCase('Perron landing side kerbs', () => {
+  assert.match(palace, /'Perron landing side kerb'/);
+});
+
+testCase('Parterre cross walks', () => {
+  assert.match(palace, /'Parterre cross walk'/);
+});
+
+testCase('Garden gate piers', () => {
+  assert.match(palace, /'Garden gate pier'/);
+});
+
+testCase('Dome drum oculus keystones', () => {
+  assert.match(palace, /'Dome drum oculus keystone'/);
+});
+
+testCase('Terminal pavilion cornice caps', () => {
+  assert.match(palace, /'Terminal pavilion cornice cap'/);
+});
+
+testCase('Pavilion dormer sills', () => {
+  assert.match(palace, /'Pavilion dormer sill'/);
+});
+
+testCase('Wing pilaster flutes', () => {
+  assert.match(palace, /'Wing pilaster flute'/);
+});
+
+testCase('Palace of the Nation architrave cap', () => {
+  assert.match(palace, /'Palace of the Nation architrave cap'/);
+});
+
+testCase('Palace of the Nation pediment cornice', () => {
+  assert.match(palace, /'Palace of the Nation pediment cornice'/);
+});
+
+testCase('Academy stables yard gate', () => {
+  assert.match(palace, /'Academy stables yard gate'/);
+});
+
+testCase('Academy boundary wall cap', () => {
+  assert.match(palace, /'Academy boundary wall cap'/);
+});
+
+testCase('BELvue pavilion pediment', () => {
+  assert.match(palace, /'BELvue pavilion pediment'/);
+});
+
+testCase('BELvue dormer sills', () => {
+  assert.match(palace, /'BELvue dormer sill'/);
+});
+
+testCase('Royal Stables main cornice cap', () => {
+  assert.match(palace, /'Royal Stables main cornice cap'/);
+});
+
+testCase('Royal Stables gatehouse tympanum', () => {
+  assert.match(palace, /'Royal Stables gatehouse tympanum'/);
+});
+
+testCase('Place du Trône fence piers', () => {
+  assert.match(palace, /'Place du Trône fence pier'/);
+});
+
+testCase('Park railing base course', () => {
+  assert.match(palace, /'Park railing base course'/);
+});
+
+testCase('Rue Royale facade window sills', () => {
+  assert.match(palace, /'Rue Royale facade window sill'/);
+});
+
+testCase('Rue Royale facade doors', () => {
+  assert.match(palace, /'Rue Royale facade door'/);
+});
+
+testCase('Place Royale arcade imposts', () => {
+  assert.match(palace, /'Place Royale arcade impost'/);
+});
+
+testCase('Place Royale pediment raking cornice', () => {
+  assert.match(palace, /'Place Royale pediment raking cornice'/);
+});
+
+testCase('Godfrey pedestal plaque', () => {
+  assert.match(palace, /'Godfrey pedestal plaque'/);
+});
+
+testCase('Central window aprons', () => {
+  assert.match(palace, /'Central window apron'/);
+});
+
+testCase('Wing plinth water tables', () => {
+  assert.match(palace, /'Wing plinth water table'/);
+});
+
+testCase('Rear range cornice modillions', () => {
+  assert.match(palace, /'Rear range cornice modillion'/);
+});
+
+testCase('South avant-corps pediment cap', () => {
+  assert.match(palace, /'South avant-corps pediment cap'/);
+});
+
+testCase('Rear wing window sills', () => {
+  assert.match(palace, /'Rear wing window sill'/);
+});
+
+testCase('Dome crown balustrade base cap', () => {
+  assert.match(palace, /'Dome crown balustrade base cap'/);
+});
+
+testCase('Terminal pavilion roof ridges', () => {
+  assert.match(palace, /'Terminal pavilion roof ridge'/);
+});
+
+testCase('Garden gate leaves', () => {
+  assert.match(palace, /'Garden gate leaf'/);
+});
+
+testCase('Perron cheek wall panels', () => {
+  assert.match(palace, /'Perron cheek wall panel'/);
+});
+
+testCase('Portico stylobate nosing', () => {
+  assert.match(palace, /'Portico stylobate nosing'/);
+});
+
+testCase('Palace of the Nation peristyle step treads', () => {
+  assert.match(palace, /'Palace of the Nation peristyle step tread'/);
+});
+
+testCase('Palace of the Nation wing roof ridges', () => {
+  assert.match(palace, /'Palace of the Nation wing roof ridge'/);
+});
+
+testCase('Palace of the Nation main roof ridge', () => {
+  assert.match(palace, /'Palace of the Nation main roof ridge'/);
+});
+
+testCase('Academy attic windows', () => {
+  assert.match(palace, /'Academy attic window'/);
+});
+
+testCase('Academy portico entablature', () => {
+  assert.match(palace, /'Academy portico entablature'/);
+});
+
+testCase('BELvue roof ridge', () => {
+  assert.match(palace, /'BELvue roof ridge'/);
+});
+
+testCase('BELvue cornice cap', () => {
+  assert.match(palace, /'BELvue cornice cap'/);
+});
+
+testCase('Royal Stables west roof', () => {
+  assert.match(palace, /'Royal Stables west roof'/);
+});
+
+testCase('Royal Stables rear cornice', () => {
+  assert.match(palace, /'Royal Stables rear cornice'/);
+});
+
+testCase('Place du Trône paving kerbs', () => {
+  assert.match(palace, /'Place du Trône paving kerb'/);
+});
+
+testCase('Park avenue kerbs', () => {
+  assert.match(palace, /'Park avenue kerb'/);
+});
+
+testCase('Rue Royale north crosswalk', () => {
+  assert.match(palace, /'Rue Royale north crosswalk'/);
+});
+
+testCase('Place Royale square lamp crown', () => {
+  assert.match(palace, /'Place Royale square lamp crown'/);
+});
+
+testCase('Place Royale colonnade plinth blocks', () => {
+  assert.match(palace, /'Place Royale colonnade plinth block'/);
+});
+
+testCase('Godfrey horse mane', () => {
+  assert.match(palace, /'Godfrey horse mane'/);
+});
+
+testCase('Central fanlight springers', () => {
+  assert.match(palace, /'Central fanlight springer'/);
+});
+
+testCase('Wing arcade springers', () => {
+  assert.match(palace, /'Wing arcade springer'/);
+});
+
+testCase('Portico column capital neckings', () => {
+  assert.match(palace, /'Portico column capital necking'/);
+});
+
+testCase('Pediment tympanum inner frame', () => {
+  assert.match(palace, /'Pediment tympanum inner frame'/);
+});
+
+testCase('Dome base cornice water table', () => {
+  assert.match(palace, /'Dome base cornice water table'/);
+});
+
+testCase('Rear range rear door', () => {
+  assert.match(palace, /'Rear range rear door'/);
+});
+
+testCase('Cour d’honneur side gate piers', () => {
+  assert.match(palace, /'Cour d’honneur side gate pier'/);
+});
+
+testCase('Wing end face quoins', () => {
+  assert.match(palace, /'Wing end face quoin'/);
+});
+
+testCase('Parterre flower band edgings', () => {
+  assert.match(palace, /'Parterre flower band edging'/);
+});
+
+testCase('Perron lamp crossbars', () => {
+  assert.match(palace, /'Perron lamp crossbar'/);
+});
+
+testCase('Palace of the Nation cornice cap', () => {
+  assert.match(palace, /'Palace of the Nation cornice cap'/);
+});
+
+testCase('Palace of the Nation wing cornice caps', () => {
+  assert.match(palace, /'Palace of the Nation wing cornice cap'/);
+});
+
+testCase('Academy main roof', () => {
+  assert.match(palace, /'Academy main roof'/);
+});
+
+testCase('Academy garden statue plinth', () => {
+  assert.match(palace, /'Academy garden statue plinth'/);
+});
+
+testCase('Academy stables window sills', () => {
+  assert.match(palace, /'Academy stables window sill'/);
+});
+
+testCase('BELvue north door step', () => {
+  assert.match(palace, /'BELvue north door step'/);
+});
+
+testCase('BELvue corner quoin caps', () => {
+  assert.match(palace, /'BELvue corner quoin cap'/);
+});
+
+testCase('Royal Stables gatehouse window sill', () => {
+  assert.match(palace, /'Royal Stables gatehouse window sill'/);
+});
+
+testCase('Royal Stables carriage arch keystone', () => {
+  assert.match(palace, /'Royal Stables carriage arch keystone'/);
+});
+
+testCase('Place du Trône fence base cap', () => {
+  assert.match(palace, /'Place du Trône fence base cap'/);
+});
+
+testCase('Park gate leaf hinges', () => {
+  assert.match(palace, /'Park gate leaf hinge'/);
+});
+
+testCase('Rue Royale lamp brackets', () => {
+  assert.match(palace, /'Rue Royale lamp bracket'/);
+});
+
+testCase('Place Royale window hoods', () => {
+  assert.match(palace, /'Place Royale window hood'/);
+});
+
+testCase('Place Royale colonnade capitals', () => {
+  assert.match(palace, /'Place Royale colonnade capital'/);
+});
+
+testCase('Godfrey rider arm', () => {
+  assert.match(palace, /'Godfrey rider arm'/);
+});
+
+testCase('Portico arch inner archivolts', () => {
+  assert.match(palace, /'Portico arch inner archivolt'/);
+});
+
+testCase('Wing window pediments', () => {
+  assert.match(palace, /'Wing window pediment'/);
+});
+
+testCase('Central corps upper windows', () => {
+  assert.match(palace, /'Central corps upper window'/);
+});
+
+testCase('Dome clock surround cap', () => {
+  assert.match(palace, /'Dome clock surround cap'/);
+});
+
+testCase('Rear range window mullions', () => {
+  assert.match(palace, /'Rear range window mullion'/);
+});
+
+testCase('South avant-corps window mullions', () => {
+  assert.match(palace, /'South avant-corps window mullion'/);
+});
+
+testCase('Curved gallery roof ridges', () => {
+  assert.match(palace, /'Curved gallery roof ridge'/);
+});
+
+testCase('Perron step bullnoses', () => {
+  assert.match(palace, /'Perron step bullnose'/);
+});
+
+testCase('Garden railing end balls', () => {
+  assert.match(palace, /'Garden railing end ball'/);
+});
+
+testCase('Central corps roof parapet', () => {
+  assert.match(palace, /'Central corps roof parapet'/);
+});
+
+testCase('Palace of the Nation architrave end blocks', () => {
+  assert.match(palace, /'Palace of the Nation architrave end block'/);
+});
+
+testCase('Palace of the Nation pediment tympanum frame', () => {
+  assert.match(palace, /'Palace of the Nation pediment tympanum frame'/);
+});
+
+testCase('Academy avant-corps window sills', () => {
+  assert.match(palace, /'Academy avant-corps window sill'/);
+});
+
+testCase('Academy garden grille finials', () => {
+  assert.match(palace, /'Academy garden north grille finial'/);
+});
+
+testCase('Academy Rue Ducale wall piers', () => {
+  assert.match(palace, /'Academy Rue Ducale wall pier'/);
+});
+
+testCase('BELvue north window hoods', () => {
+  assert.match(palace, /'BELvue north window hood'/);
+});
+
+testCase('BELvue dormer pediments', () => {
+  assert.match(palace, /'BELvue dormer pediment'/);
+});
+
+testCase('Royal Stables west window lintels', () => {
+  assert.match(palace, /'Royal Stables west window lintel'/);
+});
+
+testCase('Royal Stables rear window lintels', () => {
+  assert.match(palace, /'Royal Stables rear window lintel'/);
+});
+
+testCase('Place du Trône fence panels', () => {
+  assert.match(palace, /'Place du Trône fence panel'/);
+});
+
+testCase('Park corner pier finials', () => {
+  assert.match(palace, /'Park corner pier finial'/);
+});
+
+testCase('Rue Royale tree guard caps', () => {
+  assert.match(palace, /'Rue Royale tree guard cap'/);
+});
+
+testCase('Place Royale colonnade roof ridges', () => {
+  assert.match(palace, /'Place Royale colonnade roof ridge'/);
+});
+
+testCase('Place Royale square center medallion', () => {
+  assert.match(palace, /'Place Royale square center medallion'/);
+});
+
+testCase('Godfrey horse tail', () => {
+  assert.match(palace, /'Godfrey horse tail'/);
+});
+
+testCase('Central fanlight sill bar', () => {
+  assert.match(palace, /'Central fanlight sill bar'/);
+});
+
+testCase('Wing bay pilaster neckings', () => {
+  assert.match(palace, /'Wing bay pilaster necking'/);
+});
+
+testCase('Dome drum oculus frames', () => {
+  assert.match(palace, /'Dome drum oculus frame'/);
+});
+
+testCase('Rear wing cornice modillions', () => {
+  assert.match(palace, /'Rear wing cornice modillion'/);
+});
+
+testCase('South avant-corps cornice water table', () => {
+  assert.match(palace, /'South avant-corps cornice water table'/);
+});
+
+testCase('Cour d’honneur side gate leaves', () => {
+  assert.match(palace, /'Cour d’honneur side gate leaf'/);
+});
+
+testCase('Parterre retaining wall caps', () => {
+  assert.match(palace, /'Parterre retaining wall cap'/);
+});
+
+testCase('Garden walk bollard lamps', () => {
+  assert.match(palace, /'Garden walk bollard lamp'/);
+  assert.match(palace, /'Garden walk bollard lamp globe'/);
+});
+
+testCase('Terminal pavilion window lintels', () => {
+  assert.match(palace, /'Terminal pavilion window lintel'/);
+});
+
+testCase('Pavilion dormer lintels', () => {
+  assert.match(palace, /'Pavilion dormer lintel'/);
+});
+
+testCase('Palace of the Nation stylobate steps', () => {
+  assert.match(palace, /'Palace of the Nation stylobate step'/);
+});
+
+testCase('Palace of the Nation wing end quoins', () => {
+  assert.match(palace, /'Palace of the Nation wing end quoin'/);
+});
+
+testCase('Academy Palace main door', () => {
+  assert.match(palace, /'Academy Palace main door'/);
+});
+
+testCase('Academy portico capital blocks', () => {
+  assert.match(palace, /'Academy portico capital block'/);
+});
+
+testCase('Academy garden south wall', () => {
+  assert.match(palace, /'Academy garden south wall'/);
+});
+
+testCase('BELvue square window lintels', () => {
+  assert.match(palace, /'BELvue square window lintel'/);
+});
+
+testCase('BELvue attic band', () => {
+  assert.match(palace, /'BELvue attic band'/);
+});
+
+testCase('Royal Stables main plinth', () => {
+  assert.match(palace, /'Royal Stables main plinth'/);
+});
+
+testCase('Royal Stables gatehouse base', () => {
+  assert.match(palace, /'Royal Stables gatehouse base'/);
+});
+
+testCase('Leopold II statue steps', () => {
+  assert.match(palace, /'Leopold II statue step'/);
+});
+
+testCase('Park pond access steps', () => {
+  assert.match(palace, /'Park pond access step'/);
+});
+
+testCase('Rue Royale center sett row', () => {
+  assert.match(palace, /'Rue Royale center sett row'/);
+});
+
+testCase('Place Royale facade quoins', () => {
+  assert.match(palace, /'Place Royale facade quoin'/);
+});
+
+testCase('Godfrey horse bridle', () => {
+  assert.match(palace, /'Godfrey horse bridle'/);
+});
+
+testCase('Boulevard du Régent kerbs', () => {
+  assert.match(palace, /'Boulevard du Régent kerb'/);
+});
+
+testCase('Portico rear wall', () => {
+  assert.match(palace, /'Portico rear wall'/);
+});
+
+testCase('Wing window keystones', () => {
+  assert.match(palace, /'Wing window keystone'/);
+});
+
+testCase('Dome drum base ring', () => {
+  assert.match(palace, /'Dome drum base ring'/);
+});
+
+testCase('Rear range roof dormers', () => {
+  assert.match(palace, /'Rear range roof dormer'/);
+  assert.match(palace, /'Rear range dormer window'/);
+});
+
+testCase('South avant-corps roof dormer', () => {
+  assert.match(palace, /'South avant-corps roof dormer'/);
+  assert.match(palace, /'South avant-corps dormer window'/);
+});
+
+testCase('Rear wing plinths', () => {
+  assert.match(palace, /'Rear wing plinth'/);
+});
+
+testCase('Garden railing gate hinges', () => {
+  assert.match(palace, /'Garden railing gate hinge'/);
+});
+
+testCase('Perron planter drip trays', () => {
+  assert.match(palace, /'Perron planter drip tray'/);
+});
+
+testCase('Portico column base rings', () => {
+  assert.match(palace, /'Portico column base ring'/);
+});
+
+testCase('Palace of the Nation frieze triglyphs', () => {
+  assert.match(palace, /'Palace of the Nation frieze triglyph'/);
+});
+
+testCase('Palace of the Nation wing pediment caps', () => {
+  assert.match(palace, /'Palace of the Nation wing pediment cap'/);
+});
+
+testCase('Academy Palace cornice cap', () => {
+  assert.match(palace, /'Academy Palace cornice cap'/);
+});
+
+testCase('Academy stables yard coping', () => {
+  assert.match(palace, /'Academy stables yard coping'/);
+});
+
+testCase('Academy garden second statue', () => {
+  assert.match(palace, /'Academy garden second statue'/);
+});
+
+testCase('BELvue north facade cornice', () => {
+  assert.match(palace, /'BELvue north facade cornice'/);
+});
+
+testCase('BELvue window shutters', () => {
+  assert.match(palace, /'BELvue window shutter'/);
+});
+
+testCase('Royal Stables loft vents', () => {
+  assert.match(palace, /'Royal Stables loft vent'/);
+});
+
+testCase('Royal Stables gate flag', () => {
+  assert.match(palace, /'Royal Stables gate flagpole'/);
+  assert.match(palace, /'Royal Stables gate flag'/);
+});
+
+testCase('Place du Trône lamp globes', () => {
+  assert.match(palace, /'Place du Trône lamp globe'/);
+});
+
+testCase('Park railing infill panels', () => {
+  assert.match(palace, /'Park railing panel'/);
+});
+
+testCase('Rue Royale facade quoins', () => {
+  assert.match(palace, /'Rue Royale facade quoin'/);
+});
+
+testCase('Rue Royale lamp crowns', () => {
+  assert.match(palace, /'Rue Royale lamp crown'/);
+});
+
+testCase('Place Royale arcade springers', () => {
+  assert.match(palace, /'Place Royale arcade springer'/);
+});
+
+testCase('Godfrey pedestal cap', () => {
+  assert.match(palace, /'Place Royale Godfrey pedestal cap'/);
+});
+
+testCase('Boulevard du Régent lamps', () => {
+  assert.match(palace, /'Boulevard du Régent lamp'/);
+  assert.match(palace, /'Boulevard du Régent lamp globe'/);
+});
+
+testCase('Portico entablature cap', () => {
+  assert.match(palace, /'Portico entablature cap'/);
+});
+
+testCase('Wing window reveals', () => {
+  assert.match(palace, /'Wing window reveal'/);
+});
+
+testCase('Dome clock ticks', () => {
+  assert.match(palace, /'Dome clock tick'/);
+});
+
+testCase('Rear range cornice dentils', () => {
+  assert.match(palace, /'Rear range cornice dentil'/);
+});
+
+testCase('South avant-corps cornice dentil course', () => {
+  assert.match(palace, /'South avant-corps cornice dentil course'/);
+});
+
+testCase('Cour d’honneur north gate leaf', () => {
+  assert.match(palace, /'Cour d’honneur north gate leaf'/);
+});
+
+testCase('Perron cheek wall strings', () => {
+  assert.match(palace, /'Perron cheek wall string'/);
+});
+
+testCase('Garden railing base course', () => {
+  assert.match(palace, /'Garden railing base course'/);
+});
+
+testCase('Central corps cornice cap', () => {
+  assert.match(palace, /'Central corps cornice cap'/);
+});
+
+testCase('Terminal pavilion cornice dentils', () => {
+  assert.match(palace, /'Terminal pavilion cornice dentil'/);
+});
+
+testCase('Palace of the Nation stylobate cap', () => {
+  assert.match(palace, /'Palace of the Nation stylobate cap'/);
+});
+
+testCase('Palace of the Nation main door surround', () => {
+  assert.match(palace, /'Palace of the Nation main door surround'/);
+});
+
+testCase('Academy Palace window hoods', () => {
+  assert.match(palace, /'Academy Palace window hood'/);
+});
+
+testCase('Academy portico pediment cap', () => {
+  assert.match(palace, /'Academy portico pediment cap'/);
+});
+
+testCase('Academy garden east grille panel', () => {
+  assert.match(palace, /'Academy garden east grille panel'/);
+});
+
+testCase('BELvue north door surround', () => {
+  assert.match(palace, /'BELvue north door surround'/);
+});
+
+testCase('BELvue roof terrace finial', () => {
+  assert.match(palace, /'BELvue roof terrace finial'/);
+});
+
+testCase('Royal Stables gatehouse finial', () => {
+  assert.match(palace, /'Royal Stables gatehouse finial'/);
+});
+
+testCase('Royal Stables courtyard corner piers', () => {
+  assert.match(palace, /'Royal Stables courtyard corner pier'/);
+});
+
+testCase('Place du Trône fence gate piers', () => {
+  assert.match(palace, /'Place du Trône fence gate pier'/);
+});
+
+testCase('Park railing gate finials', () => {
+  assert.match(palace, /'Park railing gate finial'/);
+});
+
+testCase('Rue Royale facade cornice caps', () => {
+  assert.match(palace, /'Rue Royale facade cornice cap'/);
+});
+
+testCase('Place Royale arcade inner rings', () => {
+  assert.match(palace, /'Place Royale arcade inner ring'/);
+});
+
+testCase('Place Royale colonnade drip edges', () => {
+  assert.match(palace, /'Place Royale colonnade drip edge'/);
+});
+
+testCase('Godfrey statue plume', () => {
+  assert.match(palace, /'Godfrey statue plume'/);
+});
+
+testCase('Portico arch spandrel panels', () => {
+  assert.match(palace, /'Portico arch spandrel panel'/);
+});
+
+testCase('Wing ground opening reveals', () => {
+  assert.match(palace, /'Wing ground opening reveal'/);
+});
+
+testCase('Dome drum oculus mullions', () => {
+  assert.match(palace, /'Dome drum oculus mullion'/);
+});
+
+testCase('Rear range rear window reveals', () => {
+  assert.match(palace, /'Rear range rear window reveal'/);
+});
+
+testCase('South avant-corps window reveals', () => {
+  assert.match(palace, /'South avant-corps window reveal'/);
+});
+
+testCase('Cour d’honneur south gate leaf', () => {
+  assert.match(palace, /'Cour d’honneur south gate leaf'/);
+});
+
+testCase('Perron step anti-slip grooves', () => {
+  assert.match(palace, /'Perron step anti-slip groove'/);
+});
+
+testCase('Garden walk bollard caps', () => {
+  assert.match(palace, /'Garden walk bollard cap'/);
+});
+
+testCase('Central corps upper window sills', () => {
+  assert.match(palace, /'Central corps upper window sill'/);
+});
+
+testCase('Central corps roof drain spout', () => {
+  assert.match(palace, /'Central corps roof drain spout'/);
+});
+
+testCase('Palace of the Nation peristyle column flutes', () => {
+  assert.match(palace, /'Palace of the Nation peristyle column flute'/);
+});
+
+testCase('Palace of the Nation attic window hoods', () => {
+  assert.match(palace, /'Palace of the Nation attic window hood'/);
+});
+
+testCase('Academy pilaster plinths', () => {
+  assert.match(palace, /'Academy pilaster plinth'/);
+});
+
+testCase('Academy garden urn', () => {
+  assert.match(palace, /'Academy garden urn'/);
+  assert.match(palace, /'Academy garden urn foliage'/);
+});
+
+testCase('BELvue north window keystones', () => {
+  assert.match(palace, /'BELvue north window keystone'/);
+});
+
+testCase('BELvue cornice water table', () => {
+  assert.match(palace, /'BELvue cornice water table'/);
+});
+
+testCase('Royal Stables gate lintel cap', () => {
+  assert.match(palace, /'Royal Stables gate lintel cap'/);
+});
+
+testCase('Royal Stables window reveals', () => {
+  assert.match(palace, /'Royal Stables main range window reveal'/);
+});
+
+testCase('Place du Trône fence top cap', () => {
+  assert.match(palace, /'Place du Trône fence top cap'/);
+});
+
+testCase('Park side gate finials', () => {
+  assert.match(palace, /'Park railing side gate finial'/);
+});
+
+testCase('Rue Royale lamp glass cages', () => {
+  assert.match(palace, /'Rue Royale lamp glass cage'/);
+});
+
+testCase('Place Royale window reveals', () => {
+  assert.match(palace, /'Place Royale window reveal'/);
+});
+
+testCase('Place Royale colonnade base caps', () => {
+  assert.match(palace, /'Place Royale colonnade base cap'/);
+});
+
+testCase('Godfrey pedestal side plaque', () => {
+  assert.match(palace, /'Godfrey pedestal side plaque'/);
+});
+
+testCase('Boulevard du Régent sett apron', () => {
+  assert.match(palace, /'Boulevard du Régent sett apron'/);
+});
+
+testCase('Portico arch voussoir ticks', () => {
+  assert.match(palace, /'Portico arch voussoir tick'/);
+});
+
+testCase('Wing plinth drip grooves', () => {
+  assert.match(palace, /'Wing plinth drip groove'/);
+});
+
+testCase('Dome clock center boss', () => {
+  assert.match(palace, /'Dome clock center boss'/);
+});
+
+testCase('Rear range chimney caps', () => {
+  assert.match(palace, /'Rear range chimney cap'/);
+});
+
+testCase('South avant-corps fanlight bar', () => {
+  assert.match(palace, /'South avant-corps door fanlight bar'/);
+});
+
+testCase('Cour d’honneur medallion ring', () => {
+  assert.match(palace, /'Cour d’honneur medallion ring'/);
+});
+
+testCase('Perron lamp globe cages', () => {
+  assert.match(palace, /'Perron lamp globe cage'/);
+});
+
+testCase('Garden railing post bases', () => {
+  assert.match(palace, /'Garden railing post base'/);
+});
+
+testCase('Palace of the Nation cornice dentils', () => {
+  assert.match(palace, /'Palace of the Nation cornice dentil'/);
+});
+
+testCase('Academy Palace door step', () => {
+  assert.match(palace, /'Academy Palace door step'/);
+});
+
+testCase('Academy garden wall lamp', () => {
+  assert.match(palace, /'Academy garden wall lamp'/);
+  assert.match(palace, /'Academy garden wall lamp bracket'/);
+});
+
+testCase('BELvue north window reveals', () => {
+  assert.match(palace, /'BELvue north window reveal'/);
+});
+
+testCase('BELvue entrance fanlight', () => {
+  assert.match(palace, /'BELvue entrance fanlight'/);
+});
+
+testCase('Royal Stables gate pier capitals', () => {
+  assert.match(palace, /'Royal Stables gate pier capital'/);
+});
+
+testCase('Leopold II pedestal plaque frame', () => {
+  assert.match(palace, /'Leopold II pedestal plaque frame'/);
+});
+
+testCase('Park pond fountain rim cap', () => {
+  assert.match(palace, /'Park pond fountain rim cap'/);
+});
+
+testCase('Rue Royale facade attic windows', () => {
+  assert.match(palace, /'Rue Royale facade attic window'/);
+});
+
+testCase('Place Royale colonnade niches', () => {
+  assert.match(palace, /'Place Royale colonnade niche'/);
+});
+
+testCase('Royal Palace and surroundings 1000-round fidelity lock', () => {
+  assert.match(palace, /'Royal Palace flattened dome'/);
+  assert.match(palace, /'Palace sculpted triangular pediment'/);
+  assert.match(palace, /'Portico column fluting'/);
+  assert.match(palace, /'Central entrance gilded fanlight'/);
+  assert.match(palace, /'Dome clock face'/);
+  assert.match(palace, /'Belgian flag stripe'/);
+  assert.match(palace, /'Cour d’honneur medallion'/);
+  assert.match(palace, /'Palace rear range closing the Cour d’honneur'/);
+  assert.match(palace, /'Sunken parterre lawn'/);
+  assert.match(palace, /'Gilded garden railing mid panel'/);
+  assert.match(palace, /'Perron lamp gilded globe'/);
+  assert.match(palace, /'Brussels Park lawn'/);
+  assert.match(palace, /'Park main pond rim'/);
+  assert.match(palace, /'Park octagonal basin rim'/);
+  assert.match(palace, /'Palace of the Nation peristyle column'/);
+  assert.match(palace, /'Academy Palace main block'/);
+  assert.match(palace, /'BELvue Hôtel Belle-Vue block'/);
+  assert.match(palace, /'Royal Stables main range'/);
+  assert.match(palace, /'Leopold II equestrian horse'/);
+  assert.match(palace, /'Place Royale facade block'/);
+  assert.match(palace, /'Godfrey horse'/);
+  assert.match(palace, /'Rue Royale sett paving'/);
+});

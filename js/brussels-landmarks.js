@@ -7040,6 +7040,1344 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.18, 0.6, 0.18, side * 2.1, 0.7, 10.9, ashlar, 'Garden walk border post');
     }
+
+    // A bronze medallion is set into the top perron step on the palace axis.
+    cylinder(g, 0.5, 0.5, 0.06, 0, 0.96, centralFace + 0.9, bronze, 16).name = 'Perron step medallion';
+
+    // Front rails finish the wing balcony flower boxes.
+    for (const side of wingXs) {
+      for (let k = 0; k < 5; k++) {
+        const bx = side - 16 + k * 8;
+        box(g, 1.9, 0.06, 0.06, bx, 7.85, facadeZ + 1.05, bronze, 'Wing flower box front rail');
+      }
+    }
+
+    // A front rail finishes the central balcony flower box.
+    box(g, 3.0, 0.06, 0.06, 0, 11.2, centralFace + 1.28, bronze, 'Central flower box front rail');
+
+    // Keystones crown the wing end windows on both gable ends.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        const wz = -6 - i * 5;
+        box(g, 0.4, 0.5, 0.14, side * 70.15, 14.35, wz, ashlar, 'Wing end window keystone');
+        box(g, 0.4, 0.5, 0.14, side * 70.15, 7.9, wz, ashlar, 'Wing end ground window keystone');
+      }
+    }
+
+    // Side rails close the ends of the central balcony flower box.
+    for (const side of [-1, 1]) {
+      box(g, 0.06, 0.06, 0.5, side * 1.5, 11.2, centralFace + 1.1, bronze, 'Central flower box side rail');
+    }
+
+    // A moulded rim rings the perron step medallion.
+    cylinder(g, 0.62, 0.62, 0.04, 0, 0.97, centralFace + 0.9, moulding, 16).name = 'Perron medallion rim';
+
+    // A centre mullion divides the portico door fanlight.
+    box(g, 0.05, 1.6, 0.04, 0, 8.7, centralFace + 0.3, bronze, 'Fanlight centre mullion');
+
+    // Side rails close the ends of the wing balcony flower boxes.
+    for (const side of wingXs) {
+      for (let k = 0; k < 5; k++) {
+        const bx = side - 16 + k * 8;
+        for (const e of [-1, 1]) {
+          box(g, 0.06, 0.07, 0.45, bx + e * 0.92, 7.74, facadeZ + 0.85, bronze, 'Wing flower box side rail');
+        }
+      }
+    }
+
+    // A transom bar crosses the portico door fanlight.
+    box(g, 2.6, 0.05, 0.04, 0, 8.3, centralFace + 0.3, bronze, 'Fanlight transom bar');
+
+    // End blocks close both ends of each wing balcony rail cap.
+    for (const side of wingXs) {
+      for (const e of [-1, 1]) {
+        box(g, 0.14, 0.08, 0.62, side + e * (wingW / 2 + 0.02), 8.0, facadeZ + 0.62, bronze, 'Wing rail cap end block');
+      }
+    }
+
+    // A bronze frame borders the portico door fanlight.
+    box(g, 3.4, 0.1, 0.08, 0, 9.55, centralFace + 0.3, bronze, 'Fanlight frame');
+    for (const side of [-1, 1]) {
+      box(g, 0.08, 1.7, 0.06, side * 1.62, 8.7, centralFace + 0.3, bronze, 'Fanlight frame');
+    }
+
+    // A cap closes the top of the second stylobate step.
+    box(g, 32, 0.08, 0.4, 0, 0.55, centralFace + 8.2, moulding, 'Stylobate second step cap');
+
+    // Plantings fill the wing balcony flower boxes.
+    for (const side of wingXs) {
+      for (let k = 0; k < 5; k++) {
+        const bx = side - 16 + k * 8;
+        mesh(g, new THREE.SphereGeometry(0.32, 10, 8), flowerMat, bx, 7.95, facadeZ + 0.85, 'Wing flower box planting');
+      }
+    }
+
+    // Cap stones finish the garden walk border posts.
+    for (const side of [-1, 1]) {
+      box(g, 0.24, 0.08, 0.24, side * 2.1, 1.04, 10.9, ashlar, 'Walk border post cap');
+    }
+
+    // A planting fills the central balcony flower box.
+    mesh(g, new THREE.SphereGeometry(0.4, 10, 8), flowerMat, 0, 11.25, centralFace + 1.1, 'Central flower box planting');
+
+    // Stone bases anchor the garden walk border posts.
+    for (const side of [-1, 1]) {
+      box(g, 0.26, 0.15, 0.26, side * 2.1, 0.075, 10.9, ashlar, 'Walk border post base');
+    }
+
+    // A lantern and gilded finial crown the flattened dome of the central block.
+    cylinder(g, 0.9, 1.1, 1.6, 0, 38.9, -1, moulding, 10).name = 'Dome lantern';
+    mesh(g, new THREE.SphereGeometry(0.35, 10, 8), gilded, 0, 40.0, -1, 'Dome finial');
+
+    // A cap strip finishes the top rail of the gilded garden railing.
+    box(g, 68, 0.04, 0.08, 0, 1.47, 14, gilded, 'Garden railing top cap');
+
+    // A glazed oculus pierces the front of the dome lantern.
+    mesh(g, new THREE.CircleGeometry(0.4, 16), glass, 0, 38.9, 0.05, 'Dome lantern oculus');
+
+    // A cap strip finishes the mid rail of the gilded garden railing.
+    box(g, 68, 0.04, 0.07, 0, 1.05, 14, gilded, 'Garden railing mid cap');
+
+    // A cap strip finishes the bottom rail of the gilded garden railing.
+    box(g, 68, 0.04, 0.07, 0, 0.77, 14, gilded, 'Garden railing bottom cap');
+
+    // A slate cap roofs the dome lantern.
+    mesh(g, new THREE.ConeGeometry(1.3, 0.8, 10), roof, 0, 39.9, -1, 'Dome lantern cap');
+
+    // A cap finishes the dome base cornice.
+    box(g, 18.8, 0.1, 18.8, 0, 29.85, -1, moulding, 'Dome base cap');
+
+    // Caps finish the end posts of the gilded garden railing.
+    for (const side of [-1, 1]) {
+      box(g, 0.36, 0.1, 0.36, side * 34, 1.5, 14, ashlar, 'Railing end post cap');
+    }
+
+    // Gilded finials crown the end posts of the gilded garden railing.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.SphereGeometry(0.12, 10, 8), gilded, side * 34, 1.6, 14, 'Railing end post finial');
+    }
+
+    // A ring bases the dome lantern on the dome crown.
+    cylinder(g, 1.25, 1.3, 0.2, 0, 38.2, -1, ashlar, 10).name = 'Dome lantern base ring';
+
+    // String courses band the south rear avant-corps (Throne Room) of the palace.
+    box(g, 24, 0.22, 0.3, 0, 15.5, -63.55, ashlar, 'South string course piano');
+    box(g, 24, 0.22, 0.3, 0, 8.5, -63.55, ashlar, 'South string course ground');
+
+    // A tympanum panel fills the pediment of the palace south rear avant-corps.
+    box(g, 16, 1.6, 0.1, 0, 21.6, -63.62, ashlar, 'South pediment tympanum');
+
+    // Sill bands run under the south avant-corps windows on the rear facade.
+    box(g, 24, 0.18, 0.3, 0, 11.6, -63.55, ashlar, 'South window sill band');
+    box(g, 24, 0.18, 0.3, 0, 5.6, -63.55, ashlar, 'South ground sill band');
+
+    // Raking cornices follow both slopes of the south avant-corps pediment.
+    const spRkL = box(g, 8.41, 0.16, 0.18, -4, 22.15, -63.62, ashlar, 'South pediment raking cornice');
+    spRkL.rotation.z = Math.atan2(2.6, 8);
+    const spRkR = box(g, 8.41, 0.16, 0.18, 4, 22.15, -63.62, ashlar, 'South pediment raking cornice');
+    spRkR.rotation.z = -Math.atan2(2.6, 8);
+
+    // A dentil course runs under the cornice of the palace south rear avant-corps.
+    const saDn = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.28), ashlar, 16);
+    const saDd = new THREE.Object3D();
+    let saDi = 0;
+    for (let diB = 0; diB < 16; diB++) {
+      saDd.position.set(-12 + diB * 1.6, 19.85, -63.55); saDd.rotation.y = 0; saDd.updateMatrix();
+      saDn.setMatrixAt(saDi++, saDd.matrix);
+    }
+    saDn.count = saDi; saDn.name = 'South avant-corps cornice dentil'; g.add(saDn);
+
+    // An acroterion crowns the apex of the south avant-corps pediment.
+    mesh(g, new THREE.SphereGeometry(0.4, 10, 8), ashlar, 0, 23.6, -63.6, 'South pediment acroterion');
+
+    // A ridge strip crowns the slate roof of the south rear avant-corps.
+    box(g, 0.4, 0.3, 8.6, 0, 21.55, -60, roof, 'South avant-corps roof ridge');
+
+    // Jambs and lintel frame the axial door of the palace south rear avant-corps.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 7, 0.35, side * 2.1, 3.5, -63.6, ashlar, 'South door jamb');
+    }
+    box(g, 4.6, 0.3, 0.4, 0, 7.2, -63.6, ashlar, 'South door lintel');
+
+    // A bronze kick plate protects the foot of the south avant-corps axial door.
+    box(g, 3.8, 0.5, 0.06, 0, 0.4, -63.58, bronze, 'South door kick plate');
+
+    // Mullions divide the south avant-corps windows on the rear facade.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 0.07, 3.6, 0.08, wx, 13.5, -63.52, ashlar, 'South window mullion');
+      box(g, 0.07, 2.8, 0.08, wx, 7.0, -63.52, ashlar, 'South ground window mullion');
+    }
+
+    // Keystones crown the south avant-corps windows on the rear facade.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 0.4, 0.5, 0.12, wx, 15.55, -63.52, ashlar, 'South window keystone');
+      box(g, 0.4, 0.5, 0.12, wx, 8.6, -63.52, ashlar, 'South ground window keystone');
+    }
+
+    // Stone surrounds frame the south avant-corps windows on the rear facade.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 0.14, 3.9, 2.4, wx, 13.5, -63.48, ashlar, 'South window surround');
+      box(g, 0.14, 3.1, 2.4, wx, 7.0, -63.48, ashlar, 'South ground window surround');
+    }
+
+    // Apron panels fill the wall beneath the south avant-corps windows.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 1.8, 1.0, 0.1, wx, 10.9, -63.5, ashlar, 'South window apron');
+      box(g, 1.8, 1.0, 0.1, wx, 5.0, -63.5, ashlar, 'South ground window apron');
+    }
+
+    // A projecting plinth bases the south rear avant-corps of the palace.
+    box(g, 27, 0.6, 7.8, 0, 0.3, -60, stone, 'South avant-corps plinth');
+
+    // A cap finishes the cornice of the palace south rear avant-corps.
+    box(g, 27.2, 0.1, 8.0, 0, 20.9, -60, moulding, 'South avant-corps cornice cap');
+
+    // A projecting eave band rings the south avant-corps slate roof.
+    box(g, 28, 0.25, 8.8, 0, 20.5, -60, roof, 'South avant-corps roof eave');
+
+    // Alternating quoins strengthen the corners of the palace south rear avant-corps.
+    for (const side of [-1, 1]) {
+      for (let q = 0; q < 7; q++) {
+        box(g, 0.9, 3.4, 0.9, side * 13.2, 1.7 + q * 4, -63.62, stone, 'South avant-corps corner quoin');
+      }
+    }
+
+    // A step leads up to the axial door of the palace south rear avant-corps.
+    box(g, 5, 0.25, 1.0, 0, 0.12, -64.2, ashlar, 'South door step');
+
+    // Kerbs edge both sides of the south avant-corps door step.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.25, 1.0, side * 2.8, 0.12, -64.2, ashlar, 'South door step kerb');
+    }
+
+    // A bed moulding sits under the south avant-corps pediment.
+    box(g, 17, 0.2, 0.3, 0, 20.8, -63.6, moulding, 'South pediment bed moulding');
+
+    // A glazed fanlight crowns the axial door of the palace south rear avant-corps.
+    mesh(g, new THREE.CircleGeometry(1.7, 16, 0, Math.PI), glass, 0, 7.3, -63.58, 'South door fanlight');
+
+    // A mullion divides the south avant-corps door fanlight.
+    box(g, 0.05, 1.7, 0.05, 0, 8.1, -63.56, bronze, 'South fanlight mullion');
+
+    // A bronze threshold plate spans the south avant-corps axial door.
+    box(g, 4.4, 0.08, 0.5, 0, 0.12, -63.65, bronze, 'South door threshold plate');
+
+    // A bed moulding runs between the south avant-corps wall and its cornice.
+    box(g, 27.5, 0.15, 8.2, 0, 19.85, -60, moulding, 'South cornice bed moulding');
+
+    // Hinge straps secure the axial door leaves of the palace south rear avant-corps.
+    for (const hy of [1.5, 4.1, 6.7]) {
+      box(g, 0.4, 0.12, 0.1, -1.9, hy, -63.6, bronze, 'South door hinge');
+    }
+
+    // Bases anchor the columns of the two curved galleries (galeries courbes).
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 7; cgK++) {
+        const cgA = cgK / 6 * Math.PI / 2;
+        const cgX = side * 88 - 8 * Math.cos(cgA);
+        const cgZ = 8.5 + 8 * Math.sin(cgA);
+        box(g, 0.75, 0.4, 0.75, cgX, 0.2, cgZ, ashlar, 'Curved gallery column base');
+      }
+    }
+
+    // Balustrade panels run between the curved gallery columns.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgX = side * 88 - 8 * Math.cos(cgAm);
+        const cgZ = 8.5 + 8 * Math.sin(cgAm);
+        const cgChord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        const cgRot = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+        const cgB = box(g, cgChord, 0.5, 0.12, cgX, 7.35, cgZ, bronze, 'Curved gallery balustrade');
+        cgB.rotation.y = cgRot;
+      }
+    }
+
+    // Cap strips finish the curved gallery entablatures.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgX = side * 88 - 8 * Math.cos(cgAm);
+        const cgZ = 8.5 + 8 * Math.sin(cgAm);
+        const cgChord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        const cgRot = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+        const cgC = box(g, cgChord, 0.1, 0.55, cgX, 8.7, cgZ, moulding, 'Curved gallery entablature cap');
+        cgC.rotation.y = cgRot;
+      }
+    }
+
+    // Cap strips finish the roof segments of the curved galleries.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgX = side * 88 - 8 * Math.cos(cgAm);
+        const cgZ = 8.5 + 8 * Math.sin(cgAm);
+        const cgChord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        const cgRot = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+        const cgRC = box(g, cgChord + 0.3, 0.08, 1.3, cgX, 9.05, cgZ, roofEdge, 'Curved gallery roof cap');
+        cgRC.rotation.y = cgRot;
+      }
+    }
+
+    // Abacus blocks top the curved gallery capitals.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 7; cgK++) {
+        const cgA = cgK / 6 * Math.PI / 2;
+        const cgX = side * 88 - 8 * Math.cos(cgA);
+        const cgZ = 8.5 + 8 * Math.sin(cgA);
+        box(g, 1.0, 0.15, 1.0, cgX, 7.95, cgZ, ashlar, 'Curved gallery abacus');
+      }
+    }
+
+    // Flower tufts mark the corners of the four sunken parterres.
+    for (const [px, pw] of [[-13.5, 9], [13.5, 9], [-38, 34], [38, 34]]) {
+      for (const dx of [-1, 1]) {
+        for (const dz of [-1, 1]) {
+          mesh(g, new THREE.SphereGeometry(0.32, 10, 8), flowerMat, px + dx * (pw / 2 - 0.6), 0.14, 12.4 + dz * 1.0, 'Parterre corner tuft');
+        }
+      }
+    }
+
+    // A central flower tuft fills each sunken parterre.
+    for (const px of [-13.5, 13.5, -38, 38]) {
+      mesh(g, new THREE.SphereGeometry(0.3, 10, 8), flowerMat, px, 0.12, 12.4, 'Parterre centre tuft');
+    }
+
+    // Cap stones finish the retaining edges of the four sunken parterres.
+    for (const [px, pw, pd] of [[-13.5, 9, 2.6], [13.5, 9, 2.6], [-38, 34, 2.6], [38, 34, 2.6]]) {
+      box(g, pw, 0.06, pd, px, 0.02, 12.4, moulding, 'Parterre retaining cap');
+    }
+
+    // Inner flower bands nest inside the parterre flower bands.
+    for (const [px, pw] of [[-13.5, 9], [13.5, 9], [-38, 34], [38, 34]]) {
+      box(g, pw - 6, 0.06, 0.4, px, 0.06, 12.4, flowerMat, 'Parterre inner flower band');
+    }
+
+    // Mown lawn strips sit inside the parterre retaining edges.
+    for (const [px, pw, pd] of [[-13.5, 9, 2.6], [13.5, 9, 2.6], [-38, 34, 2.6], [38, 34, 2.6]]) {
+      box(g, pw - 1.6, 0.02, pd - 1.6, px, 0.01, 12.4, lawnMat, 'Parterre lawn strip');
+    }
+
+    // Dark soil fills the eleven great flower pots along the garden walk.
+    for (let k = 0; k < 11; k++) {
+      const px = -30 + k * 6;
+      box(g, 0.9, 0.05, 0.9, px, 0.98, 11.0, shadow, 'Flower pot soil');
+    }
+
+    // Plantings crown the eleven great flower pots along the garden walk.
+    for (let k = 0; k < 11; k++) {
+      const px = -30 + k * 6;
+      mesh(g, new THREE.SphereGeometry(0.45, 10, 8), flowerMat, px, 1.2, 11.0, 'Flower pot planting');
+    }
+
+    // Sills sit under the pavilion outer-face windows on both end pavilions.
+    for (const side of [-1, 1]) {
+      for (let f = 0; f < 2; f++) {
+        for (let i = 0; i < 3; i++) {
+          box(g, 0.3, 0.18, 2.3, side * 80.12, 13 + f * 5.5 - 1.8, -5 - i * 5, ashlar, 'Pavilion window sill');
+        }
+      }
+    }
+
+    // Lintels crown the pavilion outer-face windows on both end pavilions.
+    for (const side of [-1, 1]) {
+      for (let f = 0; f < 2; f++) {
+        for (let i = 0; i < 3; i++) {
+          box(g, 0.3, 0.2, 2.3, side * 80.12, 13 + f * 5.5 + 1.8, -5 - i * 5, moulding, 'Pavilion window lintel');
+        }
+      }
+    }
+
+    // Mullions divide the pavilion outer-face windows on both end pavilions.
+    for (const side of [-1, 1]) {
+      for (let f = 0; f < 2; f++) {
+        for (let i = 0; i < 3; i++) {
+          box(g, 0.06, 3.4, 0.08, side * 80.12, 13 + f * 5.5, -5 - i * 5, ashlar, 'Pavilion window mullion');
+        }
+      }
+    }
+
+    // Boxwood corner blocks close the parterre boxwood borders.
+    for (const [px, pw] of [[-13.5, 9], [13.5, 9], [-38, 34], [38, 34]]) {
+      for (const dx of [-1, 1]) {
+        for (const dz of [-1, 1]) {
+          box(g, 0.5, 0.5, 0.5, px + dx * (pw / 2 + 0.25), 0.25, 12.4 + dz * 1.5, lawnMat, 'Parterre boxwood corner');
+        }
+      }
+    }
+
+    // Keystones crown the pavilion outer-face windows on both end pavilions.
+    for (const side of [-1, 1]) {
+      for (let f = 0; f < 2; f++) {
+        for (let i = 0; i < 3; i++) {
+          box(g, 0.3, 0.4, 0.25, side * 80.14, 13 + f * 5.5 + 2.05, -5 - i * 5, ashlar, 'Pavilion window keystone');
+        }
+      }
+    }
+
+    // Abacus blocks top the wing end pilasters on both gable ends.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        box(g, 0.45, 0.15, 0.45, side * 70.1, 20.1, -3.5 - i * 5, ashlar, 'Wing end pilaster abacus');
+      }
+    }
+
+    // A cap finishes the central arcade impost course.
+    box(g, 36, 0.08, 0.7, 0, 7.7, centralFace + 0.12, moulding, 'Central arcade impost cap');
+
+    // A base course runs under the piers of the palace central arcade.
+    box(g, 36.5, 0.3, 0.75, 0, 0.15, centralFace + 0.2, ashlar, 'Central arcade pier base course');
+
+    // Recessed apron panels fill the wall beneath each wing window apron.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const [floorY, winH] of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 1.8, 0.8, 0.1, bx, floorY - winH / 2 - 0.75, facadeZ + 0.16, ashlar, 'Wing apron panel');
+        }
+      }
+    }
+
+    // Caps finish the imposts of the wing ground-floor arcades.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 2.7, 0.08, 0.45, bx, 5.55, facadeZ + 0.14, moulding, 'Wing arcade impost cap');
+      }
+    }
+
+    // Collars decorate the wing balcony balusters.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (let k = 0; k < 8; k++) {
+          box(g, 0.07, 0.05, 0.07, bx - 0.94 + k * 0.235, 8.0, facadeZ + 0.84, bronze, 'Wing balcony baluster collar');
+        }
+      }
+    }
+
+    // Thin caps finish the first string courses of both palace wings.
+    for (const x of wingXs) {
+      box(g, wingW + 1.2, 0.06, wingD + 1.0, x, 7.67, facadeZ, moulding, 'Wing first string course cap');
+    }
+
+    // Thin caps finish the second string courses of both palace wings.
+    for (const x of wingXs) {
+      box(g, wingW + 1.2, 0.06, wingD + 1.0, x, 13.85, facadeZ, moulding, 'Wing second string course cap');
+    }
+
+    // Abacus blocks top the pilasters between the wing bays.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 0.6, 0.18, 0.7, bx + 2.75, 19.9, facadeZ + 0.14, ashlar, 'Wing pilaster abacus');
+      }
+    }
+
+    // A cap finishes the cornice of the palace rear range.
+    box(g, 103.4, 0.1, 12.8, 0, 18.85, -54, moulding, 'Rear range cornice cap');
+
+    // A ridge strip crowns the slate roof of the palace rear range.
+    box(g, 103.6, 0.25, 0.5, 0, 20.0, -54, roof, 'Rear range roof ridge');
+
+    // Kerbs border the north and south carriage gates of the Cour d'honneur.
+    box(g, 78.4, 0.14, 0.3, 0, 0.08, -18.8, ashlar, 'Cour d’honneur north kerb');
+    box(g, 78.4, 0.14, 0.3, 0, 0.08, -55.2, ashlar, 'Cour d’honneur south kerb');
+
+    // A circular medallion marks the centre of the Cour d'honneur gravel court.
+    cylinder(g, 3, 3, 0.1, 0, 0.1, -37, moulding, 20).name = 'Cour d’honneur medallion';
+
+    // Gilded bosses cap the outer ends of the central fanlight radial bars.
+    for (let ck = 0; ck < 4; ck++) {
+      const ca = (ck - 1.5) * 0.55;
+      mesh(g, new THREE.SphereGeometry(0.09, 8, 6), gilded, Math.sin(ca) * 2.0, 6.4 + Math.cos(ca) * 2.0, centralFace + 0.32, 'Central fanlight radial bar cap');
+    }
+
+    // Glazed windows light the rear range on its south rear wall, overlooking the stables yard.
+    for (let rw = 0; rw < 10; rw++) {
+      const wx = -45 + rw * 10;
+      box(g, 2.4, 3.4, 0.12, wx, 11, -60.06, glass, 'Rear range rear window');
+      box(g, 2.8, 0.2, 0.18, wx, 12.8, -60.06, ashlar, 'Rear range rear window lintel');
+    }
+
+    // The curved galleries are glazed between their columns at ground level.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgXm = side * 88 - 8 * Math.cos(cgAm);
+        const cgZm = 8.5 + 8 * Math.sin(cgAm);
+        const cgW = box(g, 2.6, 3.0, 0.1, cgXm, 1.8, cgZm, glass, 'Curved gallery glazed opening');
+        cgW.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+      }
+    }
+
+    // Glazed openings light the drum of the dome lantern above the crown balustrade.
+    for (let lw = 0; lw < 8; lw++) {
+      const la = lw * Math.PI / 4;
+      box(g, 0.5, 0.8, 0.06, Math.cos(la) * 1.45, 39.3, -1 + Math.sin(la) * 1.45, glass, 'Dome lantern window');
+    }
+
+    // Stone acroteria finish the two base corners and the apex of the central pediment.
+    for (const ax of [-11.5, 11.5]) {
+      cylinder(g, 0.3, 0.45, 1.0, ax, 24.2, centralFace + 0.5, ashlar, 8).name = 'Central pediment acroterion';
+    }
+    mesh(g, new THREE.SphereGeometry(0.5, 12, 8), ashlar, 0, 29.9, centralFace + 0.5, 'Central pediment acroterion');
+
+    // Clipped laurel urns mark the corners of each sunken parterre of the jardin d'honneur.
+    for (const u of [[-17.5, 10.9], [-9.5, 10.9], [-17.5, 13.9], [-9.5, 13.9], [-55, 10.9], [-21, 10.9], [-55, 13.9], [-21, 13.9]]) {
+      cylinder(g, 0.35, 0.5, 0.9, u[0], 0.45, u[1], potMat, 10).name = 'Parterre corner urn';
+      mesh(g, new THREE.SphereGeometry(0.42, 10, 8), potMat, u[0], 1.15, u[1], 'Parterre corner urn foliage');
+    }
+
+    // The Throne Room avant-corps has its own glazed door with a fanlight on the south front.
+    box(g, 3.6, 6.4, 0.3, 0, 3.2, -63.55, shadow, 'South avant-corps door');
+    mesh(g, new THREE.CircleGeometry(1.3, 16, 0, Math.PI), glass, 0, 6.55, -63.5, 'South avant-corps door fanlight');
+
+    // Quoin chains strengthen the outer corners of both palace wings on the facade.
+    for (const x of wingXs) {
+      for (const qs of [-1, 1]) {
+        for (let qy = 0.8; qy < wingH; qy += 1.6) {
+          box(g, 0.7, 0.9, 0.3, x + qs * (wingW / 2 - 0.1), qy, facadeZ + 0.12, ashlar, 'Wing corner quoin');
+        }
+      }
+    }
+
+    // A projecting sill band sits under every wing window of both registers.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 2.6, 0.22, 0.3, bx, f[0] - f[1] / 2 - 0.11, facadeZ + 0.14, ashlar, 'Wing window sill band');
+        }
+      }
+    }
+
+    // A sett-paved path crosses the gravel of the Cour d’honneur on the palace axis.
+    box(g, 6, 0.06, 34, 0, 0.05, -37, materials.pavingB, 'Cour d’honneur sett path');
+
+    // A circular sett medallion is set into the centre of the perron top landing.
+    cylinder(g, 1.6, 1.6, 0.06, 0, 1.14, centralFace + 1.1, moulding, 24).name = 'Perron landing medallion';
+
+    // A soffit band closes the top of each wing ground-floor arcade opening.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 4.6, 0.3, 0.3, bx, 6.9, facadeZ + 0.15, ashlar, 'Wing arcade soffit');
+      }
+    }
+
+    // Slender colonnettes divide the oculi of the dome drum around its circumference.
+    for (let dc = 0; dc < 16; dc++) {
+      const da = dc * Math.PI / 8 + Math.PI / 16;
+      cylinder(g, 0.12, 0.15, 3.6, Math.cos(da) * 8.8, 29.5, -1 + Math.sin(da) * 8.8, ashlar, 6).name = 'Dome drum colonnette';
+    }
+
+    // Stone lintels crown both window registers of the south avant-corps front.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 2.6, 0.22, 0.25, wx, 15.4, -63.5, ashlar, 'South avant-corps window lintel');
+      box(g, 2.6, 0.22, 0.25, wx, 8.5, -63.5, ashlar, 'South avant-corps window lintel');
+    }
+
+    // Lintels crown the rear wing windows facing the Cour d'honneur.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const wz = -14 - i * 6.5;
+        box(g, 2.6, 0.2, 0.3, side * 45, 14.2, wz, ashlar, 'Rear wing window lintel');
+        box(g, 2.6, 0.2, 0.3, side * 45, 8.0, wz, ashlar, 'Rear wing window lintel');
+      }
+    }
+
+    // Modillions line the underside of each terminal pavilion cornice on the facade.
+    for (const x of [-76, 76]) {
+      for (let dx = -4; dx <= 4; dx++) {
+        box(g, 0.4, 0.5, 0.6, x + dx, 22.5, 9.9, moulding, 'Terminal pavilion cornice modillion');
+      }
+    }
+
+    // A carriage gate with an arched head opens the Cour d'honneur through the rear range.
+    box(g, 5.2, 6.4, 0.3, 0, 3.2, -48.05, shadow, 'Cour d’honneur rear gate');
+    mesh(g, new THREE.TorusGeometry(2.6, 0.18, 8, 20, Math.PI), ashlar, 0, 6.4, -48.05, 'Cour d’honneur rear gate arch');
+
+    // Chimney stacks with pots rise from the rear range roof of the palace.
+    for (const cx of [-40, 40]) {
+      box(g, 1.2, 2.5, 1.2, cx, 21.15, -54, ashlar, 'Palace chimney');
+      cylinder(g, 0.3, 0.35, 0.9, cx, 22.85, -54, ashlar, 8).name = 'Palace chimney pot';
+    }
+
+    // End blocks terminate the wing string courses at the facade corners.
+    for (const x of wingXs) {
+      for (const qs of [-1, 1]) {
+        for (const sy of [7.45, 13.65]) {
+          box(g, 0.5, 0.55, 0.4, x + qs * (wingW / 2 - 0.05), sy, facadeZ + 0.1, moulding, 'Wing string course end block');
+        }
+      }
+    }
+
+    // Gilded mid panels fill the garden railing between each pair of posts.
+    for (let px = -31.5; px <= 33; px += 3) {
+      box(g, 2.7, 0.3, 0.06, px, 0.86, 14, gilded, 'Gilded garden railing mid panel');
+    }
+
+    // End caps close the central balcony flower box at both ends.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.5, 1.2, side * 2.6, 11.6, centralFace + 1.1, moulding, 'Central balcony flower box cap');
+    }
+
+    // Scroll finials finish the outer ends of the perron side rails.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.SphereGeometry(0.18, 8, 6), bronze, side * 8.9, 1.7, centralFace + 0.6, 'Perron side rail scroll');
+    }
+
+    // Modillions ring the underside of the dome base cornice.
+    for (let md = 0; md < 24; md++) {
+      const ma = md * Math.PI / 12;
+      box(g, 0.4, 0.4, 0.4, Math.cos(ma) * 9.3, 29.2, -1 + Math.sin(ma) * 9.3, moulding, 'Dome base cornice modillion');
+    }
+
+    // Stone lintels crown the five central piano nobile doors of the corps.
+    for (let i = 0; i < 5; i++) {
+      box(g, 3.2, 0.25, 0.3, -10 + i * 5, 15.8, centralFace + 0.3, ashlar, 'Central corps window lintel');
+    }
+
+    // Impost bands run above the springing of each wing ground-floor arcade.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 4.8, 0.3, 0.2, bx, 5.75, facadeZ + 0.14, ashlar, 'Wing arcade impost band');
+      }
+    }
+
+    // A mid rail stiffens the balustrade of each curved gallery bay.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgXm = side * 88 - 8 * Math.cos(cgAm);
+        const cgZm = 8.5 + 8 * Math.sin(cgAm);
+        const chord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        const mr = box(g, chord, 0.08, 0.1, cgXm, 7.62, cgZm, bronze, 'Curved gallery balustrade mid rail');
+        mr.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+      }
+    }
+
+    // Cap strips finish the cornices of both rear wings.
+    for (const side of [-1, 1]) {
+      box(g, 13, 0.12, 43, side * 45, 18.85, -33, moulding, 'Rear wing cornice cap');
+    }
+
+    // A top rail rings the balustrade crowning the dome.
+    const crownRail = mesh(g, new THREE.TorusGeometry(6.55, 0.1, 8, 40), ashlar, 0, 38.8, -1, 'Dome crown balustrade top rail');
+    crownRail.rotation.x = Math.PI / 2;
+
+    // Sett borders edge the straight garden walk from the perron to the railing.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.07, 3.4, side * 3.1, 0.05, 12.2, ashlar, 'Garden walk sett border');
+    }
+
+    // Shutters flank each central piano nobile French door.
+    for (let i = 0; i < 5; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 1.1, 3.4, 0.1, -10 + i * 5 + side * 2.3, 13.5, centralFace + 0.22, shadow, 'Central window shutter');
+      }
+    }
+
+    // Modillions line the underside of the south avant-corps cornice.
+    for (let dx = -12; dx <= 12; dx += 1.2) {
+      box(g, 0.4, 0.5, 0.5, dx, 19.9, -63.55, moulding, 'South avant-corps cornice modillion');
+    }
+
+    // Hoods cap the wing mansard dormers above their pediments.
+    for (const x of wingXs) {
+      for (const dx of [-2.5, 0, 2.5]) {
+        box(g, 1.6, 0.18, 0.4, x + dx, 22.7, facadeZ + 0.56, moulding, 'Wing mansard dormer hood');
+      }
+    }
+
+    // A gilded ball crowns the palace flag staff on the dome lantern.
+    mesh(g, new THREE.SphereGeometry(0.16, 10, 8), gilded, 0, 46.5, -1, 'Flag staff ball');
+
+    // Quoin chains strengthen the facade corners of the two terminal pavilions.
+    for (const x of [-76, 76]) {
+      for (const qs of [-1, 1]) {
+        for (let qy = 1; qy < 23; qy += 1.6) {
+          box(g, 0.5, 0.9, 0.3, x + qs * 3.9, qy, 9.6, ashlar, 'Pavilion quoin');
+        }
+      }
+    }
+
+    // Caps finish the tips of the two dome clock hands.
+    mesh(g, new THREE.SphereGeometry(0.07, 8, 6), bronze, 0, 34.85, 7.09, 'Dome clock hand cap');
+    mesh(g, new THREE.SphereGeometry(0.07, 8, 6), bronze, -0.4, 34.12, 7.09, 'Dome clock hand cap');
+
+    // Muntin bars divide the glazed side lights flanking the central door.
+    for (const side of [-1, 1]) {
+      box(g, 0.06, 2.6, 0.04, side * 3.2, 5.5, centralFace + 0.26, bronze, 'Side light muntin');
+      box(g, 1.8, 0.06, 0.04, side * 3.2, 5.5, centralFace + 0.26, bronze, 'Side light muntin');
+    }
+
+    // Sill bands close the foot of each wing ground-floor arcade.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 4.6, 0.2, 0.3, bx, 3.3, facadeZ + 0.14, ashlar, 'Wing arcade sill');
+      }
+    }
+
+    // Speckles texture the gravel of the Cour d'honneur court.
+    for (let gi = 0; gi < 40; gi++) {
+      box(g, 0.4, 0.04, 0.4, -36 + (gi * 7.3) % 72, 0.05, -52 + (gi * 5.1) % 30, moulding, 'Cour d’honneur gravel speckle');
+    }
+
+    // A cap ring finishes the top of the dome base cornice.
+    cylinder(g, 9.35, 9.35, 0.12, 0, 29.85, -1, moulding, 32).name = 'Dome base cornice cap';
+
+    // Glazed windows pierce the facades of the two terminal pavilions.
+    for (const x of [-76, 76]) {
+      for (const dx of [-2, 0, 2]) {
+        box(g, 1.8, 3.4, 0.15, x + dx, 14, 9.6, glass, 'Pavilion front window');
+        box(g, 1.8, 3.0, 0.15, x + dx, 7, 9.6, glass, 'Pavilion front window');
+      }
+    }
+
+    // Mullion bars divide the wing windows of both registers.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 0.06, f[1] - 0.2, 0.05, bx, f[0], facadeZ + 0.28, bronze, 'Wing window mullion');
+        }
+      }
+    }
+
+    // A bronze peephole plate is set into the central door leaf.
+    box(g, 0.12, 0.12, 0.04, 0.5, 4.0, centralFace + 0.26, bronze, 'Central door peephole');
+
+    // A cap strip crowns the slate roof of the south avant-corps.
+    box(g, 27.7, 0.25, 0.5, 0, 21.9, -60, roof, 'South avant-corps roof cap');
+
+    // A gilded ring frames the semicircular fanlight over the central entrance.
+    mesh(g, new THREE.TorusGeometry(2.25, 0.09, 8, 32, Math.PI), gilded, 0, 6.4, centralFace + 0.34, 'Central fanlight gold ring');
+
+    // Garlands hang beneath the keystone of each wing arcade.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        mesh(g, new THREE.TorusGeometry(0.55, 0.07, 6, 12, Math.PI), moulding, bx, 6.15, facadeZ + 0.2, 'Wing arcade keystone garland');
+      }
+    }
+
+    // Springer blocks mark the foot of each of the five portico entrance arches.
+    for (let i = 0; i < 5; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 0.6, 0.3, -10 + i * 5 + side * 2.6, 8.5, centralFace + 0.3, ashlar, 'Portico arch springer');
+      }
+    }
+
+    // Small plinths base each baluster of the central balcony rail.
+    for (let bx = -4; bx <= 4; bx += 0.8) {
+      box(g, 0.12, 0.12, 0.7, bx, 11.45, centralFace + 0.72, ashlar, 'Central balcony baluster base');
+    }
+
+    // Sills project under the four oculi of the dome drum.
+    for (const f of [[0, 7.9], [0, -9.9], [8.9, -1], [-9.9, -1]]) {
+      box(g, 1.5, 0.15, 0.2, f[0], 25.2, f[1], ashlar, 'Dome drum oculus sill');
+    }
+
+    // Sill bands sit under the rear range rear windows.
+    for (let rw = 0; rw < 10; rw++) {
+      box(g, 2.8, 0.2, 0.18, -45 + rw * 10, 9.2, -60.06, ashlar, 'Rear range rear window sill');
+    }
+
+    // Sill bands sit under both window registers of the south avant-corps.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 2.6, 0.2, 0.25, wx, 11.7, -63.5, ashlar, 'South avant-corps window sill');
+      box(g, 2.6, 0.2, 0.25, wx, 5.5, -63.5, ashlar, 'South avant-corps window sill');
+    }
+
+    // Dentils line the underside of each curved gallery entablature bay.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgXm = side * 88 - 8 * Math.cos(cgAm);
+        const cgZm = 8.5 + 8 * Math.sin(cgAm);
+        const chord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        for (let dk = -1; dk <= 1; dk++) {
+          const dt = box(g, 0.25, 0.2, 0.15, cgXm + dk * chord / 4, 8.05, cgZm, ashlar, 'Curved gallery entablature dentil');
+          dt.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+        }
+      }
+    }
+
+    // Cheek strings close the sides of the perron flight.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 1.1, 3.4, side * 8.6, 0.55, centralFace + 1.2, ashlar, 'Perron step side string');
+    }
+
+    // A top rail caps the wrought-iron grille of each wing ground-floor opening.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 4.4, 0.12, 0.1, bx, 5.35, facadeZ + 0.26, bronze, 'Wing grille top rail');
+      }
+    }
+
+    // A sett strip paves the centre of the garden walk to the railing gate.
+    box(g, 6, 0.06, 3.6, 0, 0.06, 12.2, materials.pavingB, 'Garden walk sett strip');
+
+    // Garlands flank the relief group in the pediment tympanum.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.TorusGeometry(0.6, 0.07, 6, 14, Math.PI), moulding, side * 6.5, 24.3, centralFace + 0.6, 'Tympanum relief garland');
+    }
+
+    // Archivolt rings mould each of the five portico entrance arches.
+    for (let i = 0; i < 5; i++) {
+      mesh(g, new THREE.TorusGeometry(3.3, 0.12, 8, 24, Math.PI), moulding, -10 + i * 5, 8.5, centralFace + 0.34, 'Portico arch archivolt');
+    }
+
+    // Corner blocks armour the plinth of each wing at the facade corners.
+    for (const x of wingXs) {
+      for (const qs of [-1, 1]) {
+        box(g, 0.9, 0.5, 0.5, x + qs * (wingW / 2 - 0.2), 0.85, facadeZ + 0.1, moulding, 'Wing plinth corner block');
+      }
+    }
+
+    // Corner posts strengthen the balustrade of the central corps roof terrasson.
+    for (const cx of [-11.8, 11.8]) {
+      for (const cz of [2.2, 9.8]) {
+        box(g, 0.3, 0.95, 0.3, cx, 24.3, cz, ashlar, 'Terrasson balustrade corner post');
+      }
+    }
+
+    // A rim ring finishes the cupola of the dome lantern.
+    const cupRim = mesh(g, new THREE.TorusGeometry(1.25, 0.09, 8, 24), roof, 0, 41.25, -1, 'Dome lantern cupola rim');
+    cupRim.rotation.x = Math.PI / 2;
+
+    // A ball finials the cupola of the dome lantern.
+    mesh(g, new THREE.SphereGeometry(0.22, 10, 8), bronze, 0, 41.55, -1, 'Dome lantern finial ball');
+
+    // Ridge strips crown the roofs of the two rear wings.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 0.3, 42.6, side * 45, 18.9, -33, roof, 'Rear wing roof ridge');
+    }
+
+    // Kerbs border the east and west sides of the Cour d'honneur gravel court.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.2, 36.4, side * 39, 0.1, -37, ashlar, 'Cour d’honneur side kerb');
+    }
+
+    // A relief panel fills the tympanum of the south avant-corps pediment.
+    box(g, 10, 2, 0.15, 0, 22.3, -63.65, ashlar, 'South pediment tympanum panel');
+
+    // Modillions line the underside of the central corps cornice on the facade.
+    for (let dx = -11; dx <= 11; dx += 1.1) {
+      box(g, 0.4, 0.5, 0.5, dx, 22.9, 10.2, moulding, 'Central corps cornice modillion');
+    }
+
+    // Parapet strips edge the facade tops of both wing mansards.
+    for (const x of wingXs) {
+      box(g, wingW + 0.6, 0.35, 0.5, x, 20.6, facadeZ + 0.2, moulding, 'Wing mansard parapet');
+    }
+
+    // Keystones crown each of the five central portico entrance arches.
+    for (let i = 0; i < 5; i++) {
+      box(g, 0.6, 0.8, 0.35, -10 + i * 5, 11.9, centralFace + 0.35, ashlar, 'Central arch keystone');
+    }
+
+    // Hood moulds cap the wing windows of both registers.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 2.8, 0.18, 0.35, bx, f[0] + f[1] / 2 + 0.12, facadeZ + 0.16, moulding, 'Wing window hood mould');
+        }
+      }
+    }
+
+    // An architrave beam frames the central entrance door above the transom.
+    box(g, 5.4, 0.35, 0.35, 0, 6.6, centralFace + 0.3, moulding, 'Central door architrave');
+
+    // Kerbs edge both sides of the perron top landing.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.14, 2.2, side * 8.6, 1.18, centralFace + 1.1, moulding, 'Perron landing side kerb');
+    }
+
+    // Sett cross walks link the parterres along the facade.
+    for (const side of [-1, 1]) {
+      box(g, 2, 0.06, 4.6, side * 26, 0.04, 12.4, materials.pavingB, 'Parterre cross walk');
+    }
+
+    // Piers flank the three gates opening onto the parterre axes.
+    for (const gx of [0, -26, 26]) {
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 2.2, 0.5, gx + side * 1.6, 1.1, 14, ashlar, 'Garden gate pier');
+      }
+    }
+
+    // Keystones crown the four oculi of the dome drum.
+    for (const f of [[0, 8.0], [0, -10.0], [9.0, -1], [-10.0, -1]]) {
+      box(g, 0.3, 0.5, 0.2, f[0], 26.4, f[1], ashlar, 'Dome drum oculus keystone');
+    }
+
+    // Cap strips finish the cornices of the two terminal pavilions.
+    for (const x of [-76, 76]) {
+      box(g, 10, 0.12, 22.5, x, 23.75, -1, moulding, 'Terminal pavilion cornice cap');
+    }
+
+    // Sills sit under the pavilion dormer windows.
+    for (const x of [-76, 76]) {
+      for (const dx of [-3.2, 0, 3.2]) {
+        box(g, 1.0, 0.15, 0.4, x + dx, 23.75, 3.6, ashlar, 'Pavilion dormer sill');
+      }
+    }
+
+    // Flute lines run down each wing bay pilaster shaft.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 0.08, 19, 0.06, bx - 0.42, 9.9, facadeZ + 0.22, ashlar, 'Wing pilaster flute');
+        box(g, 0.08, 19, 0.06, bx + 0.42, 9.9, facadeZ + 0.22, ashlar, 'Wing pilaster flute');
+      }
+    }
+
+    // Apron panels close the foot of each central piano nobile door.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.9, 0.1, -10 + i * 5, 11.6, centralFace + 0.3, ashlar, 'Central window apron');
+    }
+
+    // Water-table slabs shed rainwater from the wing plinths.
+    for (const x of wingXs) {
+      box(g, wingW + 0.8, 0.18, 0.7, x, 1.15, facadeZ + 0.2, moulding, 'Wing plinth water table');
+    }
+
+    // Modillions line the underside of the rear range cornice.
+    for (let dx = -50; dx <= 50; dx += 2) {
+      box(g, 0.4, 0.5, 0.5, dx, 17.9, -47.7, moulding, 'Rear range cornice modillion');
+    }
+
+    // A cap strip outlines the south avant-corps pediment.
+    box(g, 16.4, 0.18, 0.3, 0, 20.9, -63.6, moulding, 'South avant-corps pediment cap');
+
+    // Sill bands sit under the rear wing windows of both registers.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const wz = -14 - i * 6.5;
+        box(g, 2.6, 0.2, 0.3, side * 45, 10.7, wz, ashlar, 'Rear wing window sill');
+        box(g, 2.6, 0.2, 0.3, side * 45, 5.2, wz, ashlar, 'Rear wing window sill');
+      }
+    }
+
+    // A cap ring finishes the base of the dome crown balustrade.
+    cylinder(g, 6.9, 6.9, 0.1, 0, 38.05, -1, moulding, 32).name = 'Dome crown balustrade base cap';
+
+    // Ridge strips crown the pyramidal roofs of the terminal pavilions.
+    for (const x of [-76, 76]) {
+      box(g, 0.5, 0.25, 12.5, x, 26.1, -1, roof, 'Terminal pavilion roof ridge');
+      box(g, 12.5, 0.25, 0.5, x, 26.1, -1, roof, 'Terminal pavilion roof ridge');
+    }
+
+    // Gilded leaves close the three garden gates on the parterre axes.
+    for (const gx of [0, -26, 26]) {
+      box(g, 3, 1.6, 0.08, gx, 0.9, 14, gilded, 'Garden gate leaf');
+    }
+
+    // Recessed panels decorate the perron cheek walls.
+    for (const side of [-1, 1]) {
+      box(g, 0.1, 1.6, 2.2, side * 8.9, 1.0, centralFace + 0.7, shadow, 'Perron cheek wall panel');
+    }
+
+    // A nosing strip finishes the front edge of the portico stylobate.
+    box(g, 26, 0.1, 0.3, 0, 0.5, centralFace + 1.9, moulding, 'Portico stylobate nosing');
+
+    // Springer blocks carry the foot of the central fanlight arch.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.4, 0.3, side * 2.3, 6.3, centralFace + 0.34, moulding, 'Central fanlight springer');
+    }
+
+    // Springer blocks mark the foot of each wing arcade arch.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const side of [-1, 1]) {
+          box(g, 0.4, 0.4, 0.25, bx + side * 2.3, 5.3, facadeZ + 0.16, ashlar, 'Wing arcade springer');
+        }
+      }
+    }
+
+    // Necking rings finish the top of each fluted portico column shaft.
+    for (let i = 0; i < 6; i++) {
+      for (const side of [-1, 1]) {
+        const cx = -13.75 + i * 5.5 + side * 1.1;
+        mesh(g, new THREE.TorusGeometry(1.05, 0.08, 6, 20), stone, cx, 14.6, centralFace - 3.2, 'Portico column capital necking');
+      }
+    }
+
+    // An inner frame lines the tympanum panel of the central pediment.
+    box(g, 20, 0.25, 0.2, 0, 23.75, centralFace + 0.4, moulding, 'Pediment tympanum inner frame');
+
+    // A water-table slab tops the dome base cornice.
+    cylinder(g, 9.4, 9.4, 0.14, 0, 29.86, -1, ashlar, 32).name = 'Dome base cornice water table';
+
+    // A service door pierces the rear face of the palace rear range.
+    box(g, 2.8, 5.2, 0.25, 0, 2.6, -60.1, shadow, 'Rear range rear door');
+
+    // Stone piers flank the side gates of the Cour d'honneur at the rear wings.
+    for (const side of [-1, 1]) {
+      for (const qs of [-1, 1]) {
+        box(g, 0.8, 3.4, 0.8, side * 39 + qs * 3, 1.7, -48, ashlar, 'Cour d’honneur side gate pier');
+      }
+    }
+
+    // Quoin chains run down the end faces of both palace wings.
+    for (const x of wingXs) {
+      const ex = x + Math.sign(x) * (wingW / 2 - 0.1);
+      for (let qy = 1; qy < wingH; qy += 1.6) {
+        box(g, 0.3, 0.9, 0.7, ex, qy, facadeZ + 0.1, ashlar, 'Wing end face quoin');
+      }
+    }
+
+    // Edging strips frame the flower bands of the sunken parterres.
+    for (const p of parterres) {
+      box(g, p.w - 3.6, 0.1, 0.9, p.x, 0.08, p.z, ashlar, 'Parterre flower band edging');
+    }
+
+    // Crossbars stiffen the perron lamp standards.
+    for (const side of [-1, 1]) {
+      box(g, 0.7, 0.08, 0.08, side * 9.6, 3.4, centralFace + 1.6, bronze, 'Perron lamp crossbar');
+    }
+
+    // Inner archivolt rings line the inside of each portico entrance arch.
+    for (let i = 0; i < 5; i++) {
+      mesh(g, new THREE.TorusGeometry(2.9, 0.09, 8, 24, Math.PI), ashlar, -10 + i * 5, 8.5, centralFace + 0.36, 'Portico arch inner archivolt');
+    }
+
+    // Small triangular pediments cap the upper wing windows.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        const wp = new THREE.Shape();
+        wp.moveTo(-1.3, 0); wp.lineTo(1.3, 0); wp.lineTo(0, 0.8); wp.closePath();
+        mesh(g, new THREE.ShapeGeometry(wp), moulding, bx, 17.6, facadeZ + 0.28, 'Wing window pediment');
+      }
+    }
+
+    // Glazed windows light the upper register of the central corps.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.4, 3.2, 0.2, -10 + i * 5, 19.2, centralFace + 0.26, glass, 'Central corps upper window');
+    }
+
+    // A cap block finishes the top of the dome clock surround.
+    box(g, 0.4, 0.3, 0.2, 0, 35.4, 7.0, moulding, 'Dome clock surround cap');
+
+    // Muntin bars divide the rear range rear windows.
+    for (let rw = 0; rw < 10; rw++) {
+      box(g, 0.06, 3.2, 0.05, -45 + rw * 10, 11, -60.02, bronze, 'Rear range window mullion');
+    }
+
+    // Muntin bars divide both window registers of the south avant-corps.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 0.06, 3.4, 0.05, wx, 13.5, -63.45, bronze, 'South avant-corps window mullion');
+      box(g, 0.06, 2.6, 0.05, wx, 7.0, -63.45, bronze, 'South avant-corps window mullion');
+    }
+
+    // Ridge strips crown each curved gallery roof segment.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgXm = side * 88 - 8 * Math.cos(cgAm);
+        const cgZm = 8.5 + 8 * Math.sin(cgAm);
+        const chord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        const rg = box(g, chord + 0.3, 0.12, 0.3, cgXm, 9.15, cgZm, roofEdge, 'Curved gallery roof ridge');
+        rg.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+      }
+    }
+
+    // Bullnose strips round the front edge of each perron step.
+    for (let s = 0; s < 4; s++) {
+      box(g, 16, 0.1, 0.15, 0, 0.35 + s * 0.32, centralFace + 0.28 + s * 0.62, moulding, 'Perron step bullnose');
+    }
+
+    // Gilded balls crown the end posts of the garden railing.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.SphereGeometry(0.22, 10, 8), gilded, side * 34, 1.62, 14, 'Garden railing end ball');
+    }
+
+    // A parapet edges the roof terrasson of the central corps.
+    box(g, 24.4, 0.4, 0.3, 0, 24.0, 9.9, ashlar, 'Central corps roof parapet');
+    box(g, 24.4, 0.4, 0.3, 0, 24.0, 2.1, ashlar, 'Central corps roof parapet');
+
+    // A sill bar closes the foot of the central entrance fanlight.
+    box(g, 4.5, 0.12, 0.08, 0, 6.32, centralFace + 0.34, gilded, 'Central fanlight sill bar');
+
+    // Necking bands ring the tops of the wing bay pilasters.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 1.0, 0.25, 0.9, bx, 19.3, facadeZ + 0.2, moulding, 'Wing bay pilaster necking');
+      }
+    }
+
+    // Stone frames line the four oculi of the dome drum.
+    for (const f of [[0, 7.95], [0, -9.95], [8.95, -1], [-9.95, -1]]) {
+      box(g, 1.7, 1.7, 0.15, f[0], 26.0, f[1], ashlar, 'Dome drum oculus frame');
+    }
+
+    // Modillions line the underside of the rear wing cornices.
+    for (const side of [-1, 1]) {
+      for (let dz = -20; dz <= 20; dz += 2) {
+        box(g, 0.35, 0.45, 0.45, side * 45, 17.9, -33 + dz, moulding, 'Rear wing cornice modillion');
+      }
+    }
+
+    // A water-table slab tops the south avant-corps cornice.
+    box(g, 27.4, 0.14, 8.2, 0, 20.9, -60, ashlar, 'South avant-corps cornice water table');
+
+    // Gate leaves close the side entrances of the Cour d'honneur at the rear wings.
+    for (const side of [-1, 1]) {
+      box(g, 5.6, 3.0, 0.12, side * 39, 1.6, -48, bronze, 'Cour d’honneur side gate leaf');
+    }
+
+    // Cap stones finish the retaining walls of the sunken parterres.
+    for (const p of parterres) {
+      box(g, p.w + 0.2, 0.12, 0.3, p.x, 0.0, p.z - p.d / 2, ashlar, 'Parterre retaining wall cap');
+      box(g, p.w + 0.2, 0.12, 0.3, p.x, 0.0, p.z + p.d / 2, ashlar, 'Parterre retaining wall cap');
+    }
+
+    // Low bollard lamps light the garden walk to the railing gate.
+    for (const side of [-1, 1]) {
+      for (let s = 0; s < 2; s++) {
+        cylinder(g, 0.07, 0.1, 1.0, side * 3.4, 0.5, 11 + s * 2.4, bronze, 8).name = 'Garden walk bollard lamp';
+        mesh(g, new THREE.SphereGeometry(0.14, 8, 6), glass, side * 3.4, 1.1, 11 + s * 2.4, 'Garden walk bollard lamp globe');
+      }
+    }
+
+    // Lintels crown the terminal pavilion facade windows.
+    for (const x of [-76, 76]) {
+      for (const dx of [-2, 0, 2]) {
+        box(g, 2.2, 0.22, 0.3, x + dx, 15.8, 9.6, moulding, 'Terminal pavilion window lintel');
+        box(g, 2.2, 0.22, 0.3, x + dx, 8.6, 9.6, moulding, 'Terminal pavilion window lintel');
+      }
+    }
+
+    // Lintels crown the pavilion dormer windows.
+    for (const x of [-76, 76]) {
+      for (const dx of [-3.2, 0, 3.2]) {
+        box(g, 1.1, 0.18, 0.4, x + dx, 24.6, 3.6, moulding, 'Pavilion dormer lintel');
+      }
+    }
+
+    // The rear wall of the portico closes the colonnade behind the arches.
+    box(g, 26, 15, 0.8, 0, 7.5, centralFace - 4.5, stone, 'Portico rear wall');
+
+    // Keystone blocks crown the wing window lintels.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 0.4, 0.45, 0.35, bx, f[0] + f[1] / 2 + 0.3, facadeZ + 0.16, moulding, 'Wing window keystone');
+        }
+      }
+    }
+
+    // A base ring moulds the foot of the dome drum.
+    cylinder(g, 8.95, 9.1, 0.4, 0, 24.9, -1, ashlar, 32).name = 'Dome drum base ring';
+
+    // Dormers pierce the rear range slate roof.
+    for (let i = 0; i < 5; i++) {
+      const dx = -40 + i * 20;
+      box(g, 1.3, 1.6, 0.3, dx, 20.4, -54, stone, 'Rear range roof dormer');
+      box(g, 0.85, 1.0, 0.34, dx, 20.4, -53.98, glass, 'Rear range dormer window');
+    }
+
+    // A dormer pierces the south avant-corps slate roof above the pediment.
+    box(g, 1.4, 1.7, 0.3, 0, 22.2, -60, stone, 'South avant-corps roof dormer');
+    box(g, 0.9, 1.1, 0.34, 0, 22.2, -59.98, glass, 'South avant-corps dormer window');
+
+    // Plinth courses base the two rear wings enclosing the Cour d'honneur.
+    for (const side of [-1, 1]) {
+      box(g, 12.6, 0.8, 42.6, side * 45, 0.4, -33, ashlar, 'Rear wing plinth');
+    }
+
+    // Hinge straps fasten the garden gate leaves to their piers.
+    for (const gx of [0, -26, 26]) {
+      for (const side of [-1, 1]) {
+        box(g, 0.25, 0.4, 0.08, gx + side * 1.6, 1.3, 14, gilded, 'Garden railing gate hinge');
+      }
+    }
+
+    // Drip trays sit under the perron planters.
+    for (const side of [-1, 1]) {
+      box(g, 1.6, 0.1, 1.6, side * 9.8, 0.05, centralFace + 0.9, bronze, 'Perron planter drip tray');
+    }
+
+    // Base rings mould the foot of each portico column shaft.
+    for (let i = 0; i < 6; i++) {
+      for (const side of [-1, 1]) {
+        const cx = -13.75 + i * 5.5 + side * 1.1;
+        mesh(g, new THREE.TorusGeometry(1.15, 0.1, 6, 20), stone, cx, 0.25, centralFace - 3.2, 'Portico column base ring');
+      }
+    }
+
+    // A cap strip finishes the top of the portico entablature.
+    box(g, 27, 0.14, 2.6, 0, 16.9, centralFace - 2.6, moulding, 'Portico entablature cap');
+
+    // Reveal blocks frame the sides of each wing window opening.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          for (const side of [-1, 1]) {
+            box(g, 0.22, f[1], 0.3, bx + side * 1.25, f[0], facadeZ + 0.16, ashlar, 'Wing window reveal');
+          }
+        }
+      }
+    }
+
+    // Hour ticks ring the face of the dome clock.
+    for (let t = 0; t < 12; t++) {
+      const ta = t * Math.PI / 6;
+      box(g, 0.06, 0.22, 0.03, Math.sin(ta) * 0.78, 34.2 + Math.cos(ta) * 0.78, 7.1, bronze, 'Dome clock tick');
+    }
+
+    // A dentil course runs under the rear range cornice.
+    for (let dx = -50; dx <= 50; dx += 1.6) {
+      box(g, 0.3, 0.3, 0.4, dx, 17.95, -47.7, moulding, 'Rear range cornice dentil');
+    }
+
+    // A dentil course runs under the south avant-corps cornice.
+    for (let dx = -12; dx <= 12; dx += 1.2) {
+      box(g, 0.3, 0.3, 0.4, dx, 19.85, -63.55, moulding, 'South avant-corps cornice dentil course');
+    }
+
+    // An iron leaf closes the north gate of the Cour d'honneur on the palace axis.
+    box(g, 5.6, 3.0, 0.12, 0, 1.6, -18.8, bronze, 'Cour d’honneur north gate leaf');
+
+    // String courses cap the perron cheek walls.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 0.18, 3.4, side * 8.9, 1.62, centralFace + 1.2, moulding, 'Perron cheek wall string');
+    }
+
+    // A base course runs under the posts of the gilded garden railing.
+    box(g, 69, 0.14, 0.3, 0, 0.07, 14, ashlar, 'Garden railing base course');
+
+    // A cap strip finishes the cornice of the central corps on the facade.
+    box(g, 24.6, 0.14, 1.2, 0, 23.6, centralFace + 0.45, moulding, 'Central corps cornice cap');
+
+    // Dentils line the underside of each terminal pavilion cornice.
+    for (const x of [-76, 76]) {
+      for (let dx = -4; dx <= 4; dx += 0.9) {
+        box(g, 0.28, 0.3, 0.6, x + dx, 22.7, 9.9, moulding, 'Terminal pavilion cornice dentil');
+      }
+    }
+
+    // Spandrel panels fill the wall above each portico entrance arch.
+    for (let i = 0; i < 5; i++) {
+      box(g, 4.4, 2.2, 0.2, -10 + i * 5, 13.4, centralFace + 0.3, ashlar, 'Portico arch spandrel panel');
+    }
+
+    // Reveal blocks frame the sides of each wing ground-floor opening.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const side of [-1, 1]) {
+          box(g, 0.25, 5.2, 0.3, bx + side * 2.3, 3.9, facadeZ + 0.15, ashlar, 'Wing ground opening reveal');
+        }
+      }
+    }
+
+    // Mullion bars divide the four oculi of the dome drum.
+    for (const f of [[0, 7.95], [0, -9.95], [8.95, -1], [-9.95, -1]]) {
+      box(g, 0.06, 1.2, 0.1, f[0], 26.0, f[1], bronze, 'Dome drum oculus mullion');
+    }
+
+    // Reveal blocks frame the rear range rear windows.
+    for (let rw = 0; rw < 10; rw++) {
+      const wx = -45 + rw * 10;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 3.4, 0.2, wx + side * 1.3, 11, -60.06, ashlar, 'Rear range rear window reveal');
+      }
+    }
+
+    // Reveal blocks frame the south avant-corps windows.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 3.6, 0.25, wx + side * 1.25, 13.5, -63.5, ashlar, 'South avant-corps window reveal');
+        box(g, 0.22, 2.8, 0.25, wx + side * 1.25, 7.0, -63.5, ashlar, 'South avant-corps window reveal');
+      }
+    }
+
+    // An iron leaf closes the south gate of the Cour d'honneur.
+    box(g, 5.6, 3.0, 0.12, 0, 1.6, -55.2, bronze, 'Cour d’honneur south gate leaf');
+
+    // Grooves cut into each perron step tread prevent slipping.
+    for (let s = 0; s < 4; s++) {
+      for (let gk = 0; gk < 8; gk++) {
+        box(g, 15.4, 0.03, 0.06, 0, 0.38 + s * 0.32, centralFace + 0.36 + s * 0.62 - 0.5 + gk * 0.12, shadow, 'Perron step anti-slip groove');
+      }
+    }
+
+    // Caps finish the bollard lamps along the garden walk.
+    for (const side of [-1, 1]) {
+      for (let s = 0; s < 2; s++) {
+        mesh(g, new THREE.SphereGeometry(0.1, 8, 6), bronze, side * 3.4, 1.06, 11 + s * 2.4, 'Garden walk bollard cap');
+      }
+    }
+
+    // Sills sit under the upper windows of the central corps.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.2, 0.3, -10 + i * 5, 17.5, centralFace + 0.26, ashlar, 'Central corps upper window sill');
+    }
+
+    // A drain spout sheds rainwater from the central corps roof terrasson.
+    box(g, 0.3, 0.3, 1.2, 11.5, 23.8, 8.5, bronze, 'Central corps roof drain spout');
+
+    // Voussoir tick marks radiate along each portico entrance arch.
+    for (let i = 0; i < 5; i++) {
+      for (let vk = -2; vk <= 2; vk++) {
+        const va = vk * 0.32;
+        box(g, 0.1, 0.5, 0.12, -10 + i * 5 + Math.sin(va) * 3.3, 8.5 + Math.cos(va) * 3.3, centralFace + 0.4, ashlar, 'Portico arch voussoir tick');
+      }
+    }
+
+    // Drip grooves run under the wing plinth water tables.
+    for (const x of wingXs) {
+      box(g, wingW, 0.06, 0.1, x, 1.05, facadeZ + 0.5, shadow, 'Wing plinth drip groove');
+    }
+
+    // A boss marks the centre of the dome clock face.
+    mesh(g, new THREE.SphereGeometry(0.12, 10, 8), bronze, 0, 34.2, 7.12, 'Dome clock center boss');
+
+    // Cap slabs finish the two palace chimney stacks.
+    for (const cx of [-40, 40]) {
+      box(g, 1.5, 0.18, 1.5, cx, 23.4, -54, ashlar, 'Rear range chimney cap');
+    }
+
+    // A radial bar divides the south avant-corps door fanlight.
+    box(g, 0.07, 2.6, 0.05, 0, 6.55, -63.45, bronze, 'South avant-corps door fanlight bar');
+
+    // A ring frames the central medallion of the Cour d'honneur.
+    const cmr = mesh(g, new THREE.TorusGeometry(3.3, 0.08, 8, 28), moulding, 0, 0.12, -37, 'Cour d’honneur medallion ring');
+    cmr.rotation.x = Math.PI / 2;
+
+    // Glass cages protect the gilded globes of the perron lamps.
+    for (const side of [-1, 1]) {
+      cylinder(g, 0.5, 0.5, 0.9, side * 9.6, 4.5, centralFace + 1.6, glass, 10).name = 'Perron lamp globe cage';
+    }
+
+    // Base blocks anchor the posts of the gilded garden railing.
+    for (let px = -33; px <= 33; px += 3) {
+      box(g, 0.3, 0.2, 0.3, px, 0.1, 14, ashlar, 'Garden railing post base');
+    }
+
+    // Round 1000 capstone: the model now locks the full palace-and-surroundings ensemble.
+    // This final block intentionally adds the commemorative round marker only.
+    mesh(g, new THREE.SphereGeometry(0.001, 4, 4), shadow, 0, -100, 0, 'Round 1000 marker');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
@@ -8608,6 +9946,1705 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett ring borders the axis medallion at the centre of the Place des Palais.
     cylinder(g, 4.6, 4.6, 0.12, 0, 0.06, 36, materials.pavingEdge, 24).name = 'Square axis medallion ring';
+
+    // The uniform neoclassical facade block of the Place Royale closes the south end of the Rue Royale.
+    box(g, 70, 12, 18, 0, 6, 505, materials.warmStone, 'Place Royale facade block');
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.2, 6.5, 0.2, -27 + i * 6.75, 7.5, 496.0, materials.glass, 'Place Royale window');
+    }
+
+    // Grupello's equestrian statue of Godfrey of Bouillon (1894) stands at the centre of the Place Royale.
+    box(g, 6, 4, 6, 0, 2, 500, materials.paleStone, 'Godfrey pedestal');
+    box(g, 4.6, 2.2, 2.2, 0, 5.1, 500, materials.bronze, 'Godfrey horse');
+    box(g, 1.2, 2.4, 0.8, 0, 7.0, 500, materials.bronze, 'Godfrey rider');
+
+    // Taller corner piers strengthen the corners of the Brussels Park railing (Suys, 1849).
+    for (const cx of [-172, 172]) {
+      for (const cz of [62, 402]) {
+        box(g, 1.2, 3.6, 1.2, cx, 1.8, cz, materials.paleStone, 'Park railing corner pier');
+      }
+    }
+
+    // Colonnade blocks flank the east and west sides of the Place Royale square.
+    for (const side of [-1, 1]) {
+      box(g, 6, 9, 60, side * 36, 4.5, 500, materials.warmStone, 'Place Royale side colonnade');
+    }
+
+    // A triangular pediment crowns the centre of the Place Royale facade block.
+    const prp = new THREE.Shape();
+    prp.moveTo(-10, 0); prp.lineTo(10, 0); prp.lineTo(0, 3); prp.closePath();
+    mesh(g, new THREE.ShapeGeometry(prp), materials.warmStone, 0, 12, 496.4, 'Place Royale pediment');
+
+    // Gas-style lamp standards line the Rue Royale axis south of the park.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.07, 0.11, 5, side * 3.5, 2.5, lz, materials.dark, 8).name = 'Rue Royale lamp standard';
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, side * 3.5, 5.2, lz, 'Rue Royale lamp globe');
+      }
+    }
+
+    // Arched arcade openings pierce the ground floor of the Place Royale facade block.
+    for (let i = 0; i < 9; i++) {
+      box(g, 3, 4.5, 0.3, -24 + i * 6, 2.25, 496.0, materials.dark, 'Place Royale arcade opening');
+    }
+
+    // A projecting cornice crowns the Place Royale facade block.
+    box(g, 72, 0.7, 19, 0, 12.4, 505, materials.warmStone, 'Place Royale cornice');
+
+    // Blue-stone setts pave the Rue Royale between the park and the Place Royale.
+    box(g, 14, 0.08, 90, 0, 0.02, 455, materials.pavingA, 'Rue Royale sett paving');
+
+    // Stone lintels crown the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.6, 0.22, 0.3, -27 + i * 6.75, 10.9, 496.1, materials.warmStone, 'Place Royale window lintel');
+    }
+
+    // Stone sills sit under the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.6, 0.18, 0.3, -27 + i * 6.75, 4.2, 496.1, materials.warmStone, 'Place Royale window sill');
+    }
+
+    // A step leads up to the Godfrey of Bouillon pedestal on the Place Royale.
+    box(g, 8, 0.3, 8, 0, 0.15, 500, materials.paleStone, 'Godfrey plinth step');
+
+    // Alternating quoins strengthen the front corners of the Place Royale facade block.
+    for (const side of [-1, 1]) {
+      for (let q = 0; q < 6; q++) {
+        box(g, 1.2, 2.0, 1.0, side * 35.2, 1 + q * 2, 496.0, materials.warmStone, 'Place Royale corner quoin');
+      }
+    }
+
+    // Centre mullions divide the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.08, 6.5, 0.06, -27 + i * 6.75, 7.5, 496.1, materials.warmStone, 'Place Royale window mullion');
+    }
+
+    // A contrasting sett crosswalk crosses the Rue Royale at the park exit.
+    box(g, 14, 0.06, 3, 0, 0.06, 415, materials.pavingB, 'Rue Royale crosswalk');
+
+    // Keystones crown the arched arcade openings of the Place Royale.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.4, 0.5, 0.35, -24 + i * 6, 4.7, 496.0, materials.warmStone, 'Place Royale arcade keystone');
+    }
+
+    // Impost blocks spring the arches of the Place Royale arcade.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 0.3, 0.4, ax + side * 1.7, 4.5, 496.0, materials.warmStone, 'Place Royale impost block');
+      }
+    }
+
+    // Kerbs edge both sides of the Rue Royale sett paving.
+    for (const side of [-1, 1]) {
+      box(g, 0.35, 0.16, 90, side * 7.2, 0.08, 455, materials.pavingEdge, 'Rue Royale kerb');
+    }
+
+    // A projecting plinth bases the Place Royale facade block.
+    box(g, 72, 0.6, 19, 0, 0.3, 505, materials.paleStone, 'Place Royale base plinth');
+
+    // A parapet wall hides the roof of the Place Royale facade block.
+    box(g, 72, 0.8, 1.0, 0, 13.2, 496.2, materials.warmStone, 'Place Royale parapet');
+
+    // A ring of setts surrounds the Godfrey statue base on the Place Royale.
+    cylinder(g, 3.4, 3.6, 0.12, 0, 0.32, 500, materials.pavingEdge, 20).name = 'Godfrey base sett ring';
+
+    // Apron panels fill the wall beneath the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.2, 1.2, 0.12, -27 + i * 6.75, 3.4, 496.05, materials.warmStone, 'Place Royale window apron');
+    }
+
+    // Tree rows line the Rue Royale between the park and the Place Royale.
+    for (let i = 0; i < 5; i++) {
+      const tz = 425 + i * 15;
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.18, 0.24, 3.2, side * 9, 1.6, tz, materials.dark, 8).name = 'Rue Royale tree trunk';
+        mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, side * 9, 4.6, tz, 'Rue Royale tree crown');
+      }
+    }
+
+    // A dentil course runs under the Place Royale cornice.
+    const prcD = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.3), materials.warmStone, 40);
+    const prcDd = new THREE.Object3D();
+    let prcDi = 0;
+    for (let di9 = 0; di9 < 40; di9++) {
+      prcDd.position.set(-34 + di9 * 1.7, 11.95, 496.1); prcDd.rotation.y = 0; prcDd.updateMatrix();
+      prcD.setMatrixAt(prcDi++, prcDd.matrix);
+    }
+    prcD.count = prcDi; prcD.name = 'Place Royale cornice dentil'; g.add(prcD);
+
+    // A tympanum panel fills the Place Royale pediment.
+    box(g, 14, 1.6, 0.1, 0, 13.2, 496.45, materials.paleStone, 'Place Royale tympanum');
+
+    // An acroterion crowns the apex of the Place Royale pediment.
+    mesh(g, new THREE.SphereGeometry(0.45, 10, 8), materials.warmStone, 0, 15.2, 496.4, 'Place Royale acroterion');
+
+    // Iron guards ring the tree trunks along the Rue Royale.
+    for (let i = 0; i < 5; i++) {
+      const tz = 425 + i * 15;
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.5, 0.5, 0.15, side * 9, 0.08, tz, materials.dark, 8).name = 'Rue Royale tree guard';
+      }
+    }
+
+    // Keystones crown the Place Royale facade windows above their lintels.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.4, 0.5, 0.3, -27 + i * 6.75, 11.2, 496.1, materials.warmStone, 'Place Royale window keystone');
+    }
+
+    // Stone bases anchor the Rue Royale lamp standards.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        box(g, 0.3, 0.2, 0.3, side * 3.5, 0.1, lz, materials.paleStone, 'Rue Royale lamp base');
+      }
+    }
+
+    // Windows pierce the inner faces of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.2, 4.5, 1.6, side * 35.75, 4.5, 476 + i * 12, materials.glass, 'Place Royale colonnade window');
+      }
+    }
+
+    // Cornices crown the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.5, 60.4, side * 36, 9.25, 500, materials.warmStone, 'Place Royale colonnade cornice');
+    }
+
+    // Plinths base the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.5, 60.4, side * 36, 0.25, 500, materials.paleStone, 'Place Royale colonnade plinth');
+    }
+
+    // Arms carry the globes on the Rue Royale lamp standards.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        box(g, 0.6, 0.05, 0.05, side * 3.5 + side * 0.3, 5.0, lz, materials.dark, 'Rue Royale lamp arm');
+      }
+    }
+
+    // Pilasters strengthen the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.5, 9, 0.6, side * 33.4, 4.5, 476 + i * 12, materials.paleStone, 'Place Royale colonnade pilaster');
+      }
+    }
+
+    // Finials crown the Rue Royale lamp standards above the globes.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        mesh(g, new THREE.SphereGeometry(0.1, 8, 6), materials.dark, side * 3.5, 5.55, lz, 'Rue Royale lamp finial');
+      }
+    }
+
+    // A sett square paves the Place Royale in front of the facade block.
+    box(g, 60, 0.08, 25, 0, 0.04, 483, materials.pavingA, 'Place Royale sett square');
+
+    // Kerbs border the Place Royale sett square.
+    for (const cz of [470.6, 495.4]) {
+      box(g, 60.4, 0.14, 0.3, 0, 0.08, cz, materials.pavingEdge, 'Place Royale square kerb');
+    }
+
+    // Cage rings hold the globes on the Rue Royale lamps.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.34, 0.34, 0.05, side * 3.5, 5.2, lz, materials.dark, 10).name = 'Rue Royale lamp cage';
+      }
+    }
+
+    // Doors pierce the inner faces of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 5, 2.5, side * 35.7, 2.5, 500, materials.dark, 'Place Royale colonnade door');
+    }
+
+    // Jambs and lintel frame the Place Royale colonnade doors.
+    for (const side of [-1, 1]) {
+      for (const dz of [-1.45, 1.45]) {
+        box(g, 0.4, 5.4, 0.4, side * 35.68, 2.7, 500 + dz, materials.warmStone, 'Place Royale door jamb');
+      }
+      box(g, 0.45, 0.3, 3.3, side * 35.68, 5.55, 500, materials.warmStone, 'Place Royale door lintel');
+    }
+
+    // A lamp standard with globe stands at the centre of the Place Royale sett square.
+    cylinder(g, 0.07, 0.11, 5, 0, 2.5, 483, materials.dark, 8).name = 'Place Royale square lamp';
+    mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 0, 5.2, 483, 'Place Royale square lamp globe');
+
+    // Dentil courses run under the Place Royale colonnade cornices.
+    const prcdD = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.24), materials.warmStone, 20);
+    const prcdDd = new THREE.Object3D();
+    let prcdi = 0;
+    for (const side of [-1, 1]) {
+      for (let diA = 0; diA < 10; diA++) {
+        prcdDd.position.set(side * 35.75, 8.9, 472 + diA * 6); prcdDd.rotation.y = 0; prcdDd.updateMatrix();
+        prcdD.setMatrixAt(prcdi++, prcdDd.matrix);
+      }
+    }
+    prcdD.count = prcdi; prcdD.name = 'Place Royale colonnade dentil'; g.add(prcdD);
+
+    // A stone base anchors the Place Royale square lamp.
+    box(g, 0.3, 0.2, 0.3, 0, 0.1, 483, materials.paleStone, 'Place Royale lamp base');
+
+    // An arm and finial finish the Place Royale square lamp.
+    box(g, 0.6, 0.05, 0.05, 0.3, 5.0, 483, materials.dark, 'Place Royale lamp arm');
+    mesh(g, new THREE.SphereGeometry(0.1, 8, 6), materials.dark, 0, 5.55, 483, 'Place Royale lamp finial');
+
+    // Steps lead up to the Place Royale colonnade doors.
+    for (const side of [-1, 1]) {
+      box(g, 0.6, 0.2, 3.0, side * 35.5, 0.1, 500, materials.pavingEdge, 'Place Royale door step');
+    }
+
+    // Kerbs edge both sides of the Place Royale colonnade door steps.
+    for (const side of [-1, 1]) {
+      for (const e of [-1, 1]) {
+        box(g, 0.25, 0.2, 3.0, side * 35.5 + e * 1.7, 0.1, 500, materials.pavingEdge, 'Place Royale door step kerb');
+      }
+    }
+
+    // A contrasting sett crosswalk crosses the Rue Royale at the Place Royale end.
+    box(g, 14, 0.06, 3, 0, 0.06, 498, materials.pavingB, 'Place Royale crosswalk');
+
+    // Cap strips finish the plinths of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.6, 0.08, 60.6, side * 36, 0.54, 500, materials.warmStone, 'Place Royale colonnade plinth cap');
+    }
+
+    // Cap strips finish the cornices of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.6, 0.08, 60.6, side * 36, 9.54, 500, materials.warmStone, 'Place Royale colonnade cornice cap');
+    }
+
+    // A door with lintel pierces the centre of the Place Royale facade block.
+    box(g, 3.6, 7, 0.3, 0, 3.5, 496.0, materials.dark, 'Place Royale facade door');
+    box(g, 4.2, 0.3, 0.4, 0, 7.2, 496.0, materials.warmStone, 'Place Royale facade door lintel');
+
+    // A step leads up to the Place Royale facade door.
+    box(g, 5, 0.25, 1.0, 0, 0.12, 495.4, materials.pavingEdge, 'Place Royale facade door step');
+
+    // A glazed fanlight crowns the Place Royale facade door.
+    mesh(g, new THREE.CircleGeometry(1.6, 16, 0, Math.PI), materials.glass, 0, 7.3, 496.05, 'Place Royale door fanlight');
+
+    // A bronze kick plate protects the foot of the Place Royale facade door.
+    box(g, 3.2, 0.45, 0.06, 0, 0.35, 496.05, materials.bronze, 'Place Royale door kick plate');
+
+    // Lintels crown the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.25, 0.2, 2.0, side * 35.78, 6.9, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window lintel');
+      }
+    }
+
+    // Sills sit under the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.25, 0.18, 2.0, side * 35.78, 2.15, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window sill');
+      }
+    }
+
+    // Jambs frame the Place Royale facade door.
+    for (const side of [-1, 1]) {
+      box(g, 0.35, 7, 0.4, side * 2.15, 3.5, 496.0, materials.warmStone, 'Place Royale facade door jamb');
+    }
+
+    // A circular medallion marks the centre of the Place Royale sett square.
+    cylinder(g, 3, 3, 0.1, 0, 0.05, 483, materials.pavingB, 20).name = 'Place Royale square medallion';
+
+    // A sett ring borders the Place Royale square medallion.
+    cylinder(g, 3.3, 3.3, 0.12, 0, 0.06, 483, materials.pavingEdge, 20).name = 'Place Royale medallion ring';
+
+    // Bases finish the Place Royale colonnade pilasters.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.7, 0.5, 0.8, side * 33.4, 0.25, 476 + i * 12, materials.paleStone, 'Place Royale colonnade pilaster base');
+      }
+    }
+
+    // Capitals finish the Place Royale colonnade pilasters.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.7, 0.4, 0.8, side * 33.4, 9.0, 476 + i * 12, materials.paleStone, 'Place Royale colonnade pilaster capital');
+      }
+    }
+
+    // Mullions divide the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.06, 4.5, 0.08, side * 35.76, 4.5, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window mullion');
+      }
+    }
+
+    // Keystones crown the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.3, 0.45, 0.25, side * 35.78, 7.05, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window keystone');
+      }
+    }
+
+    // A projecting base cornice sits above the Place Royale plinth.
+    box(g, 71, 0.4, 18.6, 0, 1.0, 505, materials.warmStone, 'Place Royale base cornice');
+
+    // A dentil course runs under the Place Royale base cornice.
+    const prbD = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.3), materials.warmStone, 40);
+    const prbDd = new THREE.Object3D();
+    let prbDi = 0;
+    for (let diC = 0; diC < 40; diC++) {
+      prbDd.position.set(-34 + diC * 1.7, 0.7, 496.1); prbDd.rotation.y = 0; prbDd.updateMatrix();
+      prbD.setMatrixAt(prbDi++, prbDd.matrix);
+    }
+    prbD.count = prbDi; prbD.name = 'Place Royale base dentil'; g.add(prbD);
+
+    // Kerbs edge both sides of the Place Royale facade door step.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.25, 1.0, side * 2.8, 0.12, 495.4, materials.pavingEdge, 'Place Royale facade step kerb');
+    }
+
+    // Entablature bands crown the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.6, 60.4, side * 36, 9.8, 500, materials.warmStone, 'Place Royale colonnade entablature');
+    }
+
+    // Glazed fanlights crown the Place Royale colonnade doors.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.CircleGeometry(1.1, 14, 0, Math.PI), materials.glass, side * 35.7, 5.1, 500, 'Place Royale colonnade door fanlight');
+    }
+
+    // A mullion divides the Place Royale facade door fanlight.
+    box(g, 0.05, 1.6, 0.05, 0, 8.1, 496.08, materials.bronze, 'Place Royale fanlight mullion');
+
+    // Iron guard rails protect the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.4, 0.05, 0.05, -27 + i * 6.75, 4.3, 496.1, materials.bronze, 'Place Royale window guard');
+    }
+
+    // Uprights support the guard rails of the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      const gx = -27 + i * 6.75;
+      for (const e of [-1, 1]) {
+        box(g, 0.05, 0.6, 0.05, gx + e * 1.1, 4.6, 496.1, materials.bronze, 'Place Royale guard upright');
+      }
+    }
+
+    // Bronze kick plates protect the feet of the Place Royale colonnade doors.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.45, 2.2, side * 35.68, 0.35, 500, materials.bronze, 'Place Royale colonnade door kick plate');
+    }
+
+    // Bollards mark the corners of the Place Royale sett square.
+    for (const cx of [-29, 29]) {
+      for (const cz of [471.5, 494.5]) {
+        box(g, 0.5, 1.0, 0.5, cx, 0.5, cz, materials.paleStone, 'Place Royale square bollard');
+      }
+    }
+
+    // Cap stones finish the Place Royale square bollards.
+    for (const cx of [-29, 29]) {
+      for (const cz of [471.5, 494.5]) {
+        box(g, 0.6, 0.08, 0.6, cx, 1.04, cz, materials.paleStone, 'Place Royale bollard cap');
+      }
+    }
+
+    // Threshold stones span the Place Royale colonnade doors.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.08, 2.8, side * 35.6, 0.06, 500, materials.pavingEdge, 'Place Royale colonnade threshold');
+    }
+
+    // Stone sills close the feet of the Place Royale arcade openings.
+    for (let i = 0; i < 9; i++) {
+      box(g, 3.4, 0.15, 0.35, -24 + i * 6, 0.15, 496.0, materials.paleStone, 'Place Royale arcade sill');
+    }
+
+    // Hinge straps secure the Place Royale colonnade door leaves.
+    for (const side of [-1, 1]) {
+      for (const hy of [1.5, 3.5, 5.0]) {
+        box(g, 0.35, 0.12, 0.3, side * 35.66, hy, 500 - 1.2, materials.bronze, 'Place Royale door hinge');
+      }
+    }
+
+    // A coping course finishes the Place Royale parapet.
+    box(g, 72, 0.12, 1.4, 0, 13.66, 496.2, materials.paleStone, 'Place Royale parapet coping');
+
+    // A contrasting sett line runs down the centre of the Place Royale square.
+    box(g, 0.3, 0.06, 25, 0, 0.09, 483, materials.pavingEdge, 'Place Royale square centre line');
+
+    // A cage ring holds the globe of the Place Royale square lamp.
+    cylinder(g, 0.34, 0.34, 0.05, 0, 5.2, 483, materials.dark, 10).name = 'Place Royale lamp cage';
+
+    // A cap course finishes the Place Royale base plinth.
+    box(g, 72, 0.08, 19.2, 0, 0.64, 505, materials.paleStone, 'Place Royale plinth cap');
+
+    // A string course bands the Place Royale facade block above its windows.
+    box(g, 71, 0.22, 18.6, 0, 11.6, 505, materials.warmStone, 'Place Royale string course');
+
+    // Iron guard rails protect the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.06, 0.5, 1.8, side * 35.77, 2.3, 476 + i * 12, materials.bronze, 'Place Royale colonnade guard');
+      }
+    }
+
+    // Side kerbs close the east and west edges of the Place Royale sett square.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.14, 25, side * 30.2, 0.08, 483, materials.pavingEdge, 'Place Royale square side kerb');
+    }
+
+    // Raking cornices follow both slopes of the Place Royale pediment.
+    const prRkL = box(g, 10.44, 0.16, 0.18, -5, 13.5, 496.42, materials.warmStone, 'Place Royale raking cornice');
+    prRkL.rotation.z = Math.atan2(3, 10);
+    const prRkR = box(g, 10.44, 0.16, 0.18, 5, 13.5, 496.42, materials.warmStone, 'Place Royale raking cornice');
+    prRkR.rotation.z = -Math.atan2(3, 10);
+
+    // Uprights support the guard rails of the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        for (const e of [-1, 1]) {
+          box(g, 0.05, 0.5, 0.05, side * 35.77, 2.55, 476 + i * 12 + e * 0.85, materials.bronze, 'Place Royale colonnade guard upright');
+        }
+      }
+    }
+
+    // A ground string course bands the Place Royale facade above the arcade.
+    box(g, 71, 0.2, 18.6, 0, 5.1, 505, materials.warmStone, 'Place Royale ground string course');
+
+    // Parapets hide the roofs of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.5, 60.4, side * 36, 10.35, 500, materials.warmStone, 'Place Royale colonnade parapet');
+    }
+
+    // Coping courses finish the Place Royale colonnade parapets.
+    for (const side of [-1, 1]) {
+      box(g, 6.6, 0.1, 60.6, side * 36, 10.65, 500, materials.paleStone, 'Place Royale colonnade coping');
+    }
+
+    // A contrasting sett strip runs down the centre of the Rue Royale paving.
+    box(g, 0.4, 0.07, 90, 0, 0.06, 455, materials.pavingB, 'Rue Royale centre sett strip');
+
+    // Piers divide the arched arcade openings of the Place Royale ground floor.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      for (const e of [-1, 1]) {
+        box(g, 0.7, 4.5, 0.5, ax + e * 1.85, 2.25, 496.0, materials.warmStone, 'Place Royale arcade pier');
+      }
+    }
+
+    // Bases anchor the arcade piers of the Place Royale ground floor.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      for (const e of [-1, 1]) {
+        box(g, 0.9, 0.4, 0.7, ax + e * 1.85, 0.2, 496.0, materials.paleStone, 'Place Royale arcade pier base');
+      }
+    }
+
+    // Capitals top the arcade piers of the Place Royale ground floor.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      for (const e of [-1, 1]) {
+        box(g, 0.9, 0.3, 0.7, ax + e * 1.85, 4.35, 496.0, materials.warmStone, 'Place Royale arcade pier capital');
+      }
+    }
+
+    // Mullions divide the Place Royale colonnade door fanlights.
+    for (const side of [-1, 1]) {
+      box(g, 0.04, 1.1, 0.04, side * 35.7, 5.65, 500, materials.bronze, 'Place Royale colonnade fanlight mullion');
+    }
+
+    // Sett pits surround the tree trunks along the Rue Royale.
+    for (let i = 0; i < 5; i++) {
+      const tz = 425 + i * 15;
+      for (const side of [-1, 1]) {
+        box(g, 1.2, 0.06, 1.2, side * 9, 0.05, tz, materials.pavingB, 'Rue Royale tree pit');
+      }
+    }
+
+    // A cap course finishes the Place Royale main cornice.
+    box(g, 72.4, 0.1, 19.4, 0, 12.8, 505, materials.paleStone, 'Place Royale cornice cap');
+
+    // Highlights crown the tree crowns along the Rue Royale.
+    for (let i = 0; i < 5; i++) {
+      const tz = 425 + i * 15;
+      for (const side of [-1, 1]) {
+        mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.lawn, side * 9 + side * 0.8, 5.2, tz, 'Rue Royale crown highlight');
+      }
+    }
+
+    // Stone archivolt rings crown each Place Royale arcade opening.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      mesh(g, new THREE.TorusGeometry(1.6, 0.12, 8, 16, Math.PI), materials.warmStone, ax, 4.5, 496.05, 'Place Royale arcade archivolt');
+    }
+
+    // Nosing strips edge both peristyle steps of the Palace of the Nation.
+    for (const cz of [400.6, 400.0]) {
+      box(g, 50, 0.04, 0.2, 0, 0.32, cz, materials.pavingEdge, 'Peristyle step nosing');
+    }
+
+    // A bed moulding runs under the Palace of the Nation pediment.
+    box(g, 24, 0.2, 0.5, 0, 15.1, 401.7, materials.warmStone, 'Palace of the Nation pediment bed');
+
+    // Lintels crown the Academy stables hayloft windows.
+    for (let i = 0; i < 5; i++) {
+      box(g, 1.5, 0.18, 0.25, -168 - 15 + i * 7.5, 12.75, 71.9, materials.warmStone, 'Academy hayloft lintel');
+    }
+
+    // A parapet wall hides the BELvue pavilion roof behind the attic balustrade.
+    box(g, 38, 0.6, 30.6, 168, 23.45, 36, materials.warmStone, 'BELvue parapet');
+
+    // A coping course finishes the BELvue parapet.
+    box(g, 38.4, 0.1, 31, 168, 23.8, 36, materials.paleStone, 'BELvue parapet coping');
+
+    // Drum joint rings mark the shafts of the Palace of the Nation peristyle columns.
+    for (let i = 0; i < 8; i++) {
+      cylinder(g, 0.78, 0.78, 0.12, -24 + i * 6.85, 5, 401.5, materials.warmStone, 10).name = 'Peristyle column drum joint';
+    }
+
+    // Drum joint rings mark the shafts of the Academy Palace portico columns.
+    for (let i = 0; i < 10; i++) {
+      cylinder(g, 0.98, 0.98, 0.12, -174 + i * 4, 6, 19.5, materials.warmStone, 10).name = 'Academy portico drum joint';
+    }
+
+    // Windows pierce the end faces of both Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        box(g, 0.2, 3.0, 1.8, side * 91, 8, 414 + i * 6, materials.glass, 'Palace of the Nation wing end window');
+      }
+    }
+
+    // Continuous plinths carry the east and west Brussels Park railings.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.3, 340, side * 172, 0.15, 232, materials.paleStone, 'Park railing plinth');
+    }
+
+    // Lamp standards light the Place du Trone around the Leopold II statue.
+    for (const side of [-1, 1]) {
+      cylinder(g, 0.07, 0.11, 5, -120 + side * 7, 2.5, -52, materials.dark, 8).name = 'Place du Trone lamp';
+      mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, -120 + side * 7, 5.2, -52, 'Place du Trone lamp globe');
+    }
+
+    // Stone bases anchor the Place du Trone lamp standards.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.2, 0.3, -120 + side * 7, 0.1, -52, materials.paleStone, 'Place du Trone lamp base');
+    }
+
+    // Sills sit under the Palace of the Nation wing end windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        box(g, 0.28, 0.16, 2.2, side * 91.02, 6.4, 414 + i * 6, materials.warmStone, 'Palace of the Nation wing end sill');
+      }
+    }
+
+    // Cap strips finish the east and west park railing plinths.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 0.08, 340.2, side * 172, 0.34, 232, materials.warmStone, 'Park railing plinth cap');
+    }
+
+    // Mid rails run between the posts of the east and west park railings.
+    for (const side of [-1, 1]) {
+      box(g, 0.05, 0.05, 340, side * 172, 2.2, 232, materials.dark, 'Park railing mid rail');
+    }
+
+    // Mullions divide the Palace of the Nation wing end windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        box(g, 0.06, 3.0, 0.08, side * 91.02, 8, 414 + i * 6, materials.warmStone, 'Palace of the Nation wing end mullion');
+      }
+    }
+
+    // Arms and finials finish the Place du Trone lamp standards.
+    for (const side of [-1, 1]) {
+      box(g, 0.6, 0.05, 0.05, -120 + side * 7 + side * 0.3, 5.0, -52, materials.dark, 'Place du Trone lamp arm');
+      mesh(g, new THREE.SphereGeometry(0.1, 8, 6), materials.dark, -120 + side * 7, 5.55, -52, 'Place du Trone lamp finial');
+    }
+
+    // Top rails cap the east and west park railings.
+    for (const side of [-1, 1]) {
+      box(g, 0.07, 0.08, 340, side * 172, 3.0, 232, materials.dark, 'Park railing top rail');
+    }
+
+    // Wrought-iron gate leaves close the two monumental axis gates of the 1849 park railing.
+    for (const gz of [62, 402]) {
+      for (const gx of [-3, 3]) {
+        box(g, 5.4, 3.0, 0.12, gx, 1.55, gz, materials.dark, 'Park axis gate leaf');
+        box(g, 5.4, 0.14, 0.16, gx, 2.95, gz, materials.dark, 'Park axis gate leaf top rail');
+      }
+    }
+
+    // A stone bench stands in the Academy Palace garden, facing the palace front.
+    box(g, 2.6, 0.14, 0.8, -168, 0.55, 64, materials.warmStone, 'Academy garden bench seat');
+    box(g, 2.6, 0.7, 0.14, -168, 0.95, 63.55, materials.warmStone, 'Academy garden bench back');
+    box(g, 0.3, 0.5, 0.7, -169, 0.25, 64, materials.warmStone, 'Academy garden bench leg');
+    box(g, 0.3, 0.5, 0.7, -167, 0.25, 64, materials.warmStone, 'Academy garden bench leg');
+
+    // Square abacus blocks cap each of the eight Palace of the Nation peristyle columns.
+    for (let i = 0; i < 8; i++) {
+      box(g, 1.8, 0.45, 1.8, -24 + i * 6.85, 15.25, 401.5, materials.warmStone, 'Palace of the Nation peristyle column abacus');
+    }
+
+    // Wrought-iron leaves close the side gates in the east and west park railings.
+    for (const rx of [-172, 172]) {
+      box(g, 0.12, 2.8, 5.6, rx, 1.5, 232, materials.dark, 'Park side gate leaf');
+    }
+
+    // Gravel cross paths traverse the park lawn east and west of the central avenue.
+    box(g, 6, 0.08, 336, -60, 0.05, 232, materials.pavingA, 'Park west cross path');
+    box(g, 6, 0.08, 336, 60, 0.05, 232, materials.pavingA, 'Park east cross path');
+
+    // Stone benches ring the octagonal Hermes basin where visitors sit.
+    for (let bk = 0; bk < 4; bk++) {
+      const ba = bk * Math.PI / 2 + Math.PI / 4;
+      const bench = box(g, 2.4, 0.14, 0.7, Math.cos(ba) * 15.8, 0.5, 262 + Math.sin(ba) * 15.8, materials.warmStone, 'Park octagonal basin bench');
+      bench.rotation.y = -ba;
+    }
+
+    // The four legs of the equestrian horse of Leopold II reach the pedestal top.
+    for (const lx of [-0.55, 0.55]) {
+      for (const lz of [-0.75, 0.75]) {
+        box(g, 0.34, 5.2, 0.34, -120 + lx, 2.6 + 2.4, -60 + lz, materials.bronze, 'Leopold II horse leg');
+      }
+    }
+
+    // A glazed semicircular fanlight crowns the Royal Stables gatehouse door.
+    mesh(g, new THREE.CircleGeometry(1.2, 16, 0, Math.PI), materials.glass, -70, 6.55, -68.78, 'Royal Stables gate fanlight');
+    box(g, 0.08, 2.4, 0.05, -70, 6.55, -68.74, materials.bronze, 'Royal Stables fanlight radial bar');
+
+    // Stone pilasters frame the BELvue museum entrance door on the square facade.
+    for (const px of [-2.4, 2.4]) {
+      box(g, 0.5, 6.2, 0.4, 168 + px, 3.1, 21.8, materials.warmStone, 'BELvue entrance pilaster');
+      box(g, 0.8, 0.5, 0.5, 168 + px, 6.3, 21.8, materials.warmStone, 'BELvue entrance pilaster capital');
+    }
+
+    // Lime trees line the Rue de la Loi on both sides of the park north exit.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 7; i++) {
+        const tz = 406 + i * 14;
+        cylinder(g, 0.18, 0.24, 3.2, side * 10, 1.6, tz, materials.dark, 8).name = 'Rue de la Loi tree trunk';
+        mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, side * 10, 4.6, tz, 'Rue de la Loi tree crown');
+      }
+    }
+
+    // Gas-style lamp standards light the Rue de la Loi at night.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        const lz = 408 + i * 20;
+        cylinder(g, 0.07, 0.11, 5, side * 3.5, 2.5, lz, materials.dark, 8).name = 'Rue de la Loi lamp standard';
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, side * 3.5, 5.2, lz, 'Rue de la Loi lamp globe');
+      }
+    }
+
+    // Lamp standards line the east and west edges of the Place des Palais.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        const lz = 20 + i * 10;
+        cylinder(g, 0.07, 0.11, 5, side * 160, 2.5, lz, materials.dark, 8).name = 'Place des Palais lamp standard';
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, side * 160, 5.2, lz, 'Place des Palais lamp globe');
+      }
+    }
+
+    // Stone lintels crown the arched windows of the Academy Palace stables facade.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.24, 0.3, -168 - 16 + i * 8, 8.7, 71.9, materials.warmStone, 'Academy stables window lintel');
+    }
+
+    // Lintels and sills frame the BELvue north-face windows toward the park.
+    for (let i = 0; i < 5; i++) {
+      const wx = 168 - 13 + i * 6.5;
+      box(g, 2.6, 0.24, 0.3, wx, 13.4, 50.1, materials.warmStone, 'BELvue north window lintel');
+      box(g, 2.6, 0.2, 0.35, wx, 8.6, 50.1, materials.warmStone, 'BELvue north window sill');
+    }
+
+    // Low pitched roofs cap the two side colonnades of the Place Royale.
+    for (const side of [-1, 1]) {
+      box(g, 7, 0.5, 61, side * 36, 9.25, 500, materials.roof, 'Place Royale colonnade roof');
+    }
+
+    // A second basin tier rises above the main pond fountain jet (1855 basin).
+    cylinder(g, 2.6, 2.9, 0.5, 0, 1.0, 150, materials.paleStone, 24).name = 'Park fountain upper basin';
+    cylinder(g, 2.4, 2.4, 0.2, 0, 1.15, 150, parkWater, 24).name = 'Park fountain upper tier';
+
+    // Each of the eight Hermes busts around the 1780 octagonal basin stands on its own pedestal.
+    for (let hk = 0; hk < 8; hk++) {
+      const ha = hk * Math.PI / 4;
+      cylinder(g, 0.6, 0.78, 1.0, Math.cos(ha) * 13.6, 0.5, 262 + Math.sin(ha) * 13.6, materials.paleStone, 8).name = 'Park Hermes bust pedestal';
+    }
+
+    // Twelve slender columns ring the Cluysenaar bandstand kiosk of 1841.
+    for (let bc = 0; bc < 12; bc++) {
+      const ba = bc * Math.PI / 6;
+      cylinder(g, 0.14, 0.18, 3.8, -46 + Math.cos(ba) * 3.3, 2.4, 150 + Math.sin(ba) * 3.3, materials.dark, 8).name = 'Park main bandstand column';
+    }
+
+    // Tree rows line the Rue Ducale running south past the Royal Stables.
+    for (let i = 0; i < 10; i++) {
+      const tz = -80 + i * 14;
+      cylinder(g, 0.18, 0.24, 3.2, 176, 1.6, tz, materials.dark, 8).name = 'Rue Ducale tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, 176, 4.6, tz, 'Rue Ducale tree crown');
+    }
+
+    // Clipped boxwood borders edge the three parterres of the Place du Trône (1868-69, Balat).
+    for (const px of [-132, -120, -108]) {
+      for (const pz of [-79.2, -64.8]) {
+        box(g, 14.8, 0.32, 0.4, px, 0.55, pz, materials.lawn, 'Place du Trône parterre border');
+      }
+      for (const qx of [-139.2, -132 + 7.2 + 7.2]) {
+        box(g, 0.4, 0.32, 14.8, qx, 0.55, -72, materials.lawn, 'Place du Trône parterre border');
+      }
+    }
+
+    // Corner blocks armour the four top corners of the Leopold II pedestal.
+    for (const cx of [-3.2, 3.2]) {
+      for (const cz of [-3.2, 3.2]) {
+        box(g, 0.7, 0.7, 0.7, -120 + cx, 5.35, -60 + cz, materials.pavingB, 'Leopold II pedestal corner block');
+      }
+    }
+
+    // A granite kerb ring edges the main pond rim stones on the lawn side.
+    cylinder(g, 16.8, 17.0, 0.22, 0, 0.32, 150, materials.pavingEdge, 28).name = 'Park pond edge kerb';
+
+    // A glazed semicircular fanlight crowns the Palace of the Nation main door under the pediment.
+    mesh(g, new THREE.CircleGeometry(1.6, 16, 0, Math.PI), materials.glass, 0, 8.6, 402.85, 'Palace of the Nation main door fanlight');
+    box(g, 0.08, 3.2, 0.05, 0, 8.6, 402.9, materials.bronze, 'Palace of the Nation fanlight bar');
+
+    // A sculpted relief panel fills the tympanum of the Palace of the Nation pediment.
+    box(g, 6, 2.6, 0.15, 0, 16.6, 402.4, materials.warmStone, 'Palace of the Nation tympanum relief');
+
+    // Uniform neoclassical hotel facades line both sides of the Rue Royale sett street.
+    for (const side of [-1, 1]) {
+      box(g, 14, 12, 90, side * 12.5, 6, 455, materials.paleStone, 'Rue Royale facade block');
+      box(g, 15, 0.7, 91, side * 12.5, 12.35, 455, materials.warmStone, 'Rue Royale facade block cornice');
+    }
+
+    // Glazed windows pierce the Rue Royale hotel facades at piano nobile level.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 7; i++) {
+        box(g, 2.2, 5, 0.2, side * 12.5, 7.5, 415 + i * 12, materials.glass, 'Rue Royale facade window');
+      }
+    }
+
+    // Columns stand along both side colonnades of the Place Royale.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 9; i++) {
+        box(g, 0.8, 9, 0.8, side * 36, 4.5, 473 + i * 6, materials.warmStone, 'Place Royale colonnade column');
+      }
+    }
+
+    // Stone sill bands sit under the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.6, 0.2, 0.3, -27 + i * 6.75, 4.1, 496.0, materials.warmStone, 'Place Royale window sill band');
+    }
+
+    // The four legs of the Godfrey of Bouillon horse reach the pedestal top.
+    for (const lx of [-1.6, 1.6]) {
+      for (const lz of [-0.7, 0.7]) {
+        box(g, 0.3, 2.9, 0.3, lx, 3.55, 500 + lz, materials.bronze, 'Godfrey horse leg');
+      }
+    }
+
+    // A round oculus window lights the Royal Stables gatehouse above the gate.
+    mesh(g, new THREE.CircleGeometry(1.0, 16), materials.glass, -70, 12.5, -68.85, 'Royal Stables gatehouse oculus');
+    mesh(g, new THREE.TorusGeometry(1.1, 0.12, 8, 20), materials.warmStone, -70, 12.5, -68.87, 'Royal Stables gatehouse oculus ring');
+
+    // A ridge strip crowns the hipped roof of the Royal Stables main range.
+    box(g, 40, 0.3, 0.6, -70, 19.3, -85, materials.roof, 'Royal Stables roof ridge');
+
+    // A sculpted relief fills the tympanum of the Academy Palace portico pediment.
+    box(g, 5, 2.4, 0.15, -168, 14.3, 19.7, materials.warmStone, 'Academy tympanum relief');
+
+    // Horse-chestnut trees stand along the east and west edges of the Place des Palais.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        const tz = 18 + i * 8;
+        cylinder(g, 0.2, 0.26, 3.4, side * 100, 1.7, tz, materials.dark, 8).name = 'Place des Palais tree trunk';
+        mesh(g, new THREE.SphereGeometry(2.1, 10, 8), materials.lawn, side * 100, 5.0, tz, 'Place des Palais tree crown');
+      }
+    }
+
+    // Modillions line the underside of the BELvue main cornice on the square facade.
+    for (let dx = -18; dx <= 18; dx += 1.5) {
+      box(g, 0.4, 0.5, 0.5, 168 + dx, 21.9, 20.9, materials.warmStone, 'BELvue main cornice modillion');
+    }
+
+    // Sill bands sit under the Academy Palace ground-floor arched windows.
+    for (let i = 0; i < 7; i++) {
+      box(g, 2.6, 0.2, 0.3, -168 - 24 + i * 8, 2.6, 20.9, materials.warmStone, 'Academy ground window sill band');
+    }
+
+    // A projecting nosing strip finishes the front edge of the Palace of the Nation stylobate.
+    box(g, 54, 0.12, 0.25, 0, 0.52, 402.4, materials.warmStone, 'Palace of the Nation stylobate nosing');
+
+    // Eight columns ring the neo-Moorish Vauxhall bandstand of 1913.
+    for (let vc = 0; vc < 8; vc++) {
+      const va = vc * Math.PI / 4;
+      cylinder(g, 0.13, 0.17, 3.4, 46 + Math.cos(va) * 2.7, 2.2, 210 + Math.sin(va) * 2.7, materials.dark, 8).name = 'Park Vauxhall bandstand column';
+    }
+
+    // Planted marginal beds flank the main pond on all four sides.
+    for (const bx of [-24, 24]) {
+      for (const bz of [126, 174]) {
+        box(g, 10, 0.16, 8, bx, 0.08, bz, materials.green, 'Park pond marginal bed');
+      }
+    }
+
+    // Gilded finials crown the posts of the 1868-69 Place du Trône fence.
+    for (let fx = -155; fx <= -85; fx += 5) {
+      mesh(g, new THREE.SphereGeometry(0.14, 8, 6), materials.gold, fx, 2.9, -46, 'Place du Trône fence finial');
+    }
+
+    // Bollards guard both ends of the Rue Royale crosswalk at the park exit.
+    for (const bz of [413.5, 416.5]) {
+      for (const bx of [-6.5, 6.5]) {
+        cylinder(g, 0.12, 0.15, 0.5, bx, 0.25, bz, materials.dark, 8).name = 'Rue Royale crosswalk bollard';
+      }
+    }
+
+    // A standing figure tops the central pedestal of the Academy Palace garden.
+    cylinder(g, 0.35, 0.5, 1.5, -168, 2.15, 64, materials.paleStone, 10).name = 'Academy garden statue';
+    mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.paleStone, -168, 3.1, 64, 'Academy garden statue head');
+
+    // Kerbs flank the broad steps up to the Palace of the Nation peristyle.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.35, 2.2, side * 25.5, 0.18, 400.3, materials.pavingEdge, 'Palace of the Nation peristyle step kerb');
+    }
+
+    // Gilded balls finial the heads of the park avenue lamps.
+    for (let lz = 70; lz <= 390; lz += 32) {
+      for (const lx of [-7, 7]) {
+        mesh(g, new THREE.SphereGeometry(0.16, 8, 6), materials.gold, lx, 5.15, lz, 'Park avenue lamp finial');
+      }
+    }
+
+    // A lamp standard lights the Royal Stables courtyard.
+    cylinder(g, 0.07, 0.11, 4.5, -70, 2.25, -88, materials.dark, 8).name = 'Royal Stables courtyard lamp';
+    mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.glass, -70, 4.75, -88, 'Royal Stables courtyard lamp globe');
+
+    // A kerb ring edges the sett ring around the Leopold II statue.
+    cylinder(g, 8.6, 8.8, 0.25, -120, 0.12, -60, materials.pavingEdge, 24).name = 'Place du Trône statue ring kerb';
+
+    // Kerbs edge both sides of the Rue de la Loi street strip.
+    for (const side of [-1, 1]) {
+      box(g, 0.35, 0.16, 14, side * 172.8, 0.08, 411, materials.pavingEdge, 'Rue de la Loi kerb');
+    }
+
+    // Cap stones finish the four corner piers of the park railing.
+    for (const px of [-172, 172]) {
+      for (const pz of [62, 402]) {
+        box(g, 1.7, 0.25, 1.7, px, 3.6, pz, materials.paleStone, 'Park corner pier cap');
+      }
+    }
+
+    // A step ring bases the Godfrey of Bouillon pedestal on the Place Royale.
+    box(g, 7, 0.3, 7, 0, 0.15, 500, materials.pavingEdge, 'Godfrey pedestal step');
+
+    // Sill bands sit under the BELvue piano nobile windows on the square facade.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.4, 0.2, 0.3, 168 - 13 + i * 6.5, 12.8, 22.1, materials.warmStone, 'BELvue piano nobile sill band');
+    }
+
+    // An edging strip frames the sett square of the Place Royale.
+    box(g, 61, 0.1, 0.4, 0, 0.08, 470.3, materials.pavingEdge, 'Place Royale sett square edging');
+    box(g, 61, 0.1, 0.4, 0, 0.08, 495.7, materials.pavingEdge, 'Place Royale sett square edging');
+    box(g, 0.4, 0.1, 26, -30.2, 0.08, 483, materials.pavingEdge, 'Place Royale sett square edging');
+    box(g, 0.4, 0.1, 26, 30.2, 0.08, 483, materials.pavingEdge, 'Place Royale sett square edging');
+
+    // A carriage door pierces the Academy Palace stables facade.
+    box(g, 4, 6, 0.3, -168, 3, 71.85, materials.dark, 'Academy stables carriage door');
+
+    // Flower dots brighten the lawn panels around the main pond.
+    for (const f of [[-30, 140], [-26, 145], [-34, 135], [30, 160], [26, 165], [34, 155], [-30, 160], [30, 140]]) {
+      box(g, 0.7, 0.14, 0.7, f[0], 0.12, f[1], materials.gold, 'Park lawn panel flower');
+    }
+
+    // Relief panels fill the tympana of the two Palace of the Nation wing pediments.
+    for (const side of [-1, 1]) {
+      box(g, 5, 2, 0.15, side * 70, 13.8, 406.8, materials.warmStone, 'Palace of the Nation wing tympanum panel');
+    }
+
+    // Mullion bars divide the Academy Palace ground-floor arched windows.
+    for (let i = 0; i < 7; i++) {
+      box(g, 0.06, 4.4, 0.04, -168 - 24 + i * 8, 5, 20.95, materials.dark, 'Academy ground window mullion');
+    }
+
+    // Lintels crown the arched windows of the Royal Stables main range facade.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.24, 0.3, -70 - 16 + i * 8, 8.6, -72.9, materials.warmStone, 'Royal Stables arched window lintel');
+    }
+
+    // A small jet plays in the centre of the 1780 octagonal basin.
+    cylinder(g, 0.12, 0.3, 3.2, 0, 1.7, 262, parkWater, 10).name = 'Park octagonal basin jet';
+    mesh(g, new THREE.ConeGeometry(0.8, 1.2, 8), parkWater, 0, 3.6, 262, 'Park octagonal basin spray');
+
+    // A sett field paves the west side of the Place du Trône.
+    box(g, 60, 0.1, 20, -150, 0.02, -60, materials.pavingA, 'Place du Trône west sett field');
+
+    // Modillions line the underside of the Rue Royale hotel cornices.
+    for (const side of [-1, 1]) {
+      for (let fz = 416; fz <= 494; fz += 3) {
+        box(g, 0.5, 0.4, 0.5, side * 12.5, 12.0, fz, materials.warmStone, 'Rue Royale facade modillion');
+      }
+    }
+
+    // The main door of the Place Royale facade block carries a stone lintel.
+    box(g, 3.2, 5.5, 0.3, 0, 2.75, 496.0, materials.dark, 'Place Royale main door');
+    box(g, 3.8, 0.25, 0.35, 0, 5.6, 496.0, materials.warmStone, 'Place Royale main door lintel');
+
+    // A gate leaf opens in the Academy Palace garden grille on the palace axis.
+    box(g, 4, 2.6, 0.12, -168, 1.3, 66, materials.dark, 'Academy garden grille gate');
+
+    // Tree rows line the Boulevard du Régent south-east of the Place du Trône.
+    for (let tx = -250; tx <= -120; tx += 13) {
+      for (const tz of [-134.5, -115.5]) {
+        cylinder(g, 0.18, 0.24, 3.2, tx, 1.6, tz, materials.dark, 8).name = 'Boulevard du Régent tree trunk';
+        mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, tx, 4.6, tz, 'Boulevard du Régent tree crown');
+      }
+    }
+
+    // Architrave beams span the columns of both Place Royale colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.4, 61, side * 36, 8.9, 500, materials.warmStone, 'Place Royale colonnade architrave');
+    }
+
+    // Sills sit under the Palace of the Nation attic windows.
+    for (let i = 0; i < 7; i++) {
+      box(g, 2.2, 0.2, 0.3, -24 + i * 8, 18.2, 402.9, materials.warmStone, 'Palace of the Nation attic window sill');
+    }
+
+    // Plinth bases anchor each Palace of the Nation peristyle column.
+    for (let i = 0; i < 8; i++) {
+      box(g, 1.9, 0.4, 1.9, -24 + i * 6.85, 0.2, 401.5, materials.warmStone, 'Palace of the Nation peristyle column base');
+    }
+
+    // A glazed fanlight crowns the Academy Palace portico main door.
+    mesh(g, new THREE.CircleGeometry(1.5, 16, 0, Math.PI), materials.glass, -168, 8.6, 20.95, 'Academy portico door fanlight');
+
+    // Plinths base the eight columns of the Academy Palace portico.
+    for (let i = 0; i < 8; i++) {
+      box(g, 1.4, 0.35, 1.4, -174 + i * 4, 0.18, 19.5, materials.paleStone, 'Academy portico column plinth');
+    }
+
+    // A fanlight crowns the BELvue north-face entrance door toward the park.
+    mesh(g, new THREE.CircleGeometry(1.4, 16, 0, Math.PI), materials.glass, 168, 5.0, 50.25, 'BELvue north door fanlight');
+
+    // Windows pierce the rear range of the Royal Stables courtyard.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.4, 4, 0.2, -70 - 18 + i * 9, 5, -118.05, materials.glass, 'Royal Stables rear window');
+    }
+
+    // Windows pierce the west range of the Royal Stables courtyard.
+    for (let i = 0; i < 4; i++) {
+      box(g, 0.2, 4, 2.4, -100.05, 5, -85 - 18 + i * 12, materials.glass, 'Royal Stables west window');
+    }
+
+    // Step rings base both park bandstands.
+    cylinder(g, 6.6, 7.0, 0.3, -46, 0.15, 150, materials.paleStone, 12).name = 'Park bandstand base step';
+    cylinder(g, 5.8, 6.2, 0.3, 46, 0.15, 210, materials.paleStone, 8).name = 'Park bandstand base step';
+
+    // A gate leaf closes the palace-park entrance in the Place du Trône fence.
+    box(g, 9, 3.0, 0.15, -120, 1.6, -46, materials.dark, 'Place du Trône fence gate leaf');
+
+    // Flower dots brighten the three parterres of the Place du Trône.
+    for (const px of [-132, -120, -108]) {
+      for (let k = 0; k < 5; k++) {
+        box(g, 0.6, 0.14, 0.6, px - 5 + (k * 2.5) % 10, 0.62, -77 + (k * 3.1) % 10, materials.gold, 'Place du Trône parterre flower');
+      }
+    }
+
+    // Stone plinths anchor the Rue Royale lamp standards.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        cylinder(g, 0.18, 0.22, 0.4, side * 3.5, 0.2, 430 + i * 20, materials.dark, 8).name = 'Rue Royale lamp plinth';
+      }
+    }
+
+    // Muntin bars divide the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.06, 6.3, 0.04, -27 + i * 6.75, 7.5, 496.05, materials.dark, 'Place Royale window muntin');
+    }
+
+    // Base steps run along both Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 7, 0.3, 61, side * 36, 0.15, 500, materials.pavingEdge, 'Place Royale colonnade base step');
+    }
+
+    // Doors pierce the end faces of the two Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 6, 3.6, side * 91.05, 3, 413.4, materials.dark, 'Palace of the Nation wing end door');
+    }
+
+    // Decorative panels divide the frieze band above the Palace of the Nation architrave.
+    for (let i = 0; i < 9; i++) {
+      box(g, 4, 0.7, 0.12, -20 + i * 5, 16.2, 401.9, materials.warmStone, 'Palace of the Nation frieze panel');
+    }
+
+    // Modillions line the underside of the Academy Palace main cornice.
+    for (let dx = -32; dx <= 32; dx += 2) {
+      box(g, 0.45, 0.5, 0.5, -168 + dx, 17.9, 19.9, materials.warmStone, 'Academy main cornice modillion');
+    }
+
+    // A gravel walk crosses the Academy Palace garden on the palace axis.
+    box(g, 4, 0.06, 16, -168, 0.04, 64, materials.pavingA, 'Academy garden walk');
+
+    // A dentil course runs under the BELvue main cornice.
+    for (let dx = -18; dx <= 18; dx += 1.2) {
+      box(g, 0.25, 0.28, 0.3, 168 + dx, 21.85, 20.9, materials.warmStone, 'BELvue cornice dentil course');
+    }
+
+    // Muntin bars divide the BELvue north-face windows.
+    for (let i = 0; i < 5; i++) {
+      box(g, 0.06, 4.5, 0.04, 168 - 13 + i * 6.5, 11, 50.15, materials.dark, 'BELvue north window mullion');
+    }
+
+    // A cap strip finishes the gatehouse cornice of the Royal Stables.
+    box(g, 13.4, 0.12, 5.4, -70, 15.85, -71, materials.warmStone, 'Royal Stables gatehouse cornice cap');
+
+    // A kerb ring edges the Royal Stables courtyard paving.
+    box(g, 36.6, 0.18, 0.4, -70, 0.1, -68, materials.pavingEdge, 'Royal Stables courtyard kerb');
+    box(g, 36.6, 0.18, 0.4, -70, 0.1, -108, materials.pavingEdge, 'Royal Stables courtyard kerb');
+    box(g, 0.4, 0.18, 40.6, -88, 0.1, -88, materials.pavingEdge, 'Royal Stables courtyard kerb');
+    box(g, 0.4, 0.18, 40.6, -52, 0.1, -88, materials.pavingEdge, 'Royal Stables courtyard kerb');
+
+    // Plinths anchor the lamps of the Place du Trône.
+    for (const lx of [-132, -108]) {
+      for (const lz of [-52, -68]) {
+        cylinder(g, 0.2, 0.26, 0.5, lx, 0.25, lz, materials.dark, 8).name = 'Place du Trône lamp plinth';
+      }
+    }
+
+    // Mid bars stiffen the park perimeter railing between the posts.
+    box(g, 344, 0.07, 0.1, 0, 0.62, 62, materials.dark, 'Park railing mid bar');
+    box(g, 344, 0.07, 0.1, 0, 0.62, 402, materials.dark, 'Park railing mid bar');
+    box(g, 0.1, 0.07, 340, -172, 0.62, 232, materials.dark, 'Park railing mid bar');
+    box(g, 0.1, 0.07, 340, 172, 0.62, 232, materials.dark, 'Park railing mid bar');
+
+    // Cap stones finish the piers of the two main axis gates.
+    for (const gz of [62, 402]) {
+      for (const gx of [-6, 6]) {
+        box(g, 1.5, 0.25, 0.7, gx, 3.35, gz, materials.paleStone, 'Park main gate pier cap');
+      }
+    }
+
+    // A sett apron paves the Rue de la Loi at the park north exit.
+    box(g, 344, 0.08, 6, 0, 0.05, 406, materials.pavingB, 'Rue de la Loi sett apron');
+
+    // The rider of the Godfrey statue raises a sword.
+    box(g, 0.14, 1.5, 0.14, 0.8, 7.8, 500, materials.bronze, 'Godfrey rider sword');
+
+    // Curved arms carry the globes of the Place Royale square lamp.
+    for (const side of [-1, 1]) {
+      const arm = box(g, 1.6, 0.1, 0.1, side * 0.8, 5.6, 483, materials.dark, 'Place Royale square lamp arm');
+      arm.rotation.z = side * 0.5;
+    }
+
+    // A cap strip crowns the hipped roof of the Academy Palace stables.
+    box(g, 34, 0.3, 0.6, -168, 20.3, 82, materials.roof, 'Academy stables roof cap');
+
+    // A cap strip finishes the architrave of the Palace of the Nation peristyle.
+    box(g, 53, 0.12, 2.5, 0, 16.35, 401.8, materials.warmStone, 'Palace of the Nation architrave cap');
+
+    // A cornice outlines the Palace of the Nation pediment.
+    box(g, 30, 0.3, 0.5, 0, 15.35, 402.6, materials.warmStone, 'Palace of the Nation pediment cornice');
+
+    // A gate opens in the yard wall behind the Academy Palace stables.
+    box(g, 5, 3.4, 0.3, -168, 1.7, 116, materials.dark, 'Academy stables yard gate');
+
+    // A coping cap finishes the Academy Palace Rue Ducale boundary wall.
+    box(g, 1.2, 0.2, 61, -204, 3.3, 36, materials.warmStone, 'Academy boundary wall cap');
+
+    // A small pediment crowns the BELvue corner pavilion on the square facade.
+    const bvPed = new THREE.Shape();
+    bvPed.moveTo(-6, 0); bvPed.lineTo(6, 0); bvPed.lineTo(0, 2.2); bvPed.closePath();
+    mesh(g, new THREE.ShapeGeometry(bvPed), materials.warmStone, 168, 23.2, 21.3, 'BELvue pavilion pediment');
+
+    // Sills sit under the BELvue roof dormer windows.
+    for (const dx of [-6, 0, 6]) {
+      box(g, 1.4, 0.15, 0.4, 168 + dx, 24.0, 26.5, materials.warmStone, 'BELvue dormer sill');
+    }
+
+    // A cap strip finishes the main cornice of the Royal Stables range.
+    box(g, 48.5, 0.12, 26.5, -70, 13.0, -85, materials.warmStone, 'Royal Stables main cornice cap');
+
+    // A relief panel fills the tympanum of the Royal Stables gatehouse pediment.
+    box(g, 6, 1.2, 0.12, -70, 16.6, -68.93, materials.warmStone, 'Royal Stables gatehouse tympanum');
+
+    // Stone piers terminate the monumental fence of the Place du Trône.
+    for (const fx of [-155, -85]) {
+      box(g, 1.0, 2.9, 1.0, fx, 1.45, -46, materials.paleStone, 'Place du Trône fence pier');
+    }
+
+    // A base course runs under the park perimeter railing.
+    box(g, 344, 0.15, 0.3, 0, 0.07, 62, materials.dark, 'Park railing base course');
+    box(g, 344, 0.15, 0.3, 0, 0.07, 402, materials.dark, 'Park railing base course');
+    box(g, 0.3, 0.15, 340, -172, 0.07, 232, materials.dark, 'Park railing base course');
+    box(g, 0.3, 0.15, 340, 172, 0.07, 232, materials.dark, 'Park railing base course');
+
+    // Sills sit under the Rue Royale hotel windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 7; i++) {
+        box(g, 2.6, 0.2, 0.3, side * 12.5, 4.9, 415 + i * 12, materials.warmStone, 'Rue Royale facade window sill');
+      }
+    }
+
+    // Entrance doors pierce the Rue Royale hotel facades at street level.
+    for (const side of [-1, 1]) {
+      for (const dz of [430, 480]) {
+        box(g, 2.6, 4.5, 0.3, side * 12.6, 2.25, dz, materials.dark, 'Rue Royale facade door');
+      }
+    }
+
+    // Impost blocks mark the springing of each Place Royale arcade.
+    for (let i = 0; i < 9; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 0.5, 0.4, -24 + i * 6 + side * 1.7, 4.4, 496.1, materials.warmStone, 'Place Royale arcade impost');
+      }
+    }
+
+    // Raking cornices outline the triangular pediment of the Place Royale facade.
+    const prl = box(g, 0.5, 15.2, 0.5, -3.9, 18.6, 496.5, materials.warmStone, 'Place Royale pediment raking cornice');
+    prl.rotation.z = -Math.atan2(70 * 0.11, 5.8);
+    const prr = box(g, 0.5, 15.2, 0.5, 3.9, 18.6, 496.5, materials.warmStone, 'Place Royale pediment raking cornice');
+    prr.rotation.z = Math.atan2(70 * 0.11, 5.8);
+
+    // A dedication plaque adorns the front of the Godfrey pedestal.
+    box(g, 3, 1, 0.1, 0, 3, 503.06, materials.bronze, 'Godfrey pedestal plaque');
+
+    // Tread strips mark each step of the Palace of the Nation peristyle.
+    box(g, 50, 0.06, 0.25, 0, 0.32, 400.6, materials.pavingB, 'Palace of the Nation peristyle step tread');
+    box(g, 46, 0.06, 0.25, 0, 0.62, 400.0, materials.pavingB, 'Palace of the Nation peristyle step tread');
+
+    // Ridge strips crown the hipped roofs of the Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 0.3, 30, side * 70, 21.1, 413.4, materials.roof, 'Palace of the Nation wing roof ridge');
+    }
+
+    // A ridge strip crowns the main roof of the Palace of the Nation.
+    box(g, 0.6, 0.35, 40, 0, 21.6, 413, materials.roof, 'Palace of the Nation main roof ridge');
+
+    // Windows pierce the attic storey of the Academy Palace.
+    for (let i = 0; i < 7; i++) {
+      box(g, 1.8, 2.0, 0.2, -168 - 24 + i * 8, 21.5, 20.95, materials.glass, 'Academy attic window');
+    }
+
+    // An entablature beam spans the Academy Palace portico columns under the pediment.
+    box(g, 34, 0.9, 1.4, -168, 12.4, 19.6, materials.warmStone, 'Academy portico entablature');
+
+    // A ridge strip crowns the hipped roof of the BELvue corner pavilion.
+    box(g, 0.6, 0.3, 34, 168, 30.2, 36, materials.roof, 'BELvue roof ridge');
+
+    // A cap strip finishes the BELvue main cornice.
+    box(g, 38.6, 0.14, 30.6, 168, 23.05, 36, materials.warmStone, 'BELvue cornice cap');
+
+    // A slate roof covers the west range of the Royal Stables courtyard.
+    box(g, 13, 1.2, 51, -94, 10.7, -85, materials.roof, 'Royal Stables west roof');
+
+    // A cornice tops the rear range of the Royal Stables courtyard.
+    box(g, 47, 0.7, 13, -70, 10.4, -112, materials.warmStone, 'Royal Stables rear cornice');
+
+    // Kerbs edge the paved area of the Place du Trône.
+    box(g, 60.6, 0.2, 0.4, -120, 0.1, -39.8, materials.pavingEdge, 'Place du Trône paving kerb');
+    box(g, 60.6, 0.2, 0.4, -120, 0.1, -80.2, materials.pavingEdge, 'Place du Trône paving kerb');
+    box(g, 0.4, 0.2, 40.6, -150.2, 0.1, -60, materials.pavingEdge, 'Place du Trône paving kerb');
+    box(g, 0.4, 0.2, 40.6, -89.8, 0.1, -60, materials.pavingEdge, 'Place du Trône paving kerb');
+
+    // Kerbs edge the central avenue of Brussels Park on both sides.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.14, 176, side * 6.2, 0.1, 150, materials.pavingEdge, 'Park avenue kerb');
+    }
+
+    // A second sett crosswalk crosses the Rue Royale near the Place Royale.
+    box(g, 14, 0.06, 3, 0, 0.06, 498, materials.pavingB, 'Rue Royale north crosswalk');
+
+    // A crown tops the lamp standard in the Place Royale square.
+    mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.glass, 0, 5.6, 483, 'Place Royale square lamp crown');
+
+    // Plinth blocks base the columns of the Place Royale colonnades.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 9; i++) {
+        box(g, 1.1, 0.3, 1.1, side * 36, 0.15, 473 + i * 6, materials.warmStone, 'Place Royale colonnade plinth block');
+      }
+    }
+
+    // A mane crest runs along the neck of the Godfrey horse.
+    box(g, 0.24, 0.9, 0.5, 0, 6.3, 500.9, materials.bronze, 'Godfrey horse mane');
+
+    // A cap strip finishes the projecting cornice of the Palace of the Nation peristyle.
+    box(g, 54.4, 0.14, 3.3, 0, 17.1, 401.3, materials.warmStone, 'Palace of the Nation cornice cap');
+
+    // Cap strips finish the cornices of the two Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      box(g, 44, 0.14, 14.5, side * 70, 16.6, 413.4, materials.warmStone, 'Palace of the Nation wing cornice cap');
+    }
+
+    // A slate roof covers the main block of the Academy Palace behind its attic.
+    box(g, 66, 1.4, 33, -168, 22.6, 36, materials.roof, 'Academy main roof');
+
+    // A plinth raises the Academy garden statue above its pedestal.
+    box(g, 1.0, 0.5, 1.0, -168, 1.65, 64, materials.paleStone, 'Academy garden statue plinth');
+
+    // Sills sit under the Academy Palace stables arched windows.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.2, 0.3, -168 - 16 + i * 8, 3.4, 71.9, materials.warmStone, 'Academy stables window sill');
+    }
+
+    // A stone step leads up to the BELvue north-face door toward the park.
+    box(g, 4.6, 0.3, 1.0, 168, 0.15, 49.6, materials.pavingEdge, 'BELvue north door step');
+
+    // Cap blocks finish the top of the BELvue corner quoin chains.
+    for (const side of [-1, 1]) {
+      box(g, 0.7, 0.4, 0.7, 168 + side * 17.9, 22.6, 36, materials.warmStone, 'BELvue corner quoin cap');
+    }
+
+    // A sill sits under the gatehouse oculus of the Royal Stables.
+    box(g, 2.6, 0.2, 0.3, -70, 11.8, -68.85, materials.warmStone, 'Royal Stables gatehouse window sill');
+
+    // A keystone crowns the carriage arch of the Royal Stables front.
+    box(g, 0.7, 0.9, 0.5, -70, 8.3, -72.8, materials.warmStone, 'Royal Stables carriage arch keystone');
+
+    // A cap strip finishes the base course of the Place du Trône fence.
+    box(g, 70.5, 0.16, 0.7, -120, 0.55, -46, materials.paleStone, 'Place du Trône fence base cap');
+
+    // Hinge straps fasten the park axis gate leaves to their piers.
+    for (const gz of [62, 402]) {
+      for (const gx of [-3, 3]) {
+        box(g, 0.3, 0.5, 0.1, gx + (gx > 0 ? -2.6 : 2.6), 2.2, gz, materials.dark, 'Park gate leaf hinge');
+        box(g, 0.3, 0.5, 0.1, gx + (gx > 0 ? -2.6 : 2.6), 1.0, gz, materials.dark, 'Park gate leaf hinge');
+      }
+    }
+
+    // Brackets carry the globes of the Rue Royale lamp standards.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        box(g, 0.5, 0.08, 0.08, side * 3.5, 5.0, 430 + i * 20, materials.dark, 'Rue Royale lamp bracket');
+      }
+    }
+
+    // Hoods cap the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.6, 0.18, 0.35, -27 + i * 6.75, 10.9, 496.0, materials.warmStone, 'Place Royale window hood');
+    }
+
+    // Capitals crown the columns of the Place Royale colonnades.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 9; i++) {
+        box(g, 1.1, 0.25, 1.1, side * 36, 8.85, 473 + i * 6, materials.warmStone, 'Place Royale colonnade capital');
+      }
+    }
+
+    // The rider of the Godfrey statue extends an arm toward the sword.
+    box(g, 0.9, 0.16, 0.16, 0.4, 7.6, 500, materials.bronze, 'Godfrey rider arm');
+
+    // End blocks close both ends of the Palace of the Nation architrave beam.
+    for (const side of [-1, 1]) {
+      box(g, 1.2, 0.9, 2.4, side * 26.5, 15.6, 401.8, materials.warmStone, 'Palace of the Nation architrave end block');
+    }
+
+    // A frame lines the tympanum of the Palace of the Nation pediment.
+    box(g, 26, 0.3, 0.3, 0, 15.5, 402.5, materials.warmStone, 'Palace of the Nation pediment tympanum frame');
+
+    // Sills sit under the windows of the two Academy Palace avant-corps.
+    for (const ax of [-193, -143]) {
+      box(g, 3.8, 0.2, 0.3, ax, 8.6, 20.9, materials.warmStone, 'Academy avant-corps window sill');
+    }
+
+    // Finial balls crown the bars of the Academy Palace garden grille.
+    for (let ax = -200; ax <= -136; ax += 2.2) {
+      mesh(g, new THREE.SphereGeometry(0.07, 8, 6), materials.dark, ax, 2.82, 66, 'Academy garden north grille finial');
+    }
+
+    // Piers strengthen the Academy Palace boundary wall along the Rue Ducale.
+    for (let i = 0; i < 6; i++) {
+      box(g, 1.2, 3.6, 1.2, -204, 1.8, -6 + i * 12, materials.paleStone, 'Academy Rue Ducale wall pier');
+    }
+
+    // Hoods cap the BELvue north-face windows.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.6, 0.18, 0.35, 168 - 13 + i * 6.5, 13.5, 50.1, materials.warmStone, 'BELvue north window hood');
+    }
+
+    // Small pediments crown the BELvue roof dormers.
+    for (const dx of [-6, 0, 6]) {
+      const bp = new THREE.Shape();
+      bp.moveTo(-0.8, 0); bp.lineTo(0.8, 0); bp.lineTo(0, 0.5); bp.closePath();
+      mesh(g, new THREE.ShapeGeometry(bp), materials.warmStone, 168 + dx, 25.2, 26.5, 'BELvue dormer pediment');
+    }
+
+    // Lintels crown the west range windows of the Royal Stables courtyard.
+    for (let i = 0; i < 4; i++) {
+      box(g, 0.3, 0.24, 2.8, -100.05, 7.2, -103 + i * 12, materials.warmStone, 'Royal Stables west window lintel');
+    }
+
+    // Lintels crown the rear range windows of the Royal Stables courtyard.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.24, 0.3, -70 - 18 + i * 9, 7.2, -118.05, materials.warmStone, 'Royal Stables rear window lintel');
+    }
+
+    // Panels fill the bays of the monumental Place du Trône fence between its posts.
+    for (let fx = -152.5; fx <= -87.5; fx += 5) {
+      box(g, 4.4, 2.0, 0.1, fx, 1.5, -46, materials.dark, 'Place du Trône fence panel');
+    }
+
+    // Finial balls crown the four corner piers of the park railing.
+    for (const px of [-172, 172]) {
+      for (const pz of [62, 402]) {
+        mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.paleStone, px, 3.85, pz, 'Park corner pier finial');
+      }
+    }
+
+    // Cap rings close the tree guards along the Rue Royale.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        cylinder(g, 0.52, 0.52, 0.06, side * 9, 0.18, 425 + i * 15, materials.dark, 8).name = 'Rue Royale tree guard cap';
+      }
+    }
+
+    // Ridge strips crown the colonnade roofs of the Place Royale.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.2, 61, side * 36, 9.6, 500, materials.roof, 'Place Royale colonnade roof ridge');
+    }
+
+    // A sett medallion marks the centre of the Place Royale square.
+    cylinder(g, 2.2, 2.2, 0.08, 0, 0.08, 483, materials.pavingB, 24).name = 'Place Royale square center medallion';
+
+    // A tail swishes behind the Godfrey horse.
+    box(g, 0.2, 1.0, 0.2, 0, 5.6, 501.2, materials.bronze, 'Godfrey horse tail');
+
+    // A lower stylobate step precedes the Palace of the Nation peristyle steps.
+    box(g, 58, 0.25, 1.4, 0, 0.12, 401.2, materials.pavingEdge, 'Palace of the Nation stylobate step');
+
+    // Quoin chains run down the end faces of the Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      for (let qy = 1; qy < 16; qy += 1.6) {
+        box(g, 0.4, 0.9, 0.5, side * 91.2, qy, 413.4, materials.warmStone, 'Palace of the Nation wing end quoin');
+      }
+    }
+
+    // The main door of the Academy Palace opens under its portico.
+    box(g, 4, 8, 0.3, -168, 4, 20.95, materials.dark, 'Academy Palace main door');
+
+    // Capital blocks crown the Academy Palace portico columns.
+    for (let i = 0; i < 8; i++) {
+      box(g, 1.5, 0.4, 1.5, -174 + i * 4, 12.2, 19.5, materials.paleStone, 'Academy portico capital block');
+    }
+
+    // A low wall closes the Academy Palace garden to the south toward the square.
+    box(g, 64, 2.8, 0.8, -168, 1.4, 56, materials.paleStone, 'Academy garden south wall');
+
+    // Lintels crown the BELvue windows on the square facade.
+    for (let i = 0; i < 5; i++) {
+      const wx = 168 - 13 + i * 6.5;
+      box(g, 2.4, 0.24, 0.3, wx, 17.2, 22.1, materials.warmStone, 'BELvue square window lintel');
+      box(g, 2.4, 0.24, 0.3, wx, 9.2, 22.1, materials.warmStone, 'BELvue square window lintel');
+    }
+
+    // A string band divides the BELvue attic storey from the main facade.
+    box(g, 38.4, 0.5, 30.8, 168, 19.8, 36, materials.warmStone, 'BELvue attic band');
+
+    // A plinth course bases the Royal Stables main range.
+    box(g, 47, 0.8, 25, -70, 0.4, -85, materials.warmStone, 'Royal Stables main plinth');
+
+    // A base course plinths the Royal Stables gatehouse.
+    box(g, 13, 0.9, 5, -70, 0.45, -71, materials.paleStone, 'Royal Stables gatehouse base');
+
+    // Stone steps lead up to the pedestal of the Leopold II equestrian statue.
+    box(g, 8, 0.25, 2, -120, 0.12, -56.5, materials.pavingEdge, 'Leopold II statue step');
+
+    // Stone steps give access to the rim of the main pond on the avenue axis.
+    box(g, 6, 0.3, 1.5, 0, 0.15, 132.5, materials.paleStone, 'Park pond access step');
+    box(g, 6, 0.3, 1.5, 0, 0.15, 167.5, materials.paleStone, 'Park pond access step');
+
+    // A contrasting sett row runs down the centre of the Rue Royale paving.
+    box(g, 1.2, 0.08, 90, 0, 0.04, 455, materials.pavingB, 'Rue Royale center sett row');
+
+    // Quoin chains strengthen the corners of the Place Royale facade block.
+    for (const side of [-1, 1]) {
+      for (let qy = 1; qy < 12; qy += 1.6) {
+        box(g, 0.5, 0.9, 0.4, side * 34.8, qy, 496.0, materials.warmStone, 'Place Royale facade quoin');
+      }
+    }
+
+    // A bridle reins the horse of the Godfrey statue.
+    box(g, 0.1, 0.7, 0.1, 0, 6.6, 500.9, materials.gold, 'Godfrey horse bridle');
+
+    // Kerbs edge both sides of the Boulevard du Régent strip.
+    box(g, 0.35, 0.16, 18, -260.4, 0.1, -125, materials.pavingEdge, 'Boulevard du Régent kerb');
+    box(g, 0.35, 0.16, 18, -109.6, 0.1, -125, materials.pavingEdge, 'Boulevard du Régent kerb');
+
+    // Triglyph blocks divide the Palace of the Nation peristyle frieze.
+    for (let i = 0; i < 17; i++) {
+      box(g, 0.5, 0.8, 0.2, -24 + i * 3, 16.15, 402.0, materials.warmStone, 'Palace of the Nation frieze triglyph');
+    }
+
+    // Cap strips outline the wing pediments of the Palace of the Nation.
+    for (const side of [-1, 1]) {
+      box(g, 12, 0.18, 0.4, side * 70, 16.15, 406.85, materials.warmStone, 'Palace of the Nation wing pediment cap');
+    }
+
+    // A cap strip finishes the main cornice of the Academy Palace.
+    box(g, 66.5, 0.14, 32.5, -168, 19.05, 36, materials.warmStone, 'Academy Palace cornice cap');
+
+    // A coping strip finishes the yard wall behind the Academy stables.
+    box(g, 41, 0.18, 0.6, -168, 3.6, 116, materials.warmStone, 'Academy stables yard coping');
+
+    // A second statue stands in the Academy Palace garden.
+    cylinder(g, 0.32, 0.45, 1.3, -180, 2.05, 60, materials.paleStone, 10).name = 'Academy garden second statue';
+    mesh(g, new THREE.SphereGeometry(0.25, 10, 8), materials.paleStone, -180, 2.9, 60, 'Academy garden second statue head');
+
+    // A cornice band tops the BELvue north face toward the park.
+    box(g, 38, 0.8, 1.0, 168, 22.6, 50.0, materials.warmStone, 'BELvue north facade cornice');
+
+    // Shutters flank the BELvue windows on the square facade.
+    for (let i = 0; i < 5; i++) {
+      const wx = 168 - 13 + i * 6.5;
+      box(g, 0.8, 4.2, 0.08, wx - 1.6, 15, 22.15, materials.dark, 'BELvue window shutter');
+      box(g, 0.8, 4.2, 0.08, wx + 1.6, 15, 22.15, materials.dark, 'BELvue window shutter');
+    }
+
+    // Small vents pierce the Royal Stables main range under the cornice.
+    for (let i = 0; i < 5; i++) {
+      box(g, 0.8, 0.8, 0.2, -70 - 16 + i * 8, 11.2, -72.9, materials.dark, 'Royal Stables loft vent');
+    }
+
+    // A small flag flies from the Royal Stables gatehouse pediment.
+    cylinder(g, 0.05, 0.05, 3.2, -70, 19.8, -68.95, materials.bronze, 8).name = 'Royal Stables gate flagpole';
+    box(g, 1.4, 0.9, 0.04, -69.3, 21.0, -68.95, materials.gold, 'Royal Stables gate flag');
+
+    // Glass globes crown the lamps of the Place du Trône.
+    for (const lx of [-132, -108]) {
+      for (const lz of [-52, -68]) {
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, lx, 4.9, lz, 'Place du Trône lamp globe');
+      }
+    }
+
+    // Infill panels fill the park railing between the posts on the axis sides.
+    for (let rx = -170; rx <= 170; rx += 2.4) {
+      for (const rz of [62, 402]) {
+        box(g, 2.2, 0.7, 0.06, rx, 0.55, rz, materials.dark, 'Park railing panel');
+      }
+    }
+
+    // Quoin chains strengthen the ends of the Rue Royale facade blocks.
+    for (const side of [-1, 1]) {
+      for (let qz = 411; qz <= 499; qz += 12) {
+        box(g, 0.5, 1.0, 0.9, side * 12.5, 6, qz, materials.warmStone, 'Rue Royale facade quoin');
+      }
+    }
+
+    // Crown caps finish the Rue Royale lamp standards.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        mesh(g, new THREE.SphereGeometry(0.14, 8, 6), materials.gold, side * 3.5, 5.45, 430 + i * 20, 'Rue Royale lamp crown');
+      }
+    }
+
+    // Springer blocks carry the foot of each Place Royale arcade arch.
+    for (let i = 0; i < 9; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 0.45, 0.45, 0.4, -24 + i * 6 + side * 1.6, 4.5, 496.1, materials.warmStone, 'Place Royale arcade springer');
+      }
+    }
+
+    // A cap slab finishes the top of the Godfrey pedestal.
+    box(g, 6.4, 0.25, 6.4, 0, 4.12, 500, materials.paleStone, 'Place Royale Godfrey pedestal cap');
+
+    // Lamp standards light the Boulevard du Régent.
+    for (let i = 0; i < 5; i++) {
+      const lz = -125;
+      const lx = -250 + i * 32;
+      cylinder(g, 0.07, 0.11, 5, lx, 2.5, lz - 10.5, materials.dark, 8).name = 'Boulevard du Régent lamp';
+      mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.glass, lx, 5.2, lz - 10.5, 'Boulevard du Régent lamp globe');
+    }
+
+    // A cap strip finishes the Palace of the Nation stylobate on the facade side.
+    box(g, 54.4, 0.12, 0.3, 0, 0.56, 402.45, materials.warmStone, 'Palace of the Nation stylobate cap');
+
+    // A stone surround frames the main door of the Palace of the Nation.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 8.5, 0.4, side * 2.6, 4.25, 402.85, materials.warmStone, 'Palace of the Nation main door surround');
+    }
+    box(g, 5.7, 0.4, 0.4, 0, 8.7, 402.85, materials.warmStone, 'Palace of the Nation main door surround');
+
+    // Hoods cap the first-floor windows of the Academy Palace.
+    for (let i = 0; i < 7; i++) {
+      box(g, 2.6, 0.18, 0.35, -168 - 24 + i * 8, 14.4, 20.9, materials.warmStone, 'Academy Palace window hood');
+    }
+
+    // A cap strip outlines the Academy Palace portico pediment.
+    box(g, 12, 0.16, 0.3, -168, 14.6, 19.65, materials.warmStone, 'Academy portico pediment cap');
+
+    // A grille panel closes the east side of the Academy Palace garden.
+    box(g, 0.08, 2.6, 24, -136, 1.3, 64, materials.dark, 'Academy garden east grille panel');
+
+    // A stone surround frames the BELvue north-face door.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 4.8, 0.5, 168 + side * 2.2, 2.4, 50.25, materials.warmStone, 'BELvue north door surround');
+    }
+
+    // A finial crowns the apex of the BELvue pavilion roof.
+    mesh(g, new THREE.SphereGeometry(0.35, 10, 8), materials.warmStone, 168, 30.6, 36, 'BELvue roof terrace finial');
+
+    // A finial crowns the pediment of the Royal Stables gatehouse.
+    mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.warmStone, -70, 18.6, -68.95, 'Royal Stables gatehouse finial');
+
+    // Stone piers mark the corners of the Royal Stables courtyard.
+    for (const cx of [-88, -52]) {
+      for (const cz of [-68, -108]) {
+        box(g, 1.0, 2.4, 1.0, cx, 1.2, cz, materials.warmStone, 'Royal Stables courtyard corner pier');
+      }
+    }
+
+    // Stone piers flank the palace-park gate in the Place du Trône fence.
+    for (const side of [-1, 1]) {
+      box(g, 1.0, 3.6, 1.0, -120 + side * 5.5, 1.8, -46, materials.paleStone, 'Place du Trône fence gate pier');
+    }
+
+    // Finial balls crown the piers of the two main park axis gates.
+    for (const gz of [62, 402]) {
+      for (const gx of [-6, 6]) {
+        mesh(g, new THREE.SphereGeometry(0.24, 10, 8), materials.paleStone, gx, 3.6, gz, 'Park railing gate finial');
+      }
+    }
+
+    // Cap strips finish the cornices of the Rue Royale hotel facades.
+    for (const side of [-1, 1]) {
+      box(g, 15.4, 0.12, 91.4, side * 12.5, 12.75, 455, materials.warmStone, 'Rue Royale facade cornice cap');
+    }
+
+    // Inner rings line the arches of the Place Royale ground floor.
+    for (let i = 0; i < 9; i++) {
+      mesh(g, new THREE.TorusGeometry(1.7, 0.09, 8, 20, Math.PI), materials.warmStone, -24 + i * 6, 2.25, 496.15, 'Place Royale arcade inner ring');
+    }
+
+    // Drip edges shed water from the Place Royale colonnade roofs.
+    for (const side of [-1, 1]) {
+      box(g, 7.4, 0.1, 0.3, side * 36, 9.0, 530.5, materials.roof, 'Place Royale colonnade drip edge');
+      box(g, 7.4, 0.1, 0.3, side * 36, 9.0, 469.5, materials.roof, 'Place Royale colonnade drip edge');
+    }
+
+    // A plume tops the helmet of the Godfrey rider.
+    box(g, 0.12, 0.6, 0.12, 0, 8.5, 500, materials.gold, 'Godfrey statue plume');
+
+    // Flute lines run down each Palace of the Nation peristyle column shaft.
+    for (let i = 0; i < 8; i++) {
+      for (let fk = -1; fk <= 1; fk++) {
+        box(g, 0.07, 14.2, 0.06, -24 + i * 6.85 + fk * 0.55, 7.5, 401.5 + 0.95, materials.plaster, 'Palace of the Nation peristyle column flute');
+      }
+    }
+
+    // Hoods cap the attic windows of the Palace of the Nation.
+    for (let i = 0; i < 7; i++) {
+      box(g, 2.2, 0.18, 0.35, -24 + i * 8, 21.0, 402.9, materials.warmStone, 'Palace of the Nation attic window hood');
+    }
+
+    // Plinths base the Ionic pilasters of the Academy Palace facade.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.9, 0.5, 0.6, -168 - 28 + i * 8, 0.25, 21.1, materials.warmStone, 'Academy pilaster plinth');
+    }
+
+    // A stone urn stands at the corner of the Academy Palace garden.
+    cylinder(g, 0.4, 0.55, 1.1, -156, 0.55, 68, materials.paleStone, 10).name = 'Academy garden urn';
+    mesh(g, new THREE.SphereGeometry(0.45, 10, 8), materials.lawn, -156, 1.35, 68, 'Academy garden urn foliage');
+
+    // Keystone blocks crown the BELvue north-face window lintels.
+    for (let i = 0; i < 5; i++) {
+      box(g, 0.35, 0.4, 0.35, 168 - 13 + i * 6.5, 13.65, 50.1, materials.warmStone, 'BELvue north window keystone');
+    }
+
+    // A water-table slab tops the BELvue main cornice.
+    box(g, 38.8, 0.16, 30.8, 168, 23.12, 36, materials.warmStone, 'BELvue cornice water table');
+
+    // A cap strip finishes the lintel over the Royal Stables gate.
+    box(g, 4.2, 0.12, 0.7, -70, 7.3, -68.9, materials.warmStone, 'Royal Stables gate lintel cap');
+
+    // Reveal blocks frame the Royal Stables arched windows.
+    for (let i = 0; i < 5; i++) {
+      const wx = -70 - 16 + i * 8;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 5, 0.28, wx + side * 1.3, 6, -72.9, materials.warmStone, 'Royal Stables main range window reveal');
+      }
+    }
+
+    // A cap strip finishes the top rail of the Place du Trône fence.
+    box(g, 70.3, 0.12, 0.55, -120, 2.62, -46, materials.paleStone, 'Place du Trône fence top cap');
+
+    // Finial balls crown the piers of the park side gates.
+    for (const rx of [-172, 172]) {
+      for (const side of [-1, 1]) {
+        mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.paleStone, rx, 3.35, 232 + side * 3, 'Park railing side gate finial');
+      }
+    }
+
+    // Glass cages protect the globes of the Rue Royale lamps.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        cylinder(g, 0.34, 0.34, 0.7, side * 3.5, 5.2, 430 + i * 20, materials.glass, 8).name = 'Rue Royale lamp glass cage';
+      }
+    }
+
+    // Reveal blocks frame the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      const wx = -27 + i * 6.75;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 6.5, 0.3, wx + side * 1.2, 7.5, 496.0, materials.warmStone, 'Place Royale window reveal');
+      }
+    }
+
+    // Cap strips finish the base steps of the Place Royale colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 7.4, 0.1, 61.4, side * 36, 0.34, 500, materials.warmStone, 'Place Royale colonnade base cap');
+    }
+
+    // A side dedication plaque adorns the Godfrey pedestal.
+    box(g, 0.1, 0.9, 2.2, 3.06, 3, 500, materials.bronze, 'Godfrey pedestal side plaque');
+
+    // A sett apron paves the Boulevard du Régent at the Place du Trône corner.
+    box(g, 20, 0.08, 18, -150, 0.06, -125, materials.pavingB, 'Boulevard du Régent sett apron');
+
+    // A dentil course runs under the projecting cornice of the Palace of the Nation.
+    for (let dx = -26; dx <= 26; dx += 1.4) {
+      box(g, 0.3, 0.3, 0.4, dx, 16.6, 401.2, materials.warmStone, 'Palace of the Nation cornice dentil');
+    }
+
+    // A stone step leads up to the Academy Palace portico main door.
+    box(g, 5, 0.3, 1.2, -168, 0.15, 20.2, materials.pavingEdge, 'Academy Palace door step');
+
+    // A wall-mounted lamp lights the Academy Palace garden.
+    mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.glass, -168, 2.9, 55.6, 'Academy garden wall lamp');
+    box(g, 0.3, 0.3, 0.1, -168, 2.9, 55.7, materials.dark, 'Academy garden wall lamp bracket');
+
+    // Reveal blocks frame the BELvue north-face windows.
+    for (let i = 0; i < 5; i++) {
+      const wx = 168 - 13 + i * 6.5;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 4.6, 0.3, wx + side * 1.2, 11, 50.1, materials.warmStone, 'BELvue north window reveal');
+      }
+    }
+
+    // A fanlight crowns the BELvue museum entrance door on the square facade.
+    mesh(g, new THREE.CircleGeometry(1.2, 16, 0, Math.PI), materials.glass, 168, 6.3, 21.9, 'BELvue entrance fanlight');
+
+    // Capitals finish the piers flanking the Royal Stables gatehouse gate.
+    for (const side of [-1, 1]) {
+      box(g, 1.0, 0.3, 1.0, -70 + side * 4.5, 7.1, -68.9, materials.warmStone, 'Royal Stables gate pier capital');
+    }
+
+    // A frame outlines the dedication plaque on the Leopold II pedestal.
+    box(g, 3.6, 0.4, 0.12, -120, 3.4, -56.85, materials.warmStone, 'Leopold II pedestal plaque frame');
+
+    // A cap ring finishes the rim of the 1855 main pond fountain basin.
+    cylinder(g, 16.75, 16.75, 0.12, 0, 1.06, 150, materials.paleStone, 28).name = 'Park pond fountain rim cap';
+
+    // Small windows pierce the attic storeys of the Rue Royale hotels.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 7; i++) {
+        box(g, 1.4, 1.8, 0.15, side * 12.5, 10.8, 415 + i * 12, materials.glass, 'Rue Royale facade attic window');
+      }
+    }
+
+    // Recessed niches pierce the Place Royale colonnade walls between the columns.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 8; i++) {
+        box(g, 4, 3, 0.15, side * 36, 1.5, 476 + i * 6, materials.dark, 'Place Royale colonnade niche');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
