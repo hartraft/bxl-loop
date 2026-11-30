@@ -1080,3 +1080,40 @@ testCase('round 183: Europa Art Deco cornice band (Residence Palace, Polak 1922-
 testCase('round 184: low stone wall ring around the Schuman bust', () => {
   assert.ok(schuman.includes('Schuman bust low wall ring'));
 });
+
+testCase('round 185: mosque lease plaque (99-year lease 13 Jun 1969; 1978 inauguration; 2018 termination / 2019 EMB)', () => {
+  assert.ok(surroundings.includes('bail emphyteotique de 99 ans (13 juin 1969, Arabie saoudite)'));
+  assert.ok(surroundings.includes('convention resiliee mars 2018, gestion reprise par l Executif des musulmans de Belgique (mars 2019)'));
+});
+
+testCase('round 186: two rotunda string courses (three levels inside, 1975-77 works)', () => {
+  assert.ok(surroundings.includes('Rotunda string course level 1 (1975-77 works, three levels inside)'));
+  assert.ok(surroundings.includes('Rotunda string course level 2 (1975-77 works)'));
+});
+
+testCase('round 187: Les Passions humaines theme plaque (Lambeaux 1886-1899)', () => {
+  assert.ok(surroundings.includes('Plaque - Les Passions humaines (Jef Lambeaux, 1886-1899)'));
+});
+
+testCase('round 188: torch of the Congo monument top group', () => {
+  assert.ok(surroundings.includes('Torch of the welcoming Belgium figure (Congo monument top group)'));
+});
+
+testCase('round 189: plaque - chiselled/restored "arabe" word (1992 restoration)', () => {
+  assert.ok(surroundings.includes('mot "arabe" martelé puis restauré en 1992'));
+});
+
+testCase('round 190: six central allee benches (both sides)', () => {
+  assert.match(surroundings, /Central allee bench \$\{i \+ 1\}\/6/);
+  assert.match(surroundings, /for \(let i = 0; i < 6; i\+\+\)/);
+});
+
+testCase('round 191: four diagonal park path strips arcade-to-corner', () => {
+  assert.match(surroundings, /Diagonal park path arcade-to-corner/);
+  assert.match(surroundings, /\[\[-180, 60, 0\.42\], \[180, 60, -0\.42\], \[-180, -140, -0\.42\], \[180, -140, 0\.42\]\]/);
+});
+
+testCase('round 192: great fountain central jet nozzle + 24 basin rim copings', () => {
+  assert.ok(surroundings.includes('Great fountain central jet nozzle'));
+  assert.match(surroundings, /Great fountain basin rim coping \$\{i \+ 1\}\/24/);
+});

@@ -17569,6 +17569,40 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 2, 0.4, 0.6, 6, 1.4, 320, materials.dark, 'Rond-point Merode island bench');
     cylinder(g, 0.09, 0.12, 4, 13, 3.2, 322, materials.dark, 8).name = 'Rond-point Merode island lamp post';
     mesh(g, new THREE.SphereGeometry(0.35, 10, 8), materials.plaster, 13, 5.3, 322, 'Rond-point Merode island lamp head');
+    // Round 185: plaque on the mosque entrance pavilion recalling the 99-year emphyteutic lease
+    // signed 13 June 1969 (building offered by Baudouin to King Faisal in 1967; mosque inaugurated
+    // 1978; convention terminated by Belgium in March 2018, management transferred to the Muslim
+    // Executive of Belgium in March 2019) (fr Wikipedia, Grande mosquee de Bruxelles; RTBF).
+    box(g, 6, 1.1, 0.15, 248, 4.6, -333.9, materials.dark, 'Plaque - bail emphyteotique de 99 ans (13 juin 1969, Arabie saoudite); mosquee inauguree 1978; convention resiliee mars 2018, gestion reprise par l Executif des musulmans de Belgique (mars 2019)');
+    // Round 186: string courses around the rotunda drum marking the three levels created inside by
+    // the 1975-77 works.
+    cylinder(g, 20.5, 20.5, 0.5, 272, 3.6, -339, materials.warmStone, 16).name = 'Rotunda string course level 1 (1975-77 works, three levels inside)';
+    cylinder(g, 20.5, 20.5, 0.5, 272, 7.2, -339, materials.warmStone, 16).name = 'Rotunda string course level 2 (1975-77 works)';
+    // Round 187: theme plaque beside the Horta pavilion bronze doors - "Les Passions humaines"
+    // (Jef Lambeaux, conceived 1886, carved 1891-1899).
+    box(g, 4, 0.9, 0.12, 294, 2.5, -293.45, materials.dark, 'Plaque - Les Passions humaines (Jef Lambeaux, 1886-1899)');
+    // Round 188: the torch held aloft by the Belgium figure of the Congo monument's top group.
+    cylinder(g, 0.07, 0.07, 1.5, 314.1, 12.6, -210, materials.gold, 6).name = 'Torch of the welcoming Belgium figure (Congo monument top group)';
+    // Round 189: plaque noting the chiselled-and-restored word "arabe" on the Congo monument's
+    // left end group (restored in 1992 at the request of the Cercle royal des anciens Officiers
+    // des Campagnes d'Afrique, later erased again).
+    box(g, 3.2, 0.7, 0.12, 318.5, 1.4, -192.2, materials.dark, 'Plaque - mot "arabe" martelé puis restauré en 1992 (officiers des Campagnes d Afrique)');
+    // Round 190: six benches along the central allee (east of the arcade).
+    for (let i = 0; i < 6; i++) {
+      for (const side of [-1, 1]) box(g, 2.2, 0.45, 0.6, side * 6, 0.5, 60 + i * 30, materials.warmStone, `Central allee bench ${i + 1}/6`);
+    }
+    // Round 191: paved diagonal paths from the arcade corners to the park corners (four strips).
+    for (const [cx, cz, ry] of [[-180, 60, 0.42], [180, 60, -0.42], [-180, -140, -0.42], [180, -140, 0.42]]) {
+      const strip = box(g, 2.6, 0.08, 150, cx, 0.12, cz, materials.pavingB, 'Diagonal park path arcade-to-corner');
+      strip.rotation.y = ry;
+    }
+    // Round 192: the great fountain's central jet nozzle and 24 coping stones on the basin rim.
+    cylinder(g, 0.4, 0.6, 1.0, 49, 1.4, 252, materials.dark, 10).name = 'Great fountain central jet nozzle';
+    for (let i = 0; i < 24; i++) {
+      const a = i * Math.PI / 12;
+      const cop = box(g, 2.0, 0.2, 1.0, 49 + Math.cos(a) * 26.2, 1.25, 252 + Math.sin(a) * 26.2, materials.pavingB, `Great fountain basin rim coping ${i + 1}/24`);
+      cop.rotation.y = -a;
+    }
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
