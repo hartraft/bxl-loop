@@ -8264,6 +8264,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A base course runs under the posts of the gilded garden railing.
     box(g, 69, 0.14, 0.3, 0, 0.07, 14, ashlar, 'Garden railing base course');
+
+    // A cap strip finishes the cornice of the central corps on the facade.
+    box(g, 24.6, 0.14, 1.2, 0, 23.6, centralFace + 0.45, moulding, 'Central corps cornice cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

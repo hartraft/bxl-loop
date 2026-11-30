@@ -4393,3 +4393,7 @@ testCase('Perron cheek wall strings', () => {
 testCase('Garden railing base course', () => {
   assert.match(palace, /'Garden railing base course'/);
 });
+
+testCase('Central corps cornice cap', () => {
+  assert.match(palace, /'Central corps cornice cap'/);
+});
