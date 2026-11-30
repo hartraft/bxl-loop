@@ -3047,3 +3047,8 @@ testCase('continuous plinths carry the east and west park railings', () => {
 testCase('caps finish the imposts of the wing ground-floor arcades', () => {
   assert.match(palace, /'Wing arcade impost cap'/);
 });
+
+testCase('lamp standards light the Place du Trone', () => {
+  assert.match(palace, /'Place du Trone lamp'/);
+  assert.match(palace, /'Place du Trone lamp globe'/);
+});

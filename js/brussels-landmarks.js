@@ -9587,6 +9587,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.4, 0.3, 340, side * 172, 0.15, 232, materials.paleStone, 'Park railing plinth');
     }
+
+    // Lamp standards light the Place du Trone around the Leopold II statue.
+    for (const side of [-1, 1]) {
+      cylinder(g, 0.07, 0.11, 5, -120 + side * 7, 2.5, -52, materials.dark, 8).name = 'Place du Trone lamp';
+      mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, -120 + side * 7, 5.2, -52, 'Place du Trone lamp globe');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
