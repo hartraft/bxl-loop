@@ -8768,6 +8768,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A projecting plinth bases the Place Royale facade block.
     box(g, 72, 0.6, 19, 0, 0.3, 505, materials.paleStone, 'Place Royale base plinth');
+
+    // A parapet wall hides the roof of the Place Royale facade block.
+    box(g, 72, 0.8, 1.0, 0, 13.2, 496.2, materials.warmStone, 'Place Royale parapet');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

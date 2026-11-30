@@ -2438,3 +2438,7 @@ testCase('a cap closes the top of the second stylobate step', () => {
 testCase('a projecting plinth bases the Place Royale facade block', () => {
   assert.match(palace, /'Place Royale base plinth'/);
 });
+
+testCase('a parapet wall hides the Place Royale roof', () => {
+  assert.match(palace, /'Place Royale parapet'/);
+});
