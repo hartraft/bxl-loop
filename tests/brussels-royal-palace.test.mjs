@@ -3744,3 +3744,7 @@ testCase('Park main gate pier caps', () => {
 testCase('Rue de la Loi sett apron', () => {
   assert.match(palace, /'Rue de la Loi sett apron'/);
 });
+
+testCase('Godfrey rider sword', () => {
+  assert.match(palace, /'Godfrey rider sword'/);
+});

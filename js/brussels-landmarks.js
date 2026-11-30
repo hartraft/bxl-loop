@@ -10529,6 +10529,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett apron paves the Rue de la Loi at the park north exit.
     box(g, 344, 0.08, 6, 0, 0.05, 406, materials.pavingB, 'Rue de la Loi sett apron');
+
+    // The rider of the Godfrey statue raises a sword.
+    box(g, 0.14, 1.5, 0.14, 0.8, 7.8, 500, materials.bronze, 'Godfrey rider sword');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
