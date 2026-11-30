@@ -112,11 +112,34 @@ const bourseSurroundings = [
   { name: 'Cafe de la Bourse no. 78', x: 34, z: 130, hx: 15, hz: 8, maxY: 25 }
 ];
 
+// Parc du Cinquantenaire arcade (Charles Girault, 1905). Local +X = north, local +Z = east:
+// the triple arch spans north-south, and the avenue de Tervueren axis runs through the central
+// bay, so the three arch openings (central bay x -6.6..6.6) must stay open.
+const cinquantenaire = [
+  // The four massive piers of the triple arch.
+  { name: 'arcade west outer pier', x: -19, z: 0, hx: 2.1, hz: 4.0, maxY: 25 },
+  { name: 'arcade west inner pier', x: -8.4, z: 0, hx: 1.8, hz: 4.0, maxY: 25 },
+  { name: 'arcade east inner pier', x: 8.4, z: 0, hx: 1.8, hz: 4.0, maxY: 25 },
+  { name: 'arcade east outer pier', x: 19, z: 0, hx: 2.1, hz: 4.0, maxY: 25 },
+  // North Bordiau exhibition hall and the south museum pavilion flanking the axis.
+  { name: 'north Bordiau hall', x: -69, z: -7, hx: 17, hz: 13, maxY: 22 },
+  { name: 'south museum pavilion', x: 69, z: -7, hx: 16.5, hz: 12, maxY: 19 },
+  // The long museum wings beyond the hemicycle colonnade ends.
+  { name: 'north museum wing', x: -94, z: -8, hx: 21, hz: 11, maxY: 15 },
+  { name: 'south museum wing', x: 94, z: -8, hx: 21, hz: 11, maxY: 15 }
+];
+
+// Esplanade, park grounds and north-west corner pavilions (Great Mosque, Horta pavilion,
+// Pioneers in Congo monument) — added round by round.
+const cinquantenaireSurroundings = [];
+
 export const BRUSSELS_LANDMARK_COLLIDER_LAYOUT = Object.freeze({
   palaisDeJustice: Object.freeze(palaisDeJustice.map(Object.freeze)),
   montDesArts: Object.freeze(montDesArts.map(Object.freeze)),
   bourse: Object.freeze(bourse.map(Object.freeze)),
-  bourseSurroundings: Object.freeze(bourseSurroundings.map(Object.freeze))
+  bourseSurroundings: Object.freeze(bourseSurroundings.map(Object.freeze)),
+  cinquantenaire: Object.freeze(cinquantenaire.map(Object.freeze)),
+  cinquantenaireSurroundings: Object.freeze(cinquantenaireSurroundings.map(Object.freeze))
 });
 
 /** Convert local OBB descriptors into the shared world-space AABB + OBB collider format. */

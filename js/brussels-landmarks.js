@@ -130,7 +130,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     if (id === 'palaceSurroundings') root.rotation.y = Math.PI; // same frame as the palace: local +Z = north toward the park
     if (id === 'palaisDeJustice') root.rotation.y = PALAIS_DE_JUSTICE_ROTATION; // monumental entrance faces Place Poelaert (facade normal bearing ~42 deg)
     if (id === 'montDesArts') root.rotation.y = MONT_DES_ARTS_ROTATION; // local +Z points southeast; the garden descends northwest
-    if (id === 'cinquantenaire') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south
+    if (id === 'cinquantenaire' || id === 'cinquantenaireSurroundings') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south
     if (id === 'bourse' || id === 'bourseSurroundings') root.rotation.y = BOURSE_ROTATION; // main facade faces Place de la Bourse (bearing ~306 deg)
     build(root);
     if (id === 'grandPlace') {
@@ -9109,6 +9109,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Tunnel cut-through: leave a visible open corridor on the western approach rather than filling it with park lawn.
     box(g, 18, 0.12, 52, -115, 0.06, 38, materials.pavingEdge, 'Belliard tunnel approach hardscape');
+  });
+  addLandmark('cinquantenaireSurroundings', (g) => {
+    // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
+    // the arcade faces the city centre (local -Z, west, rue de la Loi axis) and the avenue de
+    // Tervueren axis leaves the central bay toward local +Z (east). The great esplanade lies
+    // in front of the arch on the -Z side; the hemicycle colonnade and museum wings are on +Z.
+    // Round 1 scaffold: rounds add the researched ground, water, pavilions and monuments.
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
