@@ -10981,6 +10981,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let ax = -200; ax <= -136; ax += 2.2) {
       mesh(g, new THREE.SphereGeometry(0.07, 8, 6), materials.dark, ax, 2.82, 66, 'Academy garden north grille finial');
     }
+
+    // Piers strengthen the Academy Palace boundary wall along the Rue Ducale.
+    for (let i = 0; i < 6; i++) {
+      box(g, 1.2, 3.6, 1.2, -204, 1.8, -6 + i * 12, materials.paleStone, 'Academy Rue Ducale wall pier');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

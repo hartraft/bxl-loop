@@ -4112,3 +4112,7 @@ testCase('Academy avant-corps window sills', () => {
 testCase('Academy garden grille finials', () => {
   assert.match(palace, /'Academy garden north grille finial'/);
 });
+
+testCase('Academy Rue Ducale wall piers', () => {
+  assert.match(palace, /'Academy Rue Ducale wall pier'/);
+});
