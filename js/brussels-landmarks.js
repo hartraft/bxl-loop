@@ -17829,6 +17829,83 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 6, 0.04, 4, -20, 0.34, 12, materials.pavingA, 'GdN forecourt paving patch');
     // Round 975: carriageway patch on bd Roi Albert II.
     box(g, 10, 0.03, 6, -20, 0.33, -160, materials.dark, 'GdN bd Albert II carriageway patch');
+    // Round 976: no-smoking sign at the main portal (interdiction de fumer).
+    box(g, 0.8, 0.8, 0.06, -8, 3, 0.2, materials.plaster, 'GdN no-smoking sign (interdiction de fumer) portal');
+    // Round 977: dog waste bag dispenser on the forecourt.
+    box(g, 0.5, 0.8, 0.3, -12, 1.2, 88, materials.dark, 'GdN dog bag dispenser (distributeur sacs canins)');
+    // Round 978: community notice board (tableau d'affichage) on Place du Nord + frame.
+    box(g, 1.8, 1.2, 0.08, 196, 1.5, 50, materials.plaster, "GdN Place du Nord notice board (tableau d'affichage)");
+    box(g, 2, 1.4, 0.06, 196, 1.5, 49.9, materials.dark, 'GdN notice board frame');
+    // Round 979: taxi phone (telephone pour taxis) at the stand + pole.
+    box(g, 0.5, 0.7, 0.2, 26, 2.2, 44, materials.enamelBlue, 'GdN taxi phone (telephone taxis)');
+    cylinder(g, 0.05, 0.07, 2.2, 26, 1.1, 44, materials.dark, 8).name = 'GdN taxi phone pole';
+    // Round 980: ATM (distributeur de billets) against the west facade + screen.
+    box(g, 1.2, 2.2, 0.8, -80, 1.4, 0.5, materials.dark, 'GdN forecourt ATM (distributeur billets)');
+    box(g, 0.8, 0.5, 0.05, -80, 1.8, 0.92, materials.glass, 'GdN ATM screen');
+    // Round 981: parcel locker row (lockers colis) against the facade.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.6, 0.4), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-70 + i * 0.6, 1.1, 0.5); d.updateMatrix(); pl.setMatrixAt(i, d.matrix); }
+      pl.count = 6; pl.name = 'GdN parcel lockers (lockers colis)';
+      g.add(pl);
+    }
+    // Round 982: parcel locker touch screen.
+    box(g, 0.8, 0.5, 0.05, -67, 2, 0.92, materials.glass, 'GdN parcel locker screen');
+    // Round 983: cafe menu board (ardoise) on the terrace.
+    box(g, 0.8, 1, 0.05, 128, 1.2, 92, materials.dark, 'GdN cafe menu board (ardoise)');
+    // Round 984: shop hours plate (heures d'ouverture) on the rue du Progres frontage.
+    box(g, 0.6, 0.3, 0.05, 168, 2.2, 117.4, materials.plaster, "GdN shop hours plate (heures d'ouverture)");
+    // Round 985: direction sign to quai de Willebroeck (bd Bolivar continues east) + pole.
+    box(g, 2.6, 0.8, 0.1, 70, 3.4, -30, materials.enamelBlue, 'GdN sign quai de Willebroeck');
+    cylinder(g, 0.06, 0.08, 2.8, 70, 1.4, -30, materials.dark, 8).name = 'GdN Willebroeck sign pole';
+    // Round 986: direction sign to the Proximus Towers / North Galaxy (bd Albert II 27) + pole.
+    box(g, 3, 0.8, 0.1, 20, 3.2, -150.5, materials.enamelBlue, 'GdN sign Proximus Towers / North Galaxy (bd Albert II 27)');
+    cylinder(g, 0.06, 0.08, 2.6, 20, 1.6, -150.5, materials.dark, 8).name = 'GdN towers sign pole';
+    // Round 987: direction sign to Place Rogier (tour Rogier, 137 m, 2006) + pole.
+    box(g, 2.6, 0.8, 0.1, 210, 3, 88, materials.enamelBlue, 'GdN sign Place Rogier (tour Rogier, 137 m)');
+    cylinder(g, 0.06, 0.08, 2.6, 210, 1.5, 88, materials.dark, 8).name = 'GdN Rogier sign pole';
+    // Round 988: exit sign (SORTIE) toward rue du Progres.
+    box(g, 1.6, 0.5, 0.1, 5, 3, 0.2, materials.green, 'GdN exit sign (SORTIE) rue du Progres');
+    // Round 989: first-aid sign (premiers secours) at the portal.
+    box(g, 1.2, 0.5, 0.1, -5, 3.4, 0.2, materials.plaster, 'GdN first-aid sign (premiers secours)');
+    // Round 990: premetro level indicator (niveau -2) on the kiosk.
+    box(g, 0.8, 0.4, 0.06, -26.5, 2.6, 52.55, materials.enamelBlue, 'GdN kiosk level sign (niveau -2)');
+    // Round 991: line direction arrows (lignes 3 4 25 55) above the tunnel exit.
+    box(g, 2, 0.5, 0.08, -145, 4.2, 93.25, materials.enamelBlue, 'GdN tunnel exit line arrows (lignes 3 4 25 55)');
+    // Round 992: departures board (tableau des departs) at the central rue d'Aerschot kiosk.
+    box(g, 3, 1.2, 0.1, 0, 2.6, -120.8, materials.dark, 'GdN Aerschot central departures board');
+    // Round 993: queue barriers (garde-corps de file) at the three Aerschot kiosks.
+    {
+      const qb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.8, 2), materials.dark, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (const ox of [-3.5, 3.5]) { d.position.set(cx + ox, 0.4, -125); d.updateMatrix(); qb.setMatrixAt(n++, d.matrix); }
+      qb.count = n; qb.name = 'GdN Aerschot kiosk queue barriers';
+      g.add(qb);
+    }
+    // Round 994: cyclist dismount sign (priere de descendre du velo) at the rue du Progres cycle entry + pole.
+    box(g, 1.2, 0.6, 0.08, -60, 2.6, 94, materials.plaster, 'GdN dismount sign (priere de descendre du velo)');
+    cylinder(g, 0.06, 0.08, 2.6, -60, 1.3, 94, materials.dark, 8).name = 'GdN dismount sign pole';
+    // Round 995: cycle lane entry arrow on bd Roi Albert II.
+    box(g, 2, 0.05, 1, -95, 0.35, -165, materials.plaster, 'GdN cycle lane entry arrow bd Albert II');
+    // Round 996: heritage plaque of Place du Nord (place amenagee en 1956).
+    box(g, 1.2, 0.6, 0.08, 190.2, 1.8, 59, materials.bronze, 'GdN PdN heritage plaque (place amenagee en 1956)');
+    // Round 997: heritage plaque of the station (1938-1956, Saintenoy; monument classe 2025).
+    box(g, 1.4, 0.7, 0.1, 8, 2.4, 0.2, materials.bronze, 'GdN station heritage plaque (1938-1956, monument 2025)');
+    // Round 998: air quality sensor + solar panel on a rue du Progres lamp post.
+    box(g, 0.3, 0.5, 0.2, -72, 5, 93.8, materials.dark, 'GdN air quality sensor (capteur qualite air)');
+    box(g, 0.3, 0.02, 0.2, -72, 5.5, 93.8, materials.slate, 'GdN sensor solar panel');
+    // Round 999: noise sensor (sonometre) on another lamp post.
+    box(g, 0.25, 0.4, 0.15, 20, 5, 93.8, materials.dark, 'GdN noise sensor (sonometre)');
+    // Round 1000: tree guards (protections d'arbres) around the bd Albert II plane trees — 1000-round completion.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.5, 0.15), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 32, 0.55, -147.7); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 8; tg.name = "GdN tree guards (protections d'arbres) bd Albert II";
+      g.add(tg);
+    }
     // __GDN_SURR_ROUNDS__
   });
 

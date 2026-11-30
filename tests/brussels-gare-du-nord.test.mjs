@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 975;
+const EXPECTED_ROUNDS = 1000;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1306,4 +1306,36 @@ testCase('rounds 967-975: overbridge sidewalks + tactile + kerbs + ramp tactile,
   assert.match(surroundings, /'GdN Place du Nord paving patch'/);
   assert.match(surroundings, /'GdN forecourt paving patch'/);
   assert.match(surroundings, /'GdN bd Albert II carriageway patch'/);
+});
+
+testCase('rounds 976-988: portal signs (no-smoking, SORTIE, first-aid), dog-bag dispenser, PdN notice board, taxi phone, ATM + screen, parcel lockers + screen, menu board, hours plate, direction signs (Willebroeck / towers / Rogier) + poles', () => {
+  assert.match(surroundings, /'GdN no-smoking sign \(interdiction de fumer\) portal'/);
+  assert.match(surroundings, /'GdN dog bag dispenser \(distributeur sacs canins\)'/);
+  assert.match(surroundings, /tableau d'affichage/);
+  assert.match(surroundings, /'GdN taxi phone \(telephone taxis\)'/);
+  assert.match(surroundings, /'GdN forecourt ATM \(distributeur billets\)'/);
+  assert.match(surroundings, /'GdN ATM screen'/);
+  assert.match(surroundings, /pl\.name = 'GdN parcel lockers \(lockers colis\)'/);
+  assert.match(surroundings, /'GdN parcel locker screen'/);
+  assert.match(surroundings, /'GdN cafe menu board \(ardoise\)'/);
+  assert.match(surroundings, /heures d'ouverture/);
+  assert.match(surroundings, /'GdN sign quai de Willebroeck'/);
+  assert.match(surroundings, /'GdN sign Proximus Towers \/ North Galaxy \(bd Albert II 27\)'/);
+  assert.match(surroundings, /'GdN sign Place Rogier \(tour Rogier, 137 m\)'/);
+  assert.match(surroundings, /'GdN exit sign \(SORTIE\) rue du Progres'/);
+  assert.match(surroundings, /'GdN first-aid sign \(premiers secours\)'/);
+});
+
+testCase('rounds 989-1000: kiosk level sign, tunnel line arrows, Aerschot departures board + queue barriers, dismount sign, cycle entry arrow, heritage plaques (PdN 1956 / station 1938-1956 monument 2025), air + noise sensors, tree guards — 1000 rounds complete', () => {
+  assert.match(surroundings, /'GdN kiosk level sign \(niveau -2\)'/);
+  assert.match(surroundings, /'GdN tunnel exit line arrows \(lignes 3 4 25 55\)'/);
+  assert.match(surroundings, /'GdN Aerschot central departures board'/);
+  assert.match(surroundings, /qb\.name = 'GdN Aerschot kiosk queue barriers'/);
+  assert.match(surroundings, /'GdN dismount sign \(priere de descendre du velo\)'/);
+  assert.match(surroundings, /'GdN cycle lane entry arrow bd Albert II'/);
+  assert.match(surroundings, /'GdN PdN heritage plaque \(place amenagee en 1956\)'/);
+  assert.match(surroundings, /'GdN station heritage plaque \(1938-1956, monument 2025\)'/);
+  assert.match(surroundings, /'GdN air quality sensor \(capteur qualite air\)'/);
+  assert.match(surroundings, /'GdN noise sensor \(sonometre\)'/);
+  assert.match(surroundings, /tg\.name = "GdN tree guards \(protections d'arbres\) bd Albert II"/);
 });
