@@ -2446,3 +2446,7 @@ testCase('a parapet wall hides the Place Royale roof', () => {
 testCase('plantings fill the wing balcony flower boxes', () => {
   assert.match(palace, /'Wing flower box planting'/);
 });
+
+testCase('a ring of setts surrounds the Godfrey statue base', () => {
+  assert.match(palace, /'Godfrey base sett ring'/);
+});
