@@ -1763,3 +1763,9 @@ test('rounds 1681-1700: Broodhuis batch P — arcade springer beads, gallery bal
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1701-1720: square batch P — cobble row end pins, north/south kerb face beads, street mouth threshold studs, UNESCO plaque rim beads, street sign top rail pins, glare shield top dots, forecourt rings, center star points/vertices, diagonal joint beads, wear patch pins, gully studs, crosswalk end dots, chain sag beads, tactile base beads, junction pins, ramp studs, perimeter corner beads', () => {
+  for (const s of ['Grand-Place cobble row end gold pins', 'Grand-Place north kerb face mid gold beads', 'Grand-Place south kerb face mid gold beads', 'Grand-Place street mouth threshold gold studs', 'Grand-Place UNESCO plaque lower rim gold beads', 'Grand-Place street sign top rail gold pins', 'Grand-Place glare shield top edge gold dots', 'Grand-Place Town Hall forecourt ring gold pins', 'Grand-Place Broodhuis forecourt ring gold pins', 'Grand-Place center star outer point gold beads', 'Grand-Place center star inner vertex gold dots', 'Grand-Place paving diagonal joint gold beads', 'Grand-Place cobble wear patch center gold pins', 'Grand-Place gully grate top gold studs', 'Grand-Place crosswalk stripe end gold dots', 'Grand-Place bollard chain sag mid gold beads', 'Grand-Place tactile strip base gold beads', 'Grand-Place junction box cover top gold pins', 'Grand-Place ramp edge gold studs', 'Grand-Place perimeter corner gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
