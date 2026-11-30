@@ -2687,3 +2687,8 @@ testCase('mullions divide the south avant-corps windows', () => {
   assert.match(palace, /'South window mullion'/);
   assert.match(palace, /'South ground window mullion'/);
 });
+
+testCase('keystones crown the south avant-corps windows', () => {
+  assert.match(palace, /'South window keystone'/);
+  assert.match(palace, /'South ground window keystone'/);
+});
