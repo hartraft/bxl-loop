@@ -9230,6 +9230,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.6, 0.08, 0.6, cx, 1.04, cz, materials.paleStone, 'Place Royale bollard cap');
       }
     }
+
+    // Threshold stones span the Place Royale colonnade doors.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.08, 2.8, side * 35.6, 0.06, 500, materials.pavingEdge, 'Place Royale colonnade threshold');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

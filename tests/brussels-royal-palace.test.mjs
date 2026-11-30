@@ -2815,3 +2815,7 @@ testCase('a mullion divides the south avant-corps door fanlight', () => {
 testCase('cap stones finish the Place Royale square bollards', () => {
   assert.match(palace, /'Place Royale bollard cap'/);
 });
+
+testCase('threshold stones span the Place Royale colonnade doors', () => {
+  assert.match(palace, /'Place Royale colonnade threshold'/);
+});
