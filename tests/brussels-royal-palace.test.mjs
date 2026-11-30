@@ -2418,3 +2418,7 @@ testCase('end blocks close both ends of each wing balcony rail cap', () => {
 testCase('keystones crown the Place Royale arcade openings', () => {
   assert.match(palace, /'Place Royale arcade keystone'/);
 });
+
+testCase('impost blocks spring the arches of the Place Royale arcade', () => {
+  assert.match(palace, /'Place Royale impost block'/);
+});

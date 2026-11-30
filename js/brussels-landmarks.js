@@ -8743,6 +8743,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 0.4, 0.5, 0.35, -24 + i * 6, 4.7, 496.0, materials.warmStone, 'Place Royale arcade keystone');
     }
+
+    // Impost blocks spring the arches of the Place Royale arcade.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 0.3, 0.4, ax + side * 1.7, 4.5, 496.0, materials.warmStone, 'Place Royale impost block');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
