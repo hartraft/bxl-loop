@@ -7159,6 +7159,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A ring bases the dome lantern on the dome crown.
     cylinder(g, 1.25, 1.3, 0.2, 0, 38.2, -1, ashlar, 10).name = 'Dome lantern base ring';
+
+    // String courses band the south rear avant-corps (Throne Room) of the palace.
+    box(g, 24, 0.22, 0.3, 0, 15.5, -63.55, ashlar, 'South string course piano');
+    box(g, 24, 0.22, 0.3, 0, 8.5, -63.55, ashlar, 'South string course ground');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
