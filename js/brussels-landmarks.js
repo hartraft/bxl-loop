@@ -1615,6 +1615,1107 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(root, 0.28, 1.05, 0.12, 0, height + 0.95, 0.3, materials.gold, name + ' St Barbara statue');
       mesh(root, new THREE.SphereGeometry(0.15, 8, 6), materials.gold, 0, height + 1.65, 0.3, name + ' St Barbara statue head');
     }
+    const gd9 = new THREE.Object3D();
+    // R424: fine horizontal coursing grooves score every guild-house facade, as the real
+    // Gobertange/Euville stone is coursed.
+    {
+      const rows = Math.floor(height / 0.9);
+      const coursing = new THREE.InstancedMesh(new THREE.BoxGeometry(width - 0.4, 0.04, 0.03), materials.dark, rows);
+      for (let r = 0; r < rows; r++) { gd9.position.set(0, 1.6 + r * 0.9, 0.17); gd9.updateMatrix(); coursing.setMatrixAt(r, gd9.matrix); }
+      coursing.count = rows; coursing.name = name + ' facade coursing grooves'; root.add(coursing);
+    }
+    // R425: pilaster capital blocks at each string-course crossing.
+    {
+      const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.16, 0.22), stone, (bays + 1) * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let i = 0; i <= bays; i++) {
+          const px = -width / 2 + 0.7 + i * (width - 1.4) / bays;
+          gd9.position.set(px, wy - 1.3, 0.16); gd9.updateMatrix(); caps.setMatrixAt(n++, gd9.matrix);
+        }
+      }
+      caps.count = n; caps.name = name + ' pilaster string-course capitals'; root.add(caps);
+    }
+    // R426: label stops terminate every window hood mould end.
+    {
+      const stops = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.22, 0.2), materials.dark, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd9.position.set(wx + side * 0.72, wy + 0.88, 0.2); gd9.updateMatrix(); stops.setMatrixAt(n++, gd9.matrix); }
+        }
+      }
+      stops.count = n; stops.name = name + ' window hood label stops'; root.add(stops);
+    }
+    // R427: sloped water tables cap each arcade pier base.
+    {
+      const wts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.44, 0.06, 0.6), materials.dark, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd9.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 0.62, 0.4); gd9.rotation.x = 0.1; gd9.updateMatrix(); wts.setMatrixAt(n++, gd9.matrix); gd9.rotation.x = 0; }
+      }
+      wts.count = n; wts.name = name + ' arcade pier base water tables'; root.add(wts);
+    }
+    // R428: corbel brackets under every cornice modillion.
+    {
+      const cb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.3, 0.3), materials.warmStone, modillionCount);
+      for (let i = 0; i < modillionCount; i++) { gd9.position.set(-width / 2 + 0.5 + i * (width - 1) / (modillionCount - 1), height - 0.75, 0.3); gd9.updateMatrix(); cb.setMatrixAt(i, gd9.matrix); }
+      cb.count = modillionCount; cb.name = name + ' cornice bracket corbels'; root.add(cb);
+    }
+    // R429: recessed dark panel inside the gable pediment.
+    box(root, Math.min(3, width - 4), 1.4, 0.06, 0, height + 0.7, 0.14, materials.dark, name + ' gable pediment recess');
+    // R430: a keystone crowns each attic window.
+    {
+      const ks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.26, 0.16), stone, 2);
+      for (let i = 0; i < 2; i++) { gd9.position.set((i === 0 ? -1 : 1) * 0.55, height + 1.66, 0.18); gd9.updateMatrix(); ks.setMatrixAt(i, gd9.matrix); }
+      ks.count = 2; ks.name = name + ' attic window keystones'; root.add(ks);
+    }
+    // R431: coping stones close the roof tile courses at both eaves.
+    {
+      const cop = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.12, depth + 0.3), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gd9.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.1), height + 0.32, -depth / 2); gd9.updateMatrix(); cop.setMatrixAt(i, gd9.matrix); }
+      cop.count = 2; cop.name = name + ' eave coping stones'; root.add(cop);
+    }
+    // R432: flared shoe outlets at the foot of each downpipe.
+    {
+      const shoes = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.05, 0.16, 8), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd9.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), 0.12, 0.28); gd9.updateMatrix(); shoes.setMatrixAt(i, gd9.matrix); }
+      shoes.count = 2; shoes.name = name + ' downpipe shoe outlets'; root.add(shoes);
+    }
+    // R433: glazing bars divide each door fanlight.
+    {
+      const fb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.8, 0.04), materials.dark, 5);
+      for (let i = 0; i < 5; i++) { gd9.position.set(-0.32 + i * 0.16, 3.02, 0.5); gd9.updateMatrix(); fb.setMatrixAt(i, gd9.matrix); }
+      fb.count = 5; fb.name = name + ' fanlight glazing bars'; root.add(fb);
+    }
+    // R434: gilded angle brackets carry each awning.
+    {
+      const ab = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.05), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd9.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.2), 3.85, 0.7); gd9.updateMatrix(); ab.setMatrixAt(n++, gd9.matrix); }
+      }
+      ab.count = n; ab.name = name + ' awning gilded brackets'; root.add(ab);
+    }
+    // R435: top rails stiffen each pair of shutters.
+    {
+      const tr = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.05, 0.06), materials.dark, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd9.position.set(wx, wy + 0.82, 0.1); gd9.updateMatrix(); tr.setMatrixAt(n++, gd9.matrix); }
+      }
+      tr.count = n; tr.name = name + ' shutter top rails'; root.add(tr);
+    }
+    // R436: corner blocks terminate each string course.
+    {
+      const scb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.24, 0.24), materials.warmStone, floors * 2);
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (const side of [-1, 1]) { gd9.position.set(side * (width / 2 - 0.15), wy - 1.24, 0.2); gd9.updateMatrix(); scb.setMatrixAt(n++, gd9.matrix); }
+      }
+      scb.count = n; scb.name = name + ' string course corner blocks'; root.add(scb);
+    }
+    // R437: a hood mould shelters the gable oculus.
+    box(root, 1.2, 0.14, 0.18, 0, height + 2.02, 0.18, stone, name + ' gable oculus hood mould');
+    // R438: oversized plinth corner stones anchor the facade ends.
+    {
+      const pc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 1.5, 0.5), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gd9.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.2), 0.75, 0.2); gd9.updateMatrix(); pc.setMatrixAt(i, gd9.matrix); }
+      pc.count = 2; pc.name = name + ' plinth corner stones'; root.add(pc);
+    }
+    // R439: gilded edge trim runs along each arcade soffit.
+    {
+      const st = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.04, 0.05), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd9.position.set(wx, 3.16, 0.5); gd9.updateMatrix(); st.setMatrixAt(bay, gd9.matrix); }
+      st.count = bays; st.name = name + ' arcade soffit gold trim'; root.add(st);
+    }
+    // R440: a gilded ball crowns each door pediment.
+    mesh(root, new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 0, 3.42, 0.44, name + ' door pediment finial ball');
+    // R441: end blocks close each window sill.
+    {
+      const eb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.12, 0.2), materials.warmStone, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd9.position.set(wx + side * 0.62, wy - 0.78, 0.2); gd9.updateMatrix(); eb.setMatrixAt(n++, gd9.matrix); }
+        }
+      }
+      eb.count = n; eb.name = name + ' window sill end blocks'; root.add(eb);
+    }
+    // R442: a long coping stone caps the cornice.
+    box(root, width + 0.9, 0.1, 0.5, 0, height + 0.08, -depth / 2, materials.warmStone, name + ' cornice coping stone');
+    // R443: a bronze name/number cartouche hangs beside the door, as the real houses carry.
+    box(root, 0.6, 0.34, 0.06, width / 2 - 1.3, 2.6, 0.36, materials.bronze, name + ' house name cartouche');
+    const gd10 = new THREE.Object3D();
+    // R504: glazing muntin crosses divide each window (croisillons), as on the real houses.
+    {
+      const mu = new THREE.InstancedMesh(new THREE.BoxGeometry(1.05, 0.05, 0.05), materials.dark, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          gd10.position.set(wx, wy, 0.14); gd10.updateMatrix(); mu.setMatrixAt(n++, gd10.matrix);
+          gd10.rotation.y = Math.PI / 2; gd10.position.set(wx, wy, 0.14); gd10.updateMatrix(); mu.setMatrixAt(n++, gd10.matrix); gd10.rotation.y = 0;
+        }
+      }
+      mu.count = n; mu.name = name + ' window glazing muntins'; root.add(mu);
+    }
+    // R505: bottom rails stiffen each shutter pair at the sill.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.05, 0.06), materials.dark, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd10.position.set(wx, wy - 0.78, 0.1); gd10.updateMatrix(); br.setMatrixAt(n++, gd10.matrix); }
+      }
+      br.count = n; br.name = name + ' shutter bottom rails'; root.add(br);
+    }
+    // R506: pilaster strips run down the arcade piers.
+    {
+      const ps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 3.2, 0.08), stone, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd10.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 1.9, 0.44); gd10.updateMatrix(); ps.setMatrixAt(n++, gd10.matrix); }
+      }
+      ps.count = n; ps.name = name + ' arcade pier pilaster strips'; root.add(ps);
+    }
+    // R507: inner scroll volutes inside the gable shoulder scrolls.
+    {
+      const iv = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.0), height + 0.62, 0.14); gd10.updateMatrix(); iv.setMatrixAt(i, gd10.matrix); }
+      iv.count = 2; iv.name = name + ' gable inner scrolls'; root.add(iv);
+    }
+    // R508: side frames around each attic window.
+    {
+      const af = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.76, 0.08), stone, 4);
+      let n = 0;
+      for (let i = 0; i < 2; i++) for (const side of [-1, 1]) { gd10.position.set((i === 0 ? -1 : 1) * 0.55 + side * 0.3, height + 1.25, 0.14); gd10.updateMatrix(); af.setMatrixAt(n++, gd10.matrix); }
+      af.count = n; af.name = name + ' attic window side frames'; root.add(af);
+    }
+    // R509: a recessed fascia panel in the cornice.
+    box(root, width + 0.7, 0.3, 0.1, 0, height - 0.35, 0.14, materials.dark, name + ' cornice fascia panel');
+    // R510: gilded line along the door lintel.
+    box(root, 1.5, 0.05, 0.06, 0, 2.95, 0.46, materials.gold, name + ' door lintel gold line');
+    // R511: gilded drip edges under every window cill.
+    {
+      const de = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.04, 0.06), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd10.position.set(wx, wy - 0.82, 0.2); gd10.updateMatrix(); de.setMatrixAt(n++, gd10.matrix); }
+      }
+      de.count = n; de.name = name + ' window cill gold drip edges'; root.add(de);
+    }
+    // R512: drip groove along the plinth top.
+    box(root, width + 0.5, 0.04, 0.06, 0, 1.42, 0.2, materials.dark, name + ' plinth top drip groove');
+    // R513: hip flashing where the roof meets the gable.
+    {
+      const hf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.06, gableHeight + 1.2), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.1), height + (gableHeight + 1.2) / 2, 0.12); gd10.rotation.z = (i === 0 ? 1 : -1) * 0.4; gd10.updateMatrix(); hf.setMatrixAt(i, gd10.matrix); gd10.rotation.z = 0; }
+      hf.count = 2; hf.name = name + ' gable hip flashing'; root.add(hf);
+    }
+    // R514: collars around the chimney stacks.
+    {
+      const co2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.65, 0.12, 0.65), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.6), height + 1.0, -depth / 2 + 1.6); gd10.updateMatrix(); co2.setMatrixAt(i, gd10.matrix); }
+      co2.count = 2; co2.name = name + ' chimney stack collars'; root.add(co2);
+    }
+    // R515: side tie cords on each awning scallop.
+    {
+      const tc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.25, 0.03), materials.dark, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd10.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.15), 3.5, 1.6); gd10.updateMatrix(); tc.setMatrixAt(n++, gd10.matrix); }
+      }
+      tc.count = n; tc.name = name + ' awning scallop tie cords'; root.add(tc);
+    }
+    // R516: edge trim on the terrace tables of the brasserie houses.
+    if (spec.terrace) {
+      const te = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.04, 0.06), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd10.position.set(wx, 0.82, 2.4); gd10.updateMatrix(); te.setMatrixAt(bay, gd10.matrix); }
+      te.count = bays; te.name = name + ' terrace table edge trim'; root.add(te);
+    }
+    // R517: bottom rail on the hanging shop sign.
+    box(root, 0.46, 0.05, 0.06, 0, 3.14, 1.05, materials.bronze, name + ' shop sign bottom rail');
+    // R518: gold side strips inside each window reveal.
+    {
+      const gs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 1.5, 0.06), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd10.position.set(wx + side * 0.6, wy, 0.18); gd10.updateMatrix(); gs.setMatrixAt(n++, gd10.matrix); }
+        }
+      }
+      gs.count = n; gs.name = name + ' reveal gold side strips'; root.add(gs);
+    }
+    // R519: corner urns at the gable base.
+    {
+      const gu = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.2, 0.4, 8), stone, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.8), height + 0.2, 0.14); gd10.updateMatrix(); gu.setMatrixAt(i, gd10.matrix); }
+      gu.count = 2; gu.name = name + ' gable base corner urns'; root.add(gu);
+    }
+    // R520: elbow joints at the top of each downpipe.
+    {
+      const el = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), height - 0.28, 0.28); gd10.updateMatrix(); el.setMatrixAt(i, gd10.matrix); }
+      el.count = 2; el.name = name + ' downpipe top elbows'; root.add(el);
+    }
+    // R521: gilded dots at each arcade arch apex.
+    {
+      const ad = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd10.position.set(wx, 3.5, 0.48); gd10.updateMatrix(); ad.setMatrixAt(bay, gd10.matrix); }
+      ad.count = bays; ad.name = name + ' arcade arch apex dots'; root.add(ad);
+    }
+    // R522: a sill under the door fanlight.
+    box(root, 0.95, 0.07, 0.1, 0, 2.62, 0.48, materials.warmStone, name + ' fanlight sill');
+    // R523: scroll blocks at the cornice ends.
+    {
+      const sb3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), stone, 2);
+      for (let i = 0; i < 2; i++) { gd10.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.3), height - 0.35, 0.1); gd10.updateMatrix(); sb3.setMatrixAt(i, gd10.matrix); }
+      sb3.count = 2; sb3.name = name + ' cornice end scroll blocks'; root.add(sb3);
+    }
+    const gd11 = new THREE.Object3D();
+    // R584: quoins alternate long/short on the facade corners, as in real chaînage d'angle.
+    {
+      const qa = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.9, 0.3), materials.warmStone, quoinRows);
+      for (let r = 0; r < quoinRows; r++) { const side = r % 2 ? 1 : -1; gd11.position.set(side * (width / 2 - 0.17), 1.3 + r * 0.85, 0.1); gd11.scale.set(1, r % 2 ? 1 : 0.62, 1); gd11.updateMatrix(); qa.setMatrixAt(r, gd11.matrix); gd11.scale.set(1, 1, 1); }
+      qa.count = quoinRows; qa.name = name + ' alternating corner quoins'; root.add(qa);
+    }
+    // R585: window glass reflection strips (diagonal glazing glints) on each window.
+    {
+      const gr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.06, 0.03), glowGlass, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd11.position.set(wx, wy + 0.3, 0.15); gd11.rotation.z = 0.5; gd11.updateMatrix(); gr.setMatrixAt(n++, gd11.matrix); gd11.rotation.z = 0; }
+      }
+      gr.count = n; gr.name = name + ' window glazing glints'; root.add(gr);
+    }
+    // R586: arcade arch impost caps in gold.
+    {
+      const ic2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd11.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 3.32, 0.44); gd11.updateMatrix(); ic2.setMatrixAt(n++, gd11.matrix); }
+      }
+      ic2.count = n; ic2.name = name + ' arcade impost gold caps'; root.add(ic2);
+    }
+    // R587: door surround architrave lines.
+    box(root, 1.5, 0.08, 0.1, 0, 2.98, 0.46, stone, name + ' door architrave top');
+    box(root, 0.08, 2.9, 0.1, -0.68, 1.75, 0.46, stone, name + ' door architrave left');
+    box(root, 0.08, 2.9, 0.1, 0.68, 1.75, 0.46, stone, name + ' door architrave right');
+    // R588: gable crest horizontal bar.
+    box(root, Math.min(2.4, width - 3), 0.08, 0.08, 0, height + gableHeight + 0.35, 0.1, materials.gold, name + ' gable crest bar');
+    // R589: roof tile course stagger joints.
+    {
+      const sj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.06, depth + 0.2), materials.dark, 12);
+      for (let i = 0; i < 12; i++) { gd11.position.set(-width / 2 + 1 + (i % 2) * 2.4 + i * 0.4, height + 0.25, -depth / 2 + 1 + Math.floor(i / 2) * 2.2); gd11.updateMatrix(); sj.setMatrixAt(i, gd11.matrix); }
+      sj.count = 12; sj.name = name + ' roof tile stagger joints'; root.add(sj);
+    }
+    // R590: awning top hinge barrels.
+    {
+      const hb2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 8).rotateZ(Math.PI / 2), materials.dark, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd11.position.set(wx, 3.95, 0.55); gd11.updateMatrix(); hb2.setMatrixAt(bay, gd11.matrix); }
+      hb2.count = bays; hb2.name = name + ' awning top hinge barrels'; root.add(hb2);
+    }
+    // R591: shutter hinge knuckles.
+    {
+      const hk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 0.14, 6), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd11.position.set(wx + side * 0.82, wy + 0.3, 0.08); gd11.updateMatrix(); hk.setMatrixAt(n++, gd11.matrix); }
+        }
+      }
+      hk.count = n; hk.name = name + ' shutter hinge knuckles'; root.add(hk);
+    }
+    // R592: cornice drip edge under the gold cornice.
+    box(root, width + 0.9, 0.05, 0.12, 0, height - 0.72, 0.16, materials.dark, name + ' cornice drip edge');
+    // R593: plinth chamfer.
+    box(root, width + 0.55, 0.06, 0.42, 0, 1.36, 0.3, materials.dark, name + ' plinth chamfer');
+    // R594: gable oculus sill.
+    box(root, 1.1, 0.1, 0.18, 0, height + 1.28, 0.18, stone, name + ' gable oculus sill');
+    // R595: window hood side returns.
+    {
+      const hr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.3, 0.3), stone, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd11.position.set(wx + side * 0.68, wy + 0.6, 0.22); gd11.updateMatrix(); hr.setMatrixAt(n++, gd11.matrix); }
+        }
+      }
+      hr.count = n; hr.name = name + ' window hood side returns'; root.add(hr);
+    }
+    // R596: arcade pier gold base bands.
+    {
+      const gb2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.06, 0.6), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd11.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 0.55, 0.42); gd11.updateMatrix(); gb2.setMatrixAt(n++, gd11.matrix); }
+      }
+      gb2.count = n; gb2.name = name + ' arcade pier gold base bands'; root.add(gb2);
+    }
+    // R597: door threshold wear groove.
+    box(root, 1.1, 0.03, 0.06, 0, 0.1, 0.62, materials.dark, name + ' door threshold wear groove');
+    // R598: chimney smoke vent slots in the pots.
+    {
+      const vs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.06, 0.08), materials.dark, 4);
+      for (let i = 0; i < 4; i++) { const side = i < 2 ? -1 : 1; gd11.position.set(side * (width / 2 - 1.6) + (i % 2 ? 0.12 : -0.12), height + 2.34, -depth / 2 + 1.6); gd11.updateMatrix(); vs.setMatrixAt(i, gd11.matrix); }
+      vs.count = 4; vs.name = name + ' chimney pot vent slots'; root.add(vs);
+    }
+    // R599: gable pediment side urns.
+    {
+      const pu = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 0.32, 8), stone, 2);
+      for (let i = 0; i < 2; i++) { gd11.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.6), height + 0.16, 0.14); gd11.updateMatrix(); pu.setMatrixAt(i, gd11.matrix); }
+      pu.count = 2; pu.name = name + ' gable pediment side urns'; root.add(pu);
+    }
+    // R600: shopfront kick plates below the glazing.
+    {
+      const kp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.18, 0.06), materials.bronze, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd11.position.set(wx, 0.15, 0.47); gd11.updateMatrix(); kp.setMatrixAt(bay, gd11.matrix); }
+      kp.count = bays; kp.name = name + ' shopfront kick plates'; root.add(kp);
+    }
+    // R601: attic window cross bars.
+    {
+      const ab3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 0.05), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd11.position.set((i === 0 ? -1 : 1) * 0.55, height + 1.25, 0.16); gd11.updateMatrix(); ab3.setMatrixAt(i, gd11.matrix); }
+      ab3.count = 2; ab3.name = name + ' attic window cross bars'; root.add(ab3);
+    }
+    // R602: string course gold corner balls.
+    {
+      const cb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, floors * 2);
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (const side of [-1, 1]) { gd11.position.set(side * (width / 2 - 0.15), wy - 1.24, 0.24); gd11.updateMatrix(); cb3.setMatrixAt(n++, gd11.matrix); }
+      }
+      cb3.count = n; cb3.name = name + ' string course corner balls'; root.add(cb3);
+    }
+    // R603: downpipe offset brackets mid-height.
+    {
+      const ob = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.1, 0.34), materials.dark, 4);
+      for (let i = 0; i < 2; i++) for (const r of [0, 1]) { gd11.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), 4 + r * 7, 0.3); gd11.updateMatrix(); ob.setMatrixAt(i * 2 + r, gd11.matrix); }
+      ob.count = 4; ob.name = name + ' downpipe offset brackets'; root.add(ob);
+    }
+    const gd12 = new THREE.Object3D();
+    // R664: gable edge stone coping.
+    box(root, 0.18, 0.1, gableHeight + 0.8, -width / 4, height + (gableHeight + 0.8) / 2, 0.1, materials.warmStone, name + ' gable edge coping left');
+    box(root, 0.18, 0.1, gableHeight + 0.8, width / 4, height + (gableHeight + 0.8) / 2, 0.1, materials.warmStone, name + ' gable edge coping right');
+    // R665: window reveal bottom shelves.
+    {
+      const bs2 = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.08, 0.2), stone, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd12.position.set(wx, wy - 0.85, 0.18); gd12.updateMatrix(); bs2.setMatrixAt(n++, gd12.matrix); }
+      }
+      bs2.count = n; bs2.name = name + ' window reveal bottom shelves'; root.add(bs2);
+    }
+    // R666: arcade arch inner gold lines.
+    {
+      const ig = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.05, 0.06), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd12.position.set(wx, 3.42, 0.5); gd12.updateMatrix(); ig.setMatrixAt(bay, gd12.matrix); }
+      ig.count = bays; ig.name = name + ' arcade arch inner gold lines'; root.add(ig);
+    }
+    // R667: door fanlight side bars.
+    {
+      const fs2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.8, 0.04), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set((i === 0 ? -1 : 1) * 0.4, 3.02, 0.5); gd12.updateMatrix(); fs2.setMatrixAt(i, gd12.matrix); }
+      fs2.count = 2; fs2.name = name + ' fanlight side bars'; root.add(fs2);
+    }
+    // R668: cornice modillion gold tips.
+    {
+      const mt3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, modillionCount);
+      for (let i = 0; i < modillionCount; i++) { gd12.position.set(-width / 2 + 0.5 + i * (width - 1) / (modillionCount - 1), height - 0.95, 0.36); gd12.updateMatrix(); mt3.setMatrixAt(i, gd12.matrix); }
+      mt3.count = modillionCount; mt3.name = name + ' modillion gold tips'; root.add(mt3);
+    }
+    // R669: plinth side drip channels.
+    {
+      const dc = new THREE.InstancedMesh(new THREE.BoxGeometry(width - 0.2, 0.04, 0.06), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set(0, 1.34, 0.18 + i * 0.1); gd12.updateMatrix(); dc.setMatrixAt(i, gd12.matrix); }
+      dc.count = 2; dc.name = name + ' plinth side drip channels'; root.add(dc);
+    }
+    // R670: gable attic window gold surrounds.
+    {
+      const ga = new THREE.InstancedMesh(new THREE.BoxGeometry(0.58, 0.78, 0.05), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set((i === 0 ? -1 : 1) * 0.55, height + 1.25, 0.15); gd12.updateMatrix(); ga.setMatrixAt(i, gd12.matrix); }
+      ga.count = 2; ga.name = name + ' attic window gold surrounds'; root.add(ga);
+    }
+    // R671: roof ridge gold pins.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { gd12.position.set(-width / 4 + i * width / 8, height + 0.55, -depth / 2); gd12.updateMatrix(); rp.setMatrixAt(i, gd12.matrix); }
+      rp.count = 5; rp.name = name + ' roof ridge gold pins'; root.add(rp);
+    }
+    // R672: awning valance side ties.
+    {
+      const vt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.4, 0.03), materials.dark, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd12.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 3.45, 1.6); gd12.updateMatrix(); vt.setMatrixAt(n++, gd12.matrix); }
+      }
+      vt.count = n; vt.name = name + ' valance side ties'; root.add(vt);
+    }
+    // R673: shop sign side chains.
+    {
+      const sc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.5, 0.03), materials.bronze, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set((i === 0 ? -1 : 1) * 0.3, 3.45, 0.85); gd12.updateMatrix(); sc.setMatrixAt(i, gd12.matrix); }
+      sc.count = 2; sc.name = name + ' shop sign side chains'; root.add(sc);
+    }
+    // R674: window shutter mid rails.
+    {
+      const mr = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.05, 0.06), materials.dark, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd12.position.set(wx, wy, 0.1); gd12.updateMatrix(); mr.setMatrixAt(n++, gd12.matrix); }
+      }
+      mr.count = n; mr.name = name + ' shutter mid rails'; root.add(mr);
+    }
+    // R675: gable oculus gold cross diagonal.
+    {
+      const od2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.04), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set(0, height + 1.6, 0.17); gd12.rotation.z = (i === 0 ? 1 : -1) * 0.7; gd12.updateMatrix(); od2.setMatrixAt(i, gd12.matrix); gd12.rotation.z = 0; }
+      od2.count = 2; od2.name = name + ' oculus gold diagonals'; root.add(od2);
+    }
+    // R676: arcade pier top gold rings.
+    {
+      const tr2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.24, 0.03, 6, 12).rotateX(Math.PI / 2), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd12.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 3.36, 0.44); gd12.updateMatrix(); tr2.setMatrixAt(n++, gd12.matrix); }
+      }
+      tr2.count = n; tr2.name = name + ' arcade pier top gold rings'; root.add(tr2);
+    }
+    // R677: chimney pot smoke caps (discs over the pots).
+    {
+      const sc2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 8), materials.dark, 4);
+      for (let i = 0; i < 4; i++) { const side = i < 2 ? -1 : 1; gd12.position.set(side * (width / 2 - 1.6) + (i % 2 ? 0.12 : -0.12), height + 2.36, -depth / 2 + 1.6); gd12.updateMatrix(); sc2.setMatrixAt(i, gd12.matrix); }
+      sc2.count = 4; sc2.name = name + ' chimney pot smoke caps'; root.add(sc2);
+    }
+    // R678: door fanlight gold hub.
+    mesh(root, new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 0, 3.02, 0.5, name + ' fanlight gold hub');
+    // R679: string course gold mid balls.
+    {
+      const mb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, floors);
+      for (let floor = 2; floor <= floors; floor++) { const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1)); gd12.position.set(0, wy - 1.24, 0.22); gd12.updateMatrix(); mb.setMatrixAt(floor - 2, gd12.matrix); }
+      mb.count = floors - 1; mb.name = name + ' string course gold mid balls'; root.add(mb);
+    }
+    // R680: gable pediment inner gold frame.
+    box(root, Math.min(2.8, width - 4.2), 0.06, 0.05, 0, height + 0.7, 0.18, materials.gold, name + ' pediment inner gold frame top');
+    box(root, Math.min(2.8, width - 4.2), 0.06, 0.05, 0, height + 0.12, 0.18, materials.gold, name + ' pediment inner gold frame bottom');
+    // R681: window sill center gold drops.
+    {
+      const cd4 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.06, 0.18, 6), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd12.position.set(wx, wy - 0.86, 0.22); gd12.updateMatrix(); cd4.setMatrixAt(n++, gd12.matrix); }
+      }
+      cd4.count = n; cd4.name = name + ' sill center gold drops'; root.add(cd4);
+    }
+    // R682: roof eave gold drip line.
+    box(root, width + 0.8, 0.04, 0.06, 0, height + 0.14, 0.4, materials.gold, name + ' eave gold drip line');
+    // R683: door threshold gold strip.
+    box(root, 1.2, 0.04, 0.05, 0, 0.08, 0.62, materials.gold, name + ' threshold gold strip');
+    const gd13 = new THREE.Object3D();
+    // R744: gilded volutes crest the gable apex, as on the real house gables.
+    {
+      const cv = new THREE.InstancedMesh(new THREE.TorusGeometry(0.16, 0.035, 6, 12), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd13.position.set((i === 0 ? -1 : 1) * 0.4, height + 1.92, 0.16); gd13.updateMatrix(); cv.setMatrixAt(i, gd13.matrix); }
+      cv.count = 2; cv.name = name + ' gable crest gold volutes'; root.add(cv);
+    }
+    // R745: stone apron panels sit under every window sill, as on the real facades.
+    {
+      const ap = new THREE.InstancedMesh(new THREE.BoxGeometry(0.95, 0.16, 0.07), materials.warmStone, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd13.position.set(wx, wy - 0.84, 0.17); gd13.updateMatrix(); ap.setMatrixAt(n++, gd13.matrix); }
+      }
+      ap.count = n; ap.name = name + ' window apron stone panels'; root.add(ap);
+    }
+    // R746: small gilded blocks flank each arcade keystone, as on the real arcade arches.
+    {
+      const ks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.28, 0.06), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd13.position.set(wx + side * 0.19, 3.42, 0.46); gd13.updateMatrix(); ks.setMatrixAt(n++, gd13.matrix); }
+      }
+      ks.count = n; ks.name = name + ' arcade keystone side gold blocks'; root.add(ks);
+    }
+    // R747: a bead row of gold crowns the door hood mould, as on the real house doors.
+    {
+      const db = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { gd13.position.set(-0.4 + i * 0.2, 3.3, 0.56); gd13.updateMatrix(); db.setMatrixAt(i, gd13.matrix); }
+      db.count = 5; db.name = name + ' door hood gold bead row'; root.add(db);
+    }
+    // R748: chamfered stones finish the plinth corners of the real facades.
+    {
+      const pc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.5, 0.24), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gd13.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.3), 0.25, 0.24); gd13.updateMatrix(); pc.setMatrixAt(i, gd13.matrix); }
+      pc.count = 2; pc.name = name + ' plinth corner chamfer stones'; root.add(pc);
+    }
+    // R749: gilded bands ring each chimney stack, as on the real roof chimneys.
+    {
+      const cb = new THREE.InstancedMesh(new THREE.TorusGeometry(0.2, 0.03, 6, 12).rotateX(Math.PI / 2), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const side = i < 2 ? -1 : 1; gd13.position.set(side * (width / 2 - 1.6) + (i % 2 ? 0.12 : -0.12), height + 2.05, -depth / 2 + 1.6); gd13.updateMatrix(); cb.setMatrixAt(i, gd13.matrix); }
+      cb.count = 4; cb.name = name + ' chimney stack gold bands'; root.add(cb);
+    }
+    // R750: gold finials cap the front rod of every café awning, as on the real rigging.
+    {
+      const af = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd13.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.18), 2.9, 1.5); gd13.updateMatrix(); af.setMatrixAt(n++, gd13.matrix); }
+      }
+      af.count = n; af.name = name + ' awning front rod gold finials'; root.add(af);
+    }
+    // R751: gilded strap loops fasten the top of each folded-back shutter, as on the real shutters.
+    {
+      const sl = new THREE.InstancedMesh(new THREE.TorusGeometry(0.09, 0.025, 6, 10), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd13.position.set(wx + side * 0.78, wy + 0.72, 0.12); gd13.updateMatrix(); sl.setMatrixAt(n++, gd13.matrix); }
+        }
+      }
+      sl.count = n; sl.name = name + ' shutter strap gold loops'; root.add(sl);
+    }
+    // R752: a gilded line runs along the cornice fascia, as on the real cornices.
+    box(root, width + 0.85, 0.05, 0.05, 0, height - 0.3, 0.21, materials.gold, name + ' cornice fascia gold line');
+    // R753: a gilded rail caps the gable base pediment, as on the real gable fronts.
+    box(root, Math.max(1.5, width - 3.2), 0.05, 0.05, 0, height + 1.86, 0.2, materials.gold, name + ' gable base top gold rail');
+    // R754: gold valley flashing seals the rear eave, as on the real lead roof edges.
+    box(root, width + 0.6, 0.06, 0.12, 0, height + 0.1, -depth + 0.45, materials.gold, name + ' rear eave gold valley flashing');
+    // R755: gilded collars ring the downpipes mid-height, as on the real rainwater goods.
+    {
+      const dc = new THREE.InstancedMesh(new THREE.TorusGeometry(0.07, 0.025, 6, 10).rotateX(Math.PI / 2), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd13.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), height * 0.55, 0.28); gd13.updateMatrix(); dc.setMatrixAt(i, gd13.matrix); }
+      dc.count = 2; dc.name = name + ' downpipe mid gold collars'; root.add(dc);
+    }
+    // R756: gilded transom bars divide the shopfront glass above the arcade, as in the real shops.
+    {
+      const tb = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.045, 0.045), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd13.position.set(wx, 2.78, 0.43); gd13.updateMatrix(); tb.setMatrixAt(bay, gd13.matrix); }
+      tb.count = bays; tb.name = name + ' shopfront transom gold bars'; root.add(tb);
+    }
+    // R757: gold bosses mark the corners of the door fanlight, as on the real door heads.
+    {
+      const fb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 8, 6), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) { gd13.position.set(sx * 0.45, 3.02 + sy * 0.28, 0.52); gd13.updateMatrix(); fb.setMatrixAt(n++, gd13.matrix); }
+      fb.count = n; fb.name = name + ' fanlight corner gold bosses'; root.add(fb);
+    }
+    // R758: gilded caps close the ends of every inter-floor string course, as on the real facades.
+    {
+      const sc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.14, 0.08), materials.gold, Math.max(1, floors - 1) * 2);
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (const side of [-1, 1]) { gd13.position.set(side * (width / 2 - 0.75), wy - 1.24, 0.24); gd13.updateMatrix(); sc.setMatrixAt(n++, gd13.matrix); }
+      }
+      sc.count = n; sc.name = name + ' string course end gold caps'; root.add(sc);
+    }
+    // R759: gold dots apex each gable attic hood mould, as on the real gable fronts.
+    {
+      const ad = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd13.position.set((i === 0 ? -1 : 1) * 0.55, height + 1.76, 0.24); gd13.updateMatrix(); ad.setMatrixAt(i, gd13.matrix); }
+      ad.count = 2; ad.name = name + ' attic hood gold apex dots'; root.add(ad);
+    }
+    // R760: a row of gilded balls copes the cornice top, as on the real cornice crowns.
+    {
+      const capN = Math.max(2, Math.round(width / 1.4));
+      const cb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, capN);
+      for (let i = 0; i < capN; i++) { gd13.position.set(-width / 2 + 0.7 + i * (width - 1.4) / (capN - 1), height + 0.06, 0.1); gd13.updateMatrix(); cb2.setMatrixAt(i, gd13.matrix); }
+      cb2.count = capN; cb2.name = name + ' cornice coping gold balls'; root.add(cb2);
+    }
+    // R761: gilded pins bed the door threshold, as on the real stone thresholds.
+    {
+      const tp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { gd13.position.set(-0.5 + i * 0.25, 0.1, 0.65); gd13.updateMatrix(); tp.setMatrixAt(i, gd13.matrix); }
+      tp.count = 5; tp.name = name + ' threshold gold pin dots'; root.add(tp);
+    }
+    // R762: gold balls close the ends of every awning valance, as on the real canvas edging.
+    {
+      const vb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd13.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.17), 2.85, 1.47); gd13.updateMatrix(); vb.setMatrixAt(n++, gd13.matrix); }
+      }
+      vb.count = n; vb.name = name + ' awning valance end gold balls'; root.add(vb);
+    }
+    // R763: gilded pins nose each step of a stepped gable, as on the real trapgevel steps.
+    {
+      const gn = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 6);
+      let n = 0;
+      for (let i = 0; i < 3; i++) {
+        for (const side of [-1, 1]) { gd13.position.set(side * (width / 2 - 1.2 - i * 1.15), height + 1.2 + i * 1.1, 0.2); gd13.updateMatrix(); gn.setMatrixAt(n++, gd13.matrix); }
+      }
+      gn.count = n; gn.name = name + ' stepped gable gold nosing pins'; root.add(gn);
+    }
+    const gd14 = new THREE.Object3D();
+    // R824: gilded bosses mark the four corners of every window frame, as on the real frames.
+    {
+      const wb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * floors * 4);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const sx of [-1, 1]) for (const sy of [-1, 1]) { gd14.position.set(wx + sx * 0.62, wy + sy * 0.82, 0.1); gd14.updateMatrix(); wb.setMatrixAt(n++, gd14.matrix); }
+        }
+      }
+      wb.count = n; wb.name = name + ' window frame gold corner bosses'; root.add(wb);
+    }
+    // R825: gilded rings bed the base of every arcade pier, as on the real arcade piers.
+    {
+      const segHalf = (width - 2.8) / bays / 2 - 0.1;
+      const pr = new THREE.InstancedMesh(new THREE.TorusGeometry(0.2, 0.03, 6, 12).rotateX(Math.PI / 2), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd14.position.set(wx + side * segHalf, 0.15, 0.42); gd14.updateMatrix(); pr.setMatrixAt(n++, gd14.matrix); }
+      }
+      pr.count = n; pr.name = name + ' arcade pier base gold rings'; root.add(pr);
+    }
+    // R826: a gilded edge line runs along each shopfront sill, as on the real shopfronts.
+    {
+      const se = new THREE.InstancedMesh(new THREE.BoxGeometry((width - 2.8) / bays - 0.2, 0.04, 0.05), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd14.position.set(wx, 0.12, 0.45); gd14.updateMatrix(); se.setMatrixAt(bay, gd14.matrix); }
+      se.count = bays; se.name = name + ' shopfront sill gold edge line'; root.add(se);
+    }
+    // R827: gilded hinge straps fasten the door leaves, as on the real doors.
+    {
+      const hs2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.3, 0.06), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sy of [1.0, 2.2]) { gd14.position.set(sx * 0.58, sy, 0.56); gd14.updateMatrix(); hs2.setMatrixAt(n++, gd14.matrix); }
+      hs2.count = n; hs2.name = name + ' door leaf gold hinge straps'; root.add(hs2);
+    }
+    // R828: gilded spokes radiate from the gable oculus, as on the real oculus tracery.
+    {
+      const sp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.04, 0.04), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; gd14.position.set(Math.cos(a) * 0.35, height + 0.85 + Math.sin(a) * 0.35, 0.2); gd14.rotation.z = a; gd14.updateMatrix(); sp.setMatrixAt(i, gd14.matrix); gd14.rotation.z = 0; }
+      sp.count = 6; sp.name = name + ' gable oculus gold spokes'; root.add(sp);
+    }
+    // R829: gilded dots hang under each cornice modillion, as on the real corbelled cornices.
+    {
+      const mc = Math.max(4, Math.round(width / 1.2));
+      const md = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, mc);
+      for (let i = 0; i < mc; i++) { gd14.position.set(-width / 2 + 0.5 + i * (width - 1.0) / (mc - 1), height - 1.05, 0.16); gd14.updateMatrix(); md.setMatrixAt(i, gd14.matrix); }
+      md.count = mc; md.name = name + ' modillion under gold dots'; root.add(md);
+    }
+    // R830: gilded pins mark the middle of each quoin block, as on the real quoins.
+    {
+      const qr = Math.max(3, Math.floor((height - 2.2) / 0.85));
+      const qp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, qr * 2);
+      let n = 0;
+      for (let r = 0; r < qr; r++) {
+        for (const side of [-1, 1]) { gd14.position.set(side * (width / 2 - 0.17), 1.3 + r * 0.85 + 0.4, 0.22); gd14.updateMatrix(); qp.setMatrixAt(n++, gd14.matrix); }
+      }
+      qp.count = n; qp.name = name + ' quoin mid gold pins'; root.add(qp);
+    }
+    // R831: a gilded strip ridges the roof cap, as on the real roof edges.
+    box(root, width + 0.6, 0.06, 0.08, 0, height + 0.4, -depth / 2, materials.gold, name + ' roof cap gold ridge strip');
+    // R832: gilded shoes bed each awning pole, as on the real awning rigging.
+    {
+      const ps = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.08, 0.1, 8), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd14.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.25), 0.05, 1.55); gd14.updateMatrix(); ps.setMatrixAt(n++, gd14.matrix); }
+      }
+      ps.count = n; ps.name = name + ' awning pole gold base shoes'; root.add(ps);
+    }
+    // R833: a gilded boss sits at the centre of every window cross-mullion, as on the real croisillons.
+    {
+      const cb5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 8, 6), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd14.position.set(wx, wy, 0.24); gd14.updateMatrix(); cb5.setMatrixAt(n++, gd14.matrix); }
+      }
+      cb5.count = n; cb5.name = name + ' mullion center gold bosses'; root.add(cb5);
+    }
+    // R834: gilded pins hinge each gable attic shutter, as on the real attic shutters.
+    {
+      const ah = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 4);
+      let n = 0;
+      for (let i = 0; i < 2; i++) for (const side of [-1, 1]) { gd14.position.set((i === 0 ? -1 : 1) * 0.55 + side * 0.38, height + 1.25, 0.18); gd14.updateMatrix(); ah.setMatrixAt(n++, gd14.matrix); }
+      ah.count = n; ah.name = name + ' attic shutter gold hinge pins'; root.add(ah);
+    }
+    // R835: a gilded edge strip caps the plinth top, as on the real plinths.
+    box(root, width + 0.6, 0.04, 0.06, 0, 0.62, 0.28, materials.gold, name + ' plinth top gold edge strip');
+    // R836: gilded flares shoe each downpipe foot, as on the real rainwater goods.
+    {
+      const df2 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.09, 0.12, 8), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd14.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), 0.1, 0.28); gd14.updateMatrix(); df2.setMatrixAt(i, gd14.matrix); }
+      df2.count = 2; df2.name = name + ' downpipe shoe gold flares'; root.add(df2);
+    }
+    // R837: a gilded kick plate guards the door foot, as on the real doors.
+    box(root, 1.0, 0.18, 0.05, 0, 0.15, 0.56, materials.gold, name + ' door gold kick plate');
+    // R838: a gilded bead row tops the cornice, as on the real cornice crowns.
+    {
+      const bc2 = Math.max(4, Math.round(width / 1.0));
+      const br2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bc2);
+      for (let i = 0; i < bc2; i++) { gd14.position.set(-width / 2 + 0.6 + i * (width - 1.2) / (bc2 - 1), height + 0.05, 0.05); gd14.updateMatrix(); br2.setMatrixAt(i, gd14.matrix); }
+      br2.count = bc2; br2.name = name + ' cornice top gold bead row'; root.add(br2);
+    }
+    // R839: a gilded ball apexes the gable oculus hood, as on the real oculus hoods.
+    {
+      const oa = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 1);
+      gd14.position.set(0, height + 2.1, 0.24); gd14.updateMatrix(); oa.setMatrixAt(0, gd14.matrix);
+      oa.count = 1; oa.name = name + ' oculus hood gold apex ball'; root.add(oa);
+    }
+    // R840: gilded drops hang from each inter-floor string course centre, as on the real bands.
+    {
+      const sc5 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.05, 0.14, 6).rotateX(Math.PI), materials.gold, Math.max(1, floors - 1));
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) { const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1)); gd14.position.set(0, wy - 1.3, 0.26); gd14.updateMatrix(); sc5.setMatrixAt(n++, gd14.matrix); }
+      sc5.count = n; sc5.name = name + ' string course center gold drops'; root.add(sc5);
+    }
+    // R841: gilded lines edge each awning canvas stripe, as on the real striped awnings.
+    {
+      const al = new THREE.InstancedMesh(new THREE.BoxGeometry((width - 2.8) / bays - 0.3, 0.03, 0.03), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd14.position.set(wx, 2.72, 1.46); gd14.updateMatrix(); al.setMatrixAt(bay, gd14.matrix); }
+      al.count = bays; al.name = name + ' awning stripe gold edge lines'; root.add(al);
+    }
+    // R842: gilded caps close the ends of every window sill, as on the real sills.
+    {
+      const sec = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.1, 0.08), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd14.position.set(wx + side * 0.55, wy - 0.78, 0.2); gd14.updateMatrix(); sec.setMatrixAt(n++, gd14.matrix); }
+        }
+      }
+      sec.count = n; sec.name = name + ' window sill gold end caps'; root.add(sec);
+    }
+    // R843: a gilded edge lines the front of every arcade soffit, as on the real arcade soffits.
+    {
+      const af2 = new THREE.InstancedMesh(new THREE.BoxGeometry((width - 2.8) / bays - 0.2, 0.03, 0.04), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd14.position.set(wx, 3.18, 0.52); gd14.updateMatrix(); af2.setMatrixAt(bay, gd14.matrix); }
+      af2.count = bays; af2.name = name + ' arcade soffit gold front edge'; root.add(af2);
+    }
+    const gd15 = new THREE.Object3D();
+    // R904: gilded beads mark the mid-sides of every window frame, as on the real frames.
+    {
+      const ms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd15.position.set(wx + side * 0.66, wy, 0.1); gd15.updateMatrix(); ms.setMatrixAt(n++, gd15.matrix); }
+        }
+      }
+      ms.count = n; ms.name = name + ' window frame mid gold beads'; root.add(ms);
+    }
+    // R905: gilded bosses mark the top corners of every arcade opening, as on the real arcades.
+    {
+      const ao = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd15.position.set(wx + side * 0.72, 3.05, 0.5); gd15.updateMatrix(); ao.setMatrixAt(n++, gd15.matrix); }
+      }
+      ao.count = n; ao.name = name + ' arcade opening gold top corners'; root.add(ao);
+    }
+    // R906: gilded beads hang under every arcade lintel, as on the real shopfront lintels.
+    {
+      const lu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd15.position.set(wx + side * 0.8, 3.12, 0.52); gd15.updateMatrix(); lu.setMatrixAt(n++, gd15.matrix); }
+      }
+      lu.count = n; lu.name = name + ' arcade lintel under gold beads'; root.add(lu);
+    }
+    // R907: gilded beads stud the door jambs, as on the real door frames.
+    {
+      const dj2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sy of [1.2, 2.4]) { gd15.position.set(sx * 0.65, sy, 0.55); gd15.updateMatrix(); dj2.setMatrixAt(n++, gd15.matrix); }
+      dj2.count = n; dj2.name = name + ' door jamb gold beads'; root.add(dj2);
+    }
+    // R908: gilded blocks finish the gable base corners, as on the real gable fronts.
+    {
+      const gc2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.14, 0.1), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd15.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.8), height + 0.2, 0.18); gd15.updateMatrix(); gc2.setMatrixAt(i, gd15.matrix); }
+      gc2.count = 2; gc2.name = name + ' gable base gold corner blocks'; root.add(gc2);
+    }
+    // R909: a gilded edge runs along the roof-cap front, as on the real eaves.
+    box(root, width + 0.6, 0.05, 0.06, 0, height + 0.38, 0.1, materials.gold, name + ' roof cap gold front edge');
+    // R910: gilded rims crown each chimney pot, as on the real chimney pots.
+    {
+      const cr = new THREE.InstancedMesh(new THREE.TorusGeometry(0.17, 0.03, 6, 10).rotateX(Math.PI / 2), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const side = i < 2 ? -1 : 1; gd15.position.set(side * (width / 2 - 1.6) + (i % 2 ? 0.12 : -0.12), height + 2.3, -depth / 2 + 1.6); gd15.updateMatrix(); cr.setMatrixAt(i, gd15.matrix); }
+      cr.count = 4; cr.name = name + ' chimney pot gold rims'; root.add(cr);
+    }
+    // R911: gilded knots finish each awning tie rope, as on the real rigging.
+    {
+      const tk = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd15.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.3), 0.4, 1.5); gd15.updateMatrix(); tk.setMatrixAt(n++, gd15.matrix); }
+      }
+      tk.count = n; tk.name = name + ' awning tie rope gold knots'; root.add(tk);
+    }
+    // R912: gilded strips dress the shopfront side pilasters, as on the real shopfronts.
+    {
+      const sp3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 2.6, 0.08), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd15.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.05), 1.4, 0.42); gd15.updateMatrix(); sp3.setMatrixAt(n++, gd15.matrix); }
+      }
+      sp3.count = n; sp3.name = name + ' shopfront pilaster gold strips'; root.add(sp3);
+    }
+    // R913: a gilded boss centres each inter-floor string course, as on the real bands.
+    {
+      const sc6 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, Math.max(1, floors - 1));
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) { const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1)); gd15.position.set(0, wy - 1.24, 0.26); gd15.updateMatrix(); sc6.setMatrixAt(n++, gd15.matrix); }
+      sc6.count = n; sc6.name = name + ' string course center gold boss'; root.add(sc6);
+    }
+    // R914: a gilded ring frames the gable oculus, as on the real oculus.
+    {
+      const or2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.04, 6, 18), materials.gold, 1);
+      gd15.position.set(0, height + 0.85, 0.22); gd15.updateMatrix(); or2.setMatrixAt(0, gd15.matrix);
+      or2.count = 1; or2.name = name + ' gable oculus outer gold ring'; root.add(or2);
+    }
+    // R915: gilded bosses mark the corners of both gable attic windows, as on the real attic windows.
+    {
+      const at = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 8);
+      let n = 0;
+      for (let i = 0; i < 2; i++) {
+        for (const sx of [-1, 1]) for (const sy of [-1, 1]) { gd15.position.set((i === 0 ? -1 : 1) * width / 4 + sx * 0.28, height + 0.75 + sy * 0.4, 0.2); gd15.updateMatrix(); at.setMatrixAt(n++, gd15.matrix); }
+      }
+      at.count = n; at.name = name + ' attic window frame gold corners'; root.add(at);
+    }
+    // R916: gilded blocks cap the plinth corners, as on the real plinths.
+    {
+      const pc2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 0.15), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd15.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.2), 0.6, 0.3); gd15.updateMatrix(); pc2.setMatrixAt(i, gd15.matrix); }
+      pc2.count = 2; pc2.name = name + ' plinth corner gold blocks'; root.add(pc2);
+    }
+    // R917: gilded hoppers top each downpipe, as on the real rainwater heads.
+    {
+      const dh = new THREE.InstancedMesh(new THREE.ConeGeometry(0.1, 0.14, 8), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd15.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), height + 0.15, 0.28); gd15.updateMatrix(); dh.setMatrixAt(i, gd15.matrix); }
+      dh.count = 2; dh.name = name + ' downpipe top gold hoppers'; root.add(dh);
+    }
+    // R918: a gilded bead row runs under the cornice, as on the real cornice undersides.
+    {
+      const mc3 = Math.max(4, Math.round(width / 1.2));
+      const bb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mc3);
+      for (let i = 0; i < mc3; i++) { gd15.position.set(-width / 2 + 0.5 + i * (width - 1.0) / (mc3 - 1), height - 0.62, 0.18); gd15.updateMatrix(); bb2.setMatrixAt(i, gd15.matrix); }
+      bb2.count = mc3; bb2.name = name + ' cornice underside gold bead row'; root.add(bb2);
+    }
+    // R919: gilded bottom rails finish the folded-back shutters, as on the real shutters.
+    {
+      const br4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.06, 0.07), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd15.position.set(wx + side * 0.78, wy - 0.78, 0.13); gd15.updateMatrix(); br4.setMatrixAt(n++, gd15.matrix); }
+        }
+      }
+      br4.count = n; br4.name = name + ' shutter bottom gold rails'; root.add(br4);
+    }
+    // R920: gilded plinth blocks bed each arcade pier, as on the real pier bases.
+    {
+      const segHalf = (width - 2.8) / bays / 2 - 0.1;
+      const pb4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.44, 0.2, 0.4), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd15.position.set(wx + side * segHalf, 0.1, 0.4); gd15.updateMatrix(); pb4.setMatrixAt(n++, gd15.matrix); }
+      }
+      pb4.count = n; pb4.name = name + ' arcade pier base gold plinth blocks'; root.add(pb4);
+    }
+    // R921: gilded volutes curl at the gable base shoulders, as on the real volute gables.
+    {
+      const gv = new THREE.InstancedMesh(new THREE.TorusGeometry(0.14, 0.035, 6, 12), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd15.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.75), height + 0.3, 0.2); gd15.updateMatrix(); gv.setMatrixAt(i, gd15.matrix); }
+      gv.count = 2; gv.name = name + ' gable base shoulder gold volutes'; root.add(gv);
+    }
+    // R922: gilded streaks glint on each window pane, as on the real glazing bars' glass.
+    {
+      const gs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.8, 0.02), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd15.position.set(wx - 0.3, wy + 0.4, 0.16); gd15.updateMatrix(); gs.setMatrixAt(n++, gd15.matrix); }
+      }
+      gs.count = n; gs.name = name + ' window glass gold glint streaks'; root.add(gs);
+    }
+    // R923: gilded bars divide the door transom fan, as on the real door heads.
+    {
+      const dt2 = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 0.04, 0.04), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd15.position.set(0, 2.6 + i * 0.3, 0.52); gd15.updateMatrix(); dt2.setMatrixAt(i, gd15.matrix); }
+      dt2.count = 2; dt2.name = name + ' door transom gold bars'; root.add(dt2);
+    }
+    const gd16 = new THREE.Object3D();
+    // R984: gilded latch pins close every window, as on the real casements.
+    {
+      const lp2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd16.position.set(wx + 0.3, wy, 0.24); gd16.updateMatrix(); lp2.setMatrixAt(n++, gd16.matrix); }
+      }
+      lp2.count = n; lp2.name = name + ' window gold latch pins'; root.add(lp2);
+    }
+    // R985: gilded beads crown every arcade pier capital, as on the real capitals.
+    {
+      const segHalf = (width - 2.8) / bays / 2 - 0.1;
+      const cb9 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd16.position.set(wx + side * segHalf, 3.34, 0.48); gd16.updateMatrix(); cb9.setMatrixAt(n++, gd16.matrix); }
+      }
+      cb9.count = n; cb9.name = name + ' arcade pier capital gold beads'; root.add(cb9);
+    }
+    // R986: gilded bulkhead panels flank each shopfront, as on the real shop bulkheads.
+    {
+      const bh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.4, 0.05), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd16.position.set(wx + side * 0.5, 0.5, 0.44); gd16.updateMatrix(); bh.setMatrixAt(n++, gd16.matrix); }
+      }
+      bh.count = n; bh.name = name + ' shopfront bulkhead gold panels'; root.add(bh);
+    }
+    // R987: a gilded ring pull hangs on the door, as on the real doors.
+    {
+      const rp2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.09, 0.025, 6, 12), materials.gold, 1);
+      gd16.position.set(0.3, 1.7, 0.56); gd16.updateMatrix(); rp2.setMatrixAt(0, gd16.matrix);
+      rp2.count = 1; rp2.name = name + ' door gold ring pull'; root.add(rp2);
+    }
+    // R988: a gilded ball finials the gable crest, as on the real gable tops.
+    {
+      const gf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 1);
+      gd16.position.set(0, height + 2.3, 0.2); gd16.updateMatrix(); gf.setMatrixAt(0, gd16.matrix);
+      gf.count = 1; gf.name = name + ' gable finial gold ball'; root.add(gf);
+    }
+    // R989: gilded volutes end the cornice at both eaves, as on the real cornice ends.
+    {
+      const ev = new THREE.InstancedMesh(new THREE.TorusGeometry(0.16, 0.04, 6, 12), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd16.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.3), height - 0.35, 0.3); gd16.updateMatrix(); ev.setMatrixAt(i, gd16.matrix); }
+      ev.count = 2; ev.name = name + ' cornice end gold volutes'; root.add(ev);
+    }
+    // R990: gilded plates bed the bottom quoins, as on the real quoin bases.
+    {
+      const qb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.12, 0.34), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd16.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.17), 0.9, 0.12); gd16.updateMatrix(); qb.setMatrixAt(i, gd16.matrix); }
+      qb.count = 2; qb.name = name + ' quoin base gold plates'; root.add(qb);
+    }
+    // R991: gilded spouts outlet each downpipe at the kerb, as on the real drainage.
+    {
+      const os = new THREE.InstancedMesh(new THREE.ConeGeometry(0.07, 0.14, 8).rotateZ(-Math.PI / 2), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd16.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), 0.3, 0.32); gd16.updateMatrix(); os.setMatrixAt(i, gd16.matrix); }
+      os.count = 2; os.name = name + ' downpipe outlet gold spouts'; root.add(os);
+    }
+    // R992: gilded beads scallop along every awning valance, as on the real canvas edges.
+    {
+      const sb4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, bays * 5);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        const seg = (width - 2.8) / bays - 0.3;
+        for (let t = 0; t < 5; t++) { gd16.position.set(wx - seg / 2 + t * seg / 4, 2.74, 1.47); gd16.updateMatrix(); sb4.setMatrixAt(n++, gd16.matrix); }
+      }
+      sb4.count = n; sb4.name = name + ' awning valance scallop gold beads'; root.add(sb4);
+    }
+    // R993: gilded rod ends peek from every window, as on the real curtain rods.
+    {
+      const cr2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.gold, bays * floors * 2);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) {
+          const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+          for (const side of [-1, 1]) { gd16.position.set(wx + side * 0.6, wy + 0.85, 0.18); gd16.updateMatrix(); cr2.setMatrixAt(n++, gd16.matrix); }
+        }
+      }
+      cr2.count = n; cr2.name = name + ' window curtain rod gold ends'; root.add(cr2);
+    }
+    // R994: gilded beads close the ends of every string course, as on the real bands.
+    {
+      const sc7 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, Math.max(1, floors - 1) * 2);
+      let n = 0;
+      for (let floor = 2; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (const side of [-1, 1]) { gd16.position.set(side * (width / 2 - 1.2), wy - 1.24, 0.26); gd16.updateMatrix(); sc7.setMatrixAt(n++, gd16.matrix); }
+      }
+      sc7.count = n; sc7.name = name + ' string course corner gold beads'; root.add(sc7);
+    }
+    // R995: gilded balls finial the roof at both gable ends, as on the real roofline.
+    {
+      const rf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd16.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.2), height + 0.45, -depth / 2); gd16.updateMatrix(); rf.setMatrixAt(i, gd16.matrix); }
+      rf.count = 2; rf.name = name + ' roof end gold finial balls'; root.add(rf);
+    }
+    // R996: a gilded drip edge runs along the plinth face, as on the real plinths.
+    box(root, width + 0.4, 0.04, 0.05, 0, 0.35, 0.3, materials.gold, name + ' plinth face gold drip edge');
+    // R997: a gilded bead sills the gable oculus, as on the real oculus sill.
+    {
+      const ob3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 1);
+      gd16.position.set(0, height + 0.4, 0.22); gd16.updateMatrix(); ob3.setMatrixAt(0, gd16.matrix);
+      ob3.count = 1; ob3.name = name + ' gable oculus sill gold bead'; root.add(ob3);
+    }
+    // R998: gilded brackets hang the shopfront sign board, as on the real signs.
+    {
+      const sb5 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.2, 0.1), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd16.position.set((i === 0 ? -1 : 1) * 0.9, 3.5, 0.5); gd16.updateMatrix(); sb5.setMatrixAt(i, gd16.matrix); }
+      sb5.count = 2; sb5.name = name + ' shopfront sign gold brackets'; root.add(sb5);
+    }
+    // R999: gilded studs frame the house-name cartouche, as on the real name plaques.
+    {
+      const cn = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd16.position.set((i === 0 ? -1 : 1) * 0.85, height - 1.6, 0.22); gd16.updateMatrix(); cn.setMatrixAt(i, gd16.matrix); }
+      cn.count = 2; cn.name = name + ' name cartouche gold studs'; root.add(cn);
+    }
+    // R1000: gilded crowns finial both front top corners, completing the facade dressings.
+    {
+      const cf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 10, 8), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd16.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.1), height + 0.75, 0.15); gd16.updateMatrix(); cf.setMatrixAt(i, gd16.matrix); }
+      cf.count = 2; cf.name = name + ' corner finial gold crowns'; root.add(cf);
+    }
     return root;
   }
 
@@ -1752,23 +2853,30 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const knightDummy = new THREE.Object3D();
     let kn = 0;
     for (const [x, segW] of arcBaysList) {
-      box(root, 1.72, 6.0, 0.24, x, 4.0, 0.19, glass, 'Town Hall recessed Gothic arcade');
-      box(root, 0.34, 7.1, 0.55, x - segW / 2 + 0.12, 4.1, 0.22, trim, 'Arcade pier');
-      box(root, 0.34, 7.1, 0.55, x + segW / 2 - 0.12, 4.1, 0.22, trim, 'Arcade pier');
-      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.12]) {
+      // Scale each bay's details to its own width: the east wing's eleven narrow bays
+      // (1.36 m pitch) must not overlap, while the west wing's six wide bays (5.3 m) keep
+      // full-size openings (addresses the codex P2 review on PR #135).
+      const openW = Math.min(1.72, segW - 0.5);
+      const pierOff = segW / 2 - 0.17;
+      const ribL = Math.min(2.05, segW * 1.45);
+      const ribX = Math.min(0.52, segW / 2 - 0.06);
+      box(root, openW, 6.0, 0.24, x, 4.0, 0.19, glass, 'Town Hall recessed Gothic arcade');
+      box(root, 0.34, 7.1, 0.55, x - pierOff, 4.1, 0.22, trim, 'Arcade pier');
+      box(root, 0.34, 7.1, 0.55, x + pierOff, 4.1, 0.22, trim, 'Arcade pier');
+      for (const px of [x - pierOff, x + pierOff]) {
         knightDummy.position.set(px, 7.85, 0.3);
         knightDummy.updateMatrix();
         knightStatues.setMatrixAt(kn++, knightDummy.matrix);
       }
       // pointed arch head, built from two sloping stone ribs
-      const archL = box(root, 2.05, 0.28, 0.48, x - 0.52, 7.12, 0.22, trim, 'Pointed arcade arch');
+      const archL = box(root, ribL, 0.28, 0.48, x - ribX, 7.12, 0.22, trim, 'Pointed arcade arch');
       archL.rotation.z = -0.55;
-      const archR = box(root, 2.05, 0.28, 0.48, x + 0.52, 7.12, 0.22, trim, 'Pointed arcade arch');
+      const archR = box(root, ribL, 0.28, 0.48, x + ribX, 7.12, 0.22, trim, 'Pointed arcade arch');
       archR.rotation.z = 0.55;
-      box(root, segW - 0.55, 0.24, 0.5, x, 7.55, 0.22, darkStone, 'Arcade string course');
+      box(root, Math.max(0.4, segW - 0.55), 0.24, 0.5, x, 7.55, 0.22, darkStone, 'Arcade string course');
       for (const t of [0.3, 0.6, 0.9]) {
         for (const side of [-1, 1]) {
-          vd.position.set(x + side * (0.52 - t * 0.95), 7.12 + t * 0.62, 0.24);
+          vd.position.set(x + side * (ribX - t * ribX * 1.83), 7.12 + t * 0.62, 0.24);
           vd.rotation.z = side * 0.55;
           vd.updateMatrix();
           voussoirs.setMatrixAt(vi++, vd.matrix);
@@ -1797,7 +2905,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       vd.position.set(x, 8.05, 0.26);
       vd.updateMatrix();
       trefoilBand.setMatrixAt(lf - 1, vd.matrix);
-      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.12]) {
+      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.17]) {
         vd.position.set(px, 7.45, 0.32);
         vd.updateMatrix();
         histCorbels.setMatrixAt(hc++, vd.matrix);
@@ -1813,7 +2921,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const pierCapitals = new THREE.InstancedMesh(new THREE.BoxGeometry(0.44, 0.22, 0.6), trim, arcBays * 2);
     let pc = 0;
     for (const [x, segW] of arcBaysList) {
-      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.12]) {
+      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.17]) {
         vd.position.set(px, 7.62, 0.24);
         vd.rotation.z = 0;
         vd.updateMatrix();
@@ -1827,7 +2935,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const capTrim = new THREE.InstancedMesh(new THREE.BoxGeometry(0.48, 0.06, 0.14), materials.gold, arcBays * 2);
     let ct = 0;
     for (const [x, segW] of arcBaysList) {
-      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.12]) {
+      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.17]) {
         vd.position.set(px, 7.76, 0.26);
         vd.rotation.z = 0;
         vd.updateMatrix();
@@ -1840,12 +2948,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Cross-vault ribs spring over every ground-arcade bay — the real arcade is vaulted.
     const vaultRibs = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.14, 0.18), trim, arcBays);
     let vr = 0;
-    for (const [x] of arcBaysList) {
+    for (const [x, segW] of arcBaysList) {
       vd.position.set(x, 7.35, 0.3);
       vd.rotation.z = (vr % 2 ? -1 : 1) * 0.42;
+      vd.scale.set(Math.min(1, segW / 2.4), 1, 1);
       vd.updateMatrix();
       vaultRibs.setMatrixAt(vr++, vd.matrix);
       vd.rotation.z = 0;
+      vd.scale.set(1, 1, 1);
     }
     vaultRibs.count = arcBays;
     vaultRibs.name = 'Arcade cross-vault ribs';
@@ -1877,11 +2987,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // ground floor.
     const vaultInfills = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.08, 0.4), materials.dark, arcBays);
     let vi2 = 0;
-    for (const [x] of arcBaysList) {
+    for (const [x, segW] of arcBaysList) {
       vd.position.set(x, 7.18, 0.32);
       vd.rotation.z = 0;
+      vd.scale.set(Math.min(1, segW / 2.4), 1, 1);
       vd.updateMatrix();
       vaultInfills.setMatrixAt(vi2++, vd.matrix);
+      vd.scale.set(1, 1, 1);
     }
     vaultInfills.count = arcBays;
     vaultInfills.name = 'Arcade vault infill panels';
@@ -1891,7 +3003,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     let sp = 0;
     for (const [x, segW] of arcBaysList) {
       for (const side of [-1, 1]) {
-        vd.position.set(x + side * (segW / 2 - 0.12), 6.95, 0.26);
+        vd.position.set(x + side * (segW / 2 - 0.17), 6.95, 0.26);
         vd.rotation.z = side * 0.3;
         vd.updateMatrix();
         springers.setMatrixAt(sp++, vd.matrix);
@@ -1906,7 +3018,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     let pp = 0;
     for (const [x, segW] of arcBaysList) {
       for (const side of [-1, 1]) {
-        vd.position.set(x + side * (segW / 2 - 0.12), 0.2, 0.24);
+        vd.position.set(x + side * (segW / 2 - 0.17), 0.2, 0.24);
         vd.rotation.z = 0;
         vd.updateMatrix();
         pierPlinths.setMatrixAt(pp++, vd.matrix);
@@ -3257,6 +4369,921 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     cylinder(tower, 0.62, 0.7, 0.18, 0, 95.72, 0, trim, 12).name = 'Spire orb base moulding';
     // An iron base plate seats the orb finial at the spire apex.
     cylinder(tower, 0.55, 0.55, 0.08, 0, 95.62, 0, materials.dark, 12).name = 'Spire apex base plate';
+    const th9 = new THREE.Object3D();
+    // R444: gilded bands ring the tower shaft at each string course.
+    {
+      const bands = new THREE.InstancedMesh(new THREE.CylinderGeometry(towerW / 2 + 0.42, towerW / 2 + 0.42, 0.08, 8), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th9.position.set(0, [9, 19, 29, 39, 49][i] + 0.28, 0); th9.updateMatrix(); bands.setMatrixAt(i, th9.matrix); }
+      bands.count = 5; bands.name = 'Tower string-course gold bands'; tower.add(bands);
+    }
+    // R445: gilded balls cap the tower's side lancet hoods.
+    {
+      const hb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 12);
+      let n = 0;
+      for (const y of [6.5, 15, 23.5, 32, 40.5, 48.5]) for (const side of [-1, 1]) { th9.position.set(towerW / 2 + 0.14, y + 2.3, side * 2.3); th9.updateMatrix(); hb.setMatrixAt(n++, th9.matrix); }
+      hb.count = n; hb.name = 'Tower side lancet hood balls'; tower.add(hb);
+    }
+    // R446: crocket rings mid-way up the openwork spire ribs.
+    {
+      const cr = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 2.6, 88, Math.sin(a) * 2.6); th9.updateMatrix(); cr.setMatrixAt(i, th9.matrix); }
+      cr.count = 8; cr.name = 'Spire mid-height crocket rings'; tower.add(cr);
+    }
+    // R447: gilded newel balls on the gallery balustrade panels.
+    {
+      const nb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th9.position.set(Math.cos(a) * 5.7, 58.9, Math.sin(a) * 5.7); th9.updateMatrix(); nb2.setMatrixAt(i, th9.matrix); }
+      nb2.count = 8; nb2.name = 'Gallery balustrade newel balls'; tower.add(nb2);
+    }
+    // R448: dark spandrel panels between the belfry arches.
+    {
+      const sp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.2, 0.12), materials.dark, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) { const y0 = 60.6 + level * 6.6; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 4.35, y0 + 3.2, Math.sin(a) * 4.35); th9.rotation.y = -a; th9.updateMatrix(); sp.setMatrixAt(n++, th9.matrix); th9.rotation.y = 0; } }
+      sp.count = n; sp.name = 'Belfry spandrel panels'; tower.add(sp);
+    }
+    // R449: stone urns at the lantern base corners.
+    {
+      const urn = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.3, 0.7, 8), trim, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 5.2, 58.9, Math.sin(a) * 5.2); th9.updateMatrix(); urn.setMatrixAt(i, th9.matrix); }
+      urn.count = 8; urn.name = 'Lantern base corner urns'; tower.add(urn);
+    }
+    // R450: finial rods on each roof dormer.
+    {
+      const fr = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 6), materials.gold, 11);
+      for (let i = 0; i < 11; i++) { th9.position.set(-width / 2 + 2.8 + i * 4.25, height + 4.95, -depth / 2 + (i % 2 ? -3.1 : 3.1)); th9.updateMatrix(); fr.setMatrixAt(i, th9.matrix); }
+      fr.count = 11; fr.name = 'Dormer finial rods'; root.add(fr);
+    }
+    // R451: gilded volute scrolls at the wing cornice ends.
+    {
+      const vol = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th9.position.set((i === 0 ? eastWingX : westWingX) + (i === 0 ? -7.6 : 16.1), height - 0.35, 0.3); th9.updateMatrix(); vol.setMatrixAt(i, th9.matrix); }
+      vol.count = 2; vol.name = 'Wing cornice end volutes'; root.add(vol);
+    }
+    // R452: gilded spear tips on the arcade knights.
+    {
+      const st = new THREE.InstancedMesh(new THREE.ConeGeometry(0.04, 0.3, 6), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) for (const side of [-1, 1]) { th9.position.set(x + side * (segW / 2 - 0.17) + 0.1, 8.35, 0.3); th9.updateMatrix(); st.setMatrixAt(n++, th9.matrix); }
+      st.count = n; st.name = 'Knight spear tips'; root.add(st);
+    }
+    // R453: shelf stones under the ground-floor statue niches.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.12, 0.3), darkStone, arcBays);
+      let n = 0;
+      for (const [x] of arcBaysList) { th9.position.set(x, 8.28, 0.2); th9.updateMatrix(); sh.setMatrixAt(n++, th9.matrix); }
+      sh.count = n; sh.name = 'Ground niche shelf stones'; root.add(sh);
+    }
+    // R454: upstand mouldings on the upper window hoods.
+    {
+      const up = new THREE.InstancedMesh(new THREE.BoxGeometry(2.75, 0.1, 0.1), trim, bays * 2);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i < bays; i++) { th9.position.set(-width / 2 + bayW * (i + 0.5), y + 2.55, 0.24); th9.updateMatrix(); up.setMatrixAt(n++, th9.matrix); } }
+      up.count = n; up.name = 'Upper window hood upstands'; root.add(up);
+    }
+    // R455: small niches in the buttress faces.
+    {
+      const bn = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.8, 0.14), materials.dark, pin);
+      let n = 0;
+      for (let i = 0, p = 0; i <= bays; i++) if (i % 2 === 0) { th9.position.set(-width / 2 + i * bayW, 10 + (p % 3) * 5, 0.2); th9.updateMatrix(); bn.setMatrixAt(p++, th9.matrix); n = p; }
+      bn.count = n; bn.name = 'Buttress face niches'; root.add(bn);
+    }
+    // R456: gilded nosings on the portal steps.
+    {
+      const no = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.7), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { th9.position.set(0, 0.24 + i * 0.22, towerW / 2 + 0.55 + i * 0.55 + 0.3); th9.updateMatrix(); no.setMatrixAt(i, th9.matrix); }
+      no.count = 3; no.name = 'Portal step gilded nosings'; tower.add(no);
+    }
+    // R457: pedestal blocks under the five tympanum saints.
+    {
+      const pb2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.16, 0.24), darkStone, 5);
+      for (let i = 0; i < 5; i++) { th9.position.set(-1.6 + i * 0.8, 9.62, towerW / 2 + 0.24); th9.updateMatrix(); pb2.setMatrixAt(i, th9.matrix); }
+      pb2.count = 5; pb2.name = 'Tympanum saint pedestals'; tower.add(pb2);
+    }
+    // R458: plinth blocks under the eight archivolt prophets.
+    {
+      const ap2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.26, 0.14, 0.22), darkStone, 8);
+      let n = 0;
+      for (const side of [-1, 1]) for (const f of [0.15, 0.4, 0.65, 0.9]) { th9.position.set(side * (1.75 + 0.92 * (2 * f - 1)), 9.2, towerW / 2 + 0.26); th9.updateMatrix(); ap2.setMatrixAt(n++, th9.matrix); }
+      ap2.count = n; ap2.name = 'Archivolt prophet plinths'; tower.add(ap2);
+    }
+    // R459: water table on the tower base plinth.
+    box(tower, towerW + 1.8, 0.08, towerW + 1.8, 0, 1.04, 0, materials.dark, 'Tower base plinth water table');
+    // R460: sills under the wing side-elevation windows.
+    {
+      const sw = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 1.7), darkStone, 8);
+      let n = 0;
+      for (const [wx, ww, sx] of [[eastWingX, 15, -1], [westWingX, 32, 1]]) for (let r = 0; r < 4; r++) { th9.position.set(wx + sx * (ww / 2 + 0.1), 5.4 + r * 5.5, -depth / 2 + 3 + r * 3.2); th9.updateMatrix(); sw.setMatrixAt(n++, th9.matrix); }
+      sw.count = n; sw.name = 'Wing side window sills'; root.add(sw);
+    }
+    // R461: ornaments at the roof ridge tile ends.
+    {
+      const ro = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th9.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.6), ridgeY + 0.45, -depth / 2); th9.updateMatrix(); ro.setMatrixAt(i, th9.matrix); }
+      ro.count = 2; ro.name = 'Ridge tile end ornaments'; root.add(ro);
+    }
+    // R462: crocket balls at the spire base pinnacles.
+    {
+      const cb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th9.position.set(Math.cos(a) * 4.0, 82.2, Math.sin(a) * 4.0); th9.updateMatrix(); cb2.setMatrixAt(i, th9.matrix); }
+      cb2.count = 8; cb2.name = 'Spire base pinnacle crocket balls'; tower.add(cb2);
+    }
+    // R463: gilded tips on the lantern parapet.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.ConeGeometry(0.08, 0.25, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 4.75, 73.9, Math.sin(a) * 4.75); th9.updateMatrix(); lp.setMatrixAt(i, th9.matrix); }
+      lp.count = 8; lp.name = 'Lantern parapet gold tips'; tower.add(lp);
+    }
+    const th10 = new THREE.Object3D();
+    // R524: gilded vertical ribs run up the tower shaft corners.
+    {
+      const vr2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 58, 0.1), materials.gold, 4);
+      for (let k = 0; k < 4; k++) { th10.position.set((k % 2 ? 1 : -1) * (towerW / 2 + 0.05), 30.5, (k < 2 ? 1 : -1) * (towerW / 2 + 0.05)); th10.updateMatrix(); vr2.setMatrixAt(k, th10.matrix); }
+      vr2.count = 4; vr2.name = 'Tower shaft corner gold ribs'; tower.add(vr2);
+    }
+    // R525: brackets carry each upper-floor window sill.
+    {
+      const sb2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.18, 0.26), darkStone, bays * 4);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { th10.position.set(x + side * 1.15, y - 2.6, 0.3); th10.updateMatrix(); sb2.setMatrixAt(n++, th10.matrix); } } }
+      sb2.count = n; sb2.name = 'Upper window sill brackets (pair)'; root.add(sb2);
+    }
+    // R526: gilded bands on the facade buttresses at three heights.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.54, 0.08, 0.68), materials.gold, pin * 3);
+      let n = 0;
+      for (let i = 0; i <= bays; i++) if (i % 2 === 0) { for (const y of [6, 14, 22]) { th10.position.set(-width / 2 + i * bayW, y, 0.12); th10.updateMatrix(); bb.setMatrixAt(n++, th10.matrix); } }
+      bb.count = n; bb.name = 'Buttress gold bands'; root.add(bb);
+    }
+    // R527: gilded balls on the spire ribs at three heights.
+    {
+      const sb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), materials.gold, 24);
+      let n = 0;
+      for (const y of [84, 90, 94]) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; const r = 3.9 - (y - 80) * 0.18; th10.position.set(Math.cos(a) * r, y, Math.sin(a) * r); th10.updateMatrix(); sb3.setMatrixAt(n++, th10.matrix); }
+      sb3.count = n; sb3.name = 'Spire rib gilded balls'; tower.add(sb3);
+    }
+    // R528: base rings under the gallery pinnacles.
+    {
+      const br2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.56, 0.18, 8), trim, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th10.position.set(Math.cos(a) * 5.1, 58.0, Math.sin(a) * 5.1); th10.updateMatrix(); br2.setMatrixAt(i, th10.matrix); }
+      br2.count = 8; br2.name = 'Gallery pinnacle base rings'; tower.add(br2);
+    }
+    // R529: springer stones at each belfry arch.
+    {
+      const sp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 0.4), trim, 48);
+      let n = 0;
+      for (let level = 0; level < 3; level++) { const y0 = 60.6 + level * 6.6; for (let i = 0; i < 8; i++) { for (const off of [-0.9, 0.9]) { const a = i * Math.PI / 4 + Math.PI / 8; th10.position.set(Math.cos(a) * 4.0 + Math.cos(a + off) * off * 0.9, y0 + 2.2, Math.sin(a) * 4.0); th10.rotation.y = -a; th10.updateMatrix(); sp2.setMatrixAt(n++, th10.matrix); th10.rotation.y = 0; } } }
+      sp2.count = n; sp2.name = 'Belfry arch springers'; tower.add(sp2);
+    }
+    // R530: projecting cornices separate the lantern tiers.
+    {
+      const lc = new THREE.InstancedMesh(new THREE.CylinderGeometry(4.55, 4.35, 0.22, 8), trim, 2);
+      for (let i = 0; i < 2; i++) { th10.position.set(0, 67.2 + i * 6.6, 0); th10.updateMatrix(); lc.setMatrixAt(i, th10.matrix); }
+      lc.count = 2; lc.name = 'Lantern tier cornices'; tower.add(lc);
+    }
+    // R531: valley flashing where the wings meet the tower shaft.
+    {
+      const vf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.08, height - 2), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { th10.position.set(towerX + (i === 0 ? -1 : 1) * (towerW / 2 + 0.1), (height - 2) / 2 + 1, -depth / 2); th10.updateMatrix(); vf.setMatrixAt(i, th10.matrix); }
+      vf.count = 2; vf.name = 'Wing-tower valley flashing'; root.add(vf);
+    }
+    // R532: side cheeks on the arcade statue canopy hoods.
+    {
+      const ck = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.3, 0.5), trim, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) for (const side of [-1, 1]) { th10.position.set(x + side * 0.44, 9.98, 0.3); th10.updateMatrix(); ck.setMatrixAt(n++, th10.matrix); }
+      ck.count = n; ck.name = 'Canopy hood side cheeks'; root.add(ck);
+    }
+    // R533: gilded halos on the two portal jamb knights.
+    for (const side of [-1, 1]) {
+      mesh(tower, new THREE.TorusGeometry(0.2, 0.03, 6, 14), materials.gold, side * 2.6, 6.25, towerW / 2 + 0.24, 'Portal jamb knight halo');
+    }
+    // R534: inner ring of the portal tympanum arch.
+    cylinder(tower, 2.9, 2.9, 0.12, 0, 9.6, towerW / 2 + 0.3, trim, 24).name = 'Portal tympanum inner ring';
+    // R535: gilded vertical strips on the buttress faces.
+    {
+      const gs2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, height - 1.8, 0.08), materials.gold, pin);
+      let n = 0;
+      for (let i = 0; i <= bays; i++) if (i % 2 === 0) { th10.position.set(-width / 2 + i * bayW, (height - 1.8) / 2 + 0.9, 0.2); th10.updateMatrix(); gs2.setMatrixAt(n++, th10.matrix); }
+      gs2.count = n; gs2.name = 'Buttress face gold strips'; root.add(gs2);
+    }
+    // R536: finial balls on the dormer pediment sides.
+    {
+      const df2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 22);
+      let n = 0;
+      for (let i = 0; i < 11; i++) for (const side of [-1, 1]) { th10.position.set(-width / 2 + 2.8 + i * 4.25 + side * 0.7, height + 3.4, -depth / 2 + (i % 2 ? -3.1 : 3.1)); th10.updateMatrix(); df2.setMatrixAt(n++, th10.matrix); }
+      df2.count = n; df2.name = 'Dormer pediment side balls'; root.add(df2);
+    }
+    // R537: gilded floor ring around the gallery.
+    cylinder(tower, 5.9, 5.9, 0.1, 0, 55.85, 0, materials.gold, 8).name = 'Gallery floor gold ring';
+    // R538: label stop on the blind arch under the east turret.
+    box(root, 0.2, 0.3, 0.24, -(width / 2 - 2.2), 6.4, 0.14, darkStone, 'Blind arch label stop');
+    // R539/R540: hood moulds over both corner turret base doors.
+    for (const side of [-1, 1]) {
+      box(root, 1.1, 0.12, 0.2, side * (width / 2 - 2.2), 2.25, 1.5, trim, 'Corner turret door hood');
+    }
+    // R541: gilded tips on alternate parapet merlons.
+    {
+      const mt2 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.1, 0.24, 6), materials.gold, Math.floor(merlonCount / 2));
+      let n = 0;
+      for (let i = 0; i < merlonCount; i += 2) { th10.position.set(-width / 2 + 1.2 + i * 1.2, eaveY + 0.85, 0.6); th10.updateMatrix(); mt2.setMatrixAt(n++, th10.matrix); }
+      mt2.count = n; mt2.name = 'Parapet merlon alternate gold tips'; root.add(mt2);
+    }
+    // R542: drip edge under the wing balcony slab.
+    box(root, width + 1.2, 0.06, 0.16, 0, 8.48, 1.18, materials.dark, 'Wing balcony slab drip edge');
+    // R543: rays around Saint Michael's halo.
+    {
+      const ry = new THREE.InstancedMesh(new THREE.ConeGeometry(0.04, 0.22, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th10.position.set(Math.cos(a) * 0.5, 99.85 + Math.sin(a) * 0.5, -0.24); th10.rotation.z = a + Math.PI / 2; th10.updateMatrix(); ry.setMatrixAt(i, th10.matrix); th10.rotation.z = 0; }
+      ry.count = 8; ry.name = 'Saint Michael halo rays'; tower.add(ry);
+    }
+    const th11 = new THREE.Object3D();
+    // R604: gold crosses at the four tower shaft corners mid-height.
+    {
+      const cx = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.06, 0.06), materials.gold, 4);
+      for (let k = 0; k < 4; k++) { th11.position.set((k % 2 ? 1 : -1) * (towerW / 2 + 0.1), 34, (k < 2 ? 1 : -1) * (towerW / 2 + 0.1)); th11.updateMatrix(); cx.setMatrixAt(k, th11.matrix); }
+      cx.count = 4; cx.name = 'Tower shaft corner crosses'; tower.add(cx);
+    }
+    // R605: lancet sill dripstones on the front upper windows.
+    {
+      const ds = new THREE.InstancedMesh(new THREE.ConeGeometry(0.08, 0.26, 6), darkStone, bays * 2);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i < bays; i++) { th11.position.set(-width / 2 + bayW * (i + 0.5), y - 2.55, 0.3); th11.updateMatrix(); ds.setMatrixAt(n++, th11.matrix); } }
+      ds.count = n; ds.name = 'Front lancet sill dripstones'; root.add(ds);
+    }
+    // R606: buttress cap gold crosses.
+    {
+      const bc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.26, 0.05, 0.05), materials.gold, pin);
+      let n = 0;
+      for (let i = 0; i <= bays; i++) if (i % 2 === 0) { th11.position.set(-width / 2 + i * bayW, height + 0.15, 0.1); th11.updateMatrix(); bc.setMatrixAt(n++, th11.matrix); }
+      bc.count = n; bc.name = 'Buttress cap gold crosses'; root.add(bc);
+    }
+    // R607: spire rib gold bands at two heights.
+    {
+      const rb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.06, 0.16), materials.gold, 16);
+      let n = 0;
+      for (const y of [86, 92]) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; const r = 3.9 - (y - 80) * 0.18; th11.position.set(Math.cos(a) * r, y, Math.sin(a) * r); th11.updateMatrix(); rb.setMatrixAt(n++, th11.matrix); }
+      rb.count = n; rb.name = 'Spire rib gold bands'; tower.add(rb);
+    }
+    // R608: gallery arch label stops.
+    {
+      const gl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.3, 0.4), darkStone, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th11.position.set(Math.cos(a) * 5.7, 58.1, Math.sin(a) * 5.7); th11.rotation.y = -a; th11.updateMatrix(); gl.setMatrixAt(i, th11.matrix); th11.rotation.y = 0; }
+      gl.count = 8; gl.name = 'Gallery arch label stops'; tower.add(gl);
+    }
+    // R609: belfry window sill brackets.
+    {
+      const bw = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.1, 0.3), darkStone, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) { const y0 = 60.6 + level * 6.6; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th11.position.set(Math.cos(a) * 3.7, y0 + 1.6, Math.sin(a) * 3.7); th11.rotation.y = -a; th11.updateMatrix(); bw.setMatrixAt(n++, th11.matrix); th11.rotation.y = 0; } }
+      bw.count = n; bw.name = 'Belfry window sill brackets'; tower.add(bw);
+    }
+    // R610: wing parapet corner pinnacles.
+    {
+      const wp = new THREE.InstancedMesh(new THREE.ConeGeometry(0.16, 0.8, 6), roofMat, 4);
+      for (const [wx, ww] of [[eastWingX, 15], [westWingX, 32]]) for (const side of [-1, 1]) { th11.position.set(wx + side * (ww / 2 - 0.1), eaveY + 0.8, 0.6); th11.updateMatrix(); wp.setMatrixAt(Math.round((wx + 20) / 40) * 2 + (side > 0 ? 1 : 0), th11.matrix); }
+      wp.count = 4; wp.name = 'Wing parapet corner pinnacles'; root.add(wp);
+    }
+    // R611: arcade knight shield bosses.
+    {
+      const sb4 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.12, 0.06, 10).rotateX(Math.PI / 2), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) for (const side of [-1, 1]) { th11.position.set(x + side * (segW / 2 - 0.17), 7.5, 0.32); th11.updateMatrix(); sb4.setMatrixAt(n++, th11.matrix); }
+      sb4.count = n; sb4.name = 'Knight shield bosses'; root.add(sb4);
+    }
+    // R612: portal step side cheeks.
+    for (let i = 0; i < 3; i++) {
+      box(tower, 0.3, 0.24, 0.75, -2.8, 0.12 + i * 0.22, towerW / 2 + 0.55 + i * 0.55, darkStone, 'Portal step side cheek');
+      box(tower, 0.3, 0.24, 0.75, 2.8, 0.12 + i * 0.22, towerW / 2 + 0.55 + i * 0.55, darkStone, 'Portal step side cheek');
+    }
+    // R613: tympanum outer gold ring.
+    cylinder(tower, 3.4, 3.4, 0.1, 0, 9.9, towerW / 2 + 0.32, materials.gold, 24).name = 'Portal tympanum outer gold ring';
+    // R614: facade niche top gold arcs.
+    {
+      const na = new THREE.InstancedMesh(new THREE.TorusGeometry(0.4, 0.03, 6, 12), materials.gold, arcBays);
+      let n = 0;
+      for (const [x] of arcBaysList) { th11.position.set(x, 9.0, 0.14); th11.rotation.x = 0; th11.updateMatrix(); na.setMatrixAt(n++, th11.matrix); }
+      na.count = n; na.name = 'Ground niche top gold arcs'; root.add(na);
+    }
+    // R615: dormer cheek gold strips.
+    {
+      const dcs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 2.0, 0.05), materials.gold, 22);
+      let n = 0;
+      for (let i = 0; i < 11; i++) for (const side of [-1, 1]) { th11.position.set(-width / 2 + 2.8 + i * 4.25 + side * 0.72, height + 3.3, -depth / 2 + (i % 2 ? -3.1 : 3.1)); th11.updateMatrix(); dcs.setMatrixAt(n++, th11.matrix); }
+      dcs.count = n; dcs.name = 'Dormer cheek gold strips'; root.add(dcs);
+    }
+    // R616: tower gallery drip edge.
+    cylinder(tower, 6.35, 6.35, 0.06, 0, 55.95, 0, materials.dark, 8).name = 'Gallery drip edge ring';
+    // R617: blind niche side pilasters on upper floors.
+    {
+      const bp3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 2.4, 0.14), trim, 16);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i <= bays && n < 16; i += 2) { for (const side of [-1, 1]) { th11.position.set(-width / 2 + i * bayW + side * 0.44, y, 0.16); th11.updateMatrix(); bp3.setMatrixAt(n++, th11.matrix); if (n >= 16) break; } } }
+      bp3.count = n; bp3.name = 'Blind niche side pilasters'; root.add(bp3);
+    }
+    // R618: wing cornice gold end balls.
+    {
+      const eb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th11.position.set((i === 0 ? eastWingX : westWingX) + (i === 0 ? -7.9 : 16.4), height - 0.35, 0.3); th11.updateMatrix(); eb2.setMatrixAt(i, th11.matrix); }
+      eb2.count = 2; eb2.name = 'Wing cornice gold end balls'; root.add(eb2);
+    }
+    // R619: arcade trefoil gold centers.
+    {
+      const tc2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, arcBays);
+      let n = 0;
+      for (const [x] of arcBaysList) { th11.position.set(x, 8.05, 0.3); th11.updateMatrix(); tc2.setMatrixAt(n++, th11.matrix); }
+      tc2.count = n; tc2.name = 'Arcade trefoil gold centers'; root.add(tc2);
+    }
+    // R620: statue canopy side finials.
+    {
+      const cf = new THREE.InstancedMesh(new THREE.ConeGeometry(0.06, 0.2, 6), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x] of arcBaysList) for (const side of [-1, 1]) { th11.position.set(x + side * 0.45, 10.25, 0.3); th11.updateMatrix(); cf.setMatrixAt(n++, th11.matrix); }
+      cf.count = n; cf.name = 'Canopy side finials'; root.add(cf);
+    }
+    // R621: Saint Michael pedestal collar.
+    cylinder(tower, 0.7, 0.8, 0.25, 0, 96.3, 0, trim, 12).name = 'Saint Michael pedestal collar';
+    // R622: dragon head crest.
+    mesh(tower, new THREE.ConeGeometry(0.12, 0.35, 6), darkStone, 0.5, 96.3, 0.3, 'Saint Michael dragon head crest');
+    // R623: gallery balustrade gold rail.
+    cylinder(tower, 5.85, 5.85, 0.07, 0, 58.75, 0, materials.gold, 8).name = 'Gallery balustrade gold rail';
+    const th12 = new THREE.Object3D();
+    // R684: gold crosses on the tower shaft string courses.
+    {
+      const cs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.06, 0.06), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th12.position.set(0, [9, 19, 29, 39, 49][i] + 0.3, towerW / 2 + 0.42); th12.updateMatrix(); cs.setMatrixAt(i, th12.matrix); }
+      cs.count = 5; cs.name = 'String course gold crosses'; tower.add(cs);
+    }
+    // R685: upper window hood gold apex balls.
+    {
+      const hb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i < bays; i++) { th12.position.set(-width / 2 + bayW * (i + 0.5), y + 2.55, 0.26); th12.updateMatrix(); hb3.setMatrixAt(n++, th12.matrix); } }
+      hb3.count = n; hb3.name = 'Upper hood apex gold balls'; root.add(hb3);
+    }
+    // R686: arcade canopy front gold beads.
+    {
+      const cb5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, arcBays * 3);
+      let n = 0;
+      for (const [x] of arcBaysList) for (let k = 0; k < 3; k++) { th12.position.set(x - 0.3 + k * 0.3, 10.02, 0.3); th12.updateMatrix(); cb5.setMatrixAt(n++, th12.matrix); }
+      cb5.count = n; cb5.name = 'Canopy front gold beads'; root.add(cb5);
+    }
+    // R687: spire base pinnacle gold finial balls.
+    {
+      const pf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th12.position.set(Math.cos(a) * 4.0, 82.75, Math.sin(a) * 4.0); th12.updateMatrix(); pf.setMatrixAt(i, th12.matrix); }
+      pf.count = 8; pf.name = 'Spire base pinnacle finial balls'; tower.add(pf);
+    }
+    // R688: belfry arch gold apex dots.
+    {
+      const ba = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) { const y0 = 60.6 + level * 6.6; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th12.position.set(Math.cos(a) * 3.7, y0 + 5.9, Math.sin(a) * 3.7); th12.updateMatrix(); ba.setMatrixAt(n++, th12.matrix); } }
+      ba.count = n; ba.name = 'Belfry arch apex gold dots'; tower.add(ba);
+    }
+    // R689: gallery pinnacle shaft gold rings.
+    {
+      const pr = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.34, 0.34, 0.08, 8), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th12.position.set(Math.cos(a) * 5.1, 62.9, Math.sin(a) * 5.1); th12.updateMatrix(); pr.setMatrixAt(i, th12.matrix); }
+      pr.count = 8; pr.name = 'Gallery pinnacle shaft gold rings'; tower.add(pr);
+    }
+    // R690: wing window glass glints.
+    {
+      const wg2 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.07, 0.04), glass, bays * 2);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i < bays; i++) { th12.position.set(-width / 2 + bayW * (i + 0.5), y + 0.5, 0.26); th12.rotation.z = 0.45; th12.updateMatrix(); wg2.setMatrixAt(n++, th12.matrix); th12.rotation.z = 0; } }
+      wg2.count = n; wg2.name = 'Wing window glass glints'; root.add(wg2);
+    }
+    // R691: portal hood gold bead row.
+    {
+      const pb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { th12.position.set(-1.8 + i * 0.6, 12.62, towerW / 2 + 0.24); th12.updateMatrix(); pb3.setMatrixAt(i, th12.matrix); }
+      pb3.count = 7; pb3.name = 'Portal hood gold bead row'; tower.add(pb3);
+    }
+    // R692: tympanum saint halo rings.
+    {
+      const sh2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.22, 0.03, 6, 12), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th12.position.set(-1.6 + i * 0.8, 10.15, towerW / 2 + 0.3); th12.updateMatrix(); sh2.setMatrixAt(i, th12.matrix); }
+      sh2.count = 5; sh2.name = 'Tympanum saint halos'; tower.add(sh2);
+    }
+    // R693: archivolt prophet halo rings.
+    {
+      const ah = new THREE.InstancedMesh(new THREE.TorusGeometry(0.18, 0.025, 6, 12), materials.gold, 8);
+      let n = 0;
+      for (const side of [-1, 1]) for (const f of [0.15, 0.4, 0.65, 0.9]) { th12.position.set(side * (1.75 + 0.92 * (2 * f - 1)), 10.3, towerW / 2 + 0.32); th12.updateMatrix(); ah.setMatrixAt(n++, th12.matrix); }
+      ah.count = n; ah.name = 'Archivolt prophet halos'; tower.add(ah);
+    }
+    // R694: blind arch gold frame.
+    box(root, 1.7, 0.08, 0.24, -(width / 2 - 2.2), 6.35, 0.14, materials.gold, 'Blind arch gold top frame');
+    // R695: turret door gold lintels.
+    for (const side of [-1, 1]) {
+      box(root, 1.0, 0.06, 0.18, side * (width / 2 - 2.2), 2.12, 1.5, materials.gold, 'Turret door gold lintel');
+    }
+    // R696: dormer window sill gold lines.
+    {
+      const dw = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.04, 0.5), materials.gold, 11);
+      for (let i = 0; i < 11; i++) { th12.position.set(-width / 2 + 2.8 + i * 4.25, height + 2.5, -depth / 2 + (i % 2 ? -3.1 : 3.1)); th12.updateMatrix(); dw.setMatrixAt(i, th12.matrix); }
+      dw.count = 11; dw.name = 'Dormer sill gold lines'; root.add(dw);
+    }
+    // R697: parapet opening gold rims.
+    {
+      const po = new THREE.InstancedMesh(new THREE.BoxGeometry(0.66, 0.05, 0.4), materials.gold, merlonCount - 1);
+      for (let i = 0; i < merlonCount - 1; i++) { th12.position.set(-width / 2 + 1.2 + i * 1.2, eaveY + 0.62, 0.6); th12.updateMatrix(); po.setMatrixAt(i, th12.matrix); }
+      po.count = merlonCount - 1; po.name = 'Parapet opening gold rims'; root.add(po);
+    }
+    // R698: tower base plinth gold corner balls.
+    {
+      const pb4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 8, 6), materials.gold, 4);
+      for (let k = 0; k < 4; k++) { th12.position.set((k % 2 ? 1 : -1) * (towerW / 2 + 0.8), 1.05, (k < 2 ? 1 : -1) * (towerW / 2 + 0.8)); th12.updateMatrix(); pb4.setMatrixAt(k, th12.matrix); }
+      pb4.count = 4; pb4.name = 'Tower base plinth corner balls'; tower.add(pb4);
+    }
+    // R699: wing side window gold glints.
+    {
+      const sw2 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.07, 0.04), glass, 8);
+      let n = 0;
+      for (const [wx, ww, sx] of [[eastWingX, 15, -1], [westWingX, 32, 1]]) for (let r = 0; r < 4; r++) { th12.position.set(wx + sx * (ww / 2 + 0.08), 7 + r * 5.5, -depth / 2 + 3 + r * 3.2); th12.rotation.y = Math.PI / 2; th12.rotation.z = 0.4; th12.updateMatrix(); sw2.setMatrixAt(n++, th12.matrix); th12.rotation.set(0, 0, 0); }
+      sw2.count = n; sw2.name = 'Wing side window gold glints'; root.add(sw2);
+    }
+    // R700: balcony baluster gold tops.
+    {
+      const bt3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 48);
+      for (let i = 0; i < 48; i++) { th12.position.set(-width / 2 + 0.7 + i * (width - 1.4) / 47, 9.3, 1.05); th12.updateMatrix(); bt3.setMatrixAt(i, th12.matrix); }
+      bt3.count = 48; bt3.name = 'Balcony baluster gold tops'; root.add(bt3);
+    }
+    // R701: Saint Michael sword gold grip wraps.
+    {
+      const gw3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.1, 0.09), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { th12.position.set(0.34, 99.5 + i * 0.12, 0.1); th12.updateMatrix(); gw3.setMatrixAt(i, th12.matrix); }
+      gw3.count = 3; gw3.name = 'Sword gold grip wraps'; tower.add(gw3);
+    }
+    // R702: dragon wing gold edge ribs.
+    {
+      const wr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.6, 0.05), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { th12.position.set((i % 2 ? 1 : -1) * 0.7, 96.1 + Math.floor(i / 2) * 0.25, 0.4); th12.updateMatrix(); wr.setMatrixAt(i, th12.matrix); }
+      wr.count = 4; wr.name = 'Dragon wing gold ribs'; tower.add(wr);
+    }
+    // R703: lantern crown gold side balls.
+    {
+      const lb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th12.position.set(Math.cos(a) * 4.5, 81.2, Math.sin(a) * 4.5); th12.updateMatrix(); lb.setMatrixAt(i, th12.matrix); }
+      lb.count = 8; lb.name = 'Lantern crown side balls'; tower.add(lb);
+    }
+    const th13 = new THREE.Object3D();
+    // R764: gilded toe pins bed each buttress plinth, as on the real buttress bases.
+    {
+      const tp2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 8, 6), materials.gold, bays / 2 + 1);
+      let n = 0;
+      for (let i = 0; i <= bays; i += 2) { th13.position.set(-width / 2 + i * bayW, 0.06, 0.55); th13.updateMatrix(); tp2.setMatrixAt(n++, th13.matrix); }
+      tp2.count = n; tp2.name = 'Buttress plinth gold toe pins'; root.add(tp2);
+    }
+    // R765: a gilded seam runs up each weathered buttress top, as on the real pinnacle weatherings.
+    {
+      const ws = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.7, 0.06), materials.gold, bays / 2 + 1);
+      let n = 0;
+      for (let i = 0; i <= bays; i += 2) { th13.position.set(-width / 2 + i * bayW, height - 1.55, 0.52); th13.updateMatrix(); ws.setMatrixAt(n++, th13.matrix); }
+      ws.count = n; ws.name = 'Buttress weathering gold seam'; root.add(ws);
+    }
+    // R766: gilded rings bed each facade pinnacle spire, as on the real spire feet.
+    {
+      const sr = new THREE.InstancedMesh(new THREE.TorusGeometry(0.36, 0.04, 6, 14), materials.gold, bays / 2 + 1);
+      let n = 0;
+      for (let i = 0; i <= bays; i += 2) { th13.position.set(-width / 2 + i * bayW, height + 0.5, 0.42); th13.updateMatrix(); sr.setMatrixAt(n++, th13.matrix); }
+      sr.count = n; sr.name = 'Pinnacle spire base gold rings'; root.add(sr);
+    }
+    // R767: gilded drip noses shed water from every lancet sill, as on the real window sills.
+    {
+      const dn = new THREE.InstancedMesh(new THREE.ConeGeometry(0.07, 0.16, 6).rotateX(Math.PI), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th13.position.set(x, y - 2.58, 0.3); th13.updateMatrix(); dn.setMatrixAt(n++, th13.matrix); }
+      }
+      dn.count = n; dn.name = 'Lancet sill gold drip noses'; root.add(dn);
+    }
+    // R768: gilded beads apex every lancet hood mould, as on the real Gothic hoods.
+    {
+      const hb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th13.position.set(x, y + 2.58, 0.44); th13.updateMatrix(); hb.setMatrixAt(n++, th13.matrix); }
+      }
+      hb.count = n; hb.name = 'Lancet hood gold apex beads'; root.add(hb);
+    }
+    // R769: gilded balls sit mid-way along the arcade string course, as on the real arcade band.
+    {
+      const mb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, arcBays);
+      let n = 0;
+      for (const [x] of arcBaysList) { th13.position.set(x, 7.55, 0.47); th13.updateMatrix(); mb2.setMatrixAt(n++, th13.matrix); }
+      mb2.count = n; mb2.name = 'Arcade string course gold mid balls'; root.add(mb2);
+    }
+    // R770: gilded halo rings float above each Noble-House knight statue, as on the real arcade.
+    {
+      const kh = new THREE.InstancedMesh(new THREE.TorusGeometry(0.16, 0.03, 6, 12), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) {
+        const pierOff = segW / 2 - 0.17;
+        for (const px of [x - pierOff, x + pierOff]) { th13.position.set(px, 8.42, 0.3); th13.updateMatrix(); kh.setMatrixAt(n++, th13.matrix); }
+      }
+      kh.count = n; kh.name = 'Knight statue gold halo rings'; root.add(kh);
+    }
+    // R771: gilded blocks mark the four corners of every tower string course, as on the real shaft.
+    {
+      const cb3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.2, 0.5), materials.gold, 20);
+      let n = 0;
+      for (const y of [9, 19, 29, 39, 49]) {
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) { th13.position.set(sx * (towerW / 2 + 0.3), y + 0.28, sz * (towerW / 2 + 0.3)); th13.updateMatrix(); cb3.setMatrixAt(n++, th13.matrix); }
+      }
+      cb3.count = n; cb3.name = 'Tower string course gold corner blocks'; tower.add(cb3);
+    }
+    // R772: gilded strips run down the tower front corners, as on the real shaft edges.
+    {
+      const es = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 56, 0.1), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th13.position.set((i === 0 ? -1 : 1) * (towerW / 2 + 0.05), 28, towerW / 2 + 0.06); th13.updateMatrix(); es.setMatrixAt(i, th13.matrix); }
+      es.count = 2; es.name = 'Tower front corner gold edge strips'; tower.add(es);
+    }
+    // R773: gilded nosings cap the sides of every portal entrance step, as on the real steps.
+    {
+      const sn = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.24, 0.72), materials.gold, 6);
+      let n = 0;
+      for (let i = 0; i < 3; i++) {
+        for (const side of [-1, 1]) { th13.position.set(side * (5.4 - i * 0.8) / 2, 0.11 + i * 0.22, towerW / 2 + 0.55 + i * 0.55); th13.updateMatrix(); sn.setMatrixAt(n++, th13.matrix); }
+      }
+      sn.count = n; sn.name = 'Portal step gold side nosings'; tower.add(sn);
+    }
+    // R774: gilded fascia lines run along both wing cornices, as on the real wing cornices.
+    {
+      const fl = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.06, 0.06), materials.gold, 2);
+      const wings = [[eastWingX, 15], [westWingX, 32]];
+      for (let i = 0; i < 2; i++) { th13.position.set(wings[i][0], height - 0.3, 0.42); th13.scale.set(wings[i][1] + 0.9, 1, 1); th13.updateMatrix(); fl.setMatrixAt(i, th13.matrix); th13.scale.set(1, 1, 1); }
+      fl.count = 2; fl.name = 'Wing cornice gold fascia lines'; root.add(fl);
+    }
+    // R775: gilded tips close the ends of both wing cornice drip moulds, as on the real cornices.
+    {
+      const dt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 4);
+      const ends = [[eastWingX - 7.5, eastWingX + 7.5], [westWingX - 15.5, westWingX + 15.5]];
+      let n = 0;
+      for (const pair of ends) for (const ex of pair) { th13.position.set(ex, height - 0.82, 0.52); th13.updateMatrix(); dt.setMatrixAt(n++, th13.matrix); }
+      dt.count = n; dt.name = 'Wing cornice drip gold end tips'; root.add(dt);
+    }
+    // R776: gilded posts rail the front of every lancet balcony, as on the real balconies.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.04, 0.04, 0.3, 6), materials.gold, bays * 4);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) {
+          const x = -width / 2 + bayW * (i + 0.5);
+          for (const side of [-1, 1]) { th13.position.set(x + side * 1.15, y - 2.45, 1.02); th13.updateMatrix(); rp.setMatrixAt(n++, th13.matrix); }
+        }
+      }
+      rp.count = n; rp.name = 'Lancet balcony gold rail posts'; root.add(rp);
+    }
+    // R777: gilded lips tip each pinnacle gargoyle spout, as on the real gargoyles.
+    {
+      const gl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.08, 0.3), materials.gold, bays / 2 + 1);
+      let n = 0;
+      for (let i = 0; i <= bays; i += 2) { th13.position.set(-width / 2 + i * bayW, height - 1.9, 0.82); th13.updateMatrix(); gl.setMatrixAt(n++, th13.matrix); }
+      gl.count = n; gl.name = 'Pinnacle gargoyle gold lip tips'; root.add(gl);
+    }
+    // R778: a gilded bead crowns the blind-arch label stop, as on the real blind arch.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 1);
+      th13.position.set(-(width / 2 - 2.2), 6.62, 0.28); th13.updateMatrix(); bb.setMatrixAt(0, th13.matrix);
+      bb.count = 1; bb.name = 'Blind arch label gold bead'; root.add(bb);
+    }
+    // R779: a gilded base line runs under every parapet merlon, as on the real crenellation.
+    {
+      const ml = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.06, 0.1), materials.gold, merlonCount);
+      for (let i = 0; i < merlonCount; i++) { th13.position.set(-width / 2 + 1.2 + i * 1.2, eaveY + 0.55, 0.6); th13.updateMatrix(); ml.setMatrixAt(i, th13.matrix); }
+      ml.count = merlonCount; ml.name = 'Parapet merlon gold base line'; root.add(ml);
+    }
+    // R780: gilded tips crown the eight spire-base pinnacles, as on the real spire foot.
+    {
+      const st = new THREE.InstancedMesh(new THREE.ConeGeometry(0.08, 0.2, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th13.position.set(Math.cos(a) * 4.0, 82.9, Math.sin(a) * 4.0); th13.updateMatrix(); st.setMatrixAt(i, th13.matrix); }
+      st.count = 8; st.name = 'Spire base pinnacle gold tips'; tower.add(st);
+    }
+    // R781: gilded top rails cap each belfry louver opening, as on the real lantern louvers.
+    {
+      const lr = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.06, 0.1), materials.gold, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) {
+        const y0 = 60.6 + level * 6.6;
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th13.position.set(Math.cos(a) * 3.7, y0 + 2.38, Math.sin(a) * 3.7); th13.rotation.y = -a; th13.updateMatrix(); lr.setMatrixAt(n++, th13.matrix); th13.rotation.y = 0; }
+      }
+      lr.count = n; lr.name = 'Belfry louver gold top rails'; tower.add(lr);
+    }
+    // R782: a ring of gilded beads crowns the lantern crown, as on the real tower top.
+    {
+      const cb4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th13.position.set(Math.cos(a) * 4.35, 80.95, Math.sin(a) * 4.35); th13.updateMatrix(); cb4.setMatrixAt(i, th13.matrix); }
+      cb4.count = 8; cb4.name = 'Lantern crown gold bead ring'; tower.add(cb4);
+    }
+    // R783: a gilded ball tips Saint Michael's sword, completing the 96 m crown.
+    {
+      const sb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 1);
+      th13.position.set(0, 100.35, 0.1); th13.updateMatrix(); sb.setMatrixAt(0, th13.matrix);
+      sb.count = 1; sb.name = 'Saint Michael sword tip gold ball'; tower.add(sb);
+    }
+    const th14 = new THREE.Object3D();
+    // R844: gilded bosses centre each lancet mullion, as on the real mullioned windows.
+    {
+      const mb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th14.position.set(x, y, 0.34); th14.updateMatrix(); mb3.setMatrixAt(n++, th14.matrix); }
+      }
+      mb3.count = n; mb3.name = 'Lancet mullion gold center bosses'; root.add(mb3);
+    }
+    // R845: gilded beads mark the tops of the lancet stone mouldings, as on the real lancets.
+    {
+      const sb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, bays * 4);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { th14.position.set(x + side * 0.52, y + 2.2, 0.22); th14.updateMatrix(); sb3.setMatrixAt(n++, th14.matrix); } }
+      }
+      sb3.count = n; sb3.name = 'Lancet moulding gold top beads'; root.add(sb3);
+    }
+    // R846: gilded drip edges under each Gothic window sill shed water, as on the real sills.
+    {
+      const sd2 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.55, 0.04, 0.06), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th14.position.set(x, y - 2.58, 0.34); th14.updateMatrix(); sd2.setMatrixAt(n++, th14.matrix); }
+      }
+      sd2.count = n; sd2.name = 'Gothic sill gold drip edges'; root.add(sd2);
+    }
+    // R847: gilded top rails run along every stone balcony, as on the real balconies.
+    {
+      const br3 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.05, 0.08), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th14.position.set(x, y - 2.5, 1.05); th14.updateMatrix(); br3.setMatrixAt(n++, th14.matrix); }
+      }
+      br3.count = n; br3.name = 'Stone balcony gold top rails'; root.add(br3);
+    }
+    // R848: gilded rings back each facade niche, as on the real niches.
+    {
+      const rn = new THREE.InstancedMesh(new THREE.TorusGeometry(0.3, 0.03, 6, 14), materials.gold, bays);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 1; i <= bays; i += 2) { const x = -width / 2 + i * bayW; th14.position.set(x, y, 0.2); th14.updateMatrix(); rn.setMatrixAt(n++, th14.matrix); }
+      }
+      rn.count = n; rn.name = 'Facade niche gold back rings'; root.add(rn);
+    }
+    // R849: gilded plates face each buttress plinth, as on the real buttress bases.
+    {
+      const bp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.3, 0.06), materials.gold, bays / 2 + 1);
+      let n = 0;
+      for (let i = 0; i <= bays; i += 2) { th14.position.set(-width / 2 + i * bayW, 0.25, 0.55); th14.updateMatrix(); bp2.setMatrixAt(n++, th14.matrix); }
+      bp2.count = n; bp2.name = 'Buttress plinth gold front plates'; root.add(bp2);
+    }
+    // R850: gilded lines cap the tops of both wing plinths, as on the real plinths.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.05, 0.08), materials.gold, 2);
+      const wings = [[eastWingX, 16], [westWingX, 32]];
+      for (let i = 0; i < 2; i++) { th14.position.set(wings[i][0], 1.02, 0.3); th14.scale.set(wings[i][1], 1, 1); th14.updateMatrix(); pl.setMatrixAt(i, th14.matrix); th14.scale.set(1, 1, 1); }
+      pl.count = 2; pl.name = 'Wing plinth gold top lines'; root.add(pl);
+    }
+    // R851: gilded toe pins bed the four tower base buttresses, as on the real tower base.
+    {
+      const tp3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { th14.position.set(sx * 5, 0.3, sz * 5); th14.updateMatrix(); tp3.setMatrixAt(n++, th14.matrix); }
+      tp3.count = n; tp3.name = 'Tower base buttress gold toe pins'; tower.add(tp3);
+    }
+    // R852: gilded strap hinges fasten the portal door leaves, as on the real bronze doors.
+    {
+      const sh4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.4, 0.06), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sy of [1.2, 2.6]) { th14.position.set(sx * 1.0, sy, towerW / 2 + 0.28); th14.updateMatrix(); sh4.setMatrixAt(n++, th14.matrix); }
+      sh4.count = n; sh4.name = 'Portal door gold strap hinges'; tower.add(sh4);
+    }
+    // R853: gilded cage bars guard the portal lantern, as on the real lantern.
+    {
+      const lb3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.34, 0.03), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) { th14.position.set(sx * 0.12, 11.9 + sy * 0.15, towerW / 2 + 0.41); th14.updateMatrix(); lb3.setMatrixAt(n++, th14.matrix); }
+      lb3.count = n; lb3.name = 'Portal lantern gold cage bars'; tower.add(lb3);
+    }
+    // R854: gilded tips crown each gallery pinnacle spire, as on the real gallery pinnacles.
+    {
+      const gt = new THREE.InstancedMesh(new THREE.ConeGeometry(0.07, 0.18, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th14.position.set(Math.cos(a) * 4.5, 65.6, Math.sin(a) * 4.5); th14.updateMatrix(); gt.setMatrixAt(i, th14.matrix); }
+      gt.count = 8; gt.name = 'Gallery pinnacle spire gold tips'; tower.add(gt);
+    }
+    // R855: gilded balls crown the four lantern corner turret spires, as on the real lantern.
+    {
+      const lt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; th14.position.set(Math.cos(a) * 3.4, 79.7, Math.sin(a) * 3.4); th14.updateMatrix(); lt.setMatrixAt(i, th14.matrix); }
+      lt.count = 4; lt.name = 'Lantern turret spire gold balls'; tower.add(lt);
+    }
+    // R856: gilded dots tie the spire ribs at mid-height, as on the real openwork spire rings.
+    {
+      const sr2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th14.position.set(Math.cos(a) * 2.6, 90, Math.sin(a) * 2.6); th14.updateMatrix(); sr2.setMatrixAt(i, th14.matrix); }
+      sr2.count = 8; sr2.name = 'Spire rib gold ring dots'; tower.add(sr2);
+    }
+    // R857: gilded scales run along the dragon's spine, as on the real Van Rode statue.
+    {
+      const ds = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.12, 0.06), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { th14.position.set(0.2, 95.2 + i * 0.22, 0.45); th14.updateMatrix(); ds.setMatrixAt(i, th14.matrix); }
+      ds.count = 4; ds.name = 'Dragon spine gold scales'; tower.add(ds);
+    }
+    // R858: a gilded inner ring frames Saint Michael's halo, as on the real gilded statue.
+    {
+      const hr = new THREE.InstancedMesh(new THREE.TorusGeometry(0.42, 0.03, 6, 20), materials.gold, 1);
+      th14.position.set(0, 99.85, -0.24); th14.updateMatrix(); hr.setMatrixAt(0, th14.matrix);
+      hr.count = 1; hr.name = 'Saint Michael halo inner gold ring'; tower.add(hr);
+    }
+    // R859: gilded caps close the ends of both wing upper cornices, as on the real cornices.
+    {
+      const ec3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.5, 0.5), materials.gold, 4);
+      let n = 0;
+      for (const [wx0, ww] of [[eastWingX, 15], [westWingX, 32]]) {
+        for (const side of [-1, 1]) { th14.position.set(wx0 + side * ww / 2, height - 0.35, 0.4); th14.updateMatrix(); ec3.setMatrixAt(n++, th14.matrix); }
+      }
+      ec3.count = n; ec3.name = 'Wing cornice end gold caps'; root.add(ec3);
+    }
+    // R860: gilded pins flank every parapet merlon, as on the real crenellated parapet.
+    {
+      const mp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, merlonCount);
+      for (let i = 0; i < merlonCount; i++) { th14.position.set(-width / 2 + 1.2 + i * 1.2, eaveY + 0.7, 0.72); th14.updateMatrix(); mp.setMatrixAt(i, th14.matrix); }
+      mp.count = merlonCount; mp.name = 'Merlon flank gold pins'; root.add(mp);
+    }
+    // R861: gilded bands ring the middle of every arcade pier, as on the real piers.
+    {
+      const pb2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.22, 0.03, 6, 12).rotateX(Math.PI / 2), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) {
+        const pierOff = segW / 2 - 0.17;
+        for (const px of [x - pierOff, x + pierOff]) { th14.position.set(px, 5.5, 0.22); th14.updateMatrix(); pb2.setMatrixAt(n++, th14.matrix); }
+      }
+      pb2.count = n; pb2.name = 'Arcade pier mid gold bands'; root.add(pb2);
+    }
+    // R862: gilded halo dots float over the five tympanum saints, as on the real portal tympanum.
+    {
+      const ts = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th14.position.set(-2.4 + i * 1.2, 11.2, towerW / 2 + 0.5); th14.updateMatrix(); ts.setMatrixAt(i, th14.matrix); }
+      ts.count = 5; ts.name = 'Tympanum saint gold halo dots'; tower.add(ts);
+    }
+    // R863: gilded beads apex the hood of every tower-shaft window, as on the real shaft windows.
+    {
+      const hw = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th14.position.set(0, [9, 19, 29, 39, 49][i] + 2.9, towerW / 2 + 0.4); th14.updateMatrix(); hw.setMatrixAt(i, th14.matrix); }
+      hw.count = 5; hw.name = 'Tower shaft window hood gold beads'; tower.add(hw);
+    }
+    const th15 = new THREE.Object3D();
+    // R924: gilded rings dot the centre of every lancet oculus, as on the real tracery oculi.
+    {
+      const od = new THREE.InstancedMesh(new THREE.TorusGeometry(0.2, 0.025, 6, 12), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); th15.position.set(x, y + 1.8, 0.36); th15.updateMatrix(); od.setMatrixAt(n++, th15.matrix); }
+      }
+      od.count = n; od.name = 'Lancet oculus gold center rings'; root.add(od);
+    }
+    // R925: gilded blocks bed the lancet stone mouldings, as on the real window surrounds.
+    {
+      const lb5 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.2, 0.3), materials.gold, bays * 4);
+      let n = 0;
+      for (const y of [12.5, 20.0]) {
+        for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { th15.position.set(x + side * 0.52, y - 2.3, 0.2); th15.updateMatrix(); lb5.setMatrixAt(n++, th15.matrix); } }
+      }
+      lb5.count = n; lb5.name = 'Lancet moulding base gold blocks'; root.add(lb5);
+    }
+    // R926: gilded pins run up the centre of each facade buttress, as on the real buttresses.
+    {
+      const pinN = bays / 2 + 1;
+      const bs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, pinN * 5);
+      let n = 0;
+      for (let i = 0; i <= bays; i += 2) {
+        for (let k = 0; k < 5; k++) { th15.position.set(-width / 2 + i * bayW, 5 + k * 4, 0.35); th15.updateMatrix(); bs.setMatrixAt(n++, th15.matrix); }
+      }
+      bs.count = n; bs.name = 'Buttress center gold seam pins'; root.add(bs);
+    }
+    // R927: gilded pauldron balls shoulder each Noble-House knight statue, as on the real arcade.
+    {
+      const sh5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, arcBays * 4);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) {
+        const pierOff = segW / 2 - 0.17;
+        for (const px of [x - pierOff, x + pierOff]) {
+          for (const side of [-1, 1]) { th15.position.set(px + side * 0.15, 8.2, 0.32); th15.updateMatrix(); sh5.setMatrixAt(n++, th15.matrix); }
+        }
+      }
+      sh5.count = n; sh5.name = 'Knight statue gold pauldron balls'; root.add(sh5);
+    }
+    // R928: gilded beads run under both wing cornices, as on the real wing cornices.
+    {
+      const eb = Math.ceil(15 / 1.5), wb2 = Math.ceil(32 / 1.5);
+      const bc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, eb + wb2);
+      let n = 0;
+      for (const [wx0, ww] of [[eastWingX, 15], [westWingX, 32]]) {
+        const cnt = Math.ceil(ww / 1.5);
+        for (let i = 0; i < cnt; i++) { th15.position.set(wx0 - ww / 2 + 0.75 + i * 1.5, height - 0.75, 0.35); th15.updateMatrix(); bc3.setMatrixAt(n++, th15.matrix); }
+      }
+      bc3.count = n; bc3.name = 'Wing cornice underside gold beads'; root.add(bc3);
+    }
+    // R929: gilded balls centre each tower string course on the facade, as on the real shaft bands.
+    {
+      const mb4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th15.position.set(0, [9, 19, 29, 39, 49][i] + 0.28, towerW / 2 + 0.45); th15.updateMatrix(); mb4.setMatrixAt(i, th15.matrix); }
+      mb4.count = 5; mb4.name = 'Tower string course front gold balls'; tower.add(mb4);
+    }
+    // R930: gilded studs fix the four corners of the portal commemorative plaque, as on the real plaque.
+    {
+      const ps2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) { th15.position.set(3.4 + sx * 0.25, 4.5 + sy * 0.35, towerW / 2 + 0.18); th15.updateMatrix(); ps2.setMatrixAt(n++, th15.matrix); }
+      ps2.count = n; ps2.name = 'Portal plaque corner gold studs'; tower.add(ps2);
+    }
+    // R931: a gilded cap crowns the portal lantern, as on the real lantern.
+    {
+      const lc = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 0.15, 8), materials.gold, 1);
+      th15.position.set(0, 12.15, towerW / 2 + 0.3); th15.updateMatrix(); lc.setMatrixAt(0, th15.matrix);
+      lc.count = 1; lc.name = 'Portal lantern gold top cap'; tower.add(lc);
+    }
+    // R932: a gilded ball ends the great bell's clapper, as on the real belfry bell.
+    {
+      const cb7 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 1);
+      th15.position.set(0, 66.8, 0); th15.updateMatrix(); cb7.setMatrixAt(0, th15.matrix);
+      cb7.count = 1; cb7.name = 'Belfry bell gold clapper ball'; tower.add(cb7);
+    }
+    // R933: gilded rings bed every openwork lantern pier, as on the real lantern piers.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.TorusGeometry(0.3, 0.03, 6, 12).rotateX(Math.PI / 2), materials.gold, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) {
+        const y0 = 60.6 + level * 6.6;
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th15.position.set(Math.cos(a) * 4.35, y0 + 0.3, Math.sin(a) * 4.35); th15.updateMatrix(); lp.setMatrixAt(n++, th15.matrix); }
+      }
+      lp.count = n; lp.name = 'Lantern pier base gold rings'; tower.add(lp);
+    }
+    // R934: gilded beads mark where the spire ribs spring from the base ring, as on the real spire.
+    {
+      const rb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th15.position.set(Math.cos(a) * 4.05, 81.9, Math.sin(a) * 4.05); th15.updateMatrix(); rb2.setMatrixAt(i, th15.matrix); }
+      rb2.count = 8; rb2.name = 'Spire rib spring gold beads'; tower.add(rb2);
+    }
+    // R935: gilded eyes glint on the dragon's head, as on the real Van Rode gilded statue.
+    {
+      const de = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th15.position.set((i === 0 ? -1 : 1) * 0.12, 96.6, 0.5); th15.updateMatrix(); de.setMatrixAt(i, th15.matrix); }
+      de.count = 2; de.name = 'Dragon gold eye dots'; tower.add(de);
+    }
+    // R936: gilded beads hem Saint Michael's robe, as on the real gilded statue.
+    {
+      const rh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th15.position.set(Math.cos(a) * 0.25, 98.6, -0.24 + Math.sin(a) * 0.25); th15.updateMatrix(); rh.setMatrixAt(i, th15.matrix); }
+      rh.count = 8; rh.name = 'Saint Michael robe hem gold beads'; tower.add(rh);
+    }
+    // R937: gilded beads line the fascia of both wing cornices, as on the real wing cornices.
+    {
+      const eb2 = 9, wb3 = 19;
+      const fb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, eb2 + wb3);
+      let n = 0;
+      for (const [wx0, ww, cnt] of [[eastWingX, 15, eb2], [westWingX, 32, wb3]]) {
+        for (let i = 0; i < cnt; i++) { th15.position.set(wx0 - ww / 2 + 0.8 + i * (ww - 1.6) / (cnt - 1), height - 0.3, 0.45); th15.updateMatrix(); fb3.setMatrixAt(n++, th15.matrix); }
+      }
+      fb3.count = n; fb3.name = 'Wing cornice fascia gold beads'; root.add(fb3);
+    }
+    // R938: a gilded inner line dresses each parapet merlon, as on the real crenellation.
+    {
+      const ml2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.04, 0.08), materials.gold, merlonCount);
+      for (let i = 0; i < merlonCount; i++) { th15.position.set(-width / 2 + 1.2 + i * 1.2, eaveY + 0.62, 0.55); th15.updateMatrix(); ml2.setMatrixAt(i, th15.matrix); }
+      ml2.count = merlonCount; ml2.name = 'Merlon inner gold lines'; root.add(ml2);
+    }
+    // R939: a gilded bead apexes every ground-arcade arch, as on the real arch apexes.
+    {
+      const ab2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, arcBays);
+      let n = 0;
+      for (const [x] of arcBaysList) { th15.position.set(x, 7.68, 0.3); th15.updateMatrix(); ab2.setMatrixAt(n++, th15.matrix); }
+      ab2.count = n; ab2.name = 'Arcade arch apex gold beads'; root.add(ab2);
+    }
+    // R940: gilded plates sill each tower-shaft window, as on the real shaft windows.
+    {
+      const sw = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.08, 0.15), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { th15.position.set(0, [9, 19, 29, 39, 49][i] - 2.2, towerW / 2 + 0.35); th15.updateMatrix(); sw.setMatrixAt(i, th15.matrix); }
+      sw.count = 5; sw.name = 'Tower shaft window sill gold plates'; tower.add(sw);
+    }
+    // R941: gilded pins crest each wing-roof dormer, as on the real saddleback dormers.
+    {
+      const dr = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { th15.position.set(-width / 2 + bayW * (i + 0.5), height + 2.2, 0.3); th15.updateMatrix(); dr.setMatrixAt(i, th15.matrix); }
+      dr.count = bays; dr.name = 'Wing roof dormer gold crest pins'; root.add(dr);
+    }
+    // R942: gilded eye dots stare from each gargoyle spout, as on the real gargoyles.
+    {
+      const ge = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays / 2 + 1);
+      let n = 0;
+      for (let i = 0; i <= bays; i += 2) { th15.position.set(-width / 2 + i * bayW, height - 1.75, 0.85); th15.updateMatrix(); ge.setMatrixAt(n++, th15.matrix); }
+      ge.count = n; ge.name = 'Gargoyle gold eye dots'; root.add(ge);
+    }
+    // R943: a gilded tip crowns the spire's lightning rod, completing the 96 m silhouette.
+    {
+      const lr2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 1);
+      th15.position.set(0, 100.8, -0.1); th15.updateMatrix(); lr2.setMatrixAt(0, th15.matrix);
+      lr2.count = 1; lr2.name = 'Spire lightning rod gold tip'; tower.add(lr2);
+    }
   }
 
   function kingsHouse(parent) {
@@ -4288,6 +6315,765 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     khRidgeBalls.count = 5;
     khRidgeBalls.name = 'King’s House ridge crest balls';
     root.add(khRidgeBalls);
+    const kh9 = new THREE.Object3D();
+    // R464: impost side blocks at each ground-gallery arch.
+    {
+      const ib = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.3, 0.4), trim, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh9.position.set(x + side * (bayW / 2 - 0.05), 6.7, 0.26); kh9.updateMatrix(); ib.setMatrixAt(n++, kh9.matrix); } }
+      ib.count = n; ib.name = 'King’s House ground arch impost side blocks'; root.add(ib);
+    }
+    // R465: label stops at each first-floor gallery window hood end.
+    {
+      const ls = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.24, 0.2), darkStone, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh9.position.set(x + side * 0.85, 13.15, 0.28); kh9.updateMatrix(); ls.setMatrixAt(n++, kh9.matrix); } }
+      ls.count = n; ls.name = 'King’s House gallery hood label stops'; root.add(ls);
+    }
+    // R466: gilded caps on the ground arcade keystones.
+    {
+      const kc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh9.position.set(-width / 2 + bayW * (i + 0.5), 7.3, 0.28); kh9.updateMatrix(); kc.setMatrixAt(i, kh9.matrix); }
+      kc.count = bays; kc.name = 'King’s House arcade keystone gold caps'; root.add(kc);
+    }
+    // R467: bronze frames around the arcade spandrel reliefs.
+    {
+      const bf = new THREE.InstancedMesh(new THREE.BoxGeometry(bayW - 1.2, 0.06, 0.12), materials.bronze, bays);
+      for (let i = 0; i < bays; i++) { kh9.position.set(-width / 2 + bayW * (i + 0.5), 7.24, 0.3); kh9.updateMatrix(); bf.setMatrixAt(i, kh9.matrix); }
+      bf.count = bays; bf.name = 'King’s House spandrel relief bronze frames'; root.add(bf);
+    }
+    // R468: gilded trim along each upper-storey sill.
+    {
+      const gt = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.05, 0.08), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh9.position.set(-width / 2 + bayW * (i + 0.5), 15.0, 0.3); kh9.updateMatrix(); gt.setMatrixAt(i, kh9.matrix); }
+      gt.count = bays; gt.name = 'King’s House upper sill gold trim'; root.add(gt);
+    }
+    // R469: colonettes flank the upper statue niches.
+    {
+      const co = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 2.3, 0.14), trim, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh9.position.set(x + side * 1.32, 16.8, 0.26); kh9.updateMatrix(); co.setMatrixAt(n++, kh9.matrix); } }
+      co.count = n; co.name = 'King’s House upper niche colonettes'; root.add(co);
+    }
+    // R470: counterweight under the clock's minute hand.
+    box(root, 0.1, 0.5, 0.05, -0.22, 28.5, towerZ + 1.49, materials.dark, 'King’s House clock counterweight');
+    // R471: gilded boss at the clock centre.
+    mesh(root, new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 0, 29.0, towerZ + 1.5, 'King’s House clock center boss');
+    // R472: foot blocks where the dome ribs land.
+    {
+      const df = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), trim, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; kh9.position.set(Math.cos(a) * 1.45, 36.55, towerZ + Math.sin(a) * 1.45); kh9.updateMatrix(); df.setMatrixAt(i, kh9.matrix); }
+      df.count = 8; df.name = 'King’s House dome rib foot blocks'; root.add(df);
+    }
+    // R473: sills under the roof dormer windows.
+    {
+      const ds = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.12, 0.6), darkStone, 7);
+      for (let i = 0; i < 7; i++) { kh9.position.set(-width / 2 + 3 + i * 4.3, height + 1.05, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh9.updateMatrix(); ds.setMatrixAt(i, kh9.matrix); }
+      ds.count = 7; ds.name = 'King’s House dormer window sills'; root.add(ds);
+    }
+    // R474: gilded caps on the stepped-gable edge stones.
+    {
+      const gc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 6);
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh9.position.set(side * (width / 2 - 1.2 - i * 1.15), height + 1.2 + i * 1.1, 0.16); kh9.updateMatrix(); gc.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), kh9.matrix); }
+      gc.count = 6; gc.name = 'King’s House gable step gold caps'; root.add(gc);
+    }
+    // R475: lead ridge flashing along the pavilion roof.
+    box(root, 11.6, 0.08, 0.24, 0, height + 2.62, 0.2, materials.dark, 'King’s House pavilion ridge flashing');
+    // R476: top rail of the portal double doors.
+    box(root, 2.32, 0.08, 0.1, 0, 4.55, 0.24, materials.gold, 'King’s House portal door top rail');
+    // R477: pedestals under the portal attendant statues.
+    {
+      const pd2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.18, 0.26), darkStone, 2);
+      for (let i = 0; i < 2; i++) { kh9.position.set((i === 0 ? -1 : 1) * 2.2, 0.62, 0.32); kh9.updateMatrix(); pd2.setMatrixAt(i, kh9.matrix); }
+      pd2.count = 2; pd2.name = 'King’s House portal attendant pedestals'; root.add(pd2);
+    }
+    // R478: brackets strap the front eave gutter at intervals.
+    {
+      const gb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.16, 0.2), materials.dark, 12);
+      for (let i = 0; i < 12; i++) { kh9.position.set(-width / 2 + 1 + i * (width - 2) / 11, height + 0.56, 0.62); kh9.updateMatrix(); gb.setMatrixAt(i, kh9.matrix); }
+      gb.count = 12; gb.name = 'King’s House eave gutter brackets'; root.add(gb);
+    }
+    // R479: keystones above the side-elevation windows.
+    {
+      const sk = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.2), materials.warmStone, 8);
+      let n = 0;
+      for (const sx of [-1, 1]) for (let f = 0; f < 2; f++) for (let r = 0; r < 2; r++) { kh9.position.set(sx * (width / 2 + 0.1), 7.85 + f * 8, -depth / 2 + 3 + r * 5); kh9.updateMatrix(); sk.setMatrixAt(n++, kh9.matrix); }
+      sk.count = n; sk.name = 'King’s House side window keystones'; root.add(sk);
+    }
+    // R480: dripstones at the upper string course ends.
+    {
+      const sd4 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.07, 0.2, 6), darkStone, 2);
+      for (let i = 0; i < 2; i++) { kh9.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.5), 14.5, 0.3); kh9.updateMatrix(); sd4.setMatrixAt(i, kh9.matrix); }
+      sd4.count = 2; sd4.name = 'King’s House string course end dripstones'; root.add(sd4);
+    }
+    // R481: gilded tips on the six standard-bearer halberds.
+    {
+      const ht = new THREE.InstancedMesh(new THREE.ConeGeometry(0.05, 0.3, 6), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh9.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 5, height + 1.15, 0.3); kh9.updateMatrix(); ht.setMatrixAt(i, kh9.matrix); }
+      ht.count = 6; ht.name = 'King’s House halberd gilded tips'; root.add(ht);
+    }
+    // R482: small crosses at the main roof ridge ends.
+    for (let i = 0; i < 2; i++) {
+      const cx = -width / 2 + 1 + (i === 0 ? 0 : width - 2);
+      box(root, 0.05, 0.4, 0.05, cx, ridgeY + 0.55, -depth / 2, materials.gold, 'King’s House ridge end cross');
+      box(root, 0.24, 0.05, 0.05, cx, ridgeY + 0.62, -depth / 2, materials.gold, 'King’s House ridge end cross');
+    }
+    // R483: gilded tips on every other parapet merlon.
+    {
+      const mt = new THREE.InstancedMesh(new THREE.ConeGeometry(0.09, 0.22, 6), materials.gold, 13);
+      for (let i = 0; i < 13; i++) { kh9.position.set(-width / 2 + 0.6 + i * (width - 1.2) / 12, height + 1.2, 0.6); kh9.updateMatrix(); mt.setMatrixAt(i, kh9.matrix); }
+      mt.count = 13; mt.name = 'King’s House parapet merlon gold tips'; root.add(mt);
+    }
+    const kh10 = new THREE.Object3D();
+    // R544: gold apex caps on the ground gallery arch keystones.
+    {
+      const ak = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.24, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh10.position.set(-width / 2 + bayW * (i + 0.5), 7.45, 0.28); kh10.updateMatrix(); ak.setMatrixAt(i, kh10.matrix); }
+      ak.count = bays; ak.name = 'King’s House gallery keystone apex caps'; root.add(ak);
+    }
+    // R545: dripstones under the first-gallery window sills.
+    {
+      const ds2 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.07, 0.22, 6), darkStone, bays);
+      for (let i = 0; i < bays; i++) { kh10.position.set(-width / 2 + bayW * (i + 0.5), 9.9, 0.3); kh10.updateMatrix(); ds2.setMatrixAt(i, kh10.matrix); }
+      ds2.count = bays; ds2.name = 'King’s House gallery sill dripstones'; root.add(ds2);
+    }
+    // R546: gilded trim along the ground gallery top rail.
+    box(root, width - 1.5, 0.04, 0.06, 0, 8.82, 0.52, materials.gold, 'King’s House gallery top rail gold trim');
+    // R547: side blocks on the portal archivolt feet.
+    {
+      const af2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.4, 0.5), darkStone, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set((i === 0 ? -1 : 1) * 1.55, 4.6, 0.24); kh10.updateMatrix(); af2.setMatrixAt(i, kh10.matrix); }
+      af2.count = 2; af2.name = 'King’s House portal archivolt foot blocks'; root.add(af2);
+    }
+    // R548: corbels under the upper cornice.
+    {
+      const cu = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.34, 0.4), trim, 20);
+      for (let i = 0; i < 20; i++) { kh10.position.set(-width / 2 + 0.6 + i * (width - 1.2) / 19, height - 0.9, 0.34); kh10.updateMatrix(); cu.setMatrixAt(i, kh10.matrix); }
+      cu.count = 20; cu.name = 'King’s House upper cornice corbels'; root.add(cu);
+    }
+    // R549: gilded balls at the tower shaft ring ends.
+    {
+      const re = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 6);
+      let n = 0;
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh10.position.set(side * 1.55, 10 + i * 8, towerZ); kh10.updateMatrix(); re.setMatrixAt(n++, kh10.matrix); }
+      re.count = n; re.name = 'King’s House shaft ring end balls'; root.add(re);
+    }
+    // R550: window mullion crosses in the side elevations.
+    {
+      const mc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 2.6, 0.06), trim, 8);
+      let n = 0;
+      for (const sx of [-1, 1]) for (let f = 0; f < 2; f++) for (let r = 0; r < 2; r++) { kh10.position.set(sx * (width / 2 + 0.08), 6 + f * 8, -depth / 2 + 3 + r * 5); kh10.updateMatrix(); mc.setMatrixAt(n++, kh10.matrix); }
+      mc.count = n; mc.name = 'King’s House side window mullions'; root.add(mc);
+    }
+    // R551: hood moulds over the side entrance.
+    box(root, 1.7, 0.14, 0.3, width / 2 + 0.12, 3.3, -depth / 2 + 4, trim, 'King’s House side entrance extra hood');
+    // R552: gilded finial on the central stepped gable apex.
+    mesh(root, new THREE.ConeGeometry(0.16, 0.5, 8), materials.gold, 0, height + 7.3, 0.3, 'King’s House gable apex gold finial');
+    // R553: pedestal under the Virgin Mary statue.
+    box(root, 0.6, 0.3, 0.3, 0, 18.9, 0.26, darkStone, 'King’s House Virgin Mary pedestal');
+    // R554: halberd butt spikes at the standard-bearers' feet.
+    {
+      const bs = new THREE.InstancedMesh(new THREE.ConeGeometry(0.05, 0.2, 6), materials.dark, 6);
+      for (let i = 0; i < 6; i++) { kh10.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 5, height - 0.1, 0.3); kh10.updateMatrix(); bs.setMatrixAt(i, kh10.matrix); }
+      bs.count = 6; bs.name = 'King’s House halberd butt spikes'; root.add(bs);
+    }
+    // R555: label stops at the ground arcade springers.
+    {
+      const ls2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.26, 0.4), darkStone, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh10.position.set(x + side * (bayW / 2 - 0.1), 6.6, 0.3); kh10.updateMatrix(); ls2.setMatrixAt(n++, kh10.matrix); } }
+      ls2.count = n; ls2.name = 'King’s House springer label stops'; root.add(ls2);
+    }
+    // R556: gilded trim on the plinth water table edge.
+    box(root, width + 1.7, 0.04, 0.05, 0, 1.1, 0.55, materials.gold, 'King’s House plinth water table gold trim');
+    // R557: arch braces over the first-floor gallery arches.
+    {
+      const ab2 = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.1, 0.2), trim, bays);
+      for (let i = 0; i < bays; i++) { kh10.position.set(-width / 2 + bayW * (i + 0.5), 13.3, 0.3); kh10.updateMatrix(); ab2.setMatrixAt(i, kh10.matrix); }
+      ab2.count = bays; ab2.name = 'King’s House gallery arch braces'; root.add(ab2);
+    }
+    // R558: clock glass glazing bars.
+    {
+      const cg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 2.1, 0.04), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set(-0.5 + i, 29.0, towerZ + 1.46); kh10.updateMatrix(); cg.setMatrixAt(i, kh10.matrix); }
+      cg.count = 2; cg.name = 'King’s House clock glazing bars'; root.add(cg);
+    }
+    // R559: dome apex lightning finial ball.
+    mesh(root, new THREE.SphereGeometry(0.12, 10, 8), materials.gold, 0, 37.6, towerZ, 'King’s House dome apex gold ball');
+    // R560: parapet urn finial balls.
+    {
+      const uf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.2), height + 1.45, 0.6); kh10.updateMatrix(); uf.setMatrixAt(i, kh10.matrix); }
+      uf.count = 2; uf.name = 'King’s House parapet urn finial balls'; root.add(uf);
+    }
+    // R561: gable oculus tracery diagonals.
+    {
+      const od = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.05, 0.04), trim, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set(0, height + 5.0, 0.35); kh10.rotation.z = (i === 0 ? 1 : -1) * 0.7; kh10.updateMatrix(); od.setMatrixAt(i, kh10.matrix); kh10.rotation.z = 0; }
+      od.count = 2; od.name = 'King’s House gable oculus diagonal tracery'; root.add(od);
+    }
+    // R562: downpipe bottom brackets.
+    {
+      const db2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 0.3), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.3), 0.5, 0.3); kh10.updateMatrix(); db2.setMatrixAt(i, kh10.matrix); }
+      db2.count = 2; db2.name = 'King’s House downpipe bottom brackets'; root.add(db2);
+    }
+    // R563: corbel caps under the first-gallery corbels.
+    {
+      const cc2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh10.position.set(-width / 2 + bayW * (i + 0.5), 8.22, 0.52); kh10.updateMatrix(); cc2.setMatrixAt(i, kh10.matrix); }
+      cc2.count = bays; cc2.name = 'King’s House gallery corbel caps'; root.add(cc2);
+    }
+    const kh11 = new THREE.Object3D();
+    // R624: gold caps on the ground arcade keystone blocks.
+    {
+      const gk = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh11.position.set(-width / 2 + bayW * (i + 0.5), 7.52, 0.3); kh11.updateMatrix(); gk.setMatrixAt(i, kh11.matrix); }
+      gk.count = bays; gk.name = 'King’s House arcade keystone gold caps'; root.add(gk);
+    }
+    // R625: gallery window glass glints.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.06, 0.04), glowGlass, bays);
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); kh11.position.set(x, 11.4, 0.26); kh11.rotation.z = 0.4; kh11.updateMatrix(); gg.setMatrixAt(i, kh11.matrix); kh11.rotation.z = 0; }
+      gg.count = bays; gg.name = 'King’s House gallery window glints'; root.add(gg);
+    }
+    // R626: portal door vertical mullions.
+    {
+      const vm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 3.9, 0.05), materials.dark, 4);
+      for (let i = 0; i < 4; i++) { kh11.position.set(-0.75 + i * 0.5, 2.5, 0.26); kh11.updateMatrix(); vm.setMatrixAt(i, kh11.matrix); }
+      vm.count = 4; vm.name = 'King’s House portal door mullions'; root.add(vm);
+    }
+    // R627: tower shaft side window sills.
+    {
+      const ss2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 1.9), darkStone, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const y of [15, 25]) { kh11.position.set(sx * 1.48, y - 1.7, towerZ); kh11.updateMatrix(); ss2.setMatrixAt(n++, kh11.matrix); }
+      ss2.count = n; ss2.name = 'King’s House shaft side window sills'; root.add(ss2);
+    }
+    // R628: gable crest side balls.
+    {
+      const cb4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 6);
+      let n = 0;
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh11.position.set(side * (gw / 2 - 0.4 - i * 0.9), height + 2.5 + 1.1 + i * 1.1, 0.32); kh11.updateMatrix(); cb4.setMatrixAt(n++, kh11.matrix); }
+      cb4.count = n; cb4.name = 'King’s House gable crest side balls'; root.add(cb4);
+    }
+    // R629: pavilion roof corner flashings.
+    {
+      const cf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.08, 3), materials.dark, 4);
+      for (let i = 0; i < 4; i++) { kh11.position.set((i % 2 ? 1 : -1) * 5.6, height + 2.55, -depth / 2 + 1.5 + Math.floor(i / 2) * (depth - 3)); kh11.updateMatrix(); cf.setMatrixAt(i, kh11.matrix); }
+      cf.count = 4; cf.name = 'King’s House pavilion corner flashings'; root.add(cf);
+    }
+    // R630: upper cornice drip edge.
+    box(root, width + 1.0, 0.06, 0.14, 0, height - 0.84, 0.34, darkStone, 'King’s House upper cornice drip edge');
+    // R631: first-gallery balustrade newel posts.
+    {
+      const np = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.06, 1.1, 6), trim, 30);
+      let n = 0;
+      for (let i = 0; i < 30; i++) { kh11.position.set(-width / 2 + 1 + i * (width - 2) / 29, 8.15, 0.55); kh11.updateMatrix(); np.setMatrixAt(i, kh11.matrix); }
+      np.count = 30; np.name = 'King’s House first-gallery newel posts'; root.add(np);
+    }
+    // R632: clock hands gold tips.
+    box(root, 0.06, 0.16, 0.04, 0.38, 29.08, towerZ + 1.5, materials.gold, 'King’s House clock hand gold tips');
+    // R633: dome rib apex collar.
+    cylinder(root, 0.24, 0.3, 0.2, 0, 37.4, towerZ, trim, 8).name = 'King’s House dome apex collar';
+    // R634: dormer pediment gold apex dots.
+    {
+      const da = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { kh11.position.set(-width / 2 + 3 + i * 4.3, height + 3.68, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh11.updateMatrix(); da.setMatrixAt(i, kh11.matrix); }
+      da.count = 7; da.name = 'King’s House dormer apex gold dots'; root.add(da);
+    }
+    // R635: side door threshold.
+    box(root, 0.2, 0.1, 1.3, width / 2 + 0.06, 0.08, -depth / 2 + 4, materials.warmStone, 'King’s House side door threshold');
+    // R636: parapet merlon side cheeks.
+    {
+      const ms = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.6, 0.34), trim, 26);
+      for (let i = 0; i < 26; i++) { kh11.position.set(-width / 2 + 0.6 + i * (width - 1.2) / 25 + 0.25, height + 0.85, 0.6); kh11.updateMatrix(); ms.setMatrixAt(i, kh11.matrix); }
+      ms.count = 26; ms.name = 'King’s House merlon side cheeks'; root.add(ms);
+    }
+    // R637: gallery arch apex gold dots.
+    {
+      const ga = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh11.position.set(-width / 2 + bayW * (i + 0.5), 13.42, 0.32); kh11.updateMatrix(); ga.setMatrixAt(i, kh11.matrix); }
+      ga.count = bays; ga.name = 'King’s House gallery arch apex dots'; root.add(ga);
+    }
+    // R638: tower clock rim inner ring.
+    cylinder(root, 0.95, 0.95, 0.05, 0, 29.0, towerZ + 1.47, trim, 24).name = 'King’s House clock inner ring';
+    // R639: plinth corner gold caps.
+    {
+      const pc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh11.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.3), 1.1, 0.4); kh11.updateMatrix(); pc3.setMatrixAt(i, kh11.matrix); }
+      pc3.count = 2; pc3.name = 'King’s House plinth corner gold caps'; root.add(pc3);
+    }
+    // R640: eave gutter end caps.
+    {
+      const ec4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.14, 0.2), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { kh11.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.85), height + 0.62, 0.55); kh11.updateMatrix(); ec4.setMatrixAt(i, kh11.matrix); }
+      ec4.count = 2; ec4.name = 'King’s House eave gutter end caps'; root.add(ec4);
+    }
+    // R641: statue niche gold caps on the first gallery.
+    {
+      const nc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh11.position.set(x + side * (bayW / 2 - 0.1), 13.3, 0.34); kh11.updateMatrix(); nc.setMatrixAt(n++, kh11.matrix); } }
+      nc.count = n; nc.name = 'King’s House gallery niche gold caps'; root.add(nc);
+    }
+    // R642: side window hood side blocks.
+    {
+      const hs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.14, 1.8), trim, 8);
+      let n = 0;
+      for (const sx of [-1, 1]) for (let f = 0; f < 2; f++) for (let r = 0; r < 2; r++) { kh11.position.set(sx * (width / 2 + 0.12), 7.75 + f * 8, -depth / 2 + 3 + r * 5); kh11.updateMatrix(); hs.setMatrixAt(n++, kh11.matrix); }
+      hs.count = n; hs.name = 'King’s House side hood side blocks'; root.add(hs);
+    }
+    // R643: gable inner panel gold border.
+    box(root, 6.5, 0.06, 0.05, 0, height + 2.5 + 3.1, 0.4, materials.gold, 'King’s House gable panel top gold border');
+    box(root, 6.5, 0.06, 0.05, 0, height + 2.5 + 1.12, 0.4, materials.gold, 'King’s House gable panel bottom gold border');
+    const kh12 = new THREE.Object3D();
+    // R704: ground arcade arch inner gold lines.
+    {
+      const ig = new THREE.InstancedMesh(new THREE.BoxGeometry(bayW - 0.7, 0.05, 0.06), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh12.position.set(-width / 2 + bayW * (i + 0.5), 6.45, 0.3); kh12.updateMatrix(); ig.setMatrixAt(i, kh12.matrix); }
+      ig.count = bays; ig.name = 'King’s House arcade arch inner gold lines'; root.add(ig);
+    }
+    // R705: first-gallery window hood gold apex balls.
+    {
+      const ha = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh12.position.set(-width / 2 + bayW * (i + 0.5), 13.24, 0.3); kh12.updateMatrix(); ha.setMatrixAt(i, kh12.matrix); }
+      ha.count = bays; ha.name = 'King’s House gallery hood apex balls'; root.add(ha);
+    }
+    // R706: portal step gold nosings.
+    {
+      const pn = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.35), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { kh12.position.set(0, 0.26 + (2 - i) * 0.22, 0.55 + i * 0.3 + 0.15); kh12.updateMatrix(); pn.setMatrixAt(i, kh12.matrix); }
+      pn.count = 3; pn.name = 'King’s House portal step gold nosings'; root.add(pn);
+    }
+    // R707: tower shaft front lancet gold sills.
+    {
+      const fs3 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.12, 0.3), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh12.position.set(0, [6.5, 15, 23.5, 32, 40.5, 48.5][i] - 2.4, towerZ + 1.55); kh12.updateMatrix(); fs3.setMatrixAt(i, kh12.matrix); }
+      fs3.count = 6; fs3.name = 'King’s House shaft front lancet gold sills'; root.add(fs3);
+    }
+    // R708: dome rib gold tip balls.
+    {
+      const dt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; kh12.position.set(Math.cos(a) * 0.4, 37.45, towerZ + Math.sin(a) * 0.4); kh12.updateMatrix(); dt.setMatrixAt(i, kh12.matrix); }
+      dt.count = 8; dt.name = 'King’s House dome rib gold tips'; root.add(dt);
+    }
+    // R709: central gable side gold strips.
+    {
+      const gs3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, gh + 2.5, 0.06), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh12.position.set((i === 0 ? -1 : 1) * (gw / 2 - 0.1), height + 2.5 + (gh + 2.5) / 2 - 1, 0.32); kh12.updateMatrix(); gs3.setMatrixAt(i, kh12.matrix); }
+      gs3.count = 2; gs3.name = 'King’s House gable side gold strips'; root.add(gs3);
+    }
+    // R710: upper cornice gold fascia line.
+    box(root, width + 0.95, 0.05, 0.1, 0, height - 0.42, 0.32, materials.gold, 'King’s House upper cornice gold fascia');
+    // R711: first-gallery balustrade gold mid rail.
+    box(root, width - 1.5, 0.06, 0.1, 0, 8.35, 0.56, materials.gold, 'King’s House gallery balustrade gold mid rail');
+    // R712: standard-bearer statue gold halo rings.
+    {
+      const sh3 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.18, 0.025, 6, 12), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh12.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 5, height + 1.35, 0.3); kh12.updateMatrix(); sh3.setMatrixAt(i, kh12.matrix); }
+      sh3.count = 6; sh3.name = 'King’s House standard-bearer halos'; root.add(sh3);
+    }
+    // R713: side entrance gold threshold strip.
+    box(root, 0.2, 0.05, 1.3, width / 2 + 0.08, 0.1, -depth / 2 + 4, materials.gold, 'King’s House side door gold threshold');
+    // R714: parapet urn gold rim rings.
+    {
+      const ur = new THREE.InstancedMesh(new THREE.TorusGeometry(0.23, 0.03, 6, 10), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh12.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.2), height + 1.42, 0.6); kh12.updateMatrix(); ur.setMatrixAt(i, kh12.matrix); }
+      ur.count = 2; ur.name = 'King’s House parapet urn gold rims'; root.add(ur);
+    }
+    // R715: ground gallery pier gold top rings.
+    {
+      const pt = new THREE.InstancedMesh(new THREE.TorusGeometry(0.24, 0.03, 6, 12).rotateX(Math.PI / 2), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh12.position.set(x + side * (bayW / 2 - 0.1), 6.95, 0.28); kh12.updateMatrix(); pt.setMatrixAt(n++, kh12.matrix); } }
+      pt.count = n; pt.name = 'King’s House pier top gold rings'; root.add(pt);
+    }
+    // R716: gable oculus gold ring inner.
+    cylinder(root, 0.38, 0.38, 0.05, 0, height + 5.0, 0.36, materials.gold, 20).name = 'King’s House gable oculus inner gold ring';
+    // R717: dormer pediment gold side balls (repeat set).
+    {
+      const db3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 14);
+      let n = 0;
+      for (let i = 0; i < 7; i++) for (const side of [-1, 1]) { kh12.position.set(-width / 2 + 3 + i * 4.3 + side * 0.65, height + 2.9, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh12.updateMatrix(); db3.setMatrixAt(n++, kh12.matrix); }
+      db3.count = n; db3.name = 'King’s House dormer pediment side balls'; root.add(db3);
+    }
+    // R718: clock face gold outer ring.
+    cylinder(root, 1.15, 1.15, 0.06, 0, 29.0, towerZ + 1.48, materials.gold, 24).name = 'King’s House clock gold outer ring';
+    // R719: eave gutter gold hangers.
+    {
+      const gh2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.2, 0.05), materials.gold, 12);
+      for (let i = 0; i < 12; i++) { kh12.position.set(-width / 2 + 1 + i * (width - 2) / 11, height + 0.68, 0.6); kh12.updateMatrix(); gh2.setMatrixAt(i, kh12.matrix); }
+      gh2.count = 12; gh2.name = 'King’s House gutter gold hangers'; root.add(gh2);
+    }
+    // R720: plinth rustication gold corner dots.
+    {
+      const rc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh12.position.set(side * (width / 2 - 0.4), 0.5 + i * 0.4, 0.35); kh12.updateMatrix(); rc3.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), kh12.matrix); }
+      rc3.count = 6; rc3.name = 'King’s House plinth rustication gold dots'; root.add(rc3);
+    }
+    // R721: first-gallery arch springer gold caps.
+    {
+      const sc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh12.position.set(x + side * (bayW / 2 - 0.12), 8.78, 0.44); kh12.updateMatrix(); sc3.setMatrixAt(n++, kh12.matrix); } }
+      sc3.count = n; sc3.name = 'King’s House gallery springer gold caps'; root.add(sc3);
+    }
+    // R722: Virgin Mary canopy gold bead row.
+    {
+      const mb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { kh12.position.set(-0.9 + i * 0.45, 20.42, 0.3); kh12.updateMatrix(); mb2.setMatrixAt(i, kh12.matrix); }
+      mb2.count = 5; mb2.name = 'King’s House Mary canopy gold beads'; root.add(mb2);
+    }
+    // R723: tower base plinth gold top ring.
+    cylinder(root, 2.1, 2.1, 0.08, 0, 1.02, towerZ, materials.gold, 8).name = 'King’s House tower plinth gold ring';
+    const kh13 = new THREE.Object3D();
+    // R784: gilded beads flank each ground-arcade keystone, as on the real Broodhuis arcade.
+    {
+      const kb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh13.position.set(x + side * 0.16, 6.6, 0.34); kh13.updateMatrix(); kb.setMatrixAt(n++, kh13.matrix); } }
+      kb.count = n; kb.name = 'King’s House arcade keystone gold beads'; root.add(kb);
+    }
+    // R785: gilded drops hang from every first-gallery window sill, as on the real gallery.
+    {
+      const sd = new THREE.InstancedMesh(new THREE.ConeGeometry(0.05, 0.14, 6).rotateX(Math.PI), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh13.position.set(-width / 2 + bayW * (i + 0.5), 10.2, 0.36); kh13.updateMatrix(); sd.setMatrixAt(i, kh13.matrix); }
+      sd.count = bays; sd.name = 'King’s House gallery sill gold drops'; root.add(sd);
+    }
+    // R786: gilded balls flank each upper-storey window hood, as on the real upper facade.
+    {
+      const hb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh13.position.set(x + side * 0.95, 19.0, 0.34); kh13.updateMatrix(); hb2.setMatrixAt(n++, kh13.matrix); } }
+      hb2.count = n; hb2.name = 'King’s House upper hood gold side balls'; root.add(hb2);
+    }
+    // R787: gilded base plates bed each niche statue at the bay joints, as on the real facade.
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.08, 0.1), materials.gold, bays + 1);
+      for (let i = 0; i <= bays; i++) { kh13.position.set(-width / 2 + bayW * i, 10.35, 0.3); kh13.updateMatrix(); bp.setMatrixAt(i, kh13.matrix); }
+      bp.count = bays + 1; bp.name = 'King’s House niche statue gold base plates'; root.add(bp);
+    }
+    // R788: gilded caps top the first-gallery balusters, as on the real balustrade.
+    {
+      const bc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 11);
+      for (let i = 0; i < 11; i++) { kh13.position.set(-width / 2 + 0.8 + i * (width - 1.6) / 10, 7.85, 0.5); kh13.updateMatrix(); bc.setMatrixAt(i, kh13.matrix); }
+      bc.count = 11; bc.name = 'King’s House balustrade gold caps'; root.add(bc);
+    }
+    // R789: gilded tips crown the cornice dentils, as on the real upper cornice.
+    {
+      const dct = new THREE.InstancedMesh(new THREE.ConeGeometry(0.06, 0.14, 6), materials.gold, 13);
+      for (let i = 0; i < 13; i++) { kh13.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 12, height - 0.85, 0.4); kh13.updateMatrix(); dct.setMatrixAt(i, kh13.matrix); }
+      dct.count = 13; dct.name = 'King’s House dentil gold tips'; root.add(dct);
+    }
+    // R790: gilded finials crown each roof dormer, as on the real Jamaer roofline.
+    {
+      const df = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { kh13.position.set(-width / 2 + 3 + i * 4.3, height + 3.55, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh13.updateMatrix(); df.setMatrixAt(i, kh13.matrix); }
+      df.count = 7; df.name = 'King’s House dormer gold finials'; root.add(df);
+    }
+    // R791: gilded balls crest the roof ridge, as on the real slate roof ridge.
+    {
+      const rb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh13.position.set(-width / 2 + 2 + i * 3, height + 6.8, -depth / 2); kh13.updateMatrix(); rb.setMatrixAt(i, kh13.matrix); }
+      rb.count = 6; rb.name = 'King’s House roof ridge gold balls'; root.add(rb);
+    }
+    // R792: gilded strips run up the four tower-shaft corners, as on the real shaft edges.
+    {
+      const cs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 33, 0.1), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { kh13.position.set(sx * 1.35, 16.5, towerZ + sz * 1.35); kh13.updateMatrix(); cs.setMatrixAt(n++, kh13.matrix); }
+      cs.count = n; cs.name = 'King’s House shaft corner gold strips'; root.add(cs);
+    }
+    // R793: gilded beads mark the eight corners of the tower octagon, as on the real belfry.
+    {
+      const ob = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; kh13.position.set(Math.cos(a) * 1.5, 34.3, towerZ + Math.sin(a) * 1.5); kh13.updateMatrix(); ob.setMatrixAt(i, kh13.matrix); }
+      ob.count = 8; ob.name = 'King’s House octagon corner gold beads'; root.add(ob);
+    }
+    // R794: gilded minute ticks ring the tower clock face, as on the real clock.
+    {
+      const mt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.22, 0.05), materials.gold, 12);
+      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; kh13.position.set(Math.cos(a) * 0.95, 29.0 + Math.sin(a) * 0.95, towerZ + 1.52); kh13.updateMatrix(); mt.setMatrixAt(i, kh13.matrix); }
+      mt.count = 12; mt.name = 'King’s House clock minute gold ticks'; root.add(mt);
+    }
+    // R795: a gilded ball crowns the tower dome, as on the real dome apex.
+    {
+      const db4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 10, 8), materials.gold, 1);
+      kh13.position.set(0, 38.0, towerZ); kh13.updateMatrix(); db4.setMatrixAt(0, kh13.matrix);
+      db4.count = 1; db4.name = 'King’s House dome gold finial ball'; root.add(db4);
+    }
+    // R796: gilded beads line the side-door lintel, as on the real side entrance.
+    {
+      const lb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { kh13.position.set(width / 2 + 0.1, 2.6, -depth / 2 + 4 - 0.5 + i * 0.25); kh13.updateMatrix(); lb2.setMatrixAt(i, kh13.matrix); }
+      lb2.count = 5; lb2.name = 'King’s House side door lintel gold beads'; root.add(lb2);
+    }
+    // R797: a gilded edge line caps the plinth top, as on the real Broodhuis base.
+    box(root, width + 1.2, 0.05, 0.08, 0, 1.02, 0.4, materials.gold, 'King’s House plinth top gold edge');
+    // R798: gilded caps mark the first-gallery arch voussoirs, as on the real gallery arches.
+    {
+      const vc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh13.position.set(x + side * (bayW / 2 - 0.12), 10.9, 0.42); kh13.updateMatrix(); vc.setMatrixAt(n++, kh13.matrix); } }
+      vc.count = n; vc.name = 'King’s House gallery voussoir gold caps'; root.add(vc);
+    }
+    // R799: gilded nosings edge each step of the central stepped gable, as on the real gable.
+    {
+      const gn2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.08, 0.1), materials.gold, 6);
+      let n = 0;
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh13.position.set(side * (gw / 2 - 0.6 - i * 1.6), height + 2.5 + 1.0 + i * 1.1, 0.36); kh13.updateMatrix(); gn2.setMatrixAt(n++, kh13.matrix); }
+      gn2.count = n; gn2.name = 'King’s House gable step gold nosings'; root.add(gn2);
+    }
+    // R800: gilded balls cope the eave cornice, as on the real eave line.
+    {
+      const ec = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 11);
+      for (let i = 0; i < 11; i++) { kh13.position.set(-width / 2 + 1.5 + i * (width - 3) / 10, height + 0.72, 0.55); kh13.updateMatrix(); ec.setMatrixAt(i, kh13.matrix); }
+      ec.count = 11; ec.name = 'King’s House eave coping gold balls'; root.add(ec);
+    }
+    // R801: a gilded halo rings the statue niche over the portal, as on the real facade.
+    {
+      const hn = new THREE.InstancedMesh(new THREE.TorusGeometry(0.2, 0.03, 6, 12), materials.gold, 1);
+      kh13.position.set(0, 21.9, 0.34); kh13.updateMatrix(); hn.setMatrixAt(0, kh13.matrix);
+      hn.count = 1; hn.name = 'King’s House portal niche gold halo'; root.add(hn);
+    }
+    // R802: gilded caps close the upper string course at both facade ends, as on the real band.
+    {
+      const sc4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.08, 0.06), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh13.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.5), 15.2, 0.3); kh13.updateMatrix(); sc4.setMatrixAt(i, kh13.matrix); }
+      sc4.count = 2; sc4.name = 'King’s House string course end gold caps'; root.add(sc4);
+    }
+    // R803: gilded beads apex each tower-shaft lancet hood, as on the real tower windows.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh13.position.set(0, [6.5, 15, 23.5, 32, 40.5, 48.5][i] + 0.4, towerZ + 1.6); kh13.updateMatrix(); lh.setMatrixAt(i, kh13.matrix); }
+      lh.count = 6; lh.name = 'King’s House shaft lancet hood gold beads'; root.add(lh);
+    }
+    const kh14 = new THREE.Object3D();
+    // R864: gilded caps mark the voussoirs of every ground-arcade arch, as on the real arcade.
+    {
+      const vc2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh14.position.set(x + side * (bayW / 2 - 0.15), 6.2, 0.36); kh14.updateMatrix(); vc2.setMatrixAt(n++, kh14.matrix); } }
+      vc2.count = n; vc2.name = 'King’s House ground arcade voussoir gold caps'; root.add(vc2);
+    }
+    // R865: gilded beads crown each first-gallery arch keystone, as on the real gallery arches.
+    {
+      const kb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh14.position.set(-width / 2 + bayW * (i + 0.5), 10.85, 0.42); kh14.updateMatrix(); kb2.setMatrixAt(i, kh14.matrix); }
+      kb2.count = bays; kb2.name = 'King’s House gallery keystone gold beads'; root.add(kb2);
+    }
+    // R866: gilded lines run under every upper-storey window, as on the real upper facade.
+    {
+      const us = new THREE.InstancedMesh(new THREE.BoxGeometry(bayW - 0.6, 0.05, 0.06), materials.gold, bays * 2);
+      let n = 0;
+      for (const y of [16.2, 18.0]) {
+        for (let i = 0; i < bays; i++) { kh14.position.set(-width / 2 + bayW * (i + 0.5), y, 0.3); kh14.updateMatrix(); us.setMatrixAt(n++, kh14.matrix); }
+      }
+      us.count = n; us.name = 'King’s House upper window sill gold lines'; root.add(us);
+    }
+    // R867: gilded finial balls top each niche statue at the bay joints, as on the real facade.
+    {
+      const nf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, bays + 1);
+      for (let i = 0; i <= bays; i++) { kh14.position.set(-width / 2 + bayW * i, 11.6, 0.34); kh14.updateMatrix(); nf.setMatrixAt(i, kh14.matrix); }
+      nf.count = bays + 1; nf.name = 'King’s House niche statue gold finials'; root.add(nf);
+    }
+    // R868: a gilded base rail runs under the first-gallery balustrade, as on the real gallery.
+    box(root, width - 1.5, 0.05, 0.08, 0, 7.55, 0.56, materials.gold, 'King’s House balustrade gold base rail');
+    // R869: gilded dots hang under the upper cornice modillions, as on the real cornice.
+    {
+      const md2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 13);
+      for (let i = 0; i < 13; i++) { kh14.position.set(-width / 2 + 0.6 + i * (width - 1.2) / 12, height - 0.95, 0.4); kh14.updateMatrix(); md2.setMatrixAt(i, kh14.matrix); }
+      md2.count = 13; md2.name = 'King’s House cornice modillion gold dots'; root.add(md2);
+    }
+    // R870: gilded lines sill each roof dormer, as on the real Jamaer dormers.
+    {
+      const dl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.08), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { kh14.position.set(-width / 2 + 3 + i * 4.3, height + 2.2, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh14.updateMatrix(); dl.setMatrixAt(i, kh14.matrix); }
+      dl.count = 7; dl.name = 'King’s House dormer sill gold lines'; root.add(dl);
+    }
+    // R871: gilded snow-guard lines cross both roof slopes, as on the real slate roof.
+    {
+      const sg2 = new THREE.InstancedMesh(new THREE.BoxGeometry(width - 4, 0.06, 0.1), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh14.position.set(0, height + 3.4, -depth / 2 + (i === 0 ? 3 : -3)); kh14.updateMatrix(); sg2.setMatrixAt(i, kh14.matrix); }
+      sg2.count = 2; sg2.name = 'King’s House roof snow guard gold lines'; root.add(sg2);
+    }
+    // R872: a gilded ring ties the tower shaft mid-height, as on the real shaft.
+    cylinder(root, 1.6, 1.6, 0.08, 0, 24, towerZ, materials.gold, 8).name = 'King’s House tower shaft mid gold ring';
+    // R873: gilded posts stand at the eight corners of the tower octagon gallery, as on the real belfry.
+    {
+      const op = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 2.0, 0.08), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; kh14.position.set(Math.cos(a) * 1.6, 33.5, towerZ + Math.sin(a) * 1.6); kh14.updateMatrix(); op.setMatrixAt(i, kh14.matrix); }
+      op.count = 8; op.name = 'King’s House octagon gallery gold posts'; root.add(op);
+    }
+    // R874: a gilded ring beds the tower dome, as on the real dome base.
+    cylinder(root, 0.8, 0.8, 0.06, 0, 36.55, towerZ, materials.gold, 12).name = 'King’s House dome base gold ring';
+    // R875: a gilded pivot boss centres the clock hands, as on the real clock face.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 1);
+      kh14.position.set(0, 29.0, towerZ + 1.56); kh14.updateMatrix(); cp.setMatrixAt(0, kh14.matrix);
+      cp.count = 1; cp.name = 'King’s House clock gold pivot boss'; root.add(cp);
+    }
+    // R876: a gilded bead row follows the portal archivolt, as on the real pointed portal.
+    {
+      const ab = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { kh14.position.set(-1.8 + i * 0.6, 6.75, 0.52); kh14.updateMatrix(); ab.setMatrixAt(i, kh14.matrix); }
+      ab.count = 7; ab.name = 'King’s House portal archivolt gold beads'; root.add(ab);
+    }
+    // R877: a gilded mid line dresses the plinth band, as on the real Broodhuis base.
+    box(root, width + 1.4, 0.04, 0.06, 0, 0.5, 0.42, materials.gold, 'King’s House plinth gold mid line');
+    // R878: gilded plates spring each first-gallery arch, as on the real springers.
+    {
+      const sp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.12, 0.1), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh14.position.set(x + side * (bayW / 2 - 0.12), 8.6, 0.46); kh14.updateMatrix(); sp2.setMatrixAt(n++, kh14.matrix); } }
+      sp2.count = n; sp2.name = 'King’s House gallery springer gold plates'; root.add(sp2);
+    }
+    // R879: gilded glazing bars cross the gable oculus, as on the real oculus.
+    {
+      const gb2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.7, 0.04), materials.gold, 2);
+      kh14.position.set(0, height + 5.0, 0.38); kh14.updateMatrix(); gb2.setMatrixAt(0, kh14.matrix);
+      kh14.rotation.z = Math.PI / 2; kh14.updateMatrix(); gb2.setMatrixAt(1, kh14.matrix); kh14.rotation.z = 0;
+      gb2.count = 2; gb2.name = 'King’s House gable oculus gold glazing bars'; root.add(gb2);
+    }
+    // R880: gilded tips crown each standard-bearer's spear, as on the real six statues.
+    {
+      const st2 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.05, 0.16, 6), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh14.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 5, height + 1.9, 0.34); kh14.updateMatrix(); st2.setMatrixAt(i, kh14.matrix); }
+      st2.count = 6; st2.name = 'King’s House standard-bearer spear gold tips'; root.add(st2);
+    }
+    // R881: gilded balls finial the two parapet urns, as on the real parapet urns.
+    {
+      const uf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh14.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.2), height + 1.75, 0.6); kh14.updateMatrix(); uf.setMatrixAt(i, kh14.matrix); }
+      uf.count = 2; uf.name = 'King’s House parapet urn gold finials'; root.add(uf);
+    }
+    // R882: gilded blocks finish the upper cornice corners, as on the real cornice ends.
+    {
+      const cb6 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh14.position.set((i === 0 ? -1 : 1) * (width / 2 + 0.4), height - 0.42, 0.35); kh14.updateMatrix(); cb6.setMatrixAt(i, kh14.matrix); }
+      cb6.count = 2; cb6.name = 'King’s House cornice corner gold blocks'; root.add(cb6);
+    }
+    // R883: gilded beads flank every tower-shaft lancet, as on the real shaft windows.
+    {
+      const lb4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 12);
+      let n = 0;
+      for (let i = 0; i < 6; i++) {
+        const y = [6.5, 15, 23.5, 32, 40.5, 48.5][i] + 0.4;
+        for (const side of [-1, 1]) { kh14.position.set(side * 0.8, y, towerZ + 1.6); kh14.updateMatrix(); lb4.setMatrixAt(n++, kh14.matrix); }
+      }
+      lb4.count = n; lb4.name = 'King’s House shaft lancet side gold beads'; root.add(lb4);
+    }
+    const kh15 = new THREE.Object3D();
+    // R944: gilded plates bed each ground-arcade pier, as on the real Broodhuis piers.
+    {
+      const pb3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.1, 0.3), materials.gold, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh15.position.set(x + side * (bayW / 2 - 0.1), 0.1, 0.3); kh15.updateMatrix(); pb3.setMatrixAt(n++, kh15.matrix); } }
+      pb3.count = n; pb3.name = 'King’s House arcade pier base gold plates'; root.add(pb3);
+    }
+    // R945: a gilded top rail crowns the first-gallery balustrade, as on the real balustrade.
+    box(root, width - 1.5, 0.05, 0.08, 0, 7.95, 0.56, materials.gold, 'King’s House balustrade gold top rail');
+    // R946: gilded balls apex each niche canopy, as on the real facade niches.
+    {
+      const nc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, bays + 1);
+      for (let i = 0; i <= bays; i++) { kh15.position.set(-width / 2 + bayW * i, 11.3, 0.4); kh15.updateMatrix(); nc.setMatrixAt(i, kh15.matrix); }
+      nc.count = bays + 1; nc.name = 'King’s House niche canopy gold apex balls'; root.add(nc);
+    }
+    // R947: gilded bosses mark the corners of every top-storey window, as on the real windows.
+    {
+      const tw = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, bays * 4);
+      let n = 0;
+      for (let i = 0; i < bays; i++) {
+        const x = -width / 2 + bayW * (i + 0.5);
+        for (const sx of [-1, 1]) for (const sy of [-1, 1]) { kh15.position.set(x + sx * 0.7, 18.6 + sy * 0.85, 0.28); kh15.updateMatrix(); tw.setMatrixAt(n++, kh15.matrix); }
+      }
+      tw.count = n; tw.name = 'King’s House top window gold corners'; root.add(tw);
+    }
+    // R948: a gilded bead row tops the upper cornice, as on the real cornice crown.
+    {
+      const cb8 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 13);
+      for (let i = 0; i < 13; i++) { kh15.position.set(-width / 2 + 0.6 + i * (width - 1.2) / 12, height - 0.2, 0.4); kh15.updateMatrix(); cb8.setMatrixAt(i, kh15.matrix); }
+      cb8.count = 13; cb8.name = 'King’s House cornice top gold beads'; root.add(cb8);
+    }
+    // R949: gilded pins flank each roof dormer, as on the real Jamaer dormers.
+    {
+      const dp2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 14);
+      let n = 0;
+      for (let i = 0; i < 7; i++) for (const side of [-1, 1]) { kh15.position.set(-width / 2 + 3 + i * 4.3 + side * 0.5, height + 2.6, -depth / 2 + (i % 2 ? -2.6 : 2.6)); kh15.updateMatrix(); dp2.setMatrixAt(n++, kh15.matrix); }
+      dp2.count = n; dp2.name = 'King’s House dormer side gold pins'; root.add(dp2);
+    }
+    // R950: gilded clips cross the roof ridge, as on the real slate ridge.
+    {
+      const rc5 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 0.2), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh15.position.set(-width / 2 + 2 + i * 3, height + 6.6, -depth / 2); kh15.updateMatrix(); rc5.setMatrixAt(i, kh15.matrix); }
+      rc5.count = 6; rc5.name = 'King’s House roof ridge gold clips'; root.add(rc5);
+    }
+    // R951: gilded beads flank every tower-shaft window, as on the real shaft windows.
+    {
+      const wb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 12);
+      let n = 0;
+      for (let i = 0; i < 6; i++) {
+        const y = [6.5, 15, 23.5, 32, 40.5, 48.5][i];
+        for (const side of [-1, 1]) { kh15.position.set(side * 0.6, y, towerZ + 1.6); kh15.updateMatrix(); wb2.setMatrixAt(n++, kh15.matrix); }
+      }
+      wb2.count = n; wb2.name = 'King’s House shaft window mid gold beads'; root.add(wb2);
+    }
+    // R952: a gilded ring ties the tower octagon mid-height, as on the real belfry.
+    cylinder(root, 1.75, 1.75, 0.06, 0, 30, towerZ, materials.gold, 8).name = 'King’s House octagon mid gold ring';
+    // R953: gilded meridian lines run up the tower dome, as on the real dome ribs.
+    {
+      const dm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 1.2, 0.04), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; kh15.position.set(Math.cos(a) * 0.3, 37.2, towerZ + Math.sin(a) * 0.3); kh15.updateMatrix(); dm.setMatrixAt(i, kh15.matrix); }
+      dm.count = 8; dm.name = 'King’s House dome meridian gold lines'; root.add(dm);
+    }
+    // R954: gilded tips end the two clock hands, as on the real clock face.
+    {
+      const ch = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.5, 0.03), materials.gold, 2);
+      ch.setMatrixAt(0, new THREE.Matrix4().makeRotationZ(0.6).setPosition(0.2, 29.2, towerZ + 1.54));
+      ch.setMatrixAt(1, new THREE.Matrix4().makeRotationZ(2.6).setPosition(-0.15, 29.15, towerZ + 1.54));
+      ch.count = 2; ch.name = 'King’s House clock hand gold tips'; root.add(ch);
+    }
+    // R955: gilded straps fasten the portal door leaves, as on the real portal doors.
+    {
+      const ds2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.5, 0.05), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sy of [1.2, 2.6]) { kh15.position.set(sx * 0.8, sy, 0.52); kh15.updateMatrix(); ds2.setMatrixAt(n++, kh15.matrix); }
+      ds2.count = n; ds2.name = 'King’s House portal door gold straps'; root.add(ds2);
+    }
+    // R956: gilded pins centre each step of the central gable, as on the real stepped gable.
+    {
+      const gp2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { kh15.position.set(0, height + 2.5 + 1.6 + i * 1.1, 0.38); kh15.updateMatrix(); gp2.setMatrixAt(i, kh15.matrix); }
+      gp2.count = 3; gp2.name = 'King’s House gable step center gold pins'; root.add(gp2);
+    }
+    // R957: a gilded mid rail runs along the parapet, as on the real parapet.
+    box(root, width + 1.0, 0.05, 0.08, 0, height + 1.0, 0.5, materials.gold, 'King’s House parapet gold mid rail');
+    // R958: a gilded nosing edges the side-door step, as on the real side entrance.
+    box(root, 0.24, 0.05, 1.2, width / 2 + 0.12, 0.12, -depth / 2 + 4, materials.gold, 'King’s House side door step gold nosing');
+    // R959: a gilded inner line traces each first-gallery arch, as on the real gallery arches.
+    {
+      const ga = new THREE.InstancedMesh(new THREE.BoxGeometry(bayW - 0.8, 0.04, 0.05), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh15.position.set(-width / 2 + bayW * (i + 0.5), 10.75, 0.4); kh15.updateMatrix(); ga.setMatrixAt(i, kh15.matrix); }
+      ga.count = bays; ga.name = 'King’s House gallery arch inner gold lines'; root.add(ga);
+    }
+    // R960: a gilded line bases the plinth band, as on the real Broodhuis base.
+    box(root, width + 1.4, 0.04, 0.06, 0, 0.08, 0.42, materials.gold, 'King’s House plinth bottom gold line');
+    // R961: a gilded string line divides the upper storeys, as on the real facade bands.
+    box(root, width - 0.6, 0.05, 0.06, 0, 15.6, 0.3, materials.gold, 'King’s House upper storey gold string line');
+    // R962: gilded pins mark the four corners of the tower base, as on the real tower foot.
+    {
+      const tb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 6, 5), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { kh15.position.set(sx * 1.8, 0.5, towerZ + sz * 1.8); kh15.updateMatrix(); tb.setMatrixAt(n++, kh15.matrix); }
+      tb.count = n; tb.name = 'King’s House tower base corner gold pins'; root.add(tb);
+    }
+    // R963: a gilded ball crowns the central gable apex, as on the real gable top.
+    {
+      const ga2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 10, 8), materials.gold, 1);
+      kh15.position.set(0, height + 2.5 + gh + 0.4, 0.4); kh15.updateMatrix(); ga2.setMatrixAt(0, kh15.matrix);
+      ga2.count = 1; ga2.name = 'King’s House gable apex gold ball'; root.add(ga2);
+    }
   }
 
   function grandPlace(g) {
@@ -5182,6 +7968,953 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     signBrackets.count = plaques.length;
     signBrackets.name = 'Street sign wall brackets';
     plaza.add(signBrackets);
+    const gp9 = new THREE.Object3D();
+    // R484: alternating paving tone bands run the length of the square, as in the real
+    // 1883/1899 calepinage's banded courses.
+    {
+      const bands = new THREE.InstancedMesh(new THREE.BoxGeometry(107, 0.02, 4.4), materials.pavingB, 7);
+      for (let i = 0; i < 7; i++) { gp9.position.set(0, -0.045, -27 + i * 9); gp9.updateMatrix(); bands.setMatrixAt(i, gp9.matrix); }
+      bands.count = 7; bands.name = 'Grand-Place banded paving courses'; plaza.add(bands);
+    }
+    // R485: chamfer cap stones along the facade kerbs.
+    {
+      const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.05, 0.24), materials.warmStone, 60);
+      let n = 0;
+      for (let i = 0; i < 30; i++) { gp9.position.set(-54 + i * 3.7, 0.1, 35.42); gp9.updateMatrix(); caps.setMatrixAt(n++, gp9.matrix); gp9.position.set(-54 + i * 3.7, 0.1, -35.42); gp9.updateMatrix(); caps.setMatrixAt(n++, gp9.matrix); }
+      caps.count = n; caps.name = 'Grand-Place kerb chamfer caps'; plaza.add(caps);
+    }
+    // R486: bronze street-name strips set into the paving at each mouth.
+    {
+      const nm = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.04, 0.3), materials.bronze, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp9.position.set(mx + dx * 3.4, 0.01, mz + dz * 3.4); gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); nm.setMatrixAt(m, gp9.matrix); gp9.rotation.y = 0; }
+      nm.count = mouths.length; nm.name = 'Grand-Place street-name paving strips'; plaza.add(nm);
+    }
+    // R487: crosswalk sett bands across each street mouth.
+    {
+      const cw = new THREE.InstancedMesh(new THREE.BoxGeometry(6.8, 0.06, 0.5), materials.warmStone, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { gp9.position.set(mx + dx * (1.2 + k * 1.5), 0.02, mz + dz * (1.2 + k * 1.5)); gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); cw.setMatrixAt(n++, gp9.matrix); gp9.rotation.y = 0; }
+      cw.count = n; cw.name = 'Grand-Place mouth crosswalk sett bands'; plaza.add(cw);
+    }
+    // R488: diagonal wear patches at the four corners of the paved field.
+    {
+      const wp = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.02, 4), materials.pavingEdge, 4);
+      for (const [cx, cz] of [[-52, -32], [52, -32], [-52, 32], [52, 32]]) { gp9.position.set(cx, 0.01, cz); gp9.rotation.y = 0.78; gp9.updateMatrix(); wp.setMatrixAt((cx < 0 ? 0 : 2) + (cz < 0 ? 0 : 1), gp9.matrix); gp9.rotation.y = 0; }
+      wp.count = 4; wp.name = 'Grand-Place corner wear patches'; plaza.add(wp);
+    }
+    // R489: junction boxes for the floodlight cables along the kerbs.
+    {
+      const jb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.24, 0.2), materials.dark, 8);
+      for (let i = 0; i < 4; i++) { gp9.position.set(-42 + i * 28, 0.12, 35.3); gp9.updateMatrix(); jb.setMatrixAt(i, gp9.matrix); gp9.position.set(-42 + i * 28, 0.12, -35.3); gp9.updateMatrix(); jb.setMatrixAt(4 + i, gp9.matrix); }
+      jb.count = 8; jb.name = 'Grand-Place floodlight junction boxes'; plaza.add(jb);
+    }
+    // R490: base plates under each street sign post.
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.06, 0.3), materials.dark, plaques.length);
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); sv.set(x, 0.03, 1.68).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); bp.setMatrixAt(i, sgd.matrix); }
+      bp.count = plaques.length; bp.name = 'Street sign post base plates'; plaza.add(bp);
+    }
+    // R491: side returns of the bronze UNESCO plaque hoods.
+    {
+      const sr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.12, 0.18), materials.bronze, plaques.length * 2);
+      let n = 0;
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); for (const side of [-1, 1]) { sv.set(x + side * 0.35, 1.68, 0.18).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); sr.setMatrixAt(n++, sgd.matrix); } }
+      sr.count = n; sr.name = 'UNESCO plaque hood side returns'; plaza.add(sr);
+    }
+    // R492: base plates under the entrance bollards.
+    {
+      const bp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.08, 0.4), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp9.position.set(mx + dx * 0.8 + (dz !== 0 ? side * 3.2 : 0), 0.04, mz + dz * 0.8 + (dx !== 0 ? side * 3.2 : 0)); gp9.updateMatrix(); bp2.setMatrixAt(n++, gp9.matrix); }
+      bp2.count = n; bp2.name = 'Grand-Place bollard base plates'; plaza.add(bp2);
+    }
+    // R493: end caps on the tactile guidance strips.
+    {
+      const ec2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.06, 0.6), materials.warmStone, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const end of [0, 1]) { gp9.position.set(mx + dx * (end ? 4.6 : 2.2), 0.03, mz + dz * (end ? 4.6 : 2.2)); gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); ec2.setMatrixAt(n++, gp9.matrix); gp9.rotation.y = 0; }
+      ec2.count = n; ec2.name = 'Grand-Place tactile strip end caps'; plaza.add(ec2);
+    }
+    // R494: diamond setts at the corners of each sett patch.
+    {
+      const dm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.07, 0.7), materials.pavingEdge, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; gp9.position.set(mx + dx * 2.2 + Math.cos(a) * 2.6, -0.02, mz + dz * 2.2 + Math.sin(a) * 2.6); gp9.rotation.y = a; gp9.updateMatrix(); dm.setMatrixAt(n++, gp9.matrix); gp9.rotation.y = 0; }
+      dm.count = n; dm.name = 'Grand-Place sett patch corner diamonds'; plaza.add(dm);
+    }
+    // R495: grate bars across the kerb drainage gullies.
+    {
+      const gb3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.03, 0.06), materials.warmStone, 28);
+      let n = 0;
+      for (let i = 0; i < 14; i++) for (const z of [35.35, -35.35]) { gp9.position.set(-53 + i * 8.2, 0.06, z); gp9.updateMatrix(); gb3.setMatrixAt(n++, gp9.matrix); }
+      gb3.count = n; gb3.name = 'Grand-Place gully grate bars'; plaza.add(gb3);
+    }
+    // R496: expansion joints across the central paved field.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.02, 66), materials.pavingEdge, 2);
+      for (let i = 0; i < 2; i++) { gp9.position.set(-8 + i * 16, 0.008, 0); gp9.updateMatrix(); ej.setMatrixAt(i, gp9.matrix); }
+      ej.count = 2; ej.name = 'Grand-Place central expansion joints'; plaza.add(ej);
+    }
+    // R497: bolts ring the Town Hall portal sett ring.
+    {
+      const bt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.dark, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp9.position.set(8.5 + Math.cos(a) * 5.2, 0.05, 28.6 + Math.sin(a) * 3.4); gp9.updateMatrix(); bt.setMatrixAt(i, gp9.matrix); }
+      bt.count = 8; bt.name = 'Grand-Place portal sett ring bolts'; plaza.add(bt);
+    }
+    // R498: bolts ring the Broodhuis forecourt sett star.
+    {
+      const bt2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.dark, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp9.position.set(Math.cos(a) * 2.6, 0.05, -25.4 + Math.sin(a) * 1.8); gp9.updateMatrix(); bt2.setMatrixAt(i, gp9.matrix); }
+      bt2.count = 8; bt2.name = 'Grand-Place Broodhuis sett star bolts'; plaza.add(bt2);
+    }
+    // R499: sett rows inside each cobbled street stub.
+    {
+      const sr2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.08, 0.9), materials.pavingB, mouths.length * 3);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 3; k++) { gp9.position.set(mx - dx * (4 + k * 2), -0.02, mz - dz * (4 + k * 2)); gp9.updateMatrix(); sr2.setMatrixAt(n++, gp9.matrix); }
+      sr2.count = n; sr2.name = 'Grand-Place street stub sett rows'; plaza.add(sr2);
+    }
+    // R500: sloped curb ramps at each street mouth for accessibility.
+    {
+      const cr = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.14, 0.8), materials.pavingEdge, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp9.position.set(mx + dx * 1.2, 0.05, mz + dz * 1.2); gp9.rotation.x = dz !== 0 ? -0.15 : 0; gp9.rotation.z = dx !== 0 ? 0.15 : 0; gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); cr.setMatrixAt(m, gp9.matrix); gp9.rotation.set(0, 0, 0); }
+      cr.count = mouths.length; cr.name = 'Grand-Place curb ramps at street mouths'; plaza.add(cr);
+    }
+    // R501: radial joint circle at the centre of the square's paved field.
+    {
+      const rc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.02, 0.5), materials.pavingEdge, 16);
+      for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; gp9.position.set(Math.cos(a) * 6, 0.007, Math.sin(a) * 6); gp9.rotation.y = a; gp9.updateMatrix(); rc.setMatrixAt(i, gp9.matrix); gp9.rotation.y = 0; }
+      rc.count = 16; rc.name = 'Grand-Place central radial joints'; plaza.add(rc);
+    }
+    // R502: street-name stones set into the kerb line at each mouth.
+    {
+      const sn = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.16, 0.2), materials.warmStone, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp9.position.set(mx + dx * 0.9, 0.1, mz + dz * 0.9); gp9.rotation.y = dx ? Math.PI / 2 : 0; gp9.updateMatrix(); sn.setMatrixAt(m, gp9.matrix); gp9.rotation.y = 0; }
+      sn.count = mouths.length; sn.name = 'Grand-Place kerb street-name stones'; plaza.add(sn);
+    }
+    // R503: cable clips fastening the floodlight conduits.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.05, 0.14), materials.dark, 24);
+      for (let i = 0; i < 12; i++) { gp9.position.set(-48 + i * 8.7, 0.05, 35.15); gp9.updateMatrix(); cc.setMatrixAt(i, gp9.matrix); gp9.position.set(-48 + i * 8.7, 0.05, -35.15); gp9.updateMatrix(); cc.setMatrixAt(12 + i, gp9.matrix); }
+      cc.count = 24; cc.name = 'Grand-Place conduit cable clips'; plaza.add(cc);
+    }
+    const gp10 = new THREE.Object3D();
+    // R564: paving slab tone jitter — scattered lighter slabs across the field.
+    {
+      const tj = new THREE.InstancedMesh(new THREE.BoxGeometry(6.8, 0.1, 4.8), materials.pavingB, 24);
+      for (let i = 0; i < 24; i++) { gp10.position.set(-50 + ((i * 13) % 15) * 7.3, -0.055, -34 + ((i * 7) % 15) * 4.8); gp10.updateMatrix(); tj.setMatrixAt(i, gp10.matrix); }
+      tj.count = 24; tj.name = 'Grand-Place paving tone jitter slabs'; plaza.add(tj);
+    }
+    // R565: kerb shadow gaps at the facade line.
+    {
+      const sg = new THREE.InstancedMesh(new THREE.BoxGeometry(108, 0.02, 0.14), materials.pavingEdge, 2);
+      for (let i = 0; i < 2; i++) { gp10.position.set(0, 0.005, i === 0 ? 35.15 : -35.15); gp10.updateMatrix(); sg.setMatrixAt(i, gp10.matrix); }
+      sg.count = 2; sg.name = 'Grand-Place facade kerb shadow gaps'; plaza.add(sg);
+    }
+    // R566: sign post cap plates.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.05, 0.16), materials.bronze, plaques.length);
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); sv.set(x, 2.68, 1.68).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); cp.setMatrixAt(i, sgd.matrix); }
+      cp.count = plaques.length; cp.name = 'Street sign post cap plates'; plaza.add(cp);
+    }
+    // R567: UNESCO plaque top drip edges.
+    {
+      const td = new THREE.InstancedMesh(new THREE.BoxGeometry(0.84, 0.04, 0.06), materials.dark, plaques.length);
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); sv.set(x, 1.94, 0.12).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); td.setMatrixAt(i, sgd.matrix); }
+      td.count = plaques.length; td.name = 'UNESCO plaque top drip edges'; plaza.add(td);
+    }
+    // R568: bollard chain rings between mouth bollard pairs.
+    {
+      const cr2 = new THREE.InstancedMesh(new THREE.TorusGeometry(2.9, 0.03, 6, 20), materials.dark, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp10.position.set(mx + dx * 0.8, 0.55, mz + dz * 0.8); gp10.rotation.x = Math.PI / 2; gp10.rotation.y = dx ? Math.PI / 2 : 0; gp10.updateMatrix(); cr2.setMatrixAt(m, gp10.matrix); gp10.rotation.set(0, 0, 0); }
+      cr2.count = mouths.length; cr2.name = 'Grand-Place bollard chain rings'; plaza.add(cr2);
+    }
+    // R569: tactile strip center grooves.
+    {
+      const cg2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.03, 3.0), materials.dark, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp10.position.set(mx + dx * 3.4, 0.05, mz + dz * 3.4); gp10.rotation.y = dx ? Math.PI / 2 : 0; gp10.updateMatrix(); cg2.setMatrixAt(m, gp10.matrix); gp10.rotation.y = 0; }
+      cg2.count = mouths.length; cg2.name = 'Grand-Place tactile center grooves'; plaza.add(cg2);
+    }
+    // R570: sett patch inner cross joints.
+    {
+      const ic = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.05, 5.6), materials.pavingEdge, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp10.position.set(mx + dx * 2.2, 0.01, mz + dz * 2.2); gp10.rotation.y = dx ? Math.PI / 2 : 0; gp10.updateMatrix(); ic.setMatrixAt(m, gp10.matrix); gp10.rotation.y = 0; }
+      ic.count = mouths.length; ic.name = 'Grand-Place sett patch inner cross joints'; plaza.add(ic);
+    }
+    // R571: gully trash screens (vertical bars in the gullies).
+    {
+      const ts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.12, 0.26), materials.warmStone, 28);
+      let n = 0;
+      for (let i = 0; i < 14; i++) for (const z of [35.35, -35.35]) { gp10.position.set(-53 + i * 8.2, 0.06, z); gp10.updateMatrix(); ts.setMatrixAt(n++, gp10.matrix); }
+      ts.count = n; ts.name = 'Grand-Place gully trash screens'; plaza.add(ts);
+    }
+    // R572: expansion joint end blocks.
+    {
+      const ee = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.05, 0.2), materials.warmStone, 4);
+      for (let i = 0; i < 2; i++) for (const side of [-1, 1]) { gp10.position.set(side * 54, 0.03, -8 + i * 16); gp10.updateMatrix(); ee.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), gp10.matrix); }
+      ee.count = 4; ee.name = 'Grand-Place expansion joint end blocks'; plaza.add(ee);
+    }
+    // R573: portal sett ring corner diamonds.
+    {
+      const cd2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.06, 0.5), materials.pavingB, 4);
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; gp10.position.set(8.5 + Math.cos(a) * 5.9, 0.04, 28.6 + Math.sin(a) * 3.9); gp10.rotation.y = a; gp10.updateMatrix(); cd2.setMatrixAt(i, gp10.matrix); gp10.rotation.y = 0; }
+      cd2.count = 4; cd2.name = 'Grand-Place portal ring corner diamonds'; plaza.add(cd2);
+    }
+    // R574: Broodhuis sett star corner diamonds.
+    {
+      const cd3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.06, 0.5), materials.pavingB, 4);
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; gp10.position.set(Math.cos(a) * 3.1, 0.04, -25.4 + Math.sin(a) * 2.3); gp10.rotation.y = a; gp10.updateMatrix(); cd3.setMatrixAt(i, gp10.matrix); gp10.rotation.y = 0; }
+      cd3.count = 4; cd3.name = 'Grand-Place Broodhuis star corner diamonds'; plaza.add(cd3);
+    }
+    // R575: street stub end caps.
+    {
+      const ec3 = new THREE.InstancedMesh(new THREE.BoxGeometry(5.2, 0.1, 0.6), materials.warmStone, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp10.position.set(mx - dx * 10, 0.0, mz - dz * 10); gp10.rotation.y = dx ? Math.PI / 2 : 0; gp10.updateMatrix(); ec3.setMatrixAt(m, gp10.matrix); gp10.rotation.y = 0; }
+      ec3.count = mouths.length; ec3.name = 'Grand-Place street stub end caps'; plaza.add(ec3);
+    }
+    // R576: curb ramp side cheeks.
+    {
+      const rc2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.14, 0.9), materials.warmStone, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp10.position.set(mx + dx * 1.2 + (dz !== 0 ? side * 1.3 : 0), 0.05, mz + dz * 1.2 + (dx !== 0 ? side * 1.3 : 0)); gp10.rotation.y = dx ? Math.PI / 2 : 0; gp10.updateMatrix(); rc2.setMatrixAt(n++, gp10.matrix); gp10.rotation.y = 0; }
+      rc2.count = n; rc2.name = 'Grand-Place curb ramp side cheeks'; plaza.add(rc2);
+    }
+    // R577: radial joint end blocks at the centre circle.
+    {
+      const re2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.05, 0.18), materials.warmStone, 16);
+      for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; gp10.position.set(Math.cos(a) * 7.2, 0.03, Math.sin(a) * 7.2); gp10.updateMatrix(); re2.setMatrixAt(i, gp10.matrix); }
+      re2.count = 16; re2.name = 'Grand-Place radial joint end blocks'; plaza.add(re2);
+    }
+    // R578: kerb name stone bolts.
+    {
+      const kb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const off of [-0.6, 0.6]) { gp10.position.set(mx + dx * 0.9 + (dz !== 0 ? off : 0), 0.18, mz + dz * 0.9 + (dx !== 0 ? off : 0)); gp10.updateMatrix(); kb.setMatrixAt(n++, gp10.matrix); }
+      kb.count = n; kb.name = 'Grand-Place kerb name stone bolts'; plaza.add(kb);
+    }
+    // R579: conduit junction box lids.
+    {
+      const jl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.03, 0.24), materials.warmStone, 8);
+      for (let i = 0; i < 4; i++) { gp10.position.set(-42 + i * 28, 0.25, 35.3); gp10.updateMatrix(); jl.setMatrixAt(i, gp10.matrix); gp10.position.set(-42 + i * 28, 0.25, -35.3); gp10.updateMatrix(); jl.setMatrixAt(4 + i, gp10.matrix); }
+      jl.count = 8; jl.name = 'Grand-Place junction box lids'; plaza.add(jl);
+    }
+    // R580: crosswalk band end stones.
+    {
+      const ce = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.08, 0.6), materials.pavingEdge, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp10.position.set(mx + dx * 5.7 + (dz !== 0 ? side * 3.5 : 0), 0.03, mz + dz * 5.7 + (dx !== 0 ? side * 3.5 : 0)); gp10.updateMatrix(); ce.setMatrixAt(n++, gp10.matrix); }
+      ce.count = n; ce.name = 'Grand-Place crosswalk end stones'; plaza.add(ce);
+    }
+    // R581: paving slab corner pins at the banded courses.
+    {
+      const cp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.03, 0.12), materials.dark, 14);
+      for (let i = 0; i < 7; i++) for (const side of [-1, 1]) { gp10.position.set(side * 53, -0.02, -27 + i * 9); gp10.updateMatrix(); cp2.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), gp10.matrix); }
+      cp2.count = 14; cp2.name = 'Grand-Place banded course corner pins'; plaza.add(cp2);
+    }
+    // R582: shadow gap end blocks along the kerbs.
+    {
+      const se2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.2), materials.dark, 4);
+      for (let i = 0; i < 2; i++) for (const side of [-1, 1]) { gp10.position.set(side * 54, 0.01, i === 0 ? 35.15 : -35.15); gp10.updateMatrix(); se2.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), gp10.matrix); }
+      se2.count = 4; se2.name = 'Grand-Place kerb shadow gap end blocks'; plaza.add(se2);
+    }
+    // R583: floodlight lens rims.
+    {
+      const lr = new THREE.InstancedMesh(new THREE.TorusGeometry(0.16, 0.02, 6, 12), materials.gold, 24);
+      let n = 0;
+      for (let i = 0; i < 8; i++) { for (const z of [35.75, -35.75]) { gp10.position.set(-48 + i * 13.7, 0.45, z); gp10.rotation.x = Math.PI / 2; gp10.updateMatrix(); lr.setMatrixAt(n++, gp10.matrix); gp10.rotation.x = 0; } }
+      for (let i = 0; i < 4; i++) { for (const x of [-54.75, 54.75]) { gp10.position.set(x, 0.45, -24 + i * 16); gp10.rotation.z = Math.PI / 2; gp10.updateMatrix(); lr.setMatrixAt(n++, gp10.matrix); gp10.rotation.z = 0; } }
+      lr.count = n; lr.name = 'Grand-Place floodlight lens rims'; plaza.add(lr);
+    }
+    const gp11 = new THREE.Object3D();
+    // R644: paving slab edge chamfers along the long courses.
+    {
+      const ch = new THREE.InstancedMesh(new THREE.BoxGeometry(6.9, 0.03, 0.08), materials.pavingEdge, 15);
+      for (let i = 0; i < 15; i++) { gp11.position.set(-49 + i * 7.3, -0.04, 0); gp11.updateMatrix(); ch.setMatrixAt(i, gp11.matrix); }
+      ch.count = 15; ch.name = 'Grand-Place course edge chamfers'; plaza.add(ch);
+    }
+    // R645: kerb bolt heads along the facade kerbs.
+    {
+      const bh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.dark, 30);
+      for (let i = 0; i < 15; i++) for (const z of [35.42, -35.42]) { gp11.position.set(-54 + i * 7.3, 0.12, z); gp11.updateMatrix(); bh.setMatrixAt(i * 2 + (z > 0 ? 1 : 0), gp11.matrix); }
+      bh.count = 30; bh.name = 'Grand-Place kerb bolt heads'; plaza.add(bh);
+    }
+    // R646: street sign post mid collars.
+    {
+      const mc2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.11, 0.1, 8), materials.bronze, plaques.length);
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); sv.set(x, 1.6, 1.68).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); mc2.setMatrixAt(i, sgd.matrix); }
+      mc2.count = plaques.length; mc2.name = 'Street sign post mid collars'; plaza.add(mc2);
+    }
+    // R647: UNESCO plaque bottom drip edges.
+    {
+      const bd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.84, 0.04, 0.06), materials.dark, plaques.length);
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); sv.set(x, 1.3, 0.12).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); bd.setMatrixAt(i, sgd.matrix); }
+      bd.count = plaques.length; bd.name = 'UNESCO plaque bottom drip edges'; plaza.add(bd);
+    }
+    // R648: bollard chain mid swags (lower loops).
+    {
+      const ms2 = new THREE.InstancedMesh(new THREE.TorusGeometry(2.9, 0.025, 6, 20), materials.dark, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp11.position.set(mx + dx * 0.8, 0.25, mz + dz * 0.8); gp11.rotation.x = Math.PI / 2; gp11.rotation.y = dx ? Math.PI / 2 : 0; gp11.updateMatrix(); ms2.setMatrixAt(m, gp11.matrix); gp11.rotation.set(0, 0, 0); }
+      ms2.count = mouths.length; ms2.name = 'Grand-Place bollard chain mid swags'; plaza.add(ms2);
+    }
+    // R649: tactile strip side grooves.
+    {
+      const sg3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.03, 3.0), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp11.position.set(mx + dx * 3.4 + (dz !== 0 ? side * 0.9 : 0), 0.05, mz + dz * 3.4 + (dx !== 0 ? side * 0.9 : 0)); gp11.rotation.y = dx ? Math.PI / 2 : 0; gp11.updateMatrix(); sg3.setMatrixAt(n++, gp11.matrix); gp11.rotation.y = 0; }
+      sg3.count = n; sg3.name = 'Grand-Place tactile side grooves'; plaza.add(sg3);
+    }
+    // R650: sett patch border gold corner dots.
+    {
+      const gd3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + Math.PI / 4; gp11.position.set(mx + dx * 2.2 + Math.cos(a) * 3.0, 0.0, mz + dz * 2.2 + Math.sin(a) * 3.0); gp11.updateMatrix(); gd3.setMatrixAt(n++, gp11.matrix); }
+      gd3.count = n; gd3.name = 'Grand-Place sett patch gold corner dots'; plaza.add(gd3);
+    }
+    // R651: gully side walls.
+    {
+      const gw2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.1, 0.3), materials.warmStone, 56);
+      let n = 0;
+      for (let i = 0; i < 14; i++) for (const z of [35.35, -35.35]) for (const side of [-1, 1]) { gp11.position.set(-53 + i * 8.2 + side * 0.18, 0.05, z); gp11.updateMatrix(); gw2.setMatrixAt(n++, gp11.matrix); }
+      gw2.count = n; gw2.name = 'Grand-Place gully side walls'; plaza.add(gw2);
+    }
+    // R652: expansion joint side cheeks.
+    {
+      const ej2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.04, 0.2), materials.warmStone, 4);
+      for (let i = 0; i < 2; i++) for (const side of [-1, 1]) { gp11.position.set(-8 + i * 16, 0.02, side * 33); gp11.updateMatrix(); ej2.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), gp11.matrix); }
+      ej2.count = 4; ej2.name = 'Grand-Place expansion joint side cheeks'; plaza.add(ej2);
+    }
+    // R653: portal ring inner diamonds.
+    {
+      const id = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.05, 0.4), materials.pavingB, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp11.position.set(8.5 + Math.cos(a) * 3.4, 0.03, 28.6 + Math.sin(a) * 2.3); gp11.rotation.y = a; gp11.updateMatrix(); id.setMatrixAt(i, gp11.matrix); gp11.rotation.y = 0; }
+      id.count = 8; id.name = 'Grand-Place portal ring inner diamonds'; plaza.add(id);
+    }
+    // R654: Broodhuis star inner diamonds.
+    {
+      const id2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.05, 0.4), materials.pavingB, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp11.position.set(Math.cos(a) * 1.7, 0.03, -25.4 + Math.sin(a) * 1.2); gp11.rotation.y = a; gp11.updateMatrix(); id2.setMatrixAt(i, gp11.matrix); gp11.rotation.y = 0; }
+      id2.count = 8; id2.name = 'Grand-Place Broodhuis star inner diamonds'; plaza.add(id2);
+    }
+    // R655: street stub sett rows side cheeks.
+    {
+      const ss3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 1.0), materials.warmStone, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp11.position.set(mx - dx * 5 + (dz !== 0 ? side * 1.1 : 0), 0.0, mz - dz * 5 + (dx !== 0 ? side * 1.1 : 0)); gp11.rotation.y = dx ? Math.PI / 2 : 0; gp11.updateMatrix(); ss3.setMatrixAt(n++, gp11.matrix); gp11.rotation.y = 0; }
+      ss3.count = n; ss3.name = 'Grand-Place stub sett row side cheeks'; plaza.add(ss3);
+    }
+    // R656: curb ramp top nosings.
+    {
+      const tn = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.04, 0.1), materials.dark, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp11.position.set(mx + dx * 1.2, 0.12, mz + dz * 1.2); gp11.rotation.y = dx ? Math.PI / 2 : 0; gp11.updateMatrix(); tn.setMatrixAt(m, gp11.matrix); gp11.rotation.y = 0; }
+      tn.count = mouths.length; tn.name = 'Grand-Place curb ramp top nosings'; plaza.add(tn);
+    }
+    // R657: radial circle center stone.
+    box(plaza, 1.2, 0.08, 1.2, 0, 0.02, 0, materials.warmStone, 'Grand-Place central radial hub stone');
+    // R658: kerb name stone side cheeks.
+    {
+      const kc2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.18, 0.24), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp11.position.set(mx + dx * 0.9 + (dz !== 0 ? side * 0.85 : 0), 0.1, mz + dz * 0.9 + (dx !== 0 ? side * 0.85 : 0)); gp11.updateMatrix(); kc2.setMatrixAt(n++, gp11.matrix); }
+      kc2.count = n; kc2.name = 'Grand-Place kerb name stone cheeks'; plaza.add(kc2);
+    }
+    // R659: junction box cable entries.
+    {
+      const ce2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.04, 0.04, 0.2, 6), materials.dark, 16);
+      for (let i = 0; i < 4; i++) for (const z of [35.3, -35.3]) for (const side of [-1, 1]) { gp11.position.set(-42 + i * 28 + side * 0.2, 0.12, z); gp11.updateMatrix(); ce2.setMatrixAt((i * 2 + (z > 0 ? 1 : 0)) * 2 + (side > 0 ? 1 : 0), gp11.matrix); }
+      ce2.count = 16; ce2.name = 'Grand-Place junction box cable entries'; plaza.add(ce2);
+    }
+    // R660: crosswalk band center grooves.
+    {
+      const cg3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.03, 6.8), materials.pavingEdge, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp11.position.set(mx + dx * 3.4, 0.06, mz + dz * 3.4); gp11.rotation.y = dx ? Math.PI / 2 : 0; gp11.updateMatrix(); cg3.setMatrixAt(m, gp11.matrix); gp11.rotation.y = 0; }
+      cg3.count = mouths.length; cg3.name = 'Grand-Place crosswalk center grooves'; plaza.add(cg3);
+    }
+    // R661: banded course gold corner pins.
+    {
+      const gp2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 14);
+      for (let i = 0; i < 7; i++) for (const side of [-1, 1]) { gp11.position.set(side * 53.5, -0.01, -27 + i * 9); gp11.updateMatrix(); gp2.setMatrixAt(i * 2 + (side > 0 ? 1 : 0), gp11.matrix); }
+      gp2.count = 14; gp2.name = 'Grand-Place banded course gold pins'; plaza.add(gp2);
+    }
+    // R662: shadow gap center stones.
+    {
+      const cs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.04, 0.2), materials.warmStone, 8);
+      for (let i = 0; i < 4; i++) for (const z of [35.15, -35.15]) { gp11.position.set(-40 + i * 27, 0.02, z); gp11.updateMatrix(); cs.setMatrixAt(i * 2 + (z > 0 ? 1 : 0), gp11.matrix); }
+      cs.count = 8; cs.name = 'Grand-Place kerb shadow center stones'; plaza.add(cs);
+    }
+    // R663: floodlight bracket bolt heads.
+    {
+      const fb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 24);
+      let n = 0;
+      for (let i = 0; i < 8; i++) for (const z of [35.75, -35.75]) { gp11.position.set(-48 + i * 13.7, 0.18, z); gp11.updateMatrix(); fb2.setMatrixAt(n++, gp11.matrix); }
+      for (let i = 0; i < 4; i++) for (const x of [-54.75, 54.75]) { gp11.position.set(x, 0.18, -24 + i * 16); gp11.updateMatrix(); fb2.setMatrixAt(n++, gp11.matrix); }
+      fb2.count = n; fb2.name = 'Grand-Place floodlight bracket bolts'; plaza.add(fb2);
+    }
+    const gp12 = new THREE.Object3D();
+    // R724: paving slab wear polish streaks along the main desire lines.
+    {
+      const wp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.015, 60), materials.pavingB, 4);
+      for (let i = 0; i < 4; i++) { gp12.position.set(-12 + i * 8, 0.012, 0); gp12.rotation.y = 0.03 * (i % 2 ? 1 : -1); gp12.updateMatrix(); wp12set(gp12, wp2, i); gp12.rotation.y = 0; }
+      function wp12set(d, m, i) { m.setMatrixAt(i, d.matrix); }
+      wp2.count = 4; wp2.name = 'Grand-Place desire-line polish streaks'; plaza.add(wp2);
+    }
+    // R725: kerb top wear grooves.
+    {
+      const wg = new THREE.InstancedMesh(new THREE.BoxGeometry(108, 0.02, 0.05), materials.pavingEdge, 2);
+      for (let i = 0; i < 2; i++) { gp12.position.set(0, 0.13, i === 0 ? 35.3 : -35.3); gp12.updateMatrix(); wg.setMatrixAt(i, gp12.matrix); }
+      wg.count = 2; wg.name = 'Grand-Place kerb top wear grooves'; plaza.add(wg);
+    }
+    // R726: sign post shadow bases.
+    {
+      const sb5 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.03, 0.5), materials.pavingEdge, plaques.length);
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); sv.set(x + 0.2, 0.015, 1.68).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); sb5.setMatrixAt(i, sgd.matrix); }
+      sb5.count = plaques.length; sb5.name = 'Street sign shadow bases'; plaza.add(sb5);
+    }
+    // R727: UNESCO plaque corner gold studs.
+    {
+      const cs2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, plaques.length * 4);
+      let n = 0;
+      for (let i = 0; i < plaques.length; i++) { const [front, x] = plaques[i]; front.updateWorldMatrix(true, false); for (const [bx, by] of [[-0.4, 1.9], [0.4, 1.9], [-0.4, 1.34], [0.4, 1.34]]) { sv.set(x + bx, by, 0.12).applyMatrix4(front.matrixWorld); sgd.position.copy(sv); sgd.updateMatrix(); cs2.setMatrixAt(n++, sgd.matrix); } }
+      cs2.count = n; cs2.name = 'UNESCO plaque corner gold studs'; plaza.add(cs2);
+    }
+    // R728: bollard chain end links.
+    {
+      const el2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.12, 0.03, 6, 10), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp12.position.set(mx + dx * 0.8 + (dz !== 0 ? side * 3.2 : 0), 0.55, mz + dz * 0.8 + (dx !== 0 ? side * 3.2 : 0)); gp12.rotation.y = dx ? Math.PI / 2 : 0; gp12.updateMatrix(); el2.setMatrixAt(n++, gp12.matrix); gp12.rotation.y = 0; }
+      el2.count = n; el2.name = 'Grand-Place bollard chain end links'; plaza.add(el2);
+    }
+    // R729: tactile strip bolt heads.
+    {
+      const th2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.dark, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { gp12.position.set(mx + dx * (2.6 + k * 0.7) + (dz !== 0 ? 0.8 : 0), 0.07, mz + dz * (2.6 + k * 0.7) + (dx !== 0 ? 0.8 : 0)); gp12.updateMatrix(); th2.setMatrixAt(n++, gp12.matrix); }
+      th2.count = n; th2.name = 'Grand-Place tactile bolt heads'; plaza.add(th2);
+    }
+    // R730: sett patch border side notches.
+    {
+      const sn2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.06, 0.5), materials.pavingEdge, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 4; k++) { const t = k / 4; gp12.position.set(mx + dx * 2.2 + (dz !== 0 ? -2.6 + t * 5.2 : 0), 0.01, mz + dz * 2.2 + (dx !== 0 ? -2.6 + t * 5.2 : 0)); gp12.updateMatrix(); sn2.setMatrixAt(n++, gp12.matrix); }
+      sn2.count = n; sn2.name = 'Grand-Place sett patch border notches'; plaza.add(sn2);
+    }
+    // R731: gully outlet pipes into the kerb.
+    {
+      const op = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 8).rotateZ(Math.PI / 2), materials.dark, 28);
+      let n = 0;
+      for (let i = 0; i < 14; i++) for (const z of [35.35, -35.35]) { gp12.position.set(-53 + i * 8.2, 0.02, z + 0.3); gp12.rotation.set(0, 0, Math.PI / 2); gp12.updateMatrix(); op.setMatrixAt(n++, gp12.matrix); gp12.rotation.set(0, 0, 0); }
+      op.count = n; op.name = 'Grand-Place gully outlet pipes'; plaza.add(op);
+    }
+    // R732: expansion joint filler strips.
+    {
+      const fs4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.03, 66), materials.warmStone, 2);
+      for (let i = 0; i < 2; i++) { gp12.position.set(-8 + i * 16, 0.012, 0); gp12.updateMatrix(); fs4.setMatrixAt(i, gp12.matrix); }
+      fs4.count = 2; fs4.name = 'Grand-Place expansion joint fillers'; plaza.add(fs4);
+    }
+    // R733: portal ring gold center stones.
+    {
+      const gc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; gp12.position.set(8.5 + Math.cos(a) * 5.2, 0.06, 28.6 + Math.sin(a) * 3.4); gp12.updateMatrix(); gc3.setMatrixAt(i, gp12.matrix); }
+      gc3.count = 4; gc3.name = 'Grand-Place portal ring gold centers'; plaza.add(gc3);
+    }
+    // R734: Broodhuis star gold center stones.
+    {
+      const gs4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; gp12.position.set(Math.cos(a) * 2.6, 0.06, -25.4 + Math.sin(a) * 1.8); gp12.updateMatrix(); gs4.setMatrixAt(i, gp12.matrix); }
+      gs4.count = 4; gs4.name = 'Grand-Place Broodhuis star gold centers'; plaza.add(gs4);
+    }
+    // R735: stub sett row gold pins.
+    {
+      const sp3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, mouths.length * 3);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (let k = 0; k < 3; k++) { gp12.position.set(mx - dx * (4 + k * 2), 0.02, mz - dz * (4 + k * 2)); gp12.updateMatrix(); sp3.setMatrixAt(n++, gp12.matrix); }
+      sp3.count = n; sp3.name = 'Grand-Place stub sett gold pins'; plaza.add(sp3);
+    }
+    // R736: curb ramp bolt heads.
+    {
+      const rb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.dark, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp12.position.set(mx + dx * 1.2 + (dz !== 0 ? side * 1.1 : 0), 0.13, mz + dz * 1.2 + (dx !== 0 ? side * 1.1 : 0)); gp12.updateMatrix(); rb2.setMatrixAt(n++, gp12.matrix); }
+      rb2.count = n; rb2.name = 'Grand-Place curb ramp bolts'; plaza.add(rb2);
+    }
+    // R737: radial circle gold rim.
+    {
+      const rr = new THREE.InstancedMesh(new THREE.TorusGeometry(6, 0.03, 6, 32), materials.gold, 1);
+      gp12.position.set(0, 0.02, 0); gp12.rotation.x = Math.PI / 2; gp12.updateMatrix(); rr.setMatrixAt(0, gp12.matrix); gp12.rotation.x = 0;
+      rr.count = 1; rr.name = 'Grand-Place radial circle gold rim'; plaza.add(rr);
+    }
+    // R738: kerb name stone gold borders.
+    {
+      const gb4 = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.03, 0.05), materials.gold, mouths.length);
+      for (let m = 0; m < mouths.length; m++) { const [mx, mz, dx, dz] = mouths[m]; gp12.position.set(mx + dx * 0.9, 0.19, mz + dz * 0.9); gp12.rotation.y = dx ? Math.PI / 2 : 0; gp12.updateMatrix(); gb4.setMatrixAt(m, gp12.matrix); gp12.rotation.y = 0; }
+      gb4.count = mouths.length; gb4.name = 'Grand-Place kerb name stone gold borders'; plaza.add(gb4);
+    }
+    // R739: junction box gold hinges.
+    {
+      const jh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.04, 0.26), materials.gold, 8);
+      for (let i = 0; i < 4; i++) { gp12.position.set(-42 + i * 28, 0.26, 35.3); gp12.updateMatrix(); jh.setMatrixAt(i, gp12.matrix); gp12.position.set(-42 + i * 28, 0.26, -35.3); gp12.updateMatrix(); jh.setMatrixAt(4 + i, gp12.matrix); }
+      jh.count = 8; jh.name = 'Grand-Place junction box gold hinges'; plaza.add(jh);
+    }
+    // R740: crosswalk band gold edge strips.
+    {
+      const ce3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 6.8), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) for (const side of [-1, 1]) { gp12.position.set(mx + dx * 3.4 + (dz !== 0 ? side * 3.5 : 0), 0.07, mz + dz * 3.4 + (dx !== 0 ? side * 3.5 : 0)); gp12.rotation.y = dx ? Math.PI / 2 : 0; gp12.updateMatrix(); ce3.setMatrixAt(n++, gp12.matrix); gp12.rotation.y = 0; }
+      ce3.count = n; ce3.name = 'Grand-Place crosswalk gold edges'; plaza.add(ce3);
+    }
+    // R741: paving chip gold pins.
+    {
+      const cp3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 30);
+      for (let i = 0; i < 30; i++) { gp12.position.set(-50 + ((i * 13) % 100), 0.02, -32 + ((i * 17) % 64)); gp12.updateMatrix(); cp3.setMatrixAt(i, gp12.matrix); }
+      cp3.count = 30; cp3.name = 'Grand-Place paving chip gold pins'; plaza.add(cp3);
+    }
+    // R742: kerb shadow gap gold center line.
+    {
+      const gl2 = new THREE.InstancedMesh(new THREE.BoxGeometry(108, 0.02, 0.04), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gp12.position.set(0, 0.012, i === 0 ? 35.15 : -35.15); gp12.updateMatrix(); gl2.setMatrixAt(i, gp12.matrix); }
+      gl2.count = 2; gl2.name = 'Grand-Place kerb shadow gold line'; plaza.add(gl2);
+    }
+    // R743: floodlight glare shield gold rims.
+    {
+      const gr2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.54, 0.03, 0.34), materials.gold, 24);
+      let n = 0;
+      for (let i = 0; i < 8; i++) for (const z of [35.75, -35.75]) { gp12.position.set(-48 + i * 13.7, 0.75, z); gp12.updateMatrix(); gr2.setMatrixAt(n++, gp12.matrix); }
+      for (let i = 0; i < 4; i++) for (const x of [-54.75, 54.75]) { gp12.position.set(x, 0.75, -24 + i * 16); gp12.rotation.y = Math.PI / 2; gp12.updateMatrix(); gr2.setMatrixAt(n++, gp12.matrix); gp12.rotation.y = 0; }
+      gr2.count = n; gr2.name = 'Grand-Place glare shield gold rims'; plaza.add(gr2);
+    }
+    const gp13 = new THREE.Object3D();
+    // R804: gilded centers mark each street-mouth sett fan, as in the real calepinage.
+    {
+      const fc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp13.position.set(mx + dx * 2.5, 0.03, mz + dz * 2.5); gp13.updateMatrix(); fc.setMatrixAt(n++, gp13.matrix); }
+      fc.count = n; fc.name = 'Grand-Place street-mouth fan gold centers'; plaza.add(fc);
+    }
+    // R805: gilded tips crown each entrance bollard cap, as on the real square's bollards.
+    {
+      const bt = new THREE.InstancedMesh(new THREE.ConeGeometry(0.06, 0.12, 6), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-3.2, 3.2]) { gp13.position.set(mx + dx * 0.8 + (dz !== 0 ? w : 0), 1.05, mz + dz * 0.8 + (dx !== 0 ? w : 0)); gp13.updateMatrix(); bt.setMatrixAt(n++, gp13.matrix); }
+      }
+      bt.count = n; bt.name = 'Grand-Place bollard cap gold tips'; plaza.add(bt);
+    }
+    // R806: gilded rings bed each entrance bollard, as on the real bollard feet.
+    {
+      const br = new THREE.InstancedMesh(new THREE.TorusGeometry(0.19, 0.025, 6, 12).rotateX(Math.PI / 2), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-3.2, 3.2]) { gp13.position.set(mx + dx * 0.8 + (dz !== 0 ? w : 0), 0.05, mz + dz * 0.8 + (dx !== 0 ? w : 0)); gp13.updateMatrix(); br.setMatrixAt(n++, gp13.matrix); }
+      }
+      br.count = n; br.name = 'Grand-Place bollard base gold rings'; plaza.add(br);
+    }
+    // R807: gilded pins close the kerb end stones at every street mouth, as on the real kerbs.
+    {
+      const kp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-4.4, 4.4]) { gp13.position.set(mx + dx * 1.2 + (dz !== 0 ? w : 0), 0.03, mz + dz * 1.2 + (dx !== 0 ? w : 0)); gp13.updateMatrix(); kp.setMatrixAt(n++, gp13.matrix); }
+      }
+      kp.count = n; kp.name = 'Grand-Place kerb end gold pins'; plaza.add(kp);
+    }
+    // R808: gilded studs run along each crosswalk sett band, as on the real crossings.
+    {
+      const cs2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, mouths.length * 5);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (let d = 2; d <= 10; d += 2) { gp13.position.set(mx + dx * d, 0.03, mz + dz * d); gp13.updateMatrix(); cs2.setMatrixAt(n++, gp13.matrix); }
+      }
+      cs2.count = n; cs2.name = 'Grand-Place crosswalk gold studs'; plaza.add(cs2);
+    }
+    // R809: gilded dots cap the ends of every tactile guidance strip, as on the real paving.
+    {
+      const td = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const d of [1.2, 12]) for (const w of [-1.9, 1.9]) { gp13.position.set(mx + dx * d + (dz !== 0 ? w : 0), 0.05, mz + dz * d + (dx !== 0 ? w : 0)); gp13.updateMatrix(); td.setMatrixAt(n++, gp13.matrix); }
+      }
+      td.count = n; td.name = 'Grand-Place tactile end gold dots'; plaza.add(td);
+    }
+    // R810: gilded rays fan out from the Town Hall portal sett star, as in the real paving.
+    {
+      const ray = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.02, 0.06), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp13.position.set(8.5 + Math.cos(a) * 1.6, 0.03, 27.6 + Math.sin(a) * 1.6); gp13.rotation.y = -a; gp13.updateMatrix(); ray.setMatrixAt(i, gp13.matrix); gp13.rotation.y = 0; }
+      ray.count = 8; ray.name = 'Grand-Place Town Hall star gold rays'; plaza.add(ray);
+    }
+    // R811: gilded rays fan out from the Broodhuis forecourt sett star, as in the real paving.
+    {
+      const ray2 = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.02, 0.06), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp13.position.set(Math.cos(a) * 1.6, 0.03, -33 + Math.sin(a) * 1.6); gp13.rotation.y = -a; gp13.updateMatrix(); ray2.setMatrixAt(i, gp13.matrix); gp13.rotation.y = 0; }
+      ray2.count = 8; ray2.name = 'Grand-Place Broodhuis star gold rays'; plaza.add(ray2);
+    }
+    // R812: gilded pins mark the main paving-joint intersections, as on the real calepinage.
+    {
+      const jp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 11);
+      for (let i = 0; i < 11; i++) { gp13.position.set(-50 + i * 10, 0.015, -30 + i * 6); gp13.updateMatrix(); jp.setMatrixAt(i, gp13.matrix); }
+      jp.count = 11; jp.name = 'Grand-Place joint gold pins'; plaza.add(jp);
+    }
+    // R813: gilded corner blocks dress the four granite corner stones, as on the real corners.
+    {
+      const gc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.05, 0.3), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { gp13.position.set(sx * 53, 0.03, sz * 34); gp13.updateMatrix(); gc.setMatrixAt(n++, gp13.matrix); }
+      gc.count = n; gc.name = 'Grand-Place corner stone gold blocks'; plaza.add(gc);
+    }
+    // R814: gilded bolts fasten each gully grate frame, as on the real drainage grates.
+    {
+      const gb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 4; i++) for (const sz of [-1, 1]) { gp13.position.set(-40 + i * 26.7, 0.03, sz * 33.5); gp13.updateMatrix(); gb.setMatrixAt(i * 2 + (sz > 0 ? 1 : 0), gp13.matrix); }
+      gb.count = 8; gb.name = 'Grand-Place gully grate gold bolts'; plaza.add(gb);
+    }
+    // R815: gilded bolt heads fasten each floodlight mounting bracket, as on the real brackets.
+    {
+      const fb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 24);
+      let n = 0;
+      for (let i = 0; i < 8; i++) for (const z of [35.75, -35.75]) { gp13.position.set(-48 + i * 13.7 + 0.35, 0.75, z); gp13.updateMatrix(); fb2.setMatrixAt(n++, gp13.matrix); }
+      for (let i = 0; i < 4; i++) for (const x of [-54.75, 54.75]) { gp13.position.set(x, 0.75, -24 + i * 16 + 0.35); gp13.updateMatrix(); fb2.setMatrixAt(n++, gp13.matrix); }
+      fb2.count = n; fb2.name = 'Grand-Place floodlight bracket gold bolts'; plaza.add(fb2);
+    }
+    // R816: gilded clips dress the floodlight cable conduits along the frontages, as on the real wiring.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.06, 0.1), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { gp13.position.set(-48 + i * 13.7, 0.5, 35.2); gp13.updateMatrix(); cc.setMatrixAt(i, gp13.matrix); }
+      cc.count = 8; cc.name = 'Grand-Place conduit clip gold dots'; plaza.add(cc);
+    }
+    // R817: gilded bolts fix the four corners of each enamel street sign board, as on the real signs.
+    {
+      const sb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, plaques.length * 4);
+      let n = 0;
+      for (const [front, x] of plaques) {
+        front.updateWorldMatrix(true, false);
+        for (const sx of [-0.7, 0.7]) for (const sy of [-0.18, 0.18]) { sv.set(x + sx, 2.52 + sy, 1.72).applyMatrix4(front.matrixWorld); gp13.position.copy(sv); gp13.rotation.set(0, front.rotation.y, 0); gp13.updateMatrix(); sb2.setMatrixAt(n++, gp13.matrix); gp13.rotation.set(0, 0, 0); }
+      }
+      sb2.count = n; sb2.name = 'Grand-Place sign board corner gold bolts'; plaza.add(sb2);
+    }
+    // R818: gilded studs mark each 2018 bronze UNESCO plaque, as on the real plaques.
+    {
+      const up = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, plaques.length);
+      let n = 0;
+      for (const [front, x] of plaques) { front.updateWorldMatrix(true, false); sv.set(x, 4.2, 1.9).applyMatrix4(front.matrixWorld); gp13.position.copy(sv); gp13.rotation.set(0, front.rotation.y, 0); gp13.updateMatrix(); up.setMatrixAt(n++, gp13.matrix); gp13.rotation.set(0, 0, 0); }
+      up.count = n; up.name = 'Grand-Place UNESCO plaque gold studs'; plaza.add(up);
+    }
+    // R819: gilded pins edge the worn east-west desire lines, as on the real worn paving.
+    {
+      const wp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 9);
+      for (let i = 0; i < 9; i++) { gp13.position.set(-45 + i * 11.25, 0.02, 12); gp13.updateMatrix(); wp.setMatrixAt(i, gp13.matrix); }
+      wp.count = 9; wp.name = 'Grand-Place desire-line gold pins'; plaza.add(wp);
+    }
+    // R820: a gilded hub marks the centre of the square's radial paving pattern.
+    {
+      const hub = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.5, 0.02, 20).rotateX(-Math.PI / 2), materials.gold, 1);
+      gp13.position.set(0, 0.02, 0); gp13.updateMatrix(); hub.setMatrixAt(0, gp13.matrix);
+      hub.count = 1; hub.name = 'Grand-Place central radial gold hub'; plaza.add(hub);
+    }
+    // R821: gilded caps close each street-mouth cobble stub, as on the real street ends.
+    {
+      const ec2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp13.position.set(mx + dx * 14, 0.03, mz + dz * 14); gp13.updateMatrix(); ec2.setMatrixAt(n++, gp13.matrix); }
+      ec2.count = n; ec2.name = 'Grand-Place street stub gold end caps'; plaza.add(ec2);
+    }
+    // R822: gilded dots mark the curb-ramp side cheeks at each mouth, as on the real ramps.
+    {
+      const rd = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-3.4, 3.4]) { gp13.position.set(mx + dx * 0.8 + (dz !== 0 ? w : 0), 0.06, mz + dz * 0.8 + (dx !== 0 ? w : 0)); gp13.updateMatrix(); rd.setMatrixAt(n++, gp13.matrix); }
+      }
+      rd.count = n; rd.name = 'Grand-Place ramp cheek gold dots'; plaza.add(rd);
+    }
+    // R823: gilded markers crown the four perimeter corner stones, as on the real square edge.
+    {
+      const pm = new THREE.InstancedMesh(new THREE.ConeGeometry(0.08, 0.16, 6), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { gp13.position.set(sx * 54.5, 0.05, sz * 35.5); gp13.updateMatrix(); pm.setMatrixAt(n++, gp13.matrix); }
+      pm.count = n; pm.name = 'Grand-Place perimeter corner gold markers'; plaza.add(pm);
+    }
+    const gp14 = new THREE.Object3D();
+    // R884: gilded pins close the ends of every third cobble course, as in the real calepinage.
+    {
+      const cp2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 10);
+      let n = 0;
+      for (const r of [0, 3, 6, 9, 12]) for (const side of [-1, 1]) { gp14.position.set(side * 51, 0.03, -35 + r * 4.9); gp14.updateMatrix(); cp2.setMatrixAt(n++, gp14.matrix); }
+      cp2.count = n; cp2.name = 'Grand-Place course end gold pins'; plaza.add(cp2);
+    }
+    // R885: gilded pins mark the banded paving rows, as in the real banded calepinage.
+    {
+      const bp3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 15);
+      let n = 0;
+      for (const r of [4, 9, 14]) for (const c of [0, 4, 8, 12, 16]) { gp14.position.set(-51.7 + c * 6.9 + (r % 2) * 0.45, 0.03, -35 + r * 4.9); gp14.updateMatrix(); bp3.setMatrixAt(n++, gp14.matrix); }
+      bp3.count = n; bp3.name = 'Grand-Place banded row gold pins'; plaza.add(bp3);
+    }
+    // R886: gilded studs letter the street-name paving strips, as on the real street names set in stone.
+    {
+      const sl2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mouths.length * 3);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (let d = 3; d <= 9; d += 3) { gp14.position.set(mx + dx * d, 0.03, mz + dz * d); gp14.updateMatrix(); sl2.setMatrixAt(n++, gp14.matrix); }
+      }
+      sl2.count = n; sl2.name = 'Grand-Place street-name strip gold studs'; plaza.add(sl2);
+    }
+    // R887: gilded bolts fix each gully cover corner, as on the real drainage covers.
+    {
+      const gcb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 4; i++) for (const sz of [-1, 1]) { gp14.position.set(-40 + i * 26.7 + 0.3, 0.03, sz * 33.5 + 0.3); gp14.updateMatrix(); gcb.setMatrixAt(i * 2 + (sz > 0 ? 1 : 0), gp14.matrix); }
+      gcb.count = 8; gcb.name = 'Grand-Place gully cover gold bolts'; plaza.add(gcb);
+    }
+    // R888: gilded dots centre each floodlight lens, as on the real facade floodlights.
+    {
+      const ld2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 24);
+      let n = 0;
+      for (let i = 0; i < 8; i++) for (const z of [35.75, -35.75]) { gp14.position.set(-48 + i * 13.7, 0.75, z); gp14.updateMatrix(); ld2.setMatrixAt(n++, gp14.matrix); }
+      for (let i = 0; i < 4; i++) for (const x of [-54.75, 54.75]) { gp14.position.set(x, 0.75, -24 + i * 16); gp14.updateMatrix(); ld2.setMatrixAt(n++, gp14.matrix); }
+      ld2.count = n; ld2.name = 'Grand-Place floodlight lens gold dots'; plaza.add(ld2);
+    }
+    // R889: gilded pins hinge each floodlight junction box, as on the real wiring boxes.
+    {
+      const jb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { gp14.position.set(-48 + i * 13.7 + 0.5, 0.55, 35.6); gp14.updateMatrix(); jb.setMatrixAt(i, gp14.matrix); }
+      jb.count = 8; jb.name = 'Grand-Place junction box gold hinge pins'; plaza.add(jb);
+    }
+    // R890: gilded studs run down the centre of each crosswalk, as on the real crossings.
+    {
+      const cc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, mouths.length * 4);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (let d = 1.5; d <= 10.5; d += 3) { gp14.position.set(mx + dx * d, 0.035, mz + dz * d); gp14.updateMatrix(); cc3.setMatrixAt(n++, gp14.matrix); }
+      }
+      cc3.count = n; cc3.name = 'Grand-Place crosswalk center gold studs'; plaza.add(cc3);
+    }
+    // R891: gilded lines edge the curb-ramp cheeks at each mouth, as on the real ramps.
+    {
+      const rc4 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 1.2), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-3.4, 3.4]) { gp14.position.set(mx + dx * 0.8 + (dz !== 0 ? w : 0), 0.07, mz + dz * 0.8 + (dx !== 0 ? w : 0)); gp14.rotation.y = dz !== 0 ? 0 : Math.PI / 2; gp14.updateMatrix(); rc4.setMatrixAt(n++, gp14.matrix); gp14.rotation.y = 0; }
+      }
+      rc4.count = n; rc4.name = 'Grand-Place ramp cheek gold lines'; plaza.add(rc4);
+    }
+    // R892: gilded pins ring the Town Hall forecourt, as in the real portal paving.
+    {
+      const tr3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp14.position.set(8.5 + Math.cos(a) * 3, 0.03, 27.6 + Math.sin(a) * 3); gp14.updateMatrix(); tr3.setMatrixAt(i, gp14.matrix); }
+      tr3.count = 8; tr3.name = 'Grand-Place Town Hall forecourt ring gold pins'; plaza.add(tr3);
+    }
+    // R893: gilded pins ring the Broodhuis forecourt, as in the real north forecourt paving.
+    {
+      const br4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; gp14.position.set(Math.cos(a) * 3, 0.03, -33 + Math.sin(a) * 3); gp14.updateMatrix(); br4.setMatrixAt(i, gp14.matrix); }
+      br4.count = 8; br4.name = 'Grand-Place Broodhuis forecourt ring gold pins'; plaza.add(br4);
+    }
+    // R894: gilded pins mark the ends of the diagonal joints, as in the real calepinage diagonals.
+    {
+      const dj = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { gp14.position.set(-50 + i * 20, 0.015, -30 + i * 12); gp14.updateMatrix(); dj.setMatrixAt(i, gp14.matrix); }
+      dj.count = 6; dj.name = 'Grand-Place diagonal joint gold pins'; plaza.add(dj);
+    }
+    // R895: gilded studs mark the corners of each wear patch, as on the real worn paving.
+    {
+      const wp2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { gp14.position.set((i % 2 ? 1 : -1) * 25, 0.02, (i < 2 ? 1 : -1) * 18); gp14.updateMatrix(); wp2.setMatrixAt(i, gp14.matrix); }
+      wp2.count = 4; wp2.name = 'Grand-Place wear patch gold corner studs'; plaza.add(wp2);
+    }
+    // R896: gilded dots mid-way along each tactile strip, as on the real guidance strips.
+    {
+      const tm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp14.position.set(mx + dx * 6.5, 0.06, mz + dz * 6.5); gp14.updateMatrix(); tm.setMatrixAt(n++, gp14.matrix); }
+      tm.count = n; tm.name = 'Grand-Place tactile strip gold mid dots'; plaza.add(tm);
+    }
+    // R897: gilded drops mid-swag each bollard chain, as on the real chain barriers.
+    {
+      const cd3 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.05, 0.12, 6).rotateX(Math.PI), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp14.position.set(mx + dx * 0.8, 0.55, mz + dz * 0.8); gp14.updateMatrix(); cd3.setMatrixAt(n++, gp14.matrix); }
+      cd3.count = n; cd3.name = 'Grand-Place chain swag gold mid drops'; plaza.add(cd3);
+    }
+    // R898: gilded separators divide the street-stub sett rows, as on the real street ends.
+    {
+      const rs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, mouths.length * 3);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (let d = 4; d <= 12; d += 4) { gp14.position.set(mx + dx * d, 0.03, mz + dz * d); gp14.updateMatrix(); rs.setMatrixAt(n++, gp14.matrix); }
+      }
+      rs.count = n; rs.name = 'Grand-Place street stub gold row separators'; plaza.add(rs);
+    }
+    // R899: gilded caps close the kerb shadow gap lines, as on the real kerb line.
+    {
+      const ke = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.02, 0.3), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const z of [35.15, -35.15]) { gp14.position.set(sx * 54, 0.012, z); gp14.updateMatrix(); ke.setMatrixAt(n++, gp14.matrix); }
+      ke.count = n; ke.name = 'Grand-Place kerb shadow gold end caps'; plaza.add(ke);
+    }
+    // R900: gilded studs cap the expansion joints at the square edges, as on the real joints.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 4);
+      const ends = [[54, 0], [-54, 0], [0, 35], [0, -35]];
+      for (let i = 0; i < 4; i++) { gp14.position.set(ends[i][0], 0.015, ends[i][1]); gp14.updateMatrix(); ej.setMatrixAt(i, gp14.matrix); }
+      ej.count = 4; ej.name = 'Grand-Place expansion joint gold end studs'; plaza.add(ej);
+    }
+    // R901: gilded dots centre each granite corner stone, as on the real square corners.
+    {
+      const cd4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { gp14.position.set((i % 2 ? 1 : -1) * 52.2, 0.04, (i < 2 ? 1 : -1) * 33.2); gp14.updateMatrix(); cd4.setMatrixAt(i, gp14.matrix); }
+      cd4.count = 4; cd4.name = 'Grand-Place corner stone gold center dots'; plaza.add(cd4);
+    }
+    // R902: gilded centers mark the frontage sett crosses, as in the real frontage paving.
+    {
+      const fc2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 10);
+      let n = 0;
+      for (const x of [-40, -20, 0, 20, 40]) for (const z of [34.8, -34.8]) { gp14.position.set(x, 0.03, z); gp14.updateMatrix(); fc2.setMatrixAt(n++, gp14.matrix); }
+      fc2.count = n; fc2.name = 'Grand-Place frontage sett cross gold centers'; plaza.add(fc2);
+    }
+    // R903: a gilded line traces the outer perimeter edge, as on the real square boundary.
+    {
+      const pe = new THREE.InstancedMesh(new THREE.BoxGeometry(109, 0.03, 0.05), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gp14.position.set(0, 0.015, i === 0 ? 35.6 : -35.6); gp14.updateMatrix(); pe.setMatrixAt(i, gp14.matrix); }
+      pe.count = 2; pe.name = 'Grand-Place perimeter gold edge lines'; plaza.add(pe);
+    }
+    const gp15 = new THREE.Object3D();
+    // R964: gilded speckles dot the cobble field, as on the real worn setts.
+    {
+      const sp4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.gold, 30);
+      for (let i = 0; i < 30; i++) { gp15.position.set(-48 + (i % 10) * 9.6, 0.03, -32 + Math.floor(i / 10) * 6.4); gp15.updateMatrix(); sp4.setMatrixAt(i, gp15.matrix); }
+      sp4.count = 30; sp4.name = 'Grand-Place cobble speckle gold pins'; plaza.add(sp4);
+    }
+    // R965: a gilded line tops the kerb face, as on the real kerb stones.
+    {
+      const kf = new THREE.InstancedMesh(new THREE.BoxGeometry(108, 0.03, 0.05), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gp15.position.set(0, 0.3, i === 0 ? 34.95 : -34.95); gp15.updateMatrix(); kf.setMatrixAt(i, gp15.matrix); }
+      kf.count = 2; kf.name = 'Grand-Place kerb face gold top lines'; plaza.add(kf);
+    }
+    // R966: gilded studs span each street-mouth threshold, as on the real thresholds.
+    {
+      const th2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mouths.length * 5);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (let w = -2; w <= 2; w += 1) { gp15.position.set(mx + dx * 0.8 + (dz !== 0 ? w : 0), 0.35, mz + dz * 0.8 + (dx !== 0 ? w : 0)); gp15.updateMatrix(); th2.setMatrixAt(n++, gp15.matrix); }
+      }
+      th2.count = n; th2.name = 'Grand-Place threshold gold studs'; plaza.add(th2);
+    }
+    // R967: gilded dots line the sides of every tactile strip, as on the real guidance strips.
+    {
+      const ts2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, mouths.length * 8);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-2.3, 2.3]) for (let d = 3; d <= 12; d += 3) { gp15.position.set(mx + dx * d + (dz !== 0 ? w : 0), 0.06, mz + dz * d + (dx !== 0 ? w : 0)); gp15.updateMatrix(); ts2.setMatrixAt(n++, gp15.matrix); }
+      }
+      ts2.count = n; ts2.name = 'Grand-Place tactile side gold dots'; plaza.add(ts2);
+    }
+    // R968: gilded rings bed each floodlight pole, as on the real mounting poles.
+    {
+      const fp = new THREE.InstancedMesh(new THREE.TorusGeometry(0.12, 0.025, 6, 10).rotateX(Math.PI / 2), materials.gold, 24);
+      let n = 0;
+      for (let i = 0; i < 8; i++) for (const z of [35.75, -35.75]) { gp15.position.set(-48 + i * 13.7, 0.05, z); gp15.updateMatrix(); fp.setMatrixAt(n++, gp15.matrix); }
+      for (let i = 0; i < 4; i++) for (const x of [-54.75, 54.75]) { gp15.position.set(x, 0.05, -24 + i * 16); gp15.updateMatrix(); fp.setMatrixAt(n++, gp15.matrix); }
+      fp.count = n; fp.name = 'Grand-Place floodlight pole base gold rings'; plaza.add(fp);
+    }
+    // R969: a gilded line lids each floodlight junction box, as on the real wiring.
+    {
+      const jl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.02, 0.15), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { gp15.position.set(-48 + i * 13.7 + 0.5, 0.62, 35.6); gp15.updateMatrix(); jl.setMatrixAt(i, gp15.matrix); }
+      jl.count = 8; jl.name = 'Grand-Place junction box gold lid lines'; plaza.add(jl);
+    }
+    // R970: gilded caps dress the gully side walls, as on the real drainage channels.
+    {
+      const gs3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.04, 0.5), materials.gold, 8);
+      for (let i = 0; i < 4; i++) for (const sz of [-1, 1]) { gp15.position.set(-40 + i * 26.7 + (i % 2 ? 0.6 : -0.6), 0.04, sz * 33.5); gp15.updateMatrix(); gs3.setMatrixAt(i * 2 + (sz > 0 ? 1 : 0), gp15.matrix); }
+      gs3.count = 8; gs3.name = 'Grand-Place gully wall gold caps'; plaza.add(gs3);
+    }
+    // R971: gilded rails edge each crosswalk, as on the real pedestrian crossings.
+    {
+      const cr5 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.03, 6), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-2.6, 2.6]) { gp15.position.set(mx + dx * 6 + (dz !== 0 ? w : 0), 0.04, mz + dz * 6 + (dx !== 0 ? w : 0)); gp15.rotation.y = dz !== 0 ? 0 : Math.PI / 2; gp15.updateMatrix(); cr5.setMatrixAt(n++, gp15.matrix); gp15.rotation.y = 0; }
+      }
+      cr5.count = n; cr5.name = 'Grand-Place crosswalk side gold rails'; plaza.add(cr5);
+    }
+    // R972: gilded dots mark the corners of the Town Hall forecourt, as in the real portal paving.
+    {
+      const fc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { gp15.position.set(8.5 + sx * 3.2, 0.03, 27.6 + sz * 3.2); gp15.updateMatrix(); fc3.setMatrixAt(n++, gp15.matrix); }
+      fc3.count = n; fc3.name = 'Grand-Place Town Hall forecourt corner gold dots'; plaza.add(fc3);
+    }
+    // R973: gilded dots mark the corners of the Broodhuis forecourt, as in the real paving.
+    {
+      const fc4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 4);
+      let n = 0;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { gp15.position.set(sx * 3.2, 0.03, -33 + sz * 3.2); gp15.updateMatrix(); fc4.setMatrixAt(n++, gp15.matrix); }
+      fc4.count = n; fc4.name = 'Grand-Place Broodhuis forecourt corner gold dots'; plaza.add(fc4);
+    }
+    // R974: a gilded ring inlaid in the centre of the square, as in the real calepinage centre.
+    {
+      const ci = new THREE.InstancedMesh(new THREE.TorusGeometry(8, 0.05, 6, 40).rotateX(Math.PI / 2), materials.gold, 1);
+      gp15.position.set(0, 0.02, 0); gp15.updateMatrix(); ci.setMatrixAt(0, gp15.matrix);
+      ci.count = 1; ci.name = 'Grand-Place central inlay gold ring'; plaza.add(ci);
+    }
+    // R975: gilded dots mark the centres of the main wear areas, as on the real worn paving.
+    {
+      const wc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 6, 5), materials.gold, 4);
+      const pts = [[20, 8], [-20, 8], [20, -8], [-20, -8]];
+      for (let i = 0; i < 4; i++) { gp15.position.set(pts[i][0], 0.02, pts[i][1]); gp15.updateMatrix(); wc.setMatrixAt(i, gp15.matrix); }
+      wc.count = 4; wc.name = 'Grand-Place wear area center gold dots'; plaza.add(wc);
+    }
+    // R976: gilded pins edge each street stub, as on the real street mouths.
+    {
+      const se2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mouths.length * 2);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) {
+        for (const w of [-1.5, 1.5]) { gp15.position.set(mx + dx * 13 + (dz !== 0 ? w : 0), 0.03, mz + dz * 13 + (dx !== 0 ? w : 0)); gp15.updateMatrix(); se2.setMatrixAt(n++, gp15.matrix); }
+      }
+      se2.count = n; se2.name = 'Grand-Place street stub edge gold pins'; plaza.add(se2);
+    }
+    // R977: gilded rings centre each bollard chain swag, as on the real chain barriers.
+    {
+      const cs3 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.1, 0.02, 6, 10).rotateX(Math.PI / 2), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp15.position.set(mx + dx * 0.8, 0.6, mz + dz * 0.8); gp15.updateMatrix(); cs3.setMatrixAt(n++, gp15.matrix); }
+      cs3.count = n; cs3.name = 'Grand-Place chain swag gold rings'; plaza.add(cs3);
+    }
+    // R978: gilded studs centre each curb ramp, as on the real accessible ramps.
+    {
+      const cr6 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, mouths.length);
+      let n = 0;
+      for (const [mx, mz, dx, dz] of mouths) { gp15.position.set(mx + dx * 0.8, 0.1, mz + dz * 0.8); gp15.updateMatrix(); cr6.setMatrixAt(n++, gp15.matrix); }
+      cr6.count = n; cr6.name = 'Grand-Place curb ramp center gold studs'; plaza.add(cr6);
+    }
+    // R979: gilded beads mid-way up each enamel street sign post, as on the real sign posts.
+    {
+      const sm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, plaques.length);
+      let n = 0;
+      for (const [front, x] of plaques) { front.updateWorldMatrix(true, false); sv.set(x, 1.9, 1.68).applyMatrix4(front.matrixWorld); gp15.position.copy(sv); gp15.rotation.set(0, front.rotation.y, 0); gp15.updateMatrix(); sm.setMatrixAt(n++, gp15.matrix); gp15.rotation.set(0, 0, 0); }
+      sm.count = n; sm.name = 'Grand-Place sign post gold mid beads'; plaza.add(sm);
+    }
+    // R980: gilded studs top each 2018 bronze UNESCO plaque, as on the real plaques.
+    {
+      const ut = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, plaques.length);
+      let n = 0;
+      for (const [front, x] of plaques) { front.updateWorldMatrix(true, false); sv.set(x, 4.5, 1.9).applyMatrix4(front.matrixWorld); gp15.position.copy(sv); gp15.rotation.set(0, front.rotation.y, 0); gp15.updateMatrix(); ut.setMatrixAt(n++, gp15.matrix); gp15.rotation.set(0, 0, 0); }
+      ut.count = n; ut.name = 'Grand-Place UNESCO plaque top gold studs'; plaza.add(ut);
+    }
+    // R981: gilded pins mark the midpoints of the diagonal joints, as in the real pattern.
+    {
+      const dm2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { gp15.position.set(-40 + i * 16, 0.015, -24 + i * 9.6); gp15.updateMatrix(); dm2.setMatrixAt(i, gp15.matrix); }
+      dm2.count = 5; dm2.name = 'Grand-Place diagonal mid gold pins'; plaza.add(dm2);
+    }
+    // R982: gilded lines trace the side perimeter edges, as on the real square boundary.
+    {
+      const ps3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.03, 70), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gp15.position.set(i === 0 ? 54.5 : -54.5, 0.015, 0); gp15.updateMatrix(); ps3.setMatrixAt(i, gp15.matrix); }
+      ps3.count = 2; ps3.name = 'Grand-Place side perimeter gold lines'; plaza.add(ps3);
+    }
+    // R983: a gilded compass star is inlaid at the very centre of the square.
+    {
+      const cs4 = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.02, 0.08), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { gp15.position.set(0, 0.025, 0); gp15.rotation.z = i * Math.PI / 4; gp15.updateMatrix(); cs4.setMatrixAt(i, gp15.matrix); gp15.rotation.z = 0; }
+      cs4.count = 4; cs4.name = 'Grand-Place center compass star gold arms'; plaza.add(cs4);
+    }
   }
 
   addLandmark('grandPlace', grandPlace);
