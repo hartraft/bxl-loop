@@ -3900,3 +3900,7 @@ testCase('Portico stylobate nosing', () => {
 testCase('Palace of the Nation peristyle step treads', () => {
   assert.match(palace, /'Palace of the Nation peristyle step tread'/);
 });
+
+testCase('Palace of the Nation wing roof ridges', () => {
+  assert.match(palace, /'Palace of the Nation wing roof ridge'/);
+});

@@ -10724,6 +10724,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Tread strips mark each step of the Palace of the Nation peristyle.
     box(g, 50, 0.06, 0.25, 0, 0.32, 400.6, materials.pavingB, 'Palace of the Nation peristyle step tread');
     box(g, 46, 0.06, 0.25, 0, 0.62, 400.0, materials.pavingB, 'Palace of the Nation peristyle step tread');
+
+    // Ridge strips crown the hipped roofs of the Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 0.3, 30, side * 70, 21.1, 413.4, materials.roof, 'Palace of the Nation wing roof ridge');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
