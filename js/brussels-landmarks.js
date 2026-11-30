@@ -9823,6 +9823,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.8, 0.24, 0.3, -168 - 16 + i * 8, 8.7, 71.9, materials.warmStone, 'Academy stables window lintel');
     }
+
+    // Lintels and sills frame the BELvue north-face windows toward the park.
+    for (let i = 0; i < 5; i++) {
+      const wx = 168 - 13 + i * 6.5;
+      box(g, 2.6, 0.24, 0.3, wx, 13.4, 50.1, materials.warmStone, 'BELvue north window lintel');
+      box(g, 2.6, 0.2, 0.35, wx, 8.6, 50.1, materials.warmStone, 'BELvue north window sill');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
