@@ -4477,3 +4477,7 @@ testCase('Dome drum oculus mullions', () => {
 testCase('Rear range rear window reveals', () => {
   assert.match(palace, /'Rear range rear window reveal'/);
 });
+
+testCase('South avant-corps window reveals', () => {
+  assert.match(palace, /'South avant-corps window reveal'/);
+});

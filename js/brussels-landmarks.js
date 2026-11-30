@@ -8302,6 +8302,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.22, 3.4, 0.2, wx + side * 1.3, 11, -60.06, ashlar, 'Rear range rear window reveal');
       }
     }
+
+    // Reveal blocks frame the south avant-corps windows.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 3.6, 0.25, wx + side * 1.25, 13.5, -63.5, ashlar, 'South avant-corps window reveal');
+        box(g, 0.22, 2.8, 0.25, wx + side * 1.25, 7.0, -63.5, ashlar, 'South avant-corps window reveal');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
