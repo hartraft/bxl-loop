@@ -3822,3 +3822,9 @@ test('FPS round 632: palace view azimuth 227.5 deg, dist 200 m, height 38 m, nig
   const f = await measurePalaceFps({ azimuthDeg: 227.5, distance: 200, height: 38, night: 0 });
   assert.ok(f.fps >= FPS_TARGET, `round 632: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws}, casters=${f.casters})`);
 });
+
+
+test('FPS round 633: palace view azimuth 227.9 deg, dist 240 m, height 44 m, night 1 renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 227.9, distance: 240, height: 44, night: 1 });
+  assert.ok(f.fps >= FPS_TARGET, `round 633: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws}, casters=${f.casters})`);
+});
