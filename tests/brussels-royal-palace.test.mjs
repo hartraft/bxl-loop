@@ -2947,3 +2947,7 @@ testCase('mown lawn strips sit inside the parterre retaining edges', () => {
 testCase('mullions divide the Place Royale colonnade door fanlights', () => {
   assert.match(palace, /'Place Royale colonnade fanlight mullion'/);
 });
+
+testCase('dark soil fills the eleven great flower pots', () => {
+  assert.match(palace, /'Flower pot soil'/);
+});

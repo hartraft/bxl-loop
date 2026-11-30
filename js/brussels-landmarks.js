@@ -7361,6 +7361,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const [px, pw, pd] of [[-13.5, 9, 2.6], [13.5, 9, 2.6], [-38, 34, 2.6], [38, 34, 2.6]]) {
       box(g, pw - 1.6, 0.02, pd - 1.6, px, 0.01, 12.4, lawnMat, 'Parterre lawn strip');
     }
+
+    // Dark soil fills the eleven great flower pots along the garden walk.
+    for (let k = 0; k < 11; k++) {
+      const px = -30 + k * 6;
+      box(g, 0.9, 0.05, 0.9, px, 0.98, 11.0, shadow, 'Flower pot soil');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
