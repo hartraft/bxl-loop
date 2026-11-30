@@ -11365,6 +11365,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip outlines the Academy Palace portico pediment.
     box(g, 12, 0.16, 0.3, -168, 14.6, 19.65, materials.warmStone, 'Academy portico pediment cap');
+
+    // A grille panel closes the east side of the Academy Palace garden.
+    box(g, 0.08, 2.6, 24, -136, 1.3, 64, materials.dark, 'Academy garden east grille panel');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
