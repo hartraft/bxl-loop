@@ -15,10 +15,13 @@ const palaisDeJustice = [
   // The four occupied courthouse ranges and the central hall; the courtyards remain open.
   // Plan 160 x 150 m on a 186 x 177 m podium (local +Z = north toward Place Poelaert,
   // local +X = west toward rue des Minimes).
-  { name: 'rear range', x: 0, z: -66.5, hx: 80, hz: 8.5, maxY: 33 },
+  // maxY 37.8 covers the mansard roof caps (y up to 37.8) added behind the range attics.
+  { name: 'rear range', x: 0, z: -66.5, hx: 80, hz: 8.5, maxY: 37.8 },
   // Split the entrance-facing range around the broad principal stair and portico.
-  { name: 'entrance range west wing', x: -57, z: 66.5, hx: 23, hz: 8.5, maxY: 33 },
-  { name: 'entrance range east wing', x: 57, z: 66.5, hx: 23, hz: 8.5, maxY: 33 },
+  { name: 'entrance range west wing', x: -57, z: 66.5, hx: 23, hz: 8.5, maxY: 37.8 },
+  { name: 'entrance range east wing', x: 57, z: 66.5, hx: 23, hz: 8.5, maxY: 37.8 },
+  // Mansard roof over the central porch (|x| < 34), same cap height.
+  { name: 'north mansard roof over porch', x: 0, z: 61.5, hx: 34, hz: 4.3, maxY: 37.8 },
   { name: 'west range', x: 71.5, z: 0, hx: 8.5, hz: 58, maxY: 33 },
   { name: 'east range', x: -71.5, z: 0, hx: 8.5, hz: 58, maxY: 33 },
   { name: 'central hall', x: 0, z: 0, hx: 28, hz: 11, maxY: 48 },
@@ -48,7 +51,7 @@ const palaisDeJustice = [
   // maxY reaches through the rendered roof peaks (32.0 m and 30.2 m) so _roofUnder lands on
   // the roof; Mérode hx covers the 15.5 m-radius roof cone eaves.
   { name: 'hôtel de Mérode-Westerloo', x: -88, z: 138, hx: 15.5, hz: 17, maxY: 32 },
-  { name: 'ancien hôtel La Régence', x: -30, z: 172, hx: 18, hz: 13, maxY: 30.2 }
+  { name: 'ancien hôtel La Régence', x: -30, z: 172, hx: 18, hz: 14, maxY: 30.2 }
 ];
 
 const montDesArts = [
