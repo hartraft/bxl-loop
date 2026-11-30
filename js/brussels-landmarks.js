@@ -16708,6 +16708,126 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       ha.count = 9; ha.name = 'GdN bd Albert II hedge (haie) at noise barrier';
       g.add(ha);
     }
+    // Round 726: STIB shelter back frame.
+    box(g, 10, 3, 0.15, -60, 1.7, 89.65, materials.dark, 'GdN STIB shelter back frame');
+    // Round 727: STIB shelter route map (plan des lignes 14 20 57 58 61 88).
+    box(g, 2.4, 1.2, 0.08, -63, 1.9, 89.6, materials.enamelBlue, 'GdN STIB shelter route map (plan des lignes)');
+    // Round 728: STIB shelter timetable case (horaires).
+    box(g, 1.2, 0.9, 0.08, -57, 1.8, 89.6, materials.plaster, 'GdN STIB shelter timetable case (horaires)');
+    // Round 729: benches at the four De Lijn bays.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.08, 0.5), materials.warmStone, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 0.5, 70); d.updateMatrix(); bb.setMatrixAt(i, d.matrix); }
+      bb.count = 4; bb.name = 'GdN De Lijn bay benches';
+      g.add(bb);
+    }
+    // Round 730: luggage lockers (consignes) at the coach terminal.
+    {
+      const lk = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.8, 0.5), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-2 + i * 0.55, 1.2, 24); d.updateMatrix(); lk.setMatrixAt(i, d.matrix); }
+      lk.count = 12; lk.name = 'GdN coach terminal luggage lockers (consignes, 12)';
+      g.add(lk);
+    }
+    // Round 731: coach check-in desk (guichet autocars).
+    box(g, 4, 1.1, 1.5, 4, 0.85, 66, materials.paleStone, 'GdN coach check-in desk (guichet autocars)');
+    // Round 732: departure board (tableau des departs) + posts.
+    box(g, 6, 1.8, 0.15, 4, 3.2, 66, materials.dark, 'GdN coach departure board (tableau des departs)');
+    {
+      const dp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.08, 2.4, 8), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(2, 1.2, 66); d.updateMatrix(); dp.setMatrixAt(0, d.matrix);
+      d.position.set(6, 1.2, 66); d.updateMatrix(); dp.setMatrixAt(1, d.matrix);
+      dp.count = 2; dp.name = 'GdN departure board posts';
+      g.add(dp);
+    }
+    // Round 733: taxi queue barrier (posts + rail) at the taxi stand.
+    {
+      const tp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1, 0.08), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(24 + i * 3, 0.5, 42); d.updateMatrix(); tp.setMatrixAt(i, d.matrix); }
+      tp.count = 4; tp.name = 'GdN taxi queue posts';
+      g.add(tp);
+    }
+    box(g, 10, 0.06, 0.06, 28.5, 1, 42, materials.dark, "GdN taxi queue rail (file d'attente)");
+    // Round 734: pedestrian island (ilot central) on the forecourt.
+    box(g, 3, 0.18, 30, -10, 0.39, 45, materials.pavingB, 'GdN forecourt pedestrian island (ilot central)');
+    // Round 735: tactile strip along the esplanade edge.
+    box(g, 210, 0.06, 0.6, 0, 0.4, 0.6, materials.pavingEdge, 'GdN esplanade edge tactile strip (bande podotactile)');
+    // Round 736: expansion joint at the esplanade edge.
+    box(g, 210, 0.05, 0.15, 0, 0.36, 0.45, materials.dark, 'GdN esplanade edge expansion joint');
+    // Round 737: Wallace fountain column (fontaine) on Place du Nord.
+    cylinder(g, 0.25, 0.35, 3, 245, 1.8, 55, materials.green, 12).name = 'GdN Wallace fountain column (fontaine) Place du Nord';
+    // Round 738: fountain basin + rim.
+    mesh(g, new THREE.CylinderGeometry(1.2, 1.35, 0.5, 20), materials.green, 245, 0.5, 55, 'GdN Wallace fountain basin');
+    mesh(g, new THREE.TorusGeometry(1.2, 0.12, 8, 20), materials.green, 245, 0.55, 55, 'GdN Wallace fountain basin rim').rotation.x = Math.PI / 2;
+    // Round 739: fountain water disc.
+    mesh(g, new THREE.CylinderGeometry(1.05, 1.05, 0.06, 20), materials.glass, 245, 0.72, 55, 'GdN Wallace fountain water');
+    // Round 740: flexible delineator posts (balises souples) along the bd Albert II cycle lane.
+    {
+      const dp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 6), materials.canvas, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 0.45, -164); d.updateMatrix(); dp.setMatrixAt(i, d.matrix); }
+      dp.count = 11; dp.name = 'GdN cycle lane delineator posts (balises souples)';
+      g.add(dp);
+    }
+    // Round 741: reflectors on the delineator posts.
+    {
+      const dr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.15, 0.08), materials.plaster, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 0.8, -164); d.updateMatrix(); dr.setMatrixAt(i, d.matrix); }
+      dr.count = 11; dr.name = 'GdN delineator reflectors';
+      g.add(dr);
+    }
+    // Round 742: bus-stop H markings at the four De Lijn bays.
+    {
+      const hm = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.04, 1), materials.plaster, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 0.34, 70); d.updateMatrix(); hm.setMatrixAt(i, d.matrix); }
+      hm.count = 4; hm.name = 'GdN bus bay H markings (arret de bus)';
+      g.add(hm);
+    }
+    // Round 743: STIB shelter roof front + back trims.
+    box(g, 10.6, 0.1, 0.15, -60, 3.6, 86.2, materials.dark, 'GdN STIB shelter roof front trim');
+    box(g, 10.6, 0.1, 0.15, -60, 3.6, 89.8, materials.dark, 'GdN STIB shelter roof back trim');
+    // Round 744: coach terminal canopy columns.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 3.4, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      const pts = [[-7, 24], [15, 24], [-7, 66], [15, 66]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 1.7, z); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); });
+      cc.count = 4; cc.name = 'GdN coach canopy columns';
+      g.add(cc);
+    }
+    // Round 745: taxi stand canopy (marquise) + columns.
+    box(g, 12, 0.2, 4, 30, 3.2, 40, materials.concrete, 'GdN taxi stand canopy (marquise)');
+    {
+      const tcx = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.11, 3.1, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      const pts = [[24.5, 38.2], [35.5, 38.2], [24.5, 41.8], [35.5, 41.8]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 1.55, z); d.updateMatrix(); tcx.setMatrixAt(i, d.matrix); });
+      tcx.count = 4; tcx.name = 'GdN taxi canopy columns';
+      g.add(tcx);
+    }
+    // Round 746: covered walkway (passerelle couverte) columns from forecourt to Place du Nord.
+    {
+      const wc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.18, 4, 8), materials.paleStone, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(112 + i * 12, 2, 40); d.updateMatrix(); wc.setMatrixAt(i, d.matrix); }
+      wc.count = 7; wc.name = 'GdN covered walkway columns (passerelle vers Place du Nord)';
+      g.add(wc);
+    }
+    // Round 747: covered walkway roof.
+    box(g, 84, 0.2, 6, 148, 4.1, 40, materials.slate, 'GdN covered walkway roof');
+    // Round 748: lighting strip under the walkway roof.
+    box(g, 80, 0.06, 0.15, 148, 3.9, 40, materials.glass, 'GdN covered walkway lighting strip');
+    // Round 749: amphitheatre steps south of the Au Solstice pedestal.
+    box(g, 10, 0.3, 0.8, 230, 0.45, 66, materials.paleStone, 'GdN Au Solstice amphitheatre step 1');
+    box(g, 10, 0.25, 0.8, 230, 0.32, 66.9, materials.paleStone, 'GdN Au Solstice amphitheatre step 2');
+    box(g, 10, 0.2, 0.8, 230, 0.2, 67.8, materials.paleStone, 'GdN Au Solstice amphitheatre step 3');
+    // Round 750: granite border (bordure) along the esplanade.
+    box(g, 210, 0.1, 0.4, 0, 0.35, 1.2, materials.warmStone, 'GdN esplanade granite border (bordure)');
     // __GDN_SURR_ROUNDS__
   });
 

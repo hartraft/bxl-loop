@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 725;
+const EXPECTED_ROUNDS = 750;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -986,4 +986,37 @@ testCase('rounds 713-725: zigzag jaune, fire lane X + marking, hydrant sign + co
   assert.match(surroundings, /tt\.name = 'GdN tree stakes \(tuteurs\) bd Albert II'/);
   assert.match(surroundings, /wb\.name = 'GdN tree watering bags \(sacs arrosage\)'/);
   assert.match(surroundings, /ha\.name = 'GdN bd Albert II hedge \(haie\) at noise barrier'/);
+});
+
+testCase('rounds 726-737: STIB shelter frame/map/timetable, De Lijn benches, coach lockers + desk + departure board, taxi queue, island, esplanade tactile + joint, Wallace fountain', () => {
+  assert.match(surroundings, /'GdN STIB shelter back frame'/);
+  assert.match(surroundings, /'GdN STIB shelter route map \(plan des lignes\)'/);
+  assert.match(surroundings, /'GdN STIB shelter timetable case \(horaires\)'/);
+  assert.match(surroundings, /bb\.name = 'GdN De Lijn bay benches'/);
+  assert.match(surroundings, /lk\.name = 'GdN coach terminal luggage lockers \(consignes, 12\)'/);
+  assert.match(surroundings, /'GdN coach check-in desk \(guichet autocars\)'/);
+  assert.match(surroundings, /'GdN coach departure board \(tableau des departs\)'/);
+  assert.match(surroundings, /tp\.name = 'GdN taxi queue posts'/);
+  assert.match(surroundings, /rail \(file d'attente\)/);
+  assert.match(surroundings, /'GdN forecourt pedestrian island \(ilot central\)'/);
+  assert.match(surroundings, /'GdN esplanade edge tactile strip \(bande podotactile\)'/);
+  assert.match(surroundings, /'GdN esplanade edge expansion joint'/);
+  assert.match(surroundings, /'GdN Wallace fountain column \(fontaine\) Place du Nord'/);
+});
+
+testCase('rounds 738-750: fountain basin/water, cycle delineators + reflectors, bus H markings, shelter trims, coach columns, taxi canopy, covered walkway (columns/roof/light), amphitheatre steps, esplanade border', () => {
+  assert.match(surroundings, /'GdN Wallace fountain basin'/);
+  assert.match(surroundings, /'GdN Wallace fountain water'/);
+  assert.match(surroundings, /dp\.name = 'GdN cycle lane delineator posts \(balises souples\)'/);
+  assert.match(surroundings, /dr\.name = 'GdN delineator reflectors'/);
+  assert.match(surroundings, /hm\.name = 'GdN bus bay H markings \(arret de bus\)'/);
+  assert.match(surroundings, /'GdN STIB shelter roof front trim'/);
+  assert.match(surroundings, /cc\.name = 'GdN coach canopy columns'/);
+  assert.match(surroundings, /'GdN taxi stand canopy \(marquise\)'/);
+  assert.match(surroundings, /wc\.name = 'GdN covered walkway columns \(passerelle vers Place du Nord\)'/);
+  assert.match(surroundings, /'GdN covered walkway roof'/);
+  assert.match(surroundings, /'GdN covered walkway lighting strip'/);
+  assert.match(surroundings, /'GdN Au Solstice amphitheatre step 1'/);
+  assert.match(surroundings, /'GdN Au Solstice amphitheatre step 3'/);
+  assert.match(surroundings, /'GdN esplanade granite border \(bordure\)'/);
 });
