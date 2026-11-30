@@ -10241,6 +10241,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 7; i++) {
       box(g, 0.06, 4.4, 0.04, -168 - 24 + i * 8, 5, 20.95, materials.dark, 'Academy ground window mullion');
     }
+
+    // Lintels crown the arched windows of the Royal Stables main range facade.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.24, 0.3, -70 - 16 + i * 8, 8.6, -72.9, materials.warmStone, 'Royal Stables arched window lintel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

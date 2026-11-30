@@ -3517,3 +3517,7 @@ testCase('relief panels fill the Palace of the Nation wing tympana', () => {
 testCase('mullions divide the Academy ground windows', () => {
   assert.match(palace, /'Academy ground window mullion'/);
 });
+
+testCase('lintels crown the Royal Stables arched windows', () => {
+  assert.match(palace, /'Royal Stables arched window lintel'/);
+});
