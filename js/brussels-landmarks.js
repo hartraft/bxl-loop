@@ -1748,23 +1748,30 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const knightDummy = new THREE.Object3D();
     let kn = 0;
     for (const [x, segW] of arcBaysList) {
-      box(root, 1.72, 6.0, 0.24, x, 4.0, 0.19, glass, 'Town Hall recessed Gothic arcade');
-      box(root, 0.34, 7.1, 0.55, x - segW / 2 + 0.12, 4.1, 0.22, trim, 'Arcade pier');
-      box(root, 0.34, 7.1, 0.55, x + segW / 2 - 0.12, 4.1, 0.22, trim, 'Arcade pier');
-      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.12]) {
+      // Scale each bay's details to its own width: the east wing's eleven narrow bays
+      // (1.36 m pitch) must not overlap, while the west wing's six wide bays (5.3 m) keep
+      // full-size openings (addresses the codex P2 review on PR #135).
+      const openW = Math.min(1.72, segW - 0.5);
+      const pierOff = segW / 2 - 0.17;
+      const ribL = Math.min(2.05, segW * 1.45);
+      const ribX = Math.min(0.52, segW / 2 - 0.06);
+      box(root, openW, 6.0, 0.24, x, 4.0, 0.19, glass, 'Town Hall recessed Gothic arcade');
+      box(root, 0.34, 7.1, 0.55, x - pierOff, 4.1, 0.22, trim, 'Arcade pier');
+      box(root, 0.34, 7.1, 0.55, x + pierOff, 4.1, 0.22, trim, 'Arcade pier');
+      for (const px of [x - pierOff, x + pierOff]) {
         knightDummy.position.set(px, 7.85, 0.3);
         knightDummy.updateMatrix();
         knightStatues.setMatrixAt(kn++, knightDummy.matrix);
       }
       // pointed arch head, built from two sloping stone ribs
-      const archL = box(root, 2.05, 0.28, 0.48, x - 0.52, 7.12, 0.22, trim, 'Pointed arcade arch');
+      const archL = box(root, ribL, 0.28, 0.48, x - ribX, 7.12, 0.22, trim, 'Pointed arcade arch');
       archL.rotation.z = -0.55;
-      const archR = box(root, 2.05, 0.28, 0.48, x + 0.52, 7.12, 0.22, trim, 'Pointed arcade arch');
+      const archR = box(root, ribL, 0.28, 0.48, x + ribX, 7.12, 0.22, trim, 'Pointed arcade arch');
       archR.rotation.z = 0.55;
-      box(root, segW - 0.55, 0.24, 0.5, x, 7.55, 0.22, darkStone, 'Arcade string course');
+      box(root, Math.max(0.4, segW - 0.55), 0.24, 0.5, x, 7.55, 0.22, darkStone, 'Arcade string course');
       for (const t of [0.3, 0.6, 0.9]) {
         for (const side of [-1, 1]) {
-          vd.position.set(x + side * (0.52 - t * 0.95), 7.12 + t * 0.62, 0.24);
+          vd.position.set(x + side * (ribX - t * ribX * 1.83), 7.12 + t * 0.62, 0.24);
           vd.rotation.z = side * 0.55;
           vd.updateMatrix();
           voussoirs.setMatrixAt(vi++, vd.matrix);
@@ -1793,7 +1800,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       vd.position.set(x, 8.05, 0.26);
       vd.updateMatrix();
       trefoilBand.setMatrixAt(lf - 1, vd.matrix);
-      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.12]) {
+      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.17]) {
         vd.position.set(px, 7.45, 0.32);
         vd.updateMatrix();
         histCorbels.setMatrixAt(hc++, vd.matrix);
@@ -1809,7 +1816,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const pierCapitals = new THREE.InstancedMesh(new THREE.BoxGeometry(0.44, 0.22, 0.6), trim, arcBays * 2);
     let pc = 0;
     for (const [x, segW] of arcBaysList) {
-      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.12]) {
+      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.17]) {
         vd.position.set(px, 7.62, 0.24);
         vd.rotation.z = 0;
         vd.updateMatrix();
@@ -1823,7 +1830,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const capTrim = new THREE.InstancedMesh(new THREE.BoxGeometry(0.48, 0.06, 0.14), materials.gold, arcBays * 2);
     let ct = 0;
     for (const [x, segW] of arcBaysList) {
-      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.12]) {
+      for (const px of [x - segW / 2 + 0.12, x + segW / 2 - 0.17]) {
         vd.position.set(px, 7.76, 0.26);
         vd.rotation.z = 0;
         vd.updateMatrix();
@@ -1836,12 +1843,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Cross-vault ribs spring over every ground-arcade bay — the real arcade is vaulted.
     const vaultRibs = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.14, 0.18), trim, arcBays);
     let vr = 0;
-    for (const [x] of arcBaysList) {
+    for (const [x, segW] of arcBaysList) {
       vd.position.set(x, 7.35, 0.3);
       vd.rotation.z = (vr % 2 ? -1 : 1) * 0.42;
+      vd.scale.set(Math.min(1, segW / 2.4), 1, 1);
       vd.updateMatrix();
       vaultRibs.setMatrixAt(vr++, vd.matrix);
       vd.rotation.z = 0;
+      vd.scale.set(1, 1, 1);
     }
     vaultRibs.count = arcBays;
     vaultRibs.name = 'Arcade cross-vault ribs';
@@ -1873,11 +1882,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // ground floor.
     const vaultInfills = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.08, 0.4), materials.dark, arcBays);
     let vi2 = 0;
-    for (const [x] of arcBaysList) {
+    for (const [x, segW] of arcBaysList) {
       vd.position.set(x, 7.18, 0.32);
       vd.rotation.z = 0;
+      vd.scale.set(Math.min(1, segW / 2.4), 1, 1);
       vd.updateMatrix();
       vaultInfills.setMatrixAt(vi2++, vd.matrix);
+      vd.scale.set(1, 1, 1);
     }
     vaultInfills.count = arcBays;
     vaultInfills.name = 'Arcade vault infill panels';
@@ -1887,7 +1898,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     let sp = 0;
     for (const [x, segW] of arcBaysList) {
       for (const side of [-1, 1]) {
-        vd.position.set(x + side * (segW / 2 - 0.12), 6.95, 0.26);
+        vd.position.set(x + side * (segW / 2 - 0.17), 6.95, 0.26);
         vd.rotation.z = side * 0.3;
         vd.updateMatrix();
         springers.setMatrixAt(sp++, vd.matrix);
@@ -1902,7 +1913,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     let pp = 0;
     for (const [x, segW] of arcBaysList) {
       for (const side of [-1, 1]) {
-        vd.position.set(x + side * (segW / 2 - 0.12), 0.2, 0.24);
+        vd.position.set(x + side * (segW / 2 - 0.17), 0.2, 0.24);
         vd.rotation.z = 0;
         vd.updateMatrix();
         pierPlinths.setMatrixAt(pp++, vd.matrix);

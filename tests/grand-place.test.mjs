@@ -1367,3 +1367,15 @@ test('rounds 413-422: window reveal/sill gold trim, door fanlight gold ring, arc
   assert.ok(square.includes('Street sign wall brackets'));
   assert.ok(square.includes('signBrackets.count = plaques.length'));
 });
+
+test('round 423 (fix for codex P2 on #135): arcade openings, piers, arch ribs, voussoirs and vaults scale with each bay width', () => {
+  assert.ok(square.includes('const openW = Math.min(1.72, segW - 0.5);'));
+  assert.ok(square.includes('const pierOff = segW / 2 - 0.17;'));
+  assert.ok(square.includes('const ribL = Math.min(2.05, segW * 1.45);'));
+  assert.ok(square.includes('const ribX = Math.min(0.52, segW / 2 - 0.06);'));
+  assert.ok(square.includes('box(root, openW, 6.0, 0.24, x, 4.0, 0.19, glass'));
+  assert.ok(square.includes('box(root, ribL, 0.28, 0.48, x - ribX, 7.12, 0.22, trim'));
+  assert.ok(square.includes('vd.position.set(x + side * (ribX - t * ribX * 1.83), 7.12 + t * 0.62, 0.24);'));
+  assert.ok(square.includes('vd.scale.set(Math.min(1, segW / 2.4), 1, 1);'));
+  assert.ok(!square.includes('box(root, 1.72, 6.0, 0.24, x, 4.0, 0.19, glass'), 'fixed 1.72 m opening must be gone');
+});
