@@ -50,7 +50,7 @@ jobs:
       - name: Check landmark source syntax, Grand-Place, Royal Palace and Bourse geometry
         run: |
           node --check js/brussels-landmarks.js
-          node --test tests/grand-place.test.mjs tests/brussels-royal-palace.test.mjs tests/brussels-bourse.test.mjs tests/brussels-cinquantenaire.test.mjs tests/brussels-landmark-colliders.test.mjs
+          node --test tests/grand-place.test.mjs tests/brussels-royal-palace.test.mjs tests/brussels-bourse.test.mjs tests/brussels-cinquantenaire.test.mjs tests/brussels-landmark-colliders.test.mjs tests/royal-palace-fps.test.mjs
       - name: Cache Playwright Chromium binaries
         id: playwright-cache
         uses: actions/cache@v4
@@ -91,6 +91,13 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           for i in $(seq 1 30); do curl --fail http://localhost:4173/snapshot-royal-palace.html >/dev/null && break || sleep 1; done
           python tools/shot.py http://localhost:4173/snapshot-royal-palace.html artifacts/brussels-royal-palace.png 12 0.15
+      - name: Royal Palace frame budget (60 FPS = <= 16.67 ms/frame, <= 300 draw calls)
+        run: |
+          python -m http.server 4173 > /tmp/snapshot-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID' EXIT
+          for i in $(seq 1 30); do curl --fail http://localhost:4173/snapshot-royal-palace.html >/dev/null && break || sleep 1; done
+          python tools/fps-probe.py "http://localhost:4173/snapshot-royal-palace.html?only=royalPalace,palaceSurroundings" 1.5 6 960x540 480x270:aa0 320x180:aa0
       - name: Capture Bourse Palace main facade (Place de la Bourse side)
         run: |
           mkdir -p artifacts

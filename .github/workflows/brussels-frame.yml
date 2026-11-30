@@ -75,7 +75,10 @@ jobs:
           node --check js/brussels-colliders.js
           node --check tests/brussels-landmark-colliders.test.mjs
           node --check tests/brussels-terrain.test.mjs
-          python -m py_compile tools/prepare-brussels-terrain.py tools/download-brussels-dtm.py tools/validate-brussels-dtm.py tests/brussels-terrain-importer.test.py tests/brussels-dtm-download.test.py tools/browser-runtime-smoke.py
+          node --check tests/helpers/three-loader.mjs
+          node --check tests/helpers/palace-fps.mjs
+          node --check tests/royal-palace-fps.test.mjs
+          python -m py_compile tools/prepare-brussels-terrain.py tools/download-brussels-dtm.py tools/validate-brussels-dtm.py tests/brussels-terrain-importer.test.py tests/brussels-dtm-download.test.py tools/browser-runtime-smoke.py tools/fps-probe.py
       - name: Install terrain importer test dependencies
         run: |
           python -m pip install --only-binary=:all: -r tools/requirements-terrain.txt

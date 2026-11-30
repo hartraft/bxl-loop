@@ -8,3 +8,4 @@ _to_delete/
 tools/data/*.osm.pbf
 tools/data/brussels-central.osm.json
 data/brussels-build/
+__pycache__/
