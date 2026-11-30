@@ -17237,6 +17237,86 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       eb.count = 2; eb.name = 'GdN EV charger protective bollards';
       g.add(eb);
     }
+    // Round 826: sett patch (paves) around the premetro kiosk.
+    box(g, 9, 0.08, 7, -30, 0.34, 50, materials.warmStone, 'GdN kiosk sett patch (paves)');
+    // Round 827: joints in the kiosk sett patch.
+    {
+      const sj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 7), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-33.5 + i * 2.3, 0.35, 50); d.updateMatrix(); sj.setMatrixAt(i, d.matrix); }
+      sj.count = 4; sj.name = 'GdN kiosk sett joints';
+      g.add(sj);
+    }
+    // Round 828: surround kerb of the kiosk patch.
+    box(g, 9.6, 0.12, 7.6, -30, 0.33, 50, materials.pavingEdge, 'GdN kiosk surround kerb');
+    // Round 829: sett patch around the wayfinding totem.
+    box(g, 3, 0.08, 3, 100, 0.34, 60, materials.warmStone, 'GdN totem sett patch (paves)');
+    // Round 830: totem base plate.
+    box(g, 1, 0.12, 0.8, 100, 0.36, 60, materials.dark, 'GdN totem base plate');
+    // Round 831: sett patch around the public clock.
+    box(g, 3, 0.08, 3, 90, 0.34, 55, materials.warmStone, 'GdN clock sett patch (paves)');
+    // Round 832: clock base plate.
+    cylinder(g, 0.4, 0.45, 0.12, 90, 0.36, 55, materials.dark, 10).name = 'GdN clock base plate';
+    // Round 833: sett patch around the Villo! station.
+    box(g, 8, 0.08, 4, 214, 0.36, 78, materials.warmStone, 'GdN Villo sett patch (paves)');
+    // Round 834: Villo! base plate.
+    box(g, 6.4, 0.12, 2.6, 214, 0.4, 78, materials.dark, 'GdN Villo base plate');
+    // Round 835: sett patch around the newsstand.
+    box(g, 5, 0.08, 4, 170, 0.34, 93, materials.warmStone, 'GdN newsstand sett patch (paves)');
+    // Round 836: newsstand base plate.
+    box(g, 3.6, 0.12, 2.8, 170, 0.36, 93, materials.dark, 'GdN newsstand base plate');
+    // Round 837: sett patch around the Bolivar bust pedestal.
+    box(g, 6, 0.08, 6, 82, 0.34, 55, materials.warmStone, 'GdN Bolivar bust sett patch (paves)');
+    // Round 838: plaque (cartouche) on the bust pedestal.
+    box(g, 0.9, 0.5, 0.06, 82, 1.4, 57.3, materials.bronze, 'GdN Bolivar bust plaque (cartouche)');
+    // Round 839: spotlight on the bust (pole + head).
+    cylinder(g, 0.04, 0.05, 3.4, 84.5, 1.7, 55, materials.dark, 6).name = 'GdN bust spotlight pole';
+    box(g, 0.3, 0.3, 0.2, 84.5, 3.5, 55, materials.glass, 'GdN Bolivar bust spotlight');
+    // Round 840: sett patches at the bd Albert II noise barrier gaps.
+    {
+      const sp = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 0.08, 3), materials.warmStone, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-50, 0.34, -149); d.updateMatrix(); sp.setMatrixAt(0, d.matrix);
+      d.position.set(50, 0.34, -149); d.updateMatrix(); sp.setMatrixAt(1, d.matrix);
+      sp.count = 2; sp.name = 'GdN bd Albert II sett patches at barrier gaps';
+      g.add(sp);
+    }
+    // Round 841: trim edge (bordure) along the Albert II hedge.
+    {
+      const he = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.06, 0.1), materials.blueStone, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 1.12, -149.5); d.updateMatrix(); he.setMatrixAt(i, d.matrix); }
+      he.count = 9; he.name = 'GdN hedge trim edge (bordure de haie)';
+      g.add(he);
+    }
+    // Round 842: station services sign panel by the portal (consigne / toilettes / PMR / premetro).
+    box(g, 3, 1, 0.1, -5, 2.8, 0.2, materials.enamelBlue, 'GdN station services sign (consigne / toilettes / PMR / premetro)');
+    // Round 843: services sign pole.
+    cylinder(g, 0.06, 0.08, 2.6, -5, 1.3, 0.2, materials.dark, 8).name = 'GdN services sign pole';
+    // Round 844: drinking fountain (fontaine d'eau potable) on the forecourt.
+    cylinder(g, 0.2, 0.28, 1.1, -45, 0.85, 88, materials.green, 10).name = 'GdN forecourt drinking fountain (fontaine eau potable)';
+    // Round 845: fountain spout + push button.
+    box(g, 0.15, 0.06, 0.1, -45, 1.25, 87.9, materials.gold, 'GdN drinking fountain spout');
+    mesh(g, new THREE.SphereGeometry(0.05, 6, 5), materials.canvas, -45, 1.1, 87.9, 'GdN drinking fountain button');
+    // Round 846: service stairs on rue des Palais (3 treads).
+    box(g, 4, 0.25, 1, -150, 0.35, 87.5, materials.paleStone, 'GdN rue des Palais service stair 1');
+    box(g, 4, 0.2, 1, -150, 0.22, 86.4, materials.paleStone, 'GdN rue des Palais service stair 2');
+    box(g, 4, 0.15, 1, -150, 0.12, 85.3, materials.paleStone, 'GdN rue des Palais service stair 3');
+    // Round 847: railing along those stairs.
+    box(g, 0.06, 0.9, 3, -151.8, 0.7, 86.4, materials.dark, 'GdN rue des Palais stair railing');
+    // Round 848: service hatch (trappe de service) on rue des Charbonniers.
+    box(g, 1.5, 0.1, 0.8, 310, 0.35, 62, materials.dark, 'GdN rue des Charbonniers service hatch (trappe)');
+    // Round 849: kerb ramp at the east end of rue des Charbonniers.
+    box(g, 3, 0.12, 1.2, 328, 0.36, 62, materials.pavingEdge, 'GdN rue des Charbonniers kerb ramp east');
+    // Round 850: event sockets (prises evenementielles) at the Place du Nord corners.
+    {
+      const ev = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.14, 0.15, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      const pts = [[192, 36], [268, 36], [192, 88], [268, 88]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.38, z); d.updateMatrix(); ev.setMatrixAt(i, d.matrix); });
+      ev.count = 4; ev.name = 'GdN Place du Nord event sockets (prises evenementielles)';
+      g.add(ev);
+    }
     // __GDN_SURR_ROUNDS__
   });
 

@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 825;
+const EXPECTED_ROUNDS = 850;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1112,4 +1112,36 @@ testCase('rounds 813-825: A-board legs, kiosk bench + poster case + handrails, p
   assert.match(surroundings, /'GdN taxi stand edge line'/);
   assert.match(surroundings, /'GdN coach terminal drainage channel'/);
   assert.match(surroundings, /eb\.name = 'GdN EV charger protective bollards'/);
+});
+
+testCase('rounds 826-838: sett patches + joints + kerbs (kiosk, totem, clock, Villo, newsstand, bust), base plates, bust plaque', () => {
+  assert.match(surroundings, /'GdN kiosk sett patch \(paves\)'/);
+  assert.match(surroundings, /sj\.name = 'GdN kiosk sett joints'/);
+  assert.match(surroundings, /'GdN kiosk surround kerb'/);
+  assert.match(surroundings, /'GdN totem sett patch \(paves\)'/);
+  assert.match(surroundings, /'GdN totem base plate'/);
+  assert.match(surroundings, /'GdN clock sett patch \(paves\)'/);
+  assert.match(surroundings, /name = 'GdN clock base plate'/);
+  assert.match(surroundings, /'GdN Villo sett patch \(paves\)'/);
+  assert.match(surroundings, /'GdN Villo base plate'/);
+  assert.match(surroundings, /'GdN newsstand sett patch \(paves\)'/);
+  assert.match(surroundings, /'GdN newsstand base plate'/);
+  assert.match(surroundings, /'GdN Bolivar bust sett patch \(paves\)'/);
+  assert.match(surroundings, /'GdN Bolivar bust plaque \(cartouche\)'/);
+});
+
+testCase('rounds 839-850: bust spotlight, Albert II sett patches + hedge trim, services sign + pole, drinking fountain + spout, Palais stairs + railing, Charbonniers hatch + ramp, PdN event sockets', () => {
+  assert.match(surroundings, /'GdN bust spotlight pole'/);
+  assert.match(surroundings, /'GdN Bolivar bust spotlight'/);
+  assert.match(surroundings, /sp\.name = 'GdN bd Albert II sett patches at barrier gaps'/);
+  assert.match(surroundings, /he\.name = 'GdN hedge trim edge \(bordure de haie\)'/);
+  assert.match(surroundings, /'GdN station services sign \(consigne \/ toilettes \/ PMR \/ premetro\)'/);
+  assert.match(surroundings, /name = 'GdN services sign pole'/);
+  assert.match(surroundings, /'GdN forecourt drinking fountain \(fontaine eau potable\)'/);
+  assert.match(surroundings, /'GdN drinking fountain spout'/);
+  assert.match(surroundings, /'GdN rue des Palais service stair 1'/);
+  assert.match(surroundings, /'GdN rue des Palais stair railing'/);
+  assert.match(surroundings, /'GdN rue des Charbonniers service hatch \(trappe\)'/);
+  assert.match(surroundings, /'GdN rue des Charbonniers kerb ramp east'/);
+  assert.match(surroundings, /ev\.name = 'GdN Place du Nord event sockets \(prises evenementielles\)'/);
 });
