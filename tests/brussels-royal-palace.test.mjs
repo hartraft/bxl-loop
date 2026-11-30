@@ -2513,3 +2513,7 @@ testCase('stone bases anchor the Rue Royale lamp standards', () => {
 testCase('a cap strip finishes the mid rail of the garden railing', () => {
   assert.match(palace, /'Garden railing mid cap'/);
 });
+
+testCase('windows pierce the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade window'/);
+});

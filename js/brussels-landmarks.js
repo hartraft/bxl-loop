@@ -8859,6 +8859,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.3, 0.2, 0.3, side * 3.5, 0.1, lz, materials.paleStone, 'Rue Royale lamp base');
       }
     }
+
+    // Windows pierce the inner faces of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.2, 4.5, 1.6, side * 35.75, 4.5, 476 + i * 12, materials.glass, 'Place Royale colonnade window');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
