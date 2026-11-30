@@ -11020,6 +11020,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.paleStone, px, 3.85, pz, 'Park corner pier finial');
       }
     }
+
+    // Cap rings close the tree guards along the Rue Royale.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        cylinder(g, 0.52, 0.52, 0.06, side * 9, 0.18, 425 + i * 15, materials.dark, 8).name = 'Rue Royale tree guard cap';
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
