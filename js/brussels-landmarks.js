@@ -7984,6 +7984,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const gx of [0, -26, 26]) {
       box(g, 3, 1.6, 0.08, gx, 0.9, 14, gilded, 'Garden gate leaf');
     }
+
+    // Recessed panels decorate the perron cheek walls.
+    for (const side of [-1, 1]) {
+      box(g, 0.1, 1.6, 2.2, side * 8.9, 1.0, centralFace + 0.7, shadow, 'Perron cheek wall panel');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
