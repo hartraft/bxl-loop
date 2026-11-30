@@ -8274,6 +8274,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.28, 0.3, 0.6, x + dx, 22.7, 9.9, moulding, 'Terminal pavilion cornice dentil');
       }
     }
+
+    // Spandrel panels fill the wall above each portico entrance arch.
+    for (let i = 0; i < 5; i++) {
+      box(g, 4.4, 2.2, 0.2, -10 + i * 5, 13.4, centralFace + 0.3, ashlar, 'Portico arch spandrel panel');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

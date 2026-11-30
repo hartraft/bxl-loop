@@ -4461,3 +4461,7 @@ testCase('Place Royale colonnade drip edges', () => {
 testCase('Godfrey statue plume', () => {
   assert.match(palace, /'Godfrey statue plume'/);
 });
+
+testCase('Portico arch spandrel panels', () => {
+  assert.match(palace, /'Portico arch spandrel panel'/);
+});
