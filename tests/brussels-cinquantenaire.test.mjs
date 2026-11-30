@@ -1040,3 +1040,43 @@ testCase('round 176: MRAH sign (since 22 Jul 1923) + 2 tricolour flag poles at t
   assert.ok(cinquantenaire.includes('MRAH entrance flag pole'));
   assert.ok(cinquantenaire.includes('MRAH entrance Belgian tricolour stripe'));
 });
+
+testCase('round 177: enamel street signs at rond-point Merode (Tervueren / Celtes / Tongres)', () => {
+  assert.match(surroundings, /Enamel street sign - \$\{name\}/);
+  for (const s of ['avenue de Tervueren / Tervurenlaan', 'avenue des Celtes / Keltenlaan', 'rue des Tongres / Tongresstraat']) {
+    assert.ok(surroundings.includes(`'${s}'`), s);
+  }
+});
+
+testCase('round 178: rond-point Merode island bench + lamp', () => {
+  assert.ok(surroundings.includes('Rond-point Merode island bench'));
+  assert.ok(surroundings.includes('Rond-point Merode island lamp head'));
+});
+
+testCase('round 179: Beaux-Arts building 8-9 rond-point Schuman (listed 19 Aug 2024) + 12 windows', () => {
+  assert.ok(schuman.includes('Beaux-Arts building 8-9 rond-point Schuman / 19 rue de la Loi (listed 19 Aug 2024)'));
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 12\)/);
+});
+
+testCase('round 180: Schuman forecourt bollards (6) + 2 lamps', () => {
+  assert.ok(schuman.includes('Schuman forecourt bollard'));
+  assert.ok(schuman.includes('Schuman forecourt lamp post'));
+});
+
+testCase('round 181: Joyeuse Entree cycle lane + 4 flower beds south of the roundabout', () => {
+  assert.ok(schuman.includes('Avenue de la Joyeuse Entree two-way cycle lane'));
+  assert.match(schuman, /Joyeuse Entree flower bed \$\{i \+ 1\}\/4/);
+});
+
+testCase('round 182: Berlaymont entrance canopy + columns + 2 EU flags on the forecourt', () => {
+  assert.ok(schuman.includes('Berlaymont main entrance canopy (200 rue de la Loi)'));
+  assert.ok(schuman.includes('EU flag on the Berlaymont forecourt'));
+});
+
+testCase('round 183: Europa Art Deco cornice band (Residence Palace, Polak 1922-27, listed 2004)', () => {
+  assert.ok(schuman.includes('Europa Art Deco facade cornice band (Residence Palace, Polak 1922-1927, listed 2004)'));
+});
+
+testCase('round 184: low stone wall ring around the Schuman bust', () => {
+  assert.ok(schuman.includes('Schuman bust low wall ring'));
+});

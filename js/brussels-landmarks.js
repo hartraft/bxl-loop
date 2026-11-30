@@ -17559,6 +17559,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.07, 0.09, 8, -58, 4, -40 - i * 20, materials.dark, 6).name = 'Esplanade event flag pole';
       for (let s = 0; s < 3; s++) box(g, 0.02, 1.0, 1.5, -58 - 0.8, 7.2, -40 - i * 20 - 0.75 + s * 0.5, [materials.dark, materials.ochre, materials.canvas][s], `Esplanade event flag tricolour stripe ${s + 1}/3`);
     }
+    // Round 177: enamel street signs around the rond-point Merode - avenue de Tervueren,
+    // avenue des Celtes, rue des Tongres (the traditional blue enamel Brussels signs).
+    for (const [x, z, name] of [[26, 318, 'avenue de Tervueren / Tervurenlaan'], [-30, 320, 'avenue des Celtes / Keltenlaan'], [24, 310, 'rue des Tongres / Tongresstraat']]) {
+      cylinder(g, 0.05, 0.07, 2.6, x, 1.3, z, materials.dark, 6).name = `Street sign pole (${name})`;
+      box(g, 2.4, 0.7, 0.08, x, 2.7, z, materials.enamelBlue, `Enamel street sign - ${name}`);
+    }
+    // Round 178: the rond-point Merode island carries a bench and a lamp.
+    box(g, 2, 0.4, 0.6, 6, 1.4, 320, materials.dark, 'Rond-point Merode island bench');
+    cylinder(g, 0.09, 0.12, 4, 13, 3.2, 322, materials.dark, 8).name = 'Rond-point Merode island lamp post';
+    mesh(g, new THREE.SphereGeometry(0.35, 10, 8), materials.plaster, 13, 5.3, 322, 'Rond-point Merode island lamp head');
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
@@ -17756,6 +17766,47 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 149: the Charlemagne building entrance canopy on the rue de la Loi side.
     box(g, 26, 0.5, 9, 60, 6.5, -111, materials.paleStone, 'Charlemagne entrance canopy (170 rue de la Loi)');
     for (const dx of [-10, 10]) cylinder(g, 0.3, 0.3, 6.5, 60 + dx, 3.25, -111, materials.dark, 8).name = 'Charlemagne canopy column';
+    // Round 179: the Beaux-Arts building at 8-9 rond-point Schuman / 19 rue de la Loi, entered in
+    // the legal inventory on 19 August 2024 (fr Wikipedia, Rond-point Robert Schuman).
+    box(g, 30, 24, 20, -70, 12, -35, materials.warmStone, 'Beaux-Arts building 8-9 rond-point Schuman / 19 rue de la Loi (listed 19 Aug 2024)');
+    {
+      const winGeo = new THREE.BoxGeometry(3, 4, 0.2);
+      const wins = new THREE.InstancedMesh(winGeo, materials.glass, 12);
+      wins.name = 'Beaux-Arts building 8-9 rond-point Schuman windows (3x4)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 4; f++) {
+        for (let i = 0; i < 3; i++) {
+          dummy.position.set(-82 + i * 11, 4 + f * 5.5, -24.8);
+          dummy.updateMatrix();
+          wins.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      wins.count = n;
+      g.add(wins);
+    }
+    // Round 180: bollards and two lamps on the Schuman station forecourt slab.
+    for (let i = 0; i < 6; i++) cylinder(g, 0.15, 0.19, 1.0, -15 + i * 6, 0.5, 38, materials.dark, 8).name = 'Schuman forecourt bollard';
+    for (const lx of [-18, 18]) {
+      cylinder(g, 0.09, 0.12, 6, lx, 3, 29, materials.dark, 8).name = 'Schuman forecourt lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 6.2, 29, 'Schuman forecourt lamp head');
+    }
+    // Round 181: the avenue de la Joyeuse Entree side of the roundabout was redesigned as a
+    // two-way cycle zone with large flower beds (news.belgium.be, Schuman redevelopment).
+    for (let i = 0; i < 4; i++) box(g, 8, 0.4, 3, -44 + i * 11, 0.3, 60, materials.ochre, `Joyeuse Entree flower bed ${i + 1}/4 (Schuman works)`);
+    box(g, 1.6, 0.06, 70, -28, 0.18, 55, materials.green, 'Avenue de la Joyeuse Entree two-way cycle lane');
+    // Round 182: the Berlaymont main entrance canopy and two EU flags on the forecourt.
+    box(g, 16, 0.6, 10, 174, 8, 43, materials.paleStone, 'Berlaymont main entrance canopy (200 rue de la Loi)');
+    for (const dx of [-6, 6]) cylinder(g, 0.3, 0.3, 8, 174 + dx, 4, 43, materials.dark, 8).name = 'Berlaymont canopy column';
+    for (const fz of [31, 55]) {
+      cylinder(g, 0.06, 0.08, 8, 160, 4, fz, materials.dark, 6).name = 'Berlaymont forecourt EU flag pole';
+      box(g, 1.4, 0.9, 0.04, 160.75, 7.2, fz, materials.enamelBlue, 'EU flag on the Berlaymont forecourt');
+    }
+    // Round 183: the retained Art Deco facade of the Residence Palace (Michel Polak, 1922-1927,
+    // listed 22 April 2004) keeps its cornice band on the Europa building.
+    box(g, 152, 1.2, 28, -142, 33, 113, materials.warmStone, 'Europa Art Deco facade cornice band (Residence Palace, Polak 1922-1927, listed 2004)');
+    // Round 184: a low stone wall rings the Schuman bust on the roundabout island.
+    cylinder(g, 3, 3.2, 0.5, 0, 0.9, 0, materials.paleStone, 16).name = 'Schuman bust low wall ring';
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
