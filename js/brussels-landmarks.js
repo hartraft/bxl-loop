@@ -7897,6 +7897,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // An architrave beam frames the central entrance door above the transom.
+    box(g, 5.4, 0.35, 0.35, 0, 6.6, centralFace + 0.3, moulding, 'Central door architrave');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
