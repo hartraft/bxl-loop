@@ -2501,3 +2501,7 @@ testCase('iron guards ring the Rue Royale tree trunks', () => {
 testCase('a glazed oculus pierces the front of the dome lantern', () => {
   assert.match(palace, /'Dome lantern oculus'/);
 });
+
+testCase('keystones crown the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window keystone'/);
+});

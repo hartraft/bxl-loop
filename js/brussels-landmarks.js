@@ -8843,6 +8843,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.5, 0.5, 0.15, side * 9, 0.08, tz, materials.dark, 8).name = 'Rue Royale tree guard';
       }
     }
+
+    // Keystones crown the Place Royale facade windows above their lintels.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.4, 0.5, 0.3, -27 + i * 6.75, 11.2, 496.1, materials.warmStone, 'Place Royale window keystone');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
