@@ -10131,6 +10131,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A kerb ring edges the sett ring around the Leopold II statue.
     cylinder(g, 8.6, 8.8, 0.25, -120, 0.12, -60, materials.pavingEdge, 24).name = 'Place du Trône statue ring kerb';
+
+    // Kerbs edge both sides of the Rue de la Loi street strip.
+    for (const side of [-1, 1]) {
+      box(g, 0.35, 0.16, 14, side * 172.8, 0.08, 411, materials.pavingEdge, 'Rue de la Loi kerb');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
