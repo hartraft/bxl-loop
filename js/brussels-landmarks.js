@@ -7296,6 +7296,19 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cgB.rotation.y = cgRot;
       }
     }
+
+    // Cap strips finish the curved gallery entablatures.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgX = side * 88 - 8 * Math.cos(cgAm);
+        const cgZ = 8.5 + 8 * Math.sin(cgAm);
+        const cgChord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        const cgRot = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+        const cgC = box(g, cgChord, 0.1, 0.55, cgX, 8.7, cgZ, moulding, 'Curved gallery entablature cap');
+        cgC.rotation.y = cgRot;
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
