@@ -122,3 +122,34 @@ test('meshes with array materials, invisible meshes and single-mesh groups are l
   assert.equal(s2.mergedMeshes, 1);
   assert.equal(merged.castShadow, true, 'any source casting keeps the merged mesh casting');
 });
+
+test('named subgroups keep an exact pre-merge footprint after the merge (snapshot framing contract)', () => {
+  // mirrors snapshot-grand-place-wide.html's 'South frontage' lookup
+  const root = new THREE.Group();
+  root.position.set(0, 0, 36);
+  const frontage = new THREE.Group();
+  frontage.name = 'South frontage';
+  root.add(frontage);
+  const mat = new THREE.MeshStandardMaterial();
+  meshOf(frontage, mat, 110, 24, 11, 0, 12, -5.5).name = 'South frontage masonry';
+  meshOf(frontage, mat, 20, 96, 12, -40, 48, -6).name = 'Town Hall tower';
+  meshOf(root, mat, 4, 4, 4, 60, 2, 60); // outside the frontage group, same material
+  root.updateMatrixWorld(true);
+  const boxBefore = new THREE.Box3().setFromObject(frontage);
+
+  const stats = mergeStaticGeometry(root, { shadowFlags: (e) => landmarkQuality.landmarkShadowFlags(false, e) });
+  assert.equal(stats.mergedMeshes, 1, 'all three share one material');
+
+  // the merge-aware lookup used by the snapshot page
+  const rec = root.userData.preMergeGroupBounds && root.userData.preMergeGroupBounds['South frontage'];
+  assert.ok(rec, 'the pre-merge bounds of the named group are recorded on the root');
+  const box = new THREE.Box3(new THREE.Vector3().fromArray(rec.min), new THREE.Vector3().fromArray(rec.max));
+  for (const axis of ['x', 'y', 'z']) {
+    assert.ok(Math.abs(box.min[axis] - boxBefore.min[axis]) < 1e-6, `min.${axis} identical`);
+    assert.ok(Math.abs(box.max[axis] - boxBefore.max[axis]) < 1e-6, `max.${axis} identical (tower top preserved)`);
+  }
+  assert.ok(box.max.x < 60, 'the mesh outside the frontage is not folded into its box');
+  const merged = root.children.find((c) => c.isMesh);
+  assert.ok(merged.userData.mergedNames.includes('South frontage masonry'));
+  assert.ok(merged.userData.mergedNames.includes('Town Hall tower'));
+});

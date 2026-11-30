@@ -50,6 +50,18 @@ export function mergeStaticGeometry(root, opts = {}) {
   };
   const before = countVisible();
 
+  // Named subgroups (e.g. the Grand-Place 'South frontage') lose their meshes to the merge, so
+  // record their pre-merge world bounds on the root: consumers like the snapshot framing
+  // contract can then still measure the exact same box via root.userData.preMergeGroupBounds.
+  const preMergeGroupBounds = {};
+  root.traverse((o) => {
+    if (o !== root && o.name && o.isGroup) {
+      const b = new THREE.Box3().setFromObject(o);
+      if (!b.isEmpty()) preMergeGroupBounds[o.name] = { min: b.min.toArray(), max: b.max.toArray() };
+    }
+  });
+  root.userData.preMergeGroupBounds = preMergeGroupBounds;
+
   const records = []; // { obj, geometries: [baked], castShadow, receiveShadow }
   root.traverse((o) => {
     if (!o.isMesh || !o.visible || o.isSkinnedMesh || !o.geometry || Array.isArray(o.material)) return;
@@ -106,6 +118,8 @@ export function mergeStaticGeometry(root, opts = {}) {
     mesh.name = group.name ? `${group.name} +${group.records.length - 1} merged` : `merged ${group.records.length}`;
     mesh.renderOrder = group.renderOrder;
     mesh.layers.mask = group.layers;
+    // merge bookkeeping: which source meshes this mesh stands in for
+    mesh.userData.mergedNames = group.records.map((r) => r.obj.name).filter(Boolean);
     if (shadowFlags) {
       mergedGeometry.computeBoundingBox();
       mergedGeometry.boundingBox.getSize(size);
