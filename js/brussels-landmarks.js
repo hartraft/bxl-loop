@@ -11624,6 +11624,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A frame outlines the dedication plaque on the Leopold II pedestal.
     box(g, 3.6, 0.4, 0.12, -120, 3.4, -56.85, materials.warmStone, 'Leopold II pedestal plaque frame');
+
+    // A cap ring finishes the rim of the 1855 main pond fountain basin.
+    cylinder(g, 16.75, 16.75, 0.12, 0, 1.06, 150, materials.paleStone, 28).name = 'Park pond fountain rim cap';
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
