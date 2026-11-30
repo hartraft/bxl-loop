@@ -4269,3 +4269,8 @@ testCase('Wing window keystones', () => {
 testCase('Dome drum base ring', () => {
   assert.match(palace, /'Dome drum base ring'/);
 });
+
+testCase('Rear range roof dormers', () => {
+  assert.match(palace, /'Rear range roof dormer'/);
+  assert.match(palace, /'Rear range dormer window'/);
+});

@@ -8186,6 +8186,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A base ring moulds the foot of the dome drum.
     cylinder(g, 8.95, 9.1, 0.4, 0, 24.9, -1, ashlar, 32).name = 'Dome drum base ring';
+
+    // Dormers pierce the rear range slate roof.
+    for (let i = 0; i < 5; i++) {
+      const dx = -40 + i * 20;
+      box(g, 1.3, 1.6, 0.3, dx, 20.4, -54, stone, 'Rear range roof dormer');
+      box(g, 0.85, 1.0, 0.34, dx, 20.4, -53.98, glass, 'Rear range dormer window');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
