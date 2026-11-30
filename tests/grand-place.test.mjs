@@ -1829,3 +1829,9 @@ test('rounds 1901-1920: Town Hall batch S — lancet glass mid beads, sill top e
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1921-1940: Broodhuis batch S — pier base plinth pins, arch inner ring beads, gallery springer studs, niche canopy tip dots, upper window upper corners, string course end pins, cornice top face studs, pavilion cornice beads, gable oculus lower arc dots, clock minute marks, tower shaft lower band studs, octagon top rim beads, dome upper rib pins, dormer sill studs, ridge crest beads, bearer helmet crests, plinth front top dots, gallery balustrade base studs, upper cornice bottom beads, pediment center bead', () => {
+  for (const s of ['King’s House pier base plinth gold pins', 'King’s House arch inner ring gold beads', 'King’s House gallery arch springer gold studs', 'King’s House niche canopy tip gold dots', 'King’s House upper window upper corner gold beads', 'King’s House string course end gold pins', 'King’s House cornice top face gold studs', 'King’s House pavilion cornice gold beads', 'King’s House gable oculus lower arc gold dots', 'King’s House clock minute mark gold pins', 'King’s House tower shaft lower band gold studs', 'King’s House octagon top rim gold beads', 'King’s House dome upper rib gold pins', 'King’s House dormer sill gold studs', 'King’s House ridge crest line gold beads', 'King’s House bearer helmet crest gold pins', 'King’s House plinth front top edge gold dots', 'King’s House gallery balustrade base gold studs', 'King’s House upper cornice bottom gold beads', 'King’s House pediment center gold bead']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
