@@ -4509,3 +4509,7 @@ testCase('Palace of the Nation peristyle column flutes', () => {
 testCase('Palace of the Nation attic window hoods', () => {
   assert.match(palace, /'Palace of the Nation attic window hood'/);
 });
+
+testCase('Academy pilaster plinths', () => {
+  assert.match(palace, /'Academy pilaster plinth'/);
+});
