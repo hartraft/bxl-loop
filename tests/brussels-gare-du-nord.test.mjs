@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 750;
+const EXPECTED_ROUNDS = 775;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1019,4 +1019,35 @@ testCase('rounds 738-750: fountain basin/water, cycle delineators + reflectors, 
   assert.match(surroundings, /'GdN Au Solstice amphitheatre step 1'/);
   assert.match(surroundings, /'GdN Au Solstice amphitheatre step 3'/);
   assert.match(surroundings, /'GdN esplanade granite border \(bordure\)'/);
+});
+
+testCase('rounds 751-763: frontage sills/thresholds/downpipes/brackets, info totem, PdN info panel, control cabinet, Aerschot zebra + ramps, shutters + guides', () => {
+  assert.match(surroundings, /ws\.name = 'GdN rue du Progres window sills \(appuis\)'/);
+  assert.match(surroundings, /th\.name = 'GdN shop door thresholds \(seuils\)'/);
+  assert.match(surroundings, /dp\.name = 'GdN frontage downpipes \(descentes EP\)'/);
+  assert.match(surroundings, /br\.name = 'GdN downpipe brackets \(colliers\)'/);
+  assert.match(surroundings, /'GdN forecourt info totem screen'/);
+  assert.match(surroundings, /'GdN info totem base'/);
+  assert.match(surroundings, /'GdN Place du Nord information panel'/);
+  assert.match(surroundings, /'GdN forecourt lighting control cabinet \(coffret\)'/);
+  assert.match(surroundings, /zb\.name = "GdN zebra rue d'Aerschot x kiosk central"/);
+  assert.match(surroundings, /'GdN kerb ramp Aerschot crossing south'/);
+  assert.match(surroundings, /rs\.name = 'GdN shop roller shutters \(rideaux metalliques\)'/);
+  assert.match(surroundings, /sg\.name = 'GdN shutter side guides'/);
+});
+
+testCase('rounds 764-775: kiss&ride zone + sign, PdN field joints, light bollard heads + bases, service door + handle/kick, ashtrays, zone pietonne signs, medallion, Albert II shelter + bench + timetable', () => {
+  assert.match(surroundings, /'GdN kiss & ride zone \(depose-minute\) rue du Progres'/);
+  assert.match(surroundings, /'GdN depose-minute sign \(15 min\)'/);
+  assert.match(surroundings, /fj\.name = 'GdN Place du Nord field joints'/);
+  assert.match(surroundings, /bh\.name = 'GdN light bollard heads \(tetes lumineuses\)'/);
+  assert.match(surroundings, /bb\.name = 'GdN light bollard bases'/);
+  assert.match(surroundings, /'GdN north service door \(porte de service\)'/);
+  assert.match(surroundings, /'GdN service door kick plate'/);
+  assert.match(surroundings, /cd\.name = 'GdN bin ashtray tops \(cendriers\)'/);
+  assert.match(surroundings, /zd\.name = 'GdN zone pietonne signs \(zone pedestrianale\)'/);
+  assert.match(surroundings, /'GdN Place du Nord central medallion \(medaillon\)'/);
+  assert.match(surroundings, /'GdN bd Albert II bus shelter \(abri De Lijn\)'/);
+  assert.match(surroundings, /'GdN bd Albert II shelter bench'/);
+  assert.match(surroundings, /'GdN bd Albert II shelter timetable \(horaires\)'/);
 });
