@@ -7119,6 +7119,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A planting fills the central balcony flower box.
     mesh(g, new THREE.SphereGeometry(0.4, 10, 8), flowerMat, 0, 11.25, centralFace + 1.1, 'Central flower box planting');
+
+    // Stone bases anchor the garden walk border posts.
+    for (const side of [-1, 1]) {
+      box(g, 0.26, 0.15, 0.26, side * 2.1, 0.075, 10.9, ashlar, 'Walk border post base');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

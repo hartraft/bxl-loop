@@ -2472,3 +2472,7 @@ testCase('a dentil course runs under the Place Royale cornice', () => {
   assert.match(palace, /'Place Royale cornice dentil'/);
   assert.match(palace, /prcD\.count = prcDi/);
 });
+
+testCase('stone bases anchor the garden walk border posts', () => {
+  assert.match(palace, /'Walk border post base'/);
+});
