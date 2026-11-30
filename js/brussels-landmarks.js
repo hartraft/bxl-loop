@@ -11605,6 +11605,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A wall-mounted lamp lights the Academy Palace garden.
     mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.glass, -168, 2.9, 55.6, 'Academy garden wall lamp');
     box(g, 0.3, 0.3, 0.1, -168, 2.9, 55.7, materials.dark, 'Academy garden wall lamp bracket');
+
+    // Reveal blocks frame the BELvue north-face windows.
+    for (let i = 0; i < 5; i++) {
+      const wx = 168 - 13 + i * 6.5;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 4.6, 0.3, wx + side * 1.2, 11, 50.1, materials.warmStone, 'BELvue north window reveal');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

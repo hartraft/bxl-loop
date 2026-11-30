@@ -4607,3 +4607,7 @@ testCase('Academy garden wall lamp', () => {
   assert.match(palace, /'Academy garden wall lamp'/);
   assert.match(palace, /'Academy garden wall lamp bracket'/);
 });
+
+testCase('BELvue north window reveals', () => {
+  assert.match(palace, /'BELvue north window reveal'/);
+});
