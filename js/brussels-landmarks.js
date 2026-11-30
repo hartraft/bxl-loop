@@ -10275,6 +10275,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, tx, 4.6, tz, 'Boulevard du Régent tree crown');
       }
     }
+
+    // Architrave beams span the columns of both Place Royale colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.4, 61, side * 36, 8.9, 500, materials.warmStone, 'Place Royale colonnade architrave');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

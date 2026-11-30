@@ -3548,3 +3548,7 @@ testCase('tree rows line the Boulevard du Régent', () => {
   assert.match(palace, /'Boulevard du Régent tree trunk'/);
   assert.match(palace, /'Boulevard du Régent tree crown'/);
 });
+
+testCase('architraves span the Place Royale colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade architrave'/);
+});
