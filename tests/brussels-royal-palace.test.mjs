@@ -3668,3 +3668,7 @@ testCase('Wing plinth corner blocks', () => {
 testCase('Terrasson balustrade corner posts', () => {
   assert.match(palace, /'Terrasson balustrade corner post'/);
 });
+
+testCase('Dome lantern cupola rim', () => {
+  assert.match(palace, /'Dome lantern cupola rim'/);
+});

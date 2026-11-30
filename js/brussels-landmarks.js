@@ -7852,6 +7852,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.3, 0.95, 0.3, cx, 24.3, cz, ashlar, 'Terrasson balustrade corner post');
       }
     }
+
+    // A rim ring finishes the cupola of the dome lantern.
+    const cupRim = mesh(g, new THREE.TorusGeometry(1.25, 0.09, 8, 24), roof, 0, 41.25, -1, 'Dome lantern cupola rim');
+    cupRim.rotation.x = Math.PI / 2;
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
