@@ -2386,3 +2386,7 @@ testCase('stone sills sit under the Place Royale facade windows', () => {
 testCase('a centre mullion divides the portico door fanlight', () => {
   assert.match(palace, /'Fanlight centre mullion'/);
 });
+
+testCase('a step leads up to the Godfrey pedestal on the Place Royale', () => {
+  assert.match(palace, /'Godfrey plinth step'/);
+});
