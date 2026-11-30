@@ -7143,6 +7143,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A slate cap roofs the dome lantern.
     mesh(g, new THREE.ConeGeometry(1.3, 0.8, 10), roof, 0, 39.9, -1, 'Dome lantern cap');
+
+    // A cap finishes the dome base cornice.
+    box(g, 18.8, 0.1, 18.8, 0, 29.85, -1, moulding, 'Dome base cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -2541,3 +2541,7 @@ testCase('a slate cap roofs the dome lantern', () => {
 testCase('pilasters strengthen the Place Royale side colonnades', () => {
   assert.match(palace, /'Place Royale colonnade pilaster'/);
 });
+
+testCase('a cap finishes the dome base cornice', () => {
+  assert.match(palace, /'Dome base cap'/);
+});
