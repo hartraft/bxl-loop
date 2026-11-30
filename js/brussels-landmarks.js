@@ -7900,6 +7900,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // An architrave beam frames the central entrance door above the transom.
     box(g, 5.4, 0.35, 0.35, 0, 6.6, centralFace + 0.3, moulding, 'Central door architrave');
+
+    // Kerbs edge both sides of the perron top landing.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.14, 2.2, side * 8.6, 1.18, centralFace + 1.1, moulding, 'Perron landing side kerb');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

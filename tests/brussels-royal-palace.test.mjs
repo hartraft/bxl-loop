@@ -3768,3 +3768,7 @@ testCase('Wing window hood moulds', () => {
 testCase('Central door architrave', () => {
   assert.match(palace, /'Central door architrave'/);
 });
+
+testCase('Perron landing side kerbs', () => {
+  assert.match(palace, /'Perron landing side kerb'/);
+});
