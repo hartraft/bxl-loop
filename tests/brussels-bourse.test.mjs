@@ -1394,4 +1394,10 @@ testCase('rounds 2551-2600: lantern: per-pane glazing, cornice dentils, base mou
   assert.ok(source.includes("Bourse roof vents (ventilations)"), 'missing mesh name: Bourse roof vents (ventilations)');
 });
 
+testCase('rounds 2601-2650: Place de la Bourse fine sett courses (pavage 2015, 0.75 m bands) filling the remaining square paving', () => {
+  for (let r = 2601; r <= 2650; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Place de la Bourse fine sett course bands (pavage 2015)"), 'missing mesh name: Place de la Bourse fine sett course bands (pavage 2015)');
+  assert.ok(source.includes("Place de la Bourse individual kerb stones (bordures)"), 'missing mesh name: Place de la Bourse individual kerb stones (bordures)');
+});
+
 // __MORE_BOURSE_TESTS__

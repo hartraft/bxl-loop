@@ -29279,6 +29279,132 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2601-2650: Place de la Bourse fine sett courses (pavage 2015, 0.75 m bands) filling the remaining square paving
+    // en.wikipedia Place de la Bourse (repaved 2015); centreville.bruxelles.be (revetement de plain-pied 2015-2019)
+    {
+      const arr77_2601_0 = [
+        // Round 2601: fine sett band 1/40 at z=43.65
+        [0, 0.032, 43.65],
+        // Round 2602: fine sett band 2/40 at z=44.40
+        [0, 0.032, 44.4],
+        // Round 2603: fine sett band 3/40 at z=45.15
+        [0, 0.032, 45.15],
+        // Round 2604: fine sett band 4/40 at z=45.90
+        [0, 0.032, 45.9],
+        // Round 2605: fine sett band 5/40 at z=46.65
+        [0, 0.032, 46.65],
+        // Round 2606: fine sett band 6/40 at z=47.40
+        [0, 0.032, 47.4],
+        // Round 2607: fine sett band 7/40 at z=48.15
+        [0, 0.032, 48.15],
+        // Round 2608: fine sett band 8/40 at z=48.90
+        [0, 0.032, 48.9],
+        // Round 2609: fine sett band 9/40 at z=49.65
+        [0, 0.032, 49.65],
+        // Round 2610: fine sett band 10/40 at z=50.40
+        [0, 0.032, 50.4],
+        // Round 2611: fine sett band 11/40 at z=51.15
+        [0, 0.032, 51.15],
+        // Round 2612: fine sett band 12/40 at z=51.90
+        [0, 0.032, 51.9],
+        // Round 2613: fine sett band 13/40 at z=52.65
+        [0, 0.032, 52.65],
+        // Round 2614: fine sett band 14/40 at z=53.40
+        [0, 0.032, 53.4],
+        // Round 2615: fine sett band 15/40 at z=54.15
+        [0, 0.032, 54.15],
+        // Round 2616: fine sett band 16/40 at z=54.90
+        [0, 0.032, 54.9],
+        // Round 2617: fine sett band 17/40 at z=55.65
+        [0, 0.032, 55.65],
+        // Round 2618: fine sett band 18/40 at z=56.40
+        [0, 0.032, 56.4],
+        // Round 2619: fine sett band 19/40 at z=57.15
+        [0, 0.032, 57.15],
+        // Round 2620: fine sett band 20/40 at z=57.90
+        [0, 0.032, 57.9],
+        // Round 2621: fine sett band 21/40 at z=58.65
+        [0, 0.032, 58.65],
+        // Round 2622: fine sett band 22/40 at z=59.40
+        [0, 0.032, 59.4],
+        // Round 2623: fine sett band 23/40 at z=60.15
+        [0, 0.032, 60.15],
+        // Round 2624: fine sett band 24/40 at z=60.90
+        [0, 0.032, 60.9],
+        // Round 2625: fine sett band 25/40 at z=61.65
+        [0, 0.032, 61.65],
+        // Round 2626: fine sett band 26/40 at z=62.40
+        [0, 0.032, 62.4],
+        // Round 2627: fine sett band 27/40 at z=63.15
+        [0, 0.032, 63.15],
+        // Round 2628: fine sett band 28/40 at z=63.90
+        [0, 0.032, 63.9],
+        // Round 2629: fine sett band 29/40 at z=64.65
+        [0, 0.032, 64.65],
+        // Round 2630: fine sett band 30/40 at z=65.40
+        [0, 0.032, 65.4],
+        // Round 2631: fine sett band 31/40 at z=66.15
+        [0, 0.032, 66.15],
+        // Round 2632: fine sett band 32/40 at z=66.90
+        [0, 0.032, 66.9],
+        // Round 2633: fine sett band 33/40 at z=67.65
+        [0, 0.032, 67.65],
+        // Round 2634: fine sett band 34/40 at z=68.40
+        [0, 0.032, 68.4],
+        // Round 2635: fine sett band 35/40 at z=69.15
+        [0, 0.032, 69.15],
+        // Round 2636: fine sett band 36/40 at z=69.90
+        [0, 0.032, 69.9],
+        // Round 2637: fine sett band 37/40 at z=70.65
+        [0, 0.032, 70.65],
+        // Round 2638: fine sett band 38/40 at z=71.40
+        [0, 0.032, 71.4],
+        // Round 2639: fine sett band 39/40 at z=72.15
+        [0, 0.032, 72.15],
+        // Round 2640: fine sett band 40/40 at z=72.90
+        [0, 0.032, 72.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(130, 0.05, 0.7), materials.pavingB, arr77_2601_0.length);
+        const dummy = new THREE.Object3D();
+        arr77_2601_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr77_2601_0.length;
+        im.name = 'Place de la Bourse fine sett course bands (pavage 2015)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr78_2601_1 = [
+        // Round 2641: kerb stone 1/30 on the stair-foot kerb at x=-63.0
+        [-63, 0.05, 41.5],
+        // Round 2642: kerb stone 2/30 on the stair-foot kerb at x=-58.8
+        [-58.8, 0.05, 41.5],
+        // Round 2643: kerb stone 3/30 on the stair-foot kerb at x=-54.6
+        [-54.6, 0.05, 41.5],
+        // Round 2644: kerb stone 4/30 on the stair-foot kerb at x=-50.4
+        [-50.4, 0.05, 41.5],
+        // Round 2645: kerb stone 5/30 on the stair-foot kerb at x=-46.2
+        [-46.2, 0.05, 41.5],
+        // Round 2646: kerb stone 6/30 on the stair-foot kerb at x=-42.0
+        [-42, 0.05, 41.5],
+        // Round 2647: kerb stone 7/30 on the stair-foot kerb at x=-37.8
+        [-37.8, 0.05, 41.5],
+        // Round 2648: kerb stone 8/30 on the stair-foot kerb at x=-33.6
+        [-33.6, 0.05, 41.5],
+        // Round 2649: kerb stone 9/30 on the stair-foot kerb at x=-29.4
+        [-29.4, 0.05, 41.5],
+        // Round 2650: kerb stone 10/30 on the stair-foot kerb at x=-25.2
+        [-25.2, 0.05, 41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.05, 0.22, 1.1), materials.pavingEdge, arr78_2601_1.length);
+        const dummy = new THREE.Object3D();
+        arr78_2601_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr78_2601_1.length;
+        im.name = 'Place de la Bourse individual kerb stones (bordures)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
