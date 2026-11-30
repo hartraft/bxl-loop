@@ -10866,6 +10866,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sill sits under the gatehouse oculus of the Royal Stables.
     box(g, 2.6, 0.2, 0.3, -70, 11.8, -68.85, materials.warmStone, 'Royal Stables gatehouse window sill');
+
+    // A keystone crowns the carriage arch of the Royal Stables front.
+    box(g, 0.7, 0.9, 0.5, -70, 8.3, -72.8, materials.warmStone, 'Royal Stables carriage arch keystone');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
