@@ -13326,6 +13326,97 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 120: acroterion on the Horta pavilion pediment apex and abacus blocks on the six columns.
     mesh(g, new THREE.SphereGeometry(0.5, 10, 8), materials.paleStone, 300, 11.9, -300, 'Horta pavilion pediment acroterion');
     for (let i = 0; i < 6; i++) box(g, 1.3, 0.4, 1.3, 300 - 7.5 + i * 3, 7.75, -293.8, materials.paleStone, 'Horta pavilion column abacus');
+    // Round 121: the chestnut avenue (Aesculus hippocastanum) - a double row of horse chestnuts
+    // flanking the central allee east of the arcade (gardens.brussels; ancient-trees.app).
+    {
+      const trunkGeo = new THREE.CylinderGeometry(0.22, 0.3, 3.6, 8);
+      const crownGeo = new THREE.SphereGeometry(2.4, 10, 8);
+      const trunks = new THREE.InstancedMesh(trunkGeo, materials.dark, 22);
+      const crowns = new THREE.InstancedMesh(crownGeo, materials.lawn, 22);
+      trunks.name = 'Chestnut avenue trunks (Aesculus hippocastanum, double row on the central allee)';
+      crowns.name = 'Chestnut avenue crowns';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 11; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 11, 1.8, 25 + i * 21);
+          dummy.updateMatrix();
+          trunks.setMatrixAt(n, dummy.matrix);
+          dummy.position.set(side * 11, 5.4, 25 + i * 21);
+          dummy.updateMatrix();
+          crowns.setMatrixAt(n, dummy.matrix);
+          n++;
+        }
+      }
+      trunks.count = crowns.count = n;
+      g.add(trunks); g.add(crowns);
+    }
+    // Round 122: the systematic 1888 woodland - elms and lindens along the north (avenue de
+    // l'Yser) inside edge, false acacias (Robinia pseudoacacia) along the south (Nerviens) edge,
+    // maples at the corners (gardens.brussels; magie-des-jardins.be).
+    {
+      const mk = (x0, z0, dz, name) => {
+        for (let i = 0; i < 12; i++) {
+          cylinder(g, 0.2, 0.28, 3.4, x0, 1.7, z0 + i * dz, materials.dark, 8).name = `${name} trunk`;
+          mesh(g, new THREE.SphereGeometry(2.1, 10, 8), materials.green, x0, 5.2, z0 + i * dz, `${name} crown`);
+        }
+      };
+      mk(430, -260, 47, '1888 plantation elm/linden row (avenue de l\u2019Yser side)');
+      mk(-350, -260, 47, '1888 plantation false-acacia row (avenue des Nerviens side)');
+      for (const [x0, z0] of [[430, 200], [-350, 200]]) {
+        cylinder(g, 0.24, 0.32, 3.8, x0, 1.9, z0, materials.dark, 8).name = '1888 plantation maple trunk (corner)';
+        mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, x0, 6.0, z0, '1888 plantation maple crown (corner)');
+      }
+    }
+    // Round 123: among the ~15 trees of the park on the Brussels register of remarkable trees:
+    // a silver maple (Acer saccharinum) and a rare Italian alder (Alnus cordata)
+    // (gardens.brussels).
+    {
+      cylinder(g, 0.35, 0.45, 4.5, 390, 2.25, -240, materials.dark, 8).name = 'Remarkable silver maple (Acer saccharinum) trunk';
+      mesh(g, new THREE.SphereGeometry(3.4, 12, 10), materials.green, 390, 7.2, -240, 'Remarkable silver maple crown (Brussels register of remarkable trees)');
+      cylinder(g, 0.3, 0.4, 4, 405, 2, -215, materials.dark, 8).name = 'Remarkable Italian alder (Alnus cordata) trunk';
+      mesh(g, new THREE.SphereGeometry(3.0, 12, 10), materials.lawn, 405, 6.6, -215, 'Remarkable Italian alder crown (Brussels register of remarkable trees)');
+      box(g, 2.4, 1.1, 0.15, 28, 2.6, -277.3, materials.dark, 'Plaque - registre des arbres remarquables du parc (~15 arbres)');
+    }
+    // Round 124: the summer flower carpet before the Merode fountain is laid in concentric
+    // patterned borders (gardens.brussels).
+    for (let k = 0; k < 3; k++) {
+      box(g, 40 - k * 8, 0.1, 14 - k * 4, 49, 1.44 + k * 0.02, 218, materials.canvas, `Flower carpet pattern border ${k + 1}/3 before the Merode fountain (summer planting)`);
+    }
+    // Round 125: playground equipment (post-1945 children's playground, northern park): swing
+    // frame with two seats, a slide with platform, a spring rider.
+    {
+      for (const dx of [-3, 3]) box(g, 0.18, 3.2, 0.18, 250 + dx, 1.6, 84, materials.dark, 'Swing frame post');
+      box(g, 6.4, 0.18, 0.18, 250, 3.25, 84, materials.dark, 'Swing beam');
+      for (const sx of [-1, 1]) {
+        box(g, 0.04, 1.6, 0.04, 250 + sx * 1.6, 2.4, 84, materials.dark, 'Swing chain');
+        box(g, 0.55, 0.06, 0.45, 250 + sx * 1.6, 1.62, 84, materials.dark, 'Swing seat');
+      }
+      box(g, 1.6, 2.6, 1.6, 257, 1.3, 90, materials.dark, 'Slide platform');
+      const chute = box(g, 1.4, 0.08, 3.6, 257, 1.5, 93.4, materials.ochre, 'Slide chute');
+      chute.rotation.x = 0.5;
+      cylinder(g, 0.09, 0.09, 1.3, 243, 0.65, 96, materials.dark, 8).name = 'Spring rider spring';
+      mesh(g, new THREE.SphereGeometry(0.45, 10, 8), materials.ochre, 243, 1.55, 96, 'Spring rider').scale.set(1.6, 0.9, 0.8);
+    }
+    // Round 126: the petanque terrain (1950s) beside the playground - gravel court, jack circle,
+    // three boules.
+    box(g, 10, 0.08, 6, 268, 0.12, 90, materials.pavingB, 'Petanque terrain gravel (1950s)');
+    mesh(g, new THREE.TorusGeometry(1.2, 0.06, 6, 20), materials.dark, 268, 0.18, 90, 'Petanque jack circle');
+    for (let i = 0; i < 3; i++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 266 + i * 0.5, 0.2, 88.5 + i * 0.6, `Petanque boule ${i + 1}/3`);
+    // Round 127: the six surface accesses of Merode metro station (lines 1/5, opened 20 September
+    // 1976, signed "Parc Cinquantenaire / Jubelpark") on both sides of the avenue de Tervueren
+    // between the Porte de Tervueren and the rue des Tongres / rue de l'Abbe Cuypers (fr Wikipedia,
+    // Merode metro station).
+    for (const [x, z, n] of [[-12, 306, 1], [-2, 306, 4], [18, 316, 2], [30, 316, 8], [-30, 326, 3], [-48, 332, 7]]) {
+      box(g, 3.4, 3, 3.4, x, 1.5, z, materials.paleStone, `Merode metro access ${n} kiosk (escalator, opened 20 Sep 1976)`);
+      box(g, 2.6, 0.4, 2.6, x, 3.2, z, materials.glass, `Merode metro access ${n} glazed canopy`);
+    }
+    // Round 128: the square Princesse Jean de Merode, south of the avenue de Tervueren, where
+    // access 7 connects directly to the SNCB Merode station (same opening day, 20 Sep 1976).
+    box(g, 28, 0.15, 22, -48, 0.08, 332, materials.pavingA, 'Square Princesse Jean de Merode (metro access 7, direct link to SNCB Merode station)');
+    cylinder(g, 0.2, 0.28, 3.4, -56, 1.7, 326, materials.dark, 8).name = 'Square Merode tree trunk';
+    mesh(g, new THREE.SphereGeometry(2.0, 10, 8), materials.lawn, -56, 5, 326, 'Square Merode tree crown');
+    box(g, 2.2, 0.5, 0.7, -56, 0.45, 322, materials.dark, 'Square Merode bench');
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.

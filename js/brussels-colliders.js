@@ -162,7 +162,13 @@ const cinquantenaireSurroundings = [
   { name: 'Great Mosque rotunda drum (16 pans, 38 m)', x: 272, z: -339, hx: 20.5, hz: 20.5, maxY: 9 },
   { name: 'Mosque entrance pavilion + vestibule annexes', x: 251, z: -341, hx: 7, hz: 6, maxY: 7 },
   { name: 'Mosque Sobieski annex museum', x: 294, z: -331, hx: 5.5, hz: 4.5, maxY: 8 },
-  { name: 'Horta pavilion enclosure wall', x: 300, z: -300, hx: 16, hz: 12.5, maxY: 3 }
+  { name: 'Horta pavilion enclosure wall', x: 300, z: -300, hx: 16, hz: 12.5, maxY: 3 },
+  // Rounds 121-128: playground equipment, Merode metro accesses.
+  { name: 'Children playground equipment (swing/slide/spring rider)', x: 250, z: 90, hx: 18, hz: 12, maxY: 4 },
+  { name: 'Merode metro accesses 1+4 kiosks (west, facing Porte de Tervueren)', x: -7, z: 306, hx: 6, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro accesses 2+8 kiosks (north side, rue des Tongres)', x: 24, z: 316, hx: 7, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro access 3 kiosk (avenue des Celtes corner)', x: -30, z: 326, hx: 2.5, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro access 7 kiosk (square Princesse Jean de Merode)', x: -48, z: 332, hx: 2.5, hz: 2.5, maxY: 3.5 }
 ];
 
 // The Schuman roundabout and the EU buildings west of the park — its own landmark so its

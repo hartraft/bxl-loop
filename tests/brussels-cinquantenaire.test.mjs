@@ -744,3 +744,51 @@ testCase('round 120: Horta pavilion pediment acroterion + 6 column abacus blocks
   assert.ok(surroundings.includes('Horta pavilion pediment acroterion'));
   assert.match(surroundings, /for \(let i = 0; i < 6; i\+\+\) box\(g, 1\.3, 0\.4, 1\.3, 300 - 7\.5 \+ i \* 3, 7\.75, -293\.8, materials\.paleStone, 'Horta pavilion column abacus'\)/);
 });
+
+testCase('round 121: chestnut avenue (Aesculus hippocastanum) double row on the central allee (22 trees)', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(trunkGeo, materials\.dark, 22\)/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(crownGeo, materials\.lawn, 22\)/);
+  assert.ok(surroundings.includes('Chestnut avenue trunks (Aesculus hippocastanum, double row on the central allee)'));
+});
+
+testCase('round 122: 1888 woodland rows - elms/lindens north, false acacias south, corner maples', () => {
+  assert.ok(surroundings.includes('1888 plantation elm/linden row'));
+  assert.ok(surroundings.includes('1888 plantation false-acacia row (avenue des Nerviens side)'));
+  assert.ok(surroundings.includes('1888 plantation maple trunk (corner)'));
+});
+
+testCase('round 123: remarkable trees - silver maple + Italian alder + register plaque (~15 trees)', () => {
+  assert.ok(surroundings.includes('Remarkable silver maple (Acer saccharinum) trunk'));
+  assert.ok(surroundings.includes('Remarkable Italian alder (Alnus cordata) trunk'));
+  assert.ok(surroundings.includes('registre des arbres remarquables du parc (~15 arbres)'));
+});
+
+testCase('round 124: flower carpet concentric pattern borders before the Merode fountain', () => {
+  assert.equal([...surroundings.matchAll(/Flower carpet pattern border \$\{k \+ 1\}\/3/g)].length, 1);
+  assert.match(surroundings, /for \(let k = 0; k < 3; k\+\+\)/);
+});
+
+testCase('round 125: playground equipment - swing frame + 2 seats, slide, spring rider', () => {
+  for (const n of ['Swing frame post', 'Swing beam', 'Swing seat', 'Slide platform', 'Slide chute', 'Spring rider spring', 'Spring rider']) {
+    assert.ok(surroundings.includes(n), n);
+  }
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Children playground equipment (swing/slide/spring rider)' && c.x === 250 && c.z === 90));
+});
+
+testCase('round 126: petanque terrain (1950s) - gravel court, jack circle, 3 boules', () => {
+  assert.ok(surroundings.includes('Petanque terrain gravel (1950s)'));
+  assert.ok(surroundings.includes('Petanque jack circle'));
+  assert.match(surroundings, /Petanque boule \$\{i \+ 1\}\/3/);
+});
+
+testCase('round 127: six Merode metro access kiosks with glazed canopies (opened 20 Sep 1976)', () => {
+  assert.match(surroundings, /Merode metro access \$\{n\} kiosk \(escalator, opened 20 Sep 1976\)/);
+  assert.match(surroundings, /Merode metro access \$\{n\} glazed canopy/);
+  assert.match(surroundings, /\[\[-12, 306, 1\], \[-2, 306, 4\], \[18, 316, 2\], \[30, 316, 8\], \[-30, 326, 3\], \[-48, 332, 7\]\]/);
+});
+
+testCase('round 128: square Princesse Jean de Merode (access 7 -> SNCB station) with tree and bench', () => {
+  assert.ok(surroundings.includes('Square Princesse Jean de Merode (metro access 7, direct link to SNCB Merode station)'));
+  assert.ok(surroundings.includes('Square Merode bench'));
+});
