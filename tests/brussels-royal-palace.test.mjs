@@ -3956,3 +3956,7 @@ testCase('Place Royale colonnade plinth blocks', () => {
 testCase('Godfrey horse mane', () => {
   assert.match(palace, /'Godfrey horse mane'/);
 });
+
+testCase('Central fanlight springers', () => {
+  assert.match(palace, /'Central fanlight springer'/);
+});
