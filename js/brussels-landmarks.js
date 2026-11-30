@@ -9905,6 +9905,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sculpted relief panel fills the tympanum of the Palace of the Nation pediment.
     box(g, 6, 2.6, 0.15, 0, 16.6, 402.4, materials.warmStone, 'Palace of the Nation tympanum relief');
+
+    // Uniform neoclassical hotel facades line both sides of the Rue Royale sett street.
+    for (const side of [-1, 1]) {
+      box(g, 14, 12, 90, side * 12.5, 6, 455, materials.paleStone, 'Rue Royale facade block');
+      box(g, 15, 0.7, 91, side * 12.5, 12.35, 455, materials.warmStone, 'Rue Royale facade block cornice');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
