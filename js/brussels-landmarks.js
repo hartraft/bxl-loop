@@ -30233,6 +30233,231 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2901-2950: 1949 De Heu building: extra window rows (upper floors), corner tower windows and dome lantern (no. 63-69 bd Anspach)
+    // fr.wikipedia Boulevard Anspach (no. 63-69, 1949, E. De Heu, ex Grands magasins de la Bourse, tour d angle a coupole)
+    {
+      const arr103_2901_0 = [
+        // Round 2901: window 5/8 of upper floor 7 of the 1949 De Heu building at x=-61
+        [-61, 40, 107.2],
+        // Round 2902: window 6/8 of upper floor 7 of the 1949 De Heu building at x=-58
+        [-58, 40, 107.2],
+        // Round 2903: window 7/8 of upper floor 7 of the 1949 De Heu building at x=-55
+        [-55, 40, 107.2],
+        // Round 2904: window 8/8 of upper floor 7 of the 1949 De Heu building at x=-52
+        [-52, 40, 107.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 2.6, 0.3), materials.glass, arr103_2901_0.length);
+        const dummy = new THREE.Object3D();
+        arr103_2901_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr103_2901_0.length;
+        im.name = '1949 De Heu upper-floor window rows';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr104_2901_1 = [
+        // Round 2905: tower window 1/6 at azimuth 0 deg
+        [-70, 24, 94.2],
+        // Round 2906: tower window 2/6 at azimuth 60 deg
+        [-64.631, 29, 91.1],
+        // Round 2907: tower window 3/6 at azimuth 120 deg
+        [-64.631, 34, 84.9],
+        // Round 2908: tower window 4/6 at azimuth 180 deg
+        [-70, 24, 81.8],
+        // Round 2909: tower window 5/6 at azimuth 240 deg
+        [-75.369, 29, 84.9],
+        // Round 2910: tower window 6/6 at azimuth 300 deg
+        [-75.369, 34, 91.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 1.8, 0.3), materials.glass, arr104_2901_1.length);
+        const dummy = new THREE.Object3D();
+        arr104_2901_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr104_2901_1.length;
+        im.name = '1949 De Heu corner tower windows (fenetres de la tour)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr105_2901_2 = [
+        // Round 2911: lantern on top of the 1949 corner tower dome
+        [-70, 45.2, 88],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.3, 2.4), materials.warmStone, arr105_2901_2.length);
+        const dummy = new THREE.Object3D();
+        arr105_2901_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr105_2901_2.length;
+        im.name = '1949 De Heu tower dome lantern (lanterneau de la coupole)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr106_2901_3 = [
+        // Round 2912: sill of window 1/6 of the 1884-85 west block at x=-52.5
+        [-52.5, 2.8, 116.35],
+        // Round 2913: sill of window 2/6 of the 1884-85 west block at x=-43.5
+        [-43.5, 2.8, 116.35],
+        // Round 2914: sill of window 3/6 of the 1884-85 west block at x=-34.5
+        [-34.5, 2.8, 116.35],
+        // Round 2915: sill of window 4/6 of the 1884-85 west block at x=-25.5
+        [-25.5, 2.8, 116.35],
+        // Round 2916: sill of window 5/6 of the 1884-85 west block at x=-16.5
+        [-16.5, 2.8, 116.35],
+        // Round 2917: sill of window 6/6 of the 1884-85 west block at x=-7.5
+        [-7.5, 2.8, 116.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.18, 0.35), materials.paleStone, arr106_2901_3.length);
+        const dummy = new THREE.Object3D();
+        arr106_2901_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr106_2901_3.length;
+        im.name = '1884-85 block window sills (appuis)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr107_2901_4 = [
+        // Round 2918: keystone of window 1/6 of the 1884-85 west block
+        [-52.5, 7.2, 116.35],
+        // Round 2919: keystone of window 2/6 of the 1884-85 west block
+        [-43.5, 7.2, 116.35],
+        // Round 2920: keystone of window 3/6 of the 1884-85 west block
+        [-34.5, 7.2, 116.35],
+        // Round 2921: keystone of window 4/6 of the 1884-85 west block
+        [-25.5, 7.2, 116.35],
+        // Round 2922: keystone of window 5/6 of the 1884-85 west block
+        [-16.5, 7.2, 116.35],
+        // Round 2923: keystone of window 6/6 of the 1884-85 west block
+        [-7.5, 7.2, 116.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.5, 0.2), materials.warmStone, arr107_2901_4.length);
+        const dummy = new THREE.Object3D();
+        arr107_2901_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr107_2901_4.length;
+        im.name = '1884-85 block window keystones (clefs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr108_2901_5 = [
+        // Round 2924: entrance canopy of the 1884-85 west block
+        [-30, 3.6, 116.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.2, 1.4), materials.dark, arr108_2901_5.length);
+        const dummy = new THREE.Object3D();
+        arr108_2901_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr108_2901_5.length;
+        im.name = '1884-85 block entrance canopies (marquises)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr109_2901_6 = [
+        // Round 2925: sill of window 1/6 of the 1884-85 east block at x=7.5
+        [7.5, 2.8, 116.35],
+        // Round 2926: sill of window 2/6 of the 1884-85 east block at x=16.5
+        [16.5, 2.8, 116.35],
+        // Round 2927: sill of window 3/6 of the 1884-85 east block at x=25.5
+        [25.5, 2.8, 116.35],
+        // Round 2928: sill of window 4/6 of the 1884-85 east block at x=34.5
+        [34.5, 2.8, 116.35],
+        // Round 2929: sill of window 5/6 of the 1884-85 east block at x=43.5
+        [43.5, 2.8, 116.35],
+        // Round 2930: sill of window 6/6 of the 1884-85 east block at x=52.5
+        [52.5, 2.8, 116.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.18, 0.35), materials.paleStone, arr109_2901_6.length);
+        const dummy = new THREE.Object3D();
+        arr109_2901_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr109_2901_6.length;
+        im.name = '1884-85 block window sills (appuis)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr110_2901_7 = [
+        // Round 2931: keystone of window 1/6 of the 1884-85 east block
+        [7.5, 7.2, 116.35],
+        // Round 2932: keystone of window 2/6 of the 1884-85 east block
+        [16.5, 7.2, 116.35],
+        // Round 2933: keystone of window 3/6 of the 1884-85 east block
+        [25.5, 7.2, 116.35],
+        // Round 2934: keystone of window 4/6 of the 1884-85 east block
+        [34.5, 7.2, 116.35],
+        // Round 2935: keystone of window 5/6 of the 1884-85 east block
+        [43.5, 7.2, 116.35],
+        // Round 2936: keystone of window 6/6 of the 1884-85 east block
+        [52.5, 7.2, 116.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.5, 0.2), materials.warmStone, arr110_2901_7.length);
+        const dummy = new THREE.Object3D();
+        arr110_2901_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr110_2901_7.length;
+        im.name = '1884-85 block window keystones (clefs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr111_2901_8 = [
+        // Round 2937: entrance canopy of the 1884-85 east block
+        [30, 3.6, 116.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.2, 1.4), materials.dark, arr111_2901_8.length);
+        const dummy = new THREE.Object3D();
+        arr111_2901_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr111_2901_8.length;
+        im.name = '1884-85 block entrance canopies (marquises)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr112_2901_9 = [
+        // Round 2938: sill of Cafe window (22, floor 1)
+        [22, 3.6, 138.35],
+        // Round 2939: sill of Cafe window (22, floor 2)
+        [22, 10.6, 138.35],
+        // Round 2940: sill of Cafe window (29, floor 1)
+        [29, 3.6, 138.35],
+        // Round 2941: sill of Cafe window (29, floor 2)
+        [29, 10.6, 138.35],
+        // Round 2942: sill of Cafe window (36, floor 1)
+        [36, 3.6, 138.35],
+        // Round 2943: sill of Cafe window (36, floor 2)
+        [36, 10.6, 138.35],
+        // Round 2944: sill of Cafe window (43, floor 1)
+        [43, 3.6, 138.35],
+        // Round 2945: sill of Cafe window (43, floor 2)
+        [43, 10.6, 138.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.2, 0.35), materials.paleStone, arr112_2901_9.length);
+        const dummy = new THREE.Object3D();
+        arr112_2901_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr112_2901_9.length;
+        im.name = 'Cafe de la Bourse window sills';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr113_2901_10 = [
+        // Round 2946: awning scallop 1/6 along the store banne edge
+        [30, 4.5, 139.6],
+        // Round 2947: awning scallop 2/6 along the store banne edge
+        [31.6, 4.5, 139.6],
+        // Round 2948: awning scallop 3/6 along the store banne edge
+        [33.2, 4.5, 139.6],
+        // Round 2949: awning scallop 4/6 along the store banne edge
+        [34.8, 4.5, 139.6],
+        // Round 2950: awning scallop 5/6 along the store banne edge
+        [36.4, 4.5, 139.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.canvas, arr113_2901_10.length);
+        const dummy = new THREE.Object3D();
+        arr113_2901_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr113_2901_10.length;
+        im.name = 'Cafe de la Bourse awning scallops (festons du store banne)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

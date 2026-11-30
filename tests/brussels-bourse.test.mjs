@@ -1448,4 +1448,16 @@ testCase('rounds 2851-2900: tactile paving strips (bandes podotactiles) per stri
   assert.ok(source.includes("1949 De Heu upper-floor window rows"), 'missing mesh name: 1949 De Heu upper-floor window rows');
 });
 
+testCase('rounds 2901-2950: 1949 De Heu building: extra window rows (upper floors), corner tower windows and dome lantern (no. 63-69 bd Anspach)', () => {
+  for (let r = 2901; r <= 2950; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("1949 De Heu upper-floor window rows"), 'missing mesh name: 1949 De Heu upper-floor window rows');
+  assert.ok(source.includes("1949 De Heu corner tower windows (fenetres de la tour)"), 'missing mesh name: 1949 De Heu corner tower windows (fenetres de la tour)');
+  assert.ok(source.includes("1949 De Heu tower dome lantern (lanterneau de la coupole)"), 'missing mesh name: 1949 De Heu tower dome lantern (lanterneau de la coupole)');
+  assert.ok(source.includes("1884-85 block window sills (appuis)"), 'missing mesh name: 1884-85 block window sills (appuis)');
+  assert.ok(source.includes("1884-85 block window keystones (clefs)"), 'missing mesh name: 1884-85 block window keystones (clefs)');
+  assert.ok(source.includes("1884-85 block entrance canopies (marquises)"), 'missing mesh name: 1884-85 block entrance canopies (marquises)');
+  assert.ok(source.includes("Cafe de la Bourse window sills"), 'missing mesh name: Cafe de la Bourse window sills');
+  assert.ok(source.includes("Cafe de la Bourse awning scallops (festons du store banne)"), 'missing mesh name: Cafe de la Bourse awning scallops (festons du store banne)');
+});
+
 // __MORE_BOURSE_TESTS__
