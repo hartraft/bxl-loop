@@ -3988,3 +3988,7 @@ testCase('Cour d’honneur side gate piers', () => {
 testCase('Wing end face quoins', () => {
   assert.match(palace, /'Wing end face quoin'/);
 });
+
+testCase('Parterre flower band edgings', () => {
+  assert.match(palace, /'Parterre flower band edging'/);
+});

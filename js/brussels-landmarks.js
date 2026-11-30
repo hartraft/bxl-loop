@@ -8039,6 +8039,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.3, 0.9, 0.7, ex, qy, facadeZ + 0.1, ashlar, 'Wing end face quoin');
       }
     }
+
+    // Edging strips frame the flower bands of the sunken parterres.
+    for (const p of parterres) {
+      box(g, p.w - 3.6, 0.1, 0.9, p.x, 0.08, p.z, ashlar, 'Parterre flower band edging');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
