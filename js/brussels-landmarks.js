@@ -7341,6 +7341,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // A central flower tuft fills each sunken parterre.
+    for (const px of [-13.5, 13.5, -38, 38]) {
+      mesh(g, new THREE.SphereGeometry(0.3, 10, 8), flowerMat, px, 0.12, 12.4, 'Parterre centre tuft');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
