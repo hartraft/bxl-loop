@@ -7425,6 +7425,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.45, 0.15, 0.45, side * 70.1, 20.1, -3.5 - i * 5, ashlar, 'Wing end pilaster abacus');
       }
     }
+
+    // A cap finishes the central arcade impost course.
+    box(g, 36, 0.08, 0.7, 0, 7.7, centralFace + 0.12, moulding, 'Central arcade impost cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

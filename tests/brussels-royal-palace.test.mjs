@@ -3015,3 +3015,7 @@ testCase('a parapet hides the BELvue pavilion roof', () => {
 testCase('a coping course finishes the BELvue parapet', () => {
   assert.match(palace, /'BELvue parapet coping'/);
 });
+
+testCase('a cap finishes the central arcade impost course', () => {
+  assert.match(palace, /'Central arcade impost cap'/);
+});
