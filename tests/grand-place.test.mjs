@@ -1577,3 +1577,9 @@ test('rounds 1061-1080: square batch H \u2014 cobble speckle rows, kerb bolt hea
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1081-1100: guild-house set J \u2014 hood apex drops, pier capital volutes, shopfront head rails, threshold wear strip, cornice drip tips, alternating quoin pins, gable side pins, roof front drip line, valance mid beads, shutter top hinge balls, fanlight rim ring, string-course side beads, attic hood underside dots, plinth chamfer dots, downpipe elbow collars, chimney flashing rings, pane mid glints, keystone apex dots, door panel mouldings, cornice top corner pins', () => {
+  for (const s of ['window hood gold apex drops', 'arcade pier capital gold volutes', 'shopfront head gold rails', 'door threshold wear gold strip', 'cornice drip tip gold drops', 'quoin alternating gold pins', 'gable side edge gold pins', 'roof front drip gold line', 'awning valance mid gold beads', 'shutter top hinge gold balls', 'fanlight rim gold ring', 'string course side gold beads', 'attic hood underside gold dots', 'plinth mid chamfer gold dots', 'downpipe elbow gold collars', 'chimney flashing base gold rings', 'window pane mid gold glints', 'arcade keystone apex gold dots', 'door leaf panel gold mouldings', 'cornice top corner gold pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
