@@ -153,7 +153,22 @@ const cinquantenaireSurroundings = [
   { name: 'Les Bâtisseurs de villes pedestal', x: 40, z: -150, hx: 1.4, hz: 1.4, maxY: 5 },
   { name: 'Le dogue d Ulm pedestal', x: -60, z: 40, hx: 1.4, hz: 1.4, maxY: 5 },
   { name: 'Tour Beyaert pedestal', x: 180, z: -60, hx: 1.4, hz: 1.4, maxY: 5 },
-  { name: 'Monument Albert Thys pedestal', x: 220, z: -100, hx: 1.4, hz: 1.4, maxY: 5 }
+  { name: 'Monument Albert Thys pedestal', x: 220, z: -100, hx: 1.4, hz: 1.4, maxY: 5 },
+  // Rounds 105-112: western entrance pedestal row, Tour Beyaert tower, Congo monument estrade.
+  { name: 'Western entrance pedestal row (Bordiau 1902, six bluestone pedestals)', x: 0, z: -276, hx: 27, hz: 2.5, maxY: 5 },
+  { name: 'Tour Beyaert tower (Tour de Tournai, 1880)', x: -290, z: 170, hx: 4.5, hz: 4.5, maxY: 19 },
+  { name: 'Congo monument estrade (three steps)', x: 315, z: -208, hx: 19, hz: 11, maxY: 1.2 },
+  // Rounds 113-120: mosque rotunda drum + annexes, Horta pavilion enclosure.
+  { name: 'Great Mosque rotunda drum (16 pans, 38 m)', x: 272, z: -339, hx: 20.5, hz: 20.5, maxY: 9 },
+  { name: 'Mosque entrance pavilion + vestibule annexes', x: 251, z: -341, hx: 7, hz: 6, maxY: 7 },
+  { name: 'Mosque Sobieski annex museum', x: 294, z: -331, hx: 5.5, hz: 4.5, maxY: 8 },
+  { name: 'Horta pavilion enclosure wall', x: 300, z: -300, hx: 16, hz: 12.5, maxY: 3 },
+  // Rounds 121-128: playground equipment, Merode metro accesses.
+  { name: 'Children playground equipment (swing/slide/spring rider)', x: 250, z: 90, hx: 18, hz: 12, maxY: 4 },
+  { name: 'Merode metro accesses 1+4 kiosks (west, facing Porte de Tervueren)', x: -7, z: 306, hx: 6, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro accesses 2+8 kiosks (north side, rue des Tongres)', x: 24, z: 316, hx: 7, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro access 3 kiosk (avenue des Celtes corner)', x: -30, z: 326, hx: 2.5, hz: 2.5, maxY: 3.5 },
+  { name: 'Merode metro access 7 kiosk (square Princesse Jean de Merode)', x: -48, z: 332, hx: 2.5, hz: 2.5, maxY: 3.5 }
 ];
 
 // The Schuman roundabout and the EU buildings west of the park — its own landmark so its
@@ -162,7 +177,7 @@ const cinquantenaireSurroundings = [
 const schumanQuarter = [
   { name: 'Schuman roundabout central island + Schuman bust', x: 0, z: 0, hx: 14, hz: 14, maxY: 4 },
   { name: 'Schuman metro kiosk', x: 0, z: 14, hx: 4, hz: 4, maxY: 4 },
-  { name: 'Berlaymont star building (EC HQ)', x: 228, z: 43, hx: 54, hz: 54, maxY: 98 },
+  { name: 'Berlaymont star building (EC HQ)', x: 228, z: 43, hx: 54, hz: 54, maxY: 106 },
   { name: 'Europa building (former Résidence Palace)', x: -142, z: 113, hx: 75, hz: 13, maxY: 36 },
   { name: 'Europa glass extension 2016', x: -142, z: 149, hx: 20, hz: 20, maxY: 42 },
   { name: 'Justus Lipsius building', x: -158, z: 92, hx: 65, hz: 11, maxY: 46 },

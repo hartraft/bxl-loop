@@ -597,3 +597,364 @@ testCase('zone safety (#4741529293): surroundings features stay inside the park 
     assert.ok(x > -370 && x < 470 && z > -360 && z < 340, `surroundings feature at (${x}, ${z}) outside the park bounds`);
   }
 });
+
+testCase('round 97: six mosaic frieze theme plaques (peaceful/heroic Belgium, artist per theme)', () => {
+  assert.match(cinquantenaire, /const themes = \[/);
+  for (const t of ["['Emile Fabry', 'Vie mat\\u00e9rielle (material life)']", "['Emile Vloors', 'Vie intellectuelle (intellectual life)']", "['Constant Montald', 'Vie morale (moral life)']", "['Jean Delville', 'La Victoire (Victory)']", "['Albert Ciamberlani', 'Hommage aux h\\u00e9ros (Tribute to Heroes)']", "['Omer Dierickx', 'La Guerre (War)']"]) {
+    assert.ok(cinquantenaire.includes(t), t);
+  }
+  assert.match(cinquantenaire, /Mosaic frieze theme plaque - \$\{theme\} by \$\{artist\}/);
+});
+
+testCase('round 98: mosaic maker plaque Lahaye & Van Asbroeck (A. Godchol), 1932', () => {
+  assert.ok(cinquantenaire.includes('Mosaic maker plaque - Jean Lahaye & Emile Van Asbroeck (A. Godchol), 1932'));
+});
+
+testCase('round 99: eight bilingual FR/NL province cartouches (bronze statues)', () => {
+  assert.match(cinquantenaire, /const dutch = \{[^}]+\}/);
+  const keys = cinquantenaire.match(/const dutch = \{([^}]+)\}/)[1].split(',').length;
+  assert.equal(keys, 8, 'one bilingual cartouche per province statue');
+  assert.ok(cinquantenaire.includes("'West Flanders': 'West-Vlaanderen'"));
+  assert.ok(cinquantenaire.includes("Hainaut: 'Henegouwen'"));
+  assert.match(cinquantenaire, /Province cartouche bilingual - \$\{province\} \/ \$\{dutch\[province\]\} \(\$\{sculptor\}\)/);
+});
+
+testCase('round 100: quadriga pedestal dedicatory inscription band (avenue de Tervueren face, MCMV)', () => {
+  assert.ok(cinquantenaire.includes('Quadriga pedestal dedicatory inscription band - erected in 1905 for the glorification of the independence of Belgium (avenue de Tervueren face, MCMV)'));
+});
+
+testCase('round 101: Corinthian acanthus capital rings on the 16 engaged columns', () => {
+  const caps = [...cinquantenaire.matchAll(/Engaged column Corinthian capital \(acanthus ring\)/g)];
+  assert.equal(caps.length, 1, 'name appears once in the loop source');
+  assert.match(cinquantenaire, /new THREE\.TorusGeometry\(0\.72, 0\.14, 6, 16\)/);
+});
+
+testCase('round 102: basement ventilation grilles at each pier foot (both faces)', () => {
+  assert.match(cinquantenaire, /'Pier basement ventilation grille'/);
+});
+
+testCase('round 103: bronze beaded cornice on the quadriga pedestal', () => {
+  assert.match(cinquantenaire, /box\(arch, 20\.8, 0\.35, 7\.6, 0, 42\.35, 0, bronze, 'Quadriga pedestal bronze beaded cornice'\)/);
+});
+
+testCase('round 104: bluestone (pierre bleue) quoin courses at both rear wall ends (12 quoins)', () => {
+  const quoins = [...cinquantenaire.matchAll(/Hemicycle bluestone \(pierre bleue\) quoin course at rear wall end/g)];
+  assert.equal(quoins.length, 1, 'name appears once in the loop source');
+  assert.match(cinquantenaire, /for \(let k = 0; k < 6; k\+\+\)/);
+});
+
+testCase('round 105: six bluestone pedestals (Bordiau 1902) mark the western park entrance', () => {
+  assert.match(surroundings, /for \(const px of \[-25, -15, -5, 5, 15, 25\]\)/);
+  assert.match(surroundings, /Western entrance bluestone pedestal \(Bordiau 1902, six pedestals marking the park entrance\)/);
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Western entrance pedestal row (Bordiau 1902, six bluestone pedestals)' && c.z === -276 && c.maxY === 5));
+});
+
+testCase('round 106: four Euville season statues (~1950) on the entrance pedestals with plaques', () => {
+  assert.match(surroundings, /Les quatre saisons - \$\{season\} \(\$\{sculptor\}, vers 1950/);
+  assert.match(surroundings, /Plaque de la saison - \$\{season\} \(\$\{sculptor\}\)/);
+  for (const s of ['Oscar Jespers', 'Henri Puvrez', 'Jean Canneel', 'Gustave Fontaine', 'Hiver', 'Printemps', 'Automne']) {
+    assert.ok(surroundings.includes(s), s);
+  }
+});
+
+testCase('round 107: grille leaves at the west entrance (Blaton ~1975; 1933 De Cuyper & Tussart pedestrian grille)', () => {
+  assert.equal([...surroundings.matchAll(/Western entrance grille leaf \(Blaton ~1975/g)].length, 2);
+  assert.ok(surroundings.includes('Western entrance north pedestrian grille (designed 1933 by G. De Cuyper and Ch. Tussart)'));
+});
+
+testCase('round 108: Tour Beyaert / Tour de Tournai (Beyaert 1880, Tournai stone + imitation slate, monogram, 1895 grille)', () => {
+  assert.ok(surroundings.includes('Tour Beyaert (Tour de Tournai) shaft - Tournai stone (Henri Beyaert, 1880, pseudo-medieval)'));
+  assert.ok(surroundings.includes('Tour Beyaert imitation slate roof'));
+  assert.ok(surroundings.includes('Beyaert monogram above the east entrance of the Tour Beyaert'));
+  assert.ok(surroundings.includes('Tour Beyaert wrought-iron grille (added 1895)'));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Tour Beyaert tower (Tour de Tournai, 1880)' && c.x === -290 && c.z === 170 && c.maxY === 19));
+});
+
+testCase('round 109: Congo monument estrade with three steps, crocodile and bilingual river inscription', () => {
+  assert.ok(surroundings.includes('Congo monument estrade (platform reached by three steps)'));
+  assert.match(surroundings, /Congo monument estrade step \$\{s \+ 1\}\/3/);
+  assert.ok(surroundings.includes('Crocodile at the feet of the Congo river youth'));
+  assert.ok(surroundings.includes('Inscription bilingue - Le fleuve Congo / De stroom Congo (base du groupe)'));
+});
+
+testCase('round 110: the three frieze titles of the Congo monument (Explorateurs / Missionnaire / Belges au Congo)', () => {
+  assert.match(surroundings, /Frise du monument du Congo - \$\{title\}/);
+  for (const t of ['ontdekkingsreizigers', 'De zendeling', 'De Belgen in Congoland']) {
+    assert.ok(surroundings.includes(t), t);
+  }
+});
+
+testCase('round 111: Congo monument end groups (Dhanis 1893; De Bruyne/Lippens) and Vincotte signature', () => {
+  assert.ok(surroundings.includes('Groupe - l\\u2019h\\u00e9ro\\u00efsme militaire belge an\\u00e9antit l\\u2019esclavagiste (campagne du baron Dhanis, 1893)'));
+  assert.ok(surroundings.includes('Groupe - le soldat belge se d\\u00e9voue pour son chef bless\\u00e9 \\u00e0 mort (sergent Henri De Bruyne pour le lieutenant Joseph Lippens)'));
+  assert.ok(surroundings.includes('Signature - Vincotte / Sculpt 1921 (en bas \\u00e0 droite du monument)'));
+});
+
+testCase('round 112: Leopold II 3-juin-1906 bilingual quote on the Congo monument entablature', () => {
+  assert.ok(surroundings.includes('Inscription de l\\u2019entablement - J\\u2019ai entrepris l\\u2019\\u0153uvre du Congo dans l\\u2019int\\u00e9r\\u00eat de la civilisation et pour le bien de la Belgique - L\\u00e9opold II, 3 juin 1906 (bilingue FR/NL)'));
+});
+
+testCase('round 113: mosque rotunda is a 16-pan 38 m drum (brick/marble/iron) with entrance pavilion + vestibule annexes', () => {
+  assert.match(surroundings, /cylinder\(g, 19, 20, 8\.5, 272, 4\.25, -339, materials\.warmStone, 16\)\.name = 'Great Mosque rotunda - sixteen-sided drum, 38 m diameter/);
+  assert.ok(surroundings.includes("'Mosque entrance pavilion (annex)'"));
+  assert.ok(surroundings.includes("'Mosque vestibule (annex)'"));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Great Mosque rotunda drum (16 pans, 38 m)' && c.hx === 20.5));
+  assert.ok(layout.some(c => c.name === 'Mosque entrance pavilion + vestibule annexes'));
+});
+
+testCase('round 114: Sobieski before Vienna annex museum (Wauters)', () => {
+  assert.ok(surroundings.includes('Sobieski before Vienna panel (Emile Wauters)'));
+  assert.ok(surroundings.includes("'Sobieski annex museum roof'"));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Mosque Sobieski annex museum' && c.x === 294 && c.z === -331));
+});
+
+testCase('round 115: 40 m minaret onion bulb, muezzin balcony, crescent finial', () => {
+  assert.ok(surroundings.includes('Great Mosque minaret onion bulb'));
+  assert.ok(surroundings.includes('Minaret muezzin balcony (gallery ring on the 40 m shaft)'));
+  assert.ok(surroundings.includes('Minaret crescent finial'));
+});
+
+testCase('round 116: 32 bare-concrete-framed bays (2 levels x 16 pans, 1975-77 works)', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(bayGeo, materials\.plaster, 32\)/);
+  assert.ok(surroundings.includes('Rotunda bays framed in bare concrete, two levels x sixteen pans'));
+});
+
+testCase('round 117: 16 Carrara block joints on the 11.17 m Human Passions relief (17 blocks)', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(seamGeo, materials\.dark, 16\)/);
+  assert.ok(surroundings.includes('Carrara marble block joints on The Human Passions relief (17 blocks, 11.17 m wide)'));
+});
+
+testCase('round 118: Horta pavilion enclosure wall + 1909 bronze door stile and handles', () => {
+  assert.ok(surroundings.includes('Horta pavilion enclosure wall (the pavilion is walled off within the park)'));
+  assert.ok(surroundings.includes('Horta pavilion bronze door center stile (1909 doors)'));
+  assert.ok(surroundings.includes('Horta pavilion bronze door handle'));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Horta pavilion enclosure wall' && c.hx === 16 && c.hz === 12.5));
+});
+
+testCase('round 119: panorama plaque (Wauters, Cairo and the Banks of the Nile, dismantled 1971)', () => {
+  assert.ok(surroundings.includes('Plaque - Panorama of Cairo (Cairo and the Banks of the Nile, Emile Wauters 1880-1881, canvas dismantled 1971)'));
+});
+
+testCase('round 120: Horta pavilion pediment acroterion + 6 column abacus blocks', () => {
+  assert.ok(surroundings.includes('Horta pavilion pediment acroterion'));
+  assert.match(surroundings, /for \(let i = 0; i < 6; i\+\+\) box\(g, 1\.3, 0\.4, 1\.3, 300 - 7\.5 \+ i \* 3, 7\.75, -293\.8, materials\.paleStone, 'Horta pavilion column abacus'\)/);
+});
+
+testCase('round 121: chestnut avenue (Aesculus hippocastanum) double row on the central allee (22 trees)', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(trunkGeo, materials\.dark, 22\)/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(crownGeo, materials\.lawn, 22\)/);
+  assert.ok(surroundings.includes('Chestnut avenue trunks (Aesculus hippocastanum, double row on the central allee)'));
+});
+
+testCase('round 122: 1888 woodland rows - elms/lindens north, false acacias south, corner maples', () => {
+  assert.ok(surroundings.includes('1888 plantation elm/linden row'));
+  assert.ok(surroundings.includes('1888 plantation false-acacia row (avenue des Nerviens side)'));
+  assert.ok(surroundings.includes('1888 plantation maple trunk (corner)'));
+});
+
+testCase('round 123: remarkable trees - silver maple + Italian alder + register plaque (~15 trees)', () => {
+  assert.ok(surroundings.includes('Remarkable silver maple (Acer saccharinum) trunk'));
+  assert.ok(surroundings.includes('Remarkable Italian alder (Alnus cordata) trunk'));
+  assert.ok(surroundings.includes('registre des arbres remarquables du parc (~15 arbres)'));
+});
+
+testCase('round 124: flower carpet concentric pattern borders before the Merode fountain', () => {
+  assert.equal([...surroundings.matchAll(/Flower carpet pattern border \$\{k \+ 1\}\/3/g)].length, 1);
+  assert.match(surroundings, /for \(let k = 0; k < 3; k\+\+\)/);
+});
+
+testCase('round 125: playground equipment - swing frame + 2 seats, slide, spring rider', () => {
+  for (const n of ['Swing frame post', 'Swing beam', 'Swing seat', 'Slide platform', 'Slide chute', 'Spring rider spring', 'Spring rider']) {
+    assert.ok(surroundings.includes(n), n);
+  }
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Children playground equipment (swing/slide/spring rider)' && c.x === 250 && c.z === 90));
+});
+
+testCase('round 126: petanque terrain (1950s) - gravel court, jack circle, 3 boules', () => {
+  assert.ok(surroundings.includes('Petanque terrain gravel (1950s)'));
+  assert.ok(surroundings.includes('Petanque jack circle'));
+  assert.match(surroundings, /Petanque boule \$\{i \+ 1\}\/3/);
+});
+
+testCase('round 127: six Merode metro access kiosks with glazed canopies (opened 20 Sep 1976)', () => {
+  assert.match(surroundings, /Merode metro access \$\{n\} kiosk \(escalator, opened 20 Sep 1976\)/);
+  assert.match(surroundings, /Merode metro access \$\{n\} glazed canopy/);
+  assert.match(surroundings, /\[\[-12, 306, 1\], \[-2, 306, 4\], \[18, 316, 2\], \[30, 316, 8\], \[-30, 326, 3\], \[-48, 332, 7\]\]/);
+});
+
+testCase('round 128: square Princesse Jean de Merode (access 7 -> SNCB station) with tree and bench', () => {
+  assert.ok(surroundings.includes('Square Princesse Jean de Merode (metro access 7, direct link to SNCB Merode station)'));
+  assert.ok(surroundings.includes('Square Merode bench'));
+});
+
+testCase('round 129: semicircular sett ring (25 radial stones) around the arcade base on the esplanade', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(settGeo, materials\.pavingB, 25\)/);
+  assert.ok(surroundings.includes('Esplanade semicircular sett ring around the arcade base (25 radial stones)'));
+});
+
+testCase('round 130: 20 km de Bruxelles start/finish checkered band across the esplanade', () => {
+  assert.match(surroundings, /box\(g, 120, 0\.06, 1\.4, 0, 0\.25, -60, materials\.dark, '20 km de Bruxelles start\/finish checkered band across the esplanade'\)/);
+});
+
+testCase('round 131: 18 ventilation grilles along both N3 trench retaining walls', () => {
+  assert.match(surroundings, /for \(let i = 0; i < 9; i\+\+\)/);
+  assert.ok(surroundings.includes("'N3 trench ventilation grille'"));
+});
+
+testCase('round 132: pedestrian stair (7 steps) down into the N3 trench at its west end', () => {
+  assert.match(surroundings, /for \(let s = 0; s < 7; s\+\+\) box\(g, 4, 0\.32, 1\.0, 0, 0\.2 \+ s \* 0\.36, -298 \+ s \* 0\.95/);
+  assert.ok(surroundings.includes('N3 trench stair side wall'));
+});
+
+testCase('round 133: central reservation hedge on the avenue de Tervueren (once three roadways)', () => {
+  assert.match(surroundings, /box\(g, 2\.2, 0\.9, 250, 0, 0\.55, 140, materials\.green, 'Avenue de Tervueren central reservation hedge/);
+});
+
+testCase('round 134: 348 instanced railing posts along all four park perimeter railings', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(postGeo, materials\.dark, 348\)/);
+  assert.ok(surroundings.includes('Park perimeter railing posts (instanced along all four sides)'));
+});
+
+testCase('round 135: gate piers + lintels at the five remaining park accesses (Gaulois/Nerviens/Renaissance/Cortenbergh/Auderghem)', () => {
+  assert.match(surroundings, /Park gate lintel \(\$\{name\}\)/);
+  for (const g of ["'avenue des Gaulois east gate'", "'avenue des Nerviens south gate'", "'avenue de la Renaissance west gate'", "'avenue de Cortenbergh north-west access gate'", "'avenue d Auderghem south access gate'"]) {
+    assert.ok(surroundings.includes(g), g);
+  }
+});
+
+testCase('round 136: belvedere hill viewing terrace + railing ring + 12 posts', () => {
+  assert.ok(surroundings.includes('Belvedere hill viewing terrace (views back to the arcade)'));
+  assert.ok(surroundings.includes('Belvedere terrace railing ring'));
+  assert.match(surroundings, /for \(let i = 0; i < 12; i\+\+\)/);
+});
+
+testCase('round 137: Berlaymont grey louver bands (14 storeys x 4 faces = 56) + central orange panel', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(louverGeo, materials\.paleStone, 56\)/);
+  assert.ok(schuman.includes('Berlaymont central orange-panelled section'));
+  assert.ok(schuman.includes('color: 0xc96a2b'));
+});
+
+testCase('round 138: two 40 m concrete wing ridges on the Berlaymont star + collider raised to 106', () => {
+  assert.match(schuman, /for \(const dz of \[-30, 30\]\) box\(g, 76, 40, 5, 228, 84, 43 \+ dz/);
+  assert.ok(schuman.includes('Berlaymont 40 m concrete wing ridge'));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.schumanQuarter;
+  assert.ok(layout.some(c => c.name === 'Berlaymont star building (EC HQ)' && c.maxY === 106));
+});
+
+testCase('round 139: Charlemagne glass facade windows (1998 Helmut Jahn; 15 floors x 12 bays = 180)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 180\)/);
+  assert.ok(schuman.includes('Charlemagne glass facade windows (1998 Helmut Jahn renovation; 15 floors x 12 bays)'));
+});
+
+testCase('round 140: Europa lantern-shaped conference volume + roof cap (Samyn, completed Dec 2016)', () => {
+  assert.ok(schuman.includes('Europa lantern-shaped conference volume (elliptical floors, Samyn 2016)'));
+  assert.ok(schuman.includes('Europa lantern roof cap'));
+});
+
+testCase('round 141: Europa patchwork facade - 3,750 recycled wooden window frames (represented 200)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(frameGeo, materials\.warmStone, 200\)/);
+  assert.ok(schuman.includes('Europa patchwork facade of 3,750 recycled wooden window frames (represented as 200)'));
+});
+
+testCase('round 142: two Europa-Lipsius skyways + service tunnel', () => {
+  for (const n of ['Europa-Lipsius skyway 1', 'Europa-Lipsius skyway 2', 'Europa-Lipsius service tunnel']) {
+    assert.ok(schuman.includes(n), n);
+  }
+});
+
+testCase('round 143: Schuman island planting (6 trees) + 12 EU flag poles for Europe Day (9 May)', () => {
+  assert.ok(schuman.includes('Schuman island tree crown'));
+  assert.ok(schuman.includes('EU flag pole (Europe Day, 9 May)'));
+  assert.ok(schuman.includes('EU flag (blue with circle of stars) on the Schuman island'));
+});
+
+testCase('round 144: 40 radial sett joints across the Schuman roundabout ring', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(jointGeo, materials\.dark, 40\)/);
+  assert.ok(schuman.includes('Schuman roundabout radial sett joints (40 across the ring)'));
+});
+
+testCase('round 145: Justus Lipsius window grid (12 floors x 14 bays = 168, opened 1995)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 168\)/);
+  assert.ok(schuman.includes('Justus Lipsius window grid (12 floors x 14 bays, opened 1995)'));
+});
+
+testCase('round 146: Lex building window grid (8 floors x 6 bays = 48)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 48\)/);
+  assert.ok(schuman.includes('Lex building window grid (8 floors x 6 bays)'));
+});
+
+testCase('round 147: Berlaymont forecourt star paving (8 spokes, the EC emblem star)', () => {
+  assert.match(schuman, /for \(let k = 0; k < 8; k\+\+\)/);
+  assert.ok(schuman.includes('Berlaymont forecourt star paving spoke (the EC emblem star)'));
+});
+
+testCase('round 148: Schuman metro kiosk escalator stair + railings', () => {
+  assert.ok(schuman.includes('Schuman metro kiosk escalator stair'));
+  assert.ok(schuman.includes('Schuman kiosk escalator railing'));
+});
+
+testCase('round 149: Charlemagne entrance canopy + 2 columns (170 rue de la Loi)', () => {
+  assert.ok(schuman.includes('Charlemagne entrance canopy (170 rue de la Loi)'));
+  assert.ok(schuman.includes('Charlemagne canopy column'));
+});
+
+testCase('round 150: 12 stone benches ring the east great fountain basin', () => {
+  assert.match(surroundings, /Fountain basin bench \$\{i \+ 1\}\/12/);
+  assert.match(surroundings, /for \(let i = 0; i < 12; i\+\+\)/);
+});
+
+testCase('round 151: open-air cinema screen (summer drive-in) on the esplanade with 4 legs', () => {
+  assert.ok(surroundings.includes('Open-air cinema screen on the esplanade (summer drive-in cinema)'));
+  assert.ok(surroundings.includes('Cinema screen leg'));
+});
+
+testCase('round 152: rond-point Merode ring + planted island + 2 trees at the east park gate', () => {
+  assert.ok(surroundings.includes('Rond-point Merode ring at the east park gate (avenue de Tervueren)'));
+  assert.ok(surroundings.includes('Rond-point Merode planted island'));
+  assert.ok(surroundings.includes('Rond-point Merode tree crown'));
+});
+
+testCase('round 153: city-face access door to the exhibition room under the quadriga', () => {
+  assert.match(cinquantenaire, /box\(arch, 2, 3, 0\.15, 0, 42\.6, -3\.55, bronze, 'Quadriga pedestal city-face access door/);
+});
+
+testCase('round 154: 12 bluestone outer buttresses on the hemicycle rear wall', () => {
+  assert.match(cinquantenaire, /for \(let k = 0; k < 12; k\+\+\)/);
+  assert.match(cinquantenaire, /Hemicycle rear wall outer buttress \$\{k \+ 1\}\/12 \(bluestone\)/);
+});
+
+testCase('round 155: north hall skylight ridge lantern + 8 crest ornaments', () => {
+  assert.ok(cinquantenaire.includes('North hall skylight ridge lantern'));
+  assert.ok(cinquantenaire.includes('North hall skylight ridge crest ornament'));
+});
+
+testCase('round 156: south hall (Palais Mondial / Autoworld) skylight ridge lantern + crests', () => {
+  assert.ok(cinquantenaire.includes('South hall (Palais Mondial) skylight ridge lantern'));
+  assert.ok(cinquantenaire.includes('South hall skylight ridge crest ornament'));
+});
+
+testCase('round 157: 48 glass globes on the esplanade lamp heads', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(globeGeo, materials\.glass, 48\)/);
+  assert.ok(surroundings.includes('Esplanade lamp glass globes (48 heads)'));
+});
+
+testCase('round 158: 48 bench slats (3 x 16 park benches)', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(slatGeo, materials\.dark, 48\)/);
+  assert.ok(surroundings.includes('Park bench slats (3 per bench x 16 benches)'));
+});
+
+testCase('round 159: golden crescent on the mosque dome', () => {
+  assert.ok(surroundings.includes('Great Mosque dome crescent finial'));
+});
+
+testCase('round 160: IRPA 1962 entrance portico (4 columns, 5 windows, Renaissance side)', () => {
+  assert.ok(cinquantenaire.includes('IRPA 1962 entrance portico (avenue de la Renaissance side)'));
+  assert.ok(cinquantenaire.includes('IRPA portico column'));
+  assert.match(cinquantenaire, /IRPA portico window \$\{i \+ 1\}\/5/);
+});
