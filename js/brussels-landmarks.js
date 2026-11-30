@@ -8202,6 +8202,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 12.6, 0.8, 42.6, side * 45, 0.4, -33, ashlar, 'Rear wing plinth');
     }
+
+    // Hinge straps fasten the garden gate leaves to their piers.
+    for (const gx of [0, -26, 26]) {
+      for (const side of [-1, 1]) {
+        box(g, 0.25, 0.4, 0.08, gx + side * 1.6, 1.3, 14, gilded, 'Garden railing gate hinge');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
