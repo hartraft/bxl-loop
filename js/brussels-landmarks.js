@@ -8193,6 +8193,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 1.3, 1.6, 0.3, dx, 20.4, -54, stone, 'Rear range roof dormer');
       box(g, 0.85, 1.0, 0.34, dx, 20.4, -53.98, glass, 'Rear range dormer window');
     }
+
+    // A dormer pierces the south avant-corps slate roof above the pediment.
+    box(g, 1.4, 1.7, 0.3, 0, 22.2, -60, stone, 'South avant-corps roof dormer');
+    box(g, 0.9, 1.1, 0.34, 0, 22.2, -59.98, glass, 'South avant-corps dormer window');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

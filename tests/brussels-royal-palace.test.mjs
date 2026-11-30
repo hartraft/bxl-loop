@@ -4274,3 +4274,8 @@ testCase('Rear range roof dormers', () => {
   assert.match(palace, /'Rear range roof dormer'/);
   assert.match(palace, /'Rear range dormer window'/);
 });
+
+testCase('South avant-corps roof dormer', () => {
+  assert.match(palace, /'South avant-corps roof dormer'/);
+  assert.match(palace, /'South avant-corps dormer window'/);
+});
