@@ -25813,6 +25813,132 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2501-2550: dome glazing panes per pane (verriere 1893): 24 mullion bays x rows of curved glazing
+    // en.wikipedia Bourse Palace (large arched skylight / curved glazing since 1893); CRMS (verriere, fenetres oeil-de-boeuf); PR #137 round 103
+    {
+      const arr12_2501_0 = [
+        // Round 2501: glazing pane row 3/2 (higher/lower), bay 11/24 of the 1893 verriere at azimuth 150 deg
+        [5.8, 48.5, -10.046, 0, -2.618, 0],
+        // Round 2502: glazing pane row 3/2 (higher/lower), bay 12/24 of the 1893 verriere at azimuth 165 deg
+        [3.002, 48.5, -11.205, 0, -2.88, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.6, 0.06), materials.glass, arr12_2501_0.length);
+        const dummy = new THREE.Object3D();
+        arr12_2501_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_2501_0.length;
+        im.name = 'Bourse dome glazing panes (verre courbe 1893)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr13_2501_1 = [
+        // Round 2503: rib 1/8 segment 1/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0, 0],
+        // Round 2504: rib 1/8 segment 2/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.065, 0],
+        // Round 2505: rib 1/8 segment 3/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.131, 0],
+        // Round 2506: rib 1/8 segment 4/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.196, 0],
+        // Round 2507: rib 1/8 segment 5/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.262, 0],
+        // Round 2508: rib 1/8 segment 6/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.327, 0],
+        // Round 2509: rib 2/8 segment 1/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.393, 0],
+        // Round 2510: rib 2/8 segment 2/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.458, 0],
+        // Round 2511: rib 2/8 segment 3/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.524, 0],
+        // Round 2512: rib 2/8 segment 4/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.589, 0],
+        // Round 2513: rib 2/8 segment 5/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.654, 0],
+        // Round 2514: rib 2/8 segment 6/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.72, 0],
+        // Round 2515: rib 3/8 segment 1/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.785, 0],
+        // Round 2516: rib 3/8 segment 2/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.851, 0],
+        // Round 2517: rib 3/8 segment 3/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.916, 0],
+        // Round 2518: rib 3/8 segment 4/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.982, 0],
+        // Round 2519: rib 3/8 segment 5/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 1.047, 0],
+        // Round 2520: rib 3/8 segment 6/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 1.113, 0],
+        // Round 2521: rib 4/8 segment 1/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.178, 0],
+        // Round 2522: rib 4/8 segment 2/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.244, 0],
+        // Round 2523: rib 4/8 segment 3/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.309, 0],
+        // Round 2524: rib 4/8 segment 4/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.374, 0],
+        // Round 2525: rib 4/8 segment 5/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.44, 0],
+        // Round 2526: rib 4/8 segment 6/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.505, 0],
+        // Round 2527: rib 5/8 segment 1/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.571, 0],
+        // Round 2528: rib 5/8 segment 2/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.636, 0],
+        // Round 2529: rib 5/8 segment 3/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.702, 0],
+        // Round 2530: rib 5/8 segment 4/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.767, 0],
+        // Round 2531: rib 5/8 segment 5/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.833, 0],
+        // Round 2532: rib 5/8 segment 6/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.898, 0],
+        // Round 2533: rib 6/8 segment 1/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 1.963, 0],
+        // Round 2534: rib 6/8 segment 2/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.029, 0],
+        // Round 2535: rib 6/8 segment 3/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.094, 0],
+        // Round 2536: rib 6/8 segment 4/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.16, 0],
+        // Round 2537: rib 6/8 segment 5/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.225, 0],
+        // Round 2538: rib 6/8 segment 6/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.291, 0],
+        // Round 2539: rib 7/8 segment 1/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.356, 0],
+        // Round 2540: rib 7/8 segment 2/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.422, 0],
+        // Round 2541: rib 7/8 segment 3/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.487, 0],
+        // Round 2542: rib 7/8 segment 4/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.553, 0],
+        // Round 2543: rib 7/8 segment 5/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.618, 0],
+        // Round 2544: rib 7/8 segment 6/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.683, 0],
+        // Round 2545: rib 8/8 segment 1/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.749, 0],
+        // Round 2546: rib 8/8 segment 2/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.814, 0],
+        // Round 2547: rib 8/8 segment 3/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.88, 0],
+        // Round 2548: rib 8/8 segment 4/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.945, 0],
+        // Round 2549: rib 8/8 segment 5/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 3.011, 0],
+        // Round 2550: rib 8/8 segment 6/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 3.076, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14, 0.1, 5, 10, Math.PI / 6), materials.paleStone, arr13_2501_1.length);
+        const dummy = new THREE.Object3D();
+        arr13_2501_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr13_2501_1.length;
+        im.name = 'Bourse dome rib segments (arcs transversaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
