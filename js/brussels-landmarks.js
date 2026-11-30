@@ -15321,6 +15321,134 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 475: bus stop board on rue du Progrès (STIB 14/20/57/58/61/88 serve Gare du Nord).
     box(g, 0.25, 2.8, 0.25, 40, 1.4, 95.4, materials.dark, 'GdN rue du Progres bus stop pole');
     box(g, 2.2, 0.6, 0.1, 40, 2.7, 95.5, materials.enamelBlue, 'GdN bus stop sign (lignes 14 20 57 58 61 88)');
+    // Round 476: rue d'Aerschot carriageway east of the raised tracks (local z -126..-142).
+    // Heritage 24192: "Cette rue est bordée par le mur de soutènement des voies".
+    box(g, 340, 0.3, 16, 0, 0.15, -134, materials.pavingA, 'GdN rue d\'Aerschot carriageway (Aarschotstraat)');
+    // Round 477: sidewalk strip east of the carriageway.
+    box(g, 340, 0.34, 6, 0, 0.17, -146, materials.pavingB, 'GdN rue d\'Aerschot sidewalk');
+    // Round 478: carriageway kerb at the retaining wall.
+    box(g, 340, 0.22, 0.5, 0, 0.3, -126, materials.pavingEdge, 'GdN rue d\'Aerschot kerb (bordure, mur de soutènement)');
+    // Round 479: retaining wall facing on the rue d'Aerschot side — brick panels in chamfered
+    // blue-stone frames (heritage 24192: "mur de soutènement des voies, à panneaux de briques dans
+    // des encadrements biseautés en pierre bleue"), full 340 m length at z = -121.
+    {
+      const fr = new THREE.InstancedMesh(new THREE.BoxGeometry(7.4, 6.4, 0.4), materials.blueStone, 46);
+      const pn = new THREE.InstancedMesh(new THREE.BoxGeometry(6.6, 5.6, 0.25), materials.beigeBrick, 46);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 46; i++) {
+        d.position.set(-160 + i * 7.4, 4.2, -121.5);
+        d.updateMatrix(); fr.setMatrixAt(i, d.matrix);
+        d.position.set(-160 + i * 7.4, 4.2, -121.3);
+        d.updateMatrix(); pn.setMatrixAt(i, d.matrix);
+      }
+      fr.count = 46; fr.name = 'GdN rue d\'Aerschot retaining wall blue-stone frames (46 panneaux, encadrements biseautés)';
+      pn.count = 46; pn.name = 'GdN rue d\'Aerschot retaining wall brick panels (panneaux de briques)';
+      g.add(fr); g.add(pn);
+    }
+    // Round 480: blue-stone coping on the rue d'Aerschot retaining wall.
+    box(g, 340, 0.3, 1.0, 0, 7.5, -121.5, materials.blueStone, 'GdN rue d\'Aerschot wall coping (chaperon)');
+    // Round 481: wall weep holes, instanced at every other panel base.
+    {
+      const wh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 6), materials.dark, 23);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 23; i++) { d.position.set(-153 + i * 14.8, 0.4, -121.7); d.rotation.x = Math.PI / 2; d.updateMatrix(); wh.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      wh.count = 23; wh.name = 'GdN rue d\'Aerschot wall weep holes';
+      g.add(wh);
+    }
+    // Rounds 482-484: the three corridor stair entrances from rue d'Aerschot (return stairs,
+    // heritage 24192: "accessibles depuis la rue d'Aerschot, via des escaliers en retour") at x = -60, 0, +60.
+    // Round 482: entrance kiosk west (x=-60).
+    box(g, 6, 3.4, 5, -60, 1.7, -123.5, materials.paleStone, 'GdN rue d\'Aerschot corridor entrance kiosk west (x=-60)');
+    // Round 483: entrance kiosk central (x=0).
+    box(g, 6, 3.4, 5, 0, 1.7, -123.5, materials.paleStone, 'GdN rue d\'Aerschot corridor entrance kiosk central (x=0, départs)');
+    // Round 484: entrance kiosk east (x=+60).
+    box(g, 6, 3.4, 5, 60, 1.7, -123.5, materials.paleStone, 'GdN rue d\'Aerschot corridor entrance kiosk east (x=+60)');
+    // Round 485: kiosk glazed fronts.
+    for (const cx of [-60, 0, 60]) box(g, 4.4, 2.2, 0.15, cx, 1.6, -121.1, materials.glass, 'GdN corridor kiosk glazed front at x=' + cx);
+    // Round 486: kiosk roofs.
+    for (const cx of [-60, 0, 60]) box(g, 6.6, 0.3, 5.6, cx, 3.55, -123.5, materials.concrete, 'GdN corridor kiosk roof at x=' + cx);
+    // Round 487: kiosk M discs (premetro access).
+    for (const cx of [-60, 0, 60]) {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.1, 16), materials.enamelBlue, cx, 3.0, -120.9, 'GdN corridor kiosk M disc at x=' + cx);
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 488: kiosk steps down to street.
+    for (const cx of [-60, 0, 60]) box(g, 5, 0.18, 1.6, cx, 0.09, -122.8, materials.paleStone, 'GdN corridor kiosk step at x=' + cx);
+    // Round 489: rue d'Aerschot centre line.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.04, 0.15), materials.plaster, 30);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) { d.position.set(-160 + i * 11.5, 0.31, -134); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 30; cl.name = 'GdN rue d\'Aerschot centre line';
+      g.add(cl);
+    }
+    // Round 490: edge lines.
+    box(g, 340, 0.04, 0.12, 0, 0.31, -126.8, materials.plaster, 'GdN rue d\'Aerschot edge line west');
+    box(g, 340, 0.04, 0.12, 0, 0.31, -141.2, materials.plaster, 'GdN rue d\'Aerschot edge line east');
+    // Round 491: lamps along rue d'Aerschot, every 30 m.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 22);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 11; i++) { d.position.set(-150 + i * 30, 3.5, -126.6); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); d.position.set(-150 + i * 30, 3.5, -144.5); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = n; lm.name = 'GdN rue d\'Aerschot lamp posts (22)';
+      g.add(lm);
+    }
+    // Round 492: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), materials.glass, 22);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 11; i++) { d.position.set(-150 + i * 30, 7.15, -126.6); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); d.position.set(-150 + i * 30, 7.15, -144.5); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); }
+      lh.count = n; lh.name = 'GdN rue d\'Aerschot lamp heads';
+      g.add(lh);
+    }
+    // Round 493: enamel plaques "RUE D'AERSCHOT / AARSCHOTSTRAAT", 6.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.7, 2.6), materials.enamelBlue, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-130 + i * 50, 2.4, -126.3); d.rotation.y = Math.PI / 2; d.updateMatrix(); pl.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      pl.count = 6; pl.name = 'GdN rue d\'Aerschot enamel plaques (6)';
+      g.add(pl);
+    }
+    // Round 494: zebra crossing at bd Simon Bolivar (local x ≈ +70) across rue d'Aerschot.
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(14, 0.05, 0.6), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(70, 0.32, -128 + i * 2); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN rue d\'Aerschot zebra at bd Simon Bolivar';
+      g.add(zb);
+    }
+    // Round 495: kerb ramps + tactile strips at that crossing.
+    box(g, 3, 0.12, 1.4, 70, 0.36, -126.2, materials.pavingEdge, 'GdN Aerschot zebra kerb ramp west');
+    box(g, 3, 0.12, 1.4, 70, 0.36, -141.8, materials.pavingEdge, 'GdN Aerschot zebra kerb ramp east');
+    box(g, 3, 0.06, 0.8, 70, 0.39, -125.6, materials.pavingEdge, 'GdN Aerschot tactile strip west');
+    // Round 496: the planned full station entrance on rue d'Aerschot (en.wikipedia: "la Rue
+    // d'Aerschot [aura] une entrée à part entière") — entrance frame in the retaining wall at x=+20.
+    box(g, 8, 5, 1.2, 20, 3.5, -120.9, materials.paleStone, 'GdN rue d\'Aerschot station entrance frame (entree à part entière, prevue)');
+    // Round 497: entrance glazed doors.
+    box(g, 6, 3.4, 0.2, 20, 1.9, -120.6, materials.glass, 'GdN rue d\'Aerschot entrance glazed doors');
+    // Round 498: entrance canopy.
+    box(g, 9, 0.25, 3, 20, 4.6, -119.6, materials.concrete, 'GdN rue d\'Aerschot entrance canopy');
+    // Round 499: carriageway paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 16), materials.pavingEdge, 18);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 18; i++) { d.position.set(-160 + i * 20, 0.31, -134); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 18; pj.name = 'GdN rue d\'Aerschot carriageway joints';
+      g.add(pj);
+    }
+    // Round 500: gullies + manholes on rue d'Aerschot.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 10);
+      const mh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 14), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-150 + i * 33, 0.32, -126.3); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      for (let i = 0; i < 5; i++) { d.position.set(-130 + i * 60, 0.31, -134); d.updateMatrix(); mh.setMatrixAt(i, d.matrix); }
+      gg.count = 10; gg.name = 'GdN rue d\'Aerschot gullies';
+      mh.count = 5; mh.name = 'GdN rue d\'Aerschot manholes';
+      g.add(gg); g.add(mh);
+    }
     // __GDN_SURR_ROUNDS__
   });
 

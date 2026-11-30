@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 475;
+const EXPECTED_ROUNDS = 500;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -693,4 +693,27 @@ testCase('rounds 461-475: plaques + brackets, zebra + ramps + tactile + bollards
   assert.match(surroundings, /tg\.name = 'GdN rue du Progres sidewalk tree grates/);
   assert.match(surroundings, /tc\.name = 'GdN rue du Progres sidewalk crowns'/);
   assert.match(surroundings, /'GdN bus stop sign \(lignes 14 20 57 58 61 88\)'/);
+});
+
+testCase('rounds 476-481: rue d\'Aerschot carriageway/sidewalk/kerb, retaining wall 46 brick panels in chamfered blue-stone frames + coping + weep holes', () => {
+  assert.match(surroundings, /'GdN rue d\\'Aerschot carriageway \(Aarschotstraat\)'/);
+  assert.match(surroundings, /fr\.count = 46; fr\.name = 'GdN rue d\\'Aerschot retaining wall blue-stone frames/);
+  assert.match(surroundings, /pn\.count = 46; pn\.name = 'GdN rue d\\'Aerschot retaining wall brick panels/);
+  assert.match(surroundings, /'GdN rue d\\'Aerschot wall coping/);
+  assert.match(surroundings, /wh\.name = 'GdN rue d\\'Aerschot wall weep holes'/);
+});
+
+testCase('rounds 482-500: corridor kiosks + glazing + roofs + M discs + steps, centre/edge lines, lamps, plaques, zebra + ramps + tactile, planned full entrance, joints, gullies, manholes', () => {
+  assert.match(surroundings, /'GdN rue d\\'Aerschot corridor entrance kiosk central \(x=0, départs\)'/);
+  assert.match(surroundings, /'GdN corridor kiosk glazed front at x=' \+ cx/);
+  assert.match(surroundings, /'GdN corridor kiosk M disc at x=' \+ cx/);
+  assert.match(surroundings, /cl\.name = 'GdN rue d\\'Aerschot centre line'/);
+  assert.match(surroundings, /lm\.name = 'GdN rue d\\'Aerschot lamp posts \(22\)'/);
+  assert.match(surroundings, /pl\.name = 'GdN rue d\\'Aerschot enamel plaques \(6\)'/);
+  assert.match(surroundings, /zb\.name = 'GdN rue d\\'Aerschot zebra at bd Simon Bolivar'/);
+  assert.match(surroundings, /'GdN rue d\\'Aerschot station entrance frame/);
+  assert.match(surroundings, /'GdN rue d\\'Aerschot entrance canopy'/);
+  assert.match(surroundings, /pj\.name = 'GdN rue d\\'Aerschot carriageway joints'/);
+  assert.match(surroundings, /gg\.name = 'GdN rue d\\'Aerschot gullies'/);
+  assert.match(surroundings, /mh\.name = 'GdN rue d\\'Aerschot manholes'/);
 });
