@@ -9851,6 +9851,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const ha = hk * Math.PI / 4;
       cylinder(g, 0.6, 0.78, 1.0, Math.cos(ha) * 13.6, 0.5, 262 + Math.sin(ha) * 13.6, materials.paleStone, 8).name = 'Park Hermes bust pedestal';
     }
+
+    // Twelve slender columns ring the Cluysenaar bandstand kiosk of 1841.
+    for (let bc = 0; bc < 12; bc++) {
+      const ba = bc * Math.PI / 6;
+      cylinder(g, 0.14, 0.18, 3.8, -46 + Math.cos(ba) * 3.3, 2.4, 150 + Math.sin(ba) * 3.3, materials.dark, 8).name = 'Park main bandstand column';
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3239,3 +3239,7 @@ testCase('an upper basin tier crowns the main pond fountain', () => {
 testCase('pedestals carry the eight Hermes busts of the octagonal basin', () => {
   assert.match(palace, /'Park Hermes bust pedestal'/);
 });
+
+testCase('twelve columns ring the 1841 bandstand kiosk', () => {
+  assert.match(palace, /'Park main bandstand column'/);
+});
