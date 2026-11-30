@@ -1415,3 +1415,9 @@ test('rounds 524-543: Town Hall batch B — shaft corner ribs, sill bracket pair
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 544-563: Broodhuis batch B — keystone apex caps, gallery sill dripstones, top-rail trim, archivolt feet, cornice corbels, shaft ring balls, side mullions, side hood, gable apex finial, Mary pedestal, halberd butts, springer label stops, plinth trim, gallery arch braces, clock glazing bars, dome apex ball, urn finials, oculus diagonals, downpipe brackets, corbel caps', () => {
+  for (const s of ['gallery keystone apex caps', 'gallery sill dripstones', 'top rail gold trim', 'portal archivolt foot blocks', 'upper cornice corbels', 'shaft ring end balls', 'side window mullions', 'side entrance extra hood', 'gable apex gold finial', 'Virgin Mary pedestal', 'halberd butt spikes', 'springer label stops', 'plinth water table gold trim', 'gallery arch braces', 'clock glazing bars', 'dome apex gold ball', 'parapet urn finial balls', 'oculus diagonal tracery', 'downpipe bottom brackets', 'gallery corbel caps']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});

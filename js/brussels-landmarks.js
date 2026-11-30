@@ -4905,6 +4905,106 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 13; i++) { kh9.position.set(-width / 2 + 0.6 + i * (width - 1.2) / 12, height + 1.2, 0.6); kh9.updateMatrix(); mt.setMatrixAt(i, kh9.matrix); }
       mt.count = 13; mt.name = 'King’s House parapet merlon gold tips'; root.add(mt);
     }
+    const kh10 = new THREE.Object3D();
+    // R544: gold apex caps on the ground gallery arch keystones.
+    {
+      const ak = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.24, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh10.position.set(-width / 2 + bayW * (i + 0.5), 7.45, 0.28); kh10.updateMatrix(); ak.setMatrixAt(i, kh10.matrix); }
+      ak.count = bays; ak.name = 'King’s House gallery keystone apex caps'; root.add(ak);
+    }
+    // R545: dripstones under the first-gallery window sills.
+    {
+      const ds2 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.07, 0.22, 6), darkStone, bays);
+      for (let i = 0; i < bays; i++) { kh10.position.set(-width / 2 + bayW * (i + 0.5), 9.9, 0.3); kh10.updateMatrix(); ds2.setMatrixAt(i, kh10.matrix); }
+      ds2.count = bays; ds2.name = 'King’s House gallery sill dripstones'; root.add(ds2);
+    }
+    // R546: gilded trim along the ground gallery top rail.
+    box(root, width - 1.5, 0.04, 0.06, 0, 8.82, 0.52, materials.gold, 'King’s House gallery top rail gold trim');
+    // R547: side blocks on the portal archivolt feet.
+    {
+      const af2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.4, 0.5), darkStone, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set((i === 0 ? -1 : 1) * 1.55, 4.6, 0.24); kh10.updateMatrix(); af2.setMatrixAt(i, kh10.matrix); }
+      af2.count = 2; af2.name = 'King’s House portal archivolt foot blocks'; root.add(af2);
+    }
+    // R548: corbels under the upper cornice.
+    {
+      const cu = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.34, 0.4), trim, 20);
+      for (let i = 0; i < 20; i++) { kh10.position.set(-width / 2 + 0.6 + i * (width - 1.2) / 19, height - 0.9, 0.34); kh10.updateMatrix(); cu.setMatrixAt(i, kh10.matrix); }
+      cu.count = 20; cu.name = 'King’s House upper cornice corbels'; root.add(cu);
+    }
+    // R549: gilded balls at the tower shaft ring ends.
+    {
+      const re = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 6);
+      let n = 0;
+      for (let i = 0; i < 3; i++) for (const side of [-1, 1]) { kh10.position.set(side * 1.55, 10 + i * 8, towerZ); kh10.updateMatrix(); re.setMatrixAt(n++, kh10.matrix); }
+      re.count = n; re.name = 'King’s House shaft ring end balls'; root.add(re);
+    }
+    // R550: window mullion crosses in the side elevations.
+    {
+      const mc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 2.6, 0.06), trim, 8);
+      let n = 0;
+      for (const sx of [-1, 1]) for (let f = 0; f < 2; f++) for (let r = 0; r < 2; r++) { kh10.position.set(sx * (width / 2 + 0.08), 6 + f * 8, -depth / 2 + 3 + r * 5); kh10.updateMatrix(); mc.setMatrixAt(n++, kh10.matrix); }
+      mc.count = n; mc.name = 'King’s House side window mullions'; root.add(mc);
+    }
+    // R551: hood moulds over the side entrance.
+    box(root, 1.7, 0.14, 0.3, width / 2 + 0.12, 3.3, -depth / 2 + 4, trim, 'King’s House side entrance extra hood');
+    // R552: gilded finial on the central stepped gable apex.
+    mesh(root, new THREE.ConeGeometry(0.16, 0.5, 8), materials.gold, 0, height + 7.3, 0.3, 'King’s House gable apex gold finial');
+    // R553: pedestal under the Virgin Mary statue.
+    box(root, 0.6, 0.3, 0.3, 0, 18.9, 0.26, darkStone, 'King’s House Virgin Mary pedestal');
+    // R554: halberd butt spikes at the standard-bearers' feet.
+    {
+      const bs = new THREE.InstancedMesh(new THREE.ConeGeometry(0.05, 0.2, 6), materials.dark, 6);
+      for (let i = 0; i < 6; i++) { kh10.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 5, height - 0.1, 0.3); kh10.updateMatrix(); bs.setMatrixAt(i, kh10.matrix); }
+      bs.count = 6; bs.name = 'King’s House halberd butt spikes'; root.add(bs);
+    }
+    // R555: label stops at the ground arcade springers.
+    {
+      const ls2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.26, 0.4), darkStone, bays * 2);
+      let n = 0;
+      for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { kh10.position.set(x + side * (bayW / 2 - 0.1), 6.6, 0.3); kh10.updateMatrix(); ls2.setMatrixAt(n++, kh10.matrix); } }
+      ls2.count = n; ls2.name = 'King’s House springer label stops'; root.add(ls2);
+    }
+    // R556: gilded trim on the plinth water table edge.
+    box(root, width + 1.7, 0.04, 0.05, 0, 1.1, 0.55, materials.gold, 'King’s House plinth water table gold trim');
+    // R557: arch braces over the first-floor gallery arches.
+    {
+      const ab2 = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.1, 0.2), trim, bays);
+      for (let i = 0; i < bays; i++) { kh10.position.set(-width / 2 + bayW * (i + 0.5), 13.3, 0.3); kh10.updateMatrix(); ab2.setMatrixAt(i, kh10.matrix); }
+      ab2.count = bays; ab2.name = 'King’s House gallery arch braces'; root.add(ab2);
+    }
+    // R558: clock glass glazing bars.
+    {
+      const cg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 2.1, 0.04), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set(-0.5 + i, 29.0, towerZ + 1.46); kh10.updateMatrix(); cg.setMatrixAt(i, kh10.matrix); }
+      cg.count = 2; cg.name = 'King’s House clock glazing bars'; root.add(cg);
+    }
+    // R559: dome apex lightning finial ball.
+    mesh(root, new THREE.SphereGeometry(0.12, 10, 8), materials.gold, 0, 37.6, towerZ, 'King’s House dome apex gold ball');
+    // R560: parapet urn finial balls.
+    {
+      const uf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.2), height + 1.45, 0.6); kh10.updateMatrix(); uf.setMatrixAt(i, kh10.matrix); }
+      uf.count = 2; uf.name = 'King’s House parapet urn finial balls'; root.add(uf);
+    }
+    // R561: gable oculus tracery diagonals.
+    {
+      const od = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.05, 0.04), trim, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set(0, height + 5.0, 0.35); kh10.rotation.z = (i === 0 ? 1 : -1) * 0.7; kh10.updateMatrix(); od.setMatrixAt(i, kh10.matrix); kh10.rotation.z = 0; }
+      od.count = 2; od.name = 'King’s House gable oculus diagonal tracery'; root.add(od);
+    }
+    // R562: downpipe bottom brackets.
+    {
+      const db2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 0.3), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { kh10.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.3), 0.5, 0.3); kh10.updateMatrix(); db2.setMatrixAt(i, kh10.matrix); }
+      db2.count = 2; db2.name = 'King’s House downpipe bottom brackets'; root.add(db2);
+    }
+    // R563: corbel caps under the first-gallery corbels.
+    {
+      const cc2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { kh10.position.set(-width / 2 + bayW * (i + 0.5), 8.22, 0.52); kh10.updateMatrix(); cc2.setMatrixAt(i, kh10.matrix); }
+      cc2.count = bays; cc2.name = 'King’s House gallery corbel caps'; root.add(cc2);
+    }
   }
 
   function grandPlace(g) {
