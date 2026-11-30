@@ -10968,6 +10968,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 1.2, 0.9, 2.4, side * 26.5, 15.6, 401.8, materials.warmStone, 'Palace of the Nation architrave end block');
     }
+
+    // A frame lines the tympanum of the Palace of the Nation pediment.
+    box(g, 26, 0.3, 0.3, 0, 15.5, 402.5, materials.warmStone, 'Palace of the Nation pediment tympanum frame');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
