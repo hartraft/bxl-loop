@@ -2692,3 +2692,7 @@ testCase('keystones crown the south avant-corps windows', () => {
   assert.match(palace, /'South window keystone'/);
   assert.match(palace, /'South ground window keystone'/);
 });
+
+testCase('sills sit under the Place Royale colonnade windows', () => {
+  assert.match(palace, /'Place Royale colonnade window sill'/);
+});
