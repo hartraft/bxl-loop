@@ -1004,3 +1004,39 @@ testCase('round 168: six esplanade event flag poles with tricolours', () => {
   assert.ok(surroundings.includes('Esplanade event flag pole'));
   assert.match(surroundings, /Esplanade event flag tricolour stripe \$\{s \+ 1\}\/3/);
 });
+
+testCase('round 169: plaque - Bordiau 1880 temporary wooden arch (dismantled 1900)', () => {
+  assert.ok(cinquantenaire.includes('arc provisoire de Bordiau 1880 (panneaux de bois et ciment, demonte en 1900)'));
+});
+
+testCase('round 170: plaque - 1897 facsimile + Devis & Lynen quadriga canvas', () => {
+  assert.ok(cinquantenaire.includes('facsimile de l arc et toile du quadrige (Devis et Lynen, Exposition de Bruxelles 1897)'));
+});
+
+testCase('round 171: heritage plaque - classified 18.11.1976 / protected 29.06.1984 / 22.04.2004 / IRPA 29.11.2007', () => {
+  assert.ok(cinquantenaire.includes('site classe le 18.11.1976, arcade protegee le 29.06.1984, extension 22.04.2004, IRPA 29.11.2007'));
+});
+
+testCase('round 172: south wing city facade (Piron 1905-1906)', () => {
+  assert.match(cinquantenaire, /box\(g, 0\.6, 30, 60, -174\.3, 15, 196, stone, 'South wing city facade \(Leopold Piron, 1905-1906\)'\)/);
+});
+
+testCase('round 173: Nerviens rotunda (Bordiau 1904, built from 1905) + dome', () => {
+  assert.ok(cinquantenaire.includes('Rotonda along the avenue des Nerviens (Bordiau 1904, built from 1905)'));
+  assert.ok(cinquantenaire.includes('Nerviens rotunda dome'));
+});
+
+testCase('round 174: MRAH west cloister colonnade (Piron from 1908)', () => {
+  assert.ok(cinquantenaire.includes('MRAH west cloister column (Piron, from 1908)'));
+  assert.ok(cinquantenaire.includes('MRAH west cloister entablature (Piron, from 1908)'));
+});
+
+testCase('round 175: Autoworld sign on Girault 1908 portico (since 29 Sep 1986)', () => {
+  assert.ok(cinquantenaire.includes('Autoworld - musee de l automobile (depuis le 29 septembre 1986)'));
+});
+
+testCase('round 176: MRAH sign (since 22 Jul 1923) + 2 tricolour flag poles at the north hall', () => {
+  assert.ok(cinquantenaire.includes('Musee royal de l Armee et d Histoire militaire (depuis le 22 juillet 1923)'));
+  assert.ok(cinquantenaire.includes('MRAH entrance flag pole'));
+  assert.ok(cinquantenaire.includes('MRAH entrance Belgian tricolour stripe'));
+});

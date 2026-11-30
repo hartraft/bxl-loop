@@ -16774,6 +16774,40 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 20, 10, 8, 380, 5, -240, stone, 'IRPA 1962 entrance portico (avenue de la Renaissance side)');
     for (const dx of [-8, -3, 3, 8]) cylinder(g, 0.5, 0.6, 10, 380 + dx, 5, -236.2, stone, 10).name = 'IRPA portico column';
     for (let i = 0; i < 5; i++) box(g, 3, 6, 0.3, 380 - 8 + i * 4, 5, -235.8, materials.glass, `IRPA portico window ${i + 1}/5`);
+    // Round 169: plaque recalling Bordiau's original single arch of the 1880 National Exhibition
+    // - only the column bases were built in stone, the rest in wooden panels, dismantled in 1900
+    // (en Wikipedia, Cinquantenaire; monument.heritage.brussels 10005026).
+    box(g, 2, 1.2, 2, -30, 0.6, -100, stone, 'Plaque plinth - arc provisoire de 1880');
+    box(g, 5, 1.1, 0.15, -30, 2.2, -98.9, materials.dark, 'Plaque - arc provisoire de Bordiau 1880 (panneaux de bois et ciment, demonte en 1900)');
+    // Round 170: plaque recalling the 1897 facsimile of the arch and the monumental canvas of the
+    // quadriga by Devis and Lynen shown at the Brussels International Exposition of 1897.
+    box(g, 2, 1.2, 2, 30, 0.6, -100, stone, 'Plaque plinth - facsimile 1897');
+    box(g, 5, 1.1, 0.15, 30, 2.2, -98.9, materials.dark, 'Plaque - facsimile de l arc et toile du quadrige (Devis et Lynen, Exposition de Bruxelles 1897)');
+    // Round 171: heritage plaque on the western entrance pedestal - the Cinquantenaire site was
+    // classified by Royal Decree of 18 November 1976, the arcade protected on 29 June 1984, the
+    // museum buildings by extension of 22 April 2004, the IRPA on 29 November 2007.
+    box(g, 2.2, 1.1, 0.12, 15, 5.15, -277.35, materials.gold, 'Plaque patrimoine - site classe le 18.11.1976, arcade protegee le 29.06.1984, extension 22.04.2004, IRPA 29.11.2007');
+    // Round 172: the city-side facade of the south wing, built 1905-1906 by Leopold Piron,
+    // inspired by the temporary materials screen of the 1888 Concours (monument.heritage.brussels).
+    box(g, 0.6, 30, 60, -174.3, 15, 196, stone, 'South wing city facade (Leopold Piron, 1905-1906)');
+    // Round 173: the rotunda and facade along the avenue des Nerviens, designed by Bordiau in 1904
+    // and built from 1905 (monument.heritage.brussels 10005026).
+    cylinder(g, 12, 13, 16, -280, 8, 230, stone, 16).name = 'Rotonda along the avenue des Nerviens (Bordiau 1904, built from 1905)';
+    mesh(g, new THREE.SphereGeometry(12, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), roof, -280, 16, 230, 'Nerviens rotunda dome');
+    // Round 174: the west-wing cloister of the Royal Museums of Art and History, built by Leopold
+    // Piron from 1908 - a colonnade with entablature on the park side of the north hall.
+    for (let i = 0; i < 8; i++) cylinder(g, 0.7, 0.85, 10, 100, 5, 20 + i * 10, stone, 12).name = 'MRAH west cloister column (Piron, from 1908)';
+    box(g, 2, 1.2, 90, 100, 10.6, 65, cutStone, 'MRAH west cloister entablature (Piron, from 1908)');
+    // Round 175: the Autoworld sign on Girault's 1908 portico of the south hall (Palais Mondial) -
+    // the automobile museum has been there since 29 September 1986.
+    box(g, 12, 1.8, 0.3, -82, 19, 66.2, materials.gold, 'Autoworld - musee de l automobile (depuis le 29 septembre 1986)');
+    // Round 176: the Royal Museum of the Armed Forces sign on the north hall park facade (sole
+    // tenant since 22 July 1923, inaugurated by Albert I) + two Belgian tricolour flag poles.
+    box(g, 12, 1.8, 0.3, 140, 22, 100.8, materials.gold, 'Musee royal de l Armee et d Histoire militaire (depuis le 22 juillet 1923)');
+    for (const fx of [120, 160]) {
+      cylinder(g, 0.07, 0.09, 9, fx, 4.5, 100, materials.dark, 6).name = 'MRAH entrance flag pole';
+      for (let s = 0; s < 3; s++) box(g, 0.02, 1.1, 1.6, fx + 0.85, 8.2, 100 - 0.8 + s * 0.53, [flagBlack, flagYellow, flagRed][s], 'MRAH entrance Belgian tricolour stripe');
+    }
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
