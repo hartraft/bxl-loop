@@ -11288,6 +11288,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap slab finishes the top of the Godfrey pedestal.
     box(g, 6.4, 0.25, 6.4, 0, 4.12, 500, materials.paleStone, 'Place Royale Godfrey pedestal cap');
+
+    // Lamp standards light the Boulevard du Régent.
+    for (let i = 0; i < 5; i++) {
+      const lz = -125;
+      const lx = -250 + i * 32;
+      cylinder(g, 0.07, 0.11, 5, lx, 2.5, lz - 10.5, materials.dark, 8).name = 'Boulevard du Régent lamp';
+      mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.glass, lx, 5.2, lz - 10.5, 'Boulevard du Régent lamp globe');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
