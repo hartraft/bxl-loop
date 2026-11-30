@@ -3068,3 +3068,7 @@ testCase('sills sit under the Palace of the Nation wing end windows', () => {
 testCase('cap strips finish the park railing plinths', () => {
   assert.match(palace, /'Park railing plinth cap'/);
 });
+
+testCase('thin caps finish the first string courses of both wings', () => {
+  assert.match(palace, /'Wing first string course cap'/);
+});

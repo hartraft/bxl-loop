@@ -7459,6 +7459,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Thin caps finish the first string courses of both palace wings.
+    for (const x of wingXs) {
+      box(g, wingW + 1.2, 0.06, wingD + 1.0, x, 7.67, facadeZ, moulding, 'Wing first string course cap');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
