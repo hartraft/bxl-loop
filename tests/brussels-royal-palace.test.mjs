@@ -4193,3 +4193,7 @@ testCase('Garden walk bollard lamps', () => {
 testCase('Terminal pavilion window lintels', () => {
   assert.match(palace, /'Terminal pavilion window lintel'/);
 });
+
+testCase('Pavilion dormer lintels', () => {
+  assert.match(palace, /'Pavilion dormer lintel'/);
+});
