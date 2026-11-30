@@ -2971,3 +2971,7 @@ testCase('sills sit under the pavilion outer-face windows', () => {
 testCase('highlights crown the Rue Royale tree crowns', () => {
   assert.match(palace, /'Rue Royale crown highlight'/);
 });
+
+testCase('lintels crown the pavilion outer-face windows', () => {
+  assert.match(palace, /'Pavilion window lintel'/);
+});

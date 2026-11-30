@@ -7382,6 +7382,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Lintels crown the pavilion outer-face windows on both end pavilions.
+    for (const side of [-1, 1]) {
+      for (let f = 0; f < 2; f++) {
+        for (let i = 0; i < 3; i++) {
+          box(g, 0.3, 0.2, 2.3, side * 80.12, 13 + f * 5.5 + 1.8, -5 - i * 5, moulding, 'Pavilion window lintel');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
