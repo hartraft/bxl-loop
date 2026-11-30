@@ -10614,6 +10614,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A coping cap finishes the Academy Palace Rue Ducale boundary wall.
     box(g, 1.2, 0.2, 61, -204, 3.3, 36, materials.warmStone, 'Academy boundary wall cap');
+
+    // A small pediment crowns the BELvue corner pavilion on the square facade.
+    const bvPed = new THREE.Shape();
+    bvPed.moveTo(-6, 0); bvPed.lineTo(6, 0); bvPed.lineTo(0, 2.2); bvPed.closePath();
+    mesh(g, new THREE.ShapeGeometry(bvPed), materials.warmStone, 168, 23.2, 21.3, 'BELvue pavilion pediment');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
