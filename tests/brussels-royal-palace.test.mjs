@@ -4481,3 +4481,7 @@ testCase('Rear range rear window reveals', () => {
 testCase('South avant-corps window reveals', () => {
   assert.match(palace, /'South avant-corps window reveal'/);
 });
+
+testCase('Cour d’honneur south gate leaf', () => {
+  assert.match(palace, /'Cour d’honneur south gate leaf'/);
+});
