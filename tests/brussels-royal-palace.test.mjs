@@ -2606,3 +2606,7 @@ testCase('sill bands run under the south avant-corps windows', () => {
   assert.match(palace, /'South window sill band'/);
   assert.match(palace, /'South ground sill band'/);
 });
+
+testCase('a stone base anchors the Place Royale square lamp', () => {
+  assert.match(palace, /'Place Royale lamp base'/);
+});

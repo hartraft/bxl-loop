@@ -8977,6 +8977,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
     }
     prcdD.count = prcdi; prcdD.name = 'Place Royale colonnade dentil'; g.add(prcdD);
+
+    // A stone base anchors the Place Royale square lamp.
+    box(g, 0.3, 0.2, 0.3, 0, 0.1, 483, materials.paleStone, 'Place Royale lamp base');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
