@@ -15797,9 +15797,17 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.3, 8, 6), stone, x + side * 0.9, 36.6, z, 'Side facade attic allegory (A. Fassin / A. Cattier)');
       }
     }
+    // Chimney stacks rising from the north and south range roofs.
+    for (const cx of [-40, 40]) for (const cz of [70, -70]) {
+      box(g, 1.6, 3.2, 1.6, cx, 35.8, cz, weathered, 'Range chimney stack');
+      box(g, 2.0, 0.5, 2.0, cx, 37.65, cz, stone, 'Range chimney cap');
+    }
     // Terrace balustrade and retaining edge, kept distinct from the surrounding streets.
     for (let x = -88; x <= 88; x += 4) {
       box(g, 0.5, 1.2, 0.5, x, 3.9, 88.5, weathered, 'Forecourt terrace baluster');
+    }
+    for (const sx of [-1, 1]) for (let z = 0; z <= 88; z += 4) {
+      box(g, 0.5, 1.2, 0.5, sx * 88.5, 3.9, z, weathered, 'Terrace balustrade (side coping edge)');
     }
     // Retaining wall along the esplanade edge, split around the central stair corridor so the
     // monumental emmarchement passes through it unobstructed. The opening (|x| < 38) matches
