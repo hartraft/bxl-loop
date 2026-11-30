@@ -2644,3 +2644,7 @@ testCase('an acroterion crowns the south avant-corps pediment apex', () => {
 testCase('cap strips finish the Place Royale colonnade plinths', () => {
   assert.match(palace, /'Place Royale colonnade plinth cap'/);
 });
+
+testCase('cap strips finish the Place Royale colonnade cornices', () => {
+  assert.match(palace, /'Place Royale colonnade cornice cap'/);
+});

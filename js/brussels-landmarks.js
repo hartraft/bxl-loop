@@ -9023,6 +9023,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 6.6, 0.08, 60.6, side * 36, 0.54, 500, materials.warmStone, 'Place Royale colonnade plinth cap');
     }
+
+    // Cap strips finish the cornices of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.6, 0.08, 60.6, side * 36, 9.54, 500, materials.warmStone, 'Place Royale colonnade cornice cap');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
