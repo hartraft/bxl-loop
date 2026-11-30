@@ -7761,6 +7761,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A gilded ring frames the semicircular fanlight over the central entrance.
     mesh(g, new THREE.TorusGeometry(2.25, 0.09, 8, 32, Math.PI), gilded, 0, 6.4, centralFace + 0.34, 'Central fanlight gold ring');
+
+    // Garlands hang beneath the keystone of each wing arcade.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        mesh(g, new THREE.TorusGeometry(0.55, 0.07, 6, 12, Math.PI), moulding, bx, 6.15, facadeZ + 0.2, 'Wing arcade keystone garland');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

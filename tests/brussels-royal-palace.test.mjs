@@ -3560,3 +3560,7 @@ testCase('a cap strip crowns the south avant-corps roof', () => {
 testCase('Central fanlight gold ring', () => {
   assert.match(palace, /'Central fanlight gold ring'/);
 });
+
+testCase('Wing arcade keystone garlands', () => {
+  assert.match(palace, /'Wing arcade keystone garland'/);
+});
