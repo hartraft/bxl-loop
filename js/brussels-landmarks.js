@@ -11278,6 +11278,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.14, 8, 6), materials.gold, side * 3.5, 5.45, 430 + i * 20, 'Rue Royale lamp crown');
       }
     }
+
+    // Springer blocks carry the foot of each Place Royale arcade arch.
+    for (let i = 0; i < 9; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 0.45, 0.45, 0.4, -24 + i * 6 + side * 1.6, 4.5, 496.1, materials.warmStone, 'Place Royale arcade springer');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
