@@ -9093,6 +9093,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.35, 7, 0.4, side * 2.15, 3.5, 496.0, materials.warmStone, 'Place Royale facade door jamb');
     }
+
+    // A circular medallion marks the centre of the Place Royale sett square.
+    cylinder(g, 3, 3, 0.1, 0, 0.05, 483, materials.pavingB, 20).name = 'Place Royale square medallion';
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -2705,3 +2705,7 @@ testCase('stone surrounds frame the south avant-corps windows', () => {
   assert.match(palace, /'South window surround'/);
   assert.match(palace, /'South ground window surround'/);
 });
+
+testCase('a circular medallion marks the centre of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square medallion'/);
+});
