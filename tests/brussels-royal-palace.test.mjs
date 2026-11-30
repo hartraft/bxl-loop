@@ -4522,3 +4522,7 @@ testCase('Academy garden urn', () => {
 testCase('BELvue north window keystones', () => {
   assert.match(palace, /'BELvue north window keystone'/);
 });
+
+testCase('BELvue cornice water table', () => {
+  assert.match(palace, /'BELvue cornice water table'/);
+});

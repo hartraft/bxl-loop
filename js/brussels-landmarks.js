@@ -11505,6 +11505,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 0.35, 0.4, 0.35, 168 - 13 + i * 6.5, 13.65, 50.1, materials.warmStone, 'BELvue north window keystone');
     }
+
+    // A water-table slab tops the BELvue main cornice.
+    box(g, 38.8, 0.16, 30.8, 168, 23.12, 36, materials.warmStone, 'BELvue cornice water table');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
