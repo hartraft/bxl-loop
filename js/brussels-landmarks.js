@@ -11108,6 +11108,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.4, 0.9, 0.5, side * 91.2, qy, 413.4, materials.warmStone, 'Palace of the Nation wing end quoin');
       }
     }
+
+    // The main door of the Academy Palace opens under its portico.
+    box(g, 4, 8, 0.3, -168, 4, 20.95, materials.dark, 'Academy Palace main door');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
