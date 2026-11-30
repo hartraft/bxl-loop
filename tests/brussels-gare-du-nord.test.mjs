@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 385;
+const EXPECTED_ROUNDS = 400;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -582,4 +582,27 @@ testCase('rounds 371-385: canopy columns, bench, timetable case, M disc, stop na
   assert.match(gdn, /'GdN tram point machine housing/);
   assert.match(gdn, /'GdN forecourt cable duct/);
   assert.match(gdn, /xc\.name = 'GdN forecourt track crossing slabs/);
+});
+
+testCase('rounds 386-394: premetro tunnel exit portal (north, along rue du Progres) + lintel + M disc + track stub + wings + lighting + bollards + north paving/kerb', () => {
+  assert.match(gdn, /'GdN premetro tunnel exit portal \(sortie du tunnel, nord\)'/);
+  assert.match(gdn, /'GdN premetro portal lintel'/);
+  assert.match(gdn, /'GdN premetro tunnel exit M disc/);
+  assert.match(gdn, /'GdN premetro surface track north stub rail east'/);
+  assert.match(gdn, /'GdN premetro portal east wing'/);
+  assert.match(gdn, /'GdN premetro portal lighting strip'/);
+  assert.match(gdn, /bb\.name = 'GdN north forecourt boundary bollards'/);
+  assert.match(gdn, /'GdN north forecourt paving extension'/);
+  assert.match(gdn, /'GdN north forecourt kerb'/);
+});
+
+testCase('rounds 395-400: socle name strip + backing, sett diamonds, wheel stops, cable ramps, night-glow registration for the station glazing', () => {
+  assert.match(gdn, /'GdN socle name strip GARE DU NORD \/ NOORDSTATION/);
+  assert.match(gdn, /'GdN socle name strip backing'/);
+  assert.match(gdn, /sd\.name = 'GdN forecourt sett diamonds/);
+  assert.match(gdn, /ws\.name = 'GdN forecourt wheel stops/);
+  assert.match(gdn, /cp\.name = 'GdN forecourt cable ramp protectors/);
+  assert.match(gdn, /nightGlowMats\.push\(gdnGlow\)/);
+  assert.match(gdn, /o\.name\.startsWith\('GdN west facade windows'\)/);
+  assert.match(gdn, /g\.userData\.nightGlowRegistered = true/);
 });

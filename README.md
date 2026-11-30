@@ -54,7 +54,7 @@ Everything goes through RPCs (`slop_join`, `slop_load`, `slop_save`, `slop_finis
 - `js/geo-frame.js`: world frame (Brussels). Origin is the Grand-Place; +x east, +z south; metres.
 - `js/brx-geodata.js`, `js/brussels-world.js`, `js/brussels-config.js`: baked map data + world queries (ground height, bridges, water, nearest road).
 - `js/brussels-city.js`, `js/city/*`, `js/street-details.js`, `js/trees.js`, `js/tsl-materials.js`: buildings, roads, the canal, bridges, parks, street furniture.
-- `js/brussels-landmarks.js`: the Grand-Place, Manneken Pis, Mont des Arts, Royal Palace, St Michael and St Gudula Cathedral, Palace of Justice, Cinquantenaire, European Parliament, Koekelberg Basilica.
+- `js/brussels-landmarks.js`: the Grand-Place, Manneken Pis, Mont des Arts, Royal Palace, St Michael and St Gudula Cathedral, Palace of Justice, Cinquantenaire, European Parliament, Koekelberg Basilica, Bruxelles Bourse, Gare du Nord.
 - `js/brussels-vehicles.js`, `js/controllers.js`: vehicles and player physics.
 - `js/road-network.js`, `js/traffic-sim.js`, `js/traffic.js`, `js/road-paint.js`, `js/pedestrians.js`: right-hand traffic, signals, roundabouts and pedestrians.
 - `js/brussels-map.js`, `js/lighting.js`, `js/post-processing.js`, `js/brussels-ui.js`: map, time/weather and HUD.

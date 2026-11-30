@@ -14793,6 +14793,77 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       xc.count = 6; xc.name = 'GdN forecourt track crossing slabs (passages à niveau pietons)';
       g.add(xc);
     }
+    // Round 386: premetro tunnel exit portal at the north end of the forecourt, along rue du Progres
+    // (fr.wikipedia Gare du Nord prémétro: "au nord de la gare, le long de la rue du Progrès se situe
+    // la sortie du tunnel du prémétro").
+    box(g, 12, 5, 1.0, -150, 2.5, 15.5, materials.paleStone, 'GdN premetro tunnel exit portal (sortie du tunnel, nord)');
+    // Round 387: portal lintel band.
+    box(g, 12.6, 0.6, 1.2, -150, 5.3, 15.5, materials.concrete, 'GdN premetro portal lintel');
+    // Round 388: M disc over the tunnel exit.
+    {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20), materials.enamelBlue, -150, 6.2, 16.1, 'GdN premetro tunnel exit M disc (disque M, sortie nord)');
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 389: tram tracks continuing out of the portal to the north (stub).
+    box(g, 60, 0.12, 0.18, -180, 0.34, 13.0, materials.dark, 'GdN premetro surface track north stub rail west');
+    box(g, 60, 0.12, 0.18, -180, 0.34, 18.0, materials.dark, 'GdN premetro surface track north stub rail east');
+    // Round 390: portal retaining wings.
+    box(g, 0.8, 5, 10, -156.4, 2.5, 15.5, materials.concrete, 'GdN premetro portal west wing');
+    box(g, 0.8, 5, 10, -143.6, 2.5, 15.5, materials.concrete, 'GdN premetro portal east wing');
+    // Round 391: portal lighting strip.
+    box(g, 11, 0.1, 0.12, -150, 4.9, 16.05, materials.glass, 'GdN premetro portal lighting strip');
+    // Round 392: boundary bollards at the north forecourt edge.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-128 + i * 20, 0.45, 29); d.updateMatrix(); bb.setMatrixAt(i, d.matrix); }
+      bb.count = 8; bb.name = 'GdN north forecourt boundary bollards';
+      g.add(bb);
+    }
+    // Round 393: north forecourt paving extension.
+    box(g, 120, 0.3, 14, -90, 0.15, 37, materials.pavingA, 'GdN north forecourt paving extension');
+    // Round 394: north kerb.
+    box(g, 120, 0.25, 0.5, -90, 0.32, 44, materials.pavingEdge, 'GdN north forecourt kerb');
+    // Round 395: station name in relief on the socle (lettering strip, no operator logos).
+    box(g, 30, 1.1, 0.18, 0, 2.2, 0.25, materials.dark, 'GdN socle name strip GARE DU NORD / NOORDSTATION (lettrage en relief)');
+    // Round 396: name strip backing plate.
+    box(g, 30.6, 1.3, 0.12, 0, 2.2, 0.22, materials.paleStone, 'GdN socle name strip backing');
+    // Round 397: forecourt sett diamond accents.
+    {
+      const sd = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.06, 1.2), materials.pavingB, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 12; i++) { d.position.set(-66 + i * 12, 0.32, 20 + (i % 2) * 4); d.rotation.y = Math.PI / 4; d.updateMatrix(); sd.setMatrixAt(n++, d.matrix); d.rotation.set(0, 0, 0); }
+      sd.count = n; sd.name = 'GdN forecourt sett diamonds (diamants)';
+      g.add(sd);
+    }
+    // Round 398: forecourt wheel-stop blocks at the kerb.
+    {
+      const ws = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.18, 0.3), materials.pavingEdge, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-114 + i * 12, 0.38, 29.2); d.updateMatrix(); ws.setMatrixAt(i, d.matrix); }
+      ws.count = 20; ws.name = 'GdN forecourt wheel stops (butées de roue)';
+      g.add(ws);
+    }
+    // Round 399: forecourt surface-mounted cable protectors at the tram crossing.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.09, 2.6), materials.canvas, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-30 + i * 20, 0.36, 15.5); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 4; cp.name = 'GdN forecourt cable ramp protectors (passages de cables)';
+      g.add(cp);
+    }
+    // Round 400: register the station glazing for night glow — the real hall and facade windows
+    // glow warm after dark (like the Grand-Place windows) while the clock faces stay lit.
+    {
+      const gdnGlow = materials.glass.clone();
+      gdnGlow.emissive = new THREE.Color(0x000000);
+      nightGlowMats.push(gdnGlow);
+      g.traverse((o) => {
+        if (o.name && (o.name.startsWith('GdN west facade windows') || o.name.startsWith('GdN central body clerestory') || o.name.startsWith('GdN hall pendant') || o.name.startsWith('GdN counter glazing') || o.name.startsWith('GdN mezzanine office') || o.name.startsWith('GdN central body office') || o.name.startsWith('GdN hall-to-platform openings'))) o.material = gdnGlow;
+      });
+      g.userData.nightGlowRegistered = true;
+    }
     // __GDN_ROUNDS__
   });
 
