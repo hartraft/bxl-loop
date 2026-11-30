@@ -4056,3 +4056,7 @@ testCase('Place Royale colonnade capitals', () => {
 testCase('Godfrey rider arm', () => {
   assert.match(palace, /'Godfrey rider arm'/);
 });
+
+testCase('Portico arch inner archivolts', () => {
+  assert.match(palace, /'Portico arch inner archivolt'/);
+});

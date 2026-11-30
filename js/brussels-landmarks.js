@@ -8049,6 +8049,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.7, 0.08, 0.08, side * 9.6, 3.4, centralFace + 1.6, bronze, 'Perron lamp crossbar');
     }
+
+    // Inner archivolt rings line the inside of each portico entrance arch.
+    for (let i = 0; i < 5; i++) {
+      mesh(g, new THREE.TorusGeometry(2.9, 0.09, 8, 24, Math.PI), ashlar, -10 + i * 5, 8.5, centralFace + 0.36, 'Portico arch inner archivolt');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
