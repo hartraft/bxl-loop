@@ -10605,6 +10605,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the architrave of the Palace of the Nation peristyle.
     box(g, 53, 0.12, 2.5, 0, 16.35, 401.8, materials.warmStone, 'Palace of the Nation architrave cap');
+
+    // A cornice outlines the Palace of the Nation pediment.
+    box(g, 30, 0.3, 0.5, 0, 15.35, 402.6, materials.warmStone, 'Palace of the Nation pediment cornice');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
