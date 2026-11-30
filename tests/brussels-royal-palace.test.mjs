@@ -4586,3 +4586,7 @@ testCase('South avant-corps fanlight bar', () => {
 testCase('Cour d’honneur medallion ring', () => {
   assert.match(palace, /'Cour d’honneur medallion ring'/);
 });
+
+testCase('Perron lamp globe cages', () => {
+  assert.match(palace, /'Perron lamp globe cage'/);
+});

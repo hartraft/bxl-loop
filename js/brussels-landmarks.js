@@ -8364,6 +8364,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A ring frames the central medallion of the Cour d'honneur.
     const cmr = mesh(g, new THREE.TorusGeometry(3.3, 0.08, 8, 28), moulding, 0, 0.12, -37, 'Cour d’honneur medallion ring');
     cmr.rotation.x = Math.PI / 2;
+
+    // Glass cages protect the gilded globes of the perron lamps.
+    for (const side of [-1, 1]) {
+      cylinder(g, 0.5, 0.5, 0.9, side * 9.6, 4.5, centralFace + 1.6, glass, 10).name = 'Perron lamp globe cage';
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
