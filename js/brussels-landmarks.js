@@ -10887,6 +10887,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 0.08, 0.08, side * 3.5, 5.0, 430 + i * 20, materials.dark, 'Rue Royale lamp bracket');
       }
     }
+
+    // Hoods cap the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.6, 0.18, 0.35, -27 + i * 6.75, 10.9, 496.0, materials.warmStone, 'Place Royale window hood');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

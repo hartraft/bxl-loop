@@ -4044,3 +4044,7 @@ testCase('Park gate leaf hinges', () => {
 testCase('Rue Royale lamp brackets', () => {
   assert.match(palace, /'Rue Royale lamp bracket'/);
 });
+
+testCase('Place Royale window hoods', () => {
+  assert.match(palace, /'Place Royale window hood'/);
+});
