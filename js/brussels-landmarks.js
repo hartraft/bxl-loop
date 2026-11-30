@@ -7699,6 +7699,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A gilded ball crowns the palace flag staff on the dome lantern.
     mesh(g, new THREE.SphereGeometry(0.16, 10, 8), gilded, 0, 46.5, -1, 'Flag staff ball');
+
+    // Quoin chains strengthen the facade corners of the two terminal pavilions.
+    for (const x of [-76, 76]) {
+      for (const qs of [-1, 1]) {
+        for (let qy = 1; qy < 23; qy += 1.6) {
+          box(g, 0.5, 0.9, 0.3, x + qs * 3.9, qy, 9.6, ashlar, 'Pavilion quoin');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

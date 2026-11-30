@@ -3473,3 +3473,7 @@ testCase('hoods cap the wing mansard dormers', () => {
 testCase('a gilded ball crowns the palace flag staff', () => {
   assert.match(palace, /'Flag staff ball'/);
 });
+
+testCase('quoin chains strengthen the terminal pavilion corners', () => {
+  assert.match(palace, /'Pavilion quoin'/);
+});
