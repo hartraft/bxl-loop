@@ -1841,3 +1841,9 @@ test('rounds 1941-1960: square batch S — cobble vertical joint beads, kerb bot
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1961-1980: guild-house set U — arch outer edge pins, lintel top beads, keystone top studs, pier top dots, awning mid rail pins, valance top beads, fanlight upper arc studs, door panel mid dots, window sill top pins, window hood bottom beads, shutter bottom rail studs, cornice top rear pins, modillion side tips, oculus upper half beads, attic mullion caps, pediment base corners, chimney pot mouths, ridge mid pins, rear window sills, emblem shield top dot', () => {
+  for (const s of ['arch outer edge gold pins', 'lintel top edge gold beads', 'keystone top gold studs', 'pier top gold dots', 'awning mid rail gold pins', 'valance top gold beads', 'fanlight upper arc gold studs', 'door panel mid gold dots', 'window sill top gold pins', 'window hood bottom gold beads', 'shutter bottom rail gold studs', 'cornice top rear edge gold pins', 'modillion side tip gold dots', 'gable oculus upper half gold beads', 'attic mullion cap gold pins', 'pediment base corner gold studs', 'chimney pot mouth gold beads', 'roof ridge mid gold pins', 'rear window sill gold studs', 'emblem shield top gold dot']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
