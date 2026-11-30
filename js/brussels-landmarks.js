@@ -9845,6 +9845,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A second basin tier rises above the main pond fountain jet (1855 basin).
     cylinder(g, 2.6, 2.9, 0.5, 0, 1.0, 150, materials.paleStone, 24).name = 'Park fountain upper basin';
     cylinder(g, 2.4, 2.4, 0.2, 0, 1.15, 150, parkWater, 24).name = 'Park fountain upper tier';
+
+    // Each of the eight Hermes busts around the 1780 octagonal basin stands on its own pedestal.
+    for (let hk = 0; hk < 8; hk++) {
+      const ha = hk * Math.PI / 4;
+      cylinder(g, 0.6, 0.78, 1.0, Math.cos(ha) * 13.6, 0.5, 262 + Math.sin(ha) * 13.6, materials.paleStone, 8).name = 'Park Hermes bust pedestal';
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

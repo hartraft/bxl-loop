@@ -3235,3 +3235,7 @@ testCase('an upper basin tier crowns the main pond fountain', () => {
   assert.match(palace, /'Park fountain upper basin'/);
   assert.match(palace, /'Park fountain upper tier'/);
 });
+
+testCase('pedestals carry the eight Hermes busts of the octagonal basin', () => {
+  assert.match(palace, /'Park Hermes bust pedestal'/);
+});
