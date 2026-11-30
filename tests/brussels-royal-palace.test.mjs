@@ -2610,3 +2610,8 @@ testCase('sill bands run under the south avant-corps windows', () => {
 testCase('a stone base anchors the Place Royale square lamp', () => {
   assert.match(palace, /'Place Royale lamp base'/);
 });
+
+testCase('an arm and finial finish the Place Royale square lamp', () => {
+  assert.match(palace, /'Place Royale lamp arm'/);
+  assert.match(palace, /'Place Royale lamp finial'/);
+});
