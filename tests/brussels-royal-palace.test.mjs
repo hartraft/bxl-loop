@@ -3445,3 +3445,7 @@ testCase('kerbs edge the Rue de la Loi', () => {
 testCase('cap stones finish the park corner piers', () => {
   assert.match(palace, /'Park corner pier cap'/);
 });
+
+testCase('a step ring bases the Godfrey pedestal', () => {
+  assert.match(palace, /'Godfrey pedestal step'/);
+});
