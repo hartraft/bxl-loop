@@ -3186,3 +3186,7 @@ testCase('the south avant-corps carries a glazed door with fanlight', () => {
   assert.match(palace, /'South avant-corps door'/);
   assert.match(palace, /'South avant-corps door fanlight'/);
 });
+
+testCase('quoin chains strengthen the outer wing corners', () => {
+  assert.match(palace, /'Wing corner quoin'/);
+});
