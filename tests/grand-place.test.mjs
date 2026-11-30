@@ -1439,3 +1439,9 @@ test('rounds 604-623: Town Hall batch C — shaft corner crosses, lancet sill dr
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 624-643: Broodhuis batch C — keystone gold caps, gallery glints, door mullions, shaft side sills, crest side balls, pavilion flashings, cornice drip edge, gallery newels, clock hand tips, dome apex collar, dormer apex dots, side threshold, merlon cheeks, arch apex dots, clock inner ring, plinth gold caps, gutter end caps, niche gold caps, side hood blocks, gable panel borders', () => {
+  for (const s of ['arcade keystone gold caps', 'gallery window glints', 'portal door mullions', 'shaft side window sills', 'gable crest side balls', 'pavilion corner flashings', 'upper cornice drip edge', 'first-gallery newel posts', 'clock hand gold tips', 'dome apex collar', 'dormer apex gold dots', 'side door threshold', 'merlon side cheeks', 'gallery arch apex dots', 'clock inner ring', 'plinth corner gold caps', 'eave gutter end caps', 'gallery niche gold caps', 'side hood side blocks', 'gable panel top gold border']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
