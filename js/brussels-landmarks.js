@@ -11386,6 +11386,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.0, 2.4, 1.0, cx, 1.2, cz, materials.warmStone, 'Royal Stables courtyard corner pier');
       }
     }
+
+    // Stone piers flank the palace-park gate in the Place du Trône fence.
+    for (const side of [-1, 1]) {
+      box(g, 1.0, 3.6, 1.0, -120 + side * 5.5, 1.8, -46, materials.paleStone, 'Place du Trône fence gate pier');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
