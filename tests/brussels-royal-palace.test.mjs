@@ -3093,3 +3093,7 @@ testCase('arms and finials finish the Place du Trone lamps', () => {
   assert.match(palace, /'Place du Trone lamp arm'/);
   assert.match(palace, /'Place du Trone lamp finial'/);
 });
+
+testCase('top rails cap the east and west park railings', () => {
+  assert.match(palace, /'Park railing top rail'/);
+});
