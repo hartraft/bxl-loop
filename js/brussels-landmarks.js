@@ -7094,6 +7094,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.14, 0.08, 0.62, side + e * (wingW / 2 + 0.02), 8.0, facadeZ + 0.62, bronze, 'Wing rail cap end block');
       }
     }
+
+    // A bronze frame borders the portico door fanlight.
+    box(g, 3.4, 0.1, 0.08, 0, 9.55, centralFace + 0.3, bronze, 'Fanlight frame');
+    for (const side of [-1, 1]) {
+      box(g, 0.08, 1.7, 0.06, side * 1.62, 8.7, centralFace + 0.3, bronze, 'Fanlight frame');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

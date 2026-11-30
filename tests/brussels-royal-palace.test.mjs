@@ -2422,3 +2422,7 @@ testCase('keystones crown the Place Royale arcade openings', () => {
 testCase('impost blocks spring the arches of the Place Royale arcade', () => {
   assert.match(palace, /'Place Royale impost block'/);
 });
+
+testCase('a bronze frame borders the portico door fanlight', () => {
+  assert.match(palace, /'Fanlight frame'/);
+});
