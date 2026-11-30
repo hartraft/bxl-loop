@@ -1757,3 +1757,9 @@ test('rounds 1661-1680: Town Hall batch P \u2014 lancet lower stripes, buttress 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1681-1700: Broodhuis batch P — arcade springer beads, gallery baluster rings, niche base beads, upper hood tip dots, string course studs, cornice dentil beads, dormer oculus rings, ridge cresting pins, gable step beads, clock rim studs, clock hand pins, octagon band beads, dome rib pins, weathervane bead, portal keystone bead, arms shield studs, spear tip dots, lantern corner pins, plinth top studs, parapet urn beads', () => {
+  for (const s of ['King’s House arcade springer gold beads', 'King’s House gallery baluster mid gold rings', 'King’s House niche base gold beads', 'King’s House upper hood tip gold dots', 'King’s House string course front gold studs', 'King’s House cornice dentil gold beads', 'King’s House dormer oculus gold rings', 'King’s House ridge cresting gold pins', 'King’s House gable step edge gold beads', 'King’s House clock rim gold studs', 'King’s House clock hand gold pins', 'King’s House tower octagon band gold beads', 'King’s House dome rib gold pins', 'King’s House weathervane gold bead', 'King’s House portal keystone gold bead', 'King’s House arms shield gold studs', 'King’s House bearer spear tip gold dots', 'King’s House lantern corner gold pins', 'King’s House plinth top gold studs', 'King’s House parapet urn gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
