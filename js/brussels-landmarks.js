@@ -9031,6 +9031,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 6.6, 0.08, 60.6, side * 36, 9.54, 500, materials.warmStone, 'Place Royale colonnade cornice cap');
     }
+
+    // A door with lintel pierces the centre of the Place Royale facade block.
+    box(g, 3.6, 7, 0.3, 0, 3.5, 496.0, materials.dark, 'Place Royale facade door');
+    box(g, 4.2, 0.3, 0.4, 0, 7.2, 496.0, materials.warmStone, 'Place Royale facade door lintel');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
