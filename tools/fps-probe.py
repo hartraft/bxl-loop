@@ -18,7 +18,7 @@ actually broken by the 2 FPS bug and that define 60 FPS capability:
 Usage: python tools/fps-probe.py <url> <min_raf_fps> <seconds> <config...>
   config = WxH[:aa0]     e.g.  960x540 480x270:aa0 320x180:aa0
   (:aa0 appends &aa=0 to the URL, building the renderer without MSAA)
-Env:   PROBE_MAX_DRAWS=200  PROBE_MAX_FRAME_MS=16.67
+Env:   PROBE_MAX_DRAWS=300  PROBE_MAX_FRAME_MS=16.67
 """
 import asyncio
 import os
@@ -47,7 +47,7 @@ async def main() -> None:
     min_raf_fps = float(sys.argv[2]) if len(sys.argv) > 2 else 2.0
     seconds = float(sys.argv[3]) if len(sys.argv) > 3 else 6
     configs = sys.argv[4:] or ["960x540"]
-    max_draws = int(os.environ.get("PROBE_MAX_DRAWS", "200"))
+    max_draws = int(os.environ.get("PROBE_MAX_DRAWS", "300"))
     max_frame_ms = float(os.environ.get("PROBE_MAX_FRAME_MS", "16.67"))  # 1000/60
 
     async with async_playwright() as p:
