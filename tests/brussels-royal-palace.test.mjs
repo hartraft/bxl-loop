@@ -4497,3 +4497,7 @@ testCase('Garden walk bollard caps', () => {
 testCase('Central corps upper window sills', () => {
   assert.match(palace, /'Central corps upper window sill'/);
 });
+
+testCase('Central corps roof drain spout', () => {
+  assert.match(palace, /'Central corps roof drain spout'/);
+});

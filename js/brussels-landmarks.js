@@ -8333,6 +8333,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.8, 0.2, 0.3, -10 + i * 5, 17.5, centralFace + 0.26, ashlar, 'Central corps upper window sill');
     }
+
+    // A drain spout sheds rainwater from the central corps roof terrasson.
+    box(g, 0.3, 0.3, 1.2, 11.5, 23.8, 8.5, bronze, 'Central corps roof drain spout');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
