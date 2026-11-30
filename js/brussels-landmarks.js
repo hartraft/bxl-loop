@@ -9146,6 +9146,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A projecting base cornice sits above the Place Royale plinth.
     box(g, 71, 0.4, 18.6, 0, 1.0, 505, materials.warmStone, 'Place Royale base cornice');
+
+    // A dentil course runs under the Place Royale base cornice.
+    const prbD = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.3), materials.warmStone, 40);
+    const prbDd = new THREE.Object3D();
+    let prbDi = 0;
+    for (let diC = 0; diC < 40; diC++) {
+      prbDd.position.set(-34 + diC * 1.7, 0.7, 496.1); prbDd.rotation.y = 0; prbDd.updateMatrix();
+      prbD.setMatrixAt(prbDi++, prbDd.matrix);
+    }
+    prbD.count = prbDi; prbD.name = 'Place Royale base dentil'; g.add(prbD);
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
