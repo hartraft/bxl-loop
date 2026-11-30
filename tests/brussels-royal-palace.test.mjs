@@ -2763,3 +2763,7 @@ testCase('alternating quoins strengthen the south avant-corps corners', () => {
 testCase('kerbs edge both sides of the Place Royale facade door step', () => {
   assert.match(palace, /'Place Royale facade step kerb'/);
 });
+
+testCase('entablature bands crown the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade entablature'/);
+});

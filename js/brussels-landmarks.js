@@ -9168,6 +9168,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.25, 0.25, 1.0, side * 2.8, 0.12, 495.4, materials.pavingEdge, 'Place Royale facade step kerb');
     }
+
+    // Entablature bands crown the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.6, 60.4, side * 36, 9.8, 500, materials.warmStone, 'Place Royale colonnade entablature');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
