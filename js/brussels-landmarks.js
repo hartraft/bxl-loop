@@ -7400,6 +7400,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Boxwood corner blocks close the parterre boxwood borders.
+    for (const [px, pw] of [[-13.5, 9], [13.5, 9], [-38, 34], [38, 34]]) {
+      for (const dx of [-1, 1]) {
+        for (const dz of [-1, 1]) {
+          box(g, 0.5, 0.5, 0.5, px + dx * (pw / 2 + 0.25), 0.25, 12.4 + dz * 1.5, lawnMat, 'Parterre boxwood corner');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

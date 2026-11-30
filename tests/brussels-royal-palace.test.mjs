@@ -2987,3 +2987,7 @@ testCase('mullions divide the pavilion outer-face windows', () => {
 testCase('nosing strips edge both peristyle steps of the Palace of the Nation', () => {
   assert.match(palace, /'Peristyle step nosing'/);
 });
+
+testCase('boxwood corner blocks close the parterre boxwood borders', () => {
+  assert.match(palace, /'Parterre boxwood corner'/);
+});
