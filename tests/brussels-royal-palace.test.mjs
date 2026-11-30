@@ -3314,3 +3314,7 @@ testCase('chestnut trees line the Place des Palais edges', () => {
   assert.match(palace, /'Place des Palais tree trunk'/);
   assert.match(palace, /'Place des Palais tree crown'/);
 });
+
+testCase('lintels crown the south avant-corps windows', () => {
+  assert.match(palace, /'South avant-corps window lintel'/);
+});

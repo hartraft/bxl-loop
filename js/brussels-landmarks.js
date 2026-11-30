@@ -7575,6 +7575,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const da = dc * Math.PI / 8 + Math.PI / 16;
       cylinder(g, 0.12, 0.15, 3.6, Math.cos(da) * 8.8, 29.5, -1 + Math.sin(da) * 8.8, ashlar, 6).name = 'Dome drum colonnette';
     }
+
+    // Stone lintels crown both window registers of the south avant-corps front.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 2.6, 0.22, 0.25, wx, 15.4, -63.5, ashlar, 'South avant-corps window lintel');
+      box(g, 2.6, 0.22, 0.25, wx, 8.5, -63.5, ashlar, 'South avant-corps window lintel');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
