@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 675;
+const EXPECTED_ROUNDS = 700;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -924,4 +924,35 @@ testCase('rounds 664-675: crane beacon, chantier barrier + cones, temporary walk
   assert.match(surroundings, /'GdN portal name cartouche \(GARE DU NORD \/ NOORDSTATION\)'/);
   assert.match(surroundings, /'GdN zone 30 sign \(limite 30\)'/);
   assert.match(surroundings, /'GdN ZONE 30 road marking'/);
+});
+
+testCase('rounds 676-687: rue du Progres frontage (vitrines/doors/enseignes), facade downlights + brackets, forecourt + PdN drains, trench grilles, kiosk door, Bolivar massif, refuge, noise barrier panels', () => {
+  assert.match(surroundings, /vg\.name = 'GdN rue du Progres shop glazing \(vitrines\)'/);
+  assert.match(surroundings, /sd\.name = 'GdN rue du Progres shop doors'/);
+  assert.match(surroundings, /sb\.name = 'GdN rue du Progres shop sign bands \(enseignes\)'/);
+  assert.match(surroundings, /dl\.name = 'GdN facade downlight spots'/);
+  assert.match(surroundings, /db\.name = 'GdN downlight brackets'/);
+  assert.match(surroundings, /sd\.name = 'GdN forecourt surface drains'/);
+  assert.match(surroundings, /tg\.name = 'GdN forecourt trench drain grilles'/);
+  assert.match(surroundings, /'GdN premetro kiosk door frame'/);
+  assert.match(surroundings, /pd\.name = 'GdN Place du Nord surface drains'/);
+  assert.match(surroundings, /ms\.name = 'GdN bd Bolivar central reservation shrubs \(massif central\)'/);
+  assert.match(surroundings, /'GdN bd Bolivar pedestrian refuge \(refuge central\)'/);
+  assert.match(surroundings, /nb\.name = 'GdN bd Albert II noise barrier panels \(ecran anti-bruit\)'/);
+});
+
+testCase('rounds 688-700: noise barrier posts, Aerschot stair railings, wall ventilation grilles + coping chamfers + barbacanes, trolleys + consigne, exit signs, kiosk zebra + tactile, refuge, banner poles, coach layover', () => {
+  assert.match(surroundings, /np\.name = 'GdN noise barrier posts'/);
+  assert.match(surroundings, /gr\.name = "GdN rue d'Aerschot stair railings \(garde-corps\)"/);
+  assert.match(surroundings, /vg\.name = 'GdN retaining wall ventilation grilles'/);
+  assert.match(surroundings, /cp\.name = 'GdN retaining wall coping chamfers \(chaperons biseautes\)'/);
+  assert.match(surroundings, /bb\.name = 'GdN retaining wall barbacane pipes'/);
+  assert.match(surroundings, /lt\.name = 'GdN forecourt luggage trolleys \(chariots\)'/);
+  assert.match(surroundings, /'GdN trolley return station \(consigne chariots\)'/);
+  assert.match(surroundings, /'GdN emergency exit sign west \(sortie de secours\)'/);
+  assert.match(surroundings, /zb\.name = 'GdN zebra forecourt x premetro kiosk'/);
+  assert.match(surroundings, /'GdN premetro kiosk tactile strip'/);
+  assert.match(surroundings, /'GdN rue du Progres pedestrian refuge \(refuge\) bus stop'/);
+  assert.match(surroundings, /bp\.name = 'GdN Place du Nord banner poles \(mats de banniere\)'/);
+  assert.match(surroundings, /'GdN coach layover markings \(stationnement autocars\) bd Albert II'/);
 });
