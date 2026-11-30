@@ -2742,3 +2742,7 @@ testCase('keystones crown the Place Royale colonnade windows', () => {
 testCase('a cap finishes the south avant-corps cornice', () => {
   assert.match(palace, /'South avant-corps cornice cap'/);
 });
+
+testCase('a projecting eave band rings the south avant-corps roof', () => {
+  assert.match(palace, /'South avant-corps roof eave'/);
+});

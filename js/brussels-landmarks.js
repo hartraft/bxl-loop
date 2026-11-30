@@ -7235,6 +7235,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap finishes the cornice of the palace south rear avant-corps.
     box(g, 27.2, 0.1, 8.0, 0, 20.9, -60, moulding, 'South avant-corps cornice cap');
+
+    // A projecting eave band rings the south avant-corps slate roof.
+    box(g, 28, 0.25, 8.8, 0, 20.5, -60, roof, 'South avant-corps roof eave');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
