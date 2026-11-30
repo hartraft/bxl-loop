@@ -3376,3 +3376,7 @@ testCase('eight columns ring the 1913 Vauxhall bandstand', () => {
 testCase('planted beds flank the main pond', () => {
   assert.match(palace, /'Park pond marginal bed'/);
 });
+
+testCase('gilded finials crown the Place du Trône fence posts', () => {
+  assert.match(palace, /'Place du Trône fence finial'/);
+});

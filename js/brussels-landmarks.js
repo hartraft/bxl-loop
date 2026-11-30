@@ -10045,6 +10045,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 10, 0.16, 8, bx, 0.08, bz, materials.green, 'Park pond marginal bed');
       }
     }
+
+    // Gilded finials crown the posts of the 1868-69 Place du Trône fence.
+    for (let fx = -155; fx <= -85; fx += 5) {
+      mesh(g, new THREE.SphereGeometry(0.14, 8, 6), materials.gold, fx, 2.9, -46, 'Place du Trône fence finial');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
