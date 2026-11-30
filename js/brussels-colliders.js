@@ -79,6 +79,9 @@ for (const lx of [-72, 72]) for (let z = 98; z <= 158; z += 12) {
 for (let x = -60; x <= 60; x += 15) {
   palaisDeJustice.push({ name: 'place Poelaert lanterne pole', x, z: 158, hx: 0.25, hz: 0.25, maxY: 6.4 });
 }
+// Arrêt Poelaert: platform and shelter on the east edge of the place.
+palaisDeJustice.push({ name: 'arrêt Poelaert quai', x: -66, z: 150, hx: 17, hz: 3.5, maxY: 1.3 });
+palaisDeJustice.push({ name: 'abri Poelaert shelter', x: -66, z: 150, hx: 11, hz: 3.5, maxY: 4.3 });
 
 const montDesArts = [
   // Underground garage perimeter only; do not fill the garden deck with one solid collider.

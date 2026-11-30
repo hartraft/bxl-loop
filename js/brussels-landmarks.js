@@ -15810,6 +15810,17 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Sett courses (pierre bleue) laid across the vast paved parvis, as on the real place.
     for (let x = -72; x <= 72; x += 9) box(g, 0.9, 0.36, 70, x, 0.17, 126, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
     for (let z = 94; z <= 158; z += 9) box(g, 148, 0.36, 0.9, 0, 0.17, z, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
+    // Arrêt "Poelaert" (trams 92/93, STIB): a raised platform with a glazed shelter on the
+    // east edge of the place, toward rue des Quatre Bras.
+    const stopGlass = new THREE.MeshStandardMaterial({ color: 0xbcd2d8, transparent: true, opacity: 0.35, roughness: 0.1 });
+    box(g, 34, 0.9, 7, -66, 0.75, 150, weathered, 'Arrêt Poelaert quai (tram 92/93)');
+    box(g, 36, 0.15, 9, -66, 1.28, 150, materials.pavingEdge, 'Arrêt Poelaert quai edge');
+    for (const px of [-76, -56]) for (const pz of [147, 153]) {
+      cylinder(g, 0.09, 0.11, 3.0, px, 2.7, pz, lampIron, 8);
+    }
+    box(g, 22, 0.12, 8, -66, 4.25, 150, lampIron, 'Abri Poelaert canopy frame');
+    box(g, 21, 1.9, 7, -66, 3.3, 150, stopGlass, 'Abri Poelaert glazed shelter (arrêt Poelaert, tram 92/93)');
+    box(g, 6, 0.5, 1.4, -66, 1.75, 150, weathered, 'Abri Poelaert bench');
     // Brussels' signature Art Deco TEMPORE lanterne (Schréder, Sibelga heritage programme)
     // lining the parvis edges.
     const lampIron = new THREE.MeshStandardMaterial({ color: 0x2c2f31, roughness: 0.6, metalness: 0.5 });
