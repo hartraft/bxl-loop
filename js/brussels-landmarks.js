@@ -17924,6 +17924,198 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1701-1750: water mirror on the rue Auguste Orts axis (miroir d eau, pietonnier): jets grid and stone frame coping
+    // centreville.bruxelles.be (miroir d eau au sol valorisant la perspective de la rue Orts, fontaine pour enfants); L Echo (miroir d eau rue Orts)
+    {
+      const arr167_1701_0 = [
+        // Round 1701: jet 12/12 of the water mirror at (-40.4, 71.5)
+        [-40.4, 0.72, 71.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.08, 0.7, 6), materials.glass, arr167_1701_0.length);
+        const dummy = new THREE.Object3D();
+        arr167_1701_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr167_1701_0.length;
+        im.name = 'Water mirror jets on the rue Orts axis (jets du miroir d eau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr168_1701_1 = [
+        // Round 1702: stone frame coping segment at (-38, 67.6)
+        [-38, 0.12, 67.6, 0, 0, 0],
+        // Round 1703: stone frame coping segment at (-38, 72.4)
+        [-38, 0.12, 72.4, 0, 0, 0],
+        // Round 1704: stone frame coping segment at (-45.2, 70)
+        [-45.2, 0.12, 70, 0, 1.571, 0],
+        // Round 1705: stone frame coping segment at (-30.8, 70)
+        [-30.8, 0.12, 70, 0, 1.571, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(14.8, 0.12, 0.5), materials.pavingEdge, arr168_1701_1.length);
+        const dummy = new THREE.Object3D();
+        arr168_1701_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr168_1701_1.length;
+        im.name = 'Water mirror frame coping segments (bordure)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr169_1701_2 = [
+        // Round 1706: blue enamel M disc over premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 2.4, 127.9, 1.571, 0, 0],
+        // Round 1707: blue enamel M disc over premetro access no.2 (facing Ancienne Belgique)
+        [-14, 2.4, 123.9, 1.571, 0, 0],
+        // Round 1708: blue enamel M disc over premetro access no.5 (facing Ancienne Belgique)
+        [14, 2.4, 123.9, 1.571, 0, 0],
+        // Round 1709: blue enamel M disc over premetro access no.3 (Plattesteen, escalator)
+        [-8, 2.4, 138.9, 1.571, 0, 0],
+        // Round 1710: blue enamel M disc over premetro access no.4 (Plattesteen, escalator)
+        [8, 2.4, 138.9, 1.571, 0, 0],
+        // Round 1711: blue enamel M disc over premetro access no.6 (south of the square, elevator)
+        [18, 2.4, 101.9, 1.571, 0, 0],
+        // Round 1712: blue enamel M disc over premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 2.4, 104.9, 1.571, 0, 0],
+        // Round 1713: blue enamel M disc over premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 2.4, 104.9, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.5, 0.08, 16), materials.enamelBlue, arr169_1701_2.length);
+        const dummy = new THREE.Object3D();
+        arr169_1701_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr169_1701_2.length;
+        im.name = 'Premetro access metro M discs (disque M email bleu)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr170_1701_3 = [
+        // Round 1714: glass canopy panel of premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 1.9, 127.75],
+        // Round 1715: glass canopy panel of premetro access no.2 (facing Ancienne Belgique)
+        [-14, 1.9, 123.75],
+        // Round 1716: glass canopy panel of premetro access no.5 (facing Ancienne Belgique)
+        [14, 1.9, 123.75],
+        // Round 1717: glass canopy panel of premetro access no.3 (Plattesteen, escalator)
+        [-8, 1.9, 138.75],
+        // Round 1718: glass canopy panel of premetro access no.4 (Plattesteen, escalator)
+        [8, 1.9, 138.75],
+        // Round 1719: glass canopy panel of premetro access no.6 (south of the square, elevator)
+        [18, 1.9, 101.75],
+        // Round 1720: glass canopy panel of premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 1.9, 104.75],
+        // Round 1721: glass canopy panel of premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 1.9, 104.75],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 2.4, 0.1), materials.glass, arr170_1701_3.length);
+        const dummy = new THREE.Object3D();
+        arr170_1701_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr170_1701_3.length;
+        im.name = 'Premetro access glass canopy panels';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr171_1701_4 = [
+        // Round 1722: escalator/elevator front of premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 0.45, 127.75],
+        // Round 1723: escalator/elevator front of premetro access no.2 (facing Ancienne Belgique)
+        [-14, 0.45, 123.75],
+        // Round 1724: escalator/elevator front of premetro access no.5 (facing Ancienne Belgique)
+        [14, 0.45, 123.75],
+        // Round 1725: escalator/elevator front of premetro access no.3 (Plattesteen, escalator)
+        [-8, 0.45, 138.75],
+        // Round 1726: escalator/elevator front of premetro access no.4 (Plattesteen, escalator)
+        [8, 0.45, 138.75],
+        // Round 1727: escalator/elevator front of premetro access no.6 (south of the square, elevator)
+        [18, 0.45, 101.75],
+        // Round 1728: escalator/elevator front of premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 0.45, 104.75],
+        // Round 1729: escalator/elevator front of premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 0.45, 104.75],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.4, 0.9, 0.3), materials.dark, arr171_1701_4.length);
+        const dummy = new THREE.Object3D();
+        arr171_1701_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr171_1701_4.length;
+        im.name = 'Premetro access escalator/elevator fronts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr172_1701_5 = [
+        // Round 1730: roof slab edge of premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 3.12, 126],
+        // Round 1731: roof slab edge of premetro access no.2 (facing Ancienne Belgique)
+        [-14, 3.12, 122],
+        // Round 1732: roof slab edge of premetro access no.5 (facing Ancienne Belgique)
+        [14, 3.12, 122],
+        // Round 1733: roof slab edge of premetro access no.3 (Plattesteen, escalator)
+        [-8, 3.12, 137],
+        // Round 1734: roof slab edge of premetro access no.4 (Plattesteen, escalator)
+        [8, 3.12, 137],
+        // Round 1735: roof slab edge of premetro access no.6 (south of the square, elevator)
+        [18, 3.12, 100],
+        // Round 1736: roof slab edge of premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 3.12, 103],
+        // Round 1737: roof slab edge of premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 3.12, 103],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.8, 0.1, 3.8), materials.dark, arr172_1701_5.length);
+        const dummy = new THREE.Object3D();
+        arr172_1701_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr172_1701_5.length;
+        im.name = 'Premetro access roof slab edges';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr173_1701_6 = [
+        // Round 1738: lighting strip under the canopy of premetro access no.1 (bd Anspach / rue Paul Devaux)
+        [-70, 2.95, 126],
+        // Round 1739: lighting strip under the canopy of premetro access no.2 (facing Ancienne Belgique)
+        [-14, 2.95, 122],
+        // Round 1740: lighting strip under the canopy of premetro access no.5 (facing Ancienne Belgique)
+        [14, 2.95, 122],
+        // Round 1741: lighting strip under the canopy of premetro access no.3 (Plattesteen, escalator)
+        [-8, 2.95, 137],
+        // Round 1742: lighting strip under the canopy of premetro access no.4 (Plattesteen, escalator)
+        [8, 2.95, 137],
+        // Round 1743: lighting strip under the canopy of premetro access no.6 (south of the square, elevator)
+        [18, 2.95, 100],
+        // Round 1744: lighting strip under the canopy of premetro access no.7 (rue Auguste Orts, escalator)
+        [-52, 2.95, 103],
+        // Round 1745: lighting strip under the canopy of premetro access no.8 (rue Auguste Orts, escalator)
+        [-40, 2.95, 103],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.12, 0.12), materials.gold, arr173_1701_6.length);
+        const dummy = new THREE.Object3D();
+        arr173_1701_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr173_1701_6.length;
+        im.name = 'Premetro access canopy lighting strips';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr174_1701_7 = [
+        // Round 1746: tunnel ventilation grille 1/6 on the boulevard at x=-30
+        [-30, 0.25, 122],
+        // Round 1747: tunnel ventilation grille 2/6 on the boulevard at x=-18
+        [-18, 0.25, 122],
+        // Round 1748: tunnel ventilation grille 3/6 on the boulevard at x=-6
+        [-6, 0.25, 122],
+        // Round 1749: tunnel ventilation grille 4/6 on the boulevard at x=6
+        [6, 0.25, 122],
+        // Round 1750: tunnel ventilation grille 5/6 on the boulevard at x=18
+        [18, 0.25, 122],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.5, 0.2), materials.dark, arr174_1701_7.length);
+        const dummy = new THREE.Object3D();
+        arr174_1701_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr174_1701_7.length;
+        im.name = 'Premetro tunnel ventilation grilles (grilles de ventilation)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

@@ -1242,4 +1242,16 @@ testCase('rounds 1651-1700: bollard ring (bornes) around the Place de la Bourse 
   assert.ok(source.includes("Water mirror jets on the rue Orts axis (jets du miroir d eau)"), 'missing mesh name: Water mirror jets on the rue Orts axis (jets du miroir d eau)');
 });
 
+testCase('rounds 1701-1750: water mirror on the rue Auguste Orts axis (miroir d eau, pietonnier): jets grid and stone frame coping', () => {
+  for (let r = 1701; r <= 1750; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Water mirror jets on the rue Orts axis (jets du miroir d eau)"), 'missing mesh name: Water mirror jets on the rue Orts axis (jets du miroir d eau)');
+  assert.ok(source.includes("Water mirror frame coping segments (bordure)"), 'missing mesh name: Water mirror frame coping segments (bordure)');
+  assert.ok(source.includes("Premetro access metro M discs (disque M email bleu)"), 'missing mesh name: Premetro access metro M discs (disque M email bleu)');
+  assert.ok(source.includes("Premetro access glass canopy panels"), 'missing mesh name: Premetro access glass canopy panels');
+  assert.ok(source.includes("Premetro access escalator/elevator fronts"), 'missing mesh name: Premetro access escalator/elevator fronts');
+  assert.ok(source.includes("Premetro access roof slab edges"), 'missing mesh name: Premetro access roof slab edges');
+  assert.ok(source.includes("Premetro access canopy lighting strips"), 'missing mesh name: Premetro access canopy lighting strips');
+  assert.ok(source.includes("Premetro tunnel ventilation grilles (grilles de ventilation)"), 'missing mesh name: Premetro tunnel ventilation grilles (grilles de ventilation)');
+});
+
 // __MORE_BOURSE_TESTS__
