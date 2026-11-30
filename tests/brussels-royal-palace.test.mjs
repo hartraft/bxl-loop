@@ -3256,3 +3256,7 @@ testCase('tree rows line the Rue Ducale', () => {
 testCase('boxwood borders edge the Place du Trône parterres', () => {
   assert.match(palace, /'Place du Trône parterre border'/);
 });
+
+testCase('corner blocks armour the Leopold II pedestal', () => {
+  assert.match(palace, /'Leopold II pedestal corner block'/);
+});

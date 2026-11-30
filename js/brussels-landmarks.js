@@ -9882,6 +9882,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.4, 0.32, 14.8, qx, 0.55, -72, materials.lawn, 'Place du Trône parterre border');
       }
     }
+
+    // Corner blocks armour the four top corners of the Leopold II pedestal.
+    for (const cx of [-3.2, 3.2]) {
+      for (const cz of [-3.2, 3.2]) {
+        box(g, 0.7, 0.7, 0.7, -120 + cx, 5.35, -60 + cz, materials.pavingB, 'Leopold II pedestal corner block');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
