@@ -1817,3 +1817,9 @@ test('rounds 1861-1880: square batch R — north mouth fan joints, kerb west/eas
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1881-1900: guild-house set T — arc jamb dots, lintel mid crown pins, keystone bottom shoes, pier shaft studs, awning flap tips, fanlight lower arc pins, transom beads, shutter top rail studs, fascia mid pins, modillion bottom tips, oculus lower half beads, attic crossbar caps, pediment apex stud, chimney stack tops, eave end pins, rear eave studs, plinth rear beads, emblem inner field dots, string course ends, crown center bead', () => {
+  for (const s of ['arc opening inner jamb gold dots', 'lintel mid crown gold pins', 'keystone bottom shoe gold beads', 'pier shaft mid gold studs', 'awning side flap tip gold dots', 'fanlight lower arc gold pins', 'window transom gold beads', 'shutter top rail gold studs', 'cornice fascia mid gold pins', 'modillion bottom tip gold dots', 'gable oculus lower half gold beads', 'attic crossbar cap gold pins', 'pediment apex gold stud', 'chimney stack top gold beads', 'roof eave end gold pins', 'rear eave line gold studs', 'plinth top rear edge gold beads', 'emblem inner field gold dots', 'string course end gold pins', 'facade crown center gold bead']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
