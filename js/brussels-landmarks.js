@@ -8069,6 +8069,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.4, 3.2, 0.2, -10 + i * 5, 19.2, centralFace + 0.26, glass, 'Central corps upper window');
     }
+
+    // A cap block finishes the top of the dome clock surround.
+    box(g, 0.4, 0.3, 0.2, 0, 35.4, 7.0, moulding, 'Dome clock surround cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
