@@ -4024,3 +4024,7 @@ testCase('BELvue north door step', () => {
 testCase('BELvue corner quoin caps', () => {
   assert.match(palace, /'BELvue corner quoin cap'/);
 });
+
+testCase('Royal Stables gatehouse window sill', () => {
+  assert.match(palace, /'Royal Stables gatehouse window sill'/);
+});
