@@ -3580,3 +3580,7 @@ testCase('Dome drum oculus sills', () => {
 testCase('Rear range rear window sills', () => {
   assert.match(palace, /'Rear range rear window sill'/);
 });
+
+testCase('South avant-corps window sills', () => {
+  assert.match(palace, /'South avant-corps window sill'/);
+});
