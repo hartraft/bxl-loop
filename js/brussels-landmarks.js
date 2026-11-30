@@ -11613,6 +11613,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.22, 4.6, 0.3, wx + side * 1.2, 11, 50.1, materials.warmStone, 'BELvue north window reveal');
       }
     }
+
+    // A fanlight crowns the BELvue museum entrance door on the square facade.
+    mesh(g, new THREE.CircleGeometry(1.2, 16, 0, Math.PI), materials.glass, 168, 6.3, 21.9, 'BELvue entrance fanlight');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
