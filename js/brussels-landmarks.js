@@ -9329,6 +9329,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.06, 0.5, 1.8, side * 35.77, 2.3, 476 + i * 12, materials.bronze, 'Place Royale colonnade guard');
       }
     }
+
+    // Side kerbs close the east and west edges of the Place Royale sett square.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.14, 25, side * 30.2, 0.08, 483, materials.pavingEdge, 'Place Royale square side kerb');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -2879,3 +2879,7 @@ testCase('cap strips finish the curved gallery roof segments', () => {
 testCase('iron guard rails protect the Place Royale colonnade windows', () => {
   assert.match(palace, /'Place Royale colonnade guard'/);
 });
+
+testCase('side kerbs close the east and west edges of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square side kerb'/);
+});
