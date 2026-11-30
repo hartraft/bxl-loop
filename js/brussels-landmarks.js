@@ -7273,6 +7273,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const hy of [1.5, 4.1, 6.7]) {
       box(g, 0.4, 0.12, 0.1, -1.9, hy, -63.6, bronze, 'South door hinge');
     }
+
+    // Bases anchor the columns of the two curved galleries (galeries courbes).
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 7; cgK++) {
+        const cgA = cgK / 6 * Math.PI / 2;
+        const cgX = side * 88 - 8 * Math.cos(cgA);
+        const cgZ = 8.5 + 8 * Math.sin(cgA);
+        box(g, 0.75, 0.4, 0.75, cgX, 0.2, cgZ, ashlar, 'Curved gallery column base');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -2847,3 +2847,7 @@ testCase('a coping course finishes the Place Royale parapet', () => {
 testCase('a sett line runs down the centre of the Place Royale square', () => {
   assert.match(palace, /'Place Royale square centre line'/);
 });
+
+testCase('bases anchor the curved gallery columns', () => {
+  assert.match(palace, /'Curved gallery column base'/);
+});
