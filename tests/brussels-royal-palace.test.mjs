@@ -3076,3 +3076,7 @@ testCase('thin caps finish the first string courses of both wings', () => {
 testCase('thin caps finish the second string courses of both wings', () => {
   assert.match(palace, /'Wing second string course cap'/);
 });
+
+testCase('mid rails run between the east and west park railing posts', () => {
+  assert.match(palace, /'Park railing mid rail'/);
+});

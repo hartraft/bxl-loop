@@ -9630,6 +9630,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.5, 0.08, 340.2, side * 172, 0.34, 232, materials.warmStone, 'Park railing plinth cap');
     }
+
+    // Mid rails run between the posts of the east and west park railings.
+    for (const side of [-1, 1]) {
+      box(g, 0.05, 0.05, 340, side * 172, 2.2, 232, materials.dark, 'Park railing mid rail');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
