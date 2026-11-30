@@ -13293,6 +13293,128 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 14.4, 0.5, 8.4, -98, 0.25, 4, materials.blueStone, 'GdN avant-corps plinth (pierre bleue)');
     // Round 110: museum hall roof skylight strips (3).
     for (let i = 0; i < 3; i++) box(g, 20, 0.12, 1.6, -92.5, 14.75, -6 + i * 5, materials.glass, 'GdN museum hall skylight strip ' + (i + 1));
+    // Round 111: embankment west wall between the hall and the tracks (12 raised tracks,
+    // monument.heritage.brussels 24192: "douze voies surlevees par rapport au niveau des rues").
+    box(g, 320, 7, 1.6, 0, 3.5, -22.8, materials.concrete, 'GdN embankment west wall (mur de soutènement ouest)');
+    // Round 112: blue-stone coping on the west embankment wall.
+    box(g, 320, 0.3, 2.0, 0, 7.15, -22.8, materials.blueStone, 'GdN west embankment coping (chaperon pierre bleue)');
+    // Round 113: embankment east wall toward rue d'Aerschot (the brick/blue-stone facing is in surroundings).
+    box(g, 320, 7, 1.6, 0, 3.5, -117.2, materials.concrete, 'GdN embankment east wall (mur de soutènement est, rue d\'Aerschot)');
+    // Round 114: track deck slab — 320 m long, 94 m wide, top at 7 m.
+    box(g, 320, 0.8, 94, 0, 6.6, -71, materials.concrete, 'GdN track deck slab (tablier, 320 x 94 m)');
+    // Round 115: ballast strip across the deck.
+    box(g, 320, 0.15, 92, 0, 7.08, -71, materials.pavingEdge, 'GdN track ballast (ballast)');
+    // Round 116: the twelve rails, instanced along x at 7.5 m spacing.
+    {
+      const rails = new THREE.InstancedMesh(new THREE.BoxGeometry(318, 0.14, 0.22), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(0, 7.22, -28 - i * 7.5); d.updateMatrix(); rails.setMatrixAt(i, d.matrix); }
+      rails.count = 12; rails.name = 'GdN twelve rails (12 voies, 7.5 m spacing)';
+      g.add(rails);
+    }
+    // Round 117: rail fastening clips, instanced every 10 m along all 12 rails.
+    {
+      const clips = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.1, 0.5), materials.dark, 12 * 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 12; i++) for (let k = 0; k < 32; k++) { d.position.set(-158 + k * 10, 7.16, -28 - i * 7.5); d.updateMatrix(); clips.setMatrixAt(n++, d.matrix); }
+      clips.count = n; clips.name = 'GdN rail fastening clips (attaches)';
+      g.add(clips);
+    }
+    // Round 118: deck expansion joints across the deck every 40 m.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 92), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 40, 7.12, -71); d.updateMatrix(); ej.setMatrixAt(i, d.matrix); }
+      ej.count = 8; ej.name = 'GdN deck expansion joints';
+      g.add(ej);
+    }
+    // Round 119: drainage grates along the deck edges.
+    {
+      const gr = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.06, 0.4), materials.dark, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-156 + i * 8, 7.13, i % 2 ? -24.5 : -117.5); d.updateMatrix(); gr.setMatrixAt(i, d.matrix); }
+      gr.count = 40; gr.name = 'GdN deck drainage grates (avaloirs)';
+      g.add(gr);
+    }
+    // Round 120: cable trough along the deck west edge.
+    box(g, 318, 0.25, 0.8, 0, 7.15, -24.5, materials.dark, 'GdN cable trough (chemin de cables)');
+    // Rounds 121-127: the seven platforms, each 305 m long (quais de 305 m, heritage 24192).
+    // Round 121: platform 1 (quai 1).
+    box(g, 305, 0.6, 10, 0, 7.3, -34, materials.concrete, 'GdN platform 1 (quai 1, 305 m)');
+    // Round 122: platform 2 (quai 2).
+    box(g, 305, 0.6, 10, 0, 7.3, -46, materials.concrete, 'GdN platform 2 (quai 2, 305 m)');
+    // Round 123: platform 3 (quai 3).
+    box(g, 305, 0.6, 10, 0, 7.3, -58, materials.concrete, 'GdN platform 3 (quai 3, 305 m)');
+    // Round 124: platform 4 (quai 4).
+    box(g, 305, 0.6, 10, 0, 7.3, -70, materials.concrete, 'GdN platform 4 (quai 4, 305 m)');
+    // Round 125: platform 5 (quai 5).
+    box(g, 305, 0.6, 10, 0, 7.3, -82, materials.concrete, 'GdN platform 5 (quai 5, 305 m)');
+    // Round 126: platform 6 (quai 6).
+    box(g, 305, 0.6, 10, 0, 7.3, -94, materials.concrete, 'GdN platform 6 (quai 6, 305 m)');
+    // Round 127: platform 7 (quai 7).
+    box(g, 305, 0.6, 10, 0, 7.3, -106, materials.concrete, 'GdN platform 7 (quai 7, 305 m)');
+    // Round 128: white safety lines along the platform track edges.
+    {
+      const wl = new THREE.InstancedMesh(new THREE.BoxGeometry(305, 0.04, 0.35), materials.plaster, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const e of [-4.8, 4.8]) { d.position.set(0, 7.62, -34 - p * 12 + e); d.updateMatrix(); wl.setMatrixAt(n++, d.matrix); }
+      wl.count = n; wl.name = 'GdN platform white safety lines (lignes de securite)';
+      g.add(wl);
+    }
+    // Round 129: tactile paving strips along the platform edges (bandes podotactiles).
+    {
+      const tp = new THREE.InstancedMesh(new THREE.BoxGeometry(305, 0.05, 0.6), materials.pavingEdge, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 7.63, -34 - p * 12 - 4.2); d.updateMatrix(); tp.setMatrixAt(p, d.matrix); }
+      tp.count = 7; tp.name = 'GdN platform tactile paving strips (bandes podotactiles)';
+      g.add(tp);
+    }
+    // Round 130: platform number signs 1-7 at the south end of each platform.
+    {
+      const signs = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 1.2, 0.15), materials.enamelBlue, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(148, 9.2, -34 - p * 12); d.updateMatrix(); signs.setMatrixAt(p, d.matrix); }
+      signs.count = 7; signs.name = 'GdN platform number signs 1-7 (panneaux de quai)';
+      g.add(signs);
+    }
+    // Round 131: platform end ramps down at the north end.
+    for (let p = 0; p < 7; p++) box(g, 4, 0.6, 10, -154, 7.3, -34 - p * 12, materials.concrete, 'GdN platform ' + (p + 1) + ' north end ramp');
+    // Round 132: lighting masts on the platforms, every 40 m, instanced.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 6, 8), materials.dark, 7 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 8; k++) { d.position.set(-140 + k * 40, 10.6, -34 - p * 12); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = n; lm.name = 'GdN platform lighting masts (matts d\'eclairage, 56)';
+      g.add(lm);
+    }
+    // Round 133: safety railing along the deck west edge (hall side) — posts + top rail.
+    {
+      const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), materials.dark, 65);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 65; i++) { d.position.set(-160 + i * 5, 7.75, -24.2); d.updateMatrix(); posts.setMatrixAt(i, d.matrix); }
+      posts.count = 65; posts.name = 'GdN deck west safety railing posts';
+      g.add(posts);
+      box(g, 320, 0.07, 0.07, 0, 8.35, -24.2, materials.dark, 'GdN deck west safety top rail');
+    }
+    // Round 134: safety railing along the deck east edge (rue d'Aerschot side).
+    {
+      const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), materials.dark, 65);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 65; i++) { d.position.set(-160 + i * 5, 7.75, -117.8); d.updateMatrix(); posts.setMatrixAt(i, d.matrix); }
+      posts.count = 65; posts.name = 'GdN deck east safety railing posts';
+      g.add(posts);
+      box(g, 320, 0.07, 0.07, 0, 8.35, -117.8, materials.dark, 'GdN deck east safety top rail');
+    }
+    // Round 135: signal gantry mast over the tracks at the corridor x = 0.
+    {
+      box(g, 0.6, 10, 0.6, -14, 12.2, -71, materials.dark, 'GdN signal gantry west post');
+      box(g, 0.6, 10, 0.6, 14, 12.2, -71, materials.dark, 'GdN signal gantry east post');
+      box(g, 28.6, 0.5, 0.5, 0, 17.2, -71, materials.dark, 'GdN signal gantry beam');
+      box(g, 1.2, 1.8, 0.4, 0, 16, -71, materials.dark, 'GdN signal head (feu de signalisation)');
+    }
     // __GDN_ROUNDS__
   });
 

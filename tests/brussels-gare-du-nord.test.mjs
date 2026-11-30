@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 110;
+const EXPECTED_ROUNDS = 135;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -256,4 +256,29 @@ testCase('rounds 97-110: museum hall, glazed end, columns, salon-royal pavilion,
   assert.match(gdn, /'GdN museum entrance glazed doors'/);
   assert.match(gdn, /'GdN avant-corps plinth \(pierre bleue\)'/);
   assert.match(gdn, /'GdN museum hall skylight strip ' \+ \(i \+ 1\)/);
+});
+
+testCase('rounds 111-120: embankment walls, deck slab, ballast, 12 rails, clips, joints, grates, cable trough', () => {
+  assert.match(gdn, /box\(g, 320, 7, 1\.6, 0, 3\.5, -22\.8, materials\.concrete, 'GdN embankment west wall/);
+  assert.match(gdn, /'GdN west embankment coping \(chaperon pierre bleue\)'/);
+  assert.match(gdn, /box\(g, 320, 0\.8, 94, 0, 6\.6, -71, materials\.concrete, 'GdN track deck slab/);
+  assert.match(gdn, /rails\.count = 12; rails\.name = 'GdN twelve rails \(12 voies, 7\.5 m spacing\)'/);
+  assert.match(gdn, /d\.position\.set\(0, 7\.22, -28 - i \* 7\.5\)/);
+  assert.match(gdn, /clips\.name = 'GdN rail fastening clips/);
+  assert.match(gdn, /ej\.count = 8; ej\.name = 'GdN deck expansion joints'/);
+  assert.match(gdn, /gr\.count = 40; gr\.name = 'GdN deck drainage grates/);
+  assert.match(gdn, /'GdN cable trough \(chemin de cables\)'/);
+});
+
+testCase('rounds 121-135: seven 305 m platforms, safety lines, tactile strips, number signs, ramps, masts, railings, signal gantry', () => {
+  assert.match(gdn, /box\(g, 305, 0\.6, 10, 0, 7\.3, -34, materials\.concrete, 'GdN platform 1 \(quai 1, 305 m\)'/);
+  assert.match(gdn, /box\(g, 305, 0\.6, 10, 0, 7\.3, -106, materials\.concrete, 'GdN platform 7 \(quai 7, 305 m\)'/);
+  assert.match(gdn, /wl\.count = n; wl\.name = 'GdN platform white safety lines/);
+  assert.match(gdn, /tp\.count = 7; tp\.name = 'GdN platform tactile paving strips/);
+  assert.match(gdn, /signs\.count = 7; signs\.name = 'GdN platform number signs 1-7/);
+  assert.match(gdn, /'GdN platform ' \+ \(p \+ 1\) \+ ' north end ramp'/);
+  assert.match(gdn, /lm\.name = 'GdN platform lighting masts/);
+  assert.match(gdn, /'GdN deck west safety top rail'/);
+  assert.match(gdn, /'GdN deck east safety top rail'/);
+  assert.match(gdn, /'GdN signal head \(feu de signalisation\)'/);
 });
