@@ -4303,3 +4303,7 @@ testCase('Palace of the Nation frieze triglyphs', () => {
 testCase('Palace of the Nation wing pediment caps', () => {
   assert.match(palace, /'Palace of the Nation wing pediment cap'/);
 });
+
+testCase('Academy Palace cornice cap', () => {
+  assert.match(palace, /'Academy Palace cornice cap'/);
+});

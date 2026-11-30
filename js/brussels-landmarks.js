@@ -11221,6 +11221,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 12, 0.18, 0.4, side * 70, 16.15, 406.85, materials.warmStone, 'Palace of the Nation wing pediment cap');
     }
+
+    // A cap strip finishes the main cornice of the Academy Palace.
+    box(g, 66.5, 0.14, 32.5, -168, 19.05, 36, materials.warmStone, 'Academy Palace cornice cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
