@@ -1499,3 +1499,15 @@ test('rounds 804-823: square batch E \u2014 street-mouth fan centers, bollard ca
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 824-843: guild-house set F \u2014 window corner bosses, pier base rings, shopfront sill edges, door hinge straps, oculus spokes, modillion dots, quoin pins, roof ridge strip, awning pole shoes, mullion bosses, attic hinge pins, plinth edge, downpipe flares, kick plate, cornice beads, oculus apex ball, string-course drops, awning stripe edges, sill end caps, soffit front edges', () => {
+  for (const s of ['window frame gold corner bosses', 'arcade pier base gold rings', 'shopfront sill gold edge line', 'door leaf gold hinge straps', 'gable oculus gold spokes', 'modillion under gold dots', 'quoin mid gold pins', 'roof cap gold ridge strip', 'awning pole gold base shoes', 'mullion center gold bosses', 'attic shutter gold hinge pins', 'plinth top gold edge strip', 'downpipe shoe gold flares', 'door gold kick plate', 'cornice top gold bead row', 'oculus hood gold apex ball', 'string course center gold drops', 'awning stripe gold edge lines', 'window sill gold end caps', 'arcade soffit gold front edge']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
+
+test('rounds 844-863: Town Hall batch F \u2014 lancet mullion bosses, moulding top beads, sill drip edges, balcony top rails, niche back rings, buttress plinth plates, wing plinth lines, tower buttress toe pins, portal strap hinges, lantern cage bars, gallery spire tips, lantern turret balls, spire ring dots, dragon spine scales, halo inner ring, cornice end caps, merlon flank pins, pier mid bands, tympanum halo dots, shaft window hood beads', () => {
+  for (const s of ['Lancet mullion gold center bosses', 'Lancet moulding gold top beads', 'Gothic sill gold drip edges', 'Stone balcony gold top rails', 'Facade niche gold back rings', 'Buttress plinth gold front plates', 'Wing plinth gold top lines', 'Tower base buttress gold toe pins', 'Portal door gold strap hinges', 'Portal lantern gold cage bars', 'Gallery pinnacle spire gold tips', 'Lantern turret spire gold balls', 'Spire rib gold ring dots', 'Dragon spine gold scales', 'Saint Michael halo inner gold ring', 'Wing cornice end gold caps', 'Merlon flank gold pins', 'Arcade pier mid gold bands', 'Tympanum saint gold halo dots', 'Tower shaft window hood gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
