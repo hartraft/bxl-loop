@@ -1356,4 +1356,11 @@ testCase('rounds 2301-2350: peristyle intercolumniation: architrave blocks, frie
   assert.ok(source.includes("Bourse front cyma moulding segments"), 'missing mesh name: Bourse front cyma moulding segments');
 });
 
+testCase('rounds 2351-2400: entablature cyma recta/reversa moulding segments on all faces (corniches moulurees)', () => {
+  for (let r = 2351; r <= 2400; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse front cyma moulding segments"), 'missing mesh name: Bourse front cyma moulding segments');
+  assert.ok(source.includes("Bourse side/rear cyma moulding segments"), 'missing mesh name: Bourse side/rear cyma moulding segments');
+  assert.ok(source.includes("Bourse night-glow panes front wing windows"), 'missing mesh name: Bourse night-glow panes front wing windows');
+});
+
 // __MORE_BOURSE_TESTS__

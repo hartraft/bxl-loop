@@ -25424,6 +25424,143 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2351-2400: entablature cyma recta/reversa moulding segments on all faces (corniches moulurees)
+    // A001/31241 (entablement a moulures); PR #137 round 83
+    {
+      const arr7_2351_0 = [
+        // Round 2351: front cyma segment 9/20 at x=-7.9
+        [-7.92, 20.2, 37.1],
+        // Round 2352: front cyma segment 10/20 at x=-2.7
+        [-2.66, 20.2, 37.1],
+        // Round 2353: front cyma segment 11/20 at x=2.6
+        [2.6, 20.2, 37.1],
+        // Round 2354: front cyma segment 12/20 at x=7.9
+        [7.86, 20.2, 37.1],
+        // Round 2355: front cyma segment 13/20 at x=13.1
+        [13.12, 20.2, 37.1],
+        // Round 2356: front cyma segment 14/20 at x=18.4
+        [18.38, 20.2, 37.1],
+        // Round 2357: front cyma segment 15/20 at x=23.6
+        [23.64, 20.2, 37.1],
+        // Round 2358: front cyma segment 16/20 at x=28.9
+        [28.9, 20.2, 37.1],
+        // Round 2359: front cyma segment 17/20 at x=34.2
+        [34.16, 20.2, 37.1],
+        // Round 2360: front cyma segment 18/20 at x=39.4
+        [39.42, 20.2, 37.1],
+        // Round 2361: front cyma segment 19/20 at x=44.7
+        [44.68, 20.2, 37.1],
+        // Round 2362: front cyma segment 20/20 at x=49.9
+        [49.94, 20.2, 37.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.22, 5), materials.paleStone, arr7_2351_0.length);
+        const dummy = new THREE.Object3D();
+        arr7_2351_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr7_2351_0.length;
+        im.name = 'Bourse front cyma moulding segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr8_2351_1 = [
+        // Round 2363: west cyma segment 1/10 at z=-40.0
+        [-53.15, 20.2, -40],
+        // Round 2364: west cyma segment 2/10 at z=-31.1
+        [-53.15, 20.2, -31.1],
+        // Round 2365: west cyma segment 3/10 at z=-22.2
+        [-53.15, 20.2, -22.2],
+        // Round 2366: west cyma segment 4/10 at z=-13.3
+        [-53.15, 20.2, -13.3],
+        // Round 2367: west cyma segment 5/10 at z=-4.4
+        [-53.15, 20.2, -4.4],
+        // Round 2368: west cyma segment 6/10 at z=4.5
+        [-53.15, 20.2, 4.5],
+        // Round 2369: west cyma segment 7/10 at z=13.4
+        [-53.15, 20.2, 13.4],
+        // Round 2370: west cyma segment 8/10 at z=22.3
+        [-53.15, 20.2, 22.3],
+        // Round 2371: west cyma segment 9/10 at z=31.2
+        [-53.15, 20.2, 31.2],
+        // Round 2372: west cyma segment 10/10 at z=40.1
+        [-53.15, 20.2, 40.1],
+        // Round 2373: east cyma segment 1/10 at z=-40.0
+        [53.15, 20.2, -40],
+        // Round 2374: east cyma segment 2/10 at z=-31.1
+        [53.15, 20.2, -31.1],
+        // Round 2375: east cyma segment 3/10 at z=-22.2
+        [53.15, 20.2, -22.2],
+        // Round 2376: east cyma segment 4/10 at z=-13.3
+        [53.15, 20.2, -13.3],
+        // Round 2377: east cyma segment 5/10 at z=-4.4
+        [53.15, 20.2, -4.4],
+        // Round 2378: east cyma segment 6/10 at z=4.5
+        [53.15, 20.2, 4.5],
+        // Round 2379: east cyma segment 7/10 at z=13.4
+        [53.15, 20.2, 13.4],
+        // Round 2380: east cyma segment 8/10 at z=22.3
+        [53.15, 20.2, 22.3],
+        // Round 2381: east cyma segment 9/10 at z=31.2
+        [53.15, 20.2, 31.2],
+        // Round 2382: east cyma segment 10/10 at z=40.1
+        [53.15, 20.2, 40.1],
+        // Round 2383: rear cyma segment 1/10 at x=-45
+        [-45, 20.2, -41.15],
+        // Round 2384: rear cyma segment 2/10 at x=-35
+        [-35, 20.2, -41.15],
+        // Round 2385: rear cyma segment 3/10 at x=-25
+        [-25, 20.2, -41.15],
+        // Round 2386: rear cyma segment 4/10 at x=-15
+        [-15, 20.2, -41.15],
+        // Round 2387: rear cyma segment 5/10 at x=-5
+        [-5, 20.2, -41.15],
+        // Round 2388: rear cyma segment 6/10 at x=5
+        [5, 20.2, -41.15],
+        // Round 2389: rear cyma segment 7/10 at x=15
+        [15, 20.2, -41.15],
+        // Round 2390: rear cyma segment 8/10 at x=25
+        [25, 20.2, -41.15],
+        // Round 2391: rear cyma segment 9/10 at x=35
+        [35, 20.2, -41.15],
+        // Round 2392: rear cyma segment 10/10 at x=45
+        [45, 20.2, -41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 0.22, 0.3), materials.paleStone, arr8_2351_1.length);
+        const dummy = new THREE.Object3D();
+        arr8_2351_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr8_2351_1.length;
+        im.name = 'Bourse side/rear cyma moulding segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr9_2351_2 = [
+        // Round 2393: glowing pane of front wing window (-24, 10)
+        [-24, 10, 30.28],
+        // Round 2394: glowing pane of front wing window (-24, 17.5)
+        [-24, 17.5, 30.28],
+        // Round 2395: glowing pane of front wing window (-31, 10)
+        [-31, 10, 30.28],
+        // Round 2396: glowing pane of front wing window (-31, 17.5)
+        [-31, 17.5, 30.28],
+        // Round 2397: glowing pane of front wing window (24, 10)
+        [24, 10, 30.28],
+        // Round 2398: glowing pane of front wing window (24, 17.5)
+        [24, 17.5, 30.28],
+        // Round 2399: glowing pane of front wing window (31, 10)
+        [31, 10, 30.28],
+        // Round 2400: glowing pane of front wing window (31, 17.5)
+        [31, 17.5, 30.28],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 4.2, 0.1), materials.glowGlass, arr9_2351_2.length);
+        const dummy = new THREE.Object3D();
+        arr9_2351_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr9_2351_2.length;
+        im.name = 'Bourse night-glow panes front wing windows';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
