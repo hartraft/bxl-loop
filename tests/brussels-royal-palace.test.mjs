@@ -3912,3 +3912,7 @@ testCase('Palace of the Nation main roof ridge', () => {
 testCase('Academy attic windows', () => {
   assert.match(palace, /'Academy attic window'/);
 });
+
+testCase('Academy portico entablature', () => {
+  assert.match(palace, /'Academy portico entablature'/);
+});
