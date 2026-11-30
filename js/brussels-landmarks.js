@@ -10487,6 +10487,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A gravel walk crosses the Academy Palace garden on the palace axis.
     box(g, 4, 0.06, 16, -168, 0.04, 64, materials.pavingA, 'Academy garden walk');
+
+    // A dentil course runs under the BELvue main cornice.
+    for (let dx = -18; dx <= 18; dx += 1.2) {
+      box(g, 0.25, 0.28, 0.3, 168 + dx, 21.85, 20.9, materials.warmStone, 'BELvue cornice dentil course');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
