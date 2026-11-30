@@ -11511,6 +11511,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the lintel over the Royal Stables gate.
     box(g, 4.2, 0.12, 0.7, -70, 7.3, -68.9, materials.warmStone, 'Royal Stables gate lintel cap');
+
+    // Reveal blocks frame the Royal Stables arched windows.
+    for (let i = 0; i < 5; i++) {
+      const wx = -70 - 16 + i * 8;
+      for (const side of [-1, 1]) {
+        box(g, 0.22, 5, 0.28, wx + side * 1.3, 6, -72.9, materials.warmStone, 'Royal Stables main range window reveal');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
