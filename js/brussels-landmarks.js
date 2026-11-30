@@ -7958,6 +7958,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -50; dx <= 50; dx += 2) {
       box(g, 0.4, 0.5, 0.5, dx, 17.9, -47.7, moulding, 'Rear range cornice modillion');
     }
+
+    // A cap strip outlines the south avant-corps pediment.
+    box(g, 16.4, 0.18, 0.3, 0, 20.9, -63.6, moulding, 'South avant-corps pediment cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

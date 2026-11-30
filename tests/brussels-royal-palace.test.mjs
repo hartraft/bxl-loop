@@ -3868,3 +3868,7 @@ testCase('Wing plinth water tables', () => {
 testCase('Rear range cornice modillions', () => {
   assert.match(palace, /'Rear range cornice modillion'/);
 });
+
+testCase('South avant-corps pediment cap', () => {
+  assert.match(palace, /'South avant-corps pediment cap'/);
+});
