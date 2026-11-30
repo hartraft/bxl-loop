@@ -2859,3 +2859,7 @@ testCase('balustrade panels run between the curved gallery columns', () => {
 testCase('a cage ring holds the Place Royale square lamp globe', () => {
   assert.match(palace, /'Place Royale lamp cage'/);
 });
+
+testCase('a cap course finishes the Place Royale base plinth', () => {
+  assert.match(palace, /'Place Royale plinth cap'/);
+});

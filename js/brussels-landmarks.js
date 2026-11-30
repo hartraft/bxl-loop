@@ -9290,6 +9290,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cage ring holds the globe of the Place Royale square lamp.
     cylinder(g, 0.34, 0.34, 0.05, 0, 5.2, 483, materials.dark, 10).name = 'Place Royale lamp cage';
+
+    // A cap course finishes the Place Royale base plinth.
+    box(g, 72, 0.08, 19.2, 0, 0.64, 505, materials.paleStone, 'Place Royale plinth cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
