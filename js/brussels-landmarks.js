@@ -7997,6 +7997,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.4, 0.4, 0.3, side * 2.3, 6.3, centralFace + 0.34, moulding, 'Central fanlight springer');
     }
+
+    // Springer blocks mark the foot of each wing arcade arch.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const side of [-1, 1]) {
+          box(g, 0.4, 0.4, 0.25, bx + side * 2.3, 5.3, facadeZ + 0.16, ashlar, 'Wing arcade springer');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

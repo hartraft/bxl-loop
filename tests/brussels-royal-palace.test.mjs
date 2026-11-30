@@ -3960,3 +3960,7 @@ testCase('Godfrey horse mane', () => {
 testCase('Central fanlight springers', () => {
   assert.match(palace, /'Central fanlight springer'/);
 });
+
+testCase('Wing arcade springers', () => {
+  assert.match(palace, /'Wing arcade springer'/);
+});
