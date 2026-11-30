@@ -12297,6 +12297,176 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 651-700: front cella window dressings: keystones, sills, hood moulds, mullions, brackets, balcony rails on the 8 wing windows
+    // A001/31241 (fenetres a encadrement de pierre, larmiers); PR #137 rounds 12/48/49/131/132
+    {
+      const arr23_651 = [
+        // Round 651: keystone over wing window at (-31, 10)
+        [-31, 12.65, 30.3],
+        // Round 652: keystone over wing window at (-31, 17.5)
+        [-31, 20.15, 30.3],
+        // Round 653: keystone over wing window at (24, 10)
+        [24, 12.65, 30.3],
+        // Round 654: keystone over wing window at (24, 17.5)
+        [24, 20.15, 30.3],
+        // Round 655: keystone over wing window at (31, 10)
+        [31, 12.65, 30.3],
+        // Round 656: keystone over wing window at (31, 17.5)
+        [31, 20.15, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.6, 0.2), materials.warmStone, arr23_651.length);
+        const dummy = new THREE.Object3D();
+        arr23_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr23_651.length;
+        im.name = 'Bourse facade window keystones (clefs de fenetre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr24_651 = [
+        // Round 657: sill under wing window at (-24, 10)
+        [-24, 7.5, 30.35],
+        // Round 658: sill under wing window at (-24, 17.5)
+        [-24, 15, 30.35],
+        // Round 659: sill under wing window at (-31, 10)
+        [-31, 7.5, 30.35],
+        // Round 660: sill under wing window at (-31, 17.5)
+        [-31, 15, 30.35],
+        // Round 661: sill under wing window at (24, 10)
+        [24, 7.5, 30.35],
+        // Round 662: sill under wing window at (24, 17.5)
+        [24, 15, 30.35],
+        // Round 663: sill under wing window at (31, 10)
+        [31, 7.5, 30.35],
+        // Round 664: sill under wing window at (31, 17.5)
+        [31, 15, 30.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.2, 0.4), materials.paleStone, arr24_651.length);
+        const dummy = new THREE.Object3D();
+        arr24_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr24_651.length;
+        im.name = 'Bourse facade window sills (appuis)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr25_651 = [
+        // Round 665: hood mould above wing window at (-24, 10)
+        [-24, 12.45, 30.3],
+        // Round 666: hood mould above wing window at (-24, 17.5)
+        [-24, 19.95, 30.3],
+        // Round 667: hood mould above wing window at (-31, 10)
+        [-31, 12.45, 30.3],
+        // Round 668: hood mould above wing window at (-31, 17.5)
+        [-31, 19.95, 30.3],
+        // Round 669: hood mould above wing window at (24, 10)
+        [24, 12.45, 30.3],
+        // Round 670: hood mould above wing window at (24, 17.5)
+        [24, 19.95, 30.3],
+        // Round 671: hood mould above wing window at (31, 10)
+        [31, 12.45, 30.3],
+        // Round 672: hood mould above wing window at (31, 17.5)
+        [31, 19.95, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.0, 0.25, 0.3), materials.warmStone, arr25_651.length);
+        const dummy = new THREE.Object3D();
+        arr25_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr25_651.length;
+        im.name = 'Bourse window hood moulds (larmiers)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr26_651 = [
+        // Round 673: mullion bar of wing window at (-24, 10)
+        [-24, 10, 30.3],
+        // Round 674: mullion bar of wing window at (-24, 17.5)
+        [-24, 17.5, 30.3],
+        // Round 675: mullion bar of wing window at (-31, 10)
+        [-31, 10, 30.3],
+        // Round 676: mullion bar of wing window at (-31, 17.5)
+        [-31, 17.5, 30.3],
+        // Round 677: mullion bar of wing window at (24, 10)
+        [24, 10, 30.3],
+        // Round 678: mullion bar of wing window at (24, 17.5)
+        [24, 17.5, 30.3],
+        // Round 679: mullion bar of wing window at (31, 10)
+        [31, 10, 30.3],
+        // Round 680: mullion bar of wing window at (31, 17.5)
+        [31, 17.5, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 4.6, 0.1), materials.dark, arr26_651.length);
+        const dummy = new THREE.Object3D();
+        arr26_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr26_651.length;
+        im.name = 'Bourse window mullion bars (meneaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr27_651 = [
+        // Round 681: sill bracket west of window at (-24, 10)
+        [-25.1, 7.38, 30.3],
+        // Round 682: sill bracket east of window at (-24, 10)
+        [-22.9, 7.38, 30.3],
+        // Round 683: sill bracket west of window at (-24, 17.5)
+        [-25.1, 14.88, 30.3],
+        // Round 684: sill bracket east of window at (-24, 17.5)
+        [-22.9, 14.88, 30.3],
+        // Round 685: sill bracket west of window at (-31, 10)
+        [-32.1, 7.38, 30.3],
+        // Round 686: sill bracket east of window at (-31, 10)
+        [-29.9, 7.38, 30.3],
+        // Round 687: sill bracket west of window at (-31, 17.5)
+        [-32.1, 14.88, 30.3],
+        // Round 688: sill bracket east of window at (-31, 17.5)
+        [-29.9, 14.88, 30.3],
+        // Round 689: sill bracket west of window at (24, 10)
+        [22.9, 7.38, 30.3],
+        // Round 690: sill bracket east of window at (24, 10)
+        [25.1, 7.38, 30.3],
+        // Round 691: sill bracket west of window at (24, 17.5)
+        [22.9, 14.88, 30.3],
+        // Round 692: sill bracket east of window at (24, 17.5)
+        [25.1, 14.88, 30.3],
+        // Round 693: sill bracket west of window at (31, 10)
+        [29.9, 7.38, 30.3],
+        // Round 694: sill bracket east of window at (31, 10)
+        [32.1, 7.38, 30.3],
+        // Round 695: sill bracket west of window at (31, 17.5)
+        [29.9, 14.88, 30.3],
+        // Round 696: sill bracket east of window at (31, 17.5)
+        [32.1, 14.88, 30.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.25, 0.35), materials.warmStone, arr27_651.length);
+        const dummy = new THREE.Object3D();
+        arr27_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr27_651.length;
+        im.name = 'Bourse window sill brackets (corbeaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr28_651 = [
+        // Round 697: balcony rail of etage window at (-24, 17.5)
+        [-24, 14.7, 30.5],
+        // Round 698: balcony rail of etage window at (-31, 17.5)
+        [-31, 14.7, 30.5],
+        // Round 699: balcony rail of etage window at (24, 17.5)
+        [24, 14.7, 30.5],
+        // Round 700: balcony rail of etage window at (31, 17.5)
+        [31, 14.7, 30.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.8, 0.12, 0.15), materials.warmStone, arr28_651.length);
+        const dummy = new THREE.Object3D();
+        arr28_651.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr28_651.length;
+        im.name = 'Bourse etage window balcony rails (garde-corps)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

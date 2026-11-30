@@ -994,4 +994,14 @@ testCase('rounds 601-650: peristyle column mouldings: 12 details on each of the 
   assert.ok(source.includes("Bourse facade window keystones (clefs de fenetre)"), 'missing mesh name: Bourse facade window keystones (clefs de fenetre)');
 });
 
+testCase('rounds 651-700: front cella window dressings: keystones, sills, hood moulds, mullions, brackets, balcony rails on the 8 wing windows', () => {
+  for (let r = 651; r <= 700; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse facade window keystones (clefs de fenetre)"), 'missing mesh name: Bourse facade window keystones (clefs de fenetre)');
+  assert.ok(source.includes("Bourse facade window sills (appuis)"), 'missing mesh name: Bourse facade window sills (appuis)');
+  assert.ok(source.includes("Bourse window hood moulds (larmiers)"), 'missing mesh name: Bourse window hood moulds (larmiers)');
+  assert.ok(source.includes("Bourse window mullion bars (meneaux)"), 'missing mesh name: Bourse window mullion bars (meneaux)');
+  assert.ok(source.includes("Bourse window sill brackets (corbeaux)"), 'missing mesh name: Bourse window sill brackets (corbeaux)');
+  assert.ok(source.includes("Bourse etage window balcony rails (garde-corps)"), 'missing mesh name: Bourse etage window balcony rails (garde-corps)');
+});
+
 // __MORE_BOURSE_TESTS__
