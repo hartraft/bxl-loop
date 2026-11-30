@@ -7731,6 +7731,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let gi = 0; gi < 40; gi++) {
       box(g, 0.4, 0.04, 0.4, -36 + (gi * 7.3) % 72, 0.05, -52 + (gi * 5.1) % 30, moulding, 'Cour d’honneur gravel speckle');
     }
+
+    // A cap ring finishes the top of the dome base cornice.
+    cylinder(g, 9.35, 9.35, 0.12, 0, 29.85, -1, moulding, 32).name = 'Dome base cornice cap';
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

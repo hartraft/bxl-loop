@@ -3493,3 +3493,7 @@ testCase('sill bands close the wing arcades', () => {
 testCase('speckles texture the Cour d’honneur gravel', () => {
   assert.match(palace, /'Cour d’honneur gravel speckle'/);
 });
+
+testCase('a cap ring finishes the dome base cornice', () => {
+  assert.match(palace, /'Dome base cornice cap'/);
+});
