@@ -3408,3 +3408,7 @@ testCase('mid rails stiffen the curved gallery balustrades', () => {
 testCase('cap strips finish the rear wing cornices', () => {
   assert.match(palace, /'Rear wing cornice cap'/);
 });
+
+testCase('a top rail rings the dome crown balustrade', () => {
+  assert.match(palace, /'Dome crown balustrade top rail'/);
+});
