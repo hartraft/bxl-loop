@@ -309,3 +309,86 @@ testCase('round 32: park statuary — Meunier, van der Stappen, dogue d Ulm, fou
     assert.ok(layout.some(c => c.name === name), `surroundings collider layout must include ${name}`);
   }
 });
+
+testCase('round 33: 24 double-headed lamp posts along the esplanade edges', () => {
+  assert.match(surroundings, /'Esplanade double-headed lamp posts \(24 along the esplanade edges\)'/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(postGeo, lampMat, 24\)/);
+  assert.match(surroundings, /'Esplanade lamp heads \(double per post\)'/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(headGeo, materials\.plaster, 48\)/);
+});
+
+testCase('round 34: 16 park benches along the allées', () => {
+  assert.match(surroundings, /'Park benches along the allées \(16\)'/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(benchGeo, materials\.warmStone, 16\)/);
+});
+
+testCase('round 35: 24 bollards at the arcade bases and gates', () => {
+  assert.match(surroundings, /'Bollards at the arcade bases and gates \(24\)'/);
+  assert.match(surroundings, /new THREE\.InstancedMesh\(bollGeo, materials\.dark, 24\)/);
+  assert.match(surroundings, /bolls\.count = nb;/);
+});
+
+testCase('round 36: radial voussoir joints in the three arch rings', () => {
+  assert.match(cinquantenaire, /'Arcade radial voussoir joints \(three semicircular rings\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(vousGeo, shadow, 90\)/);
+  assert.match(cinquantenaire, /vous\.count = nv;/);
+});
+
+testCase('round 37: fluting on the sixteen engaged columns (128 grooves)', () => {
+  assert.match(cinquantenaire, /'Engaged column fluting \(16 columns x 8 grooves\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(fluteGeo, shadow, 128\)/);
+  assert.match(cinquantenaire, /flutes\.count = nf;/);
+});
+
+testCase('round 38: Schuman metro kiosk at the roundabout (lines 1/5)', () => {
+  assert.match(surroundings, /'Schuman metro station entrance kiosk \(lines 1\/5, at the roundabout\)'/);
+  assert.match(surroundings, /'Schuman metro kiosk glazed canopy'/);
+});
+
+testCase('round 39: four diagonal park paths from the arcade to the corners', () => {
+  assert.match(surroundings, /for \(const \[tx, tz\] of \[\[420, -280\], \[-320, -280\], \[420, 300\], \[-320, 300\]\]\)/);
+  assert.match(surroundings, /`Diagonal park path from the arcade to the corner/);
+  assert.match(surroundings, /path\.rotation\.y = Math\.atan2\(tx, tz\);/);
+});
+
+testCase('round 40: east belvedere hill', () => {
+  assert.match(surroundings, /'East park belvedere hill \(views back to the arcade\)'/);
+});
+
+testCase('round 41: keystones on the three arch rings', () => {
+  assert.match(cinquantenaire, /for \(const cx of \[-18\.667, 0, 18\.667\]\) \{\s*box\(arch, 1\.4, 1\.8, 9\.6, cx, 25\.6, 0, cutStone, 'Arch keystone \(voussoir de clef\)'\);/);
+});
+
+testCase('round 42: impost blocks at the arch springs', () => {
+  assert.match(cinquantenaire, /box\(arch, 1\.6, 1\.2, 9\.6, cx \+ s \* 7\.333, 18\.6, 0, cutStone, 'Arch impost block \(sommiers\)'\)/);
+});
+
+testCase('round 43: sixteen recessed attic panel frames, two faces', () => {
+  assert.match(cinquantenaire, /'Arcade attic recessed panel frames \(two identical faces\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(panelGeo, shadow, 16\)/);
+});
+
+testCase('round 44: 120 dentils under the upper cornice', () => {
+  assert.match(cinquantenaire, /'Arcade upper cornice dentils'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(dentilGeo, cutStone, 120\)/);
+});
+
+testCase('round 45: quadriga chariot side panels + flag pole base', () => {
+  assert.match(cinquantenaire, /'Quadriga chariot side panel'/);
+  assert.match(cinquantenaire, /'Quadriga flag pole base'/);
+});
+
+testCase('round 46: inscription plaques on the eight province pedestals', () => {
+  assert.match(cinquantenaire, /`Province of \$\{province\} pedestal inscription plaque \(\$\{sculptor\}\)`/);
+});
+
+testCase('round 47: frames around the twelve spandrel reliefs', () => {
+  assert.match(cinquantenaire, /'Spandrel relief frames \(12\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(frameGeo, stone, 12\)/);
+});
+
+testCase('round 48: plinth course + three steps at each pier base, both faces', () => {
+  assert.match(cinquantenaire, /'Pier base plinth course'/);
+  assert.match(cinquantenaire, /'Pier base steps'/);
+  assert.match(cinquantenaire, /for \(let s = 0; s < 3; s\+\+\) box\(arch, 5\.6 - s \* 0\.6, 0\.3, 0\.8, x, 0\.15 \+ s \* 0\.3, face \* \(6\.3 \+ s \* 0\.8\)/);
+});

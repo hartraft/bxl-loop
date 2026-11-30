@@ -9103,6 +9103,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let s = 0; s < 3; s++) {
       box(q, 0.02, 0.85, 0.95, 1.95, 5.1, -0.475 + s * 0.95, [flagBlack, flagYellow, flagRed][s], 'Quadriga national flag stripe (black/yellow/red)');
     }
+    // Round 45: chariot side panels and the flag pole base.
+    for (const s of [-1, 1]) box(q, 5.9, 0.8, 0.15, 0, 1.7, s * 1.25, bronze, 'Quadriga chariot side panel');
+    cylinder(q, 0.06, 0.06, 1.4, 0.95, 3.3, 0.1, bronze, 6).name = 'Quadriga flag pole base';
     // Four horses across the chariot (Jules Lagae): body, raised neck/head, separated legs.
     for (let i = 0; i < 4; i++) {
       const x = -4.5 + i * 3;
@@ -9162,6 +9165,25 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
           }
         }
       }
+    }
+    // Round 47: frames around the twelve spandrel reliefs.
+    {
+      const frameGeo = new THREE.BoxGeometry(3.0, 2.6, 0.18);
+      const frames = new THREE.InstancedMesh(frameGeo, stone, 12);
+      frames.name = 'Spandrel relief frames (12)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-18.667, 0, 18.667]) {
+        for (const dx of [-4.8, 4.8]) {
+          for (const face of [-1, 1]) {
+            dummy.position.set(cx + dx, 24.7, face * 4.72);
+            dummy.updateMatrix();
+            frames.setMatrixAt(n++, dummy.matrix);
+          }
+        }
+      }
+      frames.castShadow = false;
+      arch.add(frames);
     }
     // Round 10: the hemicycle (double semicircular colonnade) at real scale, connecting the
     // arcade to the north and south pavilions on the east (Tervueren) side — Bordiau's plan:
@@ -9362,6 +9384,102 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // trench — the Cinquantenaire/Belliard tunnel open section of the early 1970s, a ~440 m
     // surface section that divides the park in two (fr Wikipedia "Parc du Cinquantenaire").
     box(g, 16, 0.12, 125, 0, 0.06, -237, materials.pavingEdge, 'N3 open-cut trench (Cinquantenaire tunnel open section, 1970s) west of the esplanade');
+    // Round 36: radial voussoir joints in the three arch rings (instanced wedges along each intrados).
+    {
+      const vousGeo = new THREE.BoxGeometry(0.5, 0.35, 9.6);
+      const vous = new THREE.InstancedMesh(vousGeo, shadow, 90);
+      vous.name = 'Arcade radial voussoir joints (three semicircular rings)';
+      const dummy = new THREE.Object3D();
+      let nv = 0;
+      for (const cx of [-18.667, 0, 18.667]) {
+        for (let k = 0; k <= 14; k++) {
+          const a = Math.PI * (0.067 + 0.866 * k / 14);
+          dummy.position.set(cx + Math.cos(a) * 6.55, 18 + Math.sin(a) * 6.55, 0);
+          dummy.rotation.set(0, -a + Math.PI / 2, 0);
+          dummy.updateMatrix();
+          vous.setMatrixAt(nv++, dummy.matrix);
+        }
+      }
+      vous.count = nv;
+      vous.castShadow = false;
+      arch.add(vous);
+    }
+    // Round 37: fluted grooves on the sixteen engaged columns (instanced thin strips per column).
+    {
+      const fluteGeo = new THREE.BoxGeometry(0.09, 24, 0.09);
+      const flutes = new THREE.InstancedMesh(fluteGeo, shadow, 128);
+      flutes.name = 'Engaged column fluting (16 columns x 8 grooves)';
+      const dummy = new THREE.Object3D();
+      let nf = 0;
+      for (const x of pierX) {
+        for (const dx of [-1.3, 1.3]) {
+          for (const face of [-1, 1]) {
+            for (let k = 0; k < 8; k++) {
+              const a = k * Math.PI / 4;
+              dummy.position.set(x + dx + Math.cos(a) * 0.62, 13, face * 4.85 + Math.sin(a) * 0.62);
+              dummy.updateMatrix();
+              flutes.setMatrixAt(nf++, dummy.matrix);
+            }
+          }
+        }
+      }
+      flutes.count = nf;
+      flutes.castShadow = false;
+      arch.add(flutes);
+    }
+    // Round 41: a keystone crowns each of the three arch rings.
+    for (const cx of [-18.667, 0, 18.667]) {
+      box(arch, 1.4, 1.8, 9.6, cx, 25.6, 0, cutStone, 'Arch keystone (voussoir de clef)');
+    }
+    // Round 42: impost blocks at the springs of each ring.
+    for (const cx of [-18.667, 0, 18.667]) {
+      for (const s of [-1, 1]) box(arch, 1.6, 1.2, 9.6, cx + s * 7.333, 18.6, 0, cutStone, 'Arch impost block (sommiers)');
+    }
+    // Round 43: recessed panel frames in the attic faces (instanced).
+    {
+      const panelGeo = new THREE.BoxGeometry(6, 8, 0.3);
+      const panels = new THREE.InstancedMesh(panelGeo, shadow, 16);
+      panels.name = 'Arcade attic recessed panel frames (two identical faces)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        for (const face of [-1, 1]) {
+          dummy.position.set(-24.5 + i * 7, 32, face * 4.65);
+          dummy.updateMatrix();
+          panels.setMatrixAt(i * 2 + (face + 1) / 2, dummy.matrix);
+        }
+      }
+      panels.castShadow = false;
+      arch.add(panels);
+    }
+    // Round 44: dentils under the upper cornice (instanced).
+    {
+      const dentilGeo = new THREE.BoxGeometry(0.5, 0.7, 0.5);
+      const dentils = new THREE.InstancedMesh(dentilGeo, cutStone, 120);
+      dentils.name = 'Arcade upper cornice dentils';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 60; i++) {
+        for (const face of [-1, 1]) {
+          dummy.position.set(-29.5 + i, 38.1, face * 5.1);
+          dummy.updateMatrix();
+          dentils.setMatrixAt(i * 2 + (face + 1) / 2, dummy.matrix);
+        }
+      }
+      dentils.castShadow = false;
+      arch.add(dentils);
+    }
+    // Round 46: inscription plaques on the eight province statue pedestals.
+    provinces.forEach(([province, sculptor], i) => {
+      const x = pierX[i % 4];
+      const face = i < 4 ? -1 : 1;
+      box(arch, 1.2, 0.5, 0.1, x, 1.6, face * 5.62, cutStone, `Province of ${province} pedestal inscription plaque (${sculptor})`);
+    });
+    // Round 48: plinth course and three steps at each pier base (both faces).
+    for (const x of pierX) {
+      for (const face of [-1, 1]) {
+        box(arch, 6.2, 0.5, 1.6, x, 0.25, face * 5.4, cutStone, 'Pier base plinth course');
+        for (let s = 0; s < 3; s++) box(arch, 5.6 - s * 0.6, 0.3, 0.8, x, 0.15 + s * 0.3, face * (6.3 + s * 0.8), cutStone, 'Pier base steps');
+      }
+    }
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
@@ -9532,6 +9650,87 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 4; i++) stat(-14 + i * 9.3, -262, `Allegory of the seasons at the western entrance (${seasons[i]})`);
     stat(180, -60, 'Tour Beyaert');
     stat(220, -100, 'Monument Albert Thys');
+    // Round 33: double-headed lamp posts along the great esplanade (instanced).
+    {
+      const lampMat = materials.dark;
+      const postGeo = new THREE.CylinderGeometry(0.12, 0.16, 7.5, 8);
+      const posts = new THREE.InstancedMesh(postGeo, lampMat, 24);
+      posts.name = 'Esplanade double-headed lamp posts (24 along the esplanade edges)';
+      const headGeo = new THREE.SphereGeometry(0.42, 10, 8);
+      const heads = new THREE.InstancedMesh(headGeo, materials.plaster, 48);
+      heads.name = 'Esplanade lamp heads (double per post)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) {
+        for (const side of [-1, 1]) {
+          const z = -155 + i * 14;
+          dummy.position.set(side * 56, 3.75, z);
+          dummy.updateMatrix();
+          posts.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+          dummy.position.set(side * 56 - 0.7, 7.9, z);
+          dummy.updateMatrix();
+          heads.setMatrixAt(i * 4 + (side + 1) / 2 * 2, dummy.matrix);
+          dummy.position.set(side * 56 + 0.7, 7.9, z);
+          dummy.updateMatrix();
+          heads.setMatrixAt(i * 4 + (side + 1) / 2 * 2 + 1, dummy.matrix);
+        }
+      }
+      posts.castShadow = true;
+      g.add(posts); g.add(heads);
+    }
+    // Round 34: benches along the east allées (instanced).
+    {
+      const benchGeo = new THREE.BoxGeometry(2.2, 0.45, 0.6);
+      const benches = new THREE.InstancedMesh(benchGeo, materials.warmStone, 16);
+      benches.name = 'Park benches along the allées (16)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        for (const side of [-1, 1]) {
+          dummy.position.set(side * 20, 0.55, 40 + i * 26);
+          dummy.rotation.set(0, 0, 0);
+          dummy.updateMatrix();
+          benches.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
+        }
+      }
+      benches.castShadow = true;
+      g.add(benches);
+    }
+    // Round 35: bollards around the arcade pier bases and the park gates (instanced).
+    {
+      const bollGeo = new THREE.CylinderGeometry(0.14, 0.18, 0.9, 8);
+      const bolls = new THREE.InstancedMesh(bollGeo, materials.dark, 24);
+      bolls.name = 'Bollards at the arcade bases and gates (24)';
+      const dummy = new THREE.Object3D();
+      let nb = 0;
+      for (const x of pierX) {
+        for (const dx of [-4.4, 4.4]) {
+          for (const face of [-1, 1]) {
+            dummy.position.set(x + dx, 0.45, face * 7.6);
+            dummy.updateMatrix();
+            bolls.setMatrixAt(nb++, dummy.matrix);
+          }
+        }
+      }
+      for (const [x, z] of [[-3, 300], [3, 300], [-320, -143], [-320, -137], [420, -63], [420, -57]]) {
+        dummy.position.set(x, 0.45, z);
+        dummy.updateMatrix();
+        bolls.setMatrixAt(nb++, dummy.matrix);
+      }
+      bolls.count = nb;
+      g.add(bolls);
+    }
+    // Round 38: Schuman metro station entrance kiosk (lines 1/5 under the rue de la Loi, at the
+    // roundabout) — en Wikipedia, Schuman metro station.
+    box(g, 8, 3.6, 8, 150, 1.8, -590, materials.paleStone, 'Schuman metro station entrance kiosk (lines 1/5, at the roundabout)');
+    box(g, 6, 0.5, 6, 150, 3.8, -590, materials.glass, 'Schuman metro kiosk glazed canopy');
+    // Round 39: diagonal paths from the arcade to the four park corners (paving strips).
+    for (const [tx, tz] of [[420, -280], [-320, -280], [420, 300], [-320, 300]]) {
+      const len = Math.hypot(tx, tz);
+      const path = box(g, 6, 0.1, len, tx / 2, 0.1, tz / 2, materials.pavingB, `Diagonal park path from the arcade to the corner (${tx}, ${tz})`);
+      path.rotation.y = Math.atan2(tx, tz);
+    }
+    // Round 40: the small hill at the east end of the park giving views back toward the arcade
+    // (opentravelguide.com, Parc du Cinquantenaire).
+    mesh(g, new THREE.SphereGeometry(30, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), materials.green, 0, -4, 285, 'East park belvedere hill (views back to the arcade)');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
