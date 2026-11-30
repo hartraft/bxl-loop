@@ -1835,3 +1835,9 @@ test('rounds 1921-1940: Broodhuis batch S — pier base plinth pins, arch inner 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1941-1960: square batch S — cobble vertical joint beads, kerb bottom edge pins, mouth paving fan dots, plaque side edge studs, sign board bottom beads, glare base pins, forecourt outer rings, star center hub pin, anti-diagonal joints, wear patch diagonals, gully corners, crosswalk inner ends, chain mid links, tactile strip sides, junction corners, ramp center dots, edge mid stones, plaza axis end pins', () => {
+  for (const s of ['Grand-Place cobble vertical joint gold beads', 'Grand-Place kerb north bottom edge gold pins', 'Grand-Place kerb south bottom edge gold pins', 'Grand-Place mouth paving fan gold dots', 'Grand-Place plaque side edge gold studs', 'Grand-Place sign board bottom gold beads', 'Grand-Place glare shield base gold pins', 'Grand-Place Town Hall forecourt outer ring gold beads', 'Grand-Place Broodhuis forecourt outer ring gold beads', 'Grand-Place star center hub gold pin', 'Grand-Place paving anti-diagonal joint gold dots', 'Grand-Place wear patch diagonal gold studs', 'Grand-Place gully corner gold beads', 'Grand-Place crosswalk inner end gold pins', 'Grand-Place chain mid link gold studs', 'Grand-Place tactile strip side gold beads', 'Grand-Place junction corner gold pins', 'Grand-Place ramp center line gold dots', 'Grand-Place plaza edge mid stone gold beads', 'Grand-Place plaza axis end gold pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});

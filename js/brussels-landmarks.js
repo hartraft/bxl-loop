@@ -15541,6 +15541,135 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       gp26.position.set(0, 0.04, 0); gp26.updateMatrix(); gc.setMatrixAt(0, gp26.matrix);
       gc.count = 1; gc.name = 'Grand-Place exact center gold bead'; plaza.add(gc);
     }
+    const gp27 = new THREE.Object3D();
+    // R1941: beads follow the cobble vertical joints of the real calepinage.
+    {
+      const cv = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.gold, 10);
+      for (let i = 0; i < 10; i++) { gp27.position.set(-45.15 + i * 6.9, 0.03, -21.7 + (i % 2) * 2.45); gp27.updateMatrix(); cv.setMatrixAt(i, gp27.matrix); }
+      cv.count = 10; cv.name = 'Grand-Place cobble vertical joint gold beads'; plaza.add(cv);
+    }
+    // R1942: pins mark the kerb north bottom edge of the real border.
+    {
+      const kb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 10);
+      for (let i = 0; i < 10; i++) { gp27.position.set(-50 + i * (100 / 9), 0.02, -35.15); gp27.updateMatrix(); kb2.setMatrixAt(i, gp27.matrix); }
+      kb2.count = 10; kb2.name = 'Grand-Place kerb north bottom edge gold pins'; plaza.add(kb2);
+    }
+    // R1943: pins mark the kerb south bottom edge of the real border.
+    {
+      const ks2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 10);
+      for (let i = 0; i < 10; i++) { gp27.position.set(-50 + i * (100 / 9), 0.02, 35.15); gp27.updateMatrix(); ks2.setMatrixAt(i, gp27.matrix); }
+      ks2.count = 10; ks2.name = 'Grand-Place kerb south bottom edge gold pins'; plaza.add(ks2);
+    }
+    // R1944: dots rim each street mouth paving fan of the real seven mouths.
+    {
+      const mf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { const m = mouths[i]; gp27.position.set(m[0] + m[2] * 3.6, 0.03, m[1] + m[3] * 3.6); gp27.updateMatrix(); mf.setMatrixAt(i, gp27.matrix); }
+      mf.count = 7; mf.name = 'Grand-Place mouth paving fan gold dots'; plaza.add(mf);
+    }
+    // R1945: studs cross each plaque side edge of the real 2018 plaques.
+    {
+      const ps3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 14);
+      let n = 0; for (let i = 0; i < 7; i++) { const m = mouths[i]; for (const s of [-1, 1]) { gp27.position.set(m[0] + m[2] * 2.2 + m[3] * s * 0.5, 0.035, m[1] + m[3] * 2.2 + m[2] * s * 0.5); gp27.updateMatrix(); ps3.setMatrixAt(n++, gp27.matrix); } }
+      ps3.count = 14; ps3.name = 'Grand-Place plaque side edge gold studs'; plaza.add(ps3);
+    }
+    // R1946: beads rim each street sign board bottom of the real blue signs.
+    {
+      const sb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { const m = mouths[i]; gp27.position.set(m[0] - m[3] * 1.6, 0.9, m[1] - m[2] * 1.6); gp27.updateMatrix(); sb2.setMatrixAt(i, gp27.matrix); }
+      sb2.count = 7; sb2.name = 'Grand-Place sign board bottom gold beads'; plaza.add(sb2);
+    }
+    // R1947: pins cap the glare shield bases of the real square edge.
+    {
+      const gb4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 18);
+      let n = 0;
+      for (const sz of [-35.75, 35.75]) for (let i = 0; i < 4; i++) { gp27.position.set(-48 + i * 13.7, 0.05, sz); gp27.updateMatrix(); gb4.setMatrixAt(n++, gp27.matrix); }
+      for (const sx of [-54.75, 54.75]) for (let i = 0; i < 5; i++) { gp27.position.set(sx, 0.05, -24 + i * 16); gp27.updateMatrix(); gb4.setMatrixAt(n++, gp27.matrix); }
+      gb4.count = 18; gb4.name = 'Grand-Place glare shield base gold pins'; plaza.add(gb4);
+    }
+    // R1948: beads ring the Town Hall forecourt outer square of the real paving.
+    {
+      const to = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + 0.39; gp27.position.set(8.5 + Math.cos(a) * 3.6, 0.03, 27.6 + Math.sin(a) * 3.6); gp27.updateMatrix(); to.setMatrixAt(i, gp27.matrix); }
+      to.count = 8; to.name = 'Grand-Place Town Hall forecourt outer ring gold beads'; plaza.add(to);
+    }
+    // R1949: beads ring the Broodhuis forecourt outer square of the real paving.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + 0.39; gp27.position.set(0 + Math.cos(a) * 3.6, 0.03, -33 + Math.sin(a) * 3.6); gp27.updateMatrix(); bo.setMatrixAt(i, gp27.matrix); }
+      bo.count = 8; bo.name = 'Grand-Place Broodhuis forecourt outer ring gold beads'; plaza.add(bo);
+    }
+    // R1950: pins mark the star center hub of the real compass rose.
+    {
+      const ch2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 8, 6), materials.gold, 1);
+      gp27.position.set(0, 0.04, 0); gp27.updateMatrix(); ch2.setMatrixAt(0, gp27.matrix);
+      ch2.count = 1; ch2.name = 'Grand-Place star center hub gold pin'; plaza.add(ch2);
+    }
+    // R1951: dots follow the paving diagonal anti-joints of the real calepinage.
+    {
+      const ad = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.gold, 6);
+      for (let k = 1; k <= 3; k++) for (const s of [-1, 1]) { gp27.position.set(s * k * 7, 0.03, -s * k * 7); gp27.updateMatrix(); ad.setMatrixAt((k - 1) * 2 + (s + 1) / 2, gp27.matrix); }
+      ad.count = 6; ad.name = 'Grand-Place paving anti-diagonal joint gold dots'; plaza.add(ad);
+    }
+    // R1952: studs cross each wear patch diagonal of the real paving.
+    {
+      const wd = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 4);
+      const spots = [[-20, 10], [15, -18], [30, 22], [-35, -8]];
+      for (let i = 0; i < 4; i++) { gp27.position.set(spots[i][0] - 1.2, 0.03, spots[i][1] + 1.2); gp27.updateMatrix(); wd.setMatrixAt(i, gp27.matrix); }
+      wd.count = 4; wd.name = 'Grand-Place wear patch diagonal gold studs'; plaza.add(wd);
+    }
+    // R1953: beads rim each gully grate corner of the real drainage.
+    {
+      const gc2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 8);
+      const gul = [[-40, -20], [40, -20], [-40, 20], [40, 20]];
+      let n = 0; for (let i = 0; i < 4; i++) for (const s of [-1, 1]) { gp27.position.set(gul[i][0] + s * 0.6, 0.04, gul[i][1] - 0.6); gp27.updateMatrix(); gc2.setMatrixAt(n++, gp27.matrix); }
+      gc2.count = 8; gc2.name = 'Grand-Place gully corner gold beads'; plaza.add(gc2);
+    }
+    // R1954: pins mark each crosswalk stripe inner end of the real crossings.
+    {
+      const ci = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.gold, 14);
+      let n = 0; for (let i = 0; i < 7; i++) { const m = mouths[i]; for (const e of [-1, 1]) { gp27.position.set(m[0] + m[2] * 1.5 + m[3] * e * 0.8, 0.03, m[1] + m[3] * 1.5 + m[2] * e * 0.8); gp27.updateMatrix(); ci.setMatrixAt(n++, gp27.matrix); } }
+      ci.count = 14; ci.name = 'Grand-Place crosswalk inner end gold pins'; plaza.add(ci);
+    }
+    // R1955: studs top the bollard chain mid links of the real forecourts.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 6);
+      const bl = [[6.5, 27.6], [10.5, 27.6], [-2, -33], [2, -33], [6.5, 25], [-2, -30.5]];
+      for (let i = 0; i < 6; i++) { gp27.position.set(bl[i][0], 0.45, bl[i][1]); gp27.updateMatrix(); cl.setMatrixAt(i, gp27.matrix); }
+      cl.count = 6; cl.name = 'Grand-Place chain mid link gold studs'; plaza.add(cl);
+    }
+    // R1956: beads edge the tactile strip sides at the real crossings.
+    {
+      const ts2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 5), materials.gold, 8);
+      let n = 0; for (const m of [[0, 36], [17, 36], [0, -36], [-55, 0]]) for (const e of [-1, 1]) { gp27.position.set(m[0] + e * 1.5, 0.045, m[1] + e * 0.6); gp27.updateMatrix(); ts2.setMatrixAt(n++, gp27.matrix); }
+      ts2.count = 8; ts2.name = 'Grand-Place tactile strip side gold beads'; plaza.add(ts2);
+    }
+    // R1957: pins cross the junction box corners in the real paving.
+    {
+      const jc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 5);
+      const boxes = [[-10, 5], [10, -5], [25, 12], [-28, -15], [0, 18]];
+      for (let i = 0; i < 5; i++) { gp27.position.set(boxes[i][0] - 0.4, 0.04, boxes[i][1] - 0.4); gp27.updateMatrix(); jc.setMatrixAt(i, gp27.matrix); }
+      jc.count = 5; jc.name = 'Grand-Place junction corner gold pins'; plaza.add(jc);
+    }
+    // R1958: dots mark the ramp center line of the real forecourt entrances.
+    {
+      const rc3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { const f = i === 0 ? [8.5, 27.6] : [0, -33]; gp27.position.set(f[0], 0.05, f[1] + (i === 0 ? 0.9 : -0.9)); gp27.updateMatrix(); rc3.setMatrixAt(i, gp27.matrix); }
+      rc3.count = 2; rc3.name = 'Grand-Place ramp center line gold dots'; plaza.add(rc3);
+    }
+    // R1959: beads ring the plaza edge mid stones of the real 110 x 68 square.
+    {
+      const pe2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 4);
+      const pts = [[0, -35.5], [0, 35.5], [-54.5, 0], [54.5, 0]];
+      for (let i = 0; i < 4; i++) { gp27.position.set(pts[i][0] + 0.8, 0.03, pts[i][1] + 0.8); gp27.updateMatrix(); pe2.setMatrixAt(i, gp27.matrix); }
+      pe2.count = 4; pe2.name = 'Grand-Place plaza edge mid stone gold beads'; plaza.add(pe2);
+    }
+    // R1960: pins mark the four plaza axis ends of the real Grand-Place.
+    {
+      const pa = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 4);
+      const pts = [[-27.25, -17.75], [27.25, -17.75], [-27.25, 17.75], [27.25, 17.75]];
+      for (let i = 0; i < 4; i++) { gp27.position.set(pts[i][0], 0.03, pts[i][1]); gp27.updateMatrix(); pa.setMatrixAt(i, gp27.matrix); }
+      pa.count = 4; pa.name = 'Grand-Place plaza axis end gold pins'; plaza.add(pa);
+    }
   }
 
   addLandmark('grandPlace', grandPlace);
