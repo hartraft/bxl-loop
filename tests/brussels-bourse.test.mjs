@@ -1191,4 +1191,16 @@ testCase('rounds 1351-1400: blue-stone socle dressings: refend grooves on the si
   assert.ok(source.includes("Bourse cella bracket floodlights (projecteurs)"), 'missing mesh name: Bourse cella bracket floodlights (projecteurs)');
 });
 
+testCase('rounds 1401-1450: floodlighting of the classified monument (AR 19 nov 1986): cella bracket floodlights, ground troughs on the square, pavilion uplights', () => {
+  for (let r = 1401; r <= 1450; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse cella bracket floodlights (projecteurs)"), 'missing mesh name: Bourse cella bracket floodlights (projecteurs)');
+  assert.ok(source.includes("Bourse ground floodlight troughs on the square"), 'missing mesh name: Bourse ground floodlight troughs on the square');
+  assert.ok(source.includes("Bourse pavilion base uplights"), 'missing mesh name: Bourse pavilion base uplights');
+  assert.ok(source.includes("Bourse rainwater downpipes (descentes)"), 'missing mesh name: Bourse rainwater downpipes (descentes)');
+  assert.ok(source.includes("Bourse downpipe hopper heads (cueillettes)"), 'missing mesh name: Bourse downpipe hopper heads (cueillettes)');
+  assert.ok(source.includes("Bourse downpipe wall brackets (colliers)"), 'missing mesh name: Bourse downpipe wall brackets (colliers)');
+  assert.ok(source.includes("Bourse eave gutter segments (gouttieres)"), 'missing mesh name: Bourse eave gutter segments (gouttieres)');
+  assert.ok(source.includes("Bourse eave gutter segments side faces"), 'missing mesh name: Bourse eave gutter segments side faces');
+});
+
 // __MORE_BOURSE_TESTS__

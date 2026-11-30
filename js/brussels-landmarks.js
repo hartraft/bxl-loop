@@ -15485,6 +15485,198 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1401-1450: floodlighting of the classified monument (AR 19 nov 1986): cella bracket floodlights, ground troughs on the square, pavilion uplights
+    // PR #137 rounds 46/221 (palais classe, eclarage nocturne); A001/31241 (eclairage du monument)
+    {
+      const arr145_1401_0 = [
+        // Round 1401: bracket-mounted floodlight head 8/12 on the cella front at x=13.5
+        [13.5, 19.6, 30.6],
+        // Round 1402: bracket-mounted floodlight head 9/12 on the cella front at x=22.5
+        [22.5, 19.6, 30.6],
+        // Round 1403: bracket-mounted floodlight head 10/12 on the cella front at x=31.5
+        [31.5, 19.6, 30.6],
+        // Round 1404: bracket-mounted floodlight head 11/12 on the cella front at x=40.5
+        [40.5, 19.6, 30.6],
+        // Round 1405: bracket-mounted floodlight head 12/12 on the cella front at x=49.5
+        [49.5, 19.6, 30.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.3, 0.2), materials.dark, arr145_1401_0.length);
+        const dummy = new THREE.Object3D();
+        arr145_1401_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr145_1401_0.length;
+        im.name = 'Bourse cella bracket floodlights (projecteurs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr146_1401_1 = [
+        // Round 1406: ground trough 1/4 aiming up at the facade, west side at x=-20
+        [-20, 0.08, 43.2],
+        // Round 1407: ground trough 2/4 aiming up at the facade, west side at x=-28
+        [-28, 0.08, 43.2],
+        // Round 1408: ground trough 3/4 aiming up at the facade, west side at x=-36
+        [-36, 0.08, 43.2],
+        // Round 1409: ground trough 4/4 aiming up at the facade, west side at x=-44
+        [-44, 0.08, 43.2],
+        // Round 1410: ground trough 1/4 aiming up at the facade, east side at x=20
+        [20, 0.08, 43.2],
+        // Round 1411: ground trough 2/4 aiming up at the facade, east side at x=28
+        [28, 0.08, 43.2],
+        // Round 1412: ground trough 3/4 aiming up at the facade, east side at x=36
+        [36, 0.08, 43.2],
+        // Round 1413: ground trough 4/4 aiming up at the facade, east side at x=44
+        [44, 0.08, 43.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.15, 0.4), materials.dark, arr146_1401_1.length);
+        const dummy = new THREE.Object3D();
+        arr146_1401_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr146_1401_1.length;
+        im.name = 'Bourse ground floodlight troughs on the square';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr147_1401_2 = [
+        // Round 1414: uplight 1/4 at the base of avant-corps pavilion x=-44
+        [-38, 0.1, 41.5],
+        // Round 1415: uplight 2/4 at the base of avant-corps pavilion x=-44
+        [-40.5, 0.1, 41.5],
+        // Round 1416: uplight 3/4 at the base of avant-corps pavilion x=-44
+        [-43, 0.1, 41.5],
+        // Round 1417: uplight 4/4 at the base of avant-corps pavilion x=-44
+        [-45.5, 0.1, 41.5],
+        // Round 1418: uplight 1/4 at the base of avant-corps pavilion x=44
+        [38, 0.1, 41.5],
+        // Round 1419: uplight 2/4 at the base of avant-corps pavilion x=44
+        [40.5, 0.1, 41.5],
+        // Round 1420: uplight 3/4 at the base of avant-corps pavilion x=44
+        [43, 0.1, 41.5],
+        // Round 1421: uplight 4/4 at the base of avant-corps pavilion x=44
+        [45.5, 0.1, 41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.2, 0.3), materials.dark, arr147_1401_2.length);
+        const dummy = new THREE.Object3D();
+        arr147_1401_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr147_1401_2.length;
+        im.name = 'Bourse pavilion base uplights';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr148_1401_3 = [
+        // Round 1422: lead downpipe at (-52.9, -40.9)
+        [-52.9, 11, -40.9],
+        // Round 1423: lead downpipe at (-30, -41.05)
+        [-30, 11, -41.05],
+        // Round 1424: lead downpipe at (-52.9, 40.9)
+        [-52.9, 11, 40.9],
+        // Round 1425: lead downpipe at (-30, 41.05)
+        [-30, 11, 41.05],
+        // Round 1426: lead downpipe at (52.9, -40.9)
+        [52.9, 11, -40.9],
+        // Round 1427: lead downpipe at (30, -41.05)
+        [30, 11, -41.05],
+        // Round 1428: lead downpipe at (52.9, 40.9)
+        [52.9, 11, 40.9],
+        // Round 1429: lead downpipe at (30, 41.05)
+        [30, 11, 41.05],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.06, 22, 6), materials.dark, arr148_1401_3.length);
+        const dummy = new THREE.Object3D();
+        arr148_1401_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr148_1401_3.length;
+        im.name = 'Bourse rainwater downpipes (descentes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr149_1401_4 = [
+        // Round 1430: hopper head at the top of the downpipe (-52.9, -40.9)
+        [-52.9, 22.6, -40.9],
+        // Round 1431: hopper head at the top of the downpipe (-52.9, 40.9)
+        [-52.9, 22.6, 40.9],
+        // Round 1432: hopper head at the top of the downpipe (52.9, -40.9)
+        [52.9, 22.6, -40.9],
+        // Round 1433: hopper head at the top of the downpipe (52.9, 40.9)
+        [52.9, 22.6, 40.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.07, 0.25, 8), materials.dark, arr149_1401_4.length);
+        const dummy = new THREE.Object3D();
+        arr149_1401_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr149_1401_4.length;
+        im.name = 'Bourse downpipe hopper heads (cueillettes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr150_1401_5 = [
+        // Round 1434: wall bracket 1/12 at (-52.9, y=6, 20)
+        [-52.9, 6, 20],
+        // Round 1435: wall bracket 2/12 at (-52.9, y=12, -20)
+        [-52.9, 12, -20],
+        // Round 1436: wall bracket 3/12 at (52.9, y=18, 20)
+        [52.9, 18, 20],
+        // Round 1437: wall bracket 4/12 at (52.9, y=6, -20)
+        [52.9, 6, -20],
+        // Round 1438: wall bracket 5/12 at (-30, y=12, 41.05)
+        [-30, 12, 41.05],
+        // Round 1439: wall bracket 6/12 at (30, y=18, 41.05)
+        [30, 18, 41.05],
+        // Round 1440: wall bracket 7/12 at (-52.9, y=6, 0)
+        [-52.9, 6, 0],
+        // Round 1441: wall bracket 8/12 at (52.9, y=12, 0)
+        [52.9, 12, 0],
+        // Round 1442: wall bracket 9/12 at (-30, y=18, -41.3)
+        [-30, 18, -41.3],
+        // Round 1443: wall bracket 10/12 at (30, y=6, -41.3)
+        [30, 6, -41.3],
+        // Round 1444: wall bracket 11/12 at (-53, y=12, 41)
+        [-53, 12, 41],
+        // Round 1445: wall bracket 12/12 at (53, y=18, -41)
+        [53, 18, -41],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 0.3), materials.dark, arr150_1401_5.length);
+        const dummy = new THREE.Object3D();
+        arr150_1401_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr150_1401_5.length;
+        im.name = 'Bourse downpipe wall brackets (colliers)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr151_1401_6 = [
+        // Round 1446: eave gutter along the front cornice west half
+        [-25, 23.65, 37.3],
+        // Round 1447: eave gutter along the front cornice east half
+        [25, 23.65, 37.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.2, 20), materials.dark, arr151_1401_6.length);
+        const dummy = new THREE.Object3D();
+        arr151_1401_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr151_1401_6.length;
+        im.name = 'Bourse eave gutter segments (gouttieres)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr152_1401_7 = [
+        // Round 1448: eave gutter along the west cornice at x=-53.1
+        [-53.1, 23.65, 0],
+        // Round 1449: eave gutter along the east cornice at x=53.1
+        [53.1, 23.65, 0],
+        // Round 1450: eave gutter along the rear cornice
+        [0, 23.65, -41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(20, 0.2, 0.25), materials.dark, arr152_1401_7.length);
+        const dummy = new THREE.Object3D();
+        arr152_1401_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr152_1401_7.length;
+        im.name = 'Bourse eave gutter segments side faces';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
