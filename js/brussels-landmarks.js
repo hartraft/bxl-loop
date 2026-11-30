@@ -7651,6 +7651,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 4.8, 0.3, 0.2, bx, 5.75, facadeZ + 0.14, ashlar, 'Wing arcade impost band');
       }
     }
+
+    // A mid rail stiffens the balustrade of each curved gallery bay.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgXm = side * 88 - 8 * Math.cos(cgAm);
+        const cgZm = 8.5 + 8 * Math.sin(cgAm);
+        const chord = 2 * 8 * Math.sin(Math.PI / 24) + 0.3;
+        const mr = box(g, chord, 0.08, 0.1, cgXm, 7.62, cgZm, bronze, 'Curved gallery balustrade mid rail');
+        mr.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

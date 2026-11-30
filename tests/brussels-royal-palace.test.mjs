@@ -3400,3 +3400,7 @@ testCase('lintels crown the central piano nobile doors', () => {
 testCase('impost bands run above the wing arcades', () => {
   assert.match(palace, /'Wing arcade impost band'/);
 });
+
+testCase('mid rails stiffen the curved gallery balustrades', () => {
+  assert.match(palace, /'Curved gallery balustrade mid rail'/);
+});
