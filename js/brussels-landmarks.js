@@ -15590,7 +15590,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // PMR access (Regie des Batiments, phase 1): a glazed lift platform in the left porch,
     // taking visitors from the peristyle up to the security check (2026 reopening).
     box(g, 2.2, 0.3, 2.2, -15, 6.95, 76, weathered, 'Plateforme élévatrice PMR base (portique gauche)');
-    box(g, 1.8, 3.4, 1.8, -15, 8.9, 76, stopGlass, 'Plateforme élévatrice PMR glazed cabin (portique gauche, 2026)');
+    const pmrGlass = new THREE.MeshStandardMaterial({ color: 0xbcd2d8, transparent: true, opacity: 0.35, roughness: 0.1 });
+    box(g, 1.8, 3.4, 1.8, -15, 8.9, 76, pmrGlass, 'Plateforme élévatrice PMR glazed cabin (portique gauche, 2026)');
     // Two escaliers d'honneur flank the monumental porch, climbing from the forecourt up to
     // the corner pavilions that house the Courts of Cassation and Appeal.
     for (const side of [-1, 1]) {
