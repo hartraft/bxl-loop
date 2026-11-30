@@ -7752,6 +7752,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // A bronze peephole plate is set into the central door leaf.
+    box(g, 0.12, 0.12, 0.04, 0.5, 4.0, centralFace + 0.26, bronze, 'Central door peephole');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

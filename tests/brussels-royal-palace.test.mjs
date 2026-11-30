@@ -3505,3 +3505,7 @@ testCase('windows pierce the terminal pavilion facades', () => {
 testCase('mullions divide the wing windows', () => {
   assert.match(palace, /'Wing window mullion'/);
 });
+
+testCase('a peephole plate is set in the central door', () => {
+  assert.match(palace, /'Central door peephole'/);
+});
