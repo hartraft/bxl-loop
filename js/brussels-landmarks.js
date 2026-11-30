@@ -7970,6 +7970,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 2.6, 0.2, 0.3, side * 45, 5.2, wz, ashlar, 'Rear wing window sill');
       }
     }
+
+    // A cap ring finishes the base of the dome crown balustrade.
+    cylinder(g, 6.9, 6.9, 0.1, 0, 38.05, -1, moulding, 32).name = 'Dome crown balustrade base cap';
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
