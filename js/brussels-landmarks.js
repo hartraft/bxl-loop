@@ -10850,6 +10850,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A plinth raises the Academy garden statue above its pedestal.
     box(g, 1.0, 0.5, 1.0, -168, 1.65, 64, materials.paleStone, 'Academy garden statue plinth');
+
+    // Sills sit under the Academy Palace stables arched windows.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.2, 0.3, -168 - 16 + i * 8, 3.4, 71.9, materials.warmStone, 'Academy stables window sill');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
