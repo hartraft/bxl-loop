@@ -3114,3 +3114,8 @@ testCase('kerbs border the carriage gates of the Cour d’honneur', () => {
 testCase('a medallion marks the centre of the Cour d’honneur', () => {
   assert.match(palace, /'Cour d’honneur medallion'/);
 });
+
+testCase('wrought-iron leaves close the park axis gates', () => {
+  assert.match(palace, /'Park axis gate leaf'/);
+  assert.match(palace, /'Park axis gate leaf top rail'/);
+});

@@ -9674,6 +9674,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.07, 0.08, 340, side * 172, 3.0, 232, materials.dark, 'Park railing top rail');
     }
+
+    // Wrought-iron gate leaves close the two monumental axis gates of the 1849 park railing.
+    for (const gz of [62, 402]) {
+      for (const gx of [-3, 3]) {
+        box(g, 5.4, 3.0, 0.12, gx, 1.55, gz, materials.dark, 'Park axis gate leaf');
+        box(g, 5.4, 0.14, 0.16, gx, 2.95, gz, materials.dark, 'Park axis gate leaf top rail');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
