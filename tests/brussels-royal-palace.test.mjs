@@ -2907,3 +2907,7 @@ testCase('a ground string course bands the Place Royale facade above the arcade'
 testCase('a central flower tuft fills each sunken parterre', () => {
   assert.match(palace, /'Parterre centre tuft'/);
 });
+
+testCase('parapets hide the roofs of the Place Royale colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade parapet'/);
+});

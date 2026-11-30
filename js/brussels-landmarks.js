@@ -9376,6 +9376,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A ground string course bands the Place Royale facade above the arcade.
     box(g, 71, 0.2, 18.6, 0, 5.1, 505, materials.warmStone, 'Place Royale ground string course');
+
+    // Parapets hide the roofs of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.5, 60.4, side * 36, 10.35, 500, materials.warmStone, 'Place Royale colonnade parapet');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
