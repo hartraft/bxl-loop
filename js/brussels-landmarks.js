@@ -11119,6 +11119,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A low wall closes the Academy Palace garden to the south toward the square.
     box(g, 64, 2.8, 0.8, -168, 1.4, 56, materials.paleStone, 'Academy garden south wall');
+
+    // Lintels crown the BELvue windows on the square facade.
+    for (let i = 0; i < 5; i++) {
+      const wx = 168 - 13 + i * 6.5;
+      box(g, 2.4, 0.24, 0.3, wx, 17.2, 22.1, materials.warmStone, 'BELvue square window lintel');
+      box(g, 2.4, 0.24, 0.3, wx, 9.2, 22.1, materials.warmStone, 'BELvue square window lintel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

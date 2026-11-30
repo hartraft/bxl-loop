@@ -4217,3 +4217,7 @@ testCase('Academy portico capital blocks', () => {
 testCase('Academy garden south wall', () => {
   assert.match(palace, /'Academy garden south wall'/);
 });
+
+testCase('BELvue square window lintels', () => {
+  assert.match(palace, /'BELvue square window lintel'/);
+});
