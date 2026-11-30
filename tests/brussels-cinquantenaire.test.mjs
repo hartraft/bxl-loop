@@ -1117,3 +1117,41 @@ testCase('round 192: great fountain central jet nozzle + 24 basin rim copings', 
   assert.ok(surroundings.includes('Great fountain central jet nozzle'));
   assert.match(surroundings, /Great fountain basin rim coping \$\{i \+ 1\}\/24/);
 });
+
+testCase('round 193: springing stones (voussoir end blocks) at the foot of all three arch rings, both faces', () => {
+  assert.ok(cinquantenaire.includes('Arch ring springing stone (voussoir end block)'));
+  assert.match(cinquantenaire, /for \(const cx of \[-18\.667, 0, 18\.667\]\)/);
+});
+
+testCase('round 194: intermediate cornice at the arch springing level', () => {
+  assert.match(cinquantenaire, /box\(arch, 61, 0\.8, 10, 0, 18\.4, 0, cutStone, 'Arcade intermediate cornice at the arch springing level'\)/);
+});
+
+testCase('round 195: inner architrave tube between the two hemicycle colonnade rows (r 143)', () => {
+  assert.ok(cinquantenaire.includes('Hemicycle inner architrave (between the two colonnade rows)'));
+  assert.match(cinquantenaire, /Math\.cos\(a\) \* 143/);
+});
+
+testCase('round 196: seven arched openings between the north hall buttresses', () => {
+  assert.match(cinquantenaire, /for \(let i = 0; i < 7; i\+\+\) box\(g, 6, 10, 0\.5, 104, 8/);
+  assert.ok(cinquantenaire.includes('North hall buttress arcade opening'));
+});
+
+testCase('round 197: glazed skylights on the two 1910 link buildings', () => {
+  assert.match(cinquantenaire, /for \(const lx of \[118, -118\]\) box\(g, 20, 2, 30, lx, 14\.9, 86, materials\.glass/);
+});
+
+testCase('round 198: Lex building entrance canopy + sign (145 rue de la Loi)', () => {
+  assert.ok(schuman.includes('Lex building entrance canopy (145 rue de la Loi)'));
+  assert.ok(schuman.includes('Sign - Lex building (145 rue de la Loi, Council of the EU)'));
+});
+
+testCase('round 199: 12 solar panels on the Europa roof (2016 eco design + rainwater recycling)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(panelGeo, materials\.enamelBlue, 12\)/);
+  assert.ok(schuman.includes('Europa building roof solar panels (2016 eco design, with rainwater recycling)'));
+});
+
+testCase('round 200: welcome sign at the Merode east gate + park rules board at the west entrance', () => {
+  assert.ok(surroundings.includes('Sign - Parc du Cinquantenaire / Jubelpark (Merode east gate)'));
+  assert.ok(surroundings.includes('Park rules board at the western entrance'));
+});

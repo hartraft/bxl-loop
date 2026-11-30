@@ -16808,6 +16808,29 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.07, 0.09, 9, fx, 4.5, 100, materials.dark, 6).name = 'MRAH entrance flag pole';
       for (let s = 0; s < 3; s++) box(g, 0.02, 1.1, 1.6, fx + 0.85, 8.2, 100 - 0.8 + s * 0.53, [flagBlack, flagYellow, flagRed][s], 'MRAH entrance Belgian tricolour stripe');
     }
+    // Round 193: heavy springing stones (voussoir end blocks) at the foot of each of the three
+    // arch rings on both faces.
+    for (const cx of [-18.667, 0, 18.667]) {
+      for (const dx of [-6.2, 6.2]) {
+        for (const face of [-1, 1]) box(arch, 2.4, 2.4, 9.6, cx + dx, 1.2, face * 4.8, stone, 'Arch ring springing stone (voussoir end block)');
+      }
+    }
+    // Round 194: an intermediate cornice band at the springing level of the three arches, both faces.
+    box(arch, 61, 0.8, 10, 0, 18.4, 0, cutStone, 'Arcade intermediate cornice at the arch springing level');
+    // Round 195: an inner architrave tube binds the two hemicycle colonnade rows at mid radius.
+    {
+      const pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 64);
+        pts.push(new THREE.Vector3(Math.cos(a) * 143, 12.6, 6 + Math.sin(a) * 143 * 0.55));
+      }
+      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.7, 8, false), cutStone, 0, 0, 0, 'Hemicycle inner architrave (between the two colonnade rows)');
+    }
+    // Round 196: arched openings pierce the masonry between the north hall's eight cast-iron
+    // buttresses.
+    for (let i = 0; i < 7; i++) box(g, 6, 10, 0.5, 104, 8, 196 - 80 + i * 23 + 11.5, shadow, 'North hall buttress arcade opening');
+    // Round 197: glazed skylights on the two 1910 link buildings between halls and colonnade.
+    for (const lx of [118, -118]) box(g, 20, 2, 30, lx, 14.9, 86, materials.glass, '1910 link building glazed skylight');
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
@@ -17603,6 +17626,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const cop = box(g, 2.0, 0.2, 1.0, 49 + Math.cos(a) * 26.2, 1.25, 252 + Math.sin(a) * 26.2, materials.pavingB, `Great fountain basin rim coping ${i + 1}/24`);
       cop.rotation.y = -a;
     }
+    // Round 200: welcome sign at the Merode east gate and the park rules board at the west
+    // entrance.
+    box(g, 3, 1.4, 0.15, 0, 2, 299, materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark (Merode east gate)');
+    box(g, 2.6, 1.2, 0.12, -15, 2.2, -277.3, materials.dark, 'Park rules board at the western entrance');
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
@@ -17841,6 +17868,27 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 152, 1.2, 28, -142, 33, 113, materials.warmStone, 'Europa Art Deco facade cornice band (Residence Palace, Polak 1922-1927, listed 2004)');
     // Round 184: a low stone wall rings the Schuman bust on the roundabout island.
     cylinder(g, 3, 3.2, 0.5, 0, 0.9, 0, materials.paleStone, 16).name = 'Schuman bust low wall ring';
+    // Round 198: the Lex building entrance canopy and sign (145 rue de la Loi).
+    box(g, 10, 0.5, 6, -210, 4, 124, materials.paleStone, 'Lex building entrance canopy (145 rue de la Loi)');
+    box(g, 4, 1, 0.2, -210, 6.2, 123.8, materials.enamelBlue, 'Sign - Lex building (145 rue de la Loi, Council of the EU)');
+    // Round 199: solar panels on the Europa building roof (the 2016 design includes solar panels
+    // and rainwater recycling) (consilium.europa.eu).
+    {
+      const panelGeo = new THREE.BoxGeometry(9, 0.15, 5);
+      const panels = new THREE.InstancedMesh(panelGeo, materials.enamelBlue, 12);
+      panels.name = 'Europa building roof solar panels (2016 eco design, with rainwater recycling)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          dummy.position.set(-170 + c * 10, 34.2, 100 + r * 7);
+          dummy.updateMatrix();
+          panels.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      panels.count = n;
+      g.add(panels);
+    }
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
