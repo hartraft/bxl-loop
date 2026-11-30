@@ -7503,6 +7503,17 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 2.4, 3.4, 0.12, wx, 11, -60.06, glass, 'Rear range rear window');
       box(g, 2.8, 0.2, 0.18, wx, 12.8, -60.06, ashlar, 'Rear range rear window lintel');
     }
+
+    // The curved galleries are glazed between their columns at ground level.
+    for (const side of [-1, 1]) {
+      for (let cgK = 0; cgK < 6; cgK++) {
+        const cgAm = (cgK + 0.5) / 6 * Math.PI / 2;
+        const cgXm = side * 88 - 8 * Math.cos(cgAm);
+        const cgZm = 8.5 + 8 * Math.sin(cgAm);
+        const cgW = box(g, 2.6, 3.0, 0.1, cgXm, 1.8, cgZm, glass, 'Curved gallery glazed opening');
+        cgW.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
