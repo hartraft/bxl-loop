@@ -7838,6 +7838,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       mesh(g, new THREE.TorusGeometry(3.3, 0.12, 8, 24, Math.PI), moulding, -10 + i * 5, 8.5, centralFace + 0.34, 'Portico arch archivolt');
     }
+
+    // Corner blocks armour the plinth of each wing at the facade corners.
+    for (const x of wingXs) {
+      for (const qs of [-1, 1]) {
+        box(g, 0.9, 0.5, 0.5, x + qs * (wingW / 2 - 0.2), 0.85, facadeZ + 0.1, moulding, 'Wing plinth corner block');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

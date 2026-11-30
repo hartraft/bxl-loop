@@ -3660,3 +3660,7 @@ testCase('Place Royale colonnade base steps', () => {
 testCase('Portico arch archivolts', () => {
   assert.match(palace, /'Portico arch archivolt'/);
 });
+
+testCase('Wing plinth corner blocks', () => {
+  assert.match(palace, /'Wing plinth corner block'/);
+});
