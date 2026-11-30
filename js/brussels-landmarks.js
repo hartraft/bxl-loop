@@ -10608,6 +10608,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cornice outlines the Palace of the Nation pediment.
     box(g, 30, 0.3, 0.5, 0, 15.35, 402.6, materials.warmStone, 'Palace of the Nation pediment cornice');
+
+    // A gate opens in the yard wall behind the Academy Palace stables.
+    box(g, 5, 3.4, 0.3, -168, 1.7, 116, materials.dark, 'Academy stables yard gate');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
