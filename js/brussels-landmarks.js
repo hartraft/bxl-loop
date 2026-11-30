@@ -10627,6 +10627,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the main cornice of the Royal Stables range.
     box(g, 48.5, 0.12, 26.5, -70, 13.0, -85, materials.warmStone, 'Royal Stables main cornice cap');
+
+    // A relief panel fills the tympanum of the Royal Stables gatehouse pediment.
+    box(g, 6, 1.2, 0.12, -70, 16.6, -68.93, materials.warmStone, 'Royal Stables gatehouse tympanum');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

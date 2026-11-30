@@ -3824,3 +3824,7 @@ testCase('BELvue dormer sills', () => {
 testCase('Royal Stables main cornice cap', () => {
   assert.match(palace, /'Royal Stables main cornice cap'/);
 });
+
+testCase('Royal Stables gatehouse tympanum', () => {
+  assert.match(palace, /'Royal Stables gatehouse tympanum'/);
+});
