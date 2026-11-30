@@ -11500,6 +11500,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A stone urn stands at the corner of the Academy Palace garden.
     cylinder(g, 0.4, 0.55, 1.1, -156, 0.55, 68, materials.paleStone, 10).name = 'Academy garden urn';
     mesh(g, new THREE.SphereGeometry(0.45, 10, 8), materials.lawn, -156, 1.35, 68, 'Academy garden urn foliage');
+
+    // Keystone blocks crown the BELvue north-face window lintels.
+    for (let i = 0; i < 5; i++) {
+      box(g, 0.35, 0.4, 0.35, 168 - 13 + i * 6.5, 13.65, 50.1, materials.warmStone, 'BELvue north window keystone');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

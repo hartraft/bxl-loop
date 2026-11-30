@@ -4518,3 +4518,7 @@ testCase('Academy garden urn', () => {
   assert.match(palace, /'Academy garden urn'/);
   assert.match(palace, /'Academy garden urn foliage'/);
 });
+
+testCase('BELvue north window keystones', () => {
+  assert.match(palace, /'BELvue north window keystone'/);
+});
