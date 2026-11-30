@@ -9428,6 +9428,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.9, 0.3, 0.7, ax + e * 1.85, 4.35, 496.0, materials.warmStone, 'Place Royale arcade pier capital');
       }
     }
+
+    // Mullions divide the Place Royale colonnade door fanlights.
+    for (const side of [-1, 1]) {
+      box(g, 0.04, 1.1, 0.04, side * 35.7, 5.65, 500, materials.bronze, 'Place Royale colonnade fanlight mullion');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
