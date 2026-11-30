@@ -9729,6 +9729,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 8; i++) {
       box(g, 1.8, 0.45, 1.8, -24 + i * 6.85, 15.25, 401.5, materials.warmStone, 'Palace of the Nation peristyle column abacus');
     }
+
+    // Wrought-iron leaves close the side gates in the east and west park railings.
+    for (const rx of [-172, 172]) {
+      box(g, 0.12, 2.8, 5.6, rx, 1.5, 232, materials.dark, 'Park side gate leaf');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

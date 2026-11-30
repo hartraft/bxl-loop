@@ -3149,3 +3149,7 @@ testCase('glazed openings light the dome lantern drum', () => {
 testCase('acroteria finish the central pediment corners and apex', () => {
   assert.match(palace, /'Central pediment acroterion'/);
 });
+
+testCase('wrought-iron leaves close the park side gates', () => {
+  assert.match(palace, /'Park side gate leaf'/);
+});
