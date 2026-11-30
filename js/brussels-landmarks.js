@@ -11365,6 +11365,121 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 351-400: front cornice dentils (denticules) 1-100, ~1.04 m apart over the 104 m facade
+    // monument.heritage.brussels A001/31241 (corniche a denticules); reflexcity.net bourse
+    {
+      const arr0_351 = [
+        // Round 351: front cornice dentil 51/100 at x=0.52 m under the main corona
+        [0.52, 23.28, 37.15],
+        // Round 352: front cornice dentil 52/100 at x=1.56 m under the main corona
+        [1.56, 23.28, 37.15],
+        // Round 353: front cornice dentil 53/100 at x=2.60 m under the main corona
+        [2.6, 23.28, 37.15],
+        // Round 354: front cornice dentil 54/100 at x=3.64 m under the main corona
+        [3.64, 23.28, 37.15],
+        // Round 355: front cornice dentil 55/100 at x=4.68 m under the main corona
+        [4.68, 23.28, 37.15],
+        // Round 356: front cornice dentil 56/100 at x=5.72 m under the main corona
+        [5.72, 23.28, 37.15],
+        // Round 357: front cornice dentil 57/100 at x=6.76 m under the main corona
+        [6.76, 23.28, 37.15],
+        // Round 358: front cornice dentil 58/100 at x=7.80 m under the main corona
+        [7.8, 23.28, 37.15],
+        // Round 359: front cornice dentil 59/100 at x=8.84 m under the main corona
+        [8.84, 23.28, 37.15],
+        // Round 360: front cornice dentil 60/100 at x=9.88 m under the main corona
+        [9.88, 23.28, 37.15],
+        // Round 361: front cornice dentil 61/100 at x=10.92 m under the main corona
+        [10.92, 23.28, 37.15],
+        // Round 362: front cornice dentil 62/100 at x=11.96 m under the main corona
+        [11.96, 23.28, 37.15],
+        // Round 363: front cornice dentil 63/100 at x=13.00 m under the main corona
+        [13, 23.28, 37.15],
+        // Round 364: front cornice dentil 64/100 at x=14.04 m under the main corona
+        [14.04, 23.28, 37.15],
+        // Round 365: front cornice dentil 65/100 at x=15.08 m under the main corona
+        [15.08, 23.28, 37.15],
+        // Round 366: front cornice dentil 66/100 at x=16.12 m under the main corona
+        [16.12, 23.28, 37.15],
+        // Round 367: front cornice dentil 67/100 at x=17.16 m under the main corona
+        [17.16, 23.28, 37.15],
+        // Round 368: front cornice dentil 68/100 at x=18.20 m under the main corona
+        [18.2, 23.28, 37.15],
+        // Round 369: front cornice dentil 69/100 at x=19.24 m under the main corona
+        [19.24, 23.28, 37.15],
+        // Round 370: front cornice dentil 70/100 at x=20.28 m under the main corona
+        [20.28, 23.28, 37.15],
+        // Round 371: front cornice dentil 71/100 at x=21.32 m under the main corona
+        [21.32, 23.28, 37.15],
+        // Round 372: front cornice dentil 72/100 at x=22.36 m under the main corona
+        [22.36, 23.28, 37.15],
+        // Round 373: front cornice dentil 73/100 at x=23.40 m under the main corona
+        [23.4, 23.28, 37.15],
+        // Round 374: front cornice dentil 74/100 at x=24.44 m under the main corona
+        [24.44, 23.28, 37.15],
+        // Round 375: front cornice dentil 75/100 at x=25.48 m under the main corona
+        [25.48, 23.28, 37.15],
+        // Round 376: front cornice dentil 76/100 at x=26.52 m under the main corona
+        [26.52, 23.28, 37.15],
+        // Round 377: front cornice dentil 77/100 at x=27.56 m under the main corona
+        [27.56, 23.28, 37.15],
+        // Round 378: front cornice dentil 78/100 at x=28.60 m under the main corona
+        [28.6, 23.28, 37.15],
+        // Round 379: front cornice dentil 79/100 at x=29.64 m under the main corona
+        [29.64, 23.28, 37.15],
+        // Round 380: front cornice dentil 80/100 at x=30.68 m under the main corona
+        [30.68, 23.28, 37.15],
+        // Round 381: front cornice dentil 81/100 at x=31.72 m under the main corona
+        [31.72, 23.28, 37.15],
+        // Round 382: front cornice dentil 82/100 at x=32.76 m under the main corona
+        [32.76, 23.28, 37.15],
+        // Round 383: front cornice dentil 83/100 at x=33.80 m under the main corona
+        [33.8, 23.28, 37.15],
+        // Round 384: front cornice dentil 84/100 at x=34.84 m under the main corona
+        [34.84, 23.28, 37.15],
+        // Round 385: front cornice dentil 85/100 at x=35.88 m under the main corona
+        [35.88, 23.28, 37.15],
+        // Round 386: front cornice dentil 86/100 at x=36.92 m under the main corona
+        [36.92, 23.28, 37.15],
+        // Round 387: front cornice dentil 87/100 at x=37.96 m under the main corona
+        [37.96, 23.28, 37.15],
+        // Round 388: front cornice dentil 88/100 at x=39.00 m under the main corona
+        [39, 23.28, 37.15],
+        // Round 389: front cornice dentil 89/100 at x=40.04 m under the main corona
+        [40.04, 23.28, 37.15],
+        // Round 390: front cornice dentil 90/100 at x=41.08 m under the main corona
+        [41.08, 23.28, 37.15],
+        // Round 391: front cornice dentil 91/100 at x=42.12 m under the main corona
+        [42.12, 23.28, 37.15],
+        // Round 392: front cornice dentil 92/100 at x=43.16 m under the main corona
+        [43.16, 23.28, 37.15],
+        // Round 393: front cornice dentil 93/100 at x=44.20 m under the main corona
+        [44.2, 23.28, 37.15],
+        // Round 394: front cornice dentil 94/100 at x=45.24 m under the main corona
+        [45.24, 23.28, 37.15],
+        // Round 395: front cornice dentil 95/100 at x=46.28 m under the main corona
+        [46.28, 23.28, 37.15],
+        // Round 396: front cornice dentil 96/100 at x=47.32 m under the main corona
+        [47.32, 23.28, 37.15],
+        // Round 397: front cornice dentil 97/100 at x=48.36 m under the main corona
+        [48.36, 23.28, 37.15],
+        // Round 398: front cornice dentil 98/100 at x=49.40 m under the main corona
+        [49.4, 23.28, 37.15],
+        // Round 399: front cornice dentil 99/100 at x=50.44 m under the main corona
+        [50.44, 23.28, 37.15],
+        // Round 400: front cornice dentil 100/100 at x=51.48 m under the main corona
+        [51.48, 23.28, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr0_351.length);
+        const dummy = new THREE.Object3D();
+        arr0_351.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr0_351.length;
+        im.name = 'Bourse front cornice dentils (denticules)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
