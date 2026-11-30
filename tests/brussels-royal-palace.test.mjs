@@ -3752,3 +3752,7 @@ testCase('Godfrey rider sword', () => {
 testCase('Place Royale square lamp arm', () => {
   assert.match(palace, /'Place Royale square lamp arm'/);
 });
+
+testCase('Academy stables roof cap', () => {
+  assert.match(palace, /'Academy stables roof cap'/);
+});

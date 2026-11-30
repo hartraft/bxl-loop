@@ -10538,6 +10538,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const arm = box(g, 1.6, 0.1, 0.1, side * 0.8, 5.6, 483, materials.dark, 'Place Royale square lamp arm');
       arm.rotation.z = side * 0.5;
     }
+
+    // A cap strip crowns the hipped roof of the Academy Palace stables.
+    box(g, 34, 0.3, 0.6, -168, 20.3, 82, materials.roof, 'Academy stables roof cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
