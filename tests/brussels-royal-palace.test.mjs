@@ -4036,3 +4036,7 @@ testCase('Royal Stables carriage arch keystone', () => {
 testCase('Place du Trône fence base cap', () => {
   assert.match(palace, /'Place du Trône fence base cap'/);
 });
+
+testCase('Park gate leaf hinges', () => {
+  assert.match(palace, /'Park gate leaf hinge'/);
+});

@@ -10872,6 +10872,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the base course of the Place du Trône fence.
     box(g, 70.5, 0.16, 0.7, -120, 0.55, -46, materials.paleStone, 'Place du Trône fence base cap');
+
+    // Hinge straps fasten the park axis gate leaves to their piers.
+    for (const gz of [62, 402]) {
+      for (const gx of [-3, 3]) {
+        box(g, 0.3, 0.5, 0.1, gx + (gx > 0 ? -2.6 : 2.6), 2.2, gz, materials.dark, 'Park gate leaf hinge');
+        box(g, 0.3, 0.5, 0.1, gx + (gx > 0 ? -2.6 : 2.6), 1.0, gz, materials.dark, 'Park gate leaf hinge');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
