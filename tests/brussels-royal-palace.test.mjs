@@ -3011,3 +3011,7 @@ testCase('abacus blocks top the wing end pilasters', () => {
 testCase('a parapet hides the BELvue pavilion roof', () => {
   assert.match(palace, /'BELvue parapet'/);
 });
+
+testCase('a coping course finishes the BELvue parapet', () => {
+  assert.match(palace, /'BELvue parapet coping'/);
+});
