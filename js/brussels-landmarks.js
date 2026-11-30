@@ -13264,6 +13264,68 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Belgique / Ik heb het Congo werk ondernomen in het belang der beschaving en voor het
     // welzijn van Belgie - Leopold II, 3 juin 1906" (fr Wikipedia; collections.heritage.brussels).
     box(g, 28, 0.9, 0.15, 315, 8.75, -208.4, materials.dark, 'Inscription de l\u2019entablement - J\u2019ai entrepris l\u2019\u0153uvre du Congo dans l\u2019int\u00e9r\u00eat de la civilisation et pour le bien de la Belgique - L\u00e9opold II, 3 juin 1906 (bilingue FR/NL)');
+    // Round 113: the mosque is a sixteen-sided rotunda 38 m in diameter, built of brick, marble
+    // and iron (monument.heritage.brussels 18706); annexes: an entrance pavilion and a vestibule.
+    cylinder(g, 19, 20, 8.5, 272, 4.25, -339, materials.warmStone, 16).name = 'Great Mosque rotunda - sixteen-sided drum, 38 m diameter (brick, marble and iron, Van Humbeeck 1897)';
+    box(g, 8, 6, 6, 248, 3, -337, materials.warmStone, 'Mosque entrance pavilion (annex)');
+    box(g, 5, 4.5, 5, 255, 2.25, -345, materials.warmStone, 'Mosque vestibule (annex)');
+    // Round 114: a small annex museum housed Wauters' second panorama, "Sobieski before Vienna"
+    // (fr Wikipedia, Grande mosquee de Bruxelles).
+    box(g, 10, 7, 8, 294, 3.5, -331, materials.warmStone, 'Mosque annex museum - Sobieski before Vienna panel (Emile Wauters)');
+    box(g, 11, 1.2, 9, 294, 7.6, -331, materials.roof, 'Sobieski annex museum roof');
+    // Round 115: the 40 m minaret is surmounted by an onion bulb and a crescent; a muezzin
+    // balcony gallery rings the shaft (fr Wikipedia, Grande mosquee de Bruxelles).
+    mesh(g, new THREE.SphereGeometry(3.2, 12, 10), materials.warmStone, 286, 41.8, -351, 'Great Mosque minaret onion bulb (the 40 m minaret is surmounted by a bulb)').scale.set(1, 1.35, 1);
+    cylinder(g, 3.3, 3.3, 0.6, 286, 30, -351, materials.warmStone, 12).name = 'Minaret muezzin balcony (gallery ring on the 40 m shaft)';
+    mesh(g, new THREE.TorusGeometry(0.9, 0.14, 6, 18), materials.gold, 286, 45.8, -351, 'Minaret crescent finial').rotation.x = Math.PI / 2;
+    // Round 116: the 1975-77 Boubaker works opened three levels inside the rotunda; the bays are
+    // framed in bare concrete - the Iranian mosaic meant to cover them was left bare
+    // (fr Wikipedia, Grande mosquee de Bruxelles).
+    {
+      const bayGeo = new THREE.BoxGeometry(2.2, 2.8, 0.3);
+      const bays = new THREE.InstancedMesh(bayGeo, materials.plaster, 32);
+      bays.name = 'Rotunda bays framed in bare concrete, two levels x sixteen pans (1975-77 works; Iranian mosaic never installed)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (const lvl of [2.2, 6.2]) {
+        for (let i = 0; i < 16; i++) {
+          const a = i * Math.PI / 8;
+          dummy.position.set(272 + Math.cos(a) * 20.3, lvl + 1.4, -339 + Math.sin(a) * 20.3);
+          dummy.rotation.y = -a + Math.PI / 2;
+          dummy.updateMatrix();
+          bays.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      bays.count = n;
+      g.add(bays);
+    }
+    // Round 117: Lambeaux's relief is carved from seventeen blocks of Carrara marble - sixteen
+    // visible block joints across the 11.17 m width (fr Wikipedia, Parc du Cinquantenaire).
+    {
+      const seamGeo = new THREE.BoxGeometry(0.06, 6.32, 0.06);
+      const seams = new THREE.InstancedMesh(seamGeo, materials.dark, 16);
+      seams.name = 'Carrara marble block joints on The Human Passions relief (17 blocks, 11.17 m wide)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 16; i++) {
+        dummy.position.set(300 - 5.585 + (i + 0.5) * (11.17 / 16), 4.2, -306.0);
+        dummy.updateMatrix();
+        seams.setMatrixAt(i, dummy.matrix);
+      }
+      g.add(seams);
+    }
+    // Round 118: the pavilion is enclosed by a wall within the park; the 1909 bronze doors have a
+    // center stile and handles.
+    for (const [w, d, x, z] of [[32, 1, 300, -288], [32, 1, 300, -312], [1, 24, 284, -300], [1, 24, 316, -300]]) {
+      box(g, w, 2.6, d, x, 1.3, z, materials.paleStone, 'Horta pavilion enclosure wall (the pavilion is walled off within the park)');
+    }
+    box(g, 0.08, 4.4, 0.1, 300, 2.2, -293.6, materials.gold, 'Horta pavilion bronze door center stile (1909 doors)');
+    for (const dx of [-0.7, 0.7]) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.gold, 300 + dx, 2.2, -293.5, 'Horta pavilion bronze door handle');
+    // Round 119: plaque at the mosque entrance recalling Wauters' panorama "Cairo and the Banks of
+    // the Nile", painted 1880-1881 and dismantled in 1971 (fr Wikipedia).
+    box(g, 5, 0.9, 0.15, 248, 5.4, -333.8, materials.dark, 'Plaque - Panorama of Cairo (Cairo and the Banks of the Nile, Emile Wauters 1880-1881, canvas dismantled 1971)');
+    // Round 120: acroterion on the Horta pavilion pediment apex and abacus blocks on the six columns.
+    mesh(g, new THREE.SphereGeometry(0.5, 10, 8), materials.paleStone, 300, 11.9, -300, 'Horta pavilion pediment acroterion');
+    for (let i = 0; i < 6; i++) box(g, 1.3, 0.4, 1.3, 300 - 7.5 + i * 3, 7.75, -293.8, materials.paleStone, 'Horta pavilion column abacus');
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.

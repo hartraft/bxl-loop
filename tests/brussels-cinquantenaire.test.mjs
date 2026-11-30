@@ -695,3 +695,52 @@ testCase('round 111: Congo monument end groups (Dhanis 1893; De Bruyne/Lippens) 
 testCase('round 112: Leopold II 3-juin-1906 bilingual quote on the Congo monument entablature', () => {
   assert.ok(surroundings.includes('Inscription de l\\u2019entablement - J\\u2019ai entrepris l\\u2019\\u0153uvre du Congo dans l\\u2019int\\u00e9r\\u00eat de la civilisation et pour le bien de la Belgique - L\\u00e9opold II, 3 juin 1906 (bilingue FR/NL)'));
 });
+
+testCase('round 113: mosque rotunda is a 16-pan 38 m drum (brick/marble/iron) with entrance pavilion + vestibule annexes', () => {
+  assert.match(surroundings, /cylinder\(g, 19, 20, 8\.5, 272, 4\.25, -339, materials\.warmStone, 16\)\.name = 'Great Mosque rotunda - sixteen-sided drum, 38 m diameter/);
+  assert.ok(surroundings.includes("'Mosque entrance pavilion (annex)'"));
+  assert.ok(surroundings.includes("'Mosque vestibule (annex)'"));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Great Mosque rotunda drum (16 pans, 38 m)' && c.hx === 20.5));
+  assert.ok(layout.some(c => c.name === 'Mosque entrance pavilion + vestibule annexes'));
+});
+
+testCase('round 114: Sobieski before Vienna annex museum (Wauters)', () => {
+  assert.ok(surroundings.includes('Sobieski before Vienna panel (Emile Wauters)'));
+  assert.ok(surroundings.includes("'Sobieski annex museum roof'"));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Mosque Sobieski annex museum' && c.x === 294 && c.z === -331));
+});
+
+testCase('round 115: 40 m minaret onion bulb, muezzin balcony, crescent finial', () => {
+  assert.ok(surroundings.includes('Great Mosque minaret onion bulb'));
+  assert.ok(surroundings.includes('Minaret muezzin balcony (gallery ring on the 40 m shaft)'));
+  assert.ok(surroundings.includes('Minaret crescent finial'));
+});
+
+testCase('round 116: 32 bare-concrete-framed bays (2 levels x 16 pans, 1975-77 works)', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(bayGeo, materials\.plaster, 32\)/);
+  assert.ok(surroundings.includes('Rotunda bays framed in bare concrete, two levels x sixteen pans'));
+});
+
+testCase('round 117: 16 Carrara block joints on the 11.17 m Human Passions relief (17 blocks)', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(seamGeo, materials\.dark, 16\)/);
+  assert.ok(surroundings.includes('Carrara marble block joints on The Human Passions relief (17 blocks, 11.17 m wide)'));
+});
+
+testCase('round 118: Horta pavilion enclosure wall + 1909 bronze door stile and handles', () => {
+  assert.ok(surroundings.includes('Horta pavilion enclosure wall (the pavilion is walled off within the park)'));
+  assert.ok(surroundings.includes('Horta pavilion bronze door center stile (1909 doors)'));
+  assert.ok(surroundings.includes('Horta pavilion bronze door handle'));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Horta pavilion enclosure wall' && c.hx === 16 && c.hz === 12.5));
+});
+
+testCase('round 119: panorama plaque (Wauters, Cairo and the Banks of the Nile, dismantled 1971)', () => {
+  assert.ok(surroundings.includes('Plaque - Panorama of Cairo (Cairo and the Banks of the Nile, Emile Wauters 1880-1881, canvas dismantled 1971)'));
+});
+
+testCase('round 120: Horta pavilion pediment acroterion + 6 column abacus blocks', () => {
+  assert.ok(surroundings.includes('Horta pavilion pediment acroterion'));
+  assert.match(surroundings, /for \(let i = 0; i < 6; i\+\+\) box\(g, 1\.3, 0\.4, 1\.3, 300 - 7\.5 \+ i \* 3, 7\.75, -293\.8, materials\.paleStone, 'Horta pavilion column abacus'\)/);
+});

@@ -157,7 +157,12 @@ const cinquantenaireSurroundings = [
   // Rounds 105-112: western entrance pedestal row, Tour Beyaert tower, Congo monument estrade.
   { name: 'Western entrance pedestal row (Bordiau 1902, six bluestone pedestals)', x: 0, z: -276, hx: 27, hz: 2.5, maxY: 5 },
   { name: 'Tour Beyaert tower (Tour de Tournai, 1880)', x: -290, z: 170, hx: 4.5, hz: 4.5, maxY: 19 },
-  { name: 'Congo monument estrade (three steps)', x: 315, z: -208, hx: 19, hz: 11, maxY: 1.2 }
+  { name: 'Congo monument estrade (three steps)', x: 315, z: -208, hx: 19, hz: 11, maxY: 1.2 },
+  // Rounds 113-120: mosque rotunda drum + annexes, Horta pavilion enclosure.
+  { name: 'Great Mosque rotunda drum (16 pans, 38 m)', x: 272, z: -339, hx: 20.5, hz: 20.5, maxY: 9 },
+  { name: 'Mosque entrance pavilion + vestibule annexes', x: 251, z: -341, hx: 7, hz: 6, maxY: 7 },
+  { name: 'Mosque Sobieski annex museum', x: 294, z: -331, hx: 5.5, hz: 4.5, maxY: 8 },
+  { name: 'Horta pavilion enclosure wall', x: 300, z: -300, hx: 16, hz: 12.5, maxY: 3 }
 ];
 
 // The Schuman roundabout and the EU buildings west of the park — its own landmark so its
