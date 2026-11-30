@@ -10720,6 +10720,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A dedication plaque adorns the front of the Godfrey pedestal.
     box(g, 3, 1, 0.1, 0, 3, 503.06, materials.bronze, 'Godfrey pedestal plaque');
+
+    // Tread strips mark each step of the Palace of the Nation peristyle.
+    box(g, 50, 0.06, 0.25, 0, 0.32, 400.6, materials.pavingB, 'Palace of the Nation peristyle step tread');
+    box(g, 46, 0.06, 0.25, 0, 0.62, 400.0, materials.pavingB, 'Palace of the Nation peristyle step tread');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3896,3 +3896,7 @@ testCase('Perron cheek wall panels', () => {
 testCase('Portico stylobate nosing', () => {
   assert.match(palace, /'Portico stylobate nosing'/);
 });
+
+testCase('Palace of the Nation peristyle step treads', () => {
+  assert.match(palace, /'Palace of the Nation peristyle step tread'/);
+});
