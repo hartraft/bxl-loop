@@ -13546,6 +13546,192 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       up.count = n; up.name = 'GdN canopy roof waterproofing upstands';
       g.add(up);
     }
+    // Round 161: solid-wood benches on the platforms (bancs en bois massif, protected 2025) — 10 per quai.
+    {
+      const benches = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.08, 0.6), materials.warmStone, 70);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 10; k++) { d.position.set(-135 + k * 30, 7.95, -34 - p * 12 - 3); d.updateMatrix(); benches.setMatrixAt(n++, d.matrix); }
+      benches.count = n; benches.name = 'GdN solid wooden benches (bancs en bois massif, 70)';
+      g.add(benches);
+    }
+    // Round 162: bench supports (metal feet).
+    {
+      const sup = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.35, 0.08), materials.dark, 70);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 10; k++) { d.position.set(-135 + k * 30, 7.78, -34 - p * 12 - 3); d.updateMatrix(); sup.setMatrixAt(n++, d.matrix); }
+      sup.count = n; sup.name = 'GdN bench supports (pieds de banc)';
+      g.add(sup);
+    }
+    // Round 163: platform clocks (horloges de quai) — one per platform on a pole.
+    {
+      const ck = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.7, 0.7, 0.15, 20), materials.plaster, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 10.6, -34 - p * 12 + 3); d.rotation.x = Math.PI / 2; d.updateMatrix(); ck.setMatrixAt(p, d.matrix); d.rotation.set(0, 0, 0); }
+      ck.count = 7; ck.name = 'GdN platform clocks (horloges de quai, 7)';
+      g.add(ck);
+    }
+    // Round 164: clock poles.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 3.2, 8), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 9, -34 - p * 12 + 3); d.updateMatrix(); cp.setMatrixAt(p, d.matrix); }
+      cp.count = 7; cp.name = 'GdN clock poles (matts d\'horloge)';
+      g.add(cp);
+    }
+    // Round 165: former wooden telephone booths (anciennes cabines telephoniques en bois) — one per platform.
+    {
+      const booth = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 2.3, 1.1), materials.warmStone, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(20, 8.75, -34 - p * 12 - 3); d.updateMatrix(); booth.setMatrixAt(p, d.matrix); }
+      booth.count = 7; booth.name = 'GdN wooden telephone booths (cabines telephoniques, 7)';
+      g.add(booth);
+    }
+    // Round 166: booth roofs.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.15, 1.3), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(20, 10.05, -34 - p * 12 - 3); d.updateMatrix(); br.setMatrixAt(p, d.matrix); }
+      br.count = 7; br.name = 'GdN telephone booth roofs';
+      g.add(br);
+    }
+    // Round 167: waiting-room shelters (salles d'attente / abris) — one per platform, mid-length.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 3, 3.5), materials.beigeBrick, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-40, 9.1, -34 - p * 12 + 2.5); d.updateMatrix(); sh.setMatrixAt(p, d.matrix); }
+      sh.count = 7; sh.name = 'GdN waiting-room shelters (abris de quai, 7)';
+      g.add(sh);
+    }
+    // Round 168: shelter glazed fronts.
+    {
+      const gf = new THREE.InstancedMesh(new THREE.BoxGeometry(7.6, 2.2, 0.12), materials.glass, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-40, 9.2, -34 - p * 12 + 0.8); d.updateMatrix(); gf.setMatrixAt(p, d.matrix); }
+      gf.count = 7; gf.name = 'GdN shelter glazed fronts';
+      g.add(gf);
+    }
+    // Round 169: shelter roofs.
+    for (let p = 0; p < 7; p++) box(g, 8.6, 0.25, 4.1, -40, 10.75, -34 - p * 12 + 2.5, materials.concrete, 'GdN shelter ' + (p + 1) + ' roof (toit d\'abri)');
+    // Round 170: benches inside the shelters.
+    {
+      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.08, 0.5), materials.warmStone, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-40, 8.3, -34 - p * 12 + 2.2); d.updateMatrix(); sb.setMatrixAt(p, d.matrix); }
+      sb.count = 7; sb.name = 'GdN shelter benches (bancs d\'abri)';
+      g.add(sb);
+    }
+    // Round 171: litter bins on the platforms every 40 m.
+    {
+      const bins = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.35, 0.9, 10), materials.dark, 7 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 8; k++) { d.position.set(-140 + k * 40, 8.05, -34 - p * 12 - 3.6); d.updateMatrix(); bins.setMatrixAt(n++, d.matrix); }
+      bins.count = n; bins.name = 'GdN platform litter bins (corbeilles, 56)';
+      g.add(bins);
+    }
+    // Round 172: departure-board totems on each platform.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 3.4, 0.25), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(60, 9.3, -34 - p * 12 + 3.4); d.updateMatrix(); tt.setMatrixAt(p, d.matrix); }
+      tt.count = 7; tt.name = 'GdN departure-board totems (totems, 7)';
+      g.add(tt);
+    }
+    // Round 173: departure board screens (glass) on the totems.
+    {
+      const sc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 1.1, 2.2), materials.glass, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(60, 10.4, -34 - p * 12 + 3.55); d.updateMatrix(); sc.setMatrixAt(p, d.matrix); }
+      sc.count = 7; sc.name = 'GdN departure board screens (ecrans de depart)';
+      g.add(sc);
+    }
+    // Round 174: timetable display cases.
+    {
+      const tc = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.0, 0.12), materials.plaster, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const tx of [-40, 60]) { d.position.set(tx, 9.6, -34 - p * 12 + 0.75); d.updateMatrix(); tc.setMatrixAt(n++, d.matrix); }
+      tc.count = n; tc.name = 'GdN timetable display cases (vitrines horaires)';
+      g.add(tc);
+    }
+    // Round 175: loudspeakers under the canopies.
+    {
+      const ls = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.2, 0.5), materials.dark, 7 * 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 4; k++) { d.position.set(-120 + k * 80, 11.6, -34 - p * 12); d.updateMatrix(); ls.setMatrixAt(n++, d.matrix); }
+      ls.count = n; ls.name = 'GdN platform loudspeakers (haut-parleurs)';
+      g.add(ls);
+    }
+    // Round 176: emergency call points (points d'appel d'urgence) at platform ends.
+    {
+      const sos = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.5, 0.15), materials.canvas, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const ex of [-148, 148]) { d.position.set(ex, 9.4, -34 - p * 12 + 3.5); d.updateMatrix(); sos.setMatrixAt(n++, d.matrix); }
+      sos.count = n; sos.name = 'GdN emergency call points (SOS)';
+      g.add(sos);
+    }
+    // Round 177: fire extinguisher cabinets (armoires incendie).
+    {
+      const fe = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.8, 0.25), materials.canvas, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-40, 9.5, -34 - p * 12 + 4.2); d.updateMatrix(); fe.setMatrixAt(p, d.matrix); }
+      fe.count = 7; fe.name = 'GdN fire extinguisher cabinets (armoires incendie)';
+      g.add(fe);
+    }
+    // Round 178: platform edge lighting bollards along the safety line.
+    {
+      const lb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 0.8, 8), materials.bronze, 7 * 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 8.0, -34 - p * 12 - 4.5); d.updateMatrix(); lb.setMatrixAt(n++, d.matrix); }
+      lb.count = n; lb.name = 'GdN platform edge lighting bollards (bornes lumineuses)';
+      g.add(lb);
+    }
+    // Round 179: drainage channels along the platform backs.
+    for (let p = 0; p < 7; p++) box(g, 305, 0.05, 0.4, 0, 7.62, -34 - p * 12 + 4.6, materials.dark, 'GdN platform ' + (p + 1) + ' drainage channel');
+    // Round 180: platform surface paving joints every 5 m.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 10), materials.pavingEdge, 7 * 61);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 61; k++) { d.position.set(-152.5 + k * 5, 7.615, -34 - p * 12); d.updateMatrix(); pj.setMatrixAt(n++, d.matrix); }
+      pj.count = n; pj.name = 'GdN platform paving joints';
+      g.add(pj);
+    }
+    // Round 181: kerb chamfers at the platform ends.
+    for (let p = 0; p < 7; p++) box(g, 0.3, 0.3, 10, 152, 7.6, -34 - p * 12, materials.pavingEdge, 'GdN platform ' + (p + 1) + ' south kerb chamfer');
+    // Round 182: stair/escalator shafts from each platform down to the under-track corridors.
+    {
+      const shafts = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 5.4, 4), materials.beigeBrick, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 4.9, -34 - p * 12); d.updateMatrix(); shafts.setMatrixAt(p, d.matrix); }
+      shafts.count = 7; shafts.name = 'GdN platform-to-corridor stair shafts (cages, 7)';
+      g.add(shafts);
+    }
+    // Round 183: shaft roofs on the platforms.
+    for (let p = 0; p < 7; p++) box(g, 4.4, 0.3, 4.4, 0, 7.85, -34 - p * 12, materials.concrete, 'GdN shaft ' + (p + 1) + ' roof');
+    // Round 184: lift shafts (ascenseurs) at both platform ends — accessibility, renovation from 2010.
+    {
+      const lift = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 6.4, 2.6), materials.glass, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const ex of [-145, 145]) { d.position.set(ex, 10.4, -34 - p * 12); d.updateMatrix(); lift.setMatrixAt(n++, d.matrix); }
+      lift.count = n; lift.name = 'GdN platform lift shafts (ascenseurs, 14)';
+      g.add(lift);
+    }
+    // Round 185: lift doors (portes d'ascenseur) on the platform face of each lift.
+    {
+      const ld = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 2.2, 0.1), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const ex of [-145, 145]) { d.position.set(ex, 8.9, -34 - p * 12 + 1.36); d.updateMatrix(); ld.setMatrixAt(n++, d.matrix); }
+      ld.count = n; ld.name = 'GdN lift doors (portes d\'ascenseur)';
+      g.add(ld);
+    }
     // __GDN_ROUNDS__
   });
 

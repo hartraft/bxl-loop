@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 160;
+const EXPECTED_ROUNDS = 185;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -307,4 +307,35 @@ testCase('rounds 144-160: fascia, gutters, downpipes, lighting, brackets, joints
   assert.match(gdn, /tb\.name = 'GdN canopy transverse beams'/);
   assert.match(gdn, /sl\.name = 'GdN canopy column sleeves'/);
   assert.match(gdn, /up\.name = 'GdN canopy roof waterproofing upstands'/);
+});
+
+testCase('rounds 161-170: wooden benches, supports, platform clocks + poles, telephone booths + roofs, shelters + glazing + roofs + benches', () => {
+  assert.match(gdn, /benches\.count = n; benches\.name = 'GdN solid wooden benches/);
+  assert.match(gdn, /sup\.name = 'GdN bench supports/);
+  assert.match(gdn, /ck\.count = 7; ck\.name = 'GdN platform clocks/);
+  assert.match(gdn, /cp\.name = 'GdN clock poles/);
+  assert.match(gdn, /booth\.name = 'GdN wooden telephone booths/);
+  assert.match(gdn, /br\.name = 'GdN telephone booth roofs'/);
+  assert.match(gdn, /sh\.count = 7; sh\.name = 'GdN waiting-room shelters/);
+  assert.match(gdn, /gf\.name = 'GdN shelter glazed fronts'/);
+  assert.match(gdn, /'GdN shelter ' \+ \(p \+ 1\) \+ ' roof/);
+  assert.match(gdn, /sb\.name = 'GdN shelter benches/);
+});
+
+testCase('rounds 171-185: bins, totems, screens, timetable cases, loudspeakers, SOS, fire cabinets, bollards, drainage, joints, chamfers, shafts, lifts', () => {
+  assert.match(gdn, /bins\.name = 'GdN platform litter bins/);
+  assert.match(gdn, /tt\.name = 'GdN departure-board totems/);
+  assert.match(gdn, /sc\.name = 'GdN departure board screens/);
+  assert.match(gdn, /tc\.name = 'GdN timetable display cases/);
+  assert.match(gdn, /ls\.name = 'GdN platform loudspeakers/);
+  assert.match(gdn, /sos\.name = 'GdN emergency call points/);
+  assert.match(gdn, /fe\.name = 'GdN fire extinguisher cabinets/);
+  assert.match(gdn, /lb\.name = 'GdN platform edge lighting bollards/);
+  assert.match(gdn, /'GdN platform ' \+ \(p \+ 1\) \+ ' drainage channel'/);
+  assert.match(gdn, /pj\.name = 'GdN platform paving joints'/);
+  assert.match(gdn, /'GdN platform ' \+ \(p \+ 1\) \+ ' south kerb chamfer'/);
+  assert.match(gdn, /shafts\.name = 'GdN platform-to-corridor stair shafts/);
+  assert.match(gdn, /'GdN shaft ' \+ \(p \+ 1\) \+ ' roof'/);
+  assert.match(gdn, /lift\.name = 'GdN platform lift shafts/);
+  assert.match(gdn, /ld\.name = 'GdN lift doors/);
 });
