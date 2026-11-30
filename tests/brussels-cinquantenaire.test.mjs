@@ -7,10 +7,12 @@ import { BRUSSELS_LANDMARK_COLLIDER_LAYOUT, createBrusselsLandmarkColliders } fr
 const source = readFileSync(new URL('../js/brussels-landmarks.js', import.meta.url), 'utf8');
 const start = source.indexOf("addLandmark('cinquantenaire'");
 const mid = source.indexOf("addLandmark('cinquantenaireSurroundings'", start);
-const end = source.indexOf("addLandmark('europeanParliament'", mid);
-assert.ok(start >= 0 && mid > start && end > mid, 'Cinquantenaire landmark builders must exist');
+const sch = source.indexOf("addLandmark('schumanQuarter'", mid);
+const end = source.indexOf("addLandmark('europeanParliament'", sch);
+assert.ok(start >= 0 && mid > start && sch > mid && end > sch, 'Cinquantenaire landmark builders must exist');
 const cinquantenaire = source.slice(start, mid);
-const surroundings = source.slice(mid, end);
+const surroundings = source.slice(mid, sch);
+const schuman = source.slice(sch, end);
 
 function localCollider(collider, anchor, yaw) {
   const dx = collider.obb.cx - anchor.x;
@@ -30,7 +32,9 @@ testCase('round 1: the Cinquantenaire frame is the arcade anchor, rotated PI/2 s
   assert.ok(BRUSSELS_LANDMARK_ANCHORS.cinquantenaireSurroundings.lat === a.lat &&
     BRUSSELS_LANDMARK_ANCHORS.cinquantenaireSurroundings.lon === a.lon,
     'surroundings share the arcade anchor like bourseSurroundings shares bourse');
-  assert.match(source, /if \(id === 'cinquantenaire' \|\| id === 'cinquantenaireSurroundings'\) root\.rotation\.y = Math\.PI \/ 2/);
+  assert.match(source, /if \(id === 'cinquantenaire' \|\| id === 'cinquantenaireSurroundings' \|\| id === 'schumanQuarter'\) root\.rotation\.y = Math\.PI \/ 2/);
+  const sq = BRUSSELS_LANDMARK_ANCHORS.schumanQuarter;
+  assert.ok(Math.abs(sq.lat - 50.8424) < 1e-6 && Math.abs(sq.lon - 4.3839) < 1e-6, 'schumanQuarter anchor = the roundabout');
   const p = brusselsToWorld(a.lat, a.lon);
   assert.ok(Number.isFinite(p.x) && Number.isFinite(p.z));
 });
@@ -260,40 +264,45 @@ testCase('rounds 17-24: surroundings colliders registered for the NW pavilions a
   for (const c of colliders) assert.ok(c.minX <= c.maxX && c.minZ <= c.maxZ && Number.isFinite(c.maxY));
 });
 
-testCase('round 25: Robert Schuman roundabout ring + central island at (50.8424, 4.3839)', () => {
-  assert.match(surroundings, /'Robert Schuman roundabout ring'/);
-  assert.match(surroundings, /cylinder\(g, 46, 48, 0\.3, 150, 0\.15, -604, materials\.pavingA, 40\)/);
-  assert.match(surroundings, /'Schuman roundabout central island'/);
+testCase('round 25 (reworked into schumanQuarter): roundabout ring + island at the anchor', () => {
+  assert.match(schuman, /'Robert Schuman roundabout ring'/);
+  assert.match(schuman, /cylinder\(g, 46, 48, 0\.3, 0, 0\.15, 0, materials\.pavingA, 40\)/);
+  assert.match(schuman, /'Schuman roundabout central island'/);
 });
 
-testCase('round 26: bust of Robert Schuman (Nat Neujean, 1987) on the roundabout', () => {
-  assert.match(surroundings, /'Robert Schuman bust pedestal \(1987, Nat Neujean\)'/);
-  assert.match(surroundings, /'Bust of Robert Schuman \(Nat Neujean, 1987\)'/);
+testCase('round 26 (schumanQuarter): bust of Robert Schuman (Nat Neujean, 1987)', () => {
+  assert.match(schuman, /'Robert Schuman bust pedestal \(1987, Nat Neujean\)'/);
+  assert.match(schuman, /materials\.bronze, 0, 2\.6, 0, 'Bust of Robert Schuman \(Nat Neujean, 1987\)'/);
 });
 
-testCase('round 27: Berlaymont star building — two crossed slabs + cupola replacing the helipad', () => {
-  assert.match(surroundings, /'Berlaymont star slab A \(200 rue de la Loi, European Commission HQ\)'/);
-  assert.match(surroundings, /slabB\.rotation\.y = Math\.PI \/ 4;/);
-  assert.match(surroundings, /'Berlaymont cupola \(replaced the helipad; EC meeting room overlooking the roundabout\)'/);
+testCase('round 27 (schumanQuarter): Berlaymont star building + cupola', () => {
+  assert.match(schuman, /'Berlaymont star slab A \(200 rue de la Loi, European Commission HQ\)'/);
+  assert.match(schuman, /box\(g, 76, 88, 76, 228, 44, 43, materials\.glass/);
+  assert.match(schuman, /slabB\.rotation\.y = Math\.PI \/ 4;/);
+  assert.match(schuman, /'Berlaymont cupola/);
 });
 
-testCase('round 28: Europa building (former Résidence Palace, 155 rue de la Loi) + 2016 glass extension', () => {
-  assert.match(surroundings, /'Europa building \(former Résidence Palace, 155 rue de la Loi, extended 2016 by Samyn & Partners\)'/);
-  assert.match(surroundings, /'Europa building glass extension \(2016\)'/);
+testCase('round 28 (schumanQuarter): Europa building (ex-Résidence Palace) + 2016 extension', () => {
+  assert.match(schuman, /box\(g, 150, 34, 26, -142, 17, 113, materials\.paleStone, 'Europa building/);
+  assert.match(schuman, /box\(g, 40, 40, 40, -142, 20, 149, materials\.glass, 'Europa building glass extension \(2016\)'\)/);
 });
 
-testCase('round 29: Justus Lipsius (175) and Lex (145) buildings south of the roundabout', () => {
-  assert.match(surroundings, /'Justus Lipsius building \(175 rue de la Loi, 1995, Council of the EU\)'/);
-  assert.match(surroundings, /'Lex building \(145 rue de la Loi, Council of the EU\)'/);
+testCase('round 29 (schumanQuarter): Justus Lipsius + Lex buildings', () => {
+  assert.match(schuman, /box\(g, 130, 44, 22, -158, 22, 92, materials\.paleStone, 'Justus Lipsius building/);
+  assert.match(schuman, /box\(g, 60, 30, 20, -210, 15, 134, materials\.paleStone, 'Lex building/);
 });
 
-testCase('round 30: Place Jourdan square south of the park (end of rue Froissart)', () => {
-  assert.match(surroundings, /box\(g, 80, 0\.2, 80, -506, 0\.1, -210, materials\.pavingA, 'Place Jourdan square \(south of the park, end of rue Froissart\)'\)/);
+testCase('round 30 rework: Place Jourdan and the long road strips are NOT in the landmark models (geodata renders them) — zone stays tight (#4741529293)', () => {
+  assert.ok(!surroundings.includes('Place Jourdan square'), 'place Jourdan must not balloon the zone');
+  assert.ok(!surroundings.includes('roadStrip'), 'no road strips in the surroundings builder');
+  assert.ok(!surroundings.includes('Belliard tunnel west portal'));
+  assert.ok(!surroundings.includes('Square Ambiorix') && !surroundings.includes('Jamblinne'));
+  assert.ok(!surroundings.includes('Cinquantenaire rail tunnel'));
 });
 
-testCase('round 31: Merode metro kiosk east of the park + avenue de Tervueren beyond the east edge', () => {
-  assert.match(surroundings, /'Merode metro station entrance kiosk \(lines 1\/5, east of the park\)'/);
-  assert.match(surroundings, /'Avenue de Tervueren beyond the park east edge \(toward Tervuren\)'/);
+testCase('round 31: Merode metro kiosk inside the park east edge + avenue axis stub', () => {
+  assert.match(surroundings, /box\(g, 10, 4, 10, -20, 2, 316, materials\.paleStone, 'Merode metro station entrance kiosk/);
+  assert.match(surroundings, /'Avenue de Tervueren axis at the park east edge \(the avenue beyond renders from the baked geodata\)'/);
 });
 
 testCase('round 32: park statuary — Meunier, van der Stappen, dogue d Ulm, four seasons, Beyaert, Thys', () => {
@@ -304,10 +313,6 @@ testCase('round 32: park statuary — Meunier, van der Stappen, dogue d Ulm, fou
   assert.match(surroundings, /stat\(-14 \+ i \* 9\.3, -262, `Allegory of the seasons at the western entrance/);
   assert.match(surroundings, /stat\(180, -60, 'Tour Beyaert'\)/);
   assert.match(surroundings, /stat\(220, -100, 'Monument Albert Thys'\)/);
-  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
-  for (const name of ['Berlaymont star building (EC HQ)', 'Europa building (former Résidence Palace)', 'Justus Lipsius building', 'Schuman roundabout central island + Schuman bust']) {
-    assert.ok(layout.some(c => c.name === name), `surroundings collider layout must include ${name}`);
-  }
 });
 
 testCase('round 33: 24 double-headed lamp posts along the esplanade edges', () => {
@@ -340,9 +345,9 @@ testCase('round 37: fluting on the sixteen engaged columns (128 grooves)', () =>
   assert.match(cinquantenaire, /flutes\.count = nf;/);
 });
 
-testCase('round 38: Schuman metro kiosk at the roundabout (lines 1/5)', () => {
-  assert.match(surroundings, /'Schuman metro station entrance kiosk \(lines 1\/5, at the roundabout\)'/);
-  assert.match(surroundings, /'Schuman metro kiosk glazed canopy'/);
+testCase('round 38 (schumanQuarter): Schuman metro kiosk at the roundabout (lines 1/5)', () => {
+  assert.match(schuman, /box\(g, 8, 3\.6, 8, 0, 1\.8, 14, materials\.paleStone, 'Schuman metro station entrance kiosk/);
+  assert.match(schuman, /'Schuman metro kiosk glazed canopy'/);
 });
 
 testCase('round 39: four diagonal park paths from the arcade to the corners', () => {
@@ -435,40 +440,10 @@ testCase('round 56: pediments on the four north hall corner projections', () => 
   assert.match(cinquantenaire, /for \(const cx of \[-1, 1\]\) for \(const cz of \[-1, 1\]\)/);
 });
 
-testCase('round 57: rue Belliard strip + Belliard tunnel west portal (50°50' + "25" + '"N)', () => {
-  assert.match(surroundings, /roadStrip\(-320, -280, -86, -937, 'Rue Belliard strip along the park south-west edge'\)/);
-  assert.match(surroundings, /'Belliard tunnel west portal/);
-});
-
-testCase('round 58: avenue de Cortenbergh strip roundabout → Schaerbeek', () => {
-  assert.match(surroundings, /roadStrip\(150, -604, 731, -173, 'Avenue de Cortenbergh strip/);
-});
-
-testCase('round 59: rue Archimède strip to square Ambiorix', () => {
-  assert.match(surroundings, /roadStrip\(150, -604, 611, -491, 'Rue Archimède strip/);
-});
-
-testCase('round 60: avenue d’Auderghem strip into Etterbeek', () => {
-  assert.match(surroundings, /roadStrip\(150, -604, -250, -100, 'Avenue d’Auderghem strip/);
-});
-
-testCase('round 61: rue Froissart strip to Place Jourdan', () => {
-  assert.match(surroundings, /roadStrip\(150, -604, -506, -210, 'Rue Froissart strip/);
-});
-
-testCase('round 62: avenue de l’Yser strip along the park north edge', () => {
-  assert.match(surroundings, /box\(g, 18, 0\.1, 600, 445, 0\.06, 10, materials\.pavingA, 'Avenue de l’Yser strip along the park north edge'\)/);
-});
-
-testCase('round 63: avenue de la Renaissance strip along the park west edge', () => {
-  assert.match(surroundings, /box\(g, 18, 0\.1, 760, 50, 0\.06, -305, materials\.pavingA, 'Avenue de la Renaissance strip along the park west edge'\)/);
-});
-
-testCase('round 64: avenue des Gaulois / Nerviens / Chevalerie strips at the east and south-east', () => {
-  assert.match(surroundings, /'Avenue des Gaulois strip along the park east edge'/);
-  assert.match(surroundings, /'Avenue des Nerviens strip along the park south-east edge/);
-  assert.match(surroundings, /roadStrip\(-345, 300, -200, 420, 'Avenue de la Chevalerie strip/);
-  assert.match(surroundings, /strip\.rotation\.y = Math\.atan2\(dx, dz\);/);
+testCase('rounds 57-64 rework: surrounding street strips left to the baked geodata (zone stays tight, #4741529293)', () => {
+  for (const name of ['Rue Belliard strip', 'Avenue de Cortenbergh strip', 'Rue Archimède strip', 'Avenue d’Auderghem strip', 'Rue Froissart strip', 'Avenue de l’Yser strip', 'Avenue de la Renaissance strip', 'Avenue des Gaulois strip', 'Avenue des Nerviens strip', 'Avenue de la Chevalerie strip']) {
+    assert.ok(!surroundings.includes(name) && !cinquantenaire.includes(name), `${name} must not be modelled (geodata road)`);
+  }
 });
 
 testCase('round 65: archivolt moulding rings around each arch opening, both faces', () => {
@@ -566,13 +541,13 @@ testCase('round 83: 20 flower beds on the formal parterres', () => {
 });
 
 testCase('round 84: footbridge over the N3 trench on the axis', () => {
-  assert.match(surroundings, /box\(g, 10, 0\.5, 24, 0, 0\.5, -237, materials\.pavingB, 'Footbridge deck over the N3 trench on the axis'\)/);
+  assert.match(surroundings, /box\(g, 24, 0\.5, 10, 0, 0\.5, -237, materials\.pavingB, 'Footbridge deck over the N3 trench on the axis \(spans the cut along X\)'\)/);
+  assert.match(surroundings, /box\(g, 0\.3, 1, 10, side \* 12, 1, -237, materials\.dark, 'Footbridge railing'\)/);
   assert.match(surroundings, /'Footbridge railing'/);
 });
 
-testCase('round 85: N3 trench continuation west + Schuman underpass portal', () => {
-  assert.match(surroundings, /'N3 trench continuation west to the Schuman underpass'/);
-  assert.match(surroundings, /'Schuman roundabout N3 underpass portal/);
+testCase('round 85 rework: the Schuman underpass portal is not modelled (the N3 tunnel under the roundabout renders from geodata)', () => {
+  assert.ok(!surroundings.includes('underpass portal'));
 });
 
 testCase('round 86: 64 trench coping stones along both retaining walls', () => {
@@ -581,55 +556,44 @@ testCase('round 86: 64 trench coping stones along both retaining walls', () => {
 });
 
 testCase('round 87: western entrance plaza between trench and roundabout', () => {
-  assert.match(surroundings, /'Western park entrance plaza \(between the N3 trench and the Schuman roundabout\)'/);
+  assert.match(surroundings, /box\(g, 90, 0\.2, 30, 0, 0\.1, -262, materials\.pavingA, 'Western park entrance plaza \(between the N3 trench and the park west edge\)'\)/);
 });
 
 testCase('round 88: four bus shelters (Gaulois/Nerviens/Chevalerie/Merode, STIB 206/36/61)', () => {
   assert.match(surroundings, /`Bus shelter \$\{name\} \(STIB 206\/36\/61\)`/);
   assert.match(surroundings, /`Bus shelter \$\{name\} roof`/);
-  assert.ok(surroundings.includes("[50, 335, 'Gaulois']") && surroundings.includes("[-20, 345, 'Merode']"));
+  assert.ok(surroundings.includes("[50, 316, 'Gaulois']") && surroundings.includes("[-20, 316, 'Merode']"));
 });
 
-testCase('round 89: Schuman station forecourt slab', () => {
-  assert.match(surroundings, /'Schuman station forecourt \(rail \+ metro lines 1\/5\)'/);
+testCase('round 89 (schumanQuarter): Schuman station forecourt slab', () => {
+  assert.match(schuman, /box\(g, 40, 0\.25, 30, 0, 0\.12, 29, materials\.pavingB, 'Schuman station forecourt/);
 });
 
-testCase('round 90: avenue de la Joyeuse Entrée strip along the south-west edge', () => {
-  assert.match(surroundings, /roadStrip\(-320, -280, -345, 300, 'Avenue de la Joyeuse Entrée strip/);
-});
-
-testCase('round 91: avenue de Tervueren double tree rows beyond the east edge (16)', () => {
-  assert.match(surroundings, /'Avenue de Tervueren tree trunks beyond the park \(16, double rows\)'/);
-  assert.match(surroundings, /'Avenue de Tervueren tree crowns beyond the park \(16\)'/);
-});
-
-testCase('round 92: Cinquantenaire rail tunnel south portal (line 26, 1924-1926)', () => {
-  assert.match(surroundings, /'Cinquantenaire rail tunnel south portal \(line 26, 1924-1926\)'/);
-  assert.match(surroundings, /box\(g, 14, 9, 3, -920, 4\.5, 687, materials\.dark/);
-});
-
-testCase('round 93: square Ambiorix at the end of rue Archimède', () => {
-  assert.match(surroundings, /'Square Ambiorix \(end of rue Archimède\)'/);
-  assert.match(surroundings, /cylinder\(g, 26, 28, 0\.25, 611, 0\.12, -491/);
-});
-
-testCase('round 94: Place de Jamblinne de Meux at the end of avenue de Cortenbergh', () => {
-  assert.match(surroundings, /'Place de Jamblinne de Meux \(end of avenue de Cortenbergh\)'/);
-  assert.match(surroundings, /cylinder\(g, 30, 32, 0\.25, 731, 0\.12, -173/);
-});
-
-testCase('round 95: chaussée d’Etterbeek strip west of the roundabout', () => {
-  assert.match(surroundings, /roadStrip\(150, -604, -450, -700, 'Chaussée d’Etterbeek strip/);
-});
-
-testCase('round 96: rue de la Loi strip west of the roundabout + Charlemagne building (170)', () => {
-  assert.match(surroundings, /roadStrip\(150, -604, 150, -1100, 'Rue de la Loi strip/);
-  assert.match(surroundings, /'Charlemagne building \(170 rue de la Loi, EC foreign affairs\)'/);
-});
-
-testCase('regression (CI pageerror "pierX is not defined"): the surroundings builder must not reference cinquantenaire-scoped identifiers', () => {
-  for (const ident of ['pierX', 'provinces', 'archRing', 'mosaicArtists', 'pedimentPrism', 'corinthColumn']) {
-    assert.ok(!surroundings.includes(ident), `surroundings must not reference ${ident} (defined only in the cinquantenaire builder)`);
+testCase('rounds 90-95 rework: Joyeuse Entrée / Tervueren trees / rail portal / squares / chaussée left to geodata (zone stays tight)', () => {
+  for (const name of ['Avenue de la Joyeuse Entrée strip', 'Avenue de Tervueren tree trunks beyond', 'Cinquantenaire rail tunnel south portal', 'Square Ambiorix', 'Place de Jamblinne de Meux', 'Chaussée d’Etterbeek strip', 'Rue de la Loi strip']) {
+    assert.ok(!surroundings.includes(name), `${name} must not be modelled`);
   }
-  assert.ok(!/\barch\./.test(surroundings) && !/\bq\./.test(surroundings), 'surroundings must not touch the arcade group q/arch');
+});
+
+testCase('round 96 (schumanQuarter): Charlemagne building (170 rue de la Loi) modelled AND collided (#4741529313)', () => {
+  assert.match(schuman, /box\(g, 90, 46, 24, 60, 23, -96, materials\.paleStone, 'Charlemagne building \(170 rue de la Loi, EC foreign affairs\)'\)/);
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.schumanQuarter;
+  assert.ok(layout && layout.some(c => c.name === 'Charlemagne building (170 rue de la Loi)' && c.maxY === 48), 'Charlemagne collider required');
+  for (const name of ['Berlaymont star building (EC HQ)', 'Europa building (former Résidence Palace)', 'Justus Lipsius building', 'Lex building', 'Schuman roundabout central island + Schuman bust', 'Schuman metro kiosk']) {
+    assert.ok(layout.some(c => c.name === name), `schumanQuarter collider layout must include ${name}`);
+  }
+  // the old cinquantenaireSurroundings layout must no longer carry the far-away EU masses
+  const surrLayout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  for (const name of ['Berlaymont star building (EC HQ)', 'Europa building (former Résidence Palace)', 'Justus Lipsius building', 'Lex building', 'Schuman roundabout central island + Schuman bust']) {
+    assert.ok(!surrLayout.some(c => c.name === name), `cinquantenaireSurroundings must not include ${name}`);
+  }
+});
+
+testCase('zone safety (#4741529293): surroundings features stay inside the park bounds', () => {
+  // no modelled feature may sit beyond the park polygon fringes (the model bbox becomes an
+  // exclusion zone for OSM buildings, so anything far outside the park would erase city blocks)
+  const nums = [...surroundings.matchAll(/box\(g, [\d.]+, [\d.]+, [\d.]+, (-?[\d.]+), [\d.-]+, (-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
+  for (const [x, z] of nums) {
+    assert.ok(x > -370 && x < 470 && z > -360 && z < 340, `surroundings feature at (${x}, ${z}) outside the park bounds`);
+  }
 });

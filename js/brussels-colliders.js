@@ -147,14 +147,7 @@ const cinquantenaireSurroundings = [
   { name: 'Congo monument basin rim', x: 315, z: -210, hx: 16.5, hz: 16.5, maxY: 1.2 },
   { name: 'East great fountain basin rim', x: 49, z: 252, hx: 27, hz: 27, maxY: 1.2 },
   { name: 'Retired people pavilion 1950s', x: 270, z: 70, hx: 5, hz: 4, maxY: 5 },
-  // Schuman roundabout and the EU buildings west of the park.
-  { name: 'Schuman roundabout central island + Schuman bust', x: 150, z: -604, hx: 14, hz: 14, maxY: 4 },
-  { name: 'Berlaymont star building (EC HQ)', x: 378, z: -561, hx: 42, hz: 42, maxY: 98 },
-  { name: 'Europa building (former Résidence Palace)', x: 8, z: -491, hx: 75, hz: 13, maxY: 36 },
-  { name: 'Europa glass extension 2016', x: 8, z: -455, hx: 20, hz: 20, maxY: 42 },
-  { name: 'Justus Lipsius building', x: -8, z: -512, hx: 65, hz: 11, maxY: 46 },
-  { name: 'Lex building', x: -60, z: -470, hx: 30, hz: 10, maxY: 32 },
-  { name: 'Merode metro kiosk', x: -20, z: 330, hx: 5, hz: 5, maxY: 4 },
+  { name: 'Merode metro kiosk', x: -20, z: 316, hx: 5, hz: 5, maxY: 4 },
   // Park statuary pedestals.
   { name: 'Le Faucheur pedestal', x: -40, z: -180, hx: 1.4, hz: 1.4, maxY: 5 },
   { name: 'Les Bâtisseurs de villes pedestal', x: 40, z: -150, hx: 1.4, hz: 1.4, maxY: 5 },
@@ -163,13 +156,28 @@ const cinquantenaireSurroundings = [
   { name: 'Monument Albert Thys pedestal', x: 220, z: -100, hx: 1.4, hz: 1.4, maxY: 5 }
 ];
 
+// The Schuman roundabout and the EU buildings west of the park — its own landmark so its
+// bounding-box exclusion zone stays over the roundabout block (Codex finding #4741529293).
+// Local frame: anchored at the roundabout (50.8424, 4.3839), rotation.y = PI/2 (+X = north).
+const schumanQuarter = [
+  { name: 'Schuman roundabout central island + Schuman bust', x: 0, z: 0, hx: 14, hz: 14, maxY: 4 },
+  { name: 'Schuman metro kiosk', x: 0, z: 14, hx: 4, hz: 4, maxY: 4 },
+  { name: 'Berlaymont star building (EC HQ)', x: 228, z: 43, hx: 54, hz: 54, maxY: 98 },
+  { name: 'Europa building (former Résidence Palace)', x: -142, z: 113, hx: 75, hz: 13, maxY: 36 },
+  { name: 'Europa glass extension 2016', x: -142, z: 149, hx: 20, hz: 20, maxY: 42 },
+  { name: 'Justus Lipsius building', x: -158, z: 92, hx: 65, hz: 11, maxY: 46 },
+  { name: 'Lex building', x: -210, z: 134, hx: 30, hz: 10, maxY: 32 },
+  { name: 'Charlemagne building (170 rue de la Loi)', x: 60, z: -96, hx: 45, hz: 12, maxY: 48 }
+];
+
 export const BRUSSELS_LANDMARK_COLLIDER_LAYOUT = Object.freeze({
   palaisDeJustice: Object.freeze(palaisDeJustice.map(Object.freeze)),
   montDesArts: Object.freeze(montDesArts.map(Object.freeze)),
   bourse: Object.freeze(bourse.map(Object.freeze)),
   bourseSurroundings: Object.freeze(bourseSurroundings.map(Object.freeze)),
   cinquantenaire: Object.freeze(cinquantenaire.map(Object.freeze)),
-  cinquantenaireSurroundings: Object.freeze(cinquantenaireSurroundings.map(Object.freeze))
+  cinquantenaireSurroundings: Object.freeze(cinquantenaireSurroundings.map(Object.freeze)),
+  schumanQuarter: Object.freeze(schumanQuarter.map(Object.freeze))
 });
 
 /** Convert local OBB descriptors into the shared world-space AABB + OBB collider format. */

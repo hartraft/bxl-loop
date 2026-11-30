@@ -130,7 +130,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     if (id === 'palaceSurroundings') root.rotation.y = Math.PI; // same frame as the palace: local +Z = north toward the park
     if (id === 'palaisDeJustice') root.rotation.y = PALAIS_DE_JUSTICE_ROTATION; // monumental entrance faces Place Poelaert (facade normal bearing ~42 deg)
     if (id === 'montDesArts') root.rotation.y = MONT_DES_ARTS_ROTATION; // local +Z points southeast; the garden descends northwest
-    if (id === 'cinquantenaire' || id === 'cinquantenaireSurroundings') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south
+    if (id === 'cinquantenaire' || id === 'cinquantenaireSurroundings' || id === 'schumanQuarter') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south; schuman uses the same axes
     if (id === 'bourse' || id === 'bourseSurroundings') root.rotation.y = BOURSE_ROTATION; // main facade faces Place de la Bourse (bearing ~306 deg)
     build(root);
     if (id === 'grandPlace') {
@@ -9871,36 +9871,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 34, 0.2, 22, 250, 0.1, 90, materials.pavingB, 'Children’s playground (opened after 1945, northern part of the park)');
     box(g, 10, 4.5, 8, 270, 2.25, 70, materials.paleStone, 'Retired people’s pavilion (1950s)');
     box(g, 22, 0.16, 12, 250, 0.08, 120, materials.pavingA, 'Pétanque track (1950s)');
-    // Round 25: the Robert Schuman Roundabout at the west end of the rue de la Loi
-    // (50.8424, 4.3839) — ring and central island (en Wikipedia, Robert Schuman Roundabout).
-    cylinder(g, 46, 48, 0.3, 150, 0.15, -604, materials.pavingA, 40).name = 'Robert Schuman roundabout ring';
-    cylinder(g, 13, 14, 1.2, 150, 0.6, -604, materials.green, 24).name = 'Schuman roundabout central island';
-    // Round 26: bust of Robert Schuman (1987, Nat Neujean) on the roundabout (gardens.brussels).
-    box(g, 2.4, 1.6, 2.4, 150, 0.8, -604, materials.paleStone, 'Robert Schuman bust pedestal (1987, Nat Neujean)');
-    const schumanBust = mesh(g, new THREE.SphereGeometry(0.55, 12, 10), materials.bronze, 150, 2.6, -604, 'Bust of Robert Schuman (Nat Neujean, 1987)');
-    schumanBust.scale.set(0.8, 1.3, 0.8);
-    // Round 27: the Berlaymont building (European Commission HQ, 200 rue de la Loi) — a star
-    // plan of two crossed slabs, topped by a cupola that replaced the helipad
-    // (en Wikipedia, Berlaymont building).
-    box(g, 76, 88, 76, 378, 44, -561, materials.glass, 'Berlaymont star slab A (200 rue de la Loi, European Commission HQ)');
-    const slabB = box(g, 76, 88, 76, 378, 44, -561, materials.glass, 'Berlaymont star slab B (crossed, star plan)');
-    slabB.rotation.y = Math.PI / 4;
-    cylinder(g, 6, 8, 10, 378, 93, -561, materials.paleStone, 16).name = 'Berlaymont cupola (replaced the helipad; EC meeting room overlooking the roundabout)';
-    // Round 28: the Europa building — the former Résidence Palace at 155 rue de la Loi, south of
-    // the roundabout, extended 2011-2016 by Philippe Samyn & Partners (en Wikipedia).
-    box(g, 150, 34, 26, 8, 17, -491, materials.paleStone, 'Europa building (former Résidence Palace, 155 rue de la Loi, extended 2016 by Samyn & Partners)');
-    box(g, 40, 40, 40, 8, 20, -455, materials.glass, 'Europa building glass extension (2016)');
-    // Round 29: the Justus Lipsius building (175 rue de la Loi, inaugurated 1995) and the Lex
-    // building (145 rue de la Loi) on the south side of the roundabout (en Wikipedia).
-    box(g, 130, 44, 22, -8, 22, -512, materials.paleStone, 'Justus Lipsius building (175 rue de la Loi, 1995, Council of the EU)');
-    box(g, 60, 30, 20, -60, 15, -470, materials.paleStone, 'Lex building (145 rue de la Loi, Council of the EU)');
-    // Round 30: Place Jourdan south of the park, reached from the roundabout via rue Froissart
-    // (en Wikipedia, Robert Schuman Roundabout).
-    box(g, 80, 0.2, 80, -506, 0.1, -210, materials.pavingA, 'Place Jourdan square (south of the park, end of rue Froissart)');
     // Round 31: the Merode metro station (lines 1/5) immediately east of the park, and the
     // avenue de Tervueren leaving the park toward the east (en Wikipedia, Cinquantenaire).
-    box(g, 10, 4, 10, -20, 2, 330, materials.paleStone, 'Merode metro station entrance kiosk (lines 1/5, east of the park)');
-    box(g, 24, 0.18, 130, 0, 0.09, 365, materials.pavingA, 'Avenue de Tervueren beyond the park east edge (toward Tervuren)');
+    box(g, 10, 4, 10, -20, 2, 316, materials.paleStone, 'Merode metro station entrance kiosk (lines 1/5, east of the park)');
+    box(g, 24, 0.18, 36, 0, 0.09, 282, materials.pavingA, 'Avenue de Tervueren axis at the park east edge (the avenue beyond renders from the baked geodata)');
     // Round 32: park statuary along the allées — Le Faucheur (Constantin Meunier), Les Bâtisseurs
     // de villes (Charles van der Stappen), Le dogue d'Ulm, the four season allegories at the
     // western entrance, the Tour Beyaert and the monument to Albert Thys
@@ -9986,10 +9960,6 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       bolls.count = nb;
       g.add(bolls);
     }
-    // Round 38: Schuman metro station entrance kiosk (lines 1/5 under the rue de la Loi, at the
-    // roundabout) — en Wikipedia, Schuman metro station.
-    box(g, 8, 3.6, 8, 150, 1.8, -590, materials.paleStone, 'Schuman metro station entrance kiosk (lines 1/5, at the roundabout)');
-    box(g, 6, 0.5, 6, 150, 3.8, -590, materials.glass, 'Schuman metro kiosk glazed canopy');
     // Round 39: diagonal paths from the arcade to the four park corners (paving strips).
     for (const [tx, tz] of [[420, -280], [-320, -280], [420, 300], [-320, 300]]) {
       const len = Math.hypot(tx, tz);
@@ -9999,36 +9969,6 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 40: the small hill at the east end of the park giving views back toward the arcade
     // (opentravelguide.com, Parc du Cinquantenaire).
     mesh(g, new THREE.SphereGeometry(30, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), materials.green, 0, -4, 285, 'East park belvedere hill (views back to the arcade)');
-    // Rounds 57-64: the street grid around the park (strips aligned to the real axes; the
-    // drivable road network itself comes from the baked OSM geodata).
-    const roadStrip = (x0, z0, x1, z1, name) => {
-      const dx = x1 - x0, dz = z1 - z0;
-      const len = Math.hypot(dx, dz);
-      const strip = box(g, 18, 0.1, len, (x0 + x1) / 2, 0.06, (z0 + z1) / 2, materials.pavingA, name);
-      strip.rotation.y = Math.atan2(dx, dz);
-      return strip;
-    };
-    // Round 57: rue Belliard along the south-west of the park, to the Belliard tunnel west portal
-    // (portal at 50°50'25"N 4°22'45"E, fr Wikipedia Tunnel Belliard).
-    roadStrip(-320, -280, -86, -937, 'Rue Belliard strip along the park south-west edge');
-    box(g, 22, 6, 3, -86, 3, -937, materials.dark, 'Belliard tunnel west portal (rue Belliard entrance, 50°50' + "25" + '"N 4°22' + "45" + '"E)');
-    // Round 58: avenue de Cortenbergh north-east from the Schuman roundabout (to Place de Jamblinne de Meux).
-    roadStrip(150, -604, 731, -173, 'Avenue de Cortenbergh strip (roundabout to Schaerbeek)');
-    // Round 59: rue Archimède north from the roundabout to square Ambiorix.
-    roadStrip(150, -604, 611, -491, 'Rue Archimède strip (roundabout to square Ambiorix)');
-    // Round 60: avenue d’Auderghem south-east from the roundabout through Etterbeek.
-    roadStrip(150, -604, -250, -100, 'Avenue d’Auderghem strip (roundabout into Etterbeek)');
-    // Round 61: rue Froissart south from the roundabout to Place Jourdan.
-    roadStrip(150, -604, -506, -210, 'Rue Froissart strip (roundabout to Place Jourdan)');
-    // Round 62: avenue de l’Yser along the park's north edge.
-    box(g, 18, 0.1, 600, 445, 0.06, 10, materials.pavingA, 'Avenue de l’Yser strip along the park north edge');
-    // Round 63: avenue de la Renaissance along the park's west-north edge.
-    box(g, 18, 0.1, 760, 50, 0.06, -305, materials.pavingA, 'Avenue de la Renaissance strip along the park west edge');
-    // Round 64: avenue des Gaulois (east edge), avenue des Nerviens (south-east edge) and the
-    // avenue de la Chevalerie at the park's eastern tip in Etterbeek (pl Wikipedia, Cinquantenaire).
-    box(g, 18, 0.1, 620, 50, 0.06, 330, materials.pavingA, 'Avenue des Gaulois strip along the park east edge');
-    box(g, 18, 0.1, 600, -345, 0.06, 10, materials.pavingA, 'Avenue des Nerviens strip along the park south-east edge (parallels rue Belliard)');
-    roadStrip(-345, 300, -200, 420, 'Avenue de la Chevalerie strip at the park eastern tip (Etterbeek)');
     // Round 81: tree rows along the esplanade edges (the avenue de Tervueren was once divided
     // into three roadways lined with double rows of trees; the arcade columns echo that layout).
     {
@@ -10093,11 +10033,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 84: footbridge over the N3 trench on the palace axis (pedestrian crossing of the
     // open cut in front of the arcade).
-    box(g, 10, 0.5, 24, 0, 0.5, -237, materials.pavingB, 'Footbridge deck over the N3 trench on the axis');
-    for (const side of [-1, 1]) box(g, 0.3, 1, 24, side * 5, 1, -237, materials.dark, 'Footbridge railing');
-    // Round 85: the N3 trench continues west to the Schuman roundabout underpass portal.
-    box(g, 16, 0.12, 120, 0, 0.06, -355, materials.pavingEdge, 'N3 trench continuation west to the Schuman underpass');
-    box(g, 20, 6, 2, 0, 3, -415, materials.dark, 'Schuman roundabout N3 underpass portal (tunnel under the roundabout and park)');
+    box(g, 24, 0.5, 10, 0, 0.5, -237, materials.pavingB, 'Footbridge deck over the N3 trench on the axis (spans the cut along X)');
+    for (const side of [-1, 1]) box(g, 0.3, 1, 10, side * 12, 1, -237, materials.dark, 'Footbridge railing');
     // Round 86: coping stones along the trench retaining walls (instanced).
     {
       const copGeo = new THREE.BoxGeometry(1.6, 0.25, 4);
@@ -10114,53 +10051,56 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       g.add(cops);
     }
     // Round 87: the western entrance plaza between the trench and the Schuman roundabout.
-    box(g, 90, 0.2, 60, 0, 0.1, -390, materials.pavingA, 'Western park entrance plaza (between the N3 trench and the Schuman roundabout)');
+    box(g, 90, 0.2, 30, 0, 0.1, -262, materials.pavingA, 'Western park entrance plaza (between the N3 trench and the park west edge)');
     // Round 88: bus shelters at the Chevalerie / Gaulois / Nerviens / Merode stops
     // (gardens.brussels: bus 206, 36, 61).
-    for (const [x, z, name] of [[50, 335, 'Gaulois'], [-345, 60, 'Nerviens'], [-345, -140, 'Chevalerie'], [-20, 345, 'Merode']]) {
+    for (const [x, z, name] of [[50, 316, 'Gaulois'], [-345, 60, 'Nerviens'], [-345, -140, 'Chevalerie'], [-20, 316, 'Merode']]) {
       box(g, 4, 2.6, 1.6, x, 1.3, z, materials.glass, `Bus shelter ${name} (STIB 206/36/61)`);
       box(g, 4.4, 0.2, 2, x, 2.7, z, materials.dark, `Bus shelter ${name} roof`);
     }
+        // Note (review rework of rounds 30, 57-64, 85, 90-96): the surrounding road strips, tunnel
+    // portals, place Jourdan and the outer squares are NOT modelled here — they render from the
+    // baked OSM geodata, and modelling them here would balloon this landmark's bounding-box
+    // exclusion zone across city blocks (Codex finding #4741529293). The Schuman roundabout and
+    // the EU buildings west of the park live in the separate 'schumanQuarter' landmark.
+  });
+  addLandmark('schumanQuarter', (g) => {
+    // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
+    // Local frame matches the cinquantenaire one (rotation.y = PI/2: +X = north, +Z = east),
+    // anchored at the roundabout (50.8424, 4.3839). Kept as its own landmark so its bounding-box
+    // exclusion zone stays over the roundabout block (Codex finding #4741529293).
+// Round 25: the Robert Schuman Roundabout at the west end of the rue de la Loi
+    // (50.8424, 4.3839) — ring and central island (en Wikipedia, Robert Schuman Roundabout).
+    cylinder(g, 46, 48, 0.3, 0, 0.15, 0, materials.pavingA, 40).name = 'Robert Schuman roundabout ring';
+    cylinder(g, 13, 14, 1.2, 0, 0.6, 0, materials.green, 24).name = 'Schuman roundabout central island';
+    // Round 26: bust of Robert Schuman (1987, Nat Neujean) on the roundabout (gardens.brussels).
+    box(g, 2.4, 1.6, 2.4, 0, 0.8, 0, materials.paleStone, 'Robert Schuman bust pedestal (1987, Nat Neujean)');
+    const schumanBust = mesh(g, new THREE.SphereGeometry(0.55, 12, 10), materials.bronze, 0, 2.6, 0, 'Bust of Robert Schuman (Nat Neujean, 1987)');
+    schumanBust.scale.set(0.8, 1.3, 0.8);
+    // Round 27: the Berlaymont building (European Commission HQ, 200 rue de la Loi) — a star
+    // plan of two crossed slabs, topped by a cupola that replaced the helipad
+    // (en Wikipedia, Berlaymont building).
+    box(g, 76, 88, 76, 228, 44, 43, materials.glass, 'Berlaymont star slab A (200 rue de la Loi, European Commission HQ)');
+    const slabB = box(g, 76, 88, 76, 228, 44, 43, materials.glass, 'Berlaymont star slab B (crossed, star plan)');
+    slabB.rotation.y = Math.PI / 4;
+    cylinder(g, 6, 8, 10, 228, 93, 43, materials.paleStone, 16).name = 'Berlaymont cupola (replaced the helipad; EC meeting room overlooking the roundabout)';
+    // Round 28: the Europa building — the former Résidence Palace at 155 rue de la Loi, south of
+    // the roundabout, extended 2011-2016 by Philippe Samyn & Partners (en Wikipedia).
+    box(g, 150, 34, 26, -142, 17, 113, materials.paleStone, 'Europa building (former Résidence Palace, 155 rue de la Loi, extended 2016 by Samyn & Partners)');
+    box(g, 40, 40, 40, -142, 20, 149, materials.glass, 'Europa building glass extension (2016)');
+    // Round 29: the Justus Lipsius building (175 rue de la Loi, inaugurated 1995) and the Lex
+    // building (145 rue de la Loi) on the south side of the roundabout (en Wikipedia).
+    box(g, 130, 44, 22, -158, 22, 92, materials.paleStone, 'Justus Lipsius building (175 rue de la Loi, 1995, Council of the EU)');
+    box(g, 60, 30, 20, -210, 15, 134, materials.paleStone, 'Lex building (145 rue de la Loi, Council of the EU)');
+    // Round 38: Schuman metro station entrance kiosk (lines 1/5 under the rue de la Loi, at the
+    // roundabout) — en Wikipedia, Schuman metro station.
+    box(g, 8, 3.6, 8, 0, 1.8, 14, materials.paleStone, 'Schuman metro station entrance kiosk (lines 1/5, at the roundabout)');
+    box(g, 6, 0.5, 6, 0, 3.8, 14, materials.glass, 'Schuman metro kiosk glazed canopy');
     // Round 89: Schuman station forecourt slab by the roundabout (heavy rail + metro 1/5).
-    box(g, 40, 0.25, 30, 150, 0.12, -575, materials.pavingB, 'Schuman station forecourt (rail + metro lines 1/5)');
-    // Round 90: avenue de la Joyeuse Entrée strip along the park's south-west edge
-    // (Schuman → Merode, bounding the park on the south-west).
-    roadStrip(-320, -280, -345, 300, 'Avenue de la Joyeuse Entrée strip along the south-west park edge');
-    // Round 91: the avenue de Tervueren's double tree rows beyond the park's east edge.
-    {
-      const trunkGeo = new THREE.CylinderGeometry(0.3, 0.4, 5.5, 8);
-      const crownGeo = new THREE.SphereGeometry(3.2, 10, 8);
-      const trunks = new THREE.InstancedMesh(trunkGeo, materials.dark, 16);
-      trunks.name = 'Avenue de Tervueren tree trunks beyond the park (16, double rows)';
-      const crowns = new THREE.InstancedMesh(crownGeo, materials.green, 16);
-      crowns.name = 'Avenue de Tervueren tree crowns beyond the park (16)';
-      const dummy = new THREE.Object3D();
-      for (let i = 0; i < 8; i++) {
-        for (const side of [-1, 1]) {
-          dummy.position.set(side * 16, 2.75, 310 + i * 18);
-          dummy.updateMatrix();
-          trunks.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
-          dummy.position.set(side * 16, 7.6, 310 + i * 18);
-          dummy.updateMatrix();
-          crowns.setMatrixAt(i * 2 + (side + 1) / 2, dummy.matrix);
-        }
-      }
-      trunks.castShadow = crowns.castShadow = true;
-      g.add(trunks); g.add(crowns);
-    }
-    // Round 92: the Cinquantenaire rail tunnel (line 26, 1924-1926, 2331 m) south portal frame
-    // near Merode (50°49'58"N 4°24'08"E, fr Wikipedia Tunnel ferroviaire du Cinquantenaire).
-    box(g, 14, 9, 3, -920, 4.5, 687, materials.dark, 'Cinquantenaire rail tunnel south portal (line 26, 1924-1926)');
-    // Round 93: square Ambiorix at the north end of rue Archimède.
-    cylinder(g, 26, 28, 0.25, 611, 0.12, -491, materials.pavingA, 24).name = 'Square Ambiorix (end of rue Archimède)';
-    // Round 94: Place de Jamblinne de Meux at the north-east end of avenue de Cortenbergh.
-    cylinder(g, 30, 32, 0.25, 731, 0.12, -173, materials.pavingA, 24).name = 'Place de Jamblinne de Meux (end of avenue de Cortenbergh)';
-    // Round 95: chaussée d'Etterbeek crossing west of the roundabout.
-    roadStrip(150, -604, -450, -700, 'Chaussée d’Etterbeek strip west of the roundabout');
-    // Round 96: rue de la Loi strip west from the roundabout toward the city centre + the
+    box(g, 40, 0.25, 30, 0, 0.12, 29, materials.pavingB, 'Schuman station forecourt (rail + metro lines 1/5)');
+        // Round 96 (moved): the Charlemagne building (170 rue de la Loi, north side).
     // Charlemagne building (170 rue de la Loi, north side).
-    roadStrip(150, -604, 150, -1100, 'Rue de la Loi strip west of the Schuman roundabout (N3 toward the centre)');
-    box(g, 90, 46, 24, 210, 23, -700, materials.paleStone, 'Charlemagne building (170 rue de la Loi, EC foreign affairs)');
+    box(g, 90, 46, 24, 60, 23, -96, materials.paleStone, 'Charlemagne building (170 rue de la Loi, EC foreign affairs)');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
