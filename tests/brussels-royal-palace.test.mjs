@@ -3477,3 +3477,7 @@ testCase('a gilded ball crowns the palace flag staff', () => {
 testCase('quoin chains strengthen the terminal pavilion corners', () => {
   assert.match(palace, /'Pavilion quoin'/);
 });
+
+testCase('caps finish the dome clock hand tips', () => {
+  assert.match(palace, /'Dome clock hand cap'/);
+});

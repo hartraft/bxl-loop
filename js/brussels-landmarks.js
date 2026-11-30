@@ -7708,6 +7708,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Caps finish the tips of the two dome clock hands.
+    mesh(g, new THREE.SphereGeometry(0.07, 8, 6), bronze, 0, 34.85, 7.09, 'Dome clock hand cap');
+    mesh(g, new THREE.SphereGeometry(0.07, 8, 6), bronze, -0.4, 34.12, 7.09, 'Dome clock hand cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
