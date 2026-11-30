@@ -7872,6 +7872,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A relief panel fills the tympanum of the south avant-corps pediment.
     box(g, 10, 2, 0.15, 0, 22.3, -63.65, ashlar, 'South pediment tympanum panel');
+
+    // Modillions line the underside of the central corps cornice on the facade.
+    for (let dx = -11; dx <= 11; dx += 1.1) {
+      box(g, 0.4, 0.5, 0.5, dx, 22.9, 10.2, moulding, 'Central corps cornice modillion');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
