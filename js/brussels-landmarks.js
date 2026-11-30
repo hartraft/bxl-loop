@@ -8279,6 +8279,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 4.4, 2.2, 0.2, -10 + i * 5, 13.4, centralFace + 0.3, ashlar, 'Portico arch spandrel panel');
     }
+
+    // Reveal blocks frame the sides of each wing ground-floor opening.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const side of [-1, 1]) {
+          box(g, 0.25, 5.2, 0.3, bx + side * 2.3, 3.9, facadeZ + 0.15, ashlar, 'Wing ground opening reveal');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

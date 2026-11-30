@@ -4465,3 +4465,7 @@ testCase('Godfrey statue plume', () => {
 testCase('Portico arch spandrel panels', () => {
   assert.match(palace, /'Portico arch spandrel panel'/);
 });
+
+testCase('Wing ground opening reveals', () => {
+  assert.match(palace, /'Wing ground opening reveal'/);
+});
