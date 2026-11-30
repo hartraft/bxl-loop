@@ -1164,4 +1164,21 @@ testCase('rounds 1251-1300: lateral facades ajourees (Brunfaut 1890-1898): great
   assert.ok(source.includes("Bourse 2023 entrance door handles"), 'missing mesh name: Bourse 2023 entrance door handles');
 });
 
+testCase('rounds 1301-1350: 2020-2023 restoration (Robbrecht en Daem, BEAU, Popoff): new entrance opposite Saint-Nicolas in black granito + gilded brass, Bruxella 1238 oculi with brass corbeilles, rooftop 350 m2 terrace with lattice tempietto canopy', () => {
+  for (let r = 1301; r <= 1350; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse 2023 entrance door handles"), 'missing mesh name: Bourse 2023 entrance door handles');
+  assert.ok(source.includes("Bourse 2023 entrance signage band (Beer Palace / Belgian Beer World)"), 'missing mesh name: Bourse 2023 entrance signage band (Beer Palace / Belgian Beer World)');
+  assert.ok(source.includes("Bourse 2023 entrance brass jamb studs"), 'missing mesh name: Bourse 2023 entrance brass jamb studs');
+  assert.ok(source.includes("Bourse 2023 entrance floor mosaic strips (mosaique, Valerie Mannaerts)"), 'missing mesh name: Bourse 2023 entrance floor mosaic strips (mosaique, Valerie Mannaerts)');
+  assert.ok(source.includes("Bourse Bruxella 1238 glass oculi (oculi de verre, vestiges visibles depuis les rues laterales)"), 'missing mesh name: Bourse Bruxella 1238 glass oculi (oculi de verre, vestiges visibles depuis les rues laterales)');
+  assert.ok(source.includes("Bourse Bruxella 1238 brass corbeilles (garde-corps ajoures en laiton)"), 'missing mesh name: Bourse Bruxella 1238 brass corbeilles (garde-corps ajoures en laiton)');
+  assert.ok(source.includes("Bourse Bruxella 1238 Belgian marble tablets (tablettes en marbres belges)"), 'missing mesh name: Bourse Bruxella 1238 Belgian marble tablets (tablettes en marbres belges)');
+  assert.ok(source.includes("Bourse rooftop tempietto lattice canopy beams (auvent metallique ajoure, 2023)"), 'missing mesh name: Bourse rooftop tempietto lattice canopy beams (auvent metallique ajoure, 2023)');
+  assert.ok(source.includes("Bourse roof terrace balustrade urns (jardinieres 2023)"), 'missing mesh name: Bourse roof terrace balustrade urns (jardinieres 2023)');
+  assert.ok(source.includes("Bourse rooftop panoramic bar counter (skybar, 2023)"), 'missing mesh name: Bourse rooftop panoramic bar counter (skybar, 2023)');
+  assert.ok(source.includes("Bourse roof terrace planters (jardinieres)"), 'missing mesh name: Bourse roof terrace planters (jardinieres)');
+  assert.ok(source.includes("Bourse Beer Lab glazing on the tempietto (bar panoramique entierement vitre)"), 'missing mesh name: Bourse Beer Lab glazing on the tempietto (bar panoramique entierement vitre)');
+  assert.ok(source.includes("Bourse socle refend grooves side faces (refends)"), 'missing mesh name: Bourse socle refend grooves side faces (refends)');
+});
+
 // __MORE_BOURSE_TESTS__

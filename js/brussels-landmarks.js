@@ -15068,6 +15068,253 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1301-1350: 2020-2023 restoration (Robbrecht en Daem, BEAU, Popoff): new entrance opposite Saint-Nicolas in black granito + gilded brass, Bruxella 1238 oculi with brass corbeilles, rooftop 350 m2 terrace with lattice tempietto canopy
+    // La Libre 2023-09-25 & 2023-09-12 (entree granito noir et laiton face a Saint-Nicolas, escalier suspendu, toit-terrasse 350 m2, tempietto); robbrechtendaem.com BeursBourse; popoffarchitectes.be (oculi de verre + corbeilles de laiton, marbres belges, site Bruxella 1238 sous la rue de la Bourse); kahle.be (cout 25 M, travaux 2017-2023, ouvert sept 2023)
+    {
+      const arr128_1301_0 = [
+        // Round 1301: brass handle east leaf
+        [0.15, 2.1, -41.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 6, 5), materials.gold, arr128_1301_0.length);
+        const dummy = new THREE.Object3D();
+        arr128_1301_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr128_1301_0.length;
+        im.name = 'Bourse 2023 entrance door handles';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr129_1301_1 = [
+        // Round 1302: enamel signage band over the 2023 entrance (Beer Palace, ouvert sept 2023)
+        [0, 4.7, -41.55],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.8, 0.15), materials.enamelBlue, arr129_1301_1.length);
+        const dummy = new THREE.Object3D();
+        arr129_1301_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr129_1301_1.length;
+        im.name = 'Bourse 2023 entrance signage band (Beer Palace / Belgian Beer World)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr130_1301_2 = [
+        // Round 1303: brass stud on jamb x=-3.9 at y=1.0
+        [-3.9, 1, -41.5],
+        // Round 1304: brass stud on jamb x=-3.9 at y=2.4
+        [-3.9, 2.4, -41.5],
+        // Round 1305: brass stud on jamb x=-3.9 at y=3.8
+        [-3.9, 3.8, -41.5],
+        // Round 1306: brass stud on jamb x=3.9 at y=1.0
+        [3.9, 1, -41.5],
+        // Round 1307: brass stud on jamb x=3.9 at y=2.4
+        [3.9, 2.4, -41.5],
+        // Round 1308: brass stud on jamb x=3.9 at y=3.8
+        [3.9, 3.8, -41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 4.2, 0.15), materials.gold, arr130_1301_2.length);
+        const dummy = new THREE.Object3D();
+        arr130_1301_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr130_1301_2.length;
+        im.name = 'Bourse 2023 entrance brass jamb studs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr131_1301_3 = [
+        // Round 1309: mosaic strip of the pink granito hall floor at the 2023 entrance, x=-2
+        [-2, 0.06, -42.8],
+        // Round 1310: mosaic strip of the pink granito hall floor at the 2023 entrance, x=0
+        [0, 0.06, -42.8],
+        // Round 1311: mosaic strip of the pink granito hall floor at the 2023 entrance, x=2
+        [2, 0.06, -42.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 0.04, 0.5), materials.gold, arr131_1301_3.length);
+        const dummy = new THREE.Object3D();
+        arr131_1301_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr131_1301_3.length;
+        im.name = 'Bourse 2023 entrance floor mosaic strips (mosaique, Valerie Mannaerts)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr132_1301_4 = [
+        // Round 1312: glass oculus 1/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [-25, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1313: glass oculus 2/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [-15, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1314: glass oculus 3/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [-5, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1315: glass oculus 4/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [5, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1316: glass oculus 5/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [15, 0.8, -41.75, 1.571, 0, 0],
+        // Round 1317: glass oculus 6/6 over the Bruxella 1238 archaeological site (13th-c. Recollets convent under rue de la Bourse)
+        [25, 0.8, -41.75, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.8, 0.8, 0.12, 16), materials.glass, arr132_1301_4.length);
+        const dummy = new THREE.Object3D();
+        arr132_1301_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr132_1301_4.length;
+        im.name = 'Bourse Bruxella 1238 glass oculi (oculi de verre, vestiges visibles depuis les rues laterales)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr133_1301_5 = [
+        // Round 1318: brass corbeille (basket railing) 1/6 protecting oculus 1 of Bruxella 1238
+        [-25, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1319: brass corbeille (basket railing) 2/6 protecting oculus 2 of Bruxella 1238
+        [-15, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1320: brass corbeille (basket railing) 3/6 protecting oculus 3 of Bruxella 1238
+        [-5, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1321: brass corbeille (basket railing) 4/6 protecting oculus 4 of Bruxella 1238
+        [5, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1322: brass corbeille (basket railing) 5/6 protecting oculus 5 of Bruxella 1238
+        [15, 1.5, -41.8, 1.571, 0, 0],
+        // Round 1323: brass corbeille (basket railing) 6/6 protecting oculus 6 of Bruxella 1238
+        [25, 1.5, -41.8, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.9, 0.08, 6, 14), materials.gold, arr133_1301_5.length);
+        const dummy = new THREE.Object3D();
+        arr133_1301_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr133_1301_5.length;
+        im.name = 'Bourse Bruxella 1238 brass corbeilles (garde-corps ajoures en laiton)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr134_1301_6 = [
+        // Round 1324: marble tablet 1/6 on corbeille 1 of the Bruxella 1238 site
+        [-24.2, 1.5, -41.8],
+        // Round 1325: marble tablet 2/6 on corbeille 2 of the Bruxella 1238 site
+        [-14.2, 1.5, -41.8],
+        // Round 1326: marble tablet 3/6 on corbeille 3 of the Bruxella 1238 site
+        [-4.2, 1.5, -41.8],
+        // Round 1327: marble tablet 4/6 on corbeille 4 of the Bruxella 1238 site
+        [5.8, 1.5, -41.8],
+        // Round 1328: marble tablet 5/6 on corbeille 5 of the Bruxella 1238 site
+        [15.8, 1.5, -41.8],
+        // Round 1329: marble tablet 6/6 on corbeille 6 of the Bruxella 1238 site
+        [25.8, 1.5, -41.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.9, 0.1), materials.plaster, arr134_1301_6.length);
+        const dummy = new THREE.Object3D();
+        arr134_1301_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr134_1301_6.length;
+        im.name = 'Bourse Bruxella 1238 Belgian marble tablets (tablettes en marbres belges)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr135_1301_7 = [
+        // Round 1330: lattice beam x=-8 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [-8, 46.8, 0],
+        // Round 1331: lattice beam x=-4 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [-4, 46.8, 0],
+        // Round 1332: lattice beam x=0 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [0, 46.8, 0],
+        // Round 1333: lattice beam x=4 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [4, 46.8, 0],
+        // Round 1334: lattice beam x=8 of the glass-and-steel tempietto over the 350 m2 rooftop terrace
+        [8, 46.8, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.15, 20), materials.gold, arr135_1301_7.length);
+        const dummy = new THREE.Object3D();
+        arr135_1301_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr135_1301_7.length;
+        im.name = 'Bourse rooftop tempietto lattice canopy beams (auvent metallique ajoure, 2023)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr136_1301_8 = [
+        // Round 1335: urn finial on the roof terrace balustrade corner (-14.5, -38)
+        [-14.5, 32.3, -38],
+        // Round 1336: urn finial on the roof terrace balustrade corner (14.5, -38)
+        [14.5, 32.3, -38],
+        // Round 1337: urn finial on the roof terrace balustrade corner (-14.5, -24)
+        [-14.5, 32.3, -24],
+        // Round 1338: urn finial on the roof terrace balustrade corner (14.5, -24)
+        [14.5, 32.3, -24],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 6), materials.warmStone, arr136_1301_8.length);
+        const dummy = new THREE.Object3D();
+        arr136_1301_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr136_1301_8.length;
+        im.name = 'Bourse roof terrace balustrade urns (jardinieres 2023)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr137_1301_9 = [
+        // Round 1339: bar counter of the panoramic skybar under the tempietto
+        [0, 31.6, -27],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 1, 1.2), materials.dark, arr137_1301_9.length);
+        const dummy = new THREE.Object3D();
+        arr137_1301_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr137_1301_9.length;
+        im.name = 'Bourse rooftop panoramic bar counter (skybar, 2023)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr138_1301_10 = [
+        // Round 1340: planter 1/6 along the roof terrace edge
+        [-12.5, 31.1, -38.2],
+        // Round 1341: planter 2/6 along the roof terrace edge
+        [-7.5, 31.1, -38.2],
+        // Round 1342: planter 3/6 along the roof terrace edge
+        [-2.5, 31.1, -38.2],
+        // Round 1343: planter 4/6 along the roof terrace edge
+        [2.5, 31.1, -38.2],
+        // Round 1344: planter 5/6 along the roof terrace edge
+        [7.5, 31.1, -38.2],
+        // Round 1345: planter 6/6 along the roof terrace edge
+        [12.5, 31.1, -38.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.5, 1), materials.pavingEdge, arr138_1301_10.length);
+        const dummy = new THREE.Object3D();
+        arr138_1301_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr138_1301_10.length;
+        im.name = 'Bourse roof terrace planters (jardinieres)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr139_1301_11 = [
+        // Round 1346: glazed panel of the Beer Lab skybar at x=-3
+        [-3, 47.6, 0],
+        // Round 1347: glazed panel of the Beer Lab skybar at x=3
+        [3, 47.6, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 2, 0.2), materials.glass, arr139_1301_11.length);
+        const dummy = new THREE.Object3D();
+        arr139_1301_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr139_1301_11.length;
+        im.name = 'Bourse Beer Lab glazing on the tempietto (bar panoramique entierement vitre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr140_1301_12 = [
+        // Round 1348: refend joint groove 1/10 on the west socle face at z=-36
+        [-53.06, 2.5, -36],
+        // Round 1349: refend joint groove 2/10 on the west socle face at z=-28
+        [-53.06, 2.5, -28],
+        // Round 1350: refend joint groove 3/10 on the west socle face at z=-20
+        [-53.06, 2.5, -20],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 4.7, 0.05), materials.dark, arr140_1301_12.length);
+        const dummy = new THREE.Object3D();
+        arr140_1301_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr140_1301_12.length;
+        im.name = 'Bourse socle refend grooves side faces (refends)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
