@@ -15892,6 +15892,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 2.6, 13, 2.6, 88, 7.3, 124, liftGlass, 'Ascenseur Place Poelaert second glazed shaft');
     box(g, 2.0, 2.6, 2.0, 88, 5.2, 124, recess, 'Ascenseur Place Poelaert second cabin');
     box(g, 3.2, 0.8, 3.2, 88, 14.2, 124, zinc, 'Ascenseur Place Poelaert second roof cap');
+    // Poelaert's own house adjoining his vast offices and workshops on rue des Minimes
+    // (fr.wikipedia: "Poelaert lui-même habitait au cœur des Marolles, rue des Minimes, dans
+    // une maison attenante à ses vastes bureaux et ateliers").
+    box(g, 20, 15, 14, 108, 7.5, -14, weathered, 'Maison et ateliers de Joseph Poelaert (rue des Minimes)');
+    mesh(g, new THREE.ConeGeometry(11, 6, 4), slate, 108, 18, -14, 'Poelaert house hipped roof (rue des Minimes)');
+    for (let z = -19; z <= -9; z += 5) box(g, 0.4, 3.4, 2.0, 101.9, 5, z, recess, 'Poelaert house window (rue des Minimes side)');
     // The real terrace rests on a massive retaining massif, plainly visible from
     // rue de Wynants (south) and rue des Minimes (west) where the plateau drops to the Marolles.
     box(g, 190, 3.5, 4, 0, -2.6, -90.5, weathered, 'South massif retaining tier (rue de Wynants)');
