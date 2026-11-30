@@ -16553,6 +16553,161 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 700: coach layover markings (stationnement autocars) on bd Roi Albert II.
     box(g, 10, 0.05, 3, 40, 0.33, -153, materials.ochre, 'GdN coach layover markings (stationnement autocars) bd Albert II');
+    // Round 701: granite sett patch (paves) around the main portal.
+    box(g, 24, 0.08, 12, 0, 0.34, 6, materials.warmStone, 'GdN forecourt granite setts (paves) portal zone');
+    // Round 702: sett joint lines in that patch.
+    {
+      const st = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 12), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-10.8 + i * 2.4, 0.35, 6); d.updateMatrix(); st.setMatrixAt(i, d.matrix); }
+      st.count = 10; st.name = 'GdN sett joint lines (paves)';
+      g.add(st);
+    }
+    // Round 703: sett ring around the Au Solstice sculpture.
+    mesh(g, new THREE.TorusGeometry(4.6, 0.4, 6, 24), materials.warmStone, 230, 0.33, 62, 'GdN Place du Nord sett ring (paves autour Au Solstice)').rotation.x = Math.PI / 2;
+    // Round 704: sett strip along the rue du Progres south frontage.
+    box(g, 200, 0.06, 1.5, 0, 0.33, 94, materials.warmStone, 'GdN rue du Progres sett strip (paves)');
+    // Round 705: kerb blocks (bordures) along rue du Progres south side.
+    {
+      const kb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.22, 0.3), materials.pavingEdge, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-100 + i * 5, 0.31, 94.2); d.updateMatrix(); kb.setMatrixAt(i, d.matrix); }
+      kb.count = 40; kb.name = 'GdN rue du Progres kerb blocks';
+      g.add(kb);
+    }
+    // Round 706: kerb block joints.
+    {
+      const kj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.2, 0.32), materials.dark, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-97.5 + i * 5, 0.31, 94.2); d.updateMatrix(); kj.setMatrixAt(i, d.matrix); }
+      kj.count = 40; kj.name = 'GdN kerb block joints';
+      g.add(kj);
+    }
+    // Round 707: centre-line road studs (plots retroreflechissants) on rue du Progres.
+    {
+      const rs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.06, 0.15), materials.plaster, 21);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 21; i++) { d.position.set(-100 + i * 10, 0.34, 105.5); d.updateMatrix(); rs.setMatrixAt(i, d.matrix); }
+      rs.count = 21; rs.name = 'GdN rue du Progres centre studs (plots)';
+      g.add(rs);
+    }
+    // Round 708: centre studs on bd Roi Albert II.
+    {
+      const rs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.06, 0.15), materials.plaster, 21);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 21; i++) { d.position.set(-100 + i * 10, 0.34, -158.5); d.updateMatrix(); rs.setMatrixAt(i, d.matrix); }
+      rs.count = 21; rs.name = 'GdN bd Albert II centre studs (plots)';
+      g.add(rs);
+    }
+    // Round 709: centre studs on bd Simon Bolivar.
+    {
+      const rs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.06, 0.15), materials.plaster, 13);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 13; i++) { d.position.set(70, 0.34, -140 + i * 12); d.updateMatrix(); rs.setMatrixAt(i, d.matrix); }
+      rs.count = 13; rs.name = 'GdN bd Bolivar centre studs (plots)';
+      g.add(rs);
+    }
+    // Round 710: dashed centre line (pointilles) on rue du Progres.
+    {
+      const dc = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.04, 0.12), materials.plaster, 34);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 34; i++) { d.position.set(-100 + i * 6, 0.33, 105.5); d.updateMatrix(); dc.setMatrixAt(i, d.matrix); }
+      dc.count = 34; dc.name = 'GdN rue du Progres dashed centre line (pointilles)';
+      g.add(dc);
+    }
+    // Round 711: dashed centre line on bd Roi Albert II.
+    {
+      const dc = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.04, 0.12), materials.plaster, 34);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 34; i++) { d.position.set(-100 + i * 6, 0.33, -158.5); d.updateMatrix(); dc.setMatrixAt(i, d.matrix); }
+      dc.count = 34; dc.name = 'GdN bd Albert II dashed centre line';
+      g.add(dc);
+    }
+    // Round 712: edge lines on rue des Charbonniers.
+    box(g, 60, 0.04, 0.12, 301, 0.31, 56.5, materials.plaster, 'GdN rue des Charbonniers edge line north');
+    box(g, 60, 0.04, 0.12, 301, 0.31, 67.5, materials.plaster, 'GdN rue des Charbonniers edge line south');
+    // Round 713: no-parking zigzag (zigzag jaune) at the forecourt entry.
+    {
+      const zz = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.04, 0.5), materials.ochre, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-30 + i * 3, 0.33, 99); d.updateMatrix(); zz.setMatrixAt(i, d.matrix); }
+      zz.count = 5; zz.name = 'GdN no-parking zigzag (zigzag jaune) forecourt entry';
+      g.add(zz);
+    }
+    // Round 714: fire-lane X marking (croix) near the hydrant.
+    mesh(g, new THREE.BoxGeometry(2.4, 0.05, 0.4), materials.canvas, -95, 0.34, 99.5, 'GdN fire lane X bar 1').rotation.z = 0.7;
+    mesh(g, new THREE.BoxGeometry(2.4, 0.05, 0.4), materials.canvas, -95, 0.34, 99.5, 'GdN fire lane X bar 2').rotation.z = -0.7;
+    // Round 715: fire lane marking (interdit de stationner) along the hydrant zone.
+    box(g, 8, 0.05, 1.5, -95, 0.335, 97, materials.ochre, 'GdN fire lane marking (interdit de stationner) hydrant zone');
+    // Round 716: hydrant marker sign (panneau borne incendie, H) + pole.
+    cylinder(g, 0.05, 0.07, 2.2, -95, 1.1, 91.8, materials.dark, 8).name = 'GdN hydrant marker sign pole (panneau borne)';
+    box(g, 0.7, 0.5, 0.08, -95, 2.3, 91.8, materials.canvas, 'GdN hydrant marker sign (H) borne incendie');
+    // Round 717: underground hydrant cover (plaque bouche incendie) by the kerb.
+    box(g, 0.6, 0.05, 0.4, -95, 0.33, 93, materials.canvas, 'GdN underground hydrant cover (plaque bouche incendie)');
+    // Round 718: gas valve covers (couvercles vanne gaz).
+    {
+      const gv = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 8), materials.ochre, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 40, 0.32, 110); d.updateMatrix(); gv.setMatrixAt(i, d.matrix); }
+      gv.count = 6; gv.name = 'GdN gas valve covers (couvercles gaz)';
+      g.add(gv);
+    }
+    // Round 719: telecom chamber covers (tampons telecom).
+    {
+      const tc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.05, 0.7), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-60 + i * 40, 0.32, 108); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); }
+      tc.count = 5; tc.name = 'GdN telecom chamber covers (tampons)';
+      g.add(tc);
+    }
+    // Round 720: electricity chamber covers.
+    {
+      const ec = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.6), materials.ochre, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-40 + i * 40, 0.32, 112); d.updateMatrix(); ec.setMatrixAt(i, d.matrix); }
+      ec.count = 5; ec.name = 'GdN electricity chamber covers';
+      g.add(ec);
+    }
+    // Round 721: water valve covers (vannes eau).
+    {
+      const wv = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 8), materials.enamelBlue, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-20 + i * 40, 0.32, 110); d.updateMatrix(); wv.setMatrixAt(i, d.matrix); }
+      wv.count = 5; wv.name = 'GdN water valve covers (vannes eau)';
+      g.add(wv);
+    }
+    // Round 722: survey markers (reperes geodesiques) brass discs.
+    {
+      const sm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 0.04, 8), materials.gold, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-90 + i * 45, 0.32, 62); d.updateMatrix(); sm.setMatrixAt(i, d.matrix); }
+      sm.count = 5; sm.name = 'GdN survey markers (reperes geodesiques)';
+      g.add(sm);
+    }
+    // Round 723: tree stakes (tuteurs) on the young bd Albert II trees.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.6, 0.08), materials.warmStone, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 32 + 0.4, 0.8, -148.9); d.updateMatrix(); tt.setMatrixAt(i, d.matrix); }
+      tt.count = 8; tt.name = 'GdN tree stakes (tuteurs) bd Albert II';
+      g.add(tt);
+    }
+    // Round 724: tree watering bags (sacs d'arrosage) at the trunks.
+    {
+      const wb = new THREE.InstancedMesh(new THREE.TorusGeometry(0.25, 0.12, 6, 12), materials.canvas, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 32, 0.35, -148.6); d.updateMatrix(); wb.setMatrixAt(i, d.matrix); }
+      wb.count = 8; wb.name = 'GdN tree watering bags (sacs arrosage)';
+      g.add(wb);
+    }
+    // Round 725: hedge (haie) along the bd Albert II noise barrier foot.
+    {
+      const ha = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.8, 0.6), materials.green, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 0.7, -149.5); d.updateMatrix(); ha.setMatrixAt(i, d.matrix); }
+      ha.count = 9; ha.name = 'GdN bd Albert II hedge (haie) at noise barrier';
+      g.add(ha);
+    }
     // __GDN_SURR_ROUNDS__
   });
 

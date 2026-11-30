@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 700;
+const EXPECTED_ROUNDS = 725;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -955,4 +955,35 @@ testCase('rounds 688-700: noise barrier posts, Aerschot stair railings, wall ven
   assert.match(surroundings, /'GdN rue du Progres pedestrian refuge \(refuge\) bus stop'/);
   assert.match(surroundings, /bp\.name = 'GdN Place du Nord banner poles \(mats de banniere\)'/);
   assert.match(surroundings, /'GdN coach layover markings \(stationnement autocars\) bd Albert II'/);
+});
+
+testCase('rounds 701-712: granite setts + joints + ring, sett strip, kerb blocks + joints, centre studs (3 streets), dashed centre lines, Charbonniers edge lines', () => {
+  assert.match(surroundings, /'GdN forecourt granite setts \(paves\) portal zone'/);
+  assert.match(surroundings, /st\.name = 'GdN sett joint lines \(paves\)'/);
+  assert.match(surroundings, /'GdN Place du Nord sett ring \(paves autour Au Solstice\)'/);
+  assert.match(surroundings, /'GdN rue du Progres sett strip \(paves\)'/);
+  assert.match(surroundings, /kb\.name = 'GdN rue du Progres kerb blocks'/);
+  assert.match(surroundings, /kj\.name = 'GdN kerb block joints'/);
+  assert.match(surroundings, /rs\.name = 'GdN rue du Progres centre studs \(plots\)'/);
+  assert.match(surroundings, /rs\.name = 'GdN bd Albert II centre studs \(plots\)'/);
+  assert.match(surroundings, /rs\.name = 'GdN bd Bolivar centre studs \(plots\)'/);
+  assert.match(surroundings, /dc\.name = 'GdN rue du Progres dashed centre line \(pointilles\)'/);
+  assert.match(surroundings, /dc\.name = 'GdN bd Albert II dashed centre line'/);
+  assert.match(surroundings, /'GdN rue des Charbonniers edge line north'/);
+});
+
+testCase('rounds 713-725: zigzag jaune, fire lane X + marking, hydrant sign + cover, gas/telecom/elec/water covers, survey markers, tree stakes + watering bags, Albert II hedge', () => {
+  assert.match(surroundings, /zz\.name = 'GdN no-parking zigzag \(zigzag jaune\) forecourt entry'/);
+  assert.match(surroundings, /'GdN fire lane X bar 1'/);
+  assert.match(surroundings, /'GdN fire lane marking \(interdit de stationner\) hydrant zone'/);
+  assert.match(surroundings, /'GdN hydrant marker sign \(H\) borne incendie'/);
+  assert.match(surroundings, /'GdN underground hydrant cover \(plaque bouche incendie\)'/);
+  assert.match(surroundings, /gv\.name = 'GdN gas valve covers \(couvercles gaz\)'/);
+  assert.match(surroundings, /tc\.name = 'GdN telecom chamber covers \(tampons\)'/);
+  assert.match(surroundings, /ec\.name = 'GdN electricity chamber covers'/);
+  assert.match(surroundings, /wv\.name = 'GdN water valve covers \(vannes eau\)'/);
+  assert.match(surroundings, /sm\.name = 'GdN survey markers \(reperes geodesiques\)'/);
+  assert.match(surroundings, /tt\.name = 'GdN tree stakes \(tuteurs\) bd Albert II'/);
+  assert.match(surroundings, /wb\.name = 'GdN tree watering bags \(sacs arrosage\)'/);
+  assert.match(surroundings, /ha\.name = 'GdN bd Albert II hedge \(haie\) at noise barrier'/);
 });
