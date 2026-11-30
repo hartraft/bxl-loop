@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 235;
+const EXPECTED_ROUNDS = 260;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -402,4 +402,34 @@ testCase('rounds 223-235: rear openings, piers, platform doors, clerestory, roof
   assert.match(gdn, /tg\.name = 'GdN luggage trolleys/);
   assert.match(gdn, /'GdN hall clock \(grande horloge du hall\)'/);
   assert.match(gdn, /scr\.count = 6; scr\.name = 'GdN hall departure board screens/);
+});
+
+testCase('rounds 236-245: facade floodlights + arms, canopy pillars, door operators, mat, coursing, brick joints, quoins, lintels, drip grooves', () => {
+  assert.match(gdn, /fl\.count = 10; fl\.name = 'GdN west facade floodlights/);
+  assert.match(gdn, /ar\.count = 10; ar\.name = 'GdN floodlight aim arms'/);
+  assert.match(gdn, /'GdN portal canopy pillar east'/);
+  assert.match(gdn, /'GdN portal door operators/);
+  assert.match(gdn, /'GdN portal entrance mat/);
+  assert.match(gdn, /cl\.count = 6; cl\.name = 'GdN facade stone coursing lines'/);
+  assert.match(gdn, /bj\.name = 'GdN central body brick joints'/);
+  assert.match(gdn, /q\.name = 'GdN facade corner quoin chains'/);
+  assert.match(gdn, /ln\.name = 'GdN west window lintels/);
+  assert.match(gdn, /dg\.name = 'GdN sill drip grooves/);
+});
+
+testCase('rounds 246-260: expansion joints, retail glazing/signs/awnings, canopy wings, bollards + chains, timetable cases, M disc, end-face windows, rear courses, gutter, outlets', () => {
+  assert.match(gdn, /'GdN facade expansion joint east'/);
+  assert.match(gdn, /rg\.name = 'GdN ground-floor retail glazing/);
+  assert.match(gdn, /sb\.name = 'GdN retail sign bands/);
+  assert.match(gdn, /'GdN retail awning at x=' \+ ax/);
+  assert.match(gdn, /'GdN portal canopy east wing'/);
+  assert.match(gdn, /bo\.count = 4; bo\.name = 'GdN portal bollards/);
+  assert.match(gdn, /'GdN bollard chain ' \+ \(i \+ 1\)/);
+  assert.match(gdn, /'GdN timetable case east of portal'/);
+  assert.match(gdn, /'GdN premetro M disc/);
+  assert.match(gdn, /'GdN premetro direction sign/);
+  assert.match(gdn, /sw\.name = 'GdN south end face windows/);
+  assert.match(gdn, /nw\.name = 'GdN north end face windows/);
+  assert.match(gdn, /'GdN hall west gutter/);
+  assert.match(gdn, /dp\.name = 'GdN hall parapet downpipe outlets'/);
 });
