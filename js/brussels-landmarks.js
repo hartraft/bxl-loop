@@ -9895,6 +9895,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.7, 0.7, 0.7, -120 + cx, 5.35, -60 + cz, materials.pavingB, 'Leopold II pedestal corner block');
       }
     }
+
+    // A granite kerb ring edges the main pond rim stones on the lawn side.
+    cylinder(g, 16.8, 17.0, 0.22, 0, 0.32, 150, materials.pavingEdge, 28).name = 'Park pond edge kerb';
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

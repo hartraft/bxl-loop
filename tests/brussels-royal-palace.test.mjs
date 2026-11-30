@@ -3264,3 +3264,7 @@ testCase('corner blocks armour the Leopold II pedestal', () => {
 testCase('colonnettes divide the oculi of the dome drum', () => {
   assert.match(palace, /'Dome drum colonnette'/);
 });
+
+testCase('a granite kerb ring edges the main pond', () => {
+  assert.match(palace, /'Park pond edge kerb'/);
+});
