@@ -7989,6 +7989,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.1, 1.6, 2.2, side * 8.9, 1.0, centralFace + 0.7, shadow, 'Perron cheek wall panel');
     }
+
+    // A nosing strip finishes the front edge of the portico stylobate.
+    box(g, 26, 0.1, 0.3, 0, 0.5, centralFace + 1.9, moulding, 'Portico stylobate nosing');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

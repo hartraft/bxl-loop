@@ -3892,3 +3892,7 @@ testCase('Garden gate leaves', () => {
 testCase('Perron cheek wall panels', () => {
   assert.match(palace, /'Perron cheek wall panel'/);
 });
+
+testCase('Portico stylobate nosing', () => {
+  assert.match(palace, /'Portico stylobate nosing'/);
+});
