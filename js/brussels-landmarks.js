@@ -9872,6 +9872,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.18, 0.24, 3.2, 176, 1.6, tz, materials.dark, 8).name = 'Rue Ducale tree trunk';
       mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, 176, 4.6, tz, 'Rue Ducale tree crown');
     }
+
+    // Clipped boxwood borders edge the three parterres of the Place du Trône (1868-69, Balat).
+    for (const px of [-132, -120, -108]) {
+      for (const pz of [-79.2, -64.8]) {
+        box(g, 14.8, 0.32, 0.4, px, 0.55, pz, materials.lawn, 'Place du Trône parterre border');
+      }
+      for (const qx of [-139.2, -132 + 7.2 + 7.2]) {
+        box(g, 0.4, 0.32, 14.8, qx, 0.55, -72, materials.lawn, 'Place du Trône parterre border');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
