@@ -10038,6 +10038,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const va = vc * Math.PI / 4;
       cylinder(g, 0.13, 0.17, 3.4, 46 + Math.cos(va) * 2.7, 2.2, 210 + Math.sin(va) * 2.7, materials.dark, 8).name = 'Park Vauxhall bandstand column';
     }
+
+    // Planted marginal beds flank the main pond on all four sides.
+    for (const bx of [-24, 24]) {
+      for (const bz of [126, 174]) {
+        box(g, 10, 0.16, 8, bx, 0.08, bz, materials.green, 'Park pond marginal bed');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

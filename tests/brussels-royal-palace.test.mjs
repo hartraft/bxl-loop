@@ -3372,3 +3372,7 @@ testCase('a nosing strip finishes the Palace of the Nation stylobate', () => {
 testCase('eight columns ring the 1913 Vauxhall bandstand', () => {
   assert.match(palace, /'Park Vauxhall bandstand column'/);
 });
+
+testCase('planted beds flank the main pond', () => {
+  assert.match(palace, /'Park pond marginal bed'/);
+});
