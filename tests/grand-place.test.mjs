@@ -1487,3 +1487,9 @@ test('rounds 764-783: Town Hall batch E \u2014 buttress toe pins, weathering sea
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 784-803: Broodhuis batch E \u2014 arcade keystone beads, gallery sill drops, upper hood side balls, niche base plates, balustrade caps, dentil tips, dormer finials, ridge balls, shaft corner strips, octagon beads, clock ticks, dome finial, side-door lintel beads, plinth edge, voussoir caps, gable step nosings, eave coping balls, portal niche halo, string-course caps, lancet hood beads', () => {
+  for (const s of ['arcade keystone gold beads', 'gallery sill gold drops', 'upper hood gold side balls', 'niche statue gold base plates', 'balustrade gold caps', 'dentil gold tips', 'dormer gold finials', 'roof ridge gold balls', 'shaft corner gold strips', 'octagon corner gold beads', 'clock minute gold ticks', 'dome gold finial ball', 'side door lintel gold beads', 'plinth top gold edge', 'gallery voussoir gold caps', 'gable step gold nosings', 'eave coping gold balls', 'portal niche gold halo', 'string course end gold caps', 'shaft lancet hood gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
