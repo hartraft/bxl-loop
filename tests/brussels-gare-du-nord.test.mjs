@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 925;
+const EXPECTED_ROUNDS = 950;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1242,4 +1242,36 @@ testCase('rounds 913-925: downlight glow cores (De Lijn canopies, taxi, STIB, Al
   assert.match(surroundings, /nightGlowMats\.push\(beaconGlow\)/);
   assert.match(surroundings, /'GdN crane beacon glow core'/);
   assert.match(surroundings, /'GdN Wallace fountain water glow'/);
+});
+
+testCase('rounds 926-934: parking bays + wheel stops (rue du Progres north), bus lane separator posts, sidewalk trees (Progres) + pits, bd Bolivar trees + grates, PdN corner bollards + caps', () => {
+  assert.match(surroundings, /pb\.name = 'GdN parking bays north side rue du Progres'/);
+  assert.match(surroundings, /ws\.name = 'GdN wheel stops \(butoirs\)'/);
+  assert.match(surroundings, /sp\.name = 'GdN bus lane separator posts'/);
+  assert.match(surroundings, /tt\.name = 'GdN rue du Progres sidewalk tree trunks'/);
+  assert.match(surroundings, /tc\.name = 'GdN rue du Progres sidewalk tree crowns'/);
+  assert.match(surroundings, /tg\.name = 'GdN rue du Progres tree pit grilles'/);
+  assert.match(surroundings, /tt\.name = 'GdN bd Bolivar tree trunks \(platanes\)'/);
+  assert.match(surroundings, /tg\.name = 'GdN bd Bolivar tree grates'/);
+  assert.match(surroundings, /cb\.name = 'GdN Place du Nord corner bollards \(bornes\)'/);
+  assert.match(surroundings, /cc\.name = 'GdN PdN bollard caps'/);
+});
+
+testCase('rounds 935-950: shadow gaps (kiosk/totem/clock/STIB/coach/taxi/Solstice/Villo/Aerschot kiosks/bust/hoarding/walkway/newsstand/booth/portal/EV)', () => {
+  assert.match(surroundings, /'GdN shadow gap kiosk base'/);
+  assert.match(surroundings, /'GdN shadow gap totem base'/);
+  assert.match(surroundings, /name = 'GdN shadow gap clock base'/);
+  assert.match(surroundings, /'GdN shadow gap STIB shelter'/);
+  assert.match(surroundings, /'GdN shadow gap coach terminal'/);
+  assert.match(surroundings, /'GdN shadow gap taxi canopy'/);
+  assert.match(surroundings, /'GdN shadow gap Solstice pedestal'/);
+  assert.match(surroundings, /'GdN shadow gap Villo base'/);
+  assert.match(surroundings, /sk\.name = 'GdN shadow gaps Aerschot kiosks'/);
+  assert.match(surroundings, /'GdN shadow gap bust pedestal'/);
+  assert.match(surroundings, /'GdN shadow gap hoarding base'/);
+  assert.match(surroundings, /'GdN walkway floor shadow gap'/);
+  assert.match(surroundings, /'GdN shadow gap newsstand base'/);
+  assert.match(surroundings, /'GdN shadow gap phone booth'/);
+  assert.match(surroundings, /'GdN shadow gap tunnel portal'/);
+  assert.match(surroundings, /'GdN shadow gap EV charger'/);
 });

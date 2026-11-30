@@ -17642,6 +17642,128 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     mesh(g, new THREE.SphereGeometry(0.1, 8, 6), beaconGlow, 60, 43.6, 55, 'GdN crane beacon glow core');
     // Round 925: night glow of the Wallace fountain water.
     mesh(g, new THREE.CylinderGeometry(1.05, 1.05, 0.07, 20), glowWater, 245, 0.73, 55, 'GdN Wallace fountain water glow');
+    // Round 926: parking bays on the north side of rue du Progres.
+    {
+      const pb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.04, 5), materials.plaster, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-90 + i * 6, 0.32, 115.2); d.updateMatrix(); pb.setMatrixAt(i, d.matrix); }
+      pb.count = 12; pb.name = 'GdN parking bays north side rue du Progres';
+      g.add(pb);
+    }
+    // Round 927: wheel stops (butoirs) in those bays.
+    {
+      const ws = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.15, 0.15), materials.concrete, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-88.5 + i * 6, 0.25, 114); d.updateMatrix(); ws.setMatrixAt(i, d.matrix); }
+      ws.count = 12; ws.name = 'GdN wheel stops (butoirs)';
+      g.add(ws);
+    }
+    // Round 928: separator posts (poteaux) along the rue du Progres bus lane.
+    {
+      const sp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 6), materials.canvas, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-55 + i * 10, 0.45, 112.4); d.updateMatrix(); sp.setMatrixAt(i, d.matrix); }
+      sp.count = 12; sp.name = 'GdN bus lane separator posts';
+      g.add(sp);
+    }
+    // Round 929: sidewalk trees (south side of rue du Progres) — trunks + crowns.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.18, 3.2, 8), materials.warmStone, 4);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.7, 10, 8), materials.green, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) {
+        d.position.set(-70 + i * 40, 1.9, 93.6); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(-70 + i * 40, 4.6, 93.6); d.scale.set(1, 1.2, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+      }
+      tt.count = 4; tt.name = 'GdN rue du Progres sidewalk tree trunks';
+      tc.count = 4; tc.name = 'GdN rue du Progres sidewalk tree crowns';
+      g.add(tt); g.add(tc);
+    }
+    // Round 930: tree pit grilles for those sidewalk trees.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.06, 1.5), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-70 + i * 40, 0.34, 93.6); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 4; tg.name = 'GdN rue du Progres tree pit grilles';
+      g.add(tg);
+    }
+    // Round 931: plane trees along the east side of bd Simon Bolivar.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.2, 3.4, 8), materials.warmStone, 6);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.9, 10, 8), materials.green, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) {
+        d.position.set(78, 2, -130 + i * 22); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(78, 4.9, -130 + i * 22); d.scale.set(1, 1.2, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+      }
+      tt.count = 6; tt.name = 'GdN bd Bolivar tree trunks (platanes)';
+      tc.count = 6; tc.name = 'GdN bd Bolivar tree crowns';
+      g.add(tt); g.add(tc);
+    }
+    // Round 932: tree grates for the bd Bolivar trees.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.06, 1.6), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(78, 0.34, -130 + i * 22); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 6; tg.name = 'GdN bd Bolivar tree grates';
+      g.add(tg);
+    }
+    // Round 933: granite corner bollards (bornes) on Place du Nord.
+    {
+      const cb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.22, 1, 10), materials.blueStone, 4);
+      const d = new THREE.Object3D();
+      const pts = [[192, 36], [268, 36], [192, 88], [268, 88]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.8, z); d.updateMatrix(); cb.setMatrixAt(i, d.matrix); });
+      cb.count = 4; cb.name = 'GdN Place du Nord corner bollards (bornes)';
+      g.add(cb);
+    }
+    // Round 934: caps on those bollards.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), materials.blueStone, 4);
+      const d = new THREE.Object3D();
+      const pts = [[192, 36], [268, 36], [192, 88], [268, 88]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 1.35, z); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); });
+      cc.count = 4; cc.name = 'GdN PdN bollard caps';
+      g.add(cc);
+    }
+    // Round 935: shadow gap at the premetro kiosk base.
+    box(g, 7.2, 0.08, 5.2, -30, 0.3, 50, materials.dark, 'GdN shadow gap kiosk base');
+    // Round 936: shadow gap at the wayfinding totem.
+    box(g, 0.8, 0.08, 0.6, 100, 0.3, 60, materials.dark, 'GdN shadow gap totem base');
+    // Round 937: shadow gap at the public clock base.
+    cylinder(g, 0.3, 0.35, 0.06, 90, 0.3, 55, materials.dark, 10).name = 'GdN shadow gap clock base';
+    // Round 938: shadow gap at the STIB shelter.
+    box(g, 10.2, 0.08, 3.6, -60, 0.3, 88, materials.dark, 'GdN shadow gap STIB shelter');
+    // Round 939: shadow gap at the coach terminal canopy line.
+    box(g, 22.4, 0.08, 42.4, 4, 0.3, 45, materials.dark, 'GdN shadow gap coach terminal');
+    // Round 940: shadow gap at the taxi canopy.
+    box(g, 12.4, 0.08, 4.4, 30, 0.3, 40, materials.dark, 'GdN shadow gap taxi canopy');
+    // Round 941: shadow gap around the Au Solstice pedestal.
+    box(g, 3.6, 0.08, 3.6, 230, 0.3, 62, materials.dark, 'GdN shadow gap Solstice pedestal');
+    // Round 942: shadow gap at the Villo! base.
+    box(g, 6.4, 0.08, 2.6, 214, 0.34, 78, materials.dark, 'GdN shadow gap Villo base');
+    // Round 943: shadow gaps at the three rue d'Aerschot kiosks.
+    {
+      const sk = new THREE.InstancedMesh(new THREE.BoxGeometry(6.4, 0.08, 5.4), materials.dark, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-60 + i * 60, 0.3, -123.5); d.updateMatrix(); sk.setMatrixAt(i, d.matrix); }
+      sk.count = 3; sk.name = 'GdN shadow gaps Aerschot kiosks';
+      g.add(sk);
+    }
+    // Round 944: shadow gap at the Bolivar bust pedestal.
+    box(g, 2.8, 0.08, 2.8, 82, 0.3, 55, materials.dark, 'GdN shadow gap bust pedestal');
+    // Round 945: shadow gap along the hoarding base.
+    box(g, 210, 0.08, 0.5, 0, 0.3, 90.6, materials.dark, 'GdN shadow gap hoarding base');
+    // Round 946: shadow gap along the walkway floor edges.
+    box(g, 3.2, 0.05, 30, -8, 0.31, 75, materials.dark, 'GdN walkway floor shadow gap');
+    // Round 947: shadow gap at the newsstand base.
+    box(g, 3.4, 0.08, 2.8, 170, 0.3, 93, materials.dark, 'GdN shadow gap newsstand base');
+    // Round 948: shadow gap at the phone booth.
+    box(g, 1.3, 0.08, 1.3, -70, 0.3, 88, materials.dark, 'GdN shadow gap phone booth');
+    // Round 949: shadow gap at the tunnel exit portal base.
+    box(g, 24.5, 0.08, 1.4, -145, 0.3, 93.4, materials.dark, 'GdN shadow gap tunnel portal');
+    // Round 950: shadow gap at the EV charger.
+    box(g, 1, 0.08, 0.8, -20, 0.3, 30, materials.dark, 'GdN shadow gap EV charger');
     // __GDN_SURR_ROUNDS__
   });
 
