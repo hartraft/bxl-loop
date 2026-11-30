@@ -3465,3 +3465,7 @@ testCase('a carriage door pierces the Academy stables', () => {
 testCase('flower dots brighten the park lawn panels', () => {
   assert.match(palace, /'Park lawn panel flower'/);
 });
+
+testCase('hoods cap the wing mansard dormers', () => {
+  assert.match(palace, /'Wing mansard dormer hood'/);
+});

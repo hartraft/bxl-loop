@@ -7689,6 +7689,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -12; dx <= 12; dx += 1.2) {
       box(g, 0.4, 0.5, 0.5, dx, 19.9, -63.55, moulding, 'South avant-corps cornice modillion');
     }
+
+    // Hoods cap the wing mansard dormers above their pediments.
+    for (const x of wingXs) {
+      for (const dx of [-2.5, 0, 2.5]) {
+        box(g, 1.6, 0.18, 0.4, x + dx, 22.7, facadeZ + 0.56, moulding, 'Wing mansard dormer hood');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
