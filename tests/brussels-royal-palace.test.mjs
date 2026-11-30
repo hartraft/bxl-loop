@@ -3039,3 +3039,7 @@ testCase('recessed apron panels fill the wall beneath each wing window', () => {
 testCase('windows pierce the end faces of both Palace of the Nation wings', () => {
   assert.match(palace, /'Palace of the Nation wing end window'/);
 });
+
+testCase('continuous plinths carry the east and west park railings', () => {
+  assert.match(palace, /'Park railing plinth'/);
+});

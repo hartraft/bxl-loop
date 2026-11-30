@@ -9574,6 +9574,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.2, 3.0, 1.8, side * 91, 8, 414 + i * 6, materials.glass, 'Palace of the Nation wing end window');
       }
     }
+
+    // Continuous plinths carry the east and west Brussels Park railings.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.3, 340, side * 172, 0.15, 232, materials.paleStone, 'Park railing plinth');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
