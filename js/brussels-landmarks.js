@@ -10655,6 +10655,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 2.6, 4.5, 0.3, side * 12.6, 2.25, dz, materials.dark, 'Rue Royale facade door');
       }
     }
+
+    // Impost blocks mark the springing of each Place Royale arcade.
+    for (let i = 0; i < 9; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 0.5, 0.4, -24 + i * 6 + side * 1.7, 4.4, 496.1, materials.warmStone, 'Place Royale arcade impost');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
