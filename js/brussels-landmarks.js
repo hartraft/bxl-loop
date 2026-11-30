@@ -9608,6 +9608,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.3, 0.2, 0.3, -120 + side * 7, 0.1, -52, materials.paleStone, 'Place du Trone lamp base');
     }
+
+    // Sills sit under the Palace of the Nation wing end windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        box(g, 0.28, 0.16, 2.2, side * 91.02, 6.4, 414 + i * 6, materials.warmStone, 'Palace of the Nation wing end sill');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

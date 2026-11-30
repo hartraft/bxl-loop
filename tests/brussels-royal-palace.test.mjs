@@ -3060,3 +3060,7 @@ testCase('stone bases anchor the Place du Trone lamp standards', () => {
 testCase('collars decorate the wing balcony balusters', () => {
   assert.match(palace, /'Wing balcony baluster collar'/);
 });
+
+testCase('sills sit under the Palace of the Nation wing end windows', () => {
+  assert.match(palace, /'Palace of the Nation wing end sill'/);
+});
