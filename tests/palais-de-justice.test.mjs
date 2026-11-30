@@ -94,6 +94,13 @@ test('colliders match the final 160 x 150 m plan and cover the 116 m dome', () =
   }
 });
 
+test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur grille, attic allegories, Marolles lift', () => {
+  assert.ok(palace.includes("'Buste de Minerve-Athena (J. Ducaju) on the portico attic'"), 'Ducaju Minerva bust crowns the porch attic');
+  assert.ok(palace.includes("'Cour d\\'honneur grille bar'"), 'wrought-iron grille closes the cour d\'honneur (1883 design)');
+  assert.ok(palace.includes("'Side facade attic allegory (A. Fassin / A. Cattier)'"), 'Fassin/Cattier attic allegories on the side facades');
+  assert.ok(palace.includes("'Ascenseur Place Poelaert glazed shaft'"), 'ascenseur des Marolles lift on the esplanade west edge');
+});
+
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {
   assert.ok(palace.includes('for (const m of [stone, light, weathered, ochre])'));
   assert.ok(palace.includes('facadeWashMats.push(m);'), 'floodlit facades after dark');

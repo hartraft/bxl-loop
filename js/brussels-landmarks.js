@@ -8730,13 +8730,22 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Principal pediment over the porch with a sculptural crest, attic behind it, and the
     // full-width entablature and balustrade along the real north facade line.
     const pediment = new THREE.Shape();
-    pediment.moveTo(-26, 0); pediment.lineTo(0, 12); pediment.lineTo(26, 0); pediment.closePath();
+    pediment.moveTo(-26, 0); pediment.lineTo(0, 7); pediment.lineTo(26, 0); pediment.closePath();
     mesh(g, new THREE.ExtrudeGeometry(pediment, { depth: 4, bevelEnabled: false }), light, 0, 24.4, 75.5, 'Triangular principal pediment');
-    box(g, 3.2, 1.2, 3.2, 0, 37.0, 77.5, stone, 'Pediment crest plinth');
-    cylinder(g, 0.55, 0.7, 3.6, 0, 39.2, 77.5, stone, 12);
-    mesh(g, new THREE.SphereGeometry(0.55, 12, 10), stone, 0, 41.3, 77.5, 'Pediment crest figure head');
+    // Sculptural crest on the pediment apex, corner acroteria.
+    box(g, 3.2, 1.0, 3.2, 0, 32.0, 77.5, stone, 'Pediment crest plinth');
+    cylinder(g, 0.55, 0.7, 2.8, 0, 33.9, 77.5, stone, 12);
+    mesh(g, new THREE.SphereGeometry(0.55, 12, 10), stone, 0, 36.0, 77.5, 'Pediment crest figure head');
     for (const x of [-24.5, 24.5]) box(g, 1.2, 1.6, 1.2, x, 25.2, 77.5, stone, 'Pediment corner acroterion');
-    box(g, 58, 4.2, 12, 0, 26.1, 72, light, 'Portico attic');
+    // The porch attic rises above the pediment, closed by a frieze band up to the facade
+    // entablature, and carries a balustrade with the bust of Minerva-Athena by J. Ducaju
+    // (UNESCO tentative list 5357: "en attique, une balustrade surmontée du buste de Minerve").
+    box(g, 58, 12.8, 12, 0, 25.6, 72, light, 'Portico attic');
+    box(g, 58, 1.4, 4, 0, 32.7, 77.5, light, 'Porch frieze above pediment');
+    for (let x = -26; x <= 26; x += 3.25) box(g, 0.5, 1.1, 0.5, x, 32.55, 72, weathered, 'Portico attic balustrade');
+    box(g, 2.6, 1.2, 2.6, 0, 32.6, 72, weathered, 'Minerva bust plinth (portico attic)');
+    cylinder(g, 0.55, 0.7, 2.8, 0, 34.6, 72, light, 12);
+    mesh(g, new THREE.SphereGeometry(0.6, 12, 10), light, 0, 37.2, 72, 'Buste de Minerve-Athena (J. Ducaju) on the portico attic');
     box(g, 160, 1.3, 3.0, 0, 34, 75.2, light, 'North façade entablature');
     for (let x = -78; x <= 78; x += 3.2) {
       box(g, 0.55, 1.5, 0.55, x, 35.4, 75.2, weathered, 'North façade balustrade');
@@ -8928,6 +8937,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.45, 0.55, 10, x + side * 0.8, 10.5, z, light, 12);
       }
       box(g, 4.5, 1.6, 19, x + side * 1.5, 16.3, 0, light, 'Side portal entablature ' + street);
+      // Attic allegory statues by A. Fassin and A. Cattier along each side facade
+      // (UNESCO tentative list 5357: "des sculptures de A. Fassin et A. Cattier décorent l'attique").
+      for (let z = -60; z <= 60; z += 12) {
+        box(g, 0.9, 0.7, 0.9, x + side * 0.9, 33.4, z, weathered, 'Side attic statue plinth');
+        cylinder(g, 0.3, 0.38, 2.2, x + side * 0.9, 35.2, z, stone, 8);
+        mesh(g, new THREE.SphereGeometry(0.3, 8, 6), stone, x + side * 0.9, 36.6, z, 'Side facade attic allegory (A. Fassin / A. Cattier)');
+      }
     }
     // Terrace balustrade and retaining edge, kept distinct from the surrounding streets.
     for (let x = -88; x <= 88; x += 4) {
@@ -8939,6 +8955,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 55, 1.8, 3, side * 65.5, 1.6, 90, weathered, 'Place Poelaert retaining wall ' + (side < 0 ? 'west' : 'east'));
     }
+    // Wrought-iron grille closing the cour d'honneur across the stair opening, inspired by the
+    // original fence placed before the 1883 inauguration (Regie des Batiments, phase 1 works).
+    box(g, 76, 0.25, 0.25, 0, 2.6, 88.5, bronze, 'Cour d\'honneur grille top rail');
+    for (let x = -37; x <= 37; x += 1.85) box(g, 0.12, 2.5, 0.12, x, 1.55, 88.5, bronze, 'Cour d\'honneur grille bar');
     // Place Poelaert itself: the vast paved parvis stretching north from the palace toward
     // rue de la Regence, edged with blue-stone setts.
     box(g, 150, 0.3, 70, 0, 0.15, 126, materials.pavingA, 'Place Poelaert esplanade paving');
@@ -8975,6 +8995,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // giving the view over the lower city toward Anderlecht and Molenbeek.
     cylinder(g, 0.5, 0.7, 1.1, 48, 0.85, 118, bronze, 12);
     mesh(g, new THREE.CylinderGeometry(2.6, 2.6, 0.18, 20), bronze, 48, 1.55, 118, 'Bronze orientation table (Bouffiaux 1928)');
+    // Ascenseur de la Place Poelaert ("ascenseur des Marolles", 2011): a glazed urban lift
+    // shaft at the west edge of the esplanade, linking the belvedere down to rue des Minimes.
+    box(g, 4.4, 1.0, 4.4, 88, 0.8, 118, bluestone, 'Ascenseur Place Poelaert base');
+    box(g, 2.6, 13, 2.6, 88, 7.3, 118, zinc, 'Ascenseur Place Poelaert glazed shaft');
+    box(g, 2.0, 2.6, 2.0, 88, 3.2, 118, recess, 'Ascenseur Place Poelaert cabin');
+    box(g, 3.2, 0.8, 3.2, 88, 14.2, 118, zinc, 'Ascenseur Place Poelaert roof cap');
     // The real terrace rests on a massive retaining massif, plainly visible from
     // rue de Wynants (south) and rue des Minimes (west) where the plateau drops to the Marolles.
     box(g, 190, 3.5, 4, 0, -2.6, -90.5, weathered, 'South massif retaining tier (rue de Wynants)');
