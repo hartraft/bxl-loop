@@ -4327,3 +4327,8 @@ testCase('BELvue window shutters', () => {
 testCase('Royal Stables loft vents', () => {
   assert.match(palace, /'Royal Stables loft vent'/);
 });
+
+testCase('Royal Stables gate flag', () => {
+  assert.match(palace, /'Royal Stables gate flagpole'/);
+  assert.match(palace, /'Royal Stables gate flag'/);
+});
