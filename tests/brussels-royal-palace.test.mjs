@@ -4566,3 +4566,7 @@ testCase('Boulevard du Régent sett apron', () => {
 testCase('Portico arch voussoir ticks', () => {
   assert.match(palace, /'Portico arch voussoir tick'/);
 });
+
+testCase('Wing plinth drip grooves', () => {
+  assert.match(palace, /'Wing plinth drip groove'/);
+});

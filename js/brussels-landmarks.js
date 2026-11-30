@@ -8344,6 +8344,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.1, 0.5, 0.12, -10 + i * 5 + Math.sin(va) * 3.3, 8.5 + Math.cos(va) * 3.3, centralFace + 0.4, ashlar, 'Portico arch voussoir tick');
       }
     }
+
+    // Drip grooves run under the wing plinth water tables.
+    for (const x of wingXs) {
+      box(g, wingW, 0.06, 0.1, x, 1.05, facadeZ + 0.5, shadow, 'Wing plinth drip groove');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
