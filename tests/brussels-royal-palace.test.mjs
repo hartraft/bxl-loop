@@ -3222,3 +3222,7 @@ testCase('lintels and sills frame the BELvue north windows', () => {
 testCase('pitched roofs cap the Place Royale colonnades', () => {
   assert.match(palace, /'Place Royale colonnade roof'/);
 });
+
+testCase('a sett path crosses the Cour d’honneur on the axis', () => {
+  assert.match(palace, /'Cour d’honneur sett path'/);
+});

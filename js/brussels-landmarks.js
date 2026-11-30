@@ -7555,6 +7555,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // A sett-paved path crosses the gravel of the Cour d’honneur on the palace axis.
+    box(g, 6, 0.06, 34, 0, 0.05, -37, materials.pavingB, 'Cour d’honneur sett path');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
