@@ -3309,3 +3309,8 @@ testCase('a ridge strip crowns the Royal Stables roof', () => {
 testCase('a relief fills the Academy portico tympanum', () => {
   assert.match(palace, /'Academy tympanum relief'/);
 });
+
+testCase('chestnut trees line the Place des Palais edges', () => {
+  assert.match(palace, /'Place des Palais tree trunk'/);
+  assert.match(palace, /'Place des Palais tree crown'/);
+});

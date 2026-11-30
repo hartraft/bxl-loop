@@ -9947,6 +9947,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sculpted relief fills the tympanum of the Academy Palace portico pediment.
     box(g, 5, 2.4, 0.15, -168, 14.3, 19.7, materials.warmStone, 'Academy tympanum relief');
+
+    // Horse-chestnut trees stand along the east and west edges of the Place des Palais.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        const tz = 18 + i * 8;
+        cylinder(g, 0.2, 0.26, 3.4, side * 100, 1.7, tz, materials.dark, 8).name = 'Place des Palais tree trunk';
+        mesh(g, new THREE.SphereGeometry(2.1, 10, 8), materials.lawn, side * 100, 5.0, tz, 'Place des Palais tree crown');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
