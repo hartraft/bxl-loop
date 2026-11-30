@@ -1535,3 +1535,9 @@ test('rounds 924-943: Town Hall batch G \u2014 oculus center rings, moulding bas
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 944-963: Broodhuis batch G \u2014 pier base plates, balustrade top rail, niche canopy apex balls, top window corners, cornice top beads, dormer side pins, ridge clips, shaft window mid beads, octagon mid ring, dome meridians, clock hand tips, portal door straps, gable step pins, parapet mid rail, side-door nosing, gallery arch inner lines, plinth bottom line, upper string line, tower base corner pins, gable apex ball', () => {
+  for (const s of ['arcade pier base gold plates', 'balustrade gold top rail', 'niche canopy gold apex balls', 'top window gold corners', 'cornice top gold beads', 'dormer side gold pins', 'roof ridge gold clips', 'shaft window mid gold beads', 'octagon mid gold ring', 'dome meridian gold lines', 'clock hand gold tips', 'portal door gold straps', 'gable step center gold pins', 'parapet gold mid rail', 'side door step gold nosing', 'gallery arch inner gold lines', 'plinth bottom gold line', 'upper storey gold string line', 'tower base corner gold pins', 'gable apex gold ball']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
