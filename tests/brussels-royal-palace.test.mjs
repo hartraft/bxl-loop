@@ -4164,3 +4164,7 @@ testCase('Central fanlight sill bar', () => {
 testCase('Wing bay pilaster neckings', () => {
   assert.match(palace, /'Wing bay pilaster necking'/);
 });
+
+testCase('Dome drum oculus frames', () => {
+  assert.match(palace, /'Dome drum oculus frame'/);
+});

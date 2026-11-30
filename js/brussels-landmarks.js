@@ -8121,6 +8121,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.0, 0.25, 0.9, bx, 19.3, facadeZ + 0.2, moulding, 'Wing bay pilaster necking');
       }
     }
+
+    // Stone frames line the four oculi of the dome drum.
+    for (const f of [[0, 7.95], [0, -9.95], [8.95, -1], [-9.95, -1]]) {
+      box(g, 1.7, 1.7, 0.15, f[0], 26.0, f[1], ashlar, 'Dome drum oculus frame');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
