@@ -10396,6 +10396,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A gate leaf closes the palace-park entrance in the Place du Trône fence.
     box(g, 9, 3.0, 0.15, -120, 1.6, -46, materials.dark, 'Place du Trône fence gate leaf');
+
+    // Flower dots brighten the three parterres of the Place du Trône.
+    for (const px of [-132, -120, -108]) {
+      for (let k = 0; k < 5; k++) {
+        box(g, 0.6, 0.14, 0.6, px - 5 + (k * 2.5) % 10, 0.62, -77 + (k * 3.1) % 10, materials.gold, 'Place du Trône parterre flower');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
