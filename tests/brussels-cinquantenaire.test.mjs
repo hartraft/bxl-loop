@@ -470,3 +470,82 @@ testCase('round 64: avenue des Gaulois / Nerviens / Chevalerie strips at the eas
   assert.match(surroundings, /roadStrip\(-345, 300, -200, 420, 'Avenue de la Chevalerie strip/);
   assert.match(surroundings, /strip\.rotation\.y = Math\.atan2\(dx, dz\);/);
 });
+
+testCase('round 65: archivolt moulding rings around each arch opening, both faces', () => {
+  assert.match(cinquantenaire, /new THREE\.TorusGeometry\(7\.9, 0\.35, 8, 40, Math\.PI\)/);
+  assert.match(cinquantenaire, /`Archivolt moulding ring \(arch at x=\$\{cx\}, \$\{face < 0 \? 'west' : 'east'\} face\)`/);
+  assert.match(cinquantenaire, /ring\.rotation\.z = Math\.PI;/);
+});
+
+testCase('round 66: four attic acroteria + central finial', () => {
+  assert.match(cinquantenaire, /'Attic corner acroterion'/);
+  assert.match(cinquantenaire, /'Attic central finial'/);
+  assert.match(cinquantenaire, /new THREE\.ConeGeometry\(0\.8, 2\.6, 8\)/);
+});
+
+testCase('round 67: pier face pilaster strips', () => {
+  assert.match(cinquantenaire, /box\(arch, 0\.7, 24, 0\.5, x, 12\.5, face \* 4\.6, cutStone, 'Pier face pilaster strip'\)/);
+});
+
+testCase('round 68: soffit crown bosses (rosettes) on the three barrels', () => {
+  assert.match(cinquantenaire, /'Soffit crown boss \(rosette\)'/);
+  assert.match(cinquantenaire, /new THREE\.SphereGeometry\(0\.9, 14, 10\)/);
+});
+
+testCase('round 69: five transverse ribs across the central barrel', () => {
+  assert.match(cinquantenaire, /'Central barrel transverse rib'/);
+  assert.match(cinquantenaire, /box\(arch, 14\.6, 0\.5, 0\.5, 0, 24\.9 - Math\.abs\(i - 2\) \* 0\.0, -3\.6 \+ i \* 1\.8/);
+});
+
+testCase('round 70: transverse ribs on the two side barrels', () => {
+  assert.match(cinquantenaire, /'Side barrel transverse rib'/);
+  assert.match(cinquantenaire, /for \(const cx of \[-18\.667, 18\.667\]\)/);
+});
+
+testCase('round 71: continuous stylobate under both hemicycle colonnade rows', () => {
+  assert.match(cinquantenaire, /'Hemicycle stylobate platform \(both rows\)'/);
+  assert.match(cinquantenaire, /for \(const radius of \[140, 146\]\)/);
+});
+
+testCase('round 72: cornice + parapet on the hemicycle rear wall', () => {
+  assert.match(cinquantenaire, /'Hemicycle rear wall cornice \(1905\)'/);
+  assert.match(cinquantenaire, /'Hemicycle rear wall parapet'/);
+});
+
+testCase('round 73: inscription band above the 36 mosaic panels', () => {
+  assert.match(cinquantenaire, /La glorification de la Belgique pacifique et héroïque/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(bandGeo, cutStone, 36\)/);
+});
+
+testCase('round 74: 72 mullion bars on the 36 north hall windows', () => {
+  assert.match(cinquantenaire, /'North hall window mullion bars \(2 per window x 36\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(mullGeo, materials\.dark, 72\)/);
+});
+
+testCase('round 75: 80 mullion bars on the 40 south hall windows', () => {
+  assert.match(cinquantenaire, /'South hall window mullion bars \(2 per window x 40\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(mullGeo, materials\.dark, 80\)/);
+});
+
+testCase('round 76: ground-floor door portals in both halls park faces', () => {
+  assert.match(cinquantenaire, /`\$\{name\} hall park-face door portal \$\{i \+ 1\}\/4`/);
+});
+
+testCase('round 77: rose window tracery ring', () => {
+  assert.match(cinquantenaire, /new THREE\.TorusGeometry\(4\.2, 0\.25, 8, 24\)/);
+  assert.match(cinquantenaire, /'Rose window tracery ring/);
+});
+
+testCase('round 78: cannon wheels on the portico cannons', () => {
+  assert.match(cinquantenaire, /'Cannon wheel'/);
+  assert.match(cinquantenaire, /new THREE\.CylinderGeometry\(0\.7, 0\.7, 0\.25, 12\)/);
+});
+
+testCase('round 79: 24 sett paving courses across the esplanade', () => {
+  assert.match(cinquantenaire, /'Esplanade sett paving courses \(24 joints across the esplanade\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(jointGeo, materials\.dark, 24\)/);
+});
+
+testCase('round 80: kerbs along the avenue de Tervueren axis', () => {
+  assert.match(cinquantenaire, /box\(g, 0\.4, 0\.25, 280, side \* 9\.2, 0\.12, 145, materials\.pavingEdge, 'Avenue de Tervueren axis kerb'\)/);
+});

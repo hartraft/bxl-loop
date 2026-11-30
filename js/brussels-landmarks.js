@@ -9610,6 +9610,144 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       pedGeo.translate(0, 0, -6);
       mesh(g, pedGeo, stone, 140 + cx * 31, 28, 196 + cz * 88, 'North hall corner projection pediment');
     }
+    // Round 65: archivolt mouldings around each of the three arch openings (both faces).
+    for (const cx of [-18.667, 0, 18.667]) {
+      for (const face of [-1, 1]) {
+        const ring = mesh(arch, new THREE.TorusGeometry(7.9, 0.35, 8, 40, Math.PI), cutStone, cx, 18, face * 4.75, `Archivolt moulding ring (arch at x=${cx}, ${face < 0 ? 'west' : 'east'} face)`);
+        ring.rotation.y = Math.PI / 2;
+        ring.rotation.z = Math.PI;
+      }
+    }
+    // Round 66: acroteria at the four attic corners + a central attic finial.
+    for (const cx of [-1, 1]) for (const face of [-1, 1]) {
+      mesh(arch, new THREE.ConeGeometry(0.7, 2.2, 8), cutStone, cx * 29, 41.2, face * 4.4, 'Attic corner acroterion');
+    }
+    mesh(arch, new THREE.ConeGeometry(0.8, 2.6, 8), cutStone, 0, 41.2, 0, 'Attic central finial');
+    // Round 67: pilaster strips on the pier faces between the engaged column pairs.
+    for (const x of pierX) {
+      for (const face of [-1, 1]) {
+        box(arch, 0.7, 24, 0.5, x, 12.5, face * 4.6, cutStone, 'Pier face pilaster strip');
+      }
+    }
+    // Round 68: a carved boss at the crown of each soffit barrel.
+    for (const cx of [-18.667, 0, 18.667]) {
+      mesh(arch, new THREE.SphereGeometry(0.9, 14, 10), cutStone, cx, 24.6, 0, 'Soffit crown boss (rosette)');
+    }
+    // Round 69: transverse ribs across the central bay barrel (the ceiling's stone caissons are
+    // carried on ribs, plein cintre arches).
+    for (let i = 0; i < 5; i++) {
+      box(arch, 14.6, 0.5, 0.5, 0, 24.9 - Math.abs(i - 2) * 0.0, -3.6 + i * 1.8, cutStone, 'Central barrel transverse rib');
+    }
+    // Round 70: transverse ribs across the two side bay barrels.
+    for (const cx of [-18.667, 18.667]) {
+      for (let i = 0; i < 5; i++) {
+        box(arch, 14.6, 0.45, 0.45, cx, 24.6, -3.6 + i * 1.8, cutStone, 'Side barrel transverse rib');
+      }
+    }
+    // Round 71: a continuous stylobate platform under both hemicycle colonnade rows.
+    {
+      for (const radius of [140, 146]) {
+        const pts = [];
+        for (let i = 0; i <= 64; i++) {
+          const a = Math.PI * (0.18 + 0.64 * i / 64);
+          pts.push(new THREE.Vector3(Math.cos(a) * radius, 0.5, 6 + Math.sin(a) * radius * 0.55));
+        }
+        mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 1.6, 6, false), cutStone, 0, 0, 0, 'Hemicycle stylobate platform (both rows)');
+      }
+    }
+    // Round 72: cornice + parapet on the hemicycle rear wall.
+    {
+      for (let i = 0; i <= 32; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 32);
+        const x = Math.cos(a) * 149.5;
+        const z = 6 + Math.sin(a) * 149.5 * 0.55;
+        const cornice = box(g, 13.2, 0.8, 1.6, x, 14.4, z, cutStone, 'Hemicycle rear wall cornice (1905)');
+        cornice.rotation.y = Math.atan2(-(Math.cos(a) * 149.5 * 0.55), -Math.sin(a) * 149.5);
+        const parapet = box(g, 13.2, 0.9, 0.5, x, 15.2, z, stone, 'Hemicycle rear wall parapet');
+        parapet.rotation.y = cornice.rotation.y;
+      }
+    }
+    // Round 73: inscription band above the mosaic panels (title of the Delville cycle).
+    {
+      const bandGeo = new THREE.BoxGeometry(8.4, 0.7, 0.12);
+      const band = new THREE.InstancedMesh(bandGeo, cutStone, 36);
+      band.name = 'Mosaic inscription band above each panel (La glorification de la Belgique pacifique et héroïque)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 36; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 35);
+        dummy.position.set(Math.cos(a) * 148.3, 13.0, 6 + Math.sin(a) * 148.3 * 0.55);
+        dummy.rotation.y = Math.atan2(-(Math.cos(a) * 148.3 * 0.55), -Math.sin(a) * 148.3);
+        dummy.updateMatrix();
+        band.setMatrixAt(i, dummy.matrix);
+      }
+      band.castShadow = false;
+      g.add(band);
+    }
+    // Round 74: mullion cross-bars on the 36 north hall facade windows.
+    {
+      const mullGeo = new THREE.BoxGeometry(2.2, 0.12, 0.3);
+      const mulls = new THREE.InstancedMesh(mullGeo, materials.dark, 72);
+      mulls.name = 'North hall window mullion bars (2 per window x 36)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 36; i++) {
+        for (let k = 0; k < 2; k++) {
+          dummy.position.set(140 - 34.15, 6.5 + (i % 3) * 6 + k * 3, 196 - 88 + Math.floor(i / 3) * 5.2);
+          dummy.updateMatrix();
+          mulls.setMatrixAt(i * 2 + k, dummy.matrix);
+        }
+      }
+      mulls.castShadow = false;
+      g.add(mulls);
+    }
+    // Round 75: mullion cross-bars on the 40 south hall facade windows.
+    {
+      const mullGeo = new THREE.BoxGeometry(2.4, 0.12, 0.3);
+      const mulls = new THREE.InstancedMesh(mullGeo, materials.dark, 80);
+      mulls.name = 'South hall window mullion bars (2 per window x 40)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) {
+        for (let k = 0; k < 2; k++) {
+          dummy.position.set(-140 + 34.15, 7.5 + (i % 3) * 6 + k * 3, 196 - 102 + Math.floor(i / 3) * 5.4);
+          dummy.updateMatrix();
+          mulls.setMatrixAt(i * 2 + k, dummy.matrix);
+        }
+      }
+      mulls.castShadow = false;
+      g.add(mulls);
+    }
+    // Round 76: ground-floor door portals recessed in both halls' park faces.
+    for (const [hx, name] of [[140, 'north'], [-140, 'south']]) {
+      for (let i = 0; i < 4; i++) {
+        const side = hx > 0 ? -34.3 : 34.3;
+        box(g, 4, 7, 0.5, hx + side, 3.5, 196 - 60 + i * 40, shadow, `${name} hall park-face door portal ${i + 1}/4`);
+      }
+    }
+    // Round 77: tracery ring on the remaining rose window.
+    mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), materials.dark, -140, 18, 81.7, 'Rose window tracery ring (surviving window of the two, south wing rebuilt after 1946)');
+    // Round 78: cannon wheels on the two portico cannons.
+    for (const dz of [-14, 14]) {
+      for (const dx of [-1.6, 1.6]) {
+        mesh(g, new THREE.CylinderGeometry(0.7, 0.7, 0.25, 12), materials.dark, 80, 0.7, 51 + dz + dx * 0, 'Cannon wheel');
+      }
+    }
+    // Round 79: sett paving courses across the great esplanade (instanced joints).
+    {
+      const jointGeo = new THREE.BoxGeometry(0.08, 0.03, 160);
+      const joints = new THREE.InstancedMesh(jointGeo, materials.dark, 24);
+      joints.name = 'Esplanade sett paving courses (24 joints across the esplanade)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 24; i++) {
+        dummy.position.set(-56 + i * 5, 0.225, -87);
+        dummy.updateMatrix();
+        joints.setMatrixAt(i, dummy.matrix);
+      }
+      joints.castShadow = false;
+      g.add(joints);
+    }
+    // Round 80: kerbs along the avenue de Tervueren axis strip through the park.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.25, 280, side * 9.2, 0.12, 145, materials.pavingEdge, 'Avenue de Tervueren axis kerb');
+    }
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
