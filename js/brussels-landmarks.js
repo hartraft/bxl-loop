@@ -8916,6 +8916,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett square paves the Place Royale in front of the facade block.
     box(g, 60, 0.08, 25, 0, 0.04, 483, materials.pavingA, 'Place Royale sett square');
+
+    // Kerbs border the Place Royale sett square.
+    for (const cz of [470.6, 495.4]) {
+      box(g, 60.4, 0.14, 0.3, 0, 0.08, cz, materials.pavingEdge, 'Place Royale square kerb');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

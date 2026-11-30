@@ -2557,3 +2557,7 @@ testCase('a sett square paves the Place Royale', () => {
 testCase('caps finish the end posts of the garden railing', () => {
   assert.match(palace, /'Railing end post cap'/);
 });
+
+testCase('kerbs border the Place Royale sett square', () => {
+  assert.match(palace, /'Place Royale square kerb'/);
+});
