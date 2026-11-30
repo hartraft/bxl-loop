@@ -9944,6 +9944,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A ridge strip crowns the hipped roof of the Royal Stables main range.
     box(g, 40, 0.3, 0.6, -70, 19.3, -85, materials.roof, 'Royal Stables roof ridge');
+
+    // A sculpted relief fills the tympanum of the Academy Palace portico pediment.
+    box(g, 5, 2.4, 0.15, -168, 14.3, 19.7, materials.warmStone, 'Academy tympanum relief');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

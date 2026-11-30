@@ -3305,3 +3305,7 @@ testCase('an oculus lights the Royal Stables gatehouse', () => {
 testCase('a ridge strip crowns the Royal Stables roof', () => {
   assert.match(palace, /'Royal Stables roof ridge'/);
 });
+
+testCase('a relief fills the Academy portico tympanum', () => {
+  assert.match(palace, /'Academy tympanum relief'/);
+});
