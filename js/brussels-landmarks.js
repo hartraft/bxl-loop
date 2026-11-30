@@ -10976,6 +10976,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const ax of [-193, -143]) {
       box(g, 3.8, 0.2, 0.3, ax, 8.6, 20.9, materials.warmStone, 'Academy avant-corps window sill');
     }
+
+    // Finial balls crown the bars of the Academy Palace garden grille.
+    for (let ax = -200; ax <= -136; ax += 2.2) {
+      mesh(g, new THREE.SphereGeometry(0.07, 8, 6), materials.dark, ax, 2.82, 66, 'Academy garden north grille finial');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

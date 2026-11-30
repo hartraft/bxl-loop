@@ -4108,3 +4108,7 @@ testCase('Palace of the Nation pediment tympanum frame', () => {
 testCase('Academy avant-corps window sills', () => {
   assert.match(palace, /'Academy avant-corps window sill'/);
 });
+
+testCase('Academy garden grille finials', () => {
+  assert.match(palace, /'Academy garden north grille finial'/);
+});
