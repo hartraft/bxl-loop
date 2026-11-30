@@ -8136,6 +8136,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A water-table slab tops the south avant-corps cornice.
     box(g, 27.4, 0.14, 8.2, 0, 20.9, -60, ashlar, 'South avant-corps cornice water table');
+
+    // Gate leaves close the side entrances of the Cour d'honneur at the rear wings.
+    for (const side of [-1, 1]) {
+      box(g, 5.6, 3.0, 0.12, side * 39, 1.6, -48, bronze, 'Cour d’honneur side gate leaf');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

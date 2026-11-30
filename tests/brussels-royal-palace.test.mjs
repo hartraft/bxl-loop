@@ -4176,3 +4176,7 @@ testCase('Rear wing cornice modillions', () => {
 testCase('South avant-corps cornice water table', () => {
   assert.match(palace, /'South avant-corps cornice water table'/);
 });
+
+testCase('Cour d’honneur side gate leaves', () => {
+  assert.match(palace, /'Cour d’honneur side gate leaf'/);
+});
