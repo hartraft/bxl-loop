@@ -10358,6 +10358,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 6.4, 0.4, 61, side * 36, 8.9, 500, materials.warmStone, 'Place Royale colonnade architrave');
     }
+
+    // Sills sit under the Palace of the Nation attic windows.
+    for (let i = 0; i < 7; i++) {
+      box(g, 2.2, 0.2, 0.3, -24 + i * 8, 18.2, 402.9, materials.warmStone, 'Palace of the Nation attic window sill');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3604,3 +3604,7 @@ testCase('Garden walk sett strip', () => {
 testCase('Tympanum relief garlands', () => {
   assert.match(palace, /'Tympanum relief garland'/);
 });
+
+testCase('Palace of the Nation attic window sills', () => {
+  assert.match(palace, /'Palace of the Nation attic window sill'/);
+});
