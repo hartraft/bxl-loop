@@ -1893,7 +1893,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // R585: window glass reflection strips (diagonal glazing glints) on each window.
     {
-      const gr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.06, 0.03), glass, bays * floors);
+      const gr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.06, 0.03), glowGlass, bays * floors);
       let n = 0;
       for (let floor = 1; floor <= floors; floor++) {
         const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
@@ -1950,7 +1950,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(root, 1.1, 0.1, 0.18, 0, height + 1.28, 0.18, stone, name + ' gable oculus sill');
     // R595: window hood side returns.
     {
-      const hr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.3, 0.3), trim, bays * floors * 2);
+      const hr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.3, 0.3), stone, bays * floors * 2);
       let n = 0;
       for (let floor = 1; floor <= floors; floor++) {
         const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
