@@ -2911,3 +2911,7 @@ testCase('a central flower tuft fills each sunken parterre', () => {
 testCase('parapets hide the roofs of the Place Royale colonnades', () => {
   assert.match(palace, /'Place Royale colonnade parapet'/);
 });
+
+testCase('cap stones finish the retaining edges of the sunken parterres', () => {
+  assert.match(palace, /'Parterre retaining cap'/);
+});

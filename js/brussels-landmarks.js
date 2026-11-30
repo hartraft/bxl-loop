@@ -7346,6 +7346,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const px of [-13.5, 13.5, -38, 38]) {
       mesh(g, new THREE.SphereGeometry(0.3, 10, 8), flowerMat, px, 0.12, 12.4, 'Parterre centre tuft');
     }
+
+    // Cap stones finish the retaining edges of the four sunken parterres.
+    for (const [px, pw, pd] of [[-13.5, 9, 2.6], [13.5, 9, 2.6], [-38, 34, 2.6], [38, 34, 2.6]]) {
+      box(g, pw, 0.06, pd, px, 0.02, 12.4, moulding, 'Parterre retaining cap');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
