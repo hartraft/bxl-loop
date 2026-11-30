@@ -4008,3 +4008,7 @@ testCase('Palace of the Nation wing cornice caps', () => {
 testCase('Academy main roof', () => {
   assert.match(palace, /'Academy main roof'/);
 });
+
+testCase('Academy garden statue plinth', () => {
+  assert.match(palace, /'Academy garden statue plinth'/);
+});

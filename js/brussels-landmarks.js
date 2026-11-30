@@ -10847,6 +10847,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A slate roof covers the main block of the Academy Palace behind its attic.
     box(g, 66, 1.4, 33, -168, 22.6, 36, materials.roof, 'Academy main roof');
+
+    // A plinth raises the Academy garden statue above its pedestal.
+    box(g, 1.0, 0.5, 1.0, -168, 1.65, 64, materials.paleStone, 'Academy garden statue plinth');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
