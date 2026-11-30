@@ -9918,6 +9918,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 2.2, 5, 0.2, side * 12.5, 7.5, 415 + i * 12, materials.glass, 'Rue Royale facade window');
       }
     }
+
+    // Columns stand along both side colonnades of the Place Royale.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 9; i++) {
+        box(g, 0.8, 9, 0.8, side * 36, 4.5, 473 + i * 6, materials.warmStone, 'Place Royale colonnade column');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
