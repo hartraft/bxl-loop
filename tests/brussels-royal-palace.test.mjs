@@ -2489,3 +2489,7 @@ testCase('a lantern and gilded finial crown the palace dome', () => {
   assert.match(palace, /'Dome lantern'/);
   assert.match(palace, /'Dome finial'/);
 });
+
+testCase('a cap strip finishes the top rail of the garden railing', () => {
+  assert.match(palace, /'Garden railing top cap'/);
+});
