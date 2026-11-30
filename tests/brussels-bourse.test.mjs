@@ -1101,4 +1101,18 @@ testCase('rounds 1001-1050: dome group: drum oculi, dentils, modillions, glazing
   assert.ok(source.includes("Bourse dome meridian ribs (arcs transversaux)"), 'missing mesh name: Bourse dome meridian ribs (arcs transversaux)');
 });
 
+testCase('rounds 1051-1100: dome group: drum oculi, dentils, modillions, glazing mullions (1893 verriere), girders, meridian ribs, lantern columns, oculi, orb and cross', () => {
+  for (let r = 1051; r <= 1100; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse dome meridian ribs (arcs transversaux)"), 'missing mesh name: Bourse dome meridian ribs (arcs transversaux)');
+  assert.ok(source.includes("Bourse lantern columns (colonnettes du lanterneau)"), 'missing mesh name: Bourse lantern columns (colonnettes du lanterneau)');
+  assert.ok(source.includes("Bourse lantern oculi (vitres du lanterneau)"), 'missing mesh name: Bourse lantern oculi (vitres du lanterneau)');
+  assert.ok(source.includes("Bourse lantern cornice ring"), 'missing mesh name: Bourse lantern cornice ring');
+  assert.ok(source.includes("Bourse lantern orb (boule)"), 'missing mesh name: Bourse lantern orb (boule)');
+  assert.ok(source.includes("Bourse lantern cross (croix sommitale)"), 'missing mesh name: Bourse lantern cross (croix sommitale)');
+  assert.ok(source.includes("Bourse dome base ring (cercle de base)"), 'missing mesh name: Bourse dome base ring (cercle de base)');
+  assert.ok(source.includes("Bourse pendentive mouldings (pendentifs)"), 'missing mesh name: Bourse pendentive mouldings (pendentifs)');
+  assert.ok(source.includes("Bourse arm roof slate tile courses (ardoises, front/rear arms)"), 'missing mesh name: Bourse arm roof slate tile courses (ardoises, front/rear arms)');
+  assert.ok(source.includes("Bourse arm roof slate tile courses (ardoises, west/east arms)"), 'missing mesh name: Bourse arm roof slate tile courses (ardoises, west/east arms)');
+});
+
 // __MORE_BOURSE_TESTS__

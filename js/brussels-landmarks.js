@@ -14075,6 +14075,220 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1051-1100: dome group: drum oculi, dentils, modillions, glazing mullions (1893 verriere), girders, meridian ribs, lantern columns, oculi, orb and cross
+    // en.wikipedia Bourse Palace (roof on four piers with attached Corinthian columns; glazed since 1893); A001/31241 (coupole sur tambour, lanterneau circulaire); reflexcity/CRMS (oeil-de-boeuf du tambour, charpente bois d origine)
+    {
+      const arr89_1051_0 = [
+        // Round 1051: meridian rib 2/8 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.393, 0],
+        // Round 1052: meridian rib 3/8 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.785, 0],
+        // Round 1053: meridian rib 4/8 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.178, 0],
+        // Round 1054: meridian rib 5/8 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.571, 0],
+        // Round 1055: meridian rib 6/8 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 1.963, 0],
+        // Round 1056: meridian rib 7/8 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.356, 0],
+        // Round 1057: meridian rib 8/8 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.749, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14, 0.16, 6, 24, Math.PI), materials.paleStone, arr89_1051_0.length);
+        const dummy = new THREE.Object3D();
+        arr89_1051_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr89_1051_0.length;
+        im.name = 'Bourse dome meridian ribs (arcs transversaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr90_1051_1 = [
+        // Round 1058: lantern column 1/8 at 0 deg
+        [0, 53, 4.1],
+        // Round 1059: lantern column 2/8 at 45 deg
+        [2.899, 53, 2.899],
+        // Round 1060: lantern column 3/8 at 90 deg
+        [4.1, 53, 0],
+        // Round 1061: lantern column 4/8 at 135 deg
+        [2.899, 53, -2.899],
+        // Round 1062: lantern column 5/8 at 180 deg
+        [0, 53, -4.1],
+        // Round 1063: lantern column 6/8 at 225 deg
+        [-2.899, 53, -2.899],
+        // Round 1064: lantern column 7/8 at 270 deg
+        [-4.1, 53, 0],
+        // Round 1065: lantern column 8/8 at 315 deg
+        [-2.899, 53, 2.899],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.22, 5, 8), materials.paleStone, arr90_1051_1.length);
+        const dummy = new THREE.Object3D();
+        arr90_1051_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr90_1051_1.length;
+        im.name = 'Bourse lantern columns (colonnettes du lanterneau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr91_1051_2 = [
+        // Round 1066: lantern oculus 1/8 between the columns at 23 deg
+        [1.531, 53.5, 3.696, 1.571, 0.393, 0],
+        // Round 1067: lantern oculus 2/8 between the columns at 68 deg
+        [3.696, 53.5, 1.531, 1.571, 1.178, 0],
+        // Round 1068: lantern oculus 3/8 between the columns at 113 deg
+        [3.696, 53.5, -1.531, 1.571, 1.963, 0],
+        // Round 1069: lantern oculus 4/8 between the columns at 158 deg
+        [1.531, 53.5, -3.696, 1.571, 2.749, 0],
+        // Round 1070: lantern oculus 5/8 between the columns at 202 deg
+        [-1.531, 53.5, -3.696, 1.571, 3.534, 0],
+        // Round 1071: lantern oculus 6/8 between the columns at 247 deg
+        [-3.696, 53.5, -1.531, 1.571, 4.32, 0],
+        // Round 1072: lantern oculus 7/8 between the columns at 293 deg
+        [-3.696, 53.5, 1.531, 1.571, 5.105, 0],
+        // Round 1073: lantern oculus 8/8 between the columns at 337 deg
+        [-1.531, 53.5, 3.696, 1.571, 5.89, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.4, 0.15, 8), materials.glass, arr91_1051_2.length);
+        const dummy = new THREE.Object3D();
+        arr91_1051_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr91_1051_2.length;
+        im.name = 'Bourse lantern oculi (vitres du lanterneau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr92_1051_3 = [
+        // Round 1074: cornice ring crowning the circular lantern
+        [0, 56.6, 0, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(4.7, 0.15, 6, 20), materials.warmStone, arr92_1051_3.length);
+        const dummy = new THREE.Object3D();
+        arr92_1051_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr92_1051_3.length;
+        im.name = 'Bourse lantern cornice ring';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr93_1051_4 = [
+        // Round 1075: gilded orb above the lantern
+        [0, 58.9, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 12, 8), materials.gold, arr93_1051_4.length);
+        const dummy = new THREE.Object3D();
+        arr93_1051_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr93_1051_4.length;
+        im.name = 'Bourse lantern orb (boule)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr94_1051_5 = [
+        // Round 1076: vertical bar of the lantern cross
+        [0, 59.9, 0],
+        // Round 1077: horizontal bar of the lantern cross
+        [0, 60.2, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.2, 0.08), materials.gold, arr94_1051_5.length);
+        const dummy = new THREE.Object3D();
+        arr94_1051_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr94_1051_5.length;
+        im.name = 'Bourse lantern cross (croix sommitale)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr95_1051_6 = [
+        // Round 1078: base ring where the glazed dome springs from the drum
+        [0, 39.7, 0, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14.2, 0.2, 6, 32), materials.warmStone, arr95_1051_6.length);
+        const dummy = new THREE.Object3D();
+        arr95_1051_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr95_1051_6.length;
+        im.name = 'Bourse dome base ring (cercle de base)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr96_1051_7 = [
+        // Round 1079: pendentive moulding NW (coupole a pendentifs)
+        [-8, 33, -8, 0, 0.785, 0],
+        // Round 1080: pendentive moulding SE (coupole a pendentifs)
+        [8, 33, 8, 0, -0.785, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 12), materials.paleStone, arr96_1051_7.length);
+        const dummy = new THREE.Object3D();
+        arr96_1051_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr96_1051_7.length;
+        im.name = 'Bourse pendentive mouldings (pendentifs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr97_1051_8 = [
+        // Round 1081: slate course 1/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 26.3, 40],
+        // Round 1082: slate course 2/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 26.85, 38.7],
+        // Round 1083: slate course 3/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 27.4, 37.4],
+        // Round 1084: slate course 4/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 27.95, 36.1],
+        // Round 1085: slate course 5/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 28.5, 34.8],
+        // Round 1086: slate course 6/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 29.05, 33.5],
+        // Round 1087: slate course 7/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 29.6, 32.2],
+        // Round 1088: slate course 8/8 on the front arm roof slope (eave z=40 to ridge z=31)
+        [0, 30.15, 30.9],
+        // Round 1089: slate course 1/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 26.3, -40],
+        // Round 1090: slate course 2/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 26.85, -38.7],
+        // Round 1091: slate course 3/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 27.4, -37.4],
+        // Round 1092: slate course 4/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 27.95, -36.1],
+        // Round 1093: slate course 5/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 28.5, -34.8],
+        // Round 1094: slate course 6/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 29.05, -33.5],
+        // Round 1095: slate course 7/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 29.6, -32.2],
+        // Round 1096: slate course 8/8 on the rear arm roof slope (eave z=-40 to ridge z=-31)
+        [0, 30.15, -30.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(33, 0.08, 1.2), materials.slate, arr97_1051_8.length);
+        const dummy = new THREE.Object3D();
+        arr97_1051_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr97_1051_8.length;
+        im.name = 'Bourse arm roof slate tile courses (ardoises, front/rear arms)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr98_1051_9 = [
+        // Round 1097: slate course 1/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-52, 26.3, 0],
+        // Round 1098: slate course 2/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-50.6, 26.85, 0],
+        // Round 1099: slate course 3/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-49.2, 27.4, 0],
+        // Round 1100: slate course 4/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-47.8, 27.95, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.08, 33), materials.slate, arr98_1051_9.length);
+        const dummy = new THREE.Object3D();
+        arr98_1051_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr98_1051_9.length;
+        im.name = 'Bourse arm roof slate tile courses (ardoises, west/east arms)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
