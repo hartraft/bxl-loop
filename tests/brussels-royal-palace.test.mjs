@@ -4156,3 +4156,7 @@ testCase('Place Royale square center medallion', () => {
 testCase('Godfrey horse tail', () => {
   assert.match(palace, /'Godfrey horse tail'/);
 });
+
+testCase('Central fanlight sill bar', () => {
+  assert.match(palace, /'Central fanlight sill bar'/);
+});

@@ -8110,6 +8110,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A parapet edges the roof terrasson of the central corps.
     box(g, 24.4, 0.4, 0.3, 0, 24.0, 9.9, ashlar, 'Central corps roof parapet');
     box(g, 24.4, 0.4, 0.3, 0, 24.0, 2.1, ashlar, 'Central corps roof parapet');
+
+    // A sill bar closes the foot of the central entrance fanlight.
+    box(g, 4.5, 0.12, 0.08, 0, 6.32, centralFace + 0.34, gilded, 'Central fanlight sill bar');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
