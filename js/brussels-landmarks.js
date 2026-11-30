@@ -7663,6 +7663,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mr.rotation.y = Math.atan2(-Math.cos(cgAm), side * Math.sin(cgAm));
       }
     }
+
+    // Cap strips finish the cornices of both rear wings.
+    for (const side of [-1, 1]) {
+      box(g, 13, 0.12, 43, side * 45, 18.85, -33, moulding, 'Rear wing cornice cap');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -3404,3 +3404,7 @@ testCase('impost bands run above the wing arcades', () => {
 testCase('mid rails stiffen the curved gallery balustrades', () => {
   assert.match(palace, /'Curved gallery balustrade mid rail'/);
 });
+
+testCase('cap strips finish the rear wing cornices', () => {
+  assert.match(palace, /'Rear wing cornice cap'/);
+});
