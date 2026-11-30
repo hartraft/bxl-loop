@@ -3992,3 +3992,7 @@ testCase('Wing end face quoins', () => {
 testCase('Parterre flower band edgings', () => {
   assert.match(palace, /'Parterre flower band edging'/);
 });
+
+testCase('Perron lamp crossbars', () => {
+  assert.match(palace, /'Perron lamp crossbar'/);
+});
