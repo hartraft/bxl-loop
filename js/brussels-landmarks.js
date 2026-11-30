@@ -8214,6 +8214,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 1.6, 0.1, 1.6, side * 9.8, 0.05, centralFace + 0.9, bronze, 'Perron planter drip tray');
     }
+
+    // Base rings mould the foot of each portico column shaft.
+    for (let i = 0; i < 6; i++) {
+      for (const side of [-1, 1]) {
+        const cx = -13.75 + i * 5.5 + side * 1.1;
+        mesh(g, new THREE.TorusGeometry(1.15, 0.1, 6, 20), stone, cx, 0.25, centralFace - 3.2, 'Portico column base ring');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
