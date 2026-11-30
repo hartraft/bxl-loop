@@ -8054,6 +8054,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       mesh(g, new THREE.TorusGeometry(2.9, 0.09, 8, 24, Math.PI), ashlar, -10 + i * 5, 8.5, centralFace + 0.36, 'Portico arch inner archivolt');
     }
+
+    // Small triangular pediments cap the upper wing windows.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        const wp = new THREE.Shape();
+        wp.moveTo(-1.3, 0); wp.lineTo(1.3, 0); wp.lineTo(0, 0.8); wp.closePath();
+        mesh(g, new THREE.ShapeGeometry(wp), moulding, bx, 17.6, facadeZ + 0.28, 'Wing window pediment');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

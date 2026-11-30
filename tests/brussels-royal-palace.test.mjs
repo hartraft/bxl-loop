@@ -4060,3 +4060,7 @@ testCase('Godfrey rider arm', () => {
 testCase('Portico arch inner archivolts', () => {
   assert.match(palace, /'Portico arch inner archivolt'/);
 });
+
+testCase('Wing window pediments', () => {
+  assert.match(palace, /'Wing window pediment'/);
+});
