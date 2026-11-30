@@ -2442,3 +2442,7 @@ testCase('a projecting plinth bases the Place Royale facade block', () => {
 testCase('a parapet wall hides the Place Royale roof', () => {
   assert.match(palace, /'Place Royale parapet'/);
 });
+
+testCase('plantings fill the wing balcony flower boxes', () => {
+  assert.match(palace, /'Wing flower box planting'/);
+});

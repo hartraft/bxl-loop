@@ -7103,6 +7103,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap closes the top of the second stylobate step.
     box(g, 32, 0.08, 0.4, 0, 0.55, centralFace + 8.2, moulding, 'Stylobate second step cap');
+
+    // Plantings fill the wing balcony flower boxes.
+    for (const side of wingXs) {
+      for (let k = 0; k < 5; k++) {
+        const bx = side - 16 + k * 8;
+        mesh(g, new THREE.SphereGeometry(0.32, 10, 8), flowerMat, bx, 7.95, facadeZ + 0.85, 'Wing flower box planting');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
