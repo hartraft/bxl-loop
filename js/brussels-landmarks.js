@@ -11508,6 +11508,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A water-table slab tops the BELvue main cornice.
     box(g, 38.8, 0.16, 30.8, 168, 23.12, 36, materials.warmStone, 'BELvue cornice water table');
+
+    // A cap strip finishes the lintel over the Royal Stables gate.
+    box(g, 4.2, 0.12, 0.7, -70, 7.3, -68.9, materials.warmStone, 'Royal Stables gate lintel cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

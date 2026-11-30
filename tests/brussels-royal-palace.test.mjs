@@ -4526,3 +4526,7 @@ testCase('BELvue north window keystones', () => {
 testCase('BELvue cornice water table', () => {
   assert.match(palace, /'BELvue cornice water table'/);
 });
+
+testCase('Royal Stables gate lintel cap', () => {
+  assert.match(palace, /'Royal Stables gate lintel cap'/);
+});
