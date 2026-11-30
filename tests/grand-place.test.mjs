@@ -1793,3 +1793,9 @@ test('rounds 1781-1800: square batch Q — cobble row center joint beads, kerb t
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1801-1820: guild-house set S — arc opening reveal dots, lintel center beads, keystone flank pins, pier base shoes, awning top rail studs, valance bottom beads, door threshold pins, fanlight rim dots, crossbar mid beads, shutter hinges, cornice bottom dots, modillion face beads, gable inner pins, attic sills, pediment field dots, chimney stack pins, ridge end beads, rear quoins, plinth bottom dots, emblem border corners', () => {
+  for (const s of ['arc opening reveal gold dots', 'lintel center gold bead', 'keystone flank lower gold pins', 'pier base shoe gold beads', 'awning top rail gold studs', 'valance bottom gold beads', 'door threshold gold pins', 'fanlight rim gold dots', 'window crossbar mid gold beads', 'shutter hinge gold pins', 'cornice bottom face gold dots', 'modillion face center gold beads', 'gable inner panel gold pins', 'attic sill gold beads', 'pediment inner field gold dots', 'chimney stack side gold pins', 'roof ridge end gold beads', 'rear quoin gold studs', 'plinth bottom face gold dots', 'emblem border corner gold pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
