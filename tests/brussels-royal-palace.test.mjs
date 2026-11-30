@@ -4598,3 +4598,7 @@ testCase('Garden railing post bases', () => {
 testCase('Palace of the Nation cornice dentils', () => {
   assert.match(palace, /'Palace of the Nation cornice dentil'/);
 });
+
+testCase('Academy Palace door step', () => {
+  assert.match(palace, /'Academy Palace door step'/);
+});

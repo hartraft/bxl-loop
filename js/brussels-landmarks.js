@@ -11598,6 +11598,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -26; dx <= 26; dx += 1.4) {
       box(g, 0.3, 0.3, 0.4, dx, 16.6, 401.2, materials.warmStone, 'Palace of the Nation cornice dentil');
     }
+
+    // A stone step leads up to the Academy Palace portico main door.
+    box(g, 5, 0.3, 1.2, -168, 0.15, 20.2, materials.pavingEdge, 'Academy Palace door step');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
