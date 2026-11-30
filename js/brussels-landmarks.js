@@ -8670,6 +8670,21 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 160, wingH, wingD, 0, wingY, -66.5, stone, 'South range above Rue de Wynants');
     box(g, wingD, wingH, 116, 71.5, wingY, 0, stone, 'West range Rue des Minimes');
     box(g, wingD, wingH, 116, -71.5, wingY, 0, stone, 'East range Rue aux Laines');
+    // Rusticated soubassement (bossage) band on the facades — the lowest of the three
+    // horizontal registers (UNESCO 5357: "le soubassement à bossages, le rez-de-chaussée et
+    // l'étage principal, puis un large entablement... en attique").
+    for (let row = 0; row < 2; row++) {
+      for (let x = -80; x < 80; x += 4) {
+        if (Math.abs(x + 2) < 34) continue; // keep the porch opening clear on the north face
+        box(g, 3.6, 1.85, 0.55, x + 2 + (row % 2) * 2, 7.75 + row * 1.85, 75.3, weathered, 'Rusticated soubassement bossage (north facade)');
+      }
+    }
+    for (let row = 0; row < 2; row++) for (let x = -80; x < 80; x += 4) {
+      box(g, 3.6, 1.85, 0.55, x + 2 + (row % 2) * 2, 7.75 + row * 1.85, -75.3, weathered, 'Rusticated soubassement bossage (south facade, rue de Wynants)');
+    }
+    for (const sx of [-1, 1]) for (let row = 0; row < 2; row++) for (let z = -58; z < 58; z += 4) {
+      box(g, 0.55, 1.85, 3.6, sx * 80.3, 7.75 + row * 1.85, z + 2 + (row % 2) * 2, weathered, 'Rusticated soubassement bossage (side facade)');
+    }
     // Gallery runs sit outside the court outer arcades (courts reach z=±35).
     for (const z of [-39, 39]) {
       box(g, 126, 26, 6, 0, 15, z, light, 'Courthouse transverse gallery');
@@ -8853,13 +8868,23 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
       box(g, 5, 9, 5, sx * 17, 58.5, sz * 17, stone, 'Square dome drum corner pier');
     }
+    // Peristyle of cannelated IONIC columns on each side of the square drum
+    // (heritage inventory 30442: "péristyle de colonnes ioniques cannelées").
     for (let side = 0; side < 4; side++) {
       const angle = side * Math.PI / 2;
       for (let i = 0; i < 7; i++) {
         const t = -15 + i * 5;
         const x = Math.cos(angle) * 20.0 + Math.cos(angle + Math.PI / 2) * t;
         const z = Math.sin(angle) * 20.0 + Math.sin(angle + Math.PI / 2) * t;
-        cylinder(g, 0.65, 0.78, 9.5, x, 58.75, z, light, 16);
+        cylinder(g, 0.62, 0.78, 9.5, x, 58.75, z, light, 16);
+        cylinder(g, 0.85, 0.9, 0.45, x, 54.2, z, light, 16);          // Ionic base
+        const capY = 63.55;
+        box(g, 1.7, 0.35, 1.7, x, capY, z, light, 'Drum Ionic column abacus');
+        for (const vs of [-1, 1]) {                                     // volutes
+          const vol = cylinder(g, 0.32, 0.32, 0.3, x + vs * 0.55 * Math.cos(angle) - 0 * 0, capY - 0.35, z + vs * 0.55 * Math.sin(angle), light, 10);
+          vol.rotation.x = Math.PI / 2;
+        }
+        cylinder(g, 0.65, 0.65, 0.3, x, capY - 0.35, z, light, 12);     // echinus under abacus
       }
     }
     box(g, 41, 1.6, 41, 0, 63.4, 0, stone, 'Square dome drum top ring');

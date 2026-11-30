@@ -105,6 +105,9 @@ test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur gr
   assert.ok(palace.includes("'Range mansard attic storey (invisible from the street)'"), 'mansard attic storeys behind the range attics');
   assert.ok(palace.includes("'Hôtel de Mérode-Westerloo (6 place Poelaert / 23 rue aux Laines, classé)'"), 'classified Mérode-Westerloo hôtel on the esplanade east side');
   assert.ok(palace.includes("'Ancien hôtel La Régence (E. Jaspar, 1928-29, néo-Louis XIV)'"), 'former La Régence hôtel at no 3');
+  assert.ok(palace.includes("'Drum Ionic column abacus'"), 'drum peristyle is cannelated Ionic (inventory 30442)');
+  assert.ok(palace.includes("'Rusticated soubassement bossage (north facade)'"), 'rusticated bossage soubassement on the facades');
+  assert.ok(palace.includes('if (Math.abs(x + 2) < 34) continue;'), 'bossage keeps the porch opening clear');
   const grilles = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => c.name.startsWith("cour d'honneur grille"));
   assert.equal(grilles.length, 2);
   for (const gr of grilles) assert.equal(gr.z, 93.5, 'grille colliders match the rendered grille at the stair head');
