@@ -1126,4 +1126,19 @@ testCase('rounds 1101-1150: arm roofs: slate tile courses on the four Greek-cros
   assert.ok(source.includes("Bourse lead valley flashings (solins en plomb)"), 'missing mesh name: Bourse lead valley flashings (solins en plomb)');
 });
 
+testCase('rounds 1151-1200: rear facade (rue du Midi): caryatids Protection/Commerce/Art/Victoire (Rodin design, Van Rasbourgh), L Asie/L Afrique groups, curved pediment, window surrounds', () => {
+  for (let r = 1151; r <= 1200; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse caryatid drapery folds (plis du drape)"), 'missing mesh name: Bourse caryatid drapery folds (plis du drape)');
+  assert.ok(source.includes("Bourse caryatid arms"), 'missing mesh name: Bourse caryatid arms');
+  assert.ok(source.includes("Bourse caryatid capital volutes"), 'missing mesh name: Bourse caryatid capital volutes');
+  assert.ok(source.includes("Bourse caryatid base plinths"), 'missing mesh name: Bourse caryatid base plinths');
+  assert.ok(source.includes("Bourse L Asie elephant body (Van Rasbourg/Rodin 1871)"), 'missing mesh name: Bourse L Asie elephant body (Van Rasbourg/Rodin 1871)');
+  assert.ok(source.includes("Bourse L Asie elephant head"), 'missing mesh name: Bourse L Asie elephant head');
+  assert.ok(source.includes("Bourse L Asie elephant trunk"), 'missing mesh name: Bourse L Asie elephant trunk');
+  assert.ok(source.includes("Bourse L Afrique attendant figure"), 'missing mesh name: Bourse L Afrique attendant figure');
+  assert.ok(source.includes("Bourse rear pediment group pedestals"), 'missing mesh name: Bourse rear pediment group pedestals');
+  assert.ok(source.includes("Bourse rear facade curved pediment cyma (fronton courbe)"), 'missing mesh name: Bourse rear facade curved pediment cyma (fronton courbe)');
+  assert.ok(source.includes("Bourse rear facade window surrounds"), 'missing mesh name: Bourse rear facade window surrounds');
+});
+
 // __MORE_BOURSE_TESTS__

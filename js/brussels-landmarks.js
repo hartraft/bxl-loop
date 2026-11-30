@@ -14470,6 +14470,231 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1151-1200: rear facade (rue du Midi): caryatids Protection/Commerce/Art/Victoire (Rodin design, Van Rasbourgh), L Asie/L Afrique groups, curved pediment, window surrounds
+    // en/nl.wikipedia Bourse Palace (four caryatids by Rodin and Van Rasbourg: Protection, Trade, Art, Victory; Asie/Afrique groups); A001/31241 (facade arriere cantonnee de pilastres, fronton courbe)
+    {
+      const arr105_1151_0 = [
+        // Round 1151: Protection caryatid drapery fold 1/3
+        [-7.75, 20.8, -41.42],
+        // Round 1152: Protection caryatid drapery fold 2/3
+        [-7.5, 21.6, -41.42],
+        // Round 1153: Protection caryatid drapery fold 3/3
+        [-7.25, 22.4, -41.42],
+        // Round 1154: Commerce caryatid drapery fold 1/3
+        [-2.75, 20.8, -41.42],
+        // Round 1155: Commerce caryatid drapery fold 2/3
+        [-2.5, 21.6, -41.42],
+        // Round 1156: Commerce caryatid drapery fold 3/3
+        [-2.25, 22.4, -41.42],
+        // Round 1157: Art caryatid drapery fold 1/3
+        [2.25, 20.8, -41.42],
+        // Round 1158: Art caryatid drapery fold 2/3
+        [2.5, 21.6, -41.42],
+        // Round 1159: Art caryatid drapery fold 3/3
+        [2.75, 22.4, -41.42],
+        // Round 1160: Victoire caryatid drapery fold 1/3
+        [7.25, 20.8, -41.42],
+        // Round 1161: Victoire caryatid drapery fold 2/3
+        [7.5, 21.6, -41.42],
+        // Round 1162: Victoire caryatid drapery fold 3/3
+        [7.75, 22.4, -41.42],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 3.2, 0.1), materials.paleStone, arr105_1151_0.length);
+        const dummy = new THREE.Object3D();
+        arr105_1151_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr105_1151_0.length;
+        im.name = 'Bourse caryatid drapery folds (plis du drape)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr106_1151_1 = [
+        // Round 1163: Protection caryatid arm west raised to the entablature
+        [-7.9, 22.6, -41.35],
+        // Round 1164: Protection caryatid arm east raised to the entablature
+        [-7.1, 22.6, -41.35],
+        // Round 1165: Commerce caryatid arm west raised to the entablature
+        [-2.9, 22.6, -41.35],
+        // Round 1166: Commerce caryatid arm east raised to the entablature
+        [-2.1, 22.6, -41.35],
+        // Round 1167: Art caryatid arm west raised to the entablature
+        [2.1, 22.6, -41.35],
+        // Round 1168: Art caryatid arm east raised to the entablature
+        [2.9, 22.6, -41.35],
+        // Round 1169: Victoire caryatid arm west raised to the entablature
+        [7.1, 22.6, -41.35],
+        // Round 1170: Victoire caryatid arm east raised to the entablature
+        [7.9, 22.6, -41.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.2, 0.2), materials.warmStone, arr106_1151_1.length);
+        const dummy = new THREE.Object3D();
+        arr106_1151_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr106_1151_1.length;
+        im.name = 'Bourse caryatid arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr107_1151_2 = [
+        // Round 1171: Protection capital volute west
+        [-8, 23.55, -41.3],
+        // Round 1172: Protection capital volute east
+        [-7, 23.55, -41.3],
+        // Round 1173: Commerce capital volute west
+        [-3, 23.55, -41.3],
+        // Round 1174: Commerce capital volute east
+        [-2, 23.55, -41.3],
+        // Round 1175: Art capital volute west
+        [2, 23.55, -41.3],
+        // Round 1176: Art capital volute east
+        [3, 23.55, -41.3],
+        // Round 1177: Victoire capital volute west
+        [7, 23.55, -41.3],
+        // Round 1178: Victoire capital volute east
+        [8, 23.55, -41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 6, 5), materials.warmStone, arr107_1151_2.length);
+        const dummy = new THREE.Object3D();
+        arr107_1151_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr107_1151_2.length;
+        im.name = 'Bourse caryatid capital volutes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr108_1151_3 = [
+        // Round 1179: base plinth of the Protection caryatid
+        [-7.5, 20.15, -41.3],
+        // Round 1180: base plinth of the Commerce caryatid
+        [-2.5, 20.15, -41.3],
+        // Round 1181: base plinth of the Art caryatid
+        [2.5, 20.15, -41.3],
+        // Round 1182: base plinth of the Victoire caryatid
+        [7.5, 20.15, -41.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.3, 0.6), materials.paleStone, arr108_1151_3.length);
+        const dummy = new THREE.Object3D();
+        arr108_1151_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr108_1151_3.length;
+        im.name = 'Bourse caryatid base plinths';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr109_1151_4 = [
+        // Round 1183: elephant body of the L Asie group (rear pediment, rue du Midi)
+        [-10.2, 28.2, -40.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.7, 10, 8), materials.warmStone, arr109_1151_4.length);
+        const dummy = new THREE.Object3D();
+        arr109_1151_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr109_1151_4.length;
+        im.name = 'Bourse L Asie elephant body (Van Rasbourg/Rodin 1871)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr110_1151_5 = [
+        // Round 1184: elephant head of the L Asie group
+        [-11.2, 28.35, -40.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.34, 8, 6), materials.warmStone, arr110_1151_5.length);
+        const dummy = new THREE.Object3D();
+        arr110_1151_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr110_1151_5.length;
+        im.name = 'Bourse L Asie elephant head';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr111_1151_6 = [
+        // Round 1185: elephant trunk of the L Asie group
+        [-11.7, 27.9, -40.5, 0.5, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.08, 0.9, 6), materials.warmStone, arr111_1151_6.length);
+        const dummy = new THREE.Object3D();
+        arr111_1151_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr111_1151_6.length;
+        im.name = 'Bourse L Asie elephant trunk';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr112_1151_7 = [
+        // Round 1186: attendant figure of the L Afrique group (Van Rasbourg/Rodin 1871)
+        [9.4, 28.4, -40.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 1.8, 0.4), materials.warmStone, arr112_1151_7.length);
+        const dummy = new THREE.Object3D();
+        arr112_1151_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr112_1151_7.length;
+        im.name = 'Bourse L Afrique attendant figure';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr113_1151_8 = [
+        // Round 1187: pedestal of the L Asie group
+        [-8, 27.4, -40.6],
+        // Round 1188: pedestal of the L Afrique group
+        [8, 27.4, -40.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.4, 0.4, 1.0), materials.paleStone, arr113_1151_8.length);
+        const dummy = new THREE.Object3D();
+        arr113_1151_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr113_1151_8.length;
+        im.name = 'Bourse rear pediment group pedestals';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr114_1151_9 = [
+        // Round 1189: cyma arc over the rear curved pediment (rue du Midi)
+        [0, 30.2, -40.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(34.4, 0.3, 0.6), materials.warmStone, arr114_1151_9.length);
+        const dummy = new THREE.Object3D();
+        arr114_1151_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr114_1151_9.length;
+        im.name = 'Bourse rear facade curved pediment cyma (fronton courbe)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr115_1151_10 = [
+        // Round 1190: stone surround of rear window (-12.5, y=9)
+        [-12.5, 9, -41.35],
+        // Round 1191: stone surround of rear window (-7.5, y=9)
+        [-7.5, 9, -41.35],
+        // Round 1192: stone surround of rear window (-2.5, y=9)
+        [-2.5, 9, -41.35],
+        // Round 1193: stone surround of rear window (2.5, y=9)
+        [2.5, 9, -41.35],
+        // Round 1194: stone surround of rear window (7.5, y=9)
+        [7.5, 9, -41.35],
+        // Round 1195: stone surround of rear window (12.5, y=9)
+        [12.5, 9, -41.35],
+        // Round 1196: stone surround of rear window (-12.5, y=15)
+        [-12.5, 15, -41.35],
+        // Round 1197: stone surround of rear window (-7.5, y=15)
+        [-7.5, 15, -41.35],
+        // Round 1198: stone surround of rear window (-2.5, y=15)
+        [-2.5, 15, -41.35],
+        // Round 1199: stone surround of rear window (2.5, y=15)
+        [2.5, 15, -41.35],
+        // Round 1200: stone surround of rear window (7.5, y=15)
+        [7.5, 15, -41.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.9, 4.9, 0.25), materials.warmStone, arr115_1151_10.length);
+        const dummy = new THREE.Object3D();
+        arr115_1151_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr115_1151_10.length;
+        im.name = 'Bourse rear facade window surrounds';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
