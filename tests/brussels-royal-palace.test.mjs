@@ -3097,3 +3097,7 @@ testCase('arms and finials finish the Place du Trone lamps', () => {
 testCase('top rails cap the east and west park railings', () => {
   assert.match(palace, /'Park railing top rail'/);
 });
+
+testCase('a cap finishes the rear range cornice', () => {
+  assert.match(palace, /'Rear range cornice cap'/);
+});

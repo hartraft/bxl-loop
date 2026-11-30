@@ -7477,6 +7477,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.6, 0.18, 0.7, bx + 2.75, 19.9, facadeZ + 0.14, ashlar, 'Wing pilaster abacus');
       }
     }
+
+    // A cap finishes the cornice of the palace rear range.
+    box(g, 103.4, 0.1, 12.8, 0, 18.85, -54, moulding, 'Rear range cornice cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
