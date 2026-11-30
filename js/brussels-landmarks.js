@@ -8961,6 +8961,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A lamp standard with globe stands at the centre of the Place Royale sett square.
     cylinder(g, 0.07, 0.11, 5, 0, 2.5, 483, materials.dark, 8).name = 'Place Royale square lamp';
     mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 0, 5.2, 483, 'Place Royale square lamp globe');
+
+    // Dentil courses run under the Place Royale colonnade cornices.
+    const prcdD = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.24), materials.warmStone, 20);
+    const prcdDd = new THREE.Object3D();
+    let prcdi = 0;
+    for (const side of [-1, 1]) {
+      for (let diA = 0; diA < 10; diA++) {
+        prcdDd.position.set(side * 35.75, 8.9, 472 + diA * 6); prcdDd.rotation.y = 0; prcdDd.updateMatrix();
+        prcdD.setMatrixAt(prcdi++, prcdDd.matrix);
+      }
+    }
+    prcdD.count = prcdi; prcdD.name = 'Place Royale colonnade dentil'; g.add(prcdD);
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

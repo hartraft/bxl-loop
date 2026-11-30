@@ -2596,3 +2596,8 @@ testCase('a lamp stands at the centre of the Place Royale square', () => {
 testCase('a tympanum panel fills the south avant-corps pediment', () => {
   assert.match(palace, /'South pediment tympanum'/);
 });
+
+testCase('dentil courses run under the Place Royale colonnade cornices', () => {
+  assert.match(palace, /'Place Royale colonnade dentil'/);
+  assert.match(palace, /prcdD\.count = prcdi/);
+});
