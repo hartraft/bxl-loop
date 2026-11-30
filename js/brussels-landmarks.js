@@ -8021,6 +8021,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A water-table slab tops the dome base cornice.
     cylinder(g, 9.4, 9.4, 0.14, 0, 29.86, -1, ashlar, 32).name = 'Dome base cornice water table';
+
+    // A service door pierces the rear face of the palace rear range.
+    box(g, 2.8, 5.2, 0.25, 0, 2.6, -60.1, shadow, 'Rear range rear door');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

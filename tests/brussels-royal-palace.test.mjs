@@ -3976,3 +3976,7 @@ testCase('Pediment tympanum inner frame', () => {
 testCase('Dome base cornice water table', () => {
   assert.match(palace, /'Dome base cornice water table'/);
 });
+
+testCase('Rear range rear door', () => {
+  assert.match(palace, /'Rear range rear door'/);
+});
