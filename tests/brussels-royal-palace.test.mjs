@@ -3428,3 +3428,8 @@ testCase('modillions line the south avant-corps cornice', () => {
 testCase('gilded finials top the park avenue lamps', () => {
   assert.match(palace, /'Park avenue lamp finial'/);
 });
+
+testCase('a lamp lights the Royal Stables courtyard', () => {
+  assert.match(palace, /'Royal Stables courtyard lamp'/);
+  assert.match(palace, /'Royal Stables courtyard lamp globe'/);
+});
