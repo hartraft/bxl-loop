@@ -15687,6 +15687,90 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 550: forecourt tactile guidance from the portal to the bus bays.
     box(g, 0.6, 0.06, 40, 10, 0.38, 42, materials.pavingEdge, 'GdN forecourt tactile line portal->bus bays');
+    // Round 551: premetro access kiosk on the forecourt (station Gare du Nord at level -2,
+    // fr.wikipedia Gare du Nord prémétro) — glazed kiosk with M disc.
+    box(g, 7, 3.2, 5, -30, 1.6, 50, materials.paleStone, 'GdN premetro forecourt kiosk (acces niveau -2, Gare du Nord)');
+    // Round 552: kiosk glazed front.
+    box(g, 5.6, 2.2, 0.15, -30, 1.6, 52.4, materials.glass, 'GdN premetro kiosk glazed front');
+    // Round 553: kiosk roof.
+    box(g, 7.6, 0.3, 5.6, -30, 3.35, 50, materials.concrete, 'GdN premetro kiosk roof');
+    // Round 554: kiosk M disc (lignes 3 4 25 55 — M3 from 2025, metro3.be).
+    {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.5, 0.5, 0.1, 20), materials.enamelBlue, -30, 2.9, 52.6, 'GdN premetro kiosk M disc (M3 / lignes 3 4 25 55)');
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 555: kiosk steps.
+    box(g, 6, 0.2, 1.8, -30, 0.1, 53.8, materials.paleStone, 'GdN premetro kiosk steps');
+    // Round 556: kiosk lighting strip.
+    box(g, 6.8, 0.08, 0.1, -30, 3.2, 52.5, materials.glass, 'GdN premetro kiosk lighting strip');
+    // Round 557: north forecourt paving toward the premetro tunnel exit (x -170..-120).
+    box(g, 60, 0.3, 60, -140, 0.15, 62, materials.pavingA, 'GdN north forecourt paving (vers sortie tunnel prémétro)');
+    // Round 558: north forecourt kerb.
+    box(g, 60, 0.25, 0.5, -140, 0.32, 92, materials.pavingEdge, 'GdN north forecourt kerb');
+    // Round 559: pedestrian link from forecourt to rue des Palais side (north edge, x=-170).
+    {
+      const xc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.05, 8), materials.plaster, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-168, 0.33, 50 + i * 3); d.updateMatrix(); xc.setMatrixAt(i, d.matrix); }
+      xc.count = 5; xc.name = 'GdN north link zebra (passage pieton vers rue des Palais)';
+      g.add(xc);
+    }
+    // Round 560: kerb ramps at that link.
+    box(g, 3, 0.12, 1.2, -168, 0.36, 62, materials.pavingEdge, 'GdN north link kerb ramp');
+    // Round 561: Quartier Nord pedestrian wayfinding totem on the forecourt.
+    box(g, 0.5, 3.6, 0.4, 100, 2.1, 60, materials.dark, 'GdN wayfinding totem post (quartier Nord)');
+    box(g, 0.1, 1.6, 2.6, 100, 3.6, 60, materials.enamelBlue, 'GdN wayfinding totem panel (Quartier Nord / Noordwijk)');
+    // Round 562: totem map screen.
+    box(g, 0.08, 1.0, 1.8, 100, 2.6, 60, materials.glass, 'GdN wayfinding totem map screen');
+    // Round 563: forecourt CCTV pole (camera de surveillance).
+    mesh(g, new THREE.CylinderGeometry(0.08, 0.12, 6, 8), materials.dark, -110, 3, 88, 'GdN forecourt CCTV pole');
+    // Round 564: CCTV camera head.
+    box(g, 0.5, 0.2, 0.2, -110, 6.1, 88, materials.dark, 'GdN CCTV camera head');
+    // Round 565: forecourt hydrant (borne incendie).
+    mesh(g, new THREE.CylinderGeometry(0.15, 0.18, 0.9, 10), materials.canvas, -95, 0.75, 90, 'GdN forecourt fire hydrant (borne incendie)');
+    // Round 566: hydrant cap.
+    mesh(g, new THREE.SphereGeometry(0.18, 8, 6), materials.canvas, -95, 1.25, 90, 'GdN hydrant cap');
+    // Round 567: forecourt parking payment machine? no — Villo done. → forecourt clock (horloge publique).
+    {
+      const ck = mesh(g, new THREE.CylinderGeometry(0.8, 0.8, 0.2, 24), materials.plaster, 90, 4.6, 55, 'GdN forecourt public clock (horloge publique)');
+      ck.rotation.x = Math.PI / 2;
+    }
+    // Round 568: clock pole.
+    mesh(g, new THREE.CylinderGeometry(0.1, 0.13, 4.2, 8), materials.dark, 90, 2.1, 55, 'GdN public clock pole');
+    // Round 569: clock hands.
+    box(g, 0.08, 0.5, 0.24, 90, 4.75, 55, materials.dark, 'GdN public clock hour hand');
+    box(g, 0.06, 0.7, 0.24, 90, 4.9, 55, materials.dark, 'GdN public clock minute hand');
+    // Round 570: forecourt planter rows near the hoarding.
+    {
+      const pb = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.5, 1.0), materials.blueStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-25 + i * 12, 0.55, 36); d.updateMatrix(); pb.setMatrixAt(i, d.matrix); }
+      pb.count = 6; pb.name = 'GdN forecourt planter boxes (bacs, 6)';
+      g.add(pb);
+    }
+    // Round 571: planter shrubs.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 10, 8), materials.green, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (const ox of [-0.7, 0.7]) { d.position.set(-25 + i * 12 + ox, 1.05, 36); d.updateMatrix(); sh.setMatrixAt(n++, d.matrix); }
+      sh.count = n; sh.name = 'GdN forecourt planter shrubs';
+      g.add(sh);
+    }
+    // Round 572: forecourt wheelchair charging? no → forecourt info panel (plan du quartier).
+    box(g, 2.2, 1.4, 0.12, 105, 1.2, 75, materials.plaster, 'GdN forecourt district map panel (plan du quartier Nord)');
+    // Round 573: panel frame.
+    box(g, 2.5, 1.7, 0.1, 105, 1.2, 74.9, materials.dark, 'GdN district map panel frame');
+    // Round 574: forecourt litter bin cluster.
+    {
+      const bn = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.9, 10), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-40 + i * 15, 0.75, 36); d.updateMatrix(); bn.setMatrixAt(i, d.matrix); }
+      bn.count = 5; bn.name = 'GdN forecourt planter-line bins (5)';
+      g.add(bn);
+    }
+    // Round 575: forecourt surface water channel (caniveau) along the hoarding.
+    box(g, 140, 0.06, 0.5, 40, 0.36, 90.2, materials.dark, 'GdN forecourt hoarding drainage channel');
     // __GDN_SURR_ROUNDS__
   });
 

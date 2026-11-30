@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 550;
+const EXPECTED_ROUNDS = 575;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -769,4 +769,29 @@ testCase('rounds 534-550: De Lijn bus bays + canopies + columns + blinds, STIB s
   assert.match(surroundings, /'GdN sign bus \/ autocars \/ taxis'/);
   assert.match(surroundings, /bn\.name = 'GdN forecourt bus-area bins'/);
   assert.match(surroundings, /'GdN forecourt tactile line portal->bus bays'/);
+});
+
+testCase('rounds 551-560: premetro forecourt kiosk (level -2, M3/lignes 3 4 25 55) + roof + steps + lighting, north forecourt paving/kerb, north zebra link + ramp', () => {
+  assert.match(surroundings, /'GdN premetro forecourt kiosk \(acces niveau -2, Gare du Nord\)'/);
+  assert.match(surroundings, /'GdN premetro kiosk roof'/);
+  assert.match(surroundings, /'GdN premetro kiosk M disc \(M3 \/ lignes 3 4 25 55\)'/);
+  assert.match(surroundings, /'GdN premetro kiosk steps'/);
+  assert.match(surroundings, /'GdN premetro kiosk lighting strip'/);
+  assert.match(surroundings, /'GdN north forecourt paving/);
+  assert.match(surroundings, /xc\.name = 'GdN north link zebra/);
+  assert.match(surroundings, /'GdN north link kerb ramp'/);
+});
+
+testCase('rounds 561-575: wayfinding totem + map screen, CCTV pole + head, fire hydrant + cap, public clock + hands, planters + shrubs, district map panel, bins, drainage channel', () => {
+  assert.match(surroundings, /'GdN wayfinding totem panel \(Quartier Nord \/ Noordwijk\)'/);
+  assert.match(surroundings, /'GdN wayfinding totem map screen'/);
+  assert.match(surroundings, /'GdN forecourt CCTV pole'/);
+  assert.match(surroundings, /'GdN forecourt fire hydrant/);
+  assert.match(surroundings, /'GdN forecourt public clock/);
+  assert.match(surroundings, /'GdN public clock minute hand'/);
+  assert.match(surroundings, /pb\.name = 'GdN forecourt planter boxes/);
+  assert.match(surroundings, /sh\.name = 'GdN forecourt planter shrubs'/);
+  assert.match(surroundings, /'GdN forecourt district map panel/);
+  assert.match(surroundings, /bn\.name = 'GdN forecourt planter-line bins/);
+  assert.match(surroundings, /'GdN forecourt hoarding drainage channel'/);
 });
