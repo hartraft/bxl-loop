@@ -1493,3 +1493,9 @@ test('rounds 784-803: Broodhuis batch E \u2014 arcade keystone beads, gallery si
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 804-823: square batch E \u2014 street-mouth fan centers, bollard cap tips, bollard base rings, kerb end pins, crosswalk studs, tactile end dots, Town Hall star rays, Broodhuis star rays, joint pins, corner blocks, gully bolts, floodlight bolts, conduit clips, sign corner bolts, UNESCO studs, desire-line pins, central hub, stub end caps, ramp cheek dots, perimeter corner markers', () => {
+  for (const s of ['street-mouth fan gold centers', 'bollard cap gold tips', 'bollard base gold rings', 'kerb end gold pins', 'crosswalk gold studs', 'tactile end gold dots', 'Town Hall star gold rays', 'Broodhuis star gold rays', 'joint gold pins', 'corner stone gold blocks', 'gully grate gold bolts', 'floodlight bracket gold bolts', 'conduit clip gold dots', 'sign board corner gold bolts', 'UNESCO plaque gold studs', 'desire-line gold pins', 'central radial gold hub', 'street stub gold end caps', 'ramp cheek gold dots', 'perimeter corner gold markers']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
