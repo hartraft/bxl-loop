@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 500;
+const EXPECTED_ROUNDS = 525;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -716,4 +716,30 @@ testCase('rounds 482-500: corridor kiosks + glazing + roofs + M discs + steps, c
   assert.match(surroundings, /pj\.name = 'GdN rue d\\'Aerschot carriageway joints'/);
   assert.match(surroundings, /gg\.name = 'GdN rue d\\'Aerschot gullies'/);
   assert.match(surroundings, /mh\.name = 'GdN rue d\\'Aerschot manholes'/);
+});
+
+testCase('rounds 501-510: bd Simon Bolivar west approach from the station main entrance, kerbs, centre line, cycle lanes, rail overbridge deck + parapets + piers + ramps', () => {
+  assert.match(surroundings, /'GdN bd Simon Bolivar west approach/);
+  assert.match(surroundings, /'GdN bd Simon Bolivar kerb south'/);
+  assert.match(surroundings, /cl\.name = 'GdN bd Simon Bolivar centre line'/);
+  assert.match(surroundings, /'GdN bd Simon Bolivar cycle lane south'/);
+  assert.match(surroundings, /'GdN bd Simon Bolivar rail overbridge deck/);
+  assert.match(surroundings, /'GdN overbridge parapet south'/);
+  assert.match(surroundings, /'GdN overbridge pier east'/);
+  assert.match(surroundings, /'GdN overbridge east ramp'/);
+});
+
+testCase('rounds 511-525: Simón Bolívar bust (2 dec 2011) + pedestal + plaque, median + shrubs, lamps + heads, plaque, zebra + ramps + tactile, bollards, joints', () => {
+  assert.match(surroundings, /'GdN Simon Bolivar bust pedestal \(buste, inaugure 2 dec 2011\)'/);
+  assert.match(surroundings, /'GdN Simon Bolivar bust \(bronze\)'/);
+  assert.match(surroundings, /'GdN Bolivar pedestal plaque'/);
+  assert.match(surroundings, /'GdN bd Simon Bolivar median/);
+  assert.match(surroundings, /sh\.count = 15; sh\.name = 'GdN bd Simon Bolivar median shrubs/);
+  assert.match(surroundings, /lm\.name = 'GdN bd Simon Bolivar lamp posts \(8\)'/);
+  assert.match(surroundings, /lh\.name = 'GdN bd Simon Bolivar lamp heads'/);
+  assert.match(surroundings, /'GdN plaque boulevard Simon Bolivar \/ Simon Bolivarlaan'/);
+  assert.match(surroundings, /zb\.name = 'GdN bd Simon Bolivar zebra at forecourt'/);
+  assert.match(surroundings, /'GdN bd Bolivar zebra kerb ramp east'/);
+  assert.match(surroundings, /bo\.name = 'GdN bd Bolivar entrance bollards/);
+  assert.match(surroundings, /pj\.name = 'GdN bd Simon Bolivar paving joints'/);
 });

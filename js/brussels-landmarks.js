@@ -15449,6 +15449,107 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       mh.count = 5; mh.name = 'GdN rue d\'Aerschot manholes';
       g.add(gg); g.add(mh);
     }
+    // Round 501: boulevard Simon Bolivar west approach — the boulevard "débute à l'entrée
+    // principale de la gare du Nord, rue du Progrès" (fr.wikipedia) and runs east (local -Z).
+    box(g, 26, 0.3, 120, 70, 0.15, 35, materials.pavingA, 'GdN bd Simon Bolivar west approach (depuis l\'entree principale de la gare)');
+    // Round 502: its kerbs.
+    box(g, 0.5, 0.22, 120, 57, 0.3, 35, materials.pavingEdge, 'GdN bd Simon Bolivar kerb north');
+    box(g, 0.5, 0.22, 120, 83, 0.3, 35, materials.pavingEdge, 'GdN bd Simon Bolivar kerb south');
+    // Round 503: centre line.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.04, 3), materials.plaster, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(70, 0.31, 88 - i * 6); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 20; cl.name = 'GdN bd Simon Bolivar centre line';
+      g.add(cl);
+    }
+    // Round 504: cycle lanes both sides.
+    box(g, 2.2, 0.05, 120, 58.6, 0.32, 35, materials.canvas, 'GdN bd Simon Bolivar cycle lane north');
+    box(g, 2.2, 0.05, 120, 81.4, 0.32, 35, materials.canvas, 'GdN bd Simon Bolivar cycle lane south');
+    // Round 505: road bridge over the raised tracks (z -24..-118), deck at 7.4 m.
+    box(g, 26, 0.5, 94, 70, 7.15, -71, materials.concrete, 'GdN bd Simon Bolivar rail overbridge deck (pont, tablier)');
+    // Round 506: bridge parapets.
+    box(g, 0.5, 1.1, 94, 56.5, 7.9, -71, materials.dark, 'GdN overbridge parapet north');
+    box(g, 0.5, 1.1, 94, 83.5, 7.9, -71, materials.dark, 'GdN overbridge parapet south');
+    // Round 507: bridge piers at the embankment walls.
+    box(g, 26, 7, 1.4, 70, 3.5, -23.5, materials.concrete, 'GdN overbridge pier west');
+    box(g, 26, 7, 1.4, 70, 3.5, -118.5, materials.concrete, 'GdN overbridge pier east');
+    // Round 508: west ramp up to the bridge (z -24..-6).
+    box(g, 26, 0.3, 18, 70, 0.15, -15, materials.pavingA, 'GdN overbridge west ramp');
+    // Round 509: east ramp down (z -118..-136).
+    box(g, 26, 0.3, 18, 70, 0.15, -127, materials.pavingA, 'GdN overbridge east ramp');
+    // Round 510: east approach to bd du Roi Albert II (z -136..-150).
+    box(g, 26, 0.3, 14, 70, 0.15, -143, materials.pavingA, 'GdN bd Simon Bolivar east approach (vers bd du Roi Albert II)');
+    // Round 511: Simón Bolívar bust pedestal (buste inauguré le 2 décembre 2011, fr.wikipedia bd Simon Bolivar).
+    box(g, 2.4, 1.6, 2.4, 82, 1.1, 55, materials.blueStone, 'GdN Simon Bolivar bust pedestal (buste, inaugure 2 dec 2011)');
+    // Round 512: the bust itself (bronze).
+    mesh(g, new THREE.SphereGeometry(0.55, 12, 10), materials.bronze, 82, 2.7, 55, 'GdN Simon Bolivar bust (bronze)');
+    // Round 513: bust shoulders.
+    mesh(g, new THREE.CylinderGeometry(0.7, 0.9, 0.7, 10), materials.bronze, 82, 2.1, 55, 'GdN Simon Bolivar shoulders');
+    // Round 514: pedestal plaque.
+    box(g, 1.4, 0.7, 0.1, 82, 1.5, 56.25, materials.bronze, 'GdN Bolivar pedestal plaque');
+    // Round 515: pedestal cap.
+    box(g, 2.7, 0.15, 2.7, 82, 1.95, 55, materials.blueStone, 'GdN Bolivar pedestal cap');
+    // Round 516: median strip along the boulevard west approach.
+    box(g, 2, 0.35, 118, 70, 0.17, 35, materials.green, 'GdN bd Simon Bolivar median (terre-plein central)');
+    // Round 517: median kerbs.
+    box(g, 0.4, 0.2, 118, 68.9, 0.3, 35, materials.pavingEdge, 'GdN median kerb west');
+    box(g, 0.4, 0.2, 118, 71.1, 0.3, 35, materials.pavingEdge, 'GdN median kerb east');
+    // Round 518: median shrubs, instanced every 8 m.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.8, 10, 8), materials.green, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(70, 0.9, 90 - i * 8); d.updateMatrix(); sh.setMatrixAt(i, d.matrix); }
+      sh.count = 15; sh.name = 'GdN bd Simon Bolivar median shrubs (15)';
+      g.add(sh);
+    }
+    // Round 519: bd Simon Bolivar lamps, every 30 m on the south side.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(84, 3.5, 90 - i * 15); d.updateMatrix(); lm.setMatrixAt(i, d.matrix); }
+      lm.count = 8; lm.name = 'GdN bd Simon Bolivar lamp posts (8)';
+      g.add(lm);
+    }
+    // Round 520: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(84, 7.15, 90 - i * 15); d.updateMatrix(); lh.setMatrixAt(i, d.matrix); }
+      lh.count = 8; lh.name = 'GdN bd Simon Bolivar lamp heads';
+      g.add(lh);
+    }
+    // Round 521: enamel plaque "BOULEVARD SIMON BOLIVAR / SIMON BOLIVARLAAN" near the station end.
+    box(g, 2.6, 0.7, 0.12, 83.5, 2.4, 88, materials.enamelBlue, 'GdN plaque boulevard Simon Bolivar / Simon Bolivarlaan');
+    // Round 522: zebra crossing of the boulevard at the forecourt edge (z ≈ 90).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(24, 0.05, 0.6), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(70, 0.32, 84 + i * 1.6); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN bd Simon Bolivar zebra at forecourt';
+      g.add(zb);
+    }
+    // Round 523: kerb ramps + tactile at that crossing.
+    box(g, 3, 0.12, 1.2, 62, 0.36, 90, materials.pavingEdge, 'GdN bd Bolivar zebra kerb ramp west');
+    box(g, 3, 0.12, 1.2, 78, 0.36, 90, materials.pavingEdge, 'GdN bd Bolivar zebra kerb ramp east');
+    box(g, 3, 0.06, 0.8, 62, 0.39, 90, materials.pavingEdge, 'GdN bd Bolivar tactile strip west');
+    // Round 524: bollards at the boulevard/station entrance corner.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [bx, bz] of [[58, 92], [66, 92], [74, 92], [82, 92], [58, 96], [82, 96]]) { d.position.set(bx, 0.45, bz); d.updateMatrix(); bo.setMatrixAt(n++, d.matrix); }
+      bo.count = 6; bo.name = 'GdN bd Bolivar entrance bollards (6)';
+      g.add(bo);
+    }
+    // Round 525: boulevard paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 0.04, 0.07), materials.pavingEdge, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(70, 0.31, 92 - i * 6); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 20; pj.name = 'GdN bd Simon Bolivar paving joints';
+      g.add(pj);
+    }
     // __GDN_SURR_ROUNDS__
   });
 
