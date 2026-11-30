@@ -3247,3 +3247,8 @@ testCase('twelve columns ring the 1841 bandstand kiosk', () => {
 testCase('soffit bands close the wing arcade openings', () => {
   assert.match(palace, /'Wing arcade soffit'/);
 });
+
+testCase('tree rows line the Rue Ducale', () => {
+  assert.match(palace, /'Rue Ducale tree trunk'/);
+  assert.match(palace, /'Rue Ducale tree crown'/);
+});

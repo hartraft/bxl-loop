@@ -9865,6 +9865,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const ba = bc * Math.PI / 6;
       cylinder(g, 0.14, 0.18, 3.8, -46 + Math.cos(ba) * 3.3, 2.4, 150 + Math.sin(ba) * 3.3, materials.dark, 8).name = 'Park main bandstand column';
     }
+
+    // Tree rows line the Rue Ducale running south past the Royal Stables.
+    for (let i = 0; i < 10; i++) {
+      const tz = -80 + i * 14;
+      cylinder(g, 0.18, 0.24, 3.2, 176, 1.6, tz, materials.dark, 8).name = 'Rue Ducale tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, 176, 4.6, tz, 'Rue Ducale tree crown');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
