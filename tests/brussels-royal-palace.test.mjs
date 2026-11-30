@@ -3412,3 +3412,7 @@ testCase('cap strips finish the rear wing cornices', () => {
 testCase('a top rail rings the dome crown balustrade', () => {
   assert.match(palace, /'Dome crown balustrade top rail'/);
 });
+
+testCase('sett borders edge the garden walk', () => {
+  assert.match(palace, /'Garden walk sett border'/);
+});

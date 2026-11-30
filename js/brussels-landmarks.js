@@ -7672,6 +7672,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A top rail rings the balustrade crowning the dome.
     const crownRail = mesh(g, new THREE.TorusGeometry(6.55, 0.1, 8, 40), ashlar, 0, 38.8, -1, 'Dome crown balustrade top rail');
     crownRail.rotation.x = Math.PI / 2;
+
+    // Sett borders edge the straight garden walk from the perron to the railing.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.07, 3.4, side * 3.1, 0.05, 12.2, ashlar, 'Garden walk sett border');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
