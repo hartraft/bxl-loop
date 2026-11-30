@@ -2406,3 +2406,7 @@ testCase('centre mullions divide the Place Royale facade windows', () => {
 testCase('a transom bar crosses the portico door fanlight', () => {
   assert.match(palace, /'Fanlight transom bar'/);
 });
+
+testCase('a sett crosswalk crosses the Rue Royale at the park exit', () => {
+  assert.match(palace, /'Rue Royale crosswalk'/);
+});
