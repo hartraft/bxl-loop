@@ -7256,6 +7256,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bed moulding sits under the south avant-corps pediment.
     box(g, 17, 0.2, 0.3, 0, 20.8, -63.6, moulding, 'South pediment bed moulding');
+
+    // A glazed fanlight crowns the axial door of the palace south rear avant-corps.
+    mesh(g, new THREE.CircleGeometry(1.7, 16, 0, Math.PI), glass, 0, 7.3, -63.58, 'South door fanlight');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

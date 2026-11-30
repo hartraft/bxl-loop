@@ -2795,3 +2795,7 @@ testCase('a bed moulding sits under the south avant-corps pediment', () => {
 testCase('uprights support the Place Royale window guard rails', () => {
   assert.match(palace, /'Place Royale guard upright'/);
 });
+
+testCase('a glazed fanlight crowns the south avant-corps axial door', () => {
+  assert.match(palace, /'South door fanlight'/);
+});
