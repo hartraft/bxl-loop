@@ -8787,6 +8787,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A ring of setts surrounds the Godfrey statue base on the Place Royale.
     cylinder(g, 3.4, 3.6, 0.12, 0, 0.32, 500, materials.pavingEdge, 20).name = 'Godfrey base sett ring';
+
+    // Apron panels fill the wall beneath the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.2, 1.2, 0.12, -27 + i * 6.75, 3.4, 496.05, materials.warmStone, 'Place Royale window apron');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
