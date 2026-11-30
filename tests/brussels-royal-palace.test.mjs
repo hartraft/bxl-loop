@@ -3936,3 +3936,7 @@ testCase('Royal Stables rear cornice', () => {
 testCase('Place du Trône paving kerbs', () => {
   assert.match(palace, /'Place du Trône paving kerb'/);
 });
+
+testCase('Park avenue kerbs', () => {
+  assert.match(palace, /'Park avenue kerb'/);
+});
