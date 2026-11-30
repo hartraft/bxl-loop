@@ -1,14 +1,23 @@
-// Performance policy for the monumental landmark hotspots (Grand-Place, Royal Palace,
-// Palais de Justice). These locations render hundreds of detailed meshes at once; the
-// per-frame effects that cost the most there (planar road reflections, SSR on stone
-// plazas) are skipped inside a radius around each landmark, and only the large
-// architectural masses keep shadow-map work.
+// Performance policy for the monumental landmark hotspots (Grand-Place, Royal Palace +
+// surroundings, Palais de Justice, Bourse + surroundings). These locations render hundreds
+// of detailed meshes at once; the per-frame effects that cost the most there (planar road
+// reflections, SSR on stone plazas) are skipped inside a radius around each landmark, and
+// only the large architectural masses keep shadow-map work.
 import { BRUSSELS_LANDMARK_ANCHORS, brusselsToWorld } from './brussels-frame.js';
 
-export const LANDMARK_PERF_MERGE_IDS = ['grandPlace', 'royalPalace', 'palaisDeJustice'];
+export const LANDMARK_PERF_MERGE_IDS = [
+  'grandPlace', 'royalPalace', 'palaceSurroundings', 'palaisDeJustice', 'bourse', 'bourseSurroundings'
+];
 
 // Radius around each landmark anchor where the expensive per-frame effects are relaxed.
-const ZONE_RADII = { grandPlace: 82, royalPalace: 95, palaisDeJustice: 140 };
+const ZONE_RADII = {
+  grandPlace: 82,
+  royalPalace: 95,
+  palaceSurroundings: 130, // same anchor as the palace: Place des Palais + Brussels Park front
+  palaisDeJustice: 140,
+  bourse: 85,
+  bourseSurroundings: 115 // same anchor as the Bourse: Place de la Bourse + Boulevard Anspach frontage
+};
 
 export const LANDMARK_PERFORMANCE_ZONES = Object.fromEntries(
   LANDMARK_PERF_MERGE_IDS.map((id) => {

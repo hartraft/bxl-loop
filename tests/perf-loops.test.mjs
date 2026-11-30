@@ -30,17 +30,18 @@ test('500-loop benchmark (60 loops here) passes the 60 FPS budget at all three h
   assert.equal(summary.merged, true);
   assert.equal(summary.exitStatus, 0, 'harness exits 0 when the budget passes');
   assert.equal(summary.pass, true, summary.failures.join('; '));
-  assert.equal(summary.results.length, 3);
+  // one benchmark stop per unique anchor: surroundings share their landmark's anchor
+  assert.deepEqual(summary.results.map((r) => r.location).sort(),
+    ['bourse+bourseSurroundings', 'grandPlace', 'palaisDeJustice', 'royalPalace+palaceSurroundings']);
   for (const r of summary.results) {
     assert.equal(r.loops, LOOPS);
-    assert.ok(['grandPlace', 'royalPalace', 'palaisDeJustice'].includes(r.location));
     assert.ok(r.simMs.p99 <= summary.budgets.simP99Ms, `${r.location} sim p99 ${r.simMs.p99} ms`);
     assert.ok(r.simMs.max <= summary.frameBudgetMs, `${r.location} sim max ${r.simMs.max} ms exceeds the 16.67 ms frame budget`);
     assert.ok(r.draws.p95 <= summary.budgets.drawsP95, `${r.location} draws p95 ${r.draws.p95}`);
     assert.ok(r.shadowDraws.p95 <= summary.budgets.shadowDrawsP95, `${r.location} shadow draws p95 ${r.shadowDraws.p95}`);
   }
   // the merge collapses each hotspot's meshes and preserves the triangles
-  for (const id of ['grandPlace', 'royalPalace', 'palaisDeJustice']) {
+  for (const id of ['grandPlace', 'royalPalace', 'palaceSurroundings', 'palaisDeJustice', 'bourse', 'bourseSurroundings']) {
     const m = summary.mergeStats[id];
     assert.ok(m.meshesAfter < m.meshesBefore / 4, `${id}: ${m.meshesBefore} -> ${m.meshesAfter} meshes`);
     assert.equal(m.trianglesBefore, m.trianglesAfter, `${id}: merge must not drop triangles`);

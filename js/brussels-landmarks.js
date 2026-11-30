@@ -134,12 +134,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     if (id === 'cinquantenaire' || id === 'cinquantenaireSurroundings' || id === 'schumanQuarter') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south; schuman uses the same axes
     if (id === 'bourse' || id === 'bourseSurroundings') root.rotation.y = BOURSE_ROTATION; // main facade faces Place de la Bourse (bearing ~306 deg)
     build(root);
-    if (LANDMARK_PERF_MERGE_IDS.includes(id)) {
-      // The monumental hotspots (Grand-Place, Royal Palace, Palais de Justice) are built from
-      // hundreds of small meshes. Keep shadowing on the large architectural masses, but don't
-      // submit every tiny baluster, window trim, cobble and sign fitting to both sun-shadow
-      // cascades — then merge the static geometry per material so a frame standing in one of
-      // these locations costs a few dozen draw calls instead of hundreds.
+    // Every landmark is built from many small static meshes: merge them per material so a frame
+    // looking at one costs a few dozen draw calls instead of hundreds. The monumental hotspots
+    // additionally keep shadowing on the large architectural masses only — don't submit every
+    // tiny baluster, window trim, cobble and sign fitting to both sun-shadow cascades.
+    const hotspot = LANDMARK_PERF_MERGE_IDS.includes(id);
+    if (hotspot) {
       const detailSize = new THREE.Vector3();
       root.traverse((object) => {
         if (!object.isMesh || !object.geometry) return;
@@ -154,8 +154,8 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         object.castShadow = shadowFlags.castShadow;
         object.receiveShadow = shadowFlags.receiveShadow;
       });
-      mergeStaticGeometry(root, { shadowFlags: (maxExtent) => landmarkShadowFlags(false, maxExtent) });
     }
+    mergeStaticGeometry(root, { shadowFlags: hotspot ? (maxExtent) => landmarkShadowFlags(false, maxExtent) : null });
     colliders.push(...createBrusselsLandmarkColliders(id, p, root.rotation.y, root.position.y));
     group.add(root);
     landmarks[id] = { group: root, anchor };

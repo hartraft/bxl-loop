@@ -1,5 +1,5 @@
 // tools/perf-loops.mjs — frame-loop benchmark for the performance-critical landmark
-// hotspots (Grand-Place, Royal Palace, Palais de Justice).
+// hotspots (Grand-Place, Royal Palace + surroundings, Palais de Justice, Bourse + surroundings).
 //
 // The container has no GPU, so this drives the real per-frame code paths that decide the
 // frame cost in those locations — js/scene-culling.js (chunk distance culling),
@@ -8,7 +8,7 @@
 // three.js, loaded straight from vendor/three), and runs LOOPS camera loops per
 // location, the way the animation loop in js/main.js does every frame.
 //
-//   node tools/perf-loops.mjs                 # 500 loops per location, human report
+//   node tools/perf-loops.mjs                 # 1000 loops per location, human report
 //   node tools/perf-loops.mjs --loops 60 --json
 //   node tools/perf-loops.mjs --no-merge        # baseline without the landmark merge
 //
@@ -29,7 +29,7 @@ const flagValue = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : fallback;
 };
-const LOOPS = Math.max(1, parseInt(flagValue('--loops', '500'), 10) || 500);
+const LOOPS = Math.max(1, parseInt(flagValue('--loops', '1000'), 10) || 1000);
 const JSON_OUT = args.includes('--json');
 const NO_MERGE = args.includes('--no-merge');
 const SEED = parseInt(flagValue('--seed', '20261126'), 10) >>> 0;
@@ -80,8 +80,9 @@ const { BRUSSELS_LANDMARK_ANCHORS, brusselsToWorld, PALAIS_DE_JUSTICE_ROTATION }
 // A deterministic scene shaped like the real build: per hotspot a landmark root with
 // hundreds of small meshes + repeated instanced ornaments (the guild-house pattern),
 // plus city-wide instanced prop layers spanning the whole map (what scene-culling chunks).
-const MESH_COUNT = { grandPlace: 240, royalPalace: 300, palaisDeJustice: 150 };
-const INSTANCED_COUNT = { grandPlace: 10, royalPalace: 14, palaisDeJustice: 16 };
+// shaped after the real builders' mesh-call counts per landmark section
+const MESH_COUNT = { grandPlace: 240, royalPalace: 300, palaceSurroundings: 220, palaisDeJustice: 150, bourse: 320, bourseSurroundings: 400 };
+const INSTANCED_COUNT = { grandPlace: 10, royalPalace: 14, palaceSurroundings: 12, palaisDeJustice: 16, bourse: 18, bourseSurroundings: 20 };
 const INSTANCE_SIZES = [2, 8, 40, 120, 315, 420, 700, 1500];
 
 function buildScene() {
@@ -145,7 +146,7 @@ function buildScene() {
       root.add(im);
     }
   }
-  // a few non-hotspot landmarks, unmerged, like the real builder leaves them
+  // a few smaller landmarks, merged too like the real builder now does for every landmark
   for (const id of ['mannekenPis', 'montDesArts', 'cathedral']) {
     const anchor = BRUSSELS_LANDMARK_ANCHORS[id];
     const p = brusselsToWorld(anchor.lat, anchor.lon);
@@ -196,26 +197,31 @@ function percentile(sorted, p) {
 function run() {
   const { scene, roots } = buildScene();
 
-  // the same post-build steps addLandmark() applies to the hotspot landmarks
+  // the same post-build steps addLandmark() now applies: detail shadow flags on the hotspot
+  // landmarks, then the per-material static merge on every landmark root
   const mergeStats = {};
-  for (const id of LANDMARK_PERF_MERGE_IDS) {
-    const root = scene.getObjectByName(id);
-    const detailSize = new THREE.Vector3();
-    root.traverse((o) => {
-      if (!o.isMesh || !o.geometry) return;
-      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-      o.geometry.boundingBox.getSize(detailSize);
-      const maxExtent = Math.max(
-        detailSize.x * Math.abs(o.scale.x),
-        detailSize.y * Math.abs(o.scale.y),
-        detailSize.z * Math.abs(o.scale.z)
-      );
-      const flags = landmarkShadowFlags(o.isInstancedMesh, maxExtent);
-      o.castShadow = flags.castShadow;
-      o.receiveShadow = flags.receiveShadow;
-    });
+  const landmarksGroup = scene.getObjectByName('BrusselsLandmarks');
+  for (const root of landmarksGroup.children) {
+    const id = root.name;
+    const hotspot = LANDMARK_PERF_MERGE_IDS.includes(id);
+    if (hotspot) {
+      const detailSize = new THREE.Vector3();
+      root.traverse((o) => {
+        if (!o.isMesh || !o.geometry) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        o.geometry.boundingBox.getSize(detailSize);
+        const maxExtent = Math.max(
+          detailSize.x * Math.abs(o.scale.x),
+          detailSize.y * Math.abs(o.scale.y),
+          detailSize.z * Math.abs(o.scale.z)
+        );
+        const flags = landmarkShadowFlags(o.isInstancedMesh, maxExtent);
+        o.castShadow = flags.castShadow;
+        o.receiveShadow = flags.receiveShadow;
+      });
+    }
     if (!NO_MERGE) {
-      mergeStats[id] = mergeStaticGeometry(root, { shadowFlags: (maxExtent) => landmarkShadowFlags(false, maxExtent) });
+      mergeStats[id] = mergeStaticGeometry(root, { shadowFlags: hotspot ? (maxExtent) => landmarkShadowFlags(false, maxExtent) : null });
     }
   }
 
@@ -228,11 +234,17 @@ function run() {
   const _wp = new THREE.Vector3();
   const triCount = (geo) => (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
 
-  const locations = LANDMARK_PERF_MERGE_IDS.map((id) => {
+  // one benchmark stop per unique anchor (surroundings share their landmark's anchor)
+  const byAnchor = new Map();
+  for (const id of LANDMARK_PERF_MERGE_IDS) {
     const anchor = BRUSSELS_LANDMARK_ANCHORS[id];
     const p = brusselsToWorld(anchor.lat, anchor.lon);
-    return { id, x: p.x, z: p.z };
-  });
+    const key = `${Math.round(p.x)},${Math.round(p.z)}`;
+    let loc = byAnchor.get(key);
+    if (!loc) { loc = { ids: [], x: p.x, z: p.z }; byAnchor.set(key, loc); }
+    loc.ids.push(id);
+  }
+  const locations = [...byAnchor.values()].map((l) => ({ id: l.ids.join('+'), x: l.x, z: l.z }));
 
   const results = [];
   for (const loc of locations) {

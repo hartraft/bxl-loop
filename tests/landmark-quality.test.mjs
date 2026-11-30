@@ -12,9 +12,13 @@ import {
 import { grandPlaceShadowFlags as legacyShadowFlags, isWithinGrandPlacePerformanceZone as legacyZone } from '../js/grand-place-quality.mjs';
 import { BRUSSELS_LANDMARK_ANCHORS, brusselsToWorld } from '../js/brussels-frame.js';
 
-test('the performance zones cover exactly the three monumental hotspots', () => {
-  assert.deepEqual([...LANDMARK_PERF_MERGE_IDS].sort(), ['grandPlace', 'palaisDeJustice', 'royalPalace']);
+test('the performance zones cover exactly the monumental hotspots and their surroundings', () => {
+  assert.deepEqual([...LANDMARK_PERF_MERGE_IDS].sort(),
+    ['bourse', 'bourseSurroundings', 'grandPlace', 'palaceSurroundings', 'palaisDeJustice', 'royalPalace']);
   assert.deepEqual(Object.keys(LANDMARK_PERFORMANCE_ZONES).sort(), [...LANDMARK_PERF_MERGE_IDS].sort());
+  for (const id of LANDMARK_PERF_MERGE_IDS) {
+    assert.ok(Number.isFinite(LANDMARK_PERFORMANCE_ZONES[id].r2) && LANDMARK_PERFORMANCE_ZONES[id].radius > 0, `${id} has a radius`);
+  }
 });
 
 test('each zone is centred on its landmark anchor in world metres', () => {
@@ -28,12 +32,28 @@ test('each zone is centred on its landmark anchor in world metres', () => {
 });
 
 test('standing on each hotspot is inside its zone; the far canal is outside all of them', () => {
+  // zones sharing an anchor (palace + surroundings, bourse + surroundings) overlap, so test
+  // per anchor group: inside each member's radius, outside beyond the group's largest radius
+  const byAnchor = new Map();
   for (const id of LANDMARK_PERF_MERGE_IDS) {
     const zone = LANDMARK_PERFORMANCE_ZONES[id];
-    assert.equal(isWithinLandmarkPerformanceZone(zone.x, zone.z), true, `${id} centre inside`);
-    assert.equal(landmarkPerformanceZoneAt(zone.x, zone.z), id);
-    assert.equal(isWithinLandmarkPerformanceZone(zone.x + zone.radius, zone.z), true, `${id} edge inside`);
-    assert.equal(isWithinLandmarkPerformanceZone(zone.x + zone.radius + 1, zone.z), false, `${id} just outside`);
+    const key = `${zone.x},${zone.z}`;
+    let g = byAnchor.get(key);
+    if (!g) { g = { x: zone.x, z: zone.z, ids: [], maxR: 0 }; byAnchor.set(key, g); }
+    g.ids.push(id);
+    g.maxR = Math.max(g.maxR, zone.radius);
+  }
+  for (const g of byAnchor.values()) {
+    assert.equal(isWithinLandmarkPerformanceZone(g.x, g.z), true, `${g.ids.join('+')} centre inside`);
+    for (const id of g.ids) {
+      const zone = LANDMARK_PERFORMANCE_ZONES[id];
+      assert.equal(isWithinLandmarkPerformanceZone(zone.x + zone.radius, zone.z), true, `${id} edge inside`);
+    }
+    assert.equal(isWithinLandmarkPerformanceZone(g.x + g.maxR + 1, g.z), false, `${g.ids.join('+')} just outside its group`);
+  }
+  for (const id of LANDMARK_PERF_MERGE_IDS) {
+    const zone = LANDMARK_PERFORMANCE_ZONES[id];
+    assert.ok(LANDMARK_PERF_MERGE_IDS.includes(landmarkPerformanceZoneAt(zone.x, zone.z)), `${id} resolves at its centre`);
   }
   assert.equal(isWithinLandmarkPerformanceZone(3000, -3000), false);
   assert.equal(landmarkPerformanceZoneAt(3000, -3000), null);
