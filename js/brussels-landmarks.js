@@ -10668,6 +10668,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     prl.rotation.z = -Math.atan2(70 * 0.11, 5.8);
     const prr = box(g, 0.5, 15.2, 0.5, 3.9, 18.6, 496.5, materials.warmStone, 'Place Royale pediment raking cornice');
     prr.rotation.z = Math.atan2(70 * 0.11, 5.8);
+
+    // A dedication plaque adorns the front of the Godfrey pedestal.
+    box(g, 3, 1, 0.1, 0, 3, 503.06, materials.bronze, 'Godfrey pedestal plaque');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
