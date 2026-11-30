@@ -10729,6 +10729,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.5, 0.3, 30, side * 70, 21.1, 413.4, materials.roof, 'Palace of the Nation wing roof ridge');
     }
+
+    // A ridge strip crowns the main roof of the Palace of the Nation.
+    box(g, 0.6, 0.35, 40, 0, 21.6, 413, materials.roof, 'Palace of the Nation main roof ridge');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3904,3 +3904,7 @@ testCase('Palace of the Nation peristyle step treads', () => {
 testCase('Palace of the Nation wing roof ridges', () => {
   assert.match(palace, /'Palace of the Nation wing roof ridge'/);
 });
+
+testCase('Palace of the Nation main roof ridge', () => {
+  assert.match(palace, /'Palace of the Nation main roof ridge'/);
+});
