@@ -626,3 +626,10 @@ testCase('round 96: rue de la Loi strip west of the roundabout + Charlemagne bui
   assert.match(surroundings, /roadStrip\(150, -604, 150, -1100, 'Rue de la Loi strip/);
   assert.match(surroundings, /'Charlemagne building \(170 rue de la Loi, EC foreign affairs\)'/);
 });
+
+testCase('regression (CI pageerror "pierX is not defined"): the surroundings builder must not reference cinquantenaire-scoped identifiers', () => {
+  for (const ident of ['pierX', 'provinces', 'archRing', 'mosaicArtists', 'pedimentPrism', 'corinthColumn']) {
+    assert.ok(!surroundings.includes(ident), `surroundings must not reference ${ident} (defined only in the cinquantenaire builder)`);
+  }
+  assert.ok(!/\barch\./.test(surroundings) && !/\bq\./.test(surroundings), 'surroundings must not touch the arcade group q/arch');
+});

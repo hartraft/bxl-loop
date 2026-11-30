@@ -9969,7 +9969,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       bolls.name = 'Bollards at the arcade bases and gates (24)';
       const dummy = new THREE.Object3D();
       let nb = 0;
-      for (const x of pierX) {
+      for (const x of [-28, -9.333, 9.333, 28]) { // arcade pier x positions (local frame)
         for (const dx of [-4.4, 4.4]) {
           for (const face of [-1, 1]) {
             dummy.position.set(x + dx, 0.45, face * 7.6);
