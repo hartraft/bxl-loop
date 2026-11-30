@@ -7769,6 +7769,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.TorusGeometry(0.55, 0.07, 6, 12, Math.PI), moulding, bx, 6.15, facadeZ + 0.2, 'Wing arcade keystone garland');
       }
     }
+
+    // Springer blocks mark the foot of each of the five portico entrance arches.
+    for (let i = 0; i < 5; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 0.6, 0.3, -10 + i * 5 + side * 2.6, 8.5, centralFace + 0.3, ashlar, 'Portico arch springer');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -3564,3 +3564,7 @@ testCase('Central fanlight gold ring', () => {
 testCase('Wing arcade keystone garlands', () => {
   assert.match(palace, /'Wing arcade keystone garland'/);
 });
+
+testCase('Portico arch springers', () => {
+  assert.match(palace, /'Portico arch springer'/);
+});
