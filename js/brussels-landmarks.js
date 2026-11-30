@@ -8871,6 +8871,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 6.4, 0.5, 60.4, side * 36, 9.25, 500, materials.warmStone, 'Place Royale colonnade cornice');
     }
+
+    // Plinths base the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.5, 60.4, side * 36, 0.25, 500, materials.paleStone, 'Place Royale colonnade plinth');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
