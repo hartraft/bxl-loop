@@ -30458,6 +30458,264 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2951-3000: Cafe de la Bourse no. 78: per-window dressings, awning scallops (festons de store), menu boards
+    // monument.heritage.brussels buildings/30714 (balustrade au-dessus de l auvent, lucarnes a fronton brise); en.wikipedia Boulevard Anspach (no. 78)
+    {
+      const arr113_2951_0 = [
+        // Round 2951: awning scallop 6/6 along the store banne edge
+        [38, 4.5, 139.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.canvas, arr113_2951_0.length);
+        const dummy = new THREE.Object3D();
+        arr113_2951_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr113_2951_0.length;
+        im.name = 'Cafe de la Bourse awning scallops (festons du store banne)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr114_2951_1 = [
+        // Round 2952: menu board west of the Cafe entrance
+        [26, 1.5, 138.6],
+        // Round 2953: menu board east of the Cafe entrance
+        [42, 1.5, 138.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 1, 0.06), materials.dark, arr114_2951_1.length);
+        const dummy = new THREE.Object3D();
+        arr114_2951_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr114_2951_1.length;
+        im.name = 'Cafe de la Bourse menu boards (ardoises)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr115_2951_2 = [
+        // Round 2954: pediment ornament over window 1/6 at x=-45.0
+        [-45, 20.2, 150.4],
+        // Round 2955: pediment ornament over window 2/6 at x=-37.2
+        [-37.2, 20.2, 150.4],
+        // Round 2956: pediment ornament over window 3/6 at x=-29.4
+        [-29.4, 20.2, 150.4],
+        // Round 2957: pediment ornament over window 4/6 at x=-21.6
+        [-21.6, 20.2, 150.4],
+        // Round 2958: pediment ornament over window 5/6 at x=-13.8
+        [-13.8, 20.2, 150.4],
+        // Round 2959: pediment ornament over window 6/6 at x=-6.0
+        [-6, 20.2, 150.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 8, 6), materials.warmStone, arr115_2951_2.length);
+        const dummy = new THREE.Object3D();
+        arr115_2951_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr115_2951_2.length;
+        im.name = 'Ancienne Belgique window pediment ornaments (ornements)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr116_2951_3 = [
+        // Round 2960: marquee letter block 1/6 of the Ancienne Belgique sign
+        [-44, 20.1, 150.5],
+        // Round 2961: marquee letter block 2/6 of the Ancienne Belgique sign
+        [-40, 20.1, 150.5],
+        // Round 2962: marquee letter block 3/6 of the Ancienne Belgique sign
+        [-36, 20.1, 150.5],
+        // Round 2963: marquee letter block 4/6 of the Ancienne Belgique sign
+        [-32, 20.1, 150.5],
+        // Round 2964: marquee letter block 5/6 of the Ancienne Belgique sign
+        [-28, 20.1, 150.5],
+        // Round 2965: marquee letter block 6/6 of the Ancienne Belgique sign
+        [-24, 20.1, 150.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.6, 0.1), materials.gold, arr116_2951_3.length);
+        const dummy = new THREE.Object3D();
+        arr116_2951_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr116_2951_3.length;
+        im.name = 'Ancienne Belgique marquee letter blocks (enseigne)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr117_2951_4 = [
+        // Round 2966: gilded finial on the Ancienne Belgique cornice corner
+        [-47, 27.6, 142],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.4, 1.4, 8), materials.gold, arr117_2951_4.length);
+        const dummy = new THREE.Object3D();
+        arr117_2951_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr117_2951_4.length;
+        im.name = 'Ancienne Belgique corner finial';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr118_2951_5 = [
+        // Round 2967: Pathe Palace window 1/4 at x=44
+        [44, 8, 149.3],
+        // Round 2968: Pathe Palace window 2/4 at x=48
+        [48, 14, 149.3],
+        // Round 2969: Pathe Palace window 3/4 at x=52
+        [52, 8, 149.3],
+        // Round 2970: Pathe Palace window 4/4 at x=56
+        [56, 14, 149.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 3, 0.3), materials.glass, arr118_2951_5.length);
+        const dummy = new THREE.Object3D();
+        arr118_2951_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr118_2951_5.length;
+        im.name = 'Pathe Palace no. 85 windows (fenetres du cinema)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr119_2951_6 = [
+        // Round 2971: caryatid head west of the Bordiau building (Dillens 1872)
+        [-30, 16.2, 150.4],
+        // Round 2972: caryatid head east of the Bordiau building (Dillens 1872)
+        [10, 16.2, 150.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 6), materials.warmStone, arr119_2951_6.length);
+        const dummy = new THREE.Object3D();
+        arr119_2951_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr119_2951_6.length;
+        im.name = 'Bordiau caryatid heads (Dillens, no. 59-61)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr120_2951_7 = [
+        // Round 2973: caryatid body west of the Bordiau building
+        [-30, 14.3, 150.4],
+        // Round 2974: caryatid body east of the Bordiau building
+        [10, 14.3, 150.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 2.6, 0.3), materials.warmStone, arr120_2951_7.length);
+        const dummy = new THREE.Object3D();
+        arr120_2951_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr120_2951_7.length;
+        im.name = 'Bordiau caryatid bodies (Dillens, no. 59-61)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr121_2951_8 = [
+        // Round 2975: sign band of the former cafe Aux armes des brasseurs (Blomme 1939)
+        [-10, 5.5, 149.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(18, 0.8, 0.15), materials.enamelBlue, arr121_2951_8.length);
+        const dummy = new THREE.Object3D();
+        arr121_2951_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr121_2951_8.length;
+        im.name = 'Blomme 1939 sign band (enseigne Aux armes des brasseurs, no. 56-58)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr122_2951_9 = [
+        // Round 2976: Blomme corner quoin 1/4 at y=4
+        [-21, 4, 149.2],
+        // Round 2977: Blomme corner quoin 2/4 at y=8
+        [1, 8, 149.2],
+        // Round 2978: Blomme corner quoin 3/4 at y=12
+        [-21, 12, 149.2],
+        // Round 2979: Blomme corner quoin 4/4 at y=16
+        [1, 16, 149.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 1.2, 0.3), materials.paleStone, arr122_2951_9.length);
+        const dummy = new THREE.Object3D();
+        arr122_2951_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr122_2951_9.length;
+        im.name = 'Blomme 1939 corner quoins (chaines d angle, no. 56-58)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr123_2951_10 = [
+        // Round 2980: plaque of the former Marché au Beurre / Botermarkt (site of the palace)
+        [-10, 1.5, 41.8],
+        // Round 2981: plaque of the Recollets Franciscan convent (13th c., Bruxella 1238) under the palace
+        [10, 1.5, 41.8],
+        // Round 2982: plaque of the covering of the Senne (voûtement 1867-1871) under the square
+        [0, 1.5, 133.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.1, 0.08), materials.bronze, arr123_2951_10.length);
+        const dummy = new THREE.Object3D();
+        arr123_2951_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr123_2951_10.length;
+        im.name = 'Commemorative plaques on the square (plaques commémoratives)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr124_2951_11 = [
+        // Round 2983: rue Orts axis band segment 1/8 at z=52.0
+        [-38, 0.07, 52],
+        // Round 2984: rue Orts axis band segment 2/8 at z=54.5
+        [-38, 0.07, 54.5],
+        // Round 2985: rue Orts axis band segment 3/8 at z=57.0
+        [-38, 0.07, 57],
+        // Round 2986: rue Orts axis band segment 4/8 at z=59.5
+        [-38, 0.07, 59.5],
+        // Round 2987: rue Orts axis band segment 5/8 at z=62.0
+        [-38, 0.07, 62],
+        // Round 2988: rue Orts axis band segment 6/8 at z=64.5
+        [-38, 0.07, 64.5],
+        // Round 2989: rue Orts axis band segment 7/8 at z=67.0
+        [-38, 0.07, 67],
+        // Round 2990: rue Orts axis band segment 8/8 at z=69.5
+        [-38, 0.07, 69.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 0.1, 0.8), materials.pavingEdge, arr124_2951_11.length);
+        const dummy = new THREE.Object3D();
+        arr124_2951_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr124_2951_11.length;
+        im.name = 'Rue Auguste Orts axis band segments (bande de l axe Orts)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr125_2951_12 = [
+        // Round 2991: small lawn 1/6 between the boulevard trees at x=-70, z=121
+        [-70, 0.06, 121],
+        // Round 2992: small lawn 2/6 between the boulevard trees at x=-42, z=121
+        [-42, 0.06, 121],
+        // Round 2993: small lawn 3/6 between the boulevard trees at x=-14, z=121
+        [-14, 0.06, 121],
+        // Round 2994: small lawn 4/6 between the boulevard trees at x=14, z=121
+        [14, 0.06, 121],
+        // Round 2995: small lawn 5/6 between the boulevard trees at x=42, z=121
+        [42, 0.06, 121],
+        // Round 2996: small lawn 6/6 between the boulevard trees at x=70, z=121
+        [70, 0.06, 121],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.12, 5), materials.green, arr125_2951_12.length);
+        const dummy = new THREE.Object3D();
+        arr125_2951_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr125_2951_12.length;
+        im.name = 'Boulevard small lawns (petits parcs / espaces verts)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr126_2951_13 = [
+        // Round 2997: bike rack arch 1/8 at the Bourse bike parking (x=26.0, z=104)
+        [26, 0, 104, 1.571, 0, 0],
+        // Round 2998: bike rack arch 2/8 at the Bourse bike parking (x=27.5, z=104)
+        [27.5, 0, 104, 1.571, 0, 0],
+        // Round 2999: bike rack arch 3/8 at the Bourse bike parking (x=29.0, z=104)
+        [29, 0, 104, 1.571, 0, 0],
+        // Round 3000: bike rack arch 4/8 at the Bourse bike parking (x=30.5, z=104)
+        [30.5, 0, 104, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.5, 0.03, 6, 12, Math.PI), materials.dark, arr126_2951_13.length);
+        const dummy = new THREE.Object3D();
+        arr126_2951_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr126_2951_13.length;
+        im.name = 'Bike parking rack arches (arceaux du parking velo)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

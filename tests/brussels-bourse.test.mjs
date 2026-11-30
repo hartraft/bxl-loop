@@ -1460,4 +1460,22 @@ testCase('rounds 2901-2950: 1949 De Heu building: extra window rows (upper floor
   assert.ok(source.includes("Cafe de la Bourse awning scallops (festons du store banne)"), 'missing mesh name: Cafe de la Bourse awning scallops (festons du store banne)');
 });
 
+testCase('rounds 2951-3000: Cafe de la Bourse no. 78: per-window dressings, awning scallops (festons de store), menu boards', () => {
+  for (let r = 2951; r <= 3000; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Cafe de la Bourse awning scallops (festons du store banne)"), 'missing mesh name: Cafe de la Bourse awning scallops (festons du store banne)');
+  assert.ok(source.includes("Cafe de la Bourse menu boards (ardoises)"), 'missing mesh name: Cafe de la Bourse menu boards (ardoises)');
+  assert.ok(source.includes("Ancienne Belgique window pediment ornaments (ornements)"), 'missing mesh name: Ancienne Belgique window pediment ornaments (ornements)');
+  assert.ok(source.includes("Ancienne Belgique marquee letter blocks (enseigne)"), 'missing mesh name: Ancienne Belgique marquee letter blocks (enseigne)');
+  assert.ok(source.includes("Ancienne Belgique corner finial"), 'missing mesh name: Ancienne Belgique corner finial');
+  assert.ok(source.includes("Pathe Palace no. 85 windows (fenetres du cinema)"), 'missing mesh name: Pathe Palace no. 85 windows (fenetres du cinema)');
+  assert.ok(source.includes("Bordiau caryatid heads (Dillens, no. 59-61)"), 'missing mesh name: Bordiau caryatid heads (Dillens, no. 59-61)');
+  assert.ok(source.includes("Bordiau caryatid bodies (Dillens, no. 59-61)"), 'missing mesh name: Bordiau caryatid bodies (Dillens, no. 59-61)');
+  assert.ok(source.includes("Blomme 1939 sign band (enseigne Aux armes des brasseurs, no. 56-58)"), 'missing mesh name: Blomme 1939 sign band (enseigne Aux armes des brasseurs, no. 56-58)');
+  assert.ok(source.includes("Blomme 1939 corner quoins (chaines d angle, no. 56-58)"), 'missing mesh name: Blomme 1939 corner quoins (chaines d angle, no. 56-58)');
+  assert.ok(source.includes("Commemorative plaques on the square (plaques commémoratives)"), 'missing mesh name: Commemorative plaques on the square (plaques commémoratives)');
+  assert.ok(source.includes("Rue Auguste Orts axis band segments (bande de l axe Orts)"), 'missing mesh name: Rue Auguste Orts axis band segments (bande de l axe Orts)');
+  assert.ok(source.includes("Boulevard small lawns (petits parcs / espaces verts)"), 'missing mesh name: Boulevard small lawns (petits parcs / espaces verts)');
+  assert.ok(source.includes("Bike parking rack arches (arceaux du parking velo)"), 'missing mesh name: Bike parking rack arches (arceaux du parking velo)');
+});
+
 // __MORE_BOURSE_TESTS__
