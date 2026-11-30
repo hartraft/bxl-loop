@@ -2767,3 +2767,7 @@ testCase('kerbs edge both sides of the Place Royale facade door step', () => {
 testCase('entablature bands crown the Place Royale side colonnades', () => {
   assert.match(palace, /'Place Royale colonnade entablature'/);
 });
+
+testCase('a step leads up to the south avant-corps axial door', () => {
+  assert.match(palace, /'South door step'/);
+});

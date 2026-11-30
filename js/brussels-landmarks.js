@@ -7245,6 +7245,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.9, 3.4, 0.9, side * 13.2, 1.7 + q * 4, -63.62, stone, 'South avant-corps corner quoin');
       }
     }
+
+    // A step leads up to the axial door of the palace south rear avant-corps.
+    box(g, 5, 0.25, 1.0, 0, 0.12, -64.2, ashlar, 'South door step');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
