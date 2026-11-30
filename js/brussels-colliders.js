@@ -49,14 +49,19 @@ const palaisDeJustice = [
   { name: 'ascenseur Place Poelaert shaft south', x: 88, z: 124, hx: 2.2, hz: 2.2, maxY: 14.6 },
   // Surrounding buildings of the place: Mérode-Westerloo hôtel (east side) and the former
   // hôtel La Régence (north side toward rue de la Régence).
-  // Hipped roofs slope from peak to eaves, so landing bounds are stepped rings (wall at eave
-  // height, mid ring, apex) instead of the peak height across the full footprint.
-  { name: 'hôtel de Mérode-Westerloo walls', x: -88, z: 138, hx: 15.5, hz: 17, maxY: 25 },
-  { name: 'hôtel de Mérode-Westerloo roof mid', x: -88, z: 138, hx: 10, hz: 11, maxY: 29 },
-  { name: 'hôtel de Mérode-Westerloo roof apex', x: -88, z: 138, hx: 5, hz: 5.5, maxY: 32 },
-  { name: 'ancien hôtel La Régence walls', x: -30, z: 172, hx: 18, hz: 14, maxY: 22.2 },
-  { name: 'ancien hôtel La Régence roof mid', x: -30, z: 172, hx: 9, hz: 7.5, maxY: 26.5 },
-  { name: 'ancien hôtel La Régence roof apex', x: -30, z: 172, hx: 4.5, hz: 4, maxY: 30.2 }
+  // Hipped roofs slope from peak to eaves, so landing bounds are concentric rings whose maxY
+  // follows the cone slope (roof height at each ring's outer edge), not the peak across all.
+  // Mérode cone: peak 32, eaves 25, R 15.5. La Régence cone: peak 30.2, eaves 22.2, R 14.
+  { name: 'hôtel de Mérode-Westerloo roof r15.5', x: -88, z: 138, hx: 15.5, hz: 17, maxY: 25 },
+  { name: 'hôtel de Mérode-Westerloo roof r12', x: -88, z: 138, hx: 12, hz: 13, maxY: 26.58 },
+  { name: 'hôtel de Mérode-Westerloo roof r8.5', x: -88, z: 138, hx: 8.5, hz: 9.5, maxY: 28.19 },
+  { name: 'hôtel de Mérode-Westerloo roof r5', x: -88, z: 138, hx: 5, hz: 6, maxY: 29.74 },
+  { name: 'hôtel de Mérode-Westerloo roof r2', x: -88, z: 138, hx: 2, hz: 2.5, maxY: 31.1 },
+  { name: 'ancien hôtel La Régence roof r14', x: -30, z: 172, hx: 18, hz: 14, maxY: 22.2 },
+  { name: 'ancien hôtel La Régence roof r10.5', x: -30, z: 172, hx: 10.5, hz: 10.5, maxY: 24.2 },
+  { name: 'ancien hôtel La Régence roof r7', x: -30, z: 172, hx: 7, hz: 7, maxY: 26.2 },
+  { name: 'ancien hôtel La Régence roof r3.5', x: -30, z: 172, hx: 3.5, hz: 3.5, maxY: 28.2 },
+  { name: 'ancien hôtel La Régence roof r1', x: -30, z: 172, hx: 1, hz: 1, maxY: 29.77 }
 ];
 
 const montDesArts = [

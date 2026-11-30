@@ -9047,6 +9047,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // a great bluestone obelisk on a raised platform, crowned by a gilded royal crown ringed by
     // four soldiers, with a bronze winged Victory at its foot.
     box(g, 14, 2.5, 14, -35, 1.55, 135, bluestone, 'Infantry monument raised platform');
+    for (let i = 0; i < 3; i++) box(g, 16 - i * 2, 0.5, 1.6, -35, 0.25 + i * 0.5, 127.2 - i * 1.6, bluestone, 'Infantry monument platform steps');
     const obelisk = mesh(g, new THREE.CylinderGeometry(3.2, 5.4, 26, 4), bluestone, -35, 15.8, 135, 'Infantry monument bluestone obelisk');
     obelisk.rotation.y = Math.PI / 4;
     mesh(g, new THREE.TorusGeometry(2.6, 0.5, 10, 20), gilded, -35, 29.4, 135, 'Gilded royal crown on obelisk');
@@ -9112,6 +9113,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const z of [61.5, -61.5]) {
       box(g, 150, 3.6, 8, 0, 35.4, z, slate, 'Range mansard attic storey (invisible from the street)');
       box(g, 152, 0.6, 8.6, 0, 37.5, z, zinc, 'Range mansard roof');
+      // Pedimented dormers (lucarnes à fronton) along the mansard roofs.
+      for (let x = -66; x <= 66; x += 12) {
+        box(g, 2.4, 2.8, 1.4, x, 38.6, z, light, 'Mansard dormer (lucarne à fronton)');
+        const dp = new THREE.Shape();
+        dp.moveTo(-1.7, 0); dp.lineTo(0, 1.2); dp.lineTo(1.7, 0); dp.closePath();
+        mesh(g, new THREE.ExtrudeGeometry(dp, { depth: 1.5, bevelEnabled: false }), light, x, 40.0, z, 'Mansard dormer pediment');
+      }
     }
     // Surrounding buildings of the real place: the Hôtel de Mérode-Westerloo (no 6 place
     // Poelaert / 23 rue aux Laines, classé 1997) on the east side of the esplanade...
