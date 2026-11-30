@@ -4172,3 +4172,7 @@ testCase('Dome drum oculus frames', () => {
 testCase('Rear wing cornice modillions', () => {
   assert.match(palace, /'Rear wing cornice modillion'/);
 });
+
+testCase('South avant-corps cornice water table', () => {
+  assert.match(palace, /'South avant-corps cornice water table'/);
+});

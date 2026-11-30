@@ -8133,6 +8133,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.35, 0.45, 0.45, side * 45, 17.9, -33 + dz, moulding, 'Rear wing cornice modillion');
       }
     }
+
+    // A water-table slab tops the south avant-corps cornice.
+    box(g, 27.4, 0.14, 8.2, 0, 20.9, -60, ashlar, 'South avant-corps cornice water table');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
