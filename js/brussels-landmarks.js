@@ -11250,6 +11250,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A small flag flies from the Royal Stables gatehouse pediment.
     cylinder(g, 0.05, 0.05, 3.2, -70, 19.8, -68.95, materials.bronze, 8).name = 'Royal Stables gate flagpole';
     box(g, 1.4, 0.9, 0.04, -69.3, 21.0, -68.95, materials.gold, 'Royal Stables gate flag');
+
+    // Glass globes crown the lamps of the Place du Trône.
+    for (const lx of [-132, -108]) {
+      for (const lz of [-52, -68]) {
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, lx, 4.9, lz, 'Place du Trône lamp globe');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
