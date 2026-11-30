@@ -15771,6 +15771,126 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 575: forecourt surface water channel (caniveau) along the hoarding.
     box(g, 140, 0.06, 0.5, 40, 0.36, 90.2, materials.dark, 'GdN forecourt hoarding drainage channel');
+    // Round 576: rue des Charbonniers paving link east from Place du Nord (x 270..332).
+    box(g, 62, 0.3, 15, 301, 0.15, 62, materials.pavingA, 'GdN rue des Charbonniers paving link');
+    // Round 577: rue des Charbonniers kerbs.
+    box(g, 62, 0.25, 0.5, 301, 0.32, 54.5, materials.pavingEdge, 'GdN rue des Charbonniers kerb north');
+    box(g, 62, 0.25, 0.5, 301, 0.32, 69.5, materials.pavingEdge, 'GdN rue des Charbonniers kerb south');
+    // Round 578: rue des Palais paving strip on the north side (z 88..96, x -170..-120).
+    box(g, 50, 0.3, 8, -145, 0.15, 92, materials.pavingB, 'GdN rue des Palais paving strip');
+    // Round 579: rue des Palais kerb.
+    box(g, 50, 0.25, 0.5, -145, 0.32, 88.2, materials.pavingEdge, 'GdN rue des Palais kerb');
+    // Round 580: enamel street plaque RUE DU PROGRES / PROGRESSSTRAAT at the forecourt corner.
+    box(g, 1.8, 0.5, 0.1, -104, 2.2, 20, materials.enamelBlue, 'GdN plaque rue du Progres / Progressstraat');
+    // Round 581: enamel street plaque RUE D'AERSCHOT / AERSCHOTSTRAAT at the south corner.
+    box(g, 1.8, 0.5, 0.1, 100, 2.2, -125, materials.enamelBlue, "GdN plaque rue d'Aerschot / Aerschotstraat");
+    // Round 582: plaque boulevard Simon Bolivar / Simon Bolivarlaan at x=70.
+    box(g, 1.8, 0.5, 0.1, 70, 2.2, -20, materials.enamelBlue, 'GdN plaque bd Simon Bolivar / Simon Bolivarlaan');
+    // Round 583: plaque boulevard du Roi Albert II / Koning Albert II-laan.
+    box(g, 2.2, 0.5, 0.1, 40, 2.2, -151, materials.enamelBlue, 'GdN plaque bd Roi Albert II / Koning Albert II-laan');
+    // Round 584: plaque rue des Charbonniers.
+    box(g, 1.6, 0.5, 0.1, 272, 2.2, 56, materials.enamelBlue, 'GdN plaque rue des Charbonniers');
+    // Round 585: zebra crossing at the forecourt entrance over rue du Progres (stripes along z).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.05, 21), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-24 + i * 6, 0.33, 105.5); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN zebra forecourt x rue du Progres';
+      g.add(zb);
+    }
+    // Round 586: zebra crossing at Place du Nord over rue du Progres.
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.05, 21), materials.plaster, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(200 + i * 6, 0.33, 105.5); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 10; zb.name = 'GdN zebra Place du Nord x rue du Progres';
+      g.add(zb);
+    }
+    // Round 587: zebra crossing over bd Simon Bolivar at the rue du Progres junction (stripes along x).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(21, 0.05, 0.7), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(70, 0.33, 97 + i * 2.4); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN zebra bd Bolivar x rue du Progres';
+      g.add(zb);
+    }
+    // Round 588: kerb ramps at the three crossings.
+    box(g, 3, 0.12, 1.4, 0, 0.36, 94.6, materials.pavingEdge, 'GdN kerb ramp forecourt crossing');
+    box(g, 3, 0.12, 1.4, 230, 0.36, 94.6, materials.pavingEdge, 'GdN kerb ramp Place du Nord crossing');
+    box(g, 1.4, 0.12, 3, 69.4, 0.36, 105.5, materials.pavingEdge, 'GdN kerb ramp bd Bolivar crossing');
+    // Round 589: stop sign (STOP) at the rue des Charbonniers junction.
+    cylinder(g, 0.06, 0.08, 3, 272, 1.5, 70.5, materials.dark, 8).name = 'GdN stop sign pole (STOP)';
+    {
+      const st = mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.08, 8), materials.canvas, 272, 3.2, 70.5, 'GdN stop sign (STOP) rue des Charbonniers');
+      st.rotation.x = Math.PI / 2;
+    }
+    // Round 590: yield sign (priorite a droite) at the Place du Nord west corner.
+    cylinder(g, 0.06, 0.08, 3, 196, 1.5, 40, materials.dark, 8).name = 'GdN yield sign pole';
+    {
+      const ys = mesh(g, new THREE.CylinderGeometry(0.5, 0.5, 0.06, 3), materials.plaster, 196, 3.1, 40, 'GdN yield sign (priorite a droite)');
+      ys.rotation.x = Math.PI / 2; ys.rotation.z = Math.PI;
+    }
+    // Round 591: one-way arrow signs (sens unique) along rue du Progres.
+    {
+      const ow = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.35, 0.08), materials.enamelBlue, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-60 + i * 40, 2.6, 116.5); d.updateMatrix(); ow.setMatrixAt(i, d.matrix); }
+      ow.count = 4; ow.name = 'GdN one-way signs (sens unique, rue du Progres)';
+      g.add(ow);
+    }
+    // Round 592: no-entry sign (acces interdit) at the bd Roi Albert II service entry.
+    cylinder(g, 0.06, 0.08, 2.4, 20, 1.2, -150.5, materials.dark, 8).name = 'GdN no-entry sign pole';
+    {
+      const ne = mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.06, 20), materials.canvas, 20, 2.4, -150.5, 'GdN no-entry sign (acces interdit) bd Roi Albert II');
+      ne.rotation.x = Math.PI / 2;
+    }
+    // Round 593: bus lane marking (BUS) on rue du Progres.
+    box(g, 30, 0.05, 1.2, -40, 0.33, 113, materials.plaster, 'GdN bus lane marking (BUS) rue du Progres');
+    // Round 594: cycle lane (piste cyclable) red strip along bd Roi Albert II.
+    box(g, 180, 0.05, 2, 40, 0.33, -165, materials.canvas, 'GdN cycle lane strip bd Roi Albert II (piste cyclable)');
+    // Round 595: cycle pictograms along that lane.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.05, 0.9), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-50 + i * 18, 0.34, -165); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 8; cp.name = 'GdN cycle pictograms bd Roi Albert II';
+      g.add(cp);
+    }
+    // Round 596: parking lines along the south side of rue du Progres.
+    {
+      const pk = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.04, 5), materials.plaster, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-90 + i * 6, 0.32, 96.8); d.updateMatrix(); pk.setMatrixAt(i, d.matrix); }
+      pk.count = 12; pk.name = 'GdN parking lines rue du Progres';
+      g.add(pk);
+    }
+    // Round 597: loading zone markings (zone de livraison) on rue du Progres near Place du Nord.
+    box(g, 12, 0.05, 3, 150, 0.33, 100, materials.ochre, 'GdN loading zone markings (zone de livraison) rue du Progres');
+    // Round 598: street manholes (trappes) on the Quartier Nord streets.
+    {
+      const mh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.4, 0.05, 14), materials.dark, 8);
+      const d = new THREE.Object3D();
+      const pts = [[-40, 100], [0, 108], [60, 100], [230, 50], [270, 62], [70, 105], [-145, 92], [40, -155]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.32, z); d.updateMatrix(); mh.setMatrixAt(i, d.matrix); });
+      mh.count = 8; mh.name = 'GdN street manholes (trappes)';
+      g.add(mh);
+    }
+    // Round 599: kerb gullies (avaloirs) along rue du Progres.
+    {
+      const gu = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.04, 0.3), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 20, 0.32, 94.6); d.updateMatrix(); gu.setMatrixAt(i, d.matrix); }
+      gu.count = 8; gu.name = 'GdN kerb gullies (avaloirs)';
+      g.add(gu);
+    }
+    // Round 600: bollards (potelets) along the forecourt hoarding line.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.9, 8), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-100 + i * 18, 0.45, 92); d.updateMatrix(); bo.setMatrixAt(i, d.matrix); }
+      bo.count = 12; bo.name = 'GdN forecourt bollards (potelets)';
+      g.add(bo);
+    }
     // __GDN_SURR_ROUNDS__
   });
 

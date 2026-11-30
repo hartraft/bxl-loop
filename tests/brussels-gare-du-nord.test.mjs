@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 575;
+const EXPECTED_ROUNDS = 600;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -794,4 +794,37 @@ testCase('rounds 561-575: wayfinding totem + map screen, CCTV pole + head, fire 
   assert.match(surroundings, /'GdN forecourt district map panel/);
   assert.match(surroundings, /bn\.name = 'GdN forecourt planter-line bins/);
   assert.match(surroundings, /'GdN forecourt hoarding drainage channel'/);
+});
+
+testCase('rounds 576-587: Quartier Nord links (rue des Charbonniers, rue des Palais), enamel street plaques, 3 zebra crossings', () => {
+  assert.match(surroundings, /'GdN rue des Charbonniers paving link'/);
+  assert.match(surroundings, /'GdN rue des Charbonniers kerb north'/);
+  assert.match(surroundings, /'GdN rue des Palais paving strip'/);
+  assert.match(surroundings, /'GdN rue des Palais kerb'/);
+  assert.match(surroundings, /'GdN plaque rue du Progres \/ Progressstraat'/);
+  assert.match(surroundings, /plaque rue d'Aerschot \/ Aerschotstraat/);
+  assert.match(surroundings, /'GdN plaque bd Simon Bolivar \/ Simon Bolivarlaan'/);
+  assert.match(surroundings, /'GdN plaque bd Roi Albert II \/ Koning Albert II-laan'/);
+  assert.match(surroundings, /'GdN plaque rue des Charbonniers'/);
+  assert.match(surroundings, /zb\.name = 'GdN zebra forecourt x rue du Progres'/);
+  assert.match(surroundings, /zb\.name = 'GdN zebra Place du Nord x rue du Progres'/);
+  assert.match(surroundings, /zb\.name = 'GdN zebra bd Bolivar x rue du Progres'/);
+});
+
+testCase('rounds 588-600: kerb ramps, stop/yield/no-entry/one-way signs, bus lane + cycle lane + pictograms, parking/loading lines, manholes, gullies, bollards', () => {
+  assert.match(surroundings, /'GdN kerb ramp forecourt crossing'/);
+  assert.match(surroundings, /'GdN kerb ramp Place du Nord crossing'/);
+  assert.match(surroundings, /'GdN kerb ramp bd Bolivar crossing'/);
+  assert.match(surroundings, /'GdN stop sign \(STOP\) rue des Charbonniers'/);
+  assert.match(surroundings, /'GdN yield sign \(priorite a droite\)'/);
+  assert.match(surroundings, /ow\.name = 'GdN one-way signs \(sens unique, rue du Progres\)'/);
+  assert.match(surroundings, /'GdN no-entry sign \(acces interdit\) bd Roi Albert II'/);
+  assert.match(surroundings, /'GdN bus lane marking \(BUS\) rue du Progres'/);
+  assert.match(surroundings, /'GdN cycle lane strip bd Roi Albert II \(piste cyclable\)'/);
+  assert.match(surroundings, /cp\.name = 'GdN cycle pictograms bd Roi Albert II'/);
+  assert.match(surroundings, /pk\.name = 'GdN parking lines rue du Progres'/);
+  assert.match(surroundings, /'GdN loading zone markings \(zone de livraison\) rue du Progres'/);
+  assert.match(surroundings, /mh\.name = 'GdN street manholes \(trappes\)'/);
+  assert.match(surroundings, /gu\.name = 'GdN kerb gullies \(avaloirs\)'/);
+  assert.match(surroundings, /bo\.name = 'GdN forecourt bollards \(potelets\)'/);
 });
