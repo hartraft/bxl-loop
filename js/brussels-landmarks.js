@@ -9830,6 +9830,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 2.6, 0.24, 0.3, wx, 13.4, 50.1, materials.warmStone, 'BELvue north window lintel');
       box(g, 2.6, 0.2, 0.35, wx, 8.6, 50.1, materials.warmStone, 'BELvue north window sill');
     }
+
+    // Low pitched roofs cap the two side colonnades of the Place Royale.
+    for (const side of [-1, 1]) {
+      box(g, 7, 0.5, 61, side * 36, 9.25, 500, materials.roof, 'Place Royale colonnade roof');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

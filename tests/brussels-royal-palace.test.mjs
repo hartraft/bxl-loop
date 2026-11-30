@@ -3218,3 +3218,7 @@ testCase('lintels and sills frame the BELvue north windows', () => {
   assert.match(palace, /'BELvue north window lintel'/);
   assert.match(palace, /'BELvue north window sill'/);
 });
+
+testCase('pitched roofs cap the Place Royale colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade roof'/);
+});
