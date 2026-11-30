@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 850;
+const EXPECTED_ROUNDS = 875;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1144,4 +1144,37 @@ testCase('rounds 839-850: bust spotlight, Albert II sett patches + hedge trim, s
   assert.match(surroundings, /'GdN rue des Charbonniers service hatch \(trappe\)'/);
   assert.match(surroundings, /'GdN rue des Charbonniers kerb ramp east'/);
   assert.match(surroundings, /ev\.name = 'GdN Place du Nord event sockets \(prises evenementielles\)'/);
+});
+
+testCase('rounds 851-862: hoarding corner posts/caps, walkway entrance/exit arches, floor joints + skirting, cab frame, ladder rungs + cage rings, beacon, hoist tower + cage', () => {
+  assert.match(surroundings, /'GdN hoarding corner post west'/);
+  assert.match(surroundings, /'GdN hoarding corner cap east'/);
+  assert.match(surroundings, /'GdN walkway entrance lintel'/);
+  assert.match(surroundings, /'GdN walkway exit lintel'/);
+  assert.match(surroundings, /wj\.name = 'GdN walkway floor joints'/);
+  assert.match(surroundings, /wp\.name = 'GdN walkway skirting \(plinthe\)'/);
+  assert.match(surroundings, /'GdN crane cab window frame'/);
+  assert.match(surroundings, /lr\.name = 'GdN crane ladder rungs'/);
+  assert.match(surroundings, /lc\.name = 'GdN crane ladder cage rings'/);
+  assert.match(surroundings, /'GdN crane beacon mast'/);
+  assert.match(surroundings, /'GdN crane top beacon'/);
+  assert.match(surroundings, /'GdN site hoist tower \(monte-charge\)'/);
+  assert.match(surroundings, /'GdN monte-charge cage'/);
+});
+
+testCase('rounds 863-875: site bungalow (body/windows/door/steps/AC), fence posts + mesh, gate arm + motor, lighting mast + heads/base, pallets, pipes', () => {
+  assert.match(surroundings, /'GdN site office bungalow \(chantier\)'/);
+  assert.match(surroundings, /bw\.name = 'GdN bungalow windows'/);
+  assert.match(surroundings, /'GdN bungalow door'/);
+  assert.match(surroundings, /'GdN bungalow steps'/);
+  assert.match(surroundings, /'GdN bungalow AC unit'/);
+  assert.match(surroundings, /fp\.name = 'GdN site fence posts \(cloture\)'/);
+  assert.match(surroundings, /fm\.name = 'GdN site fence mesh panels'/);
+  assert.match(surroundings, /'GdN site gate barrier arm \(barriere levante\)'/);
+  assert.match(surroundings, /'GdN gate motor housing'/);
+  assert.match(surroundings, /'GdN site lighting mast \(mat eclairage\)'/);
+  assert.match(surroundings, /mh\.name = 'GdN site mast light heads'/);
+  assert.match(surroundings, /name = 'GdN site mast base'/);
+  assert.match(surroundings, /pl\.name = 'GdN site material pallets \(palettes\)'/);
+  assert.match(surroundings, /pp\.name = 'GdN site stacked pipes \(tuyaux\)'/);
 });

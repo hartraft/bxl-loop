@@ -17317,6 +17317,127 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       ev.count = 4; ev.name = 'GdN Place du Nord event sockets (prises evenementielles)';
       g.add(ev);
     }
+    // Round 851: corner posts of the hoarding.
+    box(g, 0.4, 3.2, 0.4, -105, 1.6, 90.4, materials.dark, 'GdN hoarding corner post west');
+    box(g, 0.4, 3.2, 0.4, 105, 1.6, 90.4, materials.dark, 'GdN hoarding corner post east');
+    // Round 852: corner caps.
+    box(g, 0.5, 0.15, 0.5, -105, 3.25, 90.4, materials.dark, 'GdN hoarding corner cap west');
+    box(g, 0.5, 0.15, 0.5, 105, 3.25, 90.4, materials.dark, 'GdN hoarding corner cap east');
+    // Round 853: entrance arch (portique) of the temporary walkway.
+    box(g, 0.15, 2.6, 0.15, -9.4, 1.3, 60, materials.dark, 'GdN walkway entrance post west');
+    box(g, 0.15, 2.6, 0.15, -6.6, 1.3, 60, materials.dark, 'GdN walkway entrance post east');
+    box(g, 3.2, 0.2, 0.2, -8, 2.65, 60, materials.dark, 'GdN walkway entrance lintel');
+    // Round 854: exit arch at the rue du Progres end.
+    box(g, 0.15, 2.6, 0.15, -9.4, 1.3, 90, materials.dark, 'GdN walkway exit post west');
+    box(g, 0.15, 2.6, 0.15, -6.6, 1.3, 90, materials.dark, 'GdN walkway exit post east');
+    box(g, 3.2, 0.2, 0.2, -8, 2.65, 90, materials.dark, 'GdN walkway exit lintel');
+    // Round 855: floor joints of the walkway.
+    {
+      const wj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 30), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-9, 0.36, 75); d.updateMatrix(); wj.setMatrixAt(0, d.matrix);
+      d.position.set(-7, 0.36, 75); d.updateMatrix(); wj.setMatrixAt(1, d.matrix);
+      wj.count = 2; wj.name = 'GdN walkway floor joints';
+      g.add(wj);
+    }
+    // Round 856: skirting (plinthes) along the walkway fence.
+    {
+      const wp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.15, 30), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-9.4, 0.4, 75); d.updateMatrix(); wp.setMatrixAt(0, d.matrix);
+      d.position.set(-6.6, 0.4, 75); d.updateMatrix(); wp.setMatrixAt(1, d.matrix);
+      wp.count = 2; wp.name = 'GdN walkway skirting (plinthe)';
+      g.add(wp);
+    }
+    // Round 857: crane cab window frame.
+    box(g, 1.2, 0.1, 1.2, 60, 41.5, 55, materials.dark, 'GdN crane cab window frame');
+    // Round 858: crane access ladder rungs.
+    {
+      const lr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.04, 0.04), materials.dark, 26);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 26; i++) { d.position.set(60.4, 2 + i * 1.5, 55); d.updateMatrix(); lr.setMatrixAt(i, d.matrix); }
+      lr.count = 26; lr.name = 'GdN crane ladder rungs';
+      g.add(lr);
+    }
+    // Round 859: ladder safety cage rings.
+    {
+      const lc = new THREE.InstancedMesh(new THREE.TorusGeometry(0.45, 0.03, 6, 12), materials.dark, 13);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 13; i++) { d.position.set(60.4, 2 + i * 3, 55); d.rotation.x = Math.PI / 2; d.updateMatrix(); lc.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      lc.count = 13; lc.name = 'GdN crane ladder cage rings';
+      g.add(lc);
+    }
+    // Round 860: aviation beacon mast + top beacon.
+    cylinder(g, 0.03, 0.04, 2, 60, 42.5, 55, materials.dark, 6).name = 'GdN crane beacon mast';
+    mesh(g, new THREE.SphereGeometry(0.1, 8, 6), materials.canvas, 60, 43.6, 55, 'GdN crane top beacon');
+    // Round 861: site hoist tower (monte-charge).
+    box(g, 2, 12, 2, 20, 6, 55, materials.dark, 'GdN site hoist tower (monte-charge)');
+    // Round 862: hoist cage.
+    box(g, 1.6, 2, 1.6, 20, 2, 55, materials.glass, 'GdN monte-charge cage');
+    // Round 863: site office bungalow (chantier).
+    box(g, 6, 3, 2.5, -60, 1.8, 60, materials.plaster, 'GdN site office bungalow (chantier)');
+    // Round 864: bungalow windows.
+    {
+      const bw = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.8, 0.06), materials.glass, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-62 + i * 2, 2.1, 61.3); d.updateMatrix(); bw.setMatrixAt(i, d.matrix); }
+      bw.count = 3; bw.name = 'GdN bungalow windows';
+      g.add(bw);
+    }
+    // Round 865: bungalow door.
+    box(g, 0.9, 2, 0.08, -57, 1.3, 61.3, materials.dark, 'GdN bungalow door');
+    // Round 866: bungalow steps.
+    box(g, 1.2, 0.2, 0.8, -57, 0.45, 62, materials.paleStone, 'GdN bungalow steps');
+    // Round 867: bungalow AC unit.
+    box(g, 0.8, 0.6, 0.4, -60, 3.3, 60, materials.dark, 'GdN bungalow AC unit');
+    // Round 868: site fence posts (cloture de chantier) along the east edge.
+    {
+      const fp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 2, 0.08), materials.dark, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-100 + i * 20, 1, 20); d.updateMatrix(); fp.setMatrixAt(i, d.matrix); }
+      fp.count = 11; fp.name = 'GdN site fence posts (cloture)';
+      g.add(fp);
+    }
+    // Round 869: fence mesh panels between the posts.
+    {
+      const fm = new THREE.InstancedMesh(new THREE.BoxGeometry(20, 1.8, 0.04), materials.slate, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-90 + i * 20, 1.3, 20.05); d.updateMatrix(); fm.setMatrixAt(i, d.matrix); }
+      fm.count = 11; fm.name = 'GdN site fence mesh panels';
+      g.add(fm);
+    }
+    // Round 870: site gate barrier arm (barriere levante).
+    mesh(g, new THREE.BoxGeometry(4, 0.15, 0.15), materials.canvas, -20, 1.6, 88.8, 'GdN site gate barrier arm (barriere levante)').rotation.z = 0.5;
+    // Round 871: gate motor housing.
+    box(g, 0.6, 0.8, 0.6, -22.5, 0.7, 88.8, materials.dark, 'GdN gate motor housing');
+    // Round 872: site lighting mast (mat d'eclairage).
+    cylinder(g, 0.12, 0.16, 10, -95, 5, 30, materials.dark, 8).name = 'GdN site lighting mast (mat eclairage)';
+    // Round 873: mast light heads + base.
+    {
+      const mh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.3, 0.2), materials.glass, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-96.5, 10.1, 30); d.updateMatrix(); mh.setMatrixAt(0, d.matrix);
+      d.position.set(-93.5, 10.1, 30); d.updateMatrix(); mh.setMatrixAt(1, d.matrix);
+      mh.count = 2; mh.name = 'GdN site mast light heads';
+      g.add(mh);
+    }
+    cylinder(g, 0.3, 0.4, 0.4, -95, 0.2, 30, materials.concrete, 10).name = 'GdN site mast base';
+    // Round 874: stacked material pallets (palettes).
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.1, 0.8), materials.warmStone, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-80 + i * 1.6, 0.35, 75); d.updateMatrix(); pl.setMatrixAt(i, d.matrix); }
+      pl.count = 5; pl.name = 'GdN site material pallets (palettes)';
+      g.add(pl);
+    }
+    // Round 875: stacked pipes (tuyaux) on site.
+    {
+      const pp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.15, 6, 10), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-40 + i * 0.5, 0.35, 80); d.rotation.z = Math.PI / 2; d.updateMatrix(); pp.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      pp.count = 8; pp.name = 'GdN site stacked pipes (tuyaux)';
+      g.add(pp);
+    }
     // __GDN_SURR_ROUNDS__
   });
 
