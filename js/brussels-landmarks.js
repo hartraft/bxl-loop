@@ -8668,6 +8668,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, side * 3.5, 5.2, lz, 'Rue Royale lamp globe');
       }
     }
+
+    // Arched arcade openings pierce the ground floor of the Place Royale facade block.
+    for (let i = 0; i < 9; i++) {
+      box(g, 3, 4.5, 0.3, -24 + i * 6, 2.25, 496.0, materials.dark, 'Place Royale arcade opening');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
