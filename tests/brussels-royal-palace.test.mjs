@@ -3132,3 +3132,8 @@ testCase('abacus blocks cap the Palace of the Nation peristyle columns', () => {
 testCase('gilded bosses cap the central fanlight radial bars', () => {
   assert.match(palace, /'Central fanlight radial bar cap'/);
 });
+
+testCase('glazed windows light the rear range rear wall', () => {
+  assert.match(palace, /'Rear range rear window'/);
+  assert.match(palace, /'Rear range rear window lintel'/);
+});

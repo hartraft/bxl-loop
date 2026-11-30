@@ -7496,6 +7496,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const ca = (ck - 1.5) * 0.55;
       mesh(g, new THREE.SphereGeometry(0.09, 8, 6), gilded, Math.sin(ca) * 2.0, 6.4 + Math.cos(ca) * 2.0, centralFace + 0.32, 'Central fanlight radial bar cap');
     }
+
+    // Glazed windows light the rear range on its south rear wall, overlooking the stables yard.
+    for (let rw = 0; rw < 10; rw++) {
+      const wx = -45 + rw * 10;
+      box(g, 2.4, 3.4, 0.12, wx, 11, -60.06, glass, 'Rear range rear window');
+      box(g, 2.8, 0.2, 0.18, wx, 12.8, -60.06, ashlar, 'Rear range rear window lintel');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
