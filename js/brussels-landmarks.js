@@ -7391,6 +7391,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Mullions divide the pavilion outer-face windows on both end pavilions.
+    for (const side of [-1, 1]) {
+      for (let f = 0; f < 2; f++) {
+        for (let i = 0; i < 3; i++) {
+          box(g, 0.06, 3.4, 0.08, side * 80.12, 13 + f * 5.5, -5 - i * 5, ashlar, 'Pavilion window mullion');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

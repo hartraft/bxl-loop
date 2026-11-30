@@ -2979,3 +2979,7 @@ testCase('lintels crown the pavilion outer-face windows', () => {
 testCase('stone archivolt rings crown the Place Royale arcade openings', () => {
   assert.match(palace, /'Place Royale arcade archivolt'/);
 });
+
+testCase('mullions divide the pavilion outer-face windows', () => {
+  assert.match(palace, /'Pavilion window mullion'/);
+});
