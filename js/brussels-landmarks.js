@@ -7845,6 +7845,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.9, 0.5, 0.5, x + qs * (wingW / 2 - 0.2), 0.85, facadeZ + 0.1, moulding, 'Wing plinth corner block');
       }
     }
+
+    // Corner posts strengthen the balustrade of the central corps roof terrasson.
+    for (const cx of [-11.8, 11.8]) {
+      for (const cz of [2.2, 9.8]) {
+        box(g, 0.3, 0.95, 0.3, cx, 24.3, cz, ashlar, 'Terrasson balustrade corner post');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

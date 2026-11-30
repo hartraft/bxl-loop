@@ -3664,3 +3664,7 @@ testCase('Portico arch archivolts', () => {
 testCase('Wing plinth corner blocks', () => {
   assert.match(palace, /'Wing plinth corner block'/);
 });
+
+testCase('Terrasson balustrade corner posts', () => {
+  assert.match(palace, /'Terrasson balustrade corner post'/);
+});
