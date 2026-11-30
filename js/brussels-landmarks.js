@@ -7758,6 +7758,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip crowns the slate roof of the south avant-corps.
     box(g, 27.7, 0.25, 0.5, 0, 21.9, -60, roof, 'South avant-corps roof cap');
+
+    // A gilded ring frames the semicircular fanlight over the central entrance.
+    mesh(g, new THREE.TorusGeometry(2.25, 0.09, 8, 32, Math.PI), gilded, 0, 6.4, centralFace + 0.34, 'Central fanlight gold ring');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

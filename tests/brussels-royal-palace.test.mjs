@@ -3556,3 +3556,7 @@ testCase('architraves span the Place Royale colonnades', () => {
 testCase('a cap strip crowns the south avant-corps roof', () => {
   assert.match(palace, /'South avant-corps roof cap'/);
 });
+
+testCase('Central fanlight gold ring', () => {
+  assert.match(palace, /'Central fanlight gold ring'/);
+});
