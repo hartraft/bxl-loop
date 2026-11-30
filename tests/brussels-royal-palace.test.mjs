@@ -2670,3 +2670,7 @@ testCase('jambs and lintel frame the south avant-corps axial door', () => {
 testCase('a glazed fanlight crowns the Place Royale facade door', () => {
   assert.match(palace, /'Place Royale door fanlight'/);
 });
+
+testCase('a bronze kick plate protects the Place Royale facade door', () => {
+  assert.match(palace, /'Place Royale door kick plate'/);
+});
