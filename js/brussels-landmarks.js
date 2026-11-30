@@ -10479,6 +10479,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 4, 0.7, 0.12, -20 + i * 5, 16.2, 401.9, materials.warmStone, 'Palace of the Nation frieze panel');
     }
+
+    // Modillions line the underside of the Academy Palace main cornice.
+    for (let dx = -32; dx <= 32; dx += 2) {
+      box(g, 0.45, 0.5, 0.5, -168 + dx, 17.9, 19.9, materials.warmStone, 'Academy main cornice modillion');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
