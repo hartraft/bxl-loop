@@ -8608,6 +8608,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett ring borders the axis medallion at the centre of the Place des Palais.
     cylinder(g, 4.6, 4.6, 0.12, 0, 0.06, 36, materials.pavingEdge, 24).name = 'Square axis medallion ring';
+
+    // The uniform neoclassical facade block of the Place Royale closes the south end of the Rue Royale.
+    box(g, 70, 12, 18, 0, 6, 505, materials.warmStone, 'Place Royale facade block');
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.2, 6.5, 0.2, -27 + i * 6.75, 7.5, 496.0, materials.glass, 'Place Royale window');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -2309,3 +2309,8 @@ testCase('border posts mark the start of the central garden walk', () => {
 testCase('a sett ring borders the axis medallion of the Place des Palais', () => {
   assert.match(palace, /'Square axis medallion ring'/);
 });
+
+testCase('the Place Royale facade block closes the south end of the Rue Royale', () => {
+  assert.match(palace, /'Place Royale facade block'/);
+  assert.match(palace, /'Place Royale window'/);
+});
