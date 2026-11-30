@@ -11348,6 +11348,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.07, 0.11, 5, lx, 2.5, lz - 10.5, materials.dark, 8).name = 'Boulevard du Régent lamp';
       mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.glass, lx, 5.2, lz - 10.5, 'Boulevard du Régent lamp globe');
     }
+
+    // A cap strip finishes the Palace of the Nation stylobate on the facade side.
+    box(g, 54.4, 0.12, 0.3, 0, 0.56, 402.45, materials.warmStone, 'Palace of the Nation stylobate cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
