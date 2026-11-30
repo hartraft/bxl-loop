@@ -8225,6 +8225,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the top of the portico entablature.
     box(g, 27, 0.14, 2.6, 0, 16.9, centralFace - 2.6, moulding, 'Portico entablature cap');
+
+    // Reveal blocks frame the sides of each wing window opening.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          for (const side of [-1, 1]) {
+            box(g, 0.22, f[1], 0.3, bx + side * 1.25, f[0], facadeZ + 0.16, ashlar, 'Wing window reveal');
+          }
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
