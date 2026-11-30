@@ -2374,3 +2374,7 @@ testCase('blue-stone setts pave the Rue Royale south of the park', () => {
 testCase('a moulded rim rings the perron step medallion', () => {
   assert.match(palace, /'Perron medallion rim'/);
 });
+
+testCase('stone lintels crown the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window lintel'/);
+});

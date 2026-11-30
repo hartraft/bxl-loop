@@ -8687,6 +8687,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // Blue-stone setts pave the Rue Royale between the park and the Place Royale.
     box(g, 14, 0.08, 90, 0, 0.02, 455, materials.pavingA, 'Rue Royale sett paving');
+
+    // Stone lintels crown the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 2.6, 0.22, 0.3, -27 + i * 6.75, 10.9, 496.1, materials.warmStone, 'Place Royale window lintel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
