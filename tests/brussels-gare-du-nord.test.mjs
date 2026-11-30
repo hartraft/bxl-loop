@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 625;
+const EXPECTED_ROUNDS = 650;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -861,4 +861,35 @@ testCase('rounds 613-625: cycle racks, cafe terrace (platform/tables/umbrella/ch
   assert.match(surroundings, /'GdN CCN site tower crane mast'/);
   assert.match(surroundings, /'GdN tower crane jib'/);
   assert.match(surroundings, /'GdN tower crane hook block'/);
+});
+
+testCase('rounds 626-637: paving/asphalt joints, kerb chamfers, zebra tactile strips, lamp brackets/flanges/arms, hoarding kick plates + gate, bin lids, tree pits', () => {
+  assert.match(surroundings, /pj\.name = 'GdN forecourt paving joints cross'/);
+  assert.match(surroundings, /pj\.name = 'GdN Place du Nord paving joints'/);
+  assert.match(surroundings, /aj\.name = 'GdN rue du Progres asphalt joints'/);
+  assert.match(surroundings, /kc\.name = 'GdN forecourt kerb chamfers'/);
+  assert.match(surroundings, /tg\.name = 'GdN zebra tactile strips \(guidage\)'/);
+  assert.match(surroundings, /br\.name = 'GdN lamp head brackets'/);
+  assert.match(surroundings, /fl\.name = 'GdN lamp base flanges'/);
+  assert.match(surroundings, /la\.name = 'GdN rue du Progres lamp arms'/);
+  assert.match(surroundings, /kp\.name = 'GdN hoarding kick plates'/);
+  assert.match(surroundings, /'GdN chantier gate panel \(porte de chantier\)'/);
+  assert.match(surroundings, /bl\.name = 'GdN forecourt bin lids'/);
+  assert.match(surroundings, /tp\.name = 'GdN Place du Nord tree pit grilles'/);
+});
+
+testCase('rounds 638-650: tree pit borders, cable covers, zebra studs, stop line, shark teeth, bus/taxi/PMR markings, EV charger + cable, bike repair stand, panel legs, awnings', () => {
+  assert.match(surroundings, /tb\.name = 'GdN Place du Nord tree pit borders'/);
+  assert.match(surroundings, /cc\.name = 'GdN facade cable covers \(plaques\)'/);
+  assert.match(surroundings, /zs\.name = 'GdN zebra end studs \(rivets antiderapants\)'/);
+  assert.match(surroundings, /ligne d'arret\) forecourt x rue du Progres/);
+  assert.match(surroundings, /dt\.name = 'GdN give-way shark teeth \(dents de requin\)'/);
+  assert.match(surroundings, /'GdN bus stop line \(ligne bus\) STIB'/);
+  assert.match(surroundings, /'GdN taxi stand ground marking \(TAXI\)'/);
+  assert.match(surroundings, /'GdN PMR disabled bay marking \(PMR\)'/);
+  assert.match(surroundings, /'GdN EV charging station \(borne de recharge\) forecourt'/);
+  assert.match(surroundings, /'GdN EV charging cable'/);
+  assert.match(surroundings, /'GdN bike repair stand post \(borne de reparation\)'/);
+  assert.match(surroundings, /lg\.name = 'GdN district map panel legs'/);
+  assert.match(surroundings, /aw\.name = 'GdN rue du Progres shop awnings \(marquises\)'/);
 });
