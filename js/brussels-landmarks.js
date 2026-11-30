@@ -7189,6 +7189,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // An acroterion crowns the apex of the south avant-corps pediment.
     mesh(g, new THREE.SphereGeometry(0.4, 10, 8), ashlar, 0, 23.6, -63.6, 'South pediment acroterion');
+
+    // A ridge strip crowns the slate roof of the south rear avant-corps.
+    box(g, 0.4, 0.3, 8.6, 0, 21.55, -60, roof, 'South avant-corps roof ridge');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -2648,3 +2648,7 @@ testCase('cap strips finish the Place Royale colonnade plinths', () => {
 testCase('cap strips finish the Place Royale colonnade cornices', () => {
   assert.match(palace, /'Place Royale colonnade cornice cap'/);
 });
+
+testCase('a ridge strip crowns the south avant-corps slate roof', () => {
+  assert.match(palace, /'South avant-corps roof ridge'/);
+});
