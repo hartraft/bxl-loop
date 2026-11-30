@@ -10763,6 +10763,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.3, 0.14, 176, side * 6.2, 0.1, 150, materials.pavingEdge, 'Park avenue kerb');
     }
+
+    // A second sett crosswalk crosses the Rue Royale near the Place Royale.
+    box(g, 14, 0.06, 3, 0, 0.06, 498, materials.pavingB, 'Rue Royale north crosswalk');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
