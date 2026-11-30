@@ -7100,6 +7100,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.08, 1.7, 0.06, side * 1.62, 8.7, centralFace + 0.3, bronze, 'Fanlight frame');
     }
+
+    // A cap closes the top of the second stylobate step.
+    box(g, 32, 0.08, 0.4, 0, 0.55, centralFace + 8.2, moulding, 'Stylobate second step cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

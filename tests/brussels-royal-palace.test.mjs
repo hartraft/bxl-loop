@@ -2430,3 +2430,7 @@ testCase('a bronze frame borders the portico door fanlight', () => {
 testCase('kerbs edge both sides of the Rue Royale paving', () => {
   assert.match(palace, /'Rue Royale kerb'/);
 });
+
+testCase('a cap closes the top of the second stylobate step', () => {
+  assert.match(palace, /'Stylobate second step cap'/);
+});
