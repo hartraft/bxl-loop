@@ -2915,3 +2915,7 @@ testCase('parapets hide the roofs of the Place Royale colonnades', () => {
 testCase('cap stones finish the retaining edges of the sunken parterres', () => {
   assert.match(palace, /'Parterre retaining cap'/);
 });
+
+testCase('coping courses finish the Place Royale colonnade parapets', () => {
+  assert.match(palace, /'Place Royale colonnade coping'/);
+});

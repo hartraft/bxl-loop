@@ -9386,6 +9386,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 6.4, 0.5, 60.4, side * 36, 10.35, 500, materials.warmStone, 'Place Royale colonnade parapet');
     }
+
+    // Coping courses finish the Place Royale colonnade parapets.
+    for (const side of [-1, 1]) {
+      box(g, 6.6, 0.1, 60.6, side * 36, 10.65, 500, materials.paleStone, 'Place Royale colonnade coping');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
