@@ -3592,3 +3592,7 @@ testCase('Curved gallery entablature dentils', () => {
 testCase('Perron step side strings', () => {
   assert.match(palace, /'Perron step side string'/);
 });
+
+testCase('Wing grille top rails', () => {
+  assert.match(palace, /'Wing grille top rail'/);
+});

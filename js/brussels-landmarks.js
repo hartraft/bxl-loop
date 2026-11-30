@@ -7817,6 +7817,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.4, 1.1, 3.4, side * 8.6, 0.55, centralFace + 1.2, ashlar, 'Perron step side string');
     }
+
+    // A top rail caps the wrought-iron grille of each wing ground-floor opening.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 4.4, 0.12, 0.1, bx, 5.35, facadeZ + 0.26, bronze, 'Wing grille top rail');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
