@@ -11035,6 +11035,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett medallion marks the centre of the Place Royale square.
     cylinder(g, 2.2, 2.2, 0.08, 0, 0.08, 483, materials.pavingB, 24).name = 'Place Royale square center medallion';
+
+    // A tail swishes behind the Godfrey horse.
+    box(g, 0.2, 1.0, 0.2, 0, 5.6, 501.2, materials.bronze, 'Godfrey horse tail');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
