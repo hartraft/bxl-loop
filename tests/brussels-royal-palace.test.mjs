@@ -2569,3 +2569,7 @@ testCase('gilded finials crown the garden railing end posts', () => {
 testCase('cage rings hold the Rue Royale lamp globes', () => {
   assert.match(palace, /'Rue Royale lamp cage'/);
 });
+
+testCase('doors pierce the Place Royale side colonnades', () => {
+  assert.match(palace, /'Place Royale colonnade door'/);
+});

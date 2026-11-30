@@ -8934,6 +8934,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.34, 0.34, 0.05, side * 3.5, 5.2, lz, materials.dark, 10).name = 'Rue Royale lamp cage';
       }
     }
+
+    // Doors pierce the inner faces of the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 5, 2.5, side * 35.7, 2.5, 500, materials.dark, 'Place Royale colonnade door');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
