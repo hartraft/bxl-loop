@@ -4373,3 +4373,7 @@ testCase('Wing window reveals', () => {
 testCase('Dome clock ticks', () => {
   assert.match(palace, /'Dome clock tick'/);
 });
+
+testCase('Rear range cornice dentils', () => {
+  assert.match(palace, /'Rear range cornice dentil'/);
+});
