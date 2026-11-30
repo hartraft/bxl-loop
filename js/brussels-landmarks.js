@@ -7215,6 +7215,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.4, 0.5, 0.12, wx, 15.55, -63.52, ashlar, 'South window keystone');
       box(g, 0.4, 0.5, 0.12, wx, 8.6, -63.52, ashlar, 'South ground window keystone');
     }
+
+    // Stone surrounds frame the south avant-corps windows on the rear facade.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 0.14, 3.9, 2.4, wx, 13.5, -63.48, ashlar, 'South window surround');
+      box(g, 0.14, 3.1, 2.4, wx, 7.0, -63.48, ashlar, 'South ground window surround');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

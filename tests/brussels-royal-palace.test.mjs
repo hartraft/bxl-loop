@@ -2700,3 +2700,8 @@ testCase('sills sit under the Place Royale colonnade windows', () => {
 testCase('jambs frame the Place Royale facade door', () => {
   assert.match(palace, /'Place Royale facade door jamb'/);
 });
+
+testCase('stone surrounds frame the south avant-corps windows', () => {
+  assert.match(palace, /'South window surround'/);
+  assert.match(palace, /'South ground window surround'/);
+});
