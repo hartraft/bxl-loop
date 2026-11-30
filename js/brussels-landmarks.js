@@ -11231,6 +11231,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A second statue stands in the Academy Palace garden.
     cylinder(g, 0.32, 0.45, 1.3, -180, 2.05, 60, materials.paleStone, 10).name = 'Academy garden second statue';
     mesh(g, new THREE.SphereGeometry(0.25, 10, 8), materials.paleStone, -180, 2.9, 60, 'Academy garden second statue head');
+
+    // A cornice band tops the BELvue north face toward the park.
+    box(g, 38, 0.8, 1.0, 168, 22.6, 50.0, materials.warmStone, 'BELvue north facade cornice');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

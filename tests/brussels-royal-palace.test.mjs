@@ -4315,3 +4315,7 @@ testCase('Academy stables yard coping', () => {
 testCase('Academy garden second statue', () => {
   assert.match(palace, /'Academy garden second statue'/);
 });
+
+testCase('BELvue north facade cornice', () => {
+  assert.match(palace, /'BELvue north facade cornice'/);
+});
