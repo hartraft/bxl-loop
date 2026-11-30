@@ -8708,6 +8708,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let bay = -1; bay <= 1; bay++) {
         box(g, 2.1, 8, 0.35, x + bay * 7, 18, z + (north ? 15.2 : -13.7), recess, 'Corner pavilion tall window');
       }
+      // The corner pavilions house the Cour de Cassation (west/left, +X) and the Cour d'Appel
+      // (east/right) — bronze cartouches on their principal faces (heritage inventory 30442).
+      if (north) {
+        box(g, 9, 1.4, 0.4, x, 30, z + 15.25, bronze, x > 0 ? 'Cartouche Cour de Cassation (pavillon ouest)' : 'Cartouche Cour d\'Appel (pavillon est)');
+      }
     }
     // North principal façade: the peristyle is preceded by an emmarchement across its
     // full width, rising from the Place Poelaert esplanade up to the entrance terrace.
@@ -9010,10 +9015,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const x of [-75, 75]) box(g, 3, 0.34, 72, x, 0.16, 126, materials.pavingEdge, 'Place Poelaert side sett border');
     // Balustrade of the belvédère de la Place Poelaert along the west and north esplanade
     // edges — the déambulatoire 63 m above the lower city (fr.wikipedia, Belvédère).
+    // The rail leaves openings around the twin Poelaert lift shafts (z 114..128).
     for (let z = 118; z <= 160; z += 4) {
+      if (z >= 114 && z <= 128) continue;
       box(g, 0.5, 1.2, 0.5, 88.5, 0.9, z, weathered, 'Belvédère balustrade (west edge)');
     }
-    box(g, 0.6, 0.35, 44, 88.5, 1.65, 139, weathered, 'Belvédère balustrade top rail (west edge)');
+    box(g, 0.6, 0.35, 30, 88.5, 1.65, 145, weathered, 'Belvédère balustrade top rail (west edge, north of lifts)');
+    box(g, 0.6, 0.35, 8, 88.5, 1.65, 110, weathered, 'Belvédère balustrade top rail (west edge, south of lifts)');
     for (let x = 58; x <= 88; x += 4) {
       box(g, 0.5, 1.2, 0.5, x, 0.9, 161.8, weathered, 'Belvédère balustrade (north edge)');
     }

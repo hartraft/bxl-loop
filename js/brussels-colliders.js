@@ -15,13 +15,14 @@ const palaisDeJustice = [
   // The four occupied courthouse ranges and the central hall; the courtyards remain open.
   // Plan 160 x 150 m on a 186 x 177 m podium (local +Z = north toward Place Poelaert,
   // local +X = west toward rue des Minimes).
-  // maxY 37.8 covers the mansard roof caps (y up to 37.8) added behind the range attics.
-  { name: 'rear range', x: 0, z: -66.5, hx: 80, hz: 8.5, maxY: 37.8 },
+  { name: 'rear range', x: 0, z: -66.5, hx: 80, hz: 8.5, maxY: 33 },
   // Split the entrance-facing range around the broad principal stair and portico.
-  { name: 'entrance range west wing', x: -57, z: 66.5, hx: 23, hz: 8.5, maxY: 37.8 },
-  { name: 'entrance range east wing', x: 57, z: 66.5, hx: 23, hz: 8.5, maxY: 37.8 },
-  // Mansard roof over the central porch (|x| < 34), same cap height.
-  { name: 'north mansard roof over porch', x: 0, z: 61.5, hx: 34, hz: 4.3, maxY: 37.8 },
+  { name: 'entrance range west wing', x: -57, z: 66.5, hx: 23, hz: 8.5, maxY: 33 },
+  { name: 'entrance range east wing', x: 57, z: 66.5, hx: 23, hz: 8.5, maxY: 33 },
+  // Mansard roof cap strips only (the flat zinc roofs elsewhere top out at 34.2; the strips
+  // reach 37.8), so _roofUnder is not held above the flat roofs.
+  { name: 'north mansard roof strip', x: 0, z: 61.5, hx: 76, hz: 4.3, maxY: 37.8 },
+  { name: 'south mansard roof strip', x: 0, z: -61.5, hx: 76, hz: 4.3, maxY: 37.8 },
   { name: 'west range', x: 71.5, z: 0, hx: 8.5, hz: 58, maxY: 33 },
   { name: 'east range', x: -71.5, z: 0, hx: 8.5, hz: 58, maxY: 33 },
   { name: 'central hall', x: 0, z: 0, hx: 28, hz: 11, maxY: 48 },
@@ -48,10 +49,14 @@ const palaisDeJustice = [
   { name: 'ascenseur Place Poelaert shaft south', x: 88, z: 124, hx: 2.2, hz: 2.2, maxY: 14.6 },
   // Surrounding buildings of the place: Mérode-Westerloo hôtel (east side) and the former
   // hôtel La Régence (north side toward rue de la Régence).
-  // maxY reaches through the rendered roof peaks (32.0 m and 30.2 m) so _roofUnder lands on
-  // the roof; Mérode hx covers the 15.5 m-radius roof cone eaves.
-  { name: 'hôtel de Mérode-Westerloo', x: -88, z: 138, hx: 15.5, hz: 17, maxY: 32 },
-  { name: 'ancien hôtel La Régence', x: -30, z: 172, hx: 18, hz: 14, maxY: 30.2 }
+  // Hipped roofs slope from peak to eaves, so landing bounds are stepped rings (wall at eave
+  // height, mid ring, apex) instead of the peak height across the full footprint.
+  { name: 'hôtel de Mérode-Westerloo walls', x: -88, z: 138, hx: 15.5, hz: 17, maxY: 25 },
+  { name: 'hôtel de Mérode-Westerloo roof mid', x: -88, z: 138, hx: 10, hz: 11, maxY: 29 },
+  { name: 'hôtel de Mérode-Westerloo roof apex', x: -88, z: 138, hx: 5, hz: 5.5, maxY: 32 },
+  { name: 'ancien hôtel La Régence walls', x: -30, z: 172, hx: 18, hz: 14, maxY: 22.2 },
+  { name: 'ancien hôtel La Régence roof mid', x: -30, z: 172, hx: 9, hz: 7.5, maxY: 26.5 },
+  { name: 'ancien hôtel La Régence roof apex', x: -30, z: 172, hx: 4.5, hz: 4, maxY: 30.2 }
 ];
 
 const montDesArts = [
