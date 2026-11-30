@@ -10157,6 +10157,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 61, 0.1, 0.4, 0, 0.08, 495.7, materials.pavingEdge, 'Place Royale sett square edging');
     box(g, 0.4, 0.1, 26, -30.2, 0.08, 483, materials.pavingEdge, 'Place Royale sett square edging');
     box(g, 0.4, 0.1, 26, 30.2, 0.08, 483, materials.pavingEdge, 'Place Royale sett square edging');
+
+    // A carriage door pierces the Academy Palace stables facade.
+    box(g, 4, 6, 0.3, -168, 3, 71.85, materials.dark, 'Academy stables carriage door');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
