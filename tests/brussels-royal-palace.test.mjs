@@ -2545,3 +2545,7 @@ testCase('pilasters strengthen the Place Royale side colonnades', () => {
 testCase('a cap finishes the dome base cornice', () => {
   assert.match(palace, /'Dome base cap'/);
 });
+
+testCase('finials crown the Rue Royale lamp standards', () => {
+  assert.match(palace, /'Rue Royale lamp finial'/);
+});

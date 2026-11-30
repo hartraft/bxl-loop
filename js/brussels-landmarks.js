@@ -8900,6 +8900,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 9, 0.6, side * 33.4, 4.5, 476 + i * 12, materials.paleStone, 'Place Royale colonnade pilaster');
       }
     }
+
+    // Finials crown the Rue Royale lamp standards above the globes.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        mesh(g, new THREE.SphereGeometry(0.1, 8, 6), materials.dark, side * 3.5, 5.55, lz, 'Rue Royale lamp finial');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
