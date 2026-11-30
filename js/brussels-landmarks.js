@@ -30074,6 +30074,165 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2851-2900: tactile paving strips (bandes podotactiles) per strip leading to each crossing; more manholes and gullies
+    // PR #137 rounds 73 (bandes podotactiles); Brussels accessibility standard
+    {
+      const arr99_2851_0 = [
+        // Round 2851: tactile strip at (-46, 96)
+        [-46, 0.06, 96],
+        // Round 2852: tactile strip at (-30, 96)
+        [-30, 0.06, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.03, 4), materials.dark, arr99_2851_0.length);
+        const dummy = new THREE.Object3D();
+        arr99_2851_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr99_2851_0.length;
+        im.name = 'Tactile paving strips at the crossings (bandes podotactiles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr100_2851_1 = [
+        // Round 2853: manhole ring 1/6 on the boulevard at x=-40, z=122
+        [-40, 0.06, 122, 1.571, 0, 0],
+        // Round 2854: manhole ring 2/6 on the boulevard at x=-24, z=122
+        [-24, 0.06, 122, 1.571, 0, 0],
+        // Round 2855: manhole ring 3/6 on the boulevard at x=-8, z=122
+        [-8, 0.06, 122, 1.571, 0, 0],
+        // Round 2856: manhole ring 4/6 on the boulevard at x=8, z=122
+        [8, 0.06, 122, 1.571, 0, 0],
+        // Round 2857: manhole ring 5/6 on the boulevard at x=24, z=122
+        [24, 0.06, 122, 1.571, 0, 0],
+        // Round 2858: manhole ring 6/6 on the boulevard at x=40, z=122
+        [40, 0.06, 122, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.4, 0.06, 6, 16), materials.dark, arr100_2851_1.length);
+        const dummy = new THREE.Object3D();
+        arr100_2851_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr100_2851_1.length;
+        im.name = 'More manhole rings on the boulevard (plaques d egout)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr101_2851_2 = [
+        // Round 2859: gully 1/6 at the west kerb, z=46
+        [-64.8, 0.06, 46],
+        // Round 2860: gully 2/6 at the east kerb, z=63
+        [64.8, 0.06, 63],
+        // Round 2861: gully 3/6 at the west kerb, z=80
+        [-64.8, 0.06, 80],
+        // Round 2862: gully 4/6 at the east kerb, z=97
+        [64.8, 0.06, 97],
+        // Round 2863: gully 5/6 at the west kerb, z=114
+        [-64.8, 0.06, 114],
+        // Round 2864: gully 6/6 at the east kerb, z=131
+        [64.8, 0.06, 131],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.08, 0.4), materials.dark, arr101_2851_2.length);
+        const dummy = new THREE.Object3D();
+        arr101_2851_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr101_2851_2.length;
+        im.name = 'More street gullies at the kerbs (avaloirs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr102_2851_3 = [
+        // Round 2865: enamel plaque "rue Henri Maus" at (-65.5, 75)
+        [-65.5, 1.9, 75.35, 0, 1.571, 0],
+        // Round 2866: enamel plaque "rue de la Bourse/Beursstraat" at (65.5, 75)
+        [65.5, 1.9, 75.35, 0, -1.571, 0],
+        // Round 2867: enamel plaque "rue du Midi/Zuidstraat" at (-65.5, 105)
+        [-65.5, 1.9, 105.35, 0, 1.571, 0],
+        // Round 2868: enamel plaque "Plattesteen" at (65.5, 105)
+        [65.5, 1.9, 105.35, 0, -1.571, 0],
+        // Round 2869: enamel plaque "rue Auguste Orts" at (-48, 92)
+        [-48, 1.9, 92.35, 0, 1.571, 0],
+        // Round 2870: enamel plaque "boulevard Anspach/Anspachlaan" at (-28, 96)
+        [-28, 1.9, 96.35, 0, 1.571, 0],
+        // Round 2871: enamel plaque "place de la Bourse/Beursplein" at (45, 100)
+        [45, 1.9, 100.35, 0, -1.571, 0],
+        // Round 2872: enamel plaque "rue Paul Devaux" at (0, 133)
+        [0, 1.9, 133.35, 0, -1.571, 0],
+        // Round 2873: enamel plaque "rue Jules Van Praet" at (-20, 43)
+        [-20, 1.9, 43.35, 0, 1.571, 0],
+        // Round 2874: enamel plaque "rue Henri Maus" at (20, 43)
+        [20, 1.9, 43.35, 0, -1.571, 0],
+        // Round 2875: enamel plaque "rue de la Bourse/Beursstraat" at (58, 60)
+        [58, 1.9, 60.35, 0, -1.571, 0],
+        // Round 2876: enamel plaque "rue du Midi/Zuidstraat" at (-58, 134)
+        [-58, 1.9, 134.35, 0, 1.571, 0],
+        // Round 2877: enamel plaque "Plattesteen" at (30, 138)
+        [30, 1.9, 138.35, 0, -1.571, 0],
+        // Round 2878: enamel plaque "rue Auguste Orts" at (-10, 138)
+        [-10, 1.9, 138.35, 0, 1.571, 0],
+        // Round 2879: enamel plaque "boulevard Anspach/Anspachlaan" at (38, 60)
+        [38, 1.9, 60.35, 0, -1.571, 0],
+        // Round 2880: enamel plaque "place de la Bourse/Beursplein" at (-42, 60)
+        [-42, 1.9, 60.35, 0, 1.571, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.5, 0.06), materials.enamelBlue, arr102_2851_3.length);
+        const dummy = new THREE.Object3D();
+        arr102_2851_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr102_2851_3.length;
+        im.name = 'More bilingual enamel plaques on the square ring (plaques FR/NL)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr103_2851_4 = [
+        // Round 2881: window 1/8 of upper floor 5 of the 1949 De Heu building at x=-73
+        [-73, 30, 107.2],
+        // Round 2882: window 2/8 of upper floor 5 of the 1949 De Heu building at x=-70
+        [-70, 30, 107.2],
+        // Round 2883: window 3/8 of upper floor 5 of the 1949 De Heu building at x=-67
+        [-67, 30, 107.2],
+        // Round 2884: window 4/8 of upper floor 5 of the 1949 De Heu building at x=-64
+        [-64, 30, 107.2],
+        // Round 2885: window 5/8 of upper floor 5 of the 1949 De Heu building at x=-61
+        [-61, 30, 107.2],
+        // Round 2886: window 6/8 of upper floor 5 of the 1949 De Heu building at x=-58
+        [-58, 30, 107.2],
+        // Round 2887: window 7/8 of upper floor 5 of the 1949 De Heu building at x=-55
+        [-55, 30, 107.2],
+        // Round 2888: window 8/8 of upper floor 5 of the 1949 De Heu building at x=-52
+        [-52, 30, 107.2],
+        // Round 2889: window 1/8 of upper floor 6 of the 1949 De Heu building at x=-73
+        [-73, 35, 107.2],
+        // Round 2890: window 2/8 of upper floor 6 of the 1949 De Heu building at x=-70
+        [-70, 35, 107.2],
+        // Round 2891: window 3/8 of upper floor 6 of the 1949 De Heu building at x=-67
+        [-67, 35, 107.2],
+        // Round 2892: window 4/8 of upper floor 6 of the 1949 De Heu building at x=-64
+        [-64, 35, 107.2],
+        // Round 2893: window 5/8 of upper floor 6 of the 1949 De Heu building at x=-61
+        [-61, 35, 107.2],
+        // Round 2894: window 6/8 of upper floor 6 of the 1949 De Heu building at x=-58
+        [-58, 35, 107.2],
+        // Round 2895: window 7/8 of upper floor 6 of the 1949 De Heu building at x=-55
+        [-55, 35, 107.2],
+        // Round 2896: window 8/8 of upper floor 6 of the 1949 De Heu building at x=-52
+        [-52, 35, 107.2],
+        // Round 2897: window 1/8 of upper floor 7 of the 1949 De Heu building at x=-73
+        [-73, 40, 107.2],
+        // Round 2898: window 2/8 of upper floor 7 of the 1949 De Heu building at x=-70
+        [-70, 40, 107.2],
+        // Round 2899: window 3/8 of upper floor 7 of the 1949 De Heu building at x=-67
+        [-67, 40, 107.2],
+        // Round 2900: window 4/8 of upper floor 7 of the 1949 De Heu building at x=-64
+        [-64, 40, 107.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 2.6, 0.3), materials.glass, arr103_2851_4.length);
+        const dummy = new THREE.Object3D();
+        arr103_2851_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr103_2851_4.length;
+        im.name = '1949 De Heu upper-floor window rows';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

@@ -1439,4 +1439,13 @@ testCase('rounds 2801-2850: individual trees (arbres) around the Place de la Bou
   assert.ok(source.includes("Tactile paving strips at the crossings (bandes podotactiles)"), 'missing mesh name: Tactile paving strips at the crossings (bandes podotactiles)');
 });
 
+testCase('rounds 2851-2900: tactile paving strips (bandes podotactiles) per strip leading to each crossing; more manholes and gullies', () => {
+  for (let r = 2851; r <= 2900; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Tactile paving strips at the crossings (bandes podotactiles)"), 'missing mesh name: Tactile paving strips at the crossings (bandes podotactiles)');
+  assert.ok(source.includes("More manhole rings on the boulevard (plaques d egout)"), 'missing mesh name: More manhole rings on the boulevard (plaques d egout)');
+  assert.ok(source.includes("More street gullies at the kerbs (avaloirs)"), 'missing mesh name: More street gullies at the kerbs (avaloirs)');
+  assert.ok(source.includes("More bilingual enamel plaques on the square ring (plaques FR/NL)"), 'missing mesh name: More bilingual enamel plaques on the square ring (plaques FR/NL)');
+  assert.ok(source.includes("1949 De Heu upper-floor window rows"), 'missing mesh name: 1949 De Heu upper-floor window rows');
+});
+
 // __MORE_BOURSE_TESTS__
