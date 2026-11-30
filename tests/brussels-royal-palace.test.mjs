@@ -4160,3 +4160,7 @@ testCase('Godfrey horse tail', () => {
 testCase('Central fanlight sill bar', () => {
   assert.match(palace, /'Central fanlight sill bar'/);
 });
+
+testCase('Wing bay pilaster neckings', () => {
+  assert.match(palace, /'Wing bay pilaster necking'/);
+});

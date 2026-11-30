@@ -8113,6 +8113,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sill bar closes the foot of the central entrance fanlight.
     box(g, 4.5, 0.12, 0.08, 0, 6.32, centralFace + 0.34, gilded, 'Central fanlight sill bar');
+
+    // Necking bands ring the tops of the wing bay pilasters.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 1.0, 0.25, 0.9, bx, 19.3, facadeZ + 0.2, moulding, 'Wing bay pilaster necking');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
