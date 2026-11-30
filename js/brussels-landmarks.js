@@ -8321,6 +8321,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 15.4, 0.03, 0.06, 0, 0.38 + s * 0.32, centralFace + 0.36 + s * 0.62 - 0.5 + gk * 0.12, shadow, 'Perron step anti-slip groove');
       }
     }
+
+    // Caps finish the bollard lamps along the garden walk.
+    for (const side of [-1, 1]) {
+      for (let s = 0; s < 2; s++) {
+        mesh(g, new THREE.SphereGeometry(0.1, 8, 6), bronze, side * 3.4, 1.06, 11 + s * 2.4, 'Garden walk bollard cap');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

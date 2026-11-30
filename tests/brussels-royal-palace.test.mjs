@@ -4489,3 +4489,7 @@ testCase('Cour d’honneur south gate leaf', () => {
 testCase('Perron step anti-slip grooves', () => {
   assert.match(palace, /'Perron step anti-slip groove'/);
 });
+
+testCase('Garden walk bollard caps', () => {
+  assert.match(palace, /'Garden walk bollard cap'/);
+});
