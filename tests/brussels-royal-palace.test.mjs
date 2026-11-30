@@ -3226,3 +3226,7 @@ testCase('pitched roofs cap the Place Royale colonnades', () => {
 testCase('a sett path crosses the Cour d’honneur on the axis', () => {
   assert.match(palace, /'Cour d’honneur sett path'/);
 });
+
+testCase('a sett medallion centres the perron landing', () => {
+  assert.match(palace, /'Perron landing medallion'/);
+});

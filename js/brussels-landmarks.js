@@ -7558,6 +7558,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett-paved path crosses the gravel of the Cour d’honneur on the palace axis.
     box(g, 6, 0.06, 34, 0, 0.05, -37, materials.pavingB, 'Cour d’honneur sett path');
+
+    // A circular sett medallion is set into the centre of the perron top landing.
+    cylinder(g, 1.6, 1.6, 0.06, 0, 1.14, centralFace + 1.1, moulding, 24).name = 'Perron landing medallion';
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
