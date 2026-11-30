@@ -13515,6 +13515,118 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         // Round 96 (moved): the Charlemagne building (170 rue de la Loi, north side).
     // Charlemagne building (170 rue de la Loi, north side).
     box(g, 90, 46, 24, 60, 23, -96, materials.paleStone, 'Charlemagne building (170 rue de la Loi, EC foreign affairs)');
+    // Round 137: the Berlaymont (built 1963-1967 by Lucien De Vestel with Jean Gilson and the
+    // Polak brothers; 14 storeys, star plan) is clad in grey horizontal louvers with a central
+    // orange-panelled section (aroundus.com; designingbuildings.co.uk).
+    {
+      const orange = new THREE.MeshStandardMaterial({ color: 0xc96a2b, roughness: 0.7 });
+      const louverGeo = new THREE.BoxGeometry(75, 0.35, 0.5);
+      const louvers = new THREE.InstancedMesh(louverGeo, materials.paleStone, 56);
+      louvers.name = 'Berlaymont grey horizontal louver bands (14 storeys x 4 faces)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 14; f++) {
+        for (const [dx, dz, ry] of [[0, 38.4, 0], [0, -38.4, 0], [38.4, 0, Math.PI / 2], [-38.4, 0, Math.PI / 2]]) {
+          dummy.position.set(228 + dx, 4 + f * 6.2, 43 + dz);
+          dummy.rotation.y = ry;
+          dummy.updateMatrix();
+          louvers.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      louvers.count = n;
+      g.add(louvers);
+      box(g, 20, 80, 0.6, 228, 40, 81.4, orange, 'Berlaymont central orange-panelled section');
+    }
+    // Round 138: each wing of the Berlaymont star supports a 40 m high narrow concrete ridge
+    // holding the steel beams of the glass facade (designingbuildings.co.uk).
+    for (const dz of [-30, 30]) box(g, 76, 40, 5, 228, 84, 43 + dz, materials.paleStone, 'Berlaymont 40 m concrete wing ridge (holds the glass facade steel beams)');
+    // Round 139: the Charlemagne building (Jacques Cuisinier, 1967; 3 wings, 15 floors) was
+    // renovated in 1998 by Helmut Jahn, replacing the concrete exterior with a glass one
+    // (en Wikipedia, Charlemagne building).
+    {
+      const winGeo = new THREE.BoxGeometry(4, 2.6, 0.2);
+      const wins = new THREE.InstancedMesh(winGeo, materials.glass, 180);
+      wins.name = 'Charlemagne glass facade windows (1998 Helmut Jahn renovation; 15 floors x 12 bays)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 15; f++) {
+        for (let i = 0; i < 12; i++) {
+          dummy.position.set(60 - 40 + i * 7.27, 3 + f * 2.9, -108.2);
+          dummy.updateMatrix();
+          wins.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      wins.count = n;
+      g.add(wins);
+    }
+    // Round 140: inside the Europa building's glass atrium cube stands the lantern-shaped
+    // conference volume with elliptical floors (Philippe Samyn & Partners + Studio Valle +
+    // Buro Happold, completed December 2016) (en Wikipedia, Europa building).
+    {
+      const lantern = mesh(g, new THREE.CylinderGeometry(12, 15, 30, 20), materials.glass, -142, 30, 149, 'Europa lantern-shaped conference volume (elliptical floors, Samyn 2016)');
+      lantern.scale.set(1, 1, 0.72);
+      box(g, 44, 0.8, 44, -142, 45.4, 149, materials.paleStone, 'Europa lantern roof cap');
+    }
+    // Round 141: the two new glass walls of the Europa cube are a patchwork of 3,750 recycled
+    // wooden window frames collected from renovation sites across the EU member states
+    // (consilium.europa.eu; dezeen.com) - represented as a 200-frame grid.
+    {
+      const frameGeo = new THREE.BoxGeometry(1.9, 2.5, 0.15);
+      const frames = new THREE.InstancedMesh(frameGeo, materials.warmStone, 200);
+      frames.name = 'Europa patchwork facade of 3,750 recycled wooden window frames (represented as 200)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          dummy.position.set(-160 + c * 4, 4 + r * 4, 169.2);
+          dummy.updateMatrix();
+          frames.setMatrixAt(n++, dummy.matrix);
+          dummy.position.set(-121.8, 4 + r * 4, 132 + c * 4);
+          dummy.updateMatrix();
+          frames.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      frames.count = n;
+      g.add(frames);
+    }
+    // Round 142: the Europa building is linked to the Justus Lipsius building by two skyways and
+    // a service tunnel (en Wikipedia, Europa building).
+    {
+      const ry = Math.atan2(-16, -21);
+      const sw1 = box(g, 6, 2.5, 28, -150, 12, 102, materials.glass, 'Europa-Lipsius skyway 1');
+      sw1.rotation.y = ry;
+      const sw2 = box(g, 6, 2.5, 28, -150, 22, 102, materials.glass, 'Europa-Lipsius skyway 2');
+      sw2.rotation.y = ry;
+      const tun = box(g, 4, 3, 28, -150, 1.5, 102, materials.dark, 'Europa-Lipsius service tunnel');
+      tun.rotation.y = ry;
+    }
+    // Round 143: the Schuman roundabout island is planted and ringed with 12 EU flags for the
+    // Europe Day celebrations of 9 May (fr Wikipedia, Rond-point Robert Schuman).
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 + 0.26;
+      cylinder(g, 0.14, 0.2, 3.4, Math.cos(a) * 7, 2.9, Math.sin(a) * 7, materials.dark, 8).name = 'Schuman island tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.7, 10, 8), materials.lawn, Math.cos(a) * 7, 6.2, Math.sin(a) * 7, 'Schuman island tree crown');
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      cylinder(g, 0.06, 0.06, 6, Math.cos(a) * 12, 3.6, Math.sin(a) * 12, materials.dark, 6).name = 'EU flag pole (Europe Day, 9 May)';
+      box(g, 1.3, 0.85, 0.04, Math.cos(a) * 12 + 0.65, 6.2, Math.sin(a) * 12, materials.enamelBlue, 'EU flag (blue with circle of stars) on the Schuman island');
+    }
+    // Round 144: radial sett joints across the Schuman roundabout ring (40).
+    {
+      const jointGeo = new THREE.BoxGeometry(0.12, 0.06, 4);
+      const joints = new THREE.InstancedMesh(jointGeo, materials.dark, 40);
+      joints.name = 'Schuman roundabout radial sett joints (40 across the ring)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) {
+        const a = i * Math.PI / 20;
+        dummy.position.set(Math.cos(a) * 46, 0.32, Math.sin(a) * 46);
+        dummy.rotation.y = -a;
+        dummy.updateMatrix();
+        joints.setMatrixAt(i, dummy.matrix);
+      }
+      g.add(joints);
+    }
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);

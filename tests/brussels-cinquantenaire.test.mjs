@@ -833,3 +833,48 @@ testCase('round 136: belvedere hill viewing terrace + railing ring + 12 posts', 
   assert.ok(surroundings.includes('Belvedere terrace railing ring'));
   assert.match(surroundings, /for \(let i = 0; i < 12; i\+\+\)/);
 });
+
+testCase('round 137: Berlaymont grey louver bands (14 storeys x 4 faces = 56) + central orange panel', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(louverGeo, materials\.paleStone, 56\)/);
+  assert.ok(schuman.includes('Berlaymont central orange-panelled section'));
+  assert.ok(schuman.includes('color: 0xc96a2b'));
+});
+
+testCase('round 138: two 40 m concrete wing ridges on the Berlaymont star + collider raised to 106', () => {
+  assert.match(schuman, /for \(const dz of \[-30, 30\]\) box\(g, 76, 40, 5, 228, 84, 43 \+ dz/);
+  assert.ok(schuman.includes('Berlaymont 40 m concrete wing ridge'));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.schumanQuarter;
+  assert.ok(layout.some(c => c.name === 'Berlaymont star building (EC HQ)' && c.maxY === 106));
+});
+
+testCase('round 139: Charlemagne glass facade windows (1998 Helmut Jahn; 15 floors x 12 bays = 180)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 180\)/);
+  assert.ok(schuman.includes('Charlemagne glass facade windows (1998 Helmut Jahn renovation; 15 floors x 12 bays)'));
+});
+
+testCase('round 140: Europa lantern-shaped conference volume + roof cap (Samyn, completed Dec 2016)', () => {
+  assert.ok(schuman.includes('Europa lantern-shaped conference volume (elliptical floors, Samyn 2016)'));
+  assert.ok(schuman.includes('Europa lantern roof cap'));
+});
+
+testCase('round 141: Europa patchwork facade - 3,750 recycled wooden window frames (represented 200)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(frameGeo, materials\.warmStone, 200\)/);
+  assert.ok(schuman.includes('Europa patchwork facade of 3,750 recycled wooden window frames (represented as 200)'));
+});
+
+testCase('round 142: two Europa-Lipsius skyways + service tunnel', () => {
+  for (const n of ['Europa-Lipsius skyway 1', 'Europa-Lipsius skyway 2', 'Europa-Lipsius service tunnel']) {
+    assert.ok(schuman.includes(n), n);
+  }
+});
+
+testCase('round 143: Schuman island planting (6 trees) + 12 EU flag poles for Europe Day (9 May)', () => {
+  assert.ok(schuman.includes('Schuman island tree crown'));
+  assert.ok(schuman.includes('EU flag pole (Europe Day, 9 May)'));
+  assert.ok(schuman.includes('EU flag (blue with circle of stars) on the Schuman island'));
+});
+
+testCase('round 144: 40 radial sett joints across the Schuman roundabout ring', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(jointGeo, materials\.dark, 40\)/);
+  assert.ok(schuman.includes('Schuman roundabout radial sett joints (40 across the ring)'));
+});

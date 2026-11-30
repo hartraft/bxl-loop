@@ -177,7 +177,7 @@ const cinquantenaireSurroundings = [
 const schumanQuarter = [
   { name: 'Schuman roundabout central island + Schuman bust', x: 0, z: 0, hx: 14, hz: 14, maxY: 4 },
   { name: 'Schuman metro kiosk', x: 0, z: 14, hx: 4, hz: 4, maxY: 4 },
-  { name: 'Berlaymont star building (EC HQ)', x: 228, z: 43, hx: 54, hz: 54, maxY: 98 },
+  { name: 'Berlaymont star building (EC HQ)', x: 228, z: 43, hx: 54, hz: 54, maxY: 106 },
   { name: 'Europa building (former Résidence Palace)', x: -142, z: 113, hx: 75, hz: 13, maxY: 36 },
   { name: 'Europa glass extension 2016', x: -142, z: 149, hx: 20, hz: 20, maxY: 42 },
   { name: 'Justus Lipsius building', x: -158, z: 92, hx: 65, hz: 11, maxY: 46 },
