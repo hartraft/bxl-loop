@@ -1077,4 +1077,19 @@ testCase('rounds 901-950: Guillaume De Groot four facade allegories: Art, Agricu
   assert.ok(source.includes("Bourse Carrier-Belleuse putti band (putti de la frise)"), 'missing mesh name: Bourse Carrier-Belleuse putti band (putti de la frise)');
 });
 
+testCase('rounds 951-1000: Carrier-Belleuse frieze band of putti (naked children), Rodin possibly contributed (1871-1873)', () => {
+  for (let r = 951; r <= 1000; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse Carrier-Belleuse putti band (putti de la frise)"), 'missing mesh name: Bourse Carrier-Belleuse putti band (putti de la frise)');
+  assert.ok(source.includes("Bourse clock bezel ring"), 'missing mesh name: Bourse clock bezel ring');
+  assert.ok(source.includes("Bourse clock minute ticks"), 'missing mesh name: Bourse clock minute ticks');
+  assert.ok(source.includes("Bourse clock hands"), 'missing mesh name: Bourse clock hands');
+  assert.ok(source.includes("Bourse clock centre boss"), 'missing mesh name: Bourse clock centre boss');
+  assert.ok(source.includes("Bourse Bien/Mal second wings"), 'missing mesh name: Bourse Bien/Mal second wings');
+  assert.ok(source.includes("Bourse arms of Brussels shield rim"), 'missing mesh name: Bourse arms of Brussels shield rim');
+  assert.ok(source.includes("Bourse arms shield boss"), 'missing mesh name: Bourse arms shield boss');
+  assert.ok(source.includes("Bourse arms cross bars"), 'missing mesh name: Bourse arms cross bars');
+  assert.ok(source.includes("Bourse dome drum oculi (oeil-de-boeuf du tambour)"), 'missing mesh name: Bourse dome drum oculi (oeil-de-boeuf du tambour)');
+  assert.ok(source.includes("Bourse drum cornice dentils"), 'missing mesh name: Bourse drum cornice dentils');
+});
+
 // __MORE_BOURSE_TESTS__

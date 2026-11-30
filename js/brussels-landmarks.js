@@ -13691,6 +13691,231 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 951-1000: Carrier-Belleuse frieze band of putti (naked children), Rodin possibly contributed (1871-1873)
+    // en/nl.wikipedia (frises by Carrier-Belleuse, to which Rodin may have contributed); nl.wikipedia Carrier-Belleuse (work at the Beurs van Brussel c. 1870 with assistant Rodin)
+    {
+      const arr75_951_0 = [
+        // Round 951: putto 36/50 of the Carrier-Belleuse frieze at x=22.4 m
+        [22.4, 21.62, 37.12],
+        // Round 952: putto 37/50 of the Carrier-Belleuse frieze at x=24.4 m
+        [24.44, 21.62, 37.12],
+        // Round 953: putto 38/50 of the Carrier-Belleuse frieze at x=26.5 m
+        [26.48, 21.62, 37.12],
+        // Round 954: putto 39/50 of the Carrier-Belleuse frieze at x=28.5 m
+        [28.52, 21.62, 37.12],
+        // Round 955: putto 40/50 of the Carrier-Belleuse frieze at x=30.6 m
+        [30.56, 21.62, 37.12],
+        // Round 956: putto 41/50 of the Carrier-Belleuse frieze at x=32.6 m
+        [32.6, 21.62, 37.12],
+        // Round 957: putto 42/50 of the Carrier-Belleuse frieze at x=34.6 m
+        [34.64, 21.62, 37.12],
+        // Round 958: putto 43/50 of the Carrier-Belleuse frieze at x=36.7 m
+        [36.68, 21.62, 37.12],
+        // Round 959: putto 44/50 of the Carrier-Belleuse frieze at x=38.7 m
+        [38.72, 21.62, 37.12],
+        // Round 960: putto 45/50 of the Carrier-Belleuse frieze at x=40.8 m
+        [40.76, 21.62, 37.12],
+        // Round 961: putto 46/50 of the Carrier-Belleuse frieze at x=42.8 m
+        [42.8, 21.62, 37.12],
+        // Round 962: putto 47/50 of the Carrier-Belleuse frieze at x=44.8 m
+        [44.84, 21.62, 37.12],
+        // Round 963: putto 48/50 of the Carrier-Belleuse frieze at x=46.9 m
+        [46.88, 21.62, 37.12],
+        // Round 964: putto 49/50 of the Carrier-Belleuse frieze at x=48.9 m
+        [48.92, 21.62, 37.12],
+        // Round 965: putto 50/50 of the Carrier-Belleuse frieze at x=51.0 m
+        [50.96, 21.62, 37.12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.18, 0.5, 8), materials.paleStone, arr75_951_0.length);
+        const dummy = new THREE.Object3D();
+        arr75_951_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr75_951_0.length;
+        im.name = 'Bourse Carrier-Belleuse putti band (putti de la frise)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr76_951_1 = [
+        // Round 966: gilded bezel ring around the facade clock
+        [0, 15.9, 30.62],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1.35, 0.08, 8, 24), materials.gold, arr76_951_1.length);
+        const dummy = new THREE.Object3D();
+        arr76_951_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr76_951_1.length;
+        im.name = 'Bourse clock bezel ring';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr77_951_2 = [
+        // Round 967: clock minute tick 1/12 at 0 deg
+        [0, 17.08, 30.68],
+        // Round 968: clock minute tick 2/12 at 30 deg
+        [0.59, 16.922, 30.68],
+        // Round 969: clock minute tick 3/12 at 60 deg
+        [1.022, 16.49, 30.68],
+        // Round 970: clock minute tick 4/12 at 90 deg
+        [1.18, 15.9, 30.68],
+        // Round 971: clock minute tick 5/12 at 120 deg
+        [1.022, 15.31, 30.68],
+        // Round 972: clock minute tick 6/12 at 150 deg
+        [0.59, 14.878, 30.68],
+        // Round 973: clock minute tick 7/12 at 180 deg
+        [0, 14.72, 30.68],
+        // Round 974: clock minute tick 8/12 at 210 deg
+        [-0.59, 14.878, 30.68],
+        // Round 975: clock minute tick 9/12 at 240 deg
+        [-1.022, 15.31, 30.68],
+        // Round 976: clock minute tick 10/12 at 270 deg
+        [-1.18, 15.9, 30.68],
+        // Round 977: clock minute tick 11/12 at 300 deg
+        [-1.022, 16.49, 30.68],
+        // Round 978: clock minute tick 12/12 at 330 deg
+        [-0.59, 16.922, 30.68],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.22, 0.05), materials.gold, arr77_951_2.length);
+        const dummy = new THREE.Object3D();
+        arr77_951_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr77_951_2.length;
+        im.name = 'Bourse clock minute ticks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr78_951_3 = [
+        // Round 979: clock minute hand (with the hour hand of PR #137 round 225)
+        [0.04, 15.9, 30.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.8, 0.06), materials.dark, arr78_951_3.length);
+        const dummy = new THREE.Object3D();
+        arr78_951_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr78_951_3.length;
+        im.name = 'Bourse clock hands';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr79_951_4 = [
+        // Round 980: centre boss of the facade clock
+        [0, 15.9, 30.85],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.gold, arr79_951_4.length);
+        const dummy = new THREE.Object3D();
+        arr79_951_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr79_951_4.length;
+        im.name = 'Bourse clock centre boss';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr80_951_5 = [
+        // Round 981: second wing of the Bien figure (De Haen)
+        [-3.95, 16.7, 30.8, 0, 0, 0.4],
+        // Round 982: second wing of the Mal figure (De Haen)
+        [3.95, 16.7, 30.8, 0, 0, -0.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.2, 0.2), materials.bronze, arr80_951_5.length);
+        const dummy = new THREE.Object3D();
+        arr80_951_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr80_951_5.length;
+        im.name = 'Bourse Bien/Mal second wings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr81_951_6 = [
+        // Round 983: rim of the arms-of-Brussels shield on the archivolt
+        [0, 18.6, 30.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1.3, 0.06, 6, 20), materials.gold, arr81_951_6.length);
+        const dummy = new THREE.Object3D();
+        arr81_951_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr81_951_6.length;
+        im.name = 'Bourse arms of Brussels shield rim';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr82_951_7 = [
+        // Round 984: boss of the arms-of-Brussels shield
+        [0, 18.6, 30.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 8, 6), materials.gold, arr82_951_7.length);
+        const dummy = new THREE.Object3D();
+        arr82_951_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr82_951_7.length;
+        im.name = 'Bourse arms shield boss';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr83_951_8 = [
+        // Round 985: vertical bar of the cross on the gilded shield
+        [0, 18.6, 30.5],
+        // Round 986: horizontal bar of the cross on the gilded shield
+        [0, 18.6, 30.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.18, 0.08), materials.gold, arr83_951_8.length);
+        const dummy = new THREE.Object3D();
+        arr83_951_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr83_951_8.length;
+        im.name = 'Bourse arms cross bars';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr84_951_9 = [
+        // Round 987: drum oculus 1/12 at angle 0 deg (A001/31241)
+        [0, 34, 13.4, 1.571, 0, 0],
+        // Round 988: drum oculus 2/12 at angle 30 deg (A001/31241)
+        [6.7, 34, 11.605, 1.571, 0.524, 0],
+        // Round 989: drum oculus 3/12 at angle 60 deg (A001/31241)
+        [11.605, 34, 6.7, 1.571, 1.047, 0],
+        // Round 990: drum oculus 4/12 at angle 90 deg (A001/31241)
+        [13.4, 34, 0, 1.571, 1.571, 0],
+        // Round 991: drum oculus 5/12 at angle 120 deg (A001/31241)
+        [11.605, 34, -6.7, 1.571, 2.094, 0],
+        // Round 992: drum oculus 6/12 at angle 150 deg (A001/31241)
+        [6.7, 34, -11.605, 1.571, 2.618, 0],
+        // Round 993: drum oculus 7/12 at angle 180 deg (A001/31241)
+        [0, 34, -13.4, 1.571, 3.142, 0],
+        // Round 994: drum oculus 8/12 at angle 210 deg (A001/31241)
+        [-6.7, 34, -11.605, 1.571, 3.665, 0],
+        // Round 995: drum oculus 9/12 at angle 240 deg (A001/31241)
+        [-11.605, 34, -6.7, 1.571, 4.189, 0],
+        // Round 996: drum oculus 10/12 at angle 270 deg (A001/31241)
+        [-13.4, 34, 0, 1.571, 4.712, 0],
+        // Round 997: drum oculus 11/12 at angle 300 deg (A001/31241)
+        [-11.605, 34, 6.7, 1.571, 5.236, 0],
+        // Round 998: drum oculus 12/12 at angle 330 deg (A001/31241)
+        [-6.7, 34, 11.605, 1.571, 5.76, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.7, 0.7, 0.25, 12), materials.glass, arr84_951_9.length);
+        const dummy = new THREE.Object3D();
+        arr84_951_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr84_951_9.length;
+        im.name = 'Bourse dome drum oculi (oeil-de-boeuf du tambour)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr85_951_10 = [
+        // Round 999: dentil 1/20 around the drum cornice at 0 deg
+        [0, 37.6, 13.9],
+        // Round 1000: dentil 2/20 around the drum cornice at 18 deg
+        [4.295, 37.6, 13.22],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.24, 0.2), materials.warmStone, arr85_951_10.length);
+        const dummy = new THREE.Object3D();
+        arr85_951_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr85_951_10.length;
+        im.name = 'Bourse drum cornice dentils';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
