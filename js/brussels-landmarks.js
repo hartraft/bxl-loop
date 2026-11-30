@@ -10410,6 +10410,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.18, 0.22, 0.4, side * 3.5, 0.2, 430 + i * 20, materials.dark, 8).name = 'Rue Royale lamp plinth';
       }
     }
+
+    // Muntin bars divide the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.06, 6.3, 0.04, -27 + i * 6.75, 7.5, 496.05, materials.dark, 'Place Royale window muntin');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3648,3 +3648,7 @@ testCase('Place du Trône parterre flowers', () => {
 testCase('Rue Royale lamp plinths', () => {
   assert.match(palace, /'Rue Royale lamp plinth'/);
 });
+
+testCase('Place Royale window muntins', () => {
+  assert.match(palace, /'Place Royale window muntin'/);
+});
