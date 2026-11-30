@@ -14696,6 +14696,103 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 3, 0.06, 0.8, 20, 0.38, 29.6, materials.pavingEdge, 'GdN kerb ramp tactile strip');
     // Round 360: forecourt lighting control cabinet.
     box(g, 0.9, 1.6, 0.5, 116, 0.8, 27, materials.dark, 'GdN lighting control cabinet (armoire électrique)');
+    // Round 361: forecourt tram track bed — the esplanade was reserved for trams (heritage 24192).
+    box(g, 240, 0.12, 9, 0, 0.25, 15, materials.pavingEdge, 'GdN forecourt tram track bed (rails zone, esplanade aux tramways)');
+    // Rounds 362-365: the four tram rails (two tracks, 1.435 m gauge) running south-north (local X).
+    // Round 362: track 1 rail west (line 25/55 + 4/10 surface).
+    box(g, 200, 0.12, 0.18, 0, 0.34, 12.3, materials.dark, 'GdN tram rail track 1 west');
+    // Round 363: track 1 rail east.
+    box(g, 200, 0.12, 0.18, 0, 0.34, 13.74, materials.dark, 'GdN tram rail track 1 east');
+    // Round 364: track 2 rail west.
+    box(g, 200, 0.12, 0.18, 0, 0.34, 17.26, materials.dark, 'GdN tram rail track 2 west');
+    // Round 365: track 2 rail east.
+    box(g, 200, 0.12, 0.18, 0, 0.34, 18.7, materials.dark, 'GdN tram rail track 2 east');
+    // Round 366: catenary poles on the forecourt, every 30 m along the island.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 6, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-105 + i * 30, 3.3, 15.5); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 8; cp.name = 'GdN tram catenary poles (poteaux de caténaire, 8)';
+      g.add(cp);
+    }
+    // Round 367: catenary wires (contact + messenger) along the forecourt.
+    box(g, 200, 0.04, 0.04, 0, 5.9, 12.9, materials.dark, 'GdN catenary contact wire track 1');
+    box(g, 200, 0.04, 0.04, 0, 6.3, 12.9, materials.dark, 'GdN catenary messenger wire track 1');
+    box(g, 200, 0.04, 0.04, 0, 5.9, 17.9, materials.dark, 'GdN catenary contact wire track 2');
+    box(g, 200, 0.04, 0.04, 0, 6.3, 17.9, materials.dark, 'GdN catenary messenger wire track 2');
+    // Round 368: catenary droppers, instanced.
+    {
+      const dr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.4, 0.03), materials.dark, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-100 + i * 5, 6.1, i % 2 ? 12.9 : 17.9); d.updateMatrix(); dr.setMatrixAt(i, d.matrix); }
+      dr.count = 40; dr.name = 'GdN catenary droppers';
+      g.add(dr);
+    }
+    // Round 369: tram stop island platform between the two tracks (quai îlot de l'arrêt Gare du Nord).
+    box(g, 90, 0.35, 3.4, -10, 0.35, 15.5, materials.pavingB, 'GdN tram stop island platform (îlot Gare du Nord)');
+    // Round 370: tram stop canopy over the island.
+    box(g, 60, 0.25, 4.4, -10, 3.4, 15.5, materials.concrete, 'GdN tram stop canopy (auvent de l\'arrêt)');
+    // Round 371: canopy columns.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 3.2, 8), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-35 + i * 14, 1.85, 15.5); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); }
+      cc.count = 6; cc.name = 'GdN tram stop canopy columns (6)';
+      g.add(cc);
+    }
+    // Round 372: tram stop bench on the island.
+    box(g, 3, 0.08, 0.55, -10, 0.75, 15.5, materials.warmStone, 'GdN tram stop bench (banc de l\'arrêt)');
+    // Round 373: tram stop timetable case.
+    box(g, 1.6, 1.1, 0.14, -10, 1.6, 17.4, materials.plaster, 'GdN tram stop timetable case (vitrine)');
+    // Round 374: blue enamel M disc on the island (lignes 3, 4, 25, 55 — prémétro/M3).
+    {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.5, 0.5, 0.1, 20), materials.enamelBlue, -10, 2.6, 17.55, 'GdN tram/premetro M disc island (disque M, lignes 3 4 25 55)');
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 375: stop name sign "GARE DU NORD / NOORDSTATION" (official bilingual name).
+    box(g, 3.2, 0.7, 0.12, -10, 2.9, 17.55, materials.enamelBlue, 'GdN stop name sign GARE DU NORD / NOORDSTATION');
+    // Round 376: tactile paving on the island edges.
+    box(g, 90, 0.05, 0.5, -10, 0.55, 13.7, materials.pavingEdge, 'GdN tram island tactile strip west');
+    box(g, 90, 0.05, 0.5, -10, 0.55, 17.3, materials.pavingEdge, 'GdN tram island tactile strip east');
+    // Round 377: island lighting strip under the canopy.
+    box(g, 58, 0.08, 0.1, -10, 3.28, 15.5, materials.glass, 'GdN tram stop canopy lighting strip');
+    // Round 378: island litter bin.
+    mesh(g, new THREE.CylinderGeometry(0.28, 0.32, 0.85, 10), materials.dark, 32, 0.95, 15.5, 'GdN tram island litter bin');
+    // Round 379: island emergency call point.
+    box(g, 0.25, 0.5, 0.15, -42, 1.6, 17.4, materials.canvas, 'GdN tram island SOS point');
+    // Round 380: track ballast strips under the rails.
+    box(g, 200, 0.06, 2.6, 0, 0.29, 13.0, materials.pavingEdge, 'GdN tram track 1 ballast');
+    box(g, 200, 0.06, 2.6, 0, 0.29, 18.0, materials.pavingEdge, 'GdN tram track 2 ballast');
+    // Round 381: sleepers, instanced under both tracks.
+    {
+      const sl = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.08, 0.24), materials.dark, 2 * 50);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const tz of [13.0, 18.0]) for (let i = 0; i < 50; i++) { d.position.set(-98 + i * 4, 0.28, tz); d.updateMatrix(); sl.setMatrixAt(n++, d.matrix); }
+      sl.count = n; sl.name = 'GdN tram sleepers (traverses, 100)';
+      g.add(sl);
+    }
+    // Round 382: rail fastenings on the forecourt tracks.
+    {
+      const rf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.08, 0.4), materials.dark, 4 * 25);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const tz of [12.3, 13.74, 17.26, 18.7]) for (let i = 0; i < 25; i++) { d.position.set(-95 + i * 8, 0.32, tz); d.updateMatrix(); rf.setMatrixAt(n++, d.matrix); }
+      rf.count = n; rf.name = 'GdN forecourt rail fastenings';
+      g.add(rf);
+    }
+    // Round 383: point machine housing at the track junction (aiguillage).
+    box(g, 2.2, 0.5, 1.4, 60, 0.5, 15.5, materials.dark, 'GdN tram point machine housing (moteur d\'aiguillage)');
+    // Round 384: cable duct along the tracks.
+    box(g, 200, 0.1, 0.5, 0, 0.3, 20.6, materials.dark, 'GdN forecourt cable duct (caniveau)');
+    // Round 385: pedestrian crossing slabs over the tracks at z = 21.
+    {
+      const xc = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 0.06, 0.9), materials.pavingB, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-50 + i * 20, 0.33, 21); d.updateMatrix(); xc.setMatrixAt(i, d.matrix); }
+      xc.count = 6; xc.name = 'GdN forecourt track crossing slabs (passages à niveau pietons)';
+      g.add(xc);
+    }
     // __GDN_ROUNDS__
   });
 

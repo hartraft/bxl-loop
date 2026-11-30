@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 360;
+const EXPECTED_ROUNDS = 385;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -553,4 +553,33 @@ testCase('rounds 346-360: tower north windows, fin caps, east clock hands, rod c
   assert.match(gdn, /'GdN forecourt PMR kerb ramp'/);
   assert.match(gdn, /'GdN kerb ramp tactile strip'/);
   assert.match(gdn, /'GdN lighting control cabinet/);
+});
+
+testCase('rounds 361-370: forecourt tram track bed, 4 rails (2 tracks, 1.435 m gauge), catenary poles/wires/droppers, island platform + canopy', () => {
+  assert.match(gdn, /'GdN forecourt tram track bed \(rails zone, esplanade aux tramways\)'/);
+  assert.match(gdn, /box\(g, 200, 0\.12, 0\.18, 0, 0\.34, 12\.3, materials\.dark, 'GdN tram rail track 1 west'/);
+  assert.match(gdn, /box\(g, 200, 0\.12, 0\.18, 0, 0\.34, 18\.7, materials\.dark, 'GdN tram rail track 2 east'/);
+  assert.match(gdn, /cp\.name = 'GdN tram catenary poles/);
+  assert.match(gdn, /'GdN catenary contact wire track 2'/);
+  assert.match(gdn, /dr\.name = 'GdN catenary droppers'/);
+  assert.match(gdn, /'GdN tram stop island platform/);
+  assert.match(gdn, /'GdN tram stop canopy \(auvent de l\\'arrêt\)'/);
+});
+
+testCase('rounds 371-385: canopy columns, bench, timetable case, M disc, stop name sign, tactile strips, lighting, bin, SOS, ballast, sleepers, fastenings, point machine, cable duct, crossings', () => {
+  assert.match(gdn, /cc\.name = 'GdN tram stop canopy columns/);
+  assert.match(gdn, /'GdN tram stop bench/);
+  assert.match(gdn, /'GdN tram stop timetable case/);
+  assert.match(gdn, /'GdN tram\/premetro M disc island/);
+  assert.match(gdn, /'GdN stop name sign GARE DU NORD \/ NOORDSTATION'/);
+  assert.match(gdn, /'GdN tram island tactile strip east'/);
+  assert.match(gdn, /'GdN tram stop canopy lighting strip'/);
+  assert.match(gdn, /'GdN tram island litter bin'/);
+  assert.match(gdn, /'GdN tram island SOS point'/);
+  assert.match(gdn, /'GdN tram track 2 ballast'/);
+  assert.match(gdn, /sl\.name = 'GdN tram sleepers/);
+  assert.match(gdn, /rf\.name = 'GdN forecourt rail fastenings'/);
+  assert.match(gdn, /'GdN tram point machine housing/);
+  assert.match(gdn, /'GdN forecourt cable duct/);
+  assert.match(gdn, /xc\.name = 'GdN forecourt track crossing slabs/);
 });
