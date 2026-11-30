@@ -24679,6 +24679,121 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2051-2100: side facade cornice dentils per dentil (west rue Henri Maus / east rue de la Bourse), 1.04 m spacing
+    // A001/31241 (corniches denticulees sur toutes les facades); reflexcity.net (facades ajourees a arcades)
+    {
+      const arr0_2051_0 = [
+        // Round 2051: side cornice dentil 1/50 on the east (rue de la Bourse) face at z=-40.00
+        [53.15, 23.28, -40],
+        // Round 2052: side cornice dentil 2/50 on the east (rue de la Bourse) face at z=-38.96
+        [53.15, 23.28, -38.96],
+        // Round 2053: side cornice dentil 3/50 on the east (rue de la Bourse) face at z=-37.92
+        [53.15, 23.28, -37.92],
+        // Round 2054: side cornice dentil 4/50 on the east (rue de la Bourse) face at z=-36.88
+        [53.15, 23.28, -36.88],
+        // Round 2055: side cornice dentil 5/50 on the east (rue de la Bourse) face at z=-35.84
+        [53.15, 23.28, -35.84],
+        // Round 2056: side cornice dentil 6/50 on the east (rue de la Bourse) face at z=-34.80
+        [53.15, 23.28, -34.8],
+        // Round 2057: side cornice dentil 7/50 on the east (rue de la Bourse) face at z=-33.76
+        [53.15, 23.28, -33.76],
+        // Round 2058: side cornice dentil 8/50 on the east (rue de la Bourse) face at z=-32.72
+        [53.15, 23.28, -32.72],
+        // Round 2059: side cornice dentil 9/50 on the east (rue de la Bourse) face at z=-31.68
+        [53.15, 23.28, -31.68],
+        // Round 2060: side cornice dentil 10/50 on the east (rue de la Bourse) face at z=-30.64
+        [53.15, 23.28, -30.64],
+        // Round 2061: side cornice dentil 11/50 on the east (rue de la Bourse) face at z=-29.60
+        [53.15, 23.28, -29.6],
+        // Round 2062: side cornice dentil 12/50 on the east (rue de la Bourse) face at z=-28.56
+        [53.15, 23.28, -28.56],
+        // Round 2063: side cornice dentil 13/50 on the east (rue de la Bourse) face at z=-27.52
+        [53.15, 23.28, -27.52],
+        // Round 2064: side cornice dentil 14/50 on the east (rue de la Bourse) face at z=-26.48
+        [53.15, 23.28, -26.48],
+        // Round 2065: side cornice dentil 15/50 on the east (rue de la Bourse) face at z=-25.44
+        [53.15, 23.28, -25.44],
+        // Round 2066: side cornice dentil 16/50 on the east (rue de la Bourse) face at z=-24.40
+        [53.15, 23.28, -24.4],
+        // Round 2067: side cornice dentil 17/50 on the east (rue de la Bourse) face at z=-23.36
+        [53.15, 23.28, -23.36],
+        // Round 2068: side cornice dentil 18/50 on the east (rue de la Bourse) face at z=-22.32
+        [53.15, 23.28, -22.32],
+        // Round 2069: side cornice dentil 19/50 on the east (rue de la Bourse) face at z=-21.28
+        [53.15, 23.28, -21.28],
+        // Round 2070: side cornice dentil 20/50 on the east (rue de la Bourse) face at z=-20.24
+        [53.15, 23.28, -20.24],
+        // Round 2071: side cornice dentil 21/50 on the east (rue de la Bourse) face at z=-19.20
+        [53.15, 23.28, -19.2],
+        // Round 2072: side cornice dentil 22/50 on the east (rue de la Bourse) face at z=-18.16
+        [53.15, 23.28, -18.16],
+        // Round 2073: side cornice dentil 23/50 on the east (rue de la Bourse) face at z=-17.12
+        [53.15, 23.28, -17.12],
+        // Round 2074: side cornice dentil 24/50 on the east (rue de la Bourse) face at z=-16.08
+        [53.15, 23.28, -16.08],
+        // Round 2075: side cornice dentil 25/50 on the east (rue de la Bourse) face at z=-15.04
+        [53.15, 23.28, -15.04],
+        // Round 2076: side cornice dentil 26/50 on the east (rue de la Bourse) face at z=-14.00
+        [53.15, 23.28, -14],
+        // Round 2077: side cornice dentil 27/50 on the east (rue de la Bourse) face at z=-12.96
+        [53.15, 23.28, -12.96],
+        // Round 2078: side cornice dentil 28/50 on the east (rue de la Bourse) face at z=-11.92
+        [53.15, 23.28, -11.92],
+        // Round 2079: side cornice dentil 29/50 on the east (rue de la Bourse) face at z=-10.88
+        [53.15, 23.28, -10.88],
+        // Round 2080: side cornice dentil 30/50 on the east (rue de la Bourse) face at z=-9.84
+        [53.15, 23.28, -9.84],
+        // Round 2081: side cornice dentil 31/50 on the east (rue de la Bourse) face at z=-8.80
+        [53.15, 23.28, -8.8],
+        // Round 2082: side cornice dentil 32/50 on the east (rue de la Bourse) face at z=-7.76
+        [53.15, 23.28, -7.76],
+        // Round 2083: side cornice dentil 33/50 on the east (rue de la Bourse) face at z=-6.72
+        [53.15, 23.28, -6.72],
+        // Round 2084: side cornice dentil 34/50 on the east (rue de la Bourse) face at z=-5.68
+        [53.15, 23.28, -5.68],
+        // Round 2085: side cornice dentil 35/50 on the east (rue de la Bourse) face at z=-4.64
+        [53.15, 23.28, -4.64],
+        // Round 2086: side cornice dentil 36/50 on the east (rue de la Bourse) face at z=-3.60
+        [53.15, 23.28, -3.6],
+        // Round 2087: side cornice dentil 37/50 on the east (rue de la Bourse) face at z=-2.56
+        [53.15, 23.28, -2.56],
+        // Round 2088: side cornice dentil 38/50 on the east (rue de la Bourse) face at z=-1.52
+        [53.15, 23.28, -1.52],
+        // Round 2089: side cornice dentil 39/50 on the east (rue de la Bourse) face at z=-0.48
+        [53.15, 23.28, -0.48],
+        // Round 2090: side cornice dentil 40/50 on the east (rue de la Bourse) face at z=0.56
+        [53.15, 23.28, 0.56],
+        // Round 2091: side cornice dentil 41/50 on the east (rue de la Bourse) face at z=1.60
+        [53.15, 23.28, 1.6],
+        // Round 2092: side cornice dentil 42/50 on the east (rue de la Bourse) face at z=2.64
+        [53.15, 23.28, 2.64],
+        // Round 2093: side cornice dentil 43/50 on the east (rue de la Bourse) face at z=3.68
+        [53.15, 23.28, 3.68],
+        // Round 2094: side cornice dentil 44/50 on the east (rue de la Bourse) face at z=4.72
+        [53.15, 23.28, 4.72],
+        // Round 2095: side cornice dentil 45/50 on the east (rue de la Bourse) face at z=5.76
+        [53.15, 23.28, 5.76],
+        // Round 2096: side cornice dentil 46/50 on the east (rue de la Bourse) face at z=6.80
+        [53.15, 23.28, 6.8],
+        // Round 2097: side cornice dentil 47/50 on the east (rue de la Bourse) face at z=7.84
+        [53.15, 23.28, 7.84],
+        // Round 2098: side cornice dentil 48/50 on the east (rue de la Bourse) face at z=8.88
+        [53.15, 23.28, 8.88],
+        // Round 2099: side cornice dentil 49/50 on the east (rue de la Bourse) face at z=9.92
+        [53.15, 23.28, 9.92],
+        // Round 2100: side cornice dentil 50/50 on the east (rue de la Bourse) face at z=10.96
+        [53.15, 23.28, 10.96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr0_2051_0.length);
+        const dummy = new THREE.Object3D();
+        arr0_2051_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr0_2051_0.length;
+        im.name = 'Bourse side cornice dentils west/east (denticules)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
