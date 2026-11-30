@@ -7887,6 +7887,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 0.6, 0.8, 0.35, -10 + i * 5, 11.9, centralFace + 0.35, ashlar, 'Central arch keystone');
     }
+
+    // Hood moulds cap the wing windows of both registers.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 2.8, 0.18, 0.35, bx, f[0] + f[1] / 2 + 0.12, facadeZ + 0.16, moulding, 'Wing window hood mould');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

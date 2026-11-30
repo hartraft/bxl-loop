@@ -3760,3 +3760,7 @@ testCase('Academy stables roof cap', () => {
 testCase('Central arch keystones', () => {
   assert.match(palace, /'Central arch keystone'/);
 });
+
+testCase('Wing window hood moulds', () => {
+  assert.match(palace, /'Wing window hood mould'/);
+});
