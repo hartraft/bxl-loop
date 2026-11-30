@@ -7166,6 +7166,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A tympanum panel fills the pediment of the palace south rear avant-corps.
     box(g, 16, 1.6, 0.1, 0, 21.6, -63.62, ashlar, 'South pediment tympanum');
+
+    // Sill bands run under the south avant-corps windows on the rear facade.
+    box(g, 24, 0.18, 0.3, 0, 11.6, -63.55, ashlar, 'South window sill band');
+    box(g, 24, 0.18, 0.3, 0, 5.6, -63.55, ashlar, 'South ground sill band');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -2601,3 +2601,8 @@ testCase('dentil courses run under the Place Royale colonnade cornices', () => {
   assert.match(palace, /'Place Royale colonnade dentil'/);
   assert.match(palace, /prcdD\.count = prcdi/);
 });
+
+testCase('sill bands run under the south avant-corps windows', () => {
+  assert.match(palace, /'South window sill band'/);
+  assert.match(palace, /'South ground sill band'/);
+});
