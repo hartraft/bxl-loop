@@ -9688,6 +9688,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 2.6, 0.7, 0.14, -168, 0.95, 63.55, materials.warmStone, 'Academy garden bench back');
     box(g, 0.3, 0.5, 0.7, -169, 0.25, 64, materials.warmStone, 'Academy garden bench leg');
     box(g, 0.3, 0.5, 0.7, -167, 0.25, 64, materials.warmStone, 'Academy garden bench leg');
+
+    // Square abacus blocks cap each of the eight Palace of the Nation peristyle columns.
+    for (let i = 0; i < 8; i++) {
+      box(g, 1.8, 0.45, 1.8, -24 + i * 6.85, 15.25, 401.5, materials.warmStone, 'Palace of the Nation peristyle column abacus');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
