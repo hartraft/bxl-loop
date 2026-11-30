@@ -2718,3 +2718,7 @@ testCase('apron panels fill the wall beneath the south avant-corps windows', () 
   assert.match(palace, /'South window apron'/);
   assert.match(palace, /'South ground window apron'/);
 });
+
+testCase('bases finish the Place Royale colonnade pilasters', () => {
+  assert.match(palace, /'Place Royale colonnade pilaster base'/);
+});
