@@ -7643,6 +7643,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 3.2, 0.25, 0.3, -10 + i * 5, 15.8, centralFace + 0.3, ashlar, 'Central corps window lintel');
     }
+
+    // Impost bands run above the springing of each wing ground-floor arcade.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 4.8, 0.3, 0.2, bx, 5.75, facadeZ + 0.14, ashlar, 'Wing arcade impost band');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

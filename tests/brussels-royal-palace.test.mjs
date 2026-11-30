@@ -3396,3 +3396,7 @@ testCase('kerbs flank the Palace of the Nation peristyle steps', () => {
 testCase('lintels crown the central piano nobile doors', () => {
   assert.match(palace, /'Central corps window lintel'/);
 });
+
+testCase('impost bands run above the wing arcades', () => {
+  assert.match(palace, /'Wing arcade impost band'/);
+});
