@@ -10740,6 +10740,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // An entablature beam spans the Academy Palace portico columns under the pediment.
     box(g, 34, 0.9, 1.4, -168, 12.4, 19.6, materials.warmStone, 'Academy portico entablature');
+
+    // A ridge strip crowns the hipped roof of the BELvue corner pavilion.
+    box(g, 0.6, 0.3, 34, 168, 30.2, 36, materials.roof, 'BELvue roof ridge');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
