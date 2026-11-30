@@ -10869,6 +10869,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A keystone crowns the carriage arch of the Royal Stables front.
     box(g, 0.7, 0.9, 0.5, -70, 8.3, -72.8, materials.warmStone, 'Royal Stables carriage arch keystone');
+
+    // A cap strip finishes the base course of the Place du Trône fence.
+    box(g, 70.5, 0.16, 0.7, -120, 0.55, -46, materials.paleStone, 'Place du Trône fence base cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
