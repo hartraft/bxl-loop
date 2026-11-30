@@ -7742,6 +7742,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.8, 3.0, 0.15, x + dx, 7, 9.6, glass, 'Pavilion front window');
       }
     }
+
+    // Mullion bars divide the wing windows of both registers.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 0.06, f[1] - 0.2, 0.05, bx, f[0], facadeZ + 0.28, bronze, 'Wing window mullion');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
