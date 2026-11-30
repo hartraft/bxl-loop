@@ -3441,3 +3441,7 @@ testCase('a kerb ring edges the Leopold II statue ring', () => {
 testCase('kerbs edge the Rue de la Loi', () => {
   assert.match(palace, /'Rue de la Loi kerb'/);
 });
+
+testCase('cap stones finish the park corner piers', () => {
+  assert.match(palace, /'Park corner pier cap'/);
+});

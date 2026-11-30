@@ -10136,6 +10136,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.35, 0.16, 14, side * 172.8, 0.08, 411, materials.pavingEdge, 'Rue de la Loi kerb');
     }
+
+    // Cap stones finish the four corner piers of the park railing.
+    for (const px of [-172, 172]) {
+      for (const pz of [62, 402]) {
+        box(g, 1.7, 0.25, 1.7, px, 3.6, pz, materials.paleStone, 'Park corner pier cap');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
