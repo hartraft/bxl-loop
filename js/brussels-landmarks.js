@@ -11013,6 +11013,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let fx = -152.5; fx <= -87.5; fx += 5) {
       box(g, 4.4, 2.0, 0.1, fx, 1.5, -46, materials.dark, 'Place du Trône fence panel');
     }
+
+    // Finial balls crown the four corner piers of the park railing.
+    for (const px of [-172, 172]) {
+      for (const pz of [62, 402]) {
+        mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.paleStone, px, 3.85, pz, 'Park corner pier finial');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
