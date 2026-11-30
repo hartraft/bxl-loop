@@ -3848,3 +3848,7 @@ testCase('Rue Royale facade doors', () => {
 testCase('Place Royale arcade imposts', () => {
   assert.match(palace, /'Place Royale arcade impost'/);
 });
+
+testCase('Place Royale pediment raking cornice', () => {
+  assert.match(palace, /'Place Royale pediment raking cornice'/);
+});

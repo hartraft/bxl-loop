@@ -10662,6 +10662,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 0.5, 0.4, -24 + i * 6 + side * 1.7, 4.4, 496.1, materials.warmStone, 'Place Royale arcade impost');
       }
     }
+
+    // Raking cornices outline the triangular pediment of the Place Royale facade.
+    const prl = box(g, 0.5, 15.2, 0.5, -3.9, 18.6, 496.5, materials.warmStone, 'Place Royale pediment raking cornice');
+    prl.rotation.z = -Math.atan2(70 * 0.11, 5.8);
+    const prr = box(g, 0.5, 15.2, 0.5, 3.9, 18.6, 496.5, materials.warmStone, 'Place Royale pediment raking cornice');
+    prr.rotation.z = Math.atan2(70 * 0.11, 5.8);
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
