@@ -8645,6 +8645,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 6, 9, 60, side * 36, 4.5, 500, materials.warmStone, 'Place Royale side colonnade');
     }
+
+    // A triangular pediment crowns the centre of the Place Royale facade block.
+    const prp = new THREE.Shape();
+    prp.moveTo(-10, 0); prp.lineTo(10, 0); prp.lineTo(0, 3); prp.closePath();
+    mesh(g, new THREE.ShapeGeometry(prp), materials.warmStone, 0, 12, 496.4, 'Place Royale pediment');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
