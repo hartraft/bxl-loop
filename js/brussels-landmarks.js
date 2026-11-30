@@ -9941,6 +9941,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A round oculus window lights the Royal Stables gatehouse above the gate.
     mesh(g, new THREE.CircleGeometry(1.0, 16), materials.glass, -70, 12.5, -68.85, 'Royal Stables gatehouse oculus');
     mesh(g, new THREE.TorusGeometry(1.1, 0.12, 8, 20), materials.warmStone, -70, 12.5, -68.87, 'Royal Stables gatehouse oculus ring');
+
+    // A ridge strip crowns the hipped roof of the Royal Stables main range.
+    box(g, 40, 0.3, 0.6, -70, 19.3, -85, materials.roof, 'Royal Stables roof ridge');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
