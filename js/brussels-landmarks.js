@@ -10624,6 +10624,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const dx of [-6, 0, 6]) {
       box(g, 1.4, 0.15, 0.4, 168 + dx, 24.0, 26.5, materials.warmStone, 'BELvue dormer sill');
     }
+
+    // A cap strip finishes the main cornice of the Royal Stables range.
+    box(g, 48.5, 0.12, 26.5, -70, 13.0, -85, materials.warmStone, 'Royal Stables main cornice cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
