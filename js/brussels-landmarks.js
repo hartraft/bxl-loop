@@ -8988,15 +8988,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 4, 3, 22, x + side * 4.5, 5, 0, weathered, 'Side entrance landing ' + street);
       for (let i = 0; i < 7; i++) box(g, 1.8, 0.45, 24, side * (84 + (6 - i) * 1.3), 5 + i * 0.45, 0, light, 'Side monumental stair ' + street);
       // Each lateral facade is accentuated in its axis by a central ressaut (partie centrale
-      // en ressaut, inventory 30442) crowned with a triangular pediment; the axial portal,
-      // columns and entablature stand on the ressaut's exterior face so the entrance stays
-      // visible and clear.
-      box(g, 4, 31, 24, x + side * 2, 17.5, 0, ochre, 'Side facade central ressaut ' + street);
-      box(g, 3, 12, 18, x + side * 4.3, 12, 0, stone, 'Side axial portal ' + street);
+      // en ressaut, inventory 30442) crowned with a triangular pediment. The ressaut is two
+      // side piers plus a top band, so the window bays and the entrance opening stay clear;
+      // the axial portal, columns and entablature stand on the projection's exterior face.
+      for (const pz of [-9.75, 9.75]) box(g, 4, 31, 4.5, x + side * 2, 17.5, pz, ochre, 'Side ressaut pier ' + street);
+      box(g, 4, 15, 24, x + side * 2, 25.5, 0, ochre, 'Side ressaut top band ' + street);
+      box(g, 1.5, 12, 18, x + side * 4.8, 12, 0, stone, 'Side axial portal ' + street);
       for (const z of [-6, 0, 6]) {
-        cylinder(g, 0.45, 0.55, 10, x + side * 3.6, 10.5, z, light, 12);
+        cylinder(g, 0.45, 0.55, 10, x + side * 4.55, 10.5, z, light, 12);
       }
-      box(g, 4.5, 1.6, 19, x + side * 4.3, 16.3, 0, light, 'Side portal entablature ' + street);
+      box(g, 1.6, 1.6, 19, x + side * 4.8, 16.3, 0, light, 'Side portal entablature ' + street);
       const rp = new THREE.Shape();
       rp.moveTo(-8, 0); rp.lineTo(0, 5); rp.lineTo(8, 0); rp.closePath();
       const rpm = mesh(g, new THREE.ExtrudeGeometry(rp, { depth: 0.8, bevelEnabled: false }), light, x + side * 4.3, 33.2, 0, 'Side ressaut pediment ' + street);
