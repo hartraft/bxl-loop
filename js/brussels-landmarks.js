@@ -7734,6 +7734,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap ring finishes the top of the dome base cornice.
     cylinder(g, 9.35, 9.35, 0.12, 0, 29.85, -1, moulding, 32).name = 'Dome base cornice cap';
+
+    // Glazed windows pierce the facades of the two terminal pavilions.
+    for (const x of [-76, 76]) {
+      for (const dx of [-2, 0, 2]) {
+        box(g, 1.8, 3.4, 0.15, x + dx, 14, 9.6, glass, 'Pavilion front window');
+        box(g, 1.8, 3.0, 0.15, x + dx, 7, 9.6, glass, 'Pavilion front window');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
