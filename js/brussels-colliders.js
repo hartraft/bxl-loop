@@ -70,7 +70,8 @@ for (let x = -66; x <= 66; x += 12) for (const z of [61.5, -61.5]) {
 // Belvedere balustrade on the esplanade west/north edges (railing around the lift-shaft gap).
 palaisDeJustice.push({ name: 'belvedere rail west north run', x: 88.5, z: 145, hx: 0.4, hz: 15, maxY: 1.7 });
 palaisDeJustice.push({ name: 'belvedere rail west south run', x: 88.5, z: 110, hx: 0.4, hz: 4, maxY: 1.7 });
-palaisDeJustice.push({ name: 'belvedere rail north run', x: 73, z: 161.8, hx: 15, hz: 0.4, maxY: 1.7 });
+palaisDeJustice.push({ name: 'belvedere rail north run', x: 73.5, z: 161.8, hx: 15.5, hz: 0.4, maxY: 1.7 });
+palaisDeJustice.push({ name: 'belvedere rail corner', x: 88.5, z: 161.8, hx: 0.5, hz: 0.5, maxY: 1.7 });
 
 const montDesArts = [
   // Underground garage perimeter only; do not fill the garden deck with one solid collider.

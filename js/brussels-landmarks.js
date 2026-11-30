@@ -8985,16 +8985,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const x of [80, -80]) {
       const side = x > 0 ? 1 : -1;
       const street = x > 0 ? 'rue des Minimes' : 'rue aux Laines';
-      box(g, 4, 3, 22, x + side * 2, 5, 0, weathered, 'Side entrance landing ' + street);
+      box(g, 4, 3, 22, x + side * 4.5, 5, 0, weathered, 'Side entrance landing ' + street);
       for (let i = 0; i < 7; i++) box(g, 1.8, 0.45, 24, side * (84 + (6 - i) * 1.3), 5 + i * 0.45, 0, light, 'Side monumental stair ' + street);
-      box(g, 3, 12, 18, x + side * 1.5, 12, 0, stone, 'Side axial portal ' + street);
-      for (const z of [-6, 0, 6]) {
-        cylinder(g, 0.45, 0.55, 10, x + side * 0.8, 10.5, z, light, 12);
-      }
-      box(g, 4.5, 1.6, 19, x + side * 1.5, 16.3, 0, light, 'Side portal entablature ' + street);
       // Each lateral facade is accentuated in its axis by a central ressaut (partie centrale
-      // en ressaut, inventory 30442) crowned with a triangular pediment.
+      // en ressaut, inventory 30442) crowned with a triangular pediment; the axial portal,
+      // columns and entablature stand on the ressaut's exterior face so the entrance stays
+      // visible and clear.
       box(g, 4, 31, 24, x + side * 2, 17.5, 0, ochre, 'Side facade central ressaut ' + street);
+      box(g, 3, 12, 18, x + side * 4.3, 12, 0, stone, 'Side axial portal ' + street);
+      for (const z of [-6, 0, 6]) {
+        cylinder(g, 0.45, 0.55, 10, x + side * 3.6, 10.5, z, light, 12);
+      }
+      box(g, 4.5, 1.6, 19, x + side * 4.3, 16.3, 0, light, 'Side portal entablature ' + street);
       const rp = new THREE.Shape();
       rp.moveTo(-8, 0); rp.lineTo(0, 5); rp.lineTo(8, 0); rp.closePath();
       const rpm = mesh(g, new THREE.ExtrudeGeometry(rp, { depth: 0.8, bevelEnabled: false }), light, x + side * 4.3, 33.2, 0, 'Side ressaut pediment ' + street);
@@ -9036,16 +9038,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Balustrade of the belvédère de la Place Poelaert along the west and north esplanade
     // edges — the déambulatoire 63 m above the lower city (fr.wikipedia, Belvédère).
     // The rail leaves openings around the twin Poelaert lift shafts (z 114..128).
-    for (let z = 118; z <= 160; z += 4) {
+    for (let z = 118; z <= 161; z += 4) {
       if (z >= 114 && z <= 128) continue;
       box(g, 0.5, 1.2, 0.5, 88.5, 0.9, z, weathered, 'Belvédère balustrade (west edge)');
     }
-    box(g, 0.6, 0.35, 30, 88.5, 1.65, 145, weathered, 'Belvédère balustrade top rail (west edge, north of lifts)');
+    box(g, 0.6, 0.35, 32, 88.5, 1.65, 146, weathered, 'Belvédère balustrade top rail (west edge, north of lifts)');
     box(g, 0.6, 0.35, 8, 88.5, 1.65, 110, weathered, 'Belvédère balustrade top rail (west edge, south of lifts)');
-    for (let x = 58; x <= 88; x += 4) {
+    for (let x = 58; x <= 89; x += 4) {
       box(g, 0.5, 1.2, 0.5, x, 0.9, 161.8, weathered, 'Belvédère balustrade (north edge)');
     }
-    box(g, 32, 0.35, 0.6, 73, 1.65, 161.8, weathered, 'Belvédère balustrade top rail (north edge)');
+    box(g, 32, 0.35, 0.6, 73.5, 1.65, 161.8, weathered, 'Belvédère balustrade top rail (north edge, joined at the corner)');
     // Monument national a l'Infanterie Belge (A. De Mol / E. Vereycken, 1935) on the esplanade:
     // a great bluestone obelisk on a raised platform, crowned by a gilded royal crown ringed by
     // four soldiers, with a bronze winged Victory at its foot.
