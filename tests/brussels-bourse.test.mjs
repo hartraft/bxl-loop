@@ -1326,4 +1326,9 @@ testCase('rounds 2051-2100: side facade cornice dentils per dentil (west rue Hen
   assert.ok(source.includes("Bourse side cornice dentils west/east (denticules)"), 'missing mesh name: Bourse side cornice dentils west/east (denticules)');
 });
 
+testCase('rounds 2101-2150: rear facade cornice dentils per dentil (rue du Midi side)', () => {
+  for (let r = 2101; r <= 2150; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse rear cornice dentils (denticules, rue du Midi)"), 'missing mesh name: Bourse rear cornice dentils (denticules, rue du Midi)');
+});
+
 // __MORE_BOURSE_TESTS__

@@ -24794,6 +24794,121 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2101-2150: rear facade cornice dentils per dentil (rue du Midi side)
+    // A001/31241 (facade arriere rue du Midi cantonnee de pilastres, corniche denticulee)
+    {
+      const arr1_2101_0 = [
+        // Round 2101: rear cornice dentil 1/60 at x=-51.48
+        [-51.48, 23.28, -41.15],
+        // Round 2102: rear cornice dentil 2/60 at x=-50.44
+        [-50.44, 23.28, -41.15],
+        // Round 2103: rear cornice dentil 3/60 at x=-49.40
+        [-49.4, 23.28, -41.15],
+        // Round 2104: rear cornice dentil 4/60 at x=-48.36
+        [-48.36, 23.28, -41.15],
+        // Round 2105: rear cornice dentil 5/60 at x=-47.32
+        [-47.32, 23.28, -41.15],
+        // Round 2106: rear cornice dentil 6/60 at x=-46.28
+        [-46.28, 23.28, -41.15],
+        // Round 2107: rear cornice dentil 7/60 at x=-45.24
+        [-45.24, 23.28, -41.15],
+        // Round 2108: rear cornice dentil 8/60 at x=-44.20
+        [-44.2, 23.28, -41.15],
+        // Round 2109: rear cornice dentil 9/60 at x=-43.16
+        [-43.16, 23.28, -41.15],
+        // Round 2110: rear cornice dentil 10/60 at x=-42.12
+        [-42.12, 23.28, -41.15],
+        // Round 2111: rear cornice dentil 11/60 at x=-41.08
+        [-41.08, 23.28, -41.15],
+        // Round 2112: rear cornice dentil 12/60 at x=-40.04
+        [-40.04, 23.28, -41.15],
+        // Round 2113: rear cornice dentil 13/60 at x=-39.00
+        [-39, 23.28, -41.15],
+        // Round 2114: rear cornice dentil 14/60 at x=-37.96
+        [-37.96, 23.28, -41.15],
+        // Round 2115: rear cornice dentil 15/60 at x=-36.92
+        [-36.92, 23.28, -41.15],
+        // Round 2116: rear cornice dentil 16/60 at x=-35.88
+        [-35.88, 23.28, -41.15],
+        // Round 2117: rear cornice dentil 17/60 at x=-34.84
+        [-34.84, 23.28, -41.15],
+        // Round 2118: rear cornice dentil 18/60 at x=-33.80
+        [-33.8, 23.28, -41.15],
+        // Round 2119: rear cornice dentil 19/60 at x=-32.76
+        [-32.76, 23.28, -41.15],
+        // Round 2120: rear cornice dentil 20/60 at x=-31.72
+        [-31.72, 23.28, -41.15],
+        // Round 2121: rear cornice dentil 21/60 at x=-30.68
+        [-30.68, 23.28, -41.15],
+        // Round 2122: rear cornice dentil 22/60 at x=-29.64
+        [-29.64, 23.28, -41.15],
+        // Round 2123: rear cornice dentil 23/60 at x=-28.60
+        [-28.6, 23.28, -41.15],
+        // Round 2124: rear cornice dentil 24/60 at x=-27.56
+        [-27.56, 23.28, -41.15],
+        // Round 2125: rear cornice dentil 25/60 at x=-26.52
+        [-26.52, 23.28, -41.15],
+        // Round 2126: rear cornice dentil 26/60 at x=-25.48
+        [-25.48, 23.28, -41.15],
+        // Round 2127: rear cornice dentil 27/60 at x=-24.44
+        [-24.44, 23.28, -41.15],
+        // Round 2128: rear cornice dentil 28/60 at x=-23.40
+        [-23.4, 23.28, -41.15],
+        // Round 2129: rear cornice dentil 29/60 at x=-22.36
+        [-22.36, 23.28, -41.15],
+        // Round 2130: rear cornice dentil 30/60 at x=-21.32
+        [-21.32, 23.28, -41.15],
+        // Round 2131: rear cornice dentil 31/60 at x=-20.28
+        [-20.28, 23.28, -41.15],
+        // Round 2132: rear cornice dentil 32/60 at x=-19.24
+        [-19.24, 23.28, -41.15],
+        // Round 2133: rear cornice dentil 33/60 at x=-18.20
+        [-18.2, 23.28, -41.15],
+        // Round 2134: rear cornice dentil 34/60 at x=-17.16
+        [-17.16, 23.28, -41.15],
+        // Round 2135: rear cornice dentil 35/60 at x=-16.12
+        [-16.12, 23.28, -41.15],
+        // Round 2136: rear cornice dentil 36/60 at x=-15.08
+        [-15.08, 23.28, -41.15],
+        // Round 2137: rear cornice dentil 37/60 at x=-14.04
+        [-14.04, 23.28, -41.15],
+        // Round 2138: rear cornice dentil 38/60 at x=-13.00
+        [-13, 23.28, -41.15],
+        // Round 2139: rear cornice dentil 39/60 at x=-11.96
+        [-11.96, 23.28, -41.15],
+        // Round 2140: rear cornice dentil 40/60 at x=-10.92
+        [-10.92, 23.28, -41.15],
+        // Round 2141: rear cornice dentil 41/60 at x=-9.88
+        [-9.88, 23.28, -41.15],
+        // Round 2142: rear cornice dentil 42/60 at x=-8.84
+        [-8.84, 23.28, -41.15],
+        // Round 2143: rear cornice dentil 43/60 at x=-7.80
+        [-7.8, 23.28, -41.15],
+        // Round 2144: rear cornice dentil 44/60 at x=-6.76
+        [-6.76, 23.28, -41.15],
+        // Round 2145: rear cornice dentil 45/60 at x=-5.72
+        [-5.72, 23.28, -41.15],
+        // Round 2146: rear cornice dentil 46/60 at x=-4.68
+        [-4.68, 23.28, -41.15],
+        // Round 2147: rear cornice dentil 47/60 at x=-3.64
+        [-3.64, 23.28, -41.15],
+        // Round 2148: rear cornice dentil 48/60 at x=-2.60
+        [-2.6, 23.28, -41.15],
+        // Round 2149: rear cornice dentil 49/60 at x=-1.56
+        [-1.56, 23.28, -41.15],
+        // Round 2150: rear cornice dentil 50/60 at x=-0.52
+        [-0.52, 23.28, -41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr1_2101_0.length);
+        const dummy = new THREE.Object3D();
+        arr1_2101_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr1_2101_0.length;
+        im.name = 'Bourse rear cornice dentils (denticules, rue du Midi)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
