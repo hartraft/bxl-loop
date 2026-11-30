@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 335;
+const EXPECTED_ROUNDS = 360;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -523,4 +523,34 @@ testCase('rounds 321-335: pavilion sign band, museum frame + columns row 2, verr
   assert.match(gdn, /es\.name = 'GdN forecourt entrance sett strips/);
   assert.match(gdn, /mh\.name = 'GdN forecourt manhole covers/);
   assert.match(gdn, /cc\.name = 'GdN forecourt cable covers'/);
+});
+
+testCase('rounds 336-345: quai signs, rear louvres/lighting/thresholds/pier caps, retaining wall brick panels + blue-stone frames + weep holes, end copings, tower rear windows', () => {
+  assert.match(gdn, /qs\.count = 7; qs\.name = 'GdN platform access signs QUAI 1-7/);
+  assert.match(gdn, /lv\.name = 'GdN rear wall ventilation louvres/);
+  assert.match(gdn, /'GdN rear wall lighting strip \(deck level\)'/);
+  assert.match(gdn, /th\.name = 'GdN platform door thresholds/);
+  assert.match(gdn, /pc\.name = 'GdN rear wall pier caps'/);
+  assert.match(gdn, /fr\.count = 26; fr\.name = 'GdN retaining wall blue-stone chamfered frames/);
+  assert.match(gdn, /pn\.count = 26; pn\.name = 'GdN retaining wall brick panels/);
+  assert.match(gdn, /wh\.name = 'GdN retaining wall weep holes/);
+  assert.match(gdn, /'GdN north end wall coping'/);
+  assert.match(gdn, /tw\.name = 'GdN tower east face windows/);
+});
+
+testCase('rounds 346-360: tower north windows, fin caps, east clock hands, rod collar, inner coping, bike rack, cigarette bin, info totem, SOS phone, kerb drainage + PMR ramp, cabinet', () => {
+  assert.match(gdn, /'GdN tower north face windows \(4\)'/);
+  assert.match(gdn, /fc\.name = 'GdN tower fin caps'/);
+  assert.match(gdn, /'GdN clock minute hand east'/);
+  assert.match(gdn, /'GdN lightning rod base collar'/);
+  assert.match(gdn, /'GdN tower parapet inner coping south'/);
+  assert.match(gdn, /'GdN bike rack base'/);
+  assert.match(gdn, /st\.name = 'GdN bike rack stands/);
+  assert.match(gdn, /'GdN forecourt cigarette bin'/);
+  assert.match(gdn, /'GdN forecourt info totem screen'/);
+  assert.match(gdn, /'GdN forecourt emergency phone/);
+  assert.match(gdn, /'GdN forecourt kerb drainage channel'/);
+  assert.match(gdn, /'GdN forecourt PMR kerb ramp'/);
+  assert.match(gdn, /'GdN kerb ramp tactile strip'/);
+  assert.match(gdn, /'GdN lighting control cabinet/);
 });
