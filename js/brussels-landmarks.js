@@ -8015,6 +8015,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.TorusGeometry(1.05, 0.08, 6, 20), stone, cx, 14.6, centralFace - 3.2, 'Portico column capital necking');
       }
     }
+
+    // An inner frame lines the tympanum panel of the central pediment.
+    box(g, 20, 0.25, 0.2, 0, 23.75, centralFace + 0.4, moulding, 'Pediment tympanum inner frame');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

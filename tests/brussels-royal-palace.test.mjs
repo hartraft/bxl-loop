@@ -3968,3 +3968,7 @@ testCase('Wing arcade springers', () => {
 testCase('Portico column capital neckings', () => {
   assert.match(palace, /'Portico column capital necking'/);
 });
+
+testCase('Pediment tympanum inner frame', () => {
+  assert.match(palace, /'Pediment tympanum inner frame'/);
+});
