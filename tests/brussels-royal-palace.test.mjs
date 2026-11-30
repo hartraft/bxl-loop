@@ -2378,3 +2378,7 @@ testCase('a moulded rim rings the perron step medallion', () => {
 testCase('stone lintels crown the Place Royale facade windows', () => {
   assert.match(palace, /'Place Royale window lintel'/);
 });
+
+testCase('stone sills sit under the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window sill'/);
+});
