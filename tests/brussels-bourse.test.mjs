@@ -1042,4 +1042,28 @@ testCase('rounds 801-850: monumental stair dressings: tread nosings, parapet bal
   assert.ok(source.includes("Bourse torch genius belts"), 'missing mesh name: Bourse torch genius belts');
 });
 
+testCase('rounds 851-900: stair lions (Jaquet brothers) and torch geniuses anatomy: bull head up, bear head down (cours en hausse/baisse)', () => {
+  for (let r = 851; r <= 900; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse genius-lion lead chains (chaines)"), 'missing mesh name: Bourse genius-lion lead chains (chaines)');
+  assert.ok(source.includes("Bourse torch genius hands"), 'missing mesh name: Bourse torch genius hands');
+  assert.ok(source.includes("Bourse torch genius legs"), 'missing mesh name: Bourse torch genius legs');
+  assert.ok(source.includes("Bourse torch genius belts"), 'missing mesh name: Bourse torch genius belts');
+  assert.ok(source.includes("Bourse tympanum radiant halo behind la Belgique"), 'missing mesh name: Bourse tympanum radiant halo behind la Belgique');
+  assert.ok(source.includes("Bourse la Belgique robe folds"), 'missing mesh name: Bourse la Belgique robe folds');
+  assert.ok(source.includes("Bourse tympanum figure arms"), 'missing mesh name: Bourse tympanum figure arms');
+  assert.ok(source.includes("Bourse Commerce purse attribute"), 'missing mesh name: Bourse Commerce purse attribute');
+  assert.ok(source.includes("Bourse Industrie gear attribute"), 'missing mesh name: Bourse Industrie gear attribute');
+  assert.ok(source.includes("Bourse date plaque 1873 bolts"), 'missing mesh name: Bourse date plaque 1873 bolts');
+  assert.ok(source.includes("Bourse pediment apex acroterion (palmette)"), 'missing mesh name: Bourse pediment apex acroterion (palmette)');
+  assert.ok(source.includes("Bourse pediment eave antefixes"), 'missing mesh name: Bourse pediment eave antefixes');
+  assert.ok(source.includes("Bourse tympanum inner frame segments"), 'missing mesh name: Bourse tympanum inner frame segments');
+  assert.ok(source.includes("Bourse pediment base cyma band"), 'missing mesh name: Bourse pediment base cyma band');
+  assert.ok(source.includes("Bourse De Groot allegory pedestals"), 'missing mesh name: Bourse De Groot allegory pedestals');
+  assert.ok(source.includes("Bourse De Groot allegory bodies"), 'missing mesh name: Bourse De Groot allegory bodies');
+  assert.ok(source.includes("Bourse De Groot allegory heads"), 'missing mesh name: Bourse De Groot allegory heads');
+  assert.ok(source.includes("Bourse De Groot allegory arms"), 'missing mesh name: Bourse De Groot allegory arms');
+  assert.ok(source.includes("Bourse De Groot allegory drapery"), 'missing mesh name: Bourse De Groot allegory drapery');
+  assert.ok(source.includes("Bourse allegory Art palette (attribute)"), 'missing mesh name: Bourse allegory Art palette (attribute)');
+});
+
 // __MORE_BOURSE_TESTS__

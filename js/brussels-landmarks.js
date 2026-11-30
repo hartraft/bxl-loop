@@ -13186,6 +13186,330 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 851-900: stair lions (Jaquet brothers) and torch geniuses anatomy: bull head up, bear head down (cours en hausse/baisse)
+    // fr.wikipedia Palais de la Bourse (lions des freres Jaquet, tete dressee/courbee; genies au flambeau); en.wikipedia Bourse Palace
+    {
+      const arr49_851_0 = [
+        // Round 851: lead chain collar from genius to bear lion
+        [15.2, 1.2, 45.7, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.3, 0.03, 6, 12), materials.bronze, arr49_851_0.length);
+        const dummy = new THREE.Object3D();
+        arr49_851_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr49_851_0.length;
+        im.name = 'Bourse genius-lion lead chains (chaines)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr50_851_1 = [
+        // Round 852: torch genius at x=14: hand
+        [14.55, 1.85, 46.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.warmStone, arr50_851_1.length);
+        const dummy = new THREE.Object3D();
+        arr50_851_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr50_851_1.length;
+        im.name = 'Bourse torch genius hands';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr51_851_2 = [
+        // Round 853: torch genius at x=14: leg
+        [14, 0.35, 46.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.7, 0.3), materials.warmStone, arr51_851_2.length);
+        const dummy = new THREE.Object3D();
+        arr51_851_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr51_851_2.length;
+        im.name = 'Bourse torch genius legs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr52_851_3 = [
+        // Round 854: torch genius at x=14: belt
+        [14, 1.1, 46.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.15, 0.45), materials.warmStone, arr52_851_3.length);
+        const dummy = new THREE.Object3D();
+        arr52_851_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr52_851_3.length;
+        im.name = 'Bourse torch genius belts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr53_851_4 = [
+        // Round 855: radiant gilded halo disc behind la Belgique in the tympanum
+        [0, 26.6, 36.7, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.6, 1.6, 0.15, 24), materials.gold, arr53_851_4.length);
+        const dummy = new THREE.Object3D();
+        arr53_851_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr53_851_4.length;
+        im.name = 'Bourse tympanum radiant halo behind la Belgique';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr54_851_5 = [
+        // Round 856: la Belgique drapery fold 1/4
+        [-0.75, 26.2, 36.75],
+        // Round 857: la Belgique drapery fold 2/4
+        [-0.25, 26.2, 36.75],
+        // Round 858: la Belgique drapery fold 3/4
+        [0.25, 26.2, 36.75],
+        // Round 859: la Belgique drapery fold 4/4
+        [0.75, 26.2, 36.75],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 2.2, 0.25), materials.warmStone, arr54_851_5.length);
+        const dummy = new THREE.Object3D();
+        arr54_851_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr54_851_5.length;
+        im.name = 'Bourse la Belgique robe folds';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr55_851_6 = [
+        // Round 860: la Belgique raised west arm
+        [-1.1, 27.2, 36.75],
+        // Round 861: la Belgique raised east arm
+        [1.1, 27.2, 36.75],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.25, 0.25), materials.warmStone, arr55_851_6.length);
+        const dummy = new THREE.Object3D();
+        arr55_851_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr55_851_6.length;
+        im.name = 'Bourse tympanum figure arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr56_851_7 = [
+        // Round 862: genius du Commerce purse attribute (Jacquet)
+        [-9.9, 25.9, 36.7],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 6), materials.bronze, arr56_851_7.length);
+        const dummy = new THREE.Object3D();
+        arr56_851_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr56_851_7.length;
+        im.name = 'Bourse Commerce purse attribute';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr57_851_8 = [
+        // Round 863: genius de l Industrie cogwheel attribute (Jacquet)
+        [9.9, 25.9, 36.7, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.35, 0.12, 12), materials.bronze, arr57_851_8.length);
+        const dummy = new THREE.Object3D();
+        arr57_851_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr57_851_8.length;
+        im.name = 'Bourse Industrie gear attribute';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr58_851_9 = [
+        // Round 864: bolt 1/4 of the 1873 date plaque
+        [-0.9, 32.2, 37.3],
+        // Round 865: bolt 2/4 of the 1873 date plaque
+        [0.9, 32.2, 37.3],
+        // Round 866: bolt 3/4 of the 1873 date plaque
+        [-0.9, 32.2, 37.3],
+        // Round 867: bolt 4/4 of the 1873 date plaque
+        [0.9, 32.2, 37.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.gold, arr58_851_9.length);
+        const dummy = new THREE.Object3D();
+        arr58_851_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr58_851_9.length;
+        im.name = 'Bourse date plaque 1873 bolts';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr59_851_10 = [
+        // Round 868: apex acroterion palmette fan on the pediment
+        [0, 32.4, 37.05],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.45, 1.1, 8), materials.warmStone, arr59_851_10.length);
+        const dummy = new THREE.Object3D();
+        arr59_851_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr59_851_10.length;
+        im.name = 'Bourse pediment apex acroterion (palmette)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr60_851_11 = [
+        // Round 869: antefix at the west eave corner of the pediment
+        [-19, 23.8, 37.05],
+        // Round 870: antefix at the east eave corner of the pediment
+        [19, 23.8, 37.05],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.7, 0.25), materials.warmStone, arr60_851_11.length);
+        const dummy = new THREE.Object3D();
+        arr60_851_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr60_851_11.length;
+        im.name = 'Bourse pediment eave antefixes';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr61_851_12 = [
+        // Round 871: inner frame moulding segment 1/4 inside the pediment triangle
+        [-9, 24.2, 37.1],
+        // Round 872: inner frame moulding segment 2/4 inside the pediment triangle
+        [9, 24.2, 37.1],
+        // Round 873: inner frame moulding segment 3/4 inside the pediment triangle
+        [-4, 28.4, 37.1],
+        // Round 874: inner frame moulding segment 4/4 inside the pediment triangle
+        [4, 28.4, 37.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 0.2), materials.warmStone, arr61_851_12.length);
+        const dummy = new THREE.Object3D();
+        arr61_851_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr61_851_12.length;
+        im.name = 'Bourse tympanum inner frame segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr62_851_13 = [
+        // Round 875: cyma band along the pediment base (fronton a corniche mouluree)
+        [0, 23.62, 37.05],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(38.4, 0.18, 0.2), materials.warmStone, arr62_851_13.length);
+        const dummy = new THREE.Object3D();
+        arr62_851_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr62_851_13.length;
+        im.name = 'Bourse pediment base cyma band';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr63_851_14 = [
+        // Round 876: pedestal of the allegory of Art (De Groot)
+        [-30, 24.1, 37.15],
+        // Round 877: pedestal of the allegory of Agriculture (De Groot)
+        [-24, 24.1, 37.15],
+        // Round 878: pedestal of the allegory of Industrie (De Groot)
+        [24, 24.1, 37.15],
+        // Round 879: pedestal of the allegory of Science (De Groot)
+        [30, 24.1, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.2, 1.2), materials.paleStone, arr63_851_14.length);
+        const dummy = new THREE.Object3D();
+        arr63_851_14.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr63_851_14.length;
+        im.name = 'Bourse De Groot allegory pedestals';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr64_851_15 = [
+        // Round 880: body of the allegory of Art
+        [-30, 25.8, 37.15],
+        // Round 881: body of the allegory of Agriculture
+        [-24, 25.8, 37.15],
+        // Round 882: body of the allegory of Industrie
+        [24, 25.8, 37.15],
+        // Round 883: body of the allegory of Science
+        [30, 25.8, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 2.2, 0.5), materials.warmStone, arr64_851_15.length);
+        const dummy = new THREE.Object3D();
+        arr64_851_15.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr64_851_15.length;
+        im.name = 'Bourse De Groot allegory bodies';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr65_851_16 = [
+        // Round 884: head of the allegory of Art
+        [-30, 27.3, 37.15],
+        // Round 885: head of the allegory of Agriculture
+        [-24, 27.3, 37.15],
+        // Round 886: head of the allegory of Industrie
+        [24, 27.3, 37.15],
+        // Round 887: head of the allegory of Science
+        [30, 27.3, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 10, 8), materials.warmStone, arr65_851_16.length);
+        const dummy = new THREE.Object3D();
+        arr65_851_16.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr65_851_16.length;
+        im.name = 'Bourse De Groot allegory heads';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr66_851_17 = [
+        // Round 888: Art allegory west arm
+        [-30.65, 26.4, 37.2],
+        // Round 889: Art allegory east arm
+        [-29.35, 26.4, 37.2],
+        // Round 890: Agriculture allegory west arm
+        [-24.65, 26.4, 37.2],
+        // Round 891: Agriculture allegory east arm
+        [-23.35, 26.4, 37.2],
+        // Round 892: Industrie allegory west arm
+        [23.35, 26.4, 37.2],
+        // Round 893: Industrie allegory east arm
+        [24.65, 26.4, 37.2],
+        // Round 894: Science allegory west arm
+        [29.35, 26.4, 37.2],
+        // Round 895: Science allegory east arm
+        [30.65, 26.4, 37.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.22, 0.22), materials.warmStone, arr66_851_17.length);
+        const dummy = new THREE.Object3D();
+        arr66_851_17.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr66_851_17.length;
+        im.name = 'Bourse De Groot allegory arms';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr67_851_18 = [
+        // Round 896: drapery of the allegory of Art
+        [-30, 25.4, 37.25],
+        // Round 897: drapery of the allegory of Agriculture
+        [-24, 25.4, 37.25],
+        // Round 898: drapery of the allegory of Industrie
+        [24, 25.4, 37.25],
+        // Round 899: drapery of the allegory of Science
+        [30, 25.4, 37.25],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 1.6, 0.15), materials.warmStone, arr67_851_18.length);
+        const dummy = new THREE.Object3D();
+        arr67_851_18.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr67_851_18.length;
+        im.name = 'Bourse De Groot allegory drapery';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr68_851_19 = [
+        // Round 900: palette attribute of L Art (De Groot)
+        [-30, 26.2, 37.3, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.1, 14), materials.bronze, arr68_851_19.length);
+        const dummy = new THREE.Object3D();
+        arr68_851_19.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr68_851_19.length;
+        im.name = 'Bourse allegory Art palette (attribute)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
