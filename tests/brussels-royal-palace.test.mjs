@@ -2398,3 +2398,7 @@ testCase('side rails close the ends of the wing balcony flower boxes', () => {
 testCase('alternating quoins strengthen the Place Royale front corners', () => {
   assert.match(palace, /'Place Royale corner quoin'/);
 });
+
+testCase('centre mullions divide the Place Royale facade windows', () => {
+  assert.match(palace, /'Place Royale window mullion'/);
+});

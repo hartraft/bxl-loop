@@ -8720,6 +8720,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.2, 2.0, 1.0, side * 35.2, 1 + q * 2, 496.0, materials.warmStone, 'Place Royale corner quoin');
       }
     }
+
+    // Centre mullions divide the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      box(g, 0.08, 6.5, 0.06, -27 + i * 6.75, 7.5, 496.1, materials.warmStone, 'Place Royale window mullion');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
