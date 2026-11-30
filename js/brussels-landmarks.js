@@ -7051,6 +7051,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.9, 0.06, 0.06, bx, 7.85, facadeZ + 1.05, bronze, 'Wing flower box front rail');
       }
     }
+
+    // A front rail finishes the central balcony flower box.
+    box(g, 3.0, 0.06, 0.06, 0, 11.2, centralFace + 1.28, bronze, 'Central flower box front rail');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

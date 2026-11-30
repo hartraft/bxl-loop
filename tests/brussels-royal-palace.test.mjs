@@ -2336,3 +2336,7 @@ testCase('front rails finish the wing balcony flower boxes', () => {
 testCase('colonnade blocks flank the sides of the Place Royale', () => {
   assert.match(palace, /'Place Royale side colonnade'/);
 });
+
+testCase('a front rail finishes the central balcony flower box', () => {
+  assert.match(palace, /'Central flower box front rail'/);
+});
