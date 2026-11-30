@@ -11142,6 +11142,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Stone steps give access to the rim of the main pond on the avenue axis.
     box(g, 6, 0.3, 1.5, 0, 0.15, 132.5, materials.paleStone, 'Park pond access step');
     box(g, 6, 0.3, 1.5, 0, 0.15, 167.5, materials.paleStone, 'Park pond access step');
+
+    // A contrasting sett row runs down the centre of the Rue Royale paving.
+    box(g, 1.2, 0.08, 90, 0, 0.04, 455, materials.pavingB, 'Rue Royale center sett row');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
