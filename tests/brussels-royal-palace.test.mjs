@@ -3856,3 +3856,7 @@ testCase('Place Royale pediment raking cornice', () => {
 testCase('Godfrey pedestal plaque', () => {
   assert.match(palace, /'Godfrey pedestal plaque'/);
 });
+
+testCase('Central window aprons', () => {
+  assert.match(palace, /'Central window apron'/);
+});

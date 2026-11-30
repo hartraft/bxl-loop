@@ -7943,6 +7943,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.08, 19, 0.06, bx + 0.42, 9.9, facadeZ + 0.22, ashlar, 'Wing pilaster flute');
       }
     }
+
+    // Apron panels close the foot of each central piano nobile door.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.8, 0.9, 0.1, -10 + i * 5, 11.6, centralFace + 0.3, ashlar, 'Central window apron');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
