@@ -10057,6 +10057,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.12, 0.15, 0.5, bx, 0.25, bz, materials.dark, 8).name = 'Rue Royale crosswalk bollard';
       }
     }
+
+    // A standing figure tops the central pedestal of the Academy Palace garden.
+    cylinder(g, 0.35, 0.5, 1.5, -168, 2.15, 64, materials.paleStone, 10).name = 'Academy garden statue';
+    mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.paleStone, -168, 3.1, 64, 'Academy garden statue head');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

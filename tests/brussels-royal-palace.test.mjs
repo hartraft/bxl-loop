@@ -3384,3 +3384,7 @@ testCase('gilded finials crown the Place du Trône fence posts', () => {
 testCase('bollards guard the Rue Royale crosswalk', () => {
   assert.match(palace, /'Rue Royale crosswalk bollard'/);
 });
+
+testCase('a statue figure stands in the Academy Palace garden', () => {
+  assert.match(palace, /'Academy garden statue'/);
+});
