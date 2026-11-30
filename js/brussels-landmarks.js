@@ -7755,6 +7755,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bronze peephole plate is set into the central door leaf.
     box(g, 0.12, 0.12, 0.04, 0.5, 4.0, centralFace + 0.26, bronze, 'Central door peephole');
+
+    // A cap strip crowns the slate roof of the south avant-corps.
+    box(g, 27.7, 0.25, 0.5, 0, 21.9, -60, roof, 'South avant-corps roof cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
