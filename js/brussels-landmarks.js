@@ -10769,6 +10769,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A crown tops the lamp standard in the Place Royale square.
     mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.glass, 0, 5.6, 483, 'Place Royale square lamp crown');
+
+    // Plinth blocks base the columns of the Place Royale colonnades.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 9; i++) {
+        box(g, 1.1, 0.3, 1.1, side * 36, 0.15, 473 + i * 6, materials.warmStone, 'Place Royale colonnade plinth block');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
