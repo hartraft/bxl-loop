@@ -7192,6 +7192,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A ridge strip crowns the slate roof of the south rear avant-corps.
     box(g, 0.4, 0.3, 8.6, 0, 21.55, -60, roof, 'South avant-corps roof ridge');
+
+    // Jambs and lintel frame the axial door of the palace south rear avant-corps.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 7, 0.35, side * 2.1, 3.5, -63.6, ashlar, 'South door jamb');
+    }
+    box(g, 4.6, 0.3, 0.4, 0, 7.2, -63.6, ashlar, 'South door lintel');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
