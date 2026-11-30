@@ -7828,6 +7828,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett strip paves the centre of the garden walk to the railing gate.
     box(g, 6, 0.06, 3.6, 0, 0.06, 12.2, materials.pavingB, 'Garden walk sett strip');
+
+    // Garlands flank the relief group in the pediment tympanum.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.TorusGeometry(0.6, 0.07, 6, 14, Math.PI), moulding, side * 6.5, 24.3, centralFace + 0.6, 'Tympanum relief garland');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

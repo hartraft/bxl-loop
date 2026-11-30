@@ -3600,3 +3600,7 @@ testCase('Wing grille top rails', () => {
 testCase('Garden walk sett strip', () => {
   assert.match(palace, /'Garden walk sett strip'/);
 });
+
+testCase('Tympanum relief garlands', () => {
+  assert.match(palace, /'Tympanum relief garland'/);
+});
