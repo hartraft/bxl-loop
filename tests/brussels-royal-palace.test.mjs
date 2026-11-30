@@ -4237,3 +4237,7 @@ testCase('Royal Stables gatehouse base', () => {
 testCase('Leopold II statue steps', () => {
   assert.match(palace, /'Leopold II statue step'/);
 });
+
+testCase('Park pond access steps', () => {
+  assert.match(palace, /'Park pond access step'/);
+});

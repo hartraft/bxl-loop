@@ -11138,6 +11138,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // Stone steps lead up to the pedestal of the Leopold II equestrian statue.
     box(g, 8, 0.25, 2, -120, 0.12, -56.5, materials.pavingEdge, 'Leopold II statue step');
+
+    // Stone steps give access to the rim of the main pond on the avenue axis.
+    box(g, 6, 0.3, 1.5, 0, 0.15, 132.5, materials.paleStone, 'Park pond access step');
+    box(g, 6, 0.3, 1.5, 0, 0.15, 167.5, materials.paleStone, 'Park pond access step');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
