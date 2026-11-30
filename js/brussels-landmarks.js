@@ -11135,6 +11135,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A base course plinths the Royal Stables gatehouse.
     box(g, 13, 0.9, 5, -70, 0.45, -71, materials.paleStone, 'Royal Stables gatehouse base');
+
+    // Stone steps lead up to the pedestal of the Leopold II equestrian statue.
+    box(g, 8, 0.25, 2, -120, 0.12, -56.5, materials.pavingEdge, 'Leopold II statue step');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

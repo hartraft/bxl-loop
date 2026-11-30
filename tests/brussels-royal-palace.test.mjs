@@ -4233,3 +4233,7 @@ testCase('Royal Stables main plinth', () => {
 testCase('Royal Stables gatehouse base', () => {
   assert.match(palace, /'Royal Stables gatehouse base'/);
 });
+
+testCase('Leopold II statue steps', () => {
+  assert.match(palace, /'Leopold II statue step'/);
+});
