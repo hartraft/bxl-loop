@@ -17119,6 +17119,124 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 3, 2.8, 0.15, -90, 1.4, 0.2, materials.dark, 'GdN left-luggage door (consigne bagages)');
     // Round 800: left-luggage sign above the door.
     box(g, 2.4, 0.7, 0.12, -90, 3.2, 0.2, materials.enamelBlue, 'GdN left-luggage sign (consigne bagages)');
+    // Round 801: granite border around the forecourt pedestrian island.
+    box(g, 3.6, 0.12, 0.3, -10, 0.45, 30.2, materials.warmStone, 'GdN island border north');
+    box(g, 3.6, 0.12, 0.3, -10, 0.45, 59.8, materials.warmStone, 'GdN island border south');
+    box(g, 0.3, 0.12, 30, -11.6, 0.45, 45, materials.warmStone, 'GdN island border west');
+    box(g, 0.3, 0.12, 30, -8.4, 0.45, 45, materials.warmStone, 'GdN island border east');
+    // Round 802: tactile edges on the island.
+    box(g, 0.6, 0.06, 29, -8.2, 0.5, 45, materials.pavingEdge, 'GdN island tactile edge east');
+    box(g, 0.6, 0.06, 29, -11.8, 0.5, 45, materials.pavingEdge, 'GdN island tactile edge west');
+    // Round 803: kerb ramp on Place du Nord for access to the Au Solstice.
+    box(g, 3, 0.12, 1.2, 230, 0.36, 34.7, materials.pavingEdge, 'GdN Place du Nord kerb ramp (acces Au Solstice)');
+    // Round 804: uplights at the Place du Nord plane trees.
+    {
+      const tu = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 0.15), materials.glass, 4);
+      const d = new THREE.Object3D();
+      const pts = [[206, 51.2], [254, 51.2], [206, 72.8], [254, 72.8]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.35, z); d.updateMatrix(); tu.setMatrixAt(i, d.matrix); });
+      tu.count = 4; tu.name = 'GdN Place du Nord tree uplights';
+      g.add(tu);
+    }
+    // Round 805: litter bins on Place du Nord.
+    {
+      const pb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.9, 10), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(195, 0.75, 80); d.updateMatrix(); pb.setMatrixAt(0, d.matrix);
+      d.position.set(265, 0.75, 44); d.updateMatrix(); pb.setMatrixAt(1, d.matrix);
+      pb.count = 2; pb.name = 'GdN Place du Nord bins';
+      g.add(pb);
+    }
+    // Round 806: lids on those bins.
+    {
+      const bl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 10), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(195, 1.22, 80); d.updateMatrix(); bl.setMatrixAt(0, d.matrix);
+      d.position.set(265, 1.22, 44); d.updateMatrix(); bl.setMatrixAt(1, d.matrix);
+      bl.count = 2; bl.name = 'GdN Place du Nord bin lids';
+      g.add(bl);
+    }
+    // Round 807: awning support struts (bras de marquises).
+    {
+      const ab = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 1.3), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-78.2 + i * 32, 3.2, 117.6); d.updateMatrix(); ab.setMatrixAt(i, d.matrix); }
+      ab.count = 6; ab.name = 'GdN awning supports (bras de marquises)';
+      g.add(ab);
+    }
+    // Round 808: awning valances (lambrequins).
+    {
+      const va = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.3, 0.06), materials.canvas, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 3.2, 118.4); d.updateMatrix(); va.setMatrixAt(i, d.matrix); }
+      va.count = 6; va.name = 'GdN awning valance (lambrequin)';
+      g.add(va);
+    }
+    // Round 809: terrace railing posts around the cafe platform.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.9, 0.06), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let j = 0; j < 6; j++) for (const rz of [90, 95]) { d.position.set(121 + j * 2.8, 0.85, rz); d.updateMatrix(); rp.setMatrixAt(n++, d.matrix); }
+      rp.count = n; rp.name = 'GdN terrace railing posts';
+      g.add(rp);
+    }
+    // Round 810: terrace railing top rails.
+    box(g, 30, 0.06, 0.08, 135, 1.3, 90, materials.dark, 'GdN terrace railing top rail front');
+    box(g, 30, 0.06, 0.08, 135, 1.3, 95, materials.dark, 'GdN terrace railing top rail back');
+    // Round 811: string lights (guirlande) over the terrace.
+    {
+      const gl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 6, 5), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(124 + i * 2.6, 2.9, 92.5); d.updateMatrix(); gl.setMatrixAt(i, d.matrix); }
+      gl.count = 8; gl.name = 'GdN terrace string lights (guirlande)';
+      g.add(gl);
+    }
+    // Round 812: A-board (chevalet) on the forecourt.
+    mesh(g, new THREE.BoxGeometry(0.9, 1.1, 0.04), materials.plaster, -20, 0.8, 60, 'GdN forecourt A-board (chevalet)').rotation.x = -0.2;
+    // Round 813: A-board legs.
+    box(g, 0.06, 0.4, 0.8, -20, 0.35, 60.3, materials.dark, 'GdN A-board legs');
+    // Round 814: bench in front of the premetro kiosk.
+    box(g, 2, 0.08, 0.4, -30, 0.5, 54.5, materials.warmStone, 'GdN premetro kiosk bench');
+    // Round 815: poster case (horaires) on the kiosk side.
+    box(g, 1, 1.2, 0.08, -33.5, 1.6, 52.5, materials.plaster, 'GdN premetro kiosk poster case (horaires)');
+    // Round 816: handrails at the kiosk steps.
+    box(g, 0.05, 0.8, 1.8, -32.8, 0.6, 53.8, materials.dark, 'GdN premetro kiosk step handrail west');
+    box(g, 0.05, 0.8, 1.8, -27.2, 0.6, 53.8, materials.dark, 'GdN premetro kiosk step handrail east');
+    // Round 817: handrails flanking the main portal (rampe d'escalier).
+    box(g, 0.06, 0.9, 8, -10.5, 0.75, 4, materials.dark, "GdN portal handrail west (rampe d'escalier)");
+    box(g, 0.06, 0.9, 8, 10.5, 0.75, 4, materials.dark, "GdN portal handrail east (rampe d'escalier)");
+    // Round 818: bollard line across the north forecourt.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.8, 8), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(-165 + i * 9, 0.4, 92); d.updateMatrix(); bo.setMatrixAt(i, d.matrix); }
+      bo.count = 7; bo.name = 'GdN north forecourt bollards';
+      g.add(bo);
+    }
+    // Round 819: sign above the tunnel exit (premetro toward Thomas / rue du Progres).
+    box(g, 3, 0.9, 0.1, -145, 5.6, 93.2, materials.enamelBlue, 'GdN tunnel exit sign (premetro vers Thomas / rue du Progres)');
+    // Round 820: tactile surface on the rue du Progres refuge.
+    box(g, 1.8, 0.06, 7, -60, 0.48, 105.5, materials.pavingEdge, 'GdN rue du Progres refuge tactile');
+    // Round 821: tactile strips along the bd Bolivar zebra.
+    box(g, 0.6, 0.06, 20, 68.5, 0.36, 105.5, materials.pavingEdge, 'GdN bd Bolivar zebra tactile west');
+    box(g, 0.6, 0.06, 20, 71.5, 0.36, 105.5, materials.pavingEdge, 'GdN bd Bolivar zebra tactile east');
+    // Round 822: kerb ramps at the bd Albert II barrier gaps.
+    box(g, 3, 0.12, 1.2, -50, 0.36, -149.7, materials.pavingEdge, 'GdN bd Albert II kerb ramp west gap');
+    box(g, 3, 0.12, 1.2, 50, 0.36, -149.7, materials.pavingEdge, 'GdN bd Albert II kerb ramp east gap');
+    // Round 823: edge line around the taxi stand.
+    box(g, 12, 0.04, 0.12, 30, 0.42, 38.2, materials.plaster, 'GdN taxi stand edge line');
+    // Round 824: drainage channel at the coach terminal.
+    box(g, 22, 0.06, 0.4, 4, 0.36, 65.5, materials.dark, 'GdN coach terminal drainage channel');
+    // Round 825: protective bollards flanking the EV charger.
+    {
+      const eb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 0.7, 8), materials.canvas, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-21.2, 0.35, 30); d.updateMatrix(); eb.setMatrixAt(0, d.matrix);
+      d.position.set(-18.8, 0.35, 30); d.updateMatrix(); eb.setMatrixAt(1, d.matrix);
+      eb.count = 2; eb.name = 'GdN EV charger protective bollards';
+      g.add(eb);
+    }
     // __GDN_SURR_ROUNDS__
   });
 

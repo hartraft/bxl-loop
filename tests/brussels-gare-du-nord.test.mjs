@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 800;
+const EXPECTED_ROUNDS = 825;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1081,4 +1081,35 @@ testCase('rounds 789-800: Palais kerb ramp, planter drainage + soil, premetro tu
   assert.match(surroundings, /'GdN Villo! 58 map screen'/);
   assert.match(surroundings, /'GdN left-luggage door \(consigne bagages\)'/);
   assert.match(surroundings, /'GdN left-luggage sign \(consigne bagages\)'/);
+});
+
+testCase('rounds 801-812: island border + tactile edges, PdN kerb ramp + tree uplights + bins/lids, awning struts + valance, terrace railing + string lights, A-board', () => {
+  assert.match(surroundings, /'GdN island border north'/);
+  assert.match(surroundings, /'GdN island tactile edge east'/);
+  assert.match(surroundings, /'GdN Place du Nord kerb ramp \(acces Au Solstice\)'/);
+  assert.match(surroundings, /tu\.name = 'GdN Place du Nord tree uplights'/);
+  assert.match(surroundings, /pb\.name = 'GdN Place du Nord bins'/);
+  assert.match(surroundings, /bl\.name = 'GdN Place du Nord bin lids'/);
+  assert.match(surroundings, /ab\.name = 'GdN awning supports \(bras de marquises\)'/);
+  assert.match(surroundings, /va\.name = 'GdN awning valance \(lambrequin\)'/);
+  assert.match(surroundings, /rp\.name = 'GdN terrace railing posts'/);
+  assert.match(surroundings, /'GdN terrace railing top rail front'/);
+  assert.match(surroundings, /gl\.name = 'GdN terrace string lights \(guirlande\)'/);
+  assert.match(surroundings, /'GdN forecourt A-board \(chevalet\)'/);
+});
+
+testCase('rounds 813-825: A-board legs, kiosk bench + poster case + handrails, portal handrails, north bollards, tunnel sign, refuge + zebra tactile, Albert II ramps, taxi edge line, coach drainage, EV bollards', () => {
+  assert.match(surroundings, /'GdN A-board legs'/);
+  assert.match(surroundings, /'GdN premetro kiosk bench'/);
+  assert.match(surroundings, /'GdN premetro kiosk poster case \(horaires\)'/);
+  assert.match(surroundings, /'GdN premetro kiosk step handrail west'/);
+  assert.match(surroundings, /rampe d'escalier\)/);
+  assert.match(surroundings, /bo\.name = 'GdN north forecourt bollards'/);
+  assert.match(surroundings, /'GdN tunnel exit sign \(premetro vers Thomas \/ rue du Progres\)'/);
+  assert.match(surroundings, /'GdN rue du Progres refuge tactile'/);
+  assert.match(surroundings, /'GdN bd Bolivar zebra tactile west'/);
+  assert.match(surroundings, /'GdN bd Albert II kerb ramp west gap'/);
+  assert.match(surroundings, /'GdN taxi stand edge line'/);
+  assert.match(surroundings, /'GdN coach terminal drainage channel'/);
+  assert.match(surroundings, /eb\.name = 'GdN EV charger protective bollards'/);
 });
