@@ -10749,6 +10749,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A slate roof covers the west range of the Royal Stables courtyard.
     box(g, 13, 1.2, 51, -94, 10.7, -85, materials.roof, 'Royal Stables west roof');
+
+    // A cornice tops the rear range of the Royal Stables courtyard.
+    box(g, 47, 0.7, 13, -70, 10.4, -112, materials.warmStone, 'Royal Stables rear cornice');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
