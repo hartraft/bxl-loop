@@ -8197,6 +8197,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A dormer pierces the south avant-corps slate roof above the pediment.
     box(g, 1.4, 1.7, 0.3, 0, 22.2, -60, stone, 'South avant-corps roof dormer');
     box(g, 0.9, 1.1, 0.34, 0, 22.2, -59.98, glass, 'South avant-corps dormer window');
+
+    // Plinth courses base the two rear wings enclosing the Cour d'honneur.
+    for (const side of [-1, 1]) {
+      box(g, 12.6, 0.8, 42.6, side * 45, 0.4, -33, ashlar, 'Rear wing plinth');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
