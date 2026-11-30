@@ -10024,6 +10024,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -18; dx <= 18; dx += 1.5) {
       box(g, 0.4, 0.5, 0.5, 168 + dx, 21.9, 20.9, materials.warmStone, 'BELvue main cornice modillion');
     }
+
+    // Sill bands sit under the Academy Palace ground-floor arched windows.
+    for (let i = 0; i < 7; i++) {
+      box(g, 2.6, 0.2, 0.3, -168 - 24 + i * 8, 2.6, 20.9, materials.warmStone, 'Academy ground window sill band');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

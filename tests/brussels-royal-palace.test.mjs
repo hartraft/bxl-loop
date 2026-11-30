@@ -3360,3 +3360,7 @@ testCase('modillions ring the dome base cornice', () => {
 testCase('modillions line the BELvue main cornice', () => {
   assert.match(palace, /'BELvue main cornice modillion'/);
 });
+
+testCase('sill bands sit under the Academy ground windows', () => {
+  assert.match(palace, /'Academy ground window sill band'/);
+});
