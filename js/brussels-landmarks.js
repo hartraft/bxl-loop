@@ -11529,6 +11529,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.paleStone, rx, 3.35, 232 + side * 3, 'Park railing side gate finial');
       }
     }
+
+    // Glass cages protect the globes of the Rue Royale lamps.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        cylinder(g, 0.34, 0.34, 0.7, side * 3.5, 5.2, 430 + i * 20, materials.glass, 8).name = 'Rue Royale lamp glass cage';
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
