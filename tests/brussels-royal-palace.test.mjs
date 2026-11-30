@@ -2390,3 +2390,7 @@ testCase('a centre mullion divides the portico door fanlight', () => {
 testCase('a step leads up to the Godfrey pedestal on the Place Royale', () => {
   assert.match(palace, /'Godfrey plinth step'/);
 });
+
+testCase('side rails close the ends of the wing balcony flower boxes', () => {
+  assert.match(palace, /'Wing flower box side rail'/);
+});

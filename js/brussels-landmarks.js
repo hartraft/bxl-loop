@@ -7074,6 +7074,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A centre mullion divides the portico door fanlight.
     box(g, 0.05, 1.6, 0.04, 0, 8.7, centralFace + 0.3, bronze, 'Fanlight centre mullion');
+
+    // Side rails close the ends of the wing balcony flower boxes.
+    for (const side of wingXs) {
+      for (let k = 0; k < 5; k++) {
+        const bx = side - 16 + k * 8;
+        for (const e of [-1, 1]) {
+          box(g, 0.06, 0.07, 0.45, bx + e * 0.92, 7.74, facadeZ + 0.85, bronze, 'Wing flower box side rail');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
