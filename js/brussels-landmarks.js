@@ -8832,6 +8832,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // An acroterion crowns the apex of the Place Royale pediment.
     mesh(g, new THREE.SphereGeometry(0.45, 10, 8), materials.warmStone, 0, 15.2, 496.4, 'Place Royale acroterion');
+
+    // Iron guards ring the tree trunks along the Rue Royale.
+    for (let i = 0; i < 5; i++) {
+      const tz = 425 + i * 15;
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.5, 0.5, 0.15, side * 9, 0.08, tz, materials.dark, 8).name = 'Rue Royale tree guard';
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
