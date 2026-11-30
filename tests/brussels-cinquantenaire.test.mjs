@@ -878,3 +878,44 @@ testCase('round 144: 40 radial sett joints across the Schuman roundabout ring', 
   assert.match(schuman, /new THREE\.InstancedMesh\(jointGeo, materials\.dark, 40\)/);
   assert.ok(schuman.includes('Schuman roundabout radial sett joints (40 across the ring)'));
 });
+
+testCase('round 145: Justus Lipsius window grid (12 floors x 14 bays = 168, opened 1995)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 168\)/);
+  assert.ok(schuman.includes('Justus Lipsius window grid (12 floors x 14 bays, opened 1995)'));
+});
+
+testCase('round 146: Lex building window grid (8 floors x 6 bays = 48)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 48\)/);
+  assert.ok(schuman.includes('Lex building window grid (8 floors x 6 bays)'));
+});
+
+testCase('round 147: Berlaymont forecourt star paving (8 spokes, the EC emblem star)', () => {
+  assert.match(schuman, /for \(let k = 0; k < 8; k\+\+\)/);
+  assert.ok(schuman.includes('Berlaymont forecourt star paving spoke (the EC emblem star)'));
+});
+
+testCase('round 148: Schuman metro kiosk escalator stair + railings', () => {
+  assert.ok(schuman.includes('Schuman metro kiosk escalator stair'));
+  assert.ok(schuman.includes('Schuman kiosk escalator railing'));
+});
+
+testCase('round 149: Charlemagne entrance canopy + 2 columns (170 rue de la Loi)', () => {
+  assert.ok(schuman.includes('Charlemagne entrance canopy (170 rue de la Loi)'));
+  assert.ok(schuman.includes('Charlemagne canopy column'));
+});
+
+testCase('round 150: 12 stone benches ring the east great fountain basin', () => {
+  assert.match(surroundings, /Fountain basin bench \$\{i \+ 1\}\/12/);
+  assert.match(surroundings, /for \(let i = 0; i < 12; i\+\+\)/);
+});
+
+testCase('round 151: open-air cinema screen (summer drive-in) on the esplanade with 4 legs', () => {
+  assert.ok(surroundings.includes('Open-air cinema screen on the esplanade (summer drive-in cinema)'));
+  assert.ok(surroundings.includes('Cinema screen leg'));
+});
+
+testCase('round 152: rond-point Merode ring + planted island + 2 trees at the east park gate', () => {
+  assert.ok(surroundings.includes('Rond-point Merode ring at the east park gate (avenue de Tervueren)'));
+  assert.ok(surroundings.includes('Rond-point Merode planted island'));
+  assert.ok(surroundings.includes('Rond-point Merode tree crown'));
+});

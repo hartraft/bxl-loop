@@ -13477,6 +13477,24 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const a = i * Math.PI / 6;
       box(g, 0.12, 1.1, 0.12, Math.cos(a) * 9, 26.9, 285 + Math.sin(a) * 9, materials.dark, 'Belvedere terrace railing post');
     }
+    // Round 150: a ring of 12 stone benches around the east great fountain basin (Merode end).
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      const bench = box(g, 2.4, 0.5, 0.7, 49 + Math.cos(a) * 30, 0.45, 252 + Math.sin(a) * 30, materials.warmStone, `Fountain basin bench ${i + 1}/12 (stone bench ring around the great basin)`);
+      bench.rotation.y = -a;
+    }
+    // Round 151: the esplanade hosts an open-air drive-in cinema in summer - a large screen on
+    // four legs (fr Wikipedia, Parc du Cinquantenaire).
+    box(g, 16, 9, 0.4, 0, 5.2, -150, materials.canvas, 'Open-air cinema screen on the esplanade (summer drive-in cinema)');
+    for (const dx of [-6, 6]) for (const dz of [-0.8, 0.8]) box(g, 0.3, 1.4, 0.3, dx, 0.7, -150 + dz, materials.dark, 'Cinema screen leg');
+    // Round 152: the rond-point Merode at the east park gate on the avenue de Tervueren - ring,
+    // planted island, two trees (etterbeek.brussels).
+    cylinder(g, 20, 22, 0.25, 10, 0.12, 322, materials.pavingA, 28).name = 'Rond-point Merode ring at the east park gate (avenue de Tervueren)';
+    cylinder(g, 5, 6, 1.2, 10, 0.6, 322, materials.green, 16).name = 'Rond-point Merode planted island';
+    for (const dx of [-2.5, 2.5]) {
+      cylinder(g, 0.14, 0.2, 3.2, 10 + dx, 2.2, 322, materials.dark, 8).name = 'Rond-point Merode tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.8, 10, 8), materials.lawn, 10 + dx, 5.4, 322, 'Rond-point Merode tree crown');
+    }
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
@@ -13627,6 +13645,53 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
       g.add(joints);
     }
+    // Round 145: the Justus Lipsius building (175 rue de la Loi, opened 1995, Council of the EU)
+    // carries a regular window grid (en Wikipedia).
+    {
+      const winGeo = new THREE.BoxGeometry(5, 2.8, 0.2);
+      const wins = new THREE.InstancedMesh(winGeo, materials.glass, 168);
+      wins.name = 'Justus Lipsius window grid (12 floors x 14 bays, opened 1995)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 12; f++) {
+        for (let i = 0; i < 14; i++) {
+          dummy.position.set(-158 - 63 + i * 9.55, 3 + f * 3.5, 80.8);
+          dummy.updateMatrix();
+          wins.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      wins.count = n;
+      g.add(wins);
+    }
+    // Round 146: the Lex building (145 rue de la Loi, Council offices) window grid.
+    {
+      const winGeo = new THREE.BoxGeometry(6, 2.6, 0.2);
+      const wins = new THREE.InstancedMesh(winGeo, materials.glass, 48);
+      wins.name = 'Lex building window grid (8 floors x 6 bays)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 8; f++) {
+        for (let i = 0; i < 6; i++) {
+          dummy.position.set(-210 - 25 + i * 10, 2.5 + f * 3.5, 123.8);
+          dummy.updateMatrix();
+          wins.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      wins.count = n;
+      g.add(wins);
+    }
+    // Round 147: the forecourt of the Berlaymont is paved in the star shape of the European
+    // Commission's emblem (en Wikipedia, Berlaymont building).
+    for (let k = 0; k < 8; k++) {
+      const spoke = box(g, 34, 0.12, 9, 120, 0.2, 43, materials.pavingEdge, 'Berlaymont forecourt star paving spoke (the EC emblem star)');
+      spoke.rotation.y = k * Math.PI / 8;
+    }
+    // Round 148: escalator stair down to the Schuman metro kiosk (lines 1/5) with side railings.
+    box(g, 6, 0.5, 8, 0, 0.25, 18, materials.pavingB, 'Schuman metro kiosk escalator stair');
+    for (const side of [-1, 1]) box(g, 0.15, 0.9, 8, side * 3.1, 0.7, 18, materials.dark, 'Schuman kiosk escalator railing');
+    // Round 149: the Charlemagne building entrance canopy on the rue de la Loi side.
+    box(g, 26, 0.5, 9, 60, 6.5, -111, materials.paleStone, 'Charlemagne entrance canopy (170 rue de la Loi)');
+    for (const dx of [-10, 10]) cylinder(g, 0.3, 0.3, 6.5, 60 + dx, 3.25, -111, materials.dark, 8).name = 'Charlemagne canopy column';
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
