@@ -11606,6 +11606,132 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 451-500: frieze abundance garland swags, 50 festons along the 104 m frieze (Abondance)
+    // reflexcity.net: entablement orned une guirlande de fleurs et de fruits, symbole de l Abondance
+    {
+      const arr2_451 = [
+        // Round 451: abundance garland swag 11/50 on the frieze at x=-29.0 m
+        [-29, 21.15, 37.1, 0, 0, 3.142],
+        // Round 452: abundance garland swag 12/50 on the frieze at x=-27.0 m
+        [-27, 21.15, 37.1, 0, 0, 3.142],
+        // Round 453: abundance garland swag 13/50 on the frieze at x=-25.0 m
+        [-25, 21.15, 37.1, 0, 0, 3.142],
+        // Round 454: abundance garland swag 14/50 on the frieze at x=-23.0 m
+        [-23, 21.15, 37.1, 0, 0, 3.142],
+        // Round 455: abundance garland swag 15/50 on the frieze at x=-21.0 m
+        [-21, 21.15, 37.1, 0, 0, 3.142],
+        // Round 456: abundance garland swag 16/50 on the frieze at x=-19.0 m
+        [-19, 21.15, 37.1, 0, 0, 3.142],
+        // Round 457: abundance garland swag 17/50 on the frieze at x=-17.0 m
+        [-17, 21.15, 37.1, 0, 0, 3.142],
+        // Round 458: abundance garland swag 18/50 on the frieze at x=-15.0 m
+        [-15, 21.15, 37.1, 0, 0, 3.142],
+        // Round 459: abundance garland swag 19/50 on the frieze at x=-13.0 m
+        [-13, 21.15, 37.1, 0, 0, 3.142],
+        // Round 460: abundance garland swag 20/50 on the frieze at x=-11.0 m
+        [-11, 21.15, 37.1, 0, 0, 3.142],
+        // Round 461: abundance garland swag 21/50 on the frieze at x=-9.0 m
+        [-9, 21.15, 37.1, 0, 0, 3.142],
+        // Round 462: abundance garland swag 22/50 on the frieze at x=-7.0 m
+        [-7, 21.15, 37.1, 0, 0, 3.142],
+        // Round 463: abundance garland swag 23/50 on the frieze at x=-5.0 m
+        [-5, 21.15, 37.1, 0, 0, 3.142],
+        // Round 464: abundance garland swag 24/50 on the frieze at x=-3.0 m
+        [-3, 21.15, 37.1, 0, 0, 3.142],
+        // Round 465: abundance garland swag 25/50 on the frieze at x=-1.0 m
+        [-1, 21.15, 37.1, 0, 0, 3.142],
+        // Round 466: abundance garland swag 26/50 on the frieze at x=1.0 m
+        [1, 21.15, 37.1, 0, 0, 3.142],
+        // Round 467: abundance garland swag 27/50 on the frieze at x=3.0 m
+        [3, 21.15, 37.1, 0, 0, 3.142],
+        // Round 468: abundance garland swag 28/50 on the frieze at x=5.0 m
+        [5, 21.15, 37.1, 0, 0, 3.142],
+        // Round 469: abundance garland swag 29/50 on the frieze at x=7.0 m
+        [7, 21.15, 37.1, 0, 0, 3.142],
+        // Round 470: abundance garland swag 30/50 on the frieze at x=9.0 m
+        [9, 21.15, 37.1, 0, 0, 3.142],
+        // Round 471: abundance garland swag 31/50 on the frieze at x=11.0 m
+        [11, 21.15, 37.1, 0, 0, 3.142],
+        // Round 472: abundance garland swag 32/50 on the frieze at x=13.0 m
+        [13, 21.15, 37.1, 0, 0, 3.142],
+        // Round 473: abundance garland swag 33/50 on the frieze at x=15.0 m
+        [15, 21.15, 37.1, 0, 0, 3.142],
+        // Round 474: abundance garland swag 34/50 on the frieze at x=17.0 m
+        [17, 21.15, 37.1, 0, 0, 3.142],
+        // Round 475: abundance garland swag 35/50 on the frieze at x=19.0 m
+        [19, 21.15, 37.1, 0, 0, 3.142],
+        // Round 476: abundance garland swag 36/50 on the frieze at x=21.0 m
+        [21, 21.15, 37.1, 0, 0, 3.142],
+        // Round 477: abundance garland swag 37/50 on the frieze at x=23.0 m
+        [23, 21.15, 37.1, 0, 0, 3.142],
+        // Round 478: abundance garland swag 38/50 on the frieze at x=25.0 m
+        [25, 21.15, 37.1, 0, 0, 3.142],
+        // Round 479: abundance garland swag 39/50 on the frieze at x=27.0 m
+        [27, 21.15, 37.1, 0, 0, 3.142],
+        // Round 480: abundance garland swag 40/50 on the frieze at x=29.0 m
+        [29, 21.15, 37.1, 0, 0, 3.142],
+        // Round 481: abundance garland swag 41/50 on the frieze at x=31.0 m
+        [31, 21.15, 37.1, 0, 0, 3.142],
+        // Round 482: abundance garland swag 42/50 on the frieze at x=33.0 m
+        [33, 21.15, 37.1, 0, 0, 3.142],
+        // Round 483: abundance garland swag 43/50 on the frieze at x=35.0 m
+        [35, 21.15, 37.1, 0, 0, 3.142],
+        // Round 484: abundance garland swag 44/50 on the frieze at x=37.0 m
+        [37, 21.15, 37.1, 0, 0, 3.142],
+        // Round 485: abundance garland swag 45/50 on the frieze at x=39.0 m
+        [39, 21.15, 37.1, 0, 0, 3.142],
+        // Round 486: abundance garland swag 46/50 on the frieze at x=41.0 m
+        [41, 21.15, 37.1, 0, 0, 3.142],
+        // Round 487: abundance garland swag 47/50 on the frieze at x=43.0 m
+        [43, 21.15, 37.1, 0, 0, 3.142],
+        // Round 488: abundance garland swag 48/50 on the frieze at x=45.0 m
+        [45, 21.15, 37.1, 0, 0, 3.142],
+        // Round 489: abundance garland swag 49/50 on the frieze at x=47.0 m
+        [47, 21.15, 37.1, 0, 0, 3.142],
+        // Round 490: abundance garland swag 50/50 on the frieze at x=49.0 m
+        [49, 21.15, 37.1, 0, 0, 3.142],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.09, 6, 14, Math.PI), materials.paleStone, arr2_451.length);
+        const dummy = new THREE.Object3D();
+        arr2_451.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_451.length;
+        im.name = 'Bourse frieze abundance garland swags (festons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr3_451 = [
+        // Round 491: frieze medallion 1/25 at x=-48 m
+        [-48, 21.9, 37.1, 1.571, 0, 0],
+        // Round 492: frieze medallion 2/25 at x=-44 m
+        [-44, 21.9, 37.1, 1.571, 0, 0],
+        // Round 493: frieze medallion 3/25 at x=-40 m
+        [-40, 21.9, 37.1, 1.571, 0, 0],
+        // Round 494: frieze medallion 4/25 at x=-36 m
+        [-36, 21.9, 37.1, 1.571, 0, 0],
+        // Round 495: frieze medallion 5/25 at x=-32 m
+        [-32, 21.9, 37.1, 1.571, 0, 0],
+        // Round 496: frieze medallion 6/25 at x=-28 m
+        [-28, 21.9, 37.1, 1.571, 0, 0],
+        // Round 497: frieze medallion 7/25 at x=-24 m
+        [-24, 21.9, 37.1, 1.571, 0, 0],
+        // Round 498: frieze medallion 8/25 at x=-20 m
+        [-20, 21.9, 37.1, 1.571, 0, 0],
+        // Round 499: frieze medallion 9/25 at x=-16 m
+        [-16, 21.9, 37.1, 1.571, 0, 0],
+        // Round 500: frieze medallion 10/25 at x=-12 m
+        [-12, 21.9, 37.1, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 14), materials.warmStone, arr3_451.length);
+        const dummy = new THREE.Object3D();
+        arr3_451.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr3_451.length;
+        im.name = 'Bourse frieze medallions (medaillons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

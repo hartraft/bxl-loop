@@ -953,4 +953,10 @@ testCase('rounds 401-450: pediment raking-cornice dentils, 20 per slope (fronton
   assert.ok(source.includes("Bourse frieze abundance garland swags (festons)"), 'missing mesh name: Bourse frieze abundance garland swags (festons)');
 });
 
+testCase('rounds 451-500: frieze abundance garland swags, 50 festons along the 104 m frieze (Abondance)', () => {
+  for (let r = 451; r <= 500; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse frieze abundance garland swags (festons)"), 'missing mesh name: Bourse frieze abundance garland swags (festons)');
+  assert.ok(source.includes("Bourse frieze medallions (medaillons)"), 'missing mesh name: Bourse frieze medallions (medaillons)');
+});
+
 // __MORE_BOURSE_TESTS__
