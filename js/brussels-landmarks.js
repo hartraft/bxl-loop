@@ -3894,6 +3894,116 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th10.position.set(Math.cos(a) * 0.5, 99.85 + Math.sin(a) * 0.5, -0.24); th10.rotation.z = a + Math.PI / 2; th10.updateMatrix(); ry.setMatrixAt(i, th10.matrix); th10.rotation.z = 0; }
       ry.count = 8; ry.name = 'Saint Michael halo rays'; tower.add(ry);
     }
+    const th11 = new THREE.Object3D();
+    // R604: gold crosses at the four tower shaft corners mid-height.
+    {
+      const cx = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.06, 0.06), materials.gold, 4);
+      for (let k = 0; k < 4; k++) { th11.position.set((k % 2 ? 1 : -1) * (towerW / 2 + 0.1), 34, (k < 2 ? 1 : -1) * (towerW / 2 + 0.1)); th11.updateMatrix(); cx.setMatrixAt(k, th11.matrix); }
+      cx.count = 4; cx.name = 'Tower shaft corner crosses'; tower.add(cx);
+    }
+    // R605: lancet sill dripstones on the front upper windows.
+    {
+      const ds = new THREE.InstancedMesh(new THREE.ConeGeometry(0.08, 0.26, 6), darkStone, bays * 2);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i < bays; i++) { th11.position.set(-width / 2 + bayW * (i + 0.5), y - 2.55, 0.3); th11.updateMatrix(); ds.setMatrixAt(n++, th11.matrix); } }
+      ds.count = n; ds.name = 'Front lancet sill dripstones'; root.add(ds);
+    }
+    // R606: buttress cap gold crosses.
+    {
+      const bc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.26, 0.05, 0.05), materials.gold, pin);
+      let n = 0;
+      for (let i = 0; i <= bays; i++) if (i % 2 === 0) { th11.position.set(-width / 2 + i * bayW, height + 0.15, 0.1); th11.updateMatrix(); bc.setMatrixAt(n++, th11.matrix); }
+      bc.count = n; bc.name = 'Buttress cap gold crosses'; root.add(bc);
+    }
+    // R607: spire rib gold bands at two heights.
+    {
+      const rb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.06, 0.16), materials.gold, 16);
+      let n = 0;
+      for (const y of [86, 92]) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; const r = 3.9 - (y - 80) * 0.18; th11.position.set(Math.cos(a) * r, y, Math.sin(a) * r); th11.updateMatrix(); rb.setMatrixAt(n++, th11.matrix); }
+      rb.count = n; rb.name = 'Spire rib gold bands'; tower.add(rb);
+    }
+    // R608: gallery arch label stops.
+    {
+      const gl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.3, 0.4), darkStone, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th11.position.set(Math.cos(a) * 5.7, 58.1, Math.sin(a) * 5.7); th11.rotation.y = -a; th11.updateMatrix(); gl.setMatrixAt(i, th11.matrix); th11.rotation.y = 0; }
+      gl.count = 8; gl.name = 'Gallery arch label stops'; tower.add(gl);
+    }
+    // R609: belfry window sill brackets.
+    {
+      const bw = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.1, 0.3), darkStone, 24);
+      let n = 0;
+      for (let level = 0; level < 3; level++) { const y0 = 60.6 + level * 6.6; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th11.position.set(Math.cos(a) * 3.7, y0 + 1.6, Math.sin(a) * 3.7); th11.rotation.y = -a; th11.updateMatrix(); bw.setMatrixAt(n++, th11.matrix); th11.rotation.y = 0; } }
+      bw.count = n; bw.name = 'Belfry window sill brackets'; tower.add(bw);
+    }
+    // R610: wing parapet corner pinnacles.
+    {
+      const wp = new THREE.InstancedMesh(new THREE.ConeGeometry(0.16, 0.8, 6), roofMat, 4);
+      for (const [wx, ww] of [[eastWingX, 15], [westWingX, 32]]) for (const side of [-1, 1]) { th11.position.set(wx + side * (ww / 2 - 0.1), eaveY + 0.8, 0.6); th11.updateMatrix(); wp.setMatrixAt(Math.round((wx + 20) / 40) * 2 + (side > 0 ? 1 : 0), th11.matrix); }
+      wp.count = 4; wp.name = 'Wing parapet corner pinnacles'; root.add(wp);
+    }
+    // R611: arcade knight shield bosses.
+    {
+      const sb4 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.12, 0.06, 10).rotateX(Math.PI / 2), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) for (const side of [-1, 1]) { th11.position.set(x + side * (segW / 2 - 0.17), 7.5, 0.32); th11.updateMatrix(); sb4.setMatrixAt(n++, th11.matrix); }
+      sb4.count = n; sb4.name = 'Knight shield bosses'; root.add(sb4);
+    }
+    // R612: portal step side cheeks.
+    for (let i = 0; i < 3; i++) {
+      box(tower, 0.3, 0.24, 0.75, -2.8, 0.12 + i * 0.22, towerW / 2 + 0.55 + i * 0.55, darkStone, 'Portal step side cheek');
+      box(tower, 0.3, 0.24, 0.75, 2.8, 0.12 + i * 0.22, towerW / 2 + 0.55 + i * 0.55, darkStone, 'Portal step side cheek');
+    }
+    // R613: tympanum outer gold ring.
+    cylinder(tower, 3.4, 3.4, 0.1, 0, 9.9, towerW / 2 + 0.32, materials.gold, 24).name = 'Portal tympanum outer gold ring';
+    // R614: facade niche top gold arcs.
+    {
+      const na = new THREE.InstancedMesh(new THREE.TorusGeometry(0.4, 0.03, 6, 12), materials.gold, arcBays);
+      let n = 0;
+      for (const [x] of arcBaysList) { th11.position.set(x, 9.0, 0.14); th11.rotation.x = 0; th11.updateMatrix(); na.setMatrixAt(n++, th11.matrix); }
+      na.count = n; na.name = 'Ground niche top gold arcs'; root.add(na);
+    }
+    // R615: dormer cheek gold strips.
+    {
+      const dcs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 2.0, 0.05), materials.gold, 22);
+      let n = 0;
+      for (let i = 0; i < 11; i++) for (const side of [-1, 1]) { th11.position.set(-width / 2 + 2.8 + i * 4.25 + side * 0.72, height + 3.3, -depth / 2 + (i % 2 ? -3.1 : 3.1)); th11.updateMatrix(); dcs.setMatrixAt(n++, th11.matrix); }
+      dcs.count = n; dcs.name = 'Dormer cheek gold strips'; root.add(dcs);
+    }
+    // R616: tower gallery drip edge.
+    cylinder(tower, 6.35, 6.35, 0.06, 0, 55.95, 0, materials.dark, 8).name = 'Gallery drip edge ring';
+    // R617: blind niche side pilasters on upper floors.
+    {
+      const bp3 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 2.4, 0.14), trim, 16);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i <= bays && n < 16; i += 2) { for (const side of [-1, 1]) { th11.position.set(-width / 2 + i * bayW + side * 0.44, y, 0.16); th11.updateMatrix(); bp3.setMatrixAt(n++, th11.matrix); if (n >= 16) break; } } }
+      bp3.count = n; bp3.name = 'Blind niche side pilasters'; root.add(bp3);
+    }
+    // R618: wing cornice gold end balls.
+    {
+      const eb2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 8, 6), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th11.position.set((i === 0 ? eastWingX : westWingX) + (i === 0 ? -7.9 : 16.4), height - 0.35, 0.3); th11.updateMatrix(); eb2.setMatrixAt(i, th11.matrix); }
+      eb2.count = 2; eb2.name = 'Wing cornice gold end balls'; root.add(eb2);
+    }
+    // R619: arcade trefoil gold centers.
+    {
+      const tc2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 8, 6), materials.gold, arcBays);
+      let n = 0;
+      for (const [x] of arcBaysList) { th11.position.set(x, 8.05, 0.3); th11.updateMatrix(); tc2.setMatrixAt(n++, th11.matrix); }
+      tc2.count = n; tc2.name = 'Arcade trefoil gold centers'; root.add(tc2);
+    }
+    // R620: statue canopy side finials.
+    {
+      const cf = new THREE.InstancedMesh(new THREE.ConeGeometry(0.06, 0.2, 6), materials.gold, arcBays * 2);
+      let n = 0;
+      for (const [x] of arcBaysList) for (const side of [-1, 1]) { th11.position.set(x + side * 0.45, 10.25, 0.3); th11.updateMatrix(); cf.setMatrixAt(n++, th11.matrix); }
+      cf.count = n; cf.name = 'Canopy side finials'; root.add(cf);
+    }
+    // R621: Saint Michael pedestal collar.
+    cylinder(tower, 0.7, 0.8, 0.25, 0, 96.3, 0, trim, 12).name = 'Saint Michael pedestal collar';
+    // R622: dragon head crest.
+    mesh(tower, new THREE.ConeGeometry(0.12, 0.35, 6), darkStone, 0.5, 96.3, 0.3, 'Saint Michael dragon head crest');
+    // R623: gallery balustrade gold rail.
+    cylinder(tower, 5.85, 5.85, 0.07, 0, 58.75, 0, materials.gold, 8).name = 'Gallery balustrade gold rail';
   }
 
   function kingsHouse(parent) {

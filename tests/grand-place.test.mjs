@@ -1433,3 +1433,9 @@ test('rounds 584-603: guild-house set C — alternating quoins, glazing glints, 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 604-623: Town Hall batch C — shaft corner crosses, lancet sill dripstones, buttress cap crosses, spire rib gold bands, gallery label stops, belfry sill brackets, parapet pinnacles, knight shield bosses, portal step cheeks, tympanum gold ring, niche top arcs, dormer gold strips, gallery drip ring, blind-niche pilasters, cornice end balls, trefoil centers, canopy finials, Michael pedestal collar, dragon crest, gallery gold rail', () => {
+  for (const s of ['Tower shaft corner crosses', 'Front lancet sill dripstones', 'Buttress cap gold crosses', 'Spire rib gold bands', 'Gallery arch label stops', 'Belfry window sill brackets', 'Wing parapet corner pinnacles', 'Knight shield bosses', 'Portal step side cheek', 'Portal tympanum outer gold ring', 'Ground niche top gold arcs', 'Dormer cheek gold strips', 'Gallery drip edge ring', 'Blind niche side pilasters', 'Wing cornice gold end balls', 'Arcade trefoil gold centers', 'Canopy side finials', 'Saint Michael pedestal collar', 'Saint Michael dragon head crest', 'Gallery balustrade gold rail']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
