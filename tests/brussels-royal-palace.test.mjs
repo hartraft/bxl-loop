@@ -3984,3 +3984,7 @@ testCase('Rear range rear door', () => {
 testCase('Cour d’honneur side gate piers', () => {
   assert.match(palace, /'Cour d’honneur side gate pier'/);
 });
+
+testCase('Wing end face quoins', () => {
+  assert.match(palace, /'Wing end face quoin'/);
+});

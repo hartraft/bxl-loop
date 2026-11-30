@@ -8031,6 +8031,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.8, 3.4, 0.8, side * 39 + qs * 3, 1.7, -48, ashlar, 'Cour d’honneur side gate pier');
       }
     }
+
+    // Quoin chains run down the end faces of both palace wings.
+    for (const x of wingXs) {
+      const ex = x + Math.sign(x) * (wingW / 2 - 0.1);
+      for (let qy = 1; qy < wingH; qy += 1.6) {
+        box(g, 0.3, 0.9, 0.7, ex, qy, facadeZ + 0.1, ashlar, 'Wing end face quoin');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
