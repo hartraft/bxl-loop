@@ -3199,3 +3199,8 @@ testCase('lime trees line the Rue de la Loi', () => {
   assert.match(palace, /'Rue de la Loi tree trunk'/);
   assert.match(palace, /'Rue de la Loi tree crown'/);
 });
+
+testCase('lamp standards light the Rue de la Loi', () => {
+  assert.match(palace, /'Rue de la Loi lamp standard'/);
+  assert.match(palace, /'Rue de la Loi lamp globe'/);
+});
