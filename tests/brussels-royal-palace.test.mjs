@@ -2402,3 +2402,7 @@ testCase('alternating quoins strengthen the Place Royale front corners', () => {
 testCase('centre mullions divide the Place Royale facade windows', () => {
   assert.match(palace, /'Place Royale window mullion'/);
 });
+
+testCase('a transom bar crosses the portico door fanlight', () => {
+  assert.match(palace, /'Fanlight transom bar'/);
+});

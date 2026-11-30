@@ -7084,6 +7084,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // A transom bar crosses the portico door fanlight.
+    box(g, 2.6, 0.05, 0.04, 0, 8.3, centralFace + 0.3, bronze, 'Fanlight transom bar');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
