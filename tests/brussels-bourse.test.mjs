@@ -1316,4 +1316,9 @@ testCase('rounds 1951-2000: 1949 De Heu building (ex Grands Magasins de la Bours
   assert.ok(source.includes("Cafe de la Bourse terrace chairs"), 'missing mesh name: Cafe de la Bourse terrace chairs');
 });
 
+testCase('rounds 2001-2050: side facade cornice dentils per dentil (west rue Henri Maus / east rue de la Bourse), 1.04 m spacing', () => {
+  for (let r = 2001; r <= 2050; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse side cornice dentils west/east (denticules)"), 'missing mesh name: Bourse side cornice dentils west/east (denticules)');
+});
+
 // __MORE_BOURSE_TESTS__
