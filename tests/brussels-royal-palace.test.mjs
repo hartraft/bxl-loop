@@ -3513,3 +3513,7 @@ testCase('a peephole plate is set in the central door', () => {
 testCase('relief panels fill the Palace of the Nation wing tympana', () => {
   assert.match(palace, /'Palace of the Nation wing tympanum panel'/);
 });
+
+testCase('mullions divide the Academy ground windows', () => {
+  assert.match(palace, /'Academy ground window mullion'/);
+});

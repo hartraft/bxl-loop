@@ -10236,6 +10236,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 5, 2, 0.15, side * 70, 13.8, 406.8, materials.warmStone, 'Palace of the Nation wing tympanum panel');
     }
+
+    // Mullion bars divide the Academy Palace ground-floor arched windows.
+    for (let i = 0; i < 7; i++) {
+      box(g, 0.06, 4.4, 0.04, -168 - 24 + i * 8, 5, 20.95, materials.dark, 'Academy ground window mullion');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
