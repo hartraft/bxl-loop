@@ -11224,6 +11224,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the main cornice of the Academy Palace.
     box(g, 66.5, 0.14, 32.5, -168, 19.05, 36, materials.warmStone, 'Academy Palace cornice cap');
+
+    // A coping strip finishes the yard wall behind the Academy stables.
+    box(g, 41, 0.18, 0.6, -168, 3.6, 116, materials.warmStone, 'Academy stables yard coping');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
