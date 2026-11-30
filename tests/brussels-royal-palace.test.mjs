@@ -4574,3 +4574,7 @@ testCase('Wing plinth drip grooves', () => {
 testCase('Dome clock center boss', () => {
   assert.match(palace, /'Dome clock center boss'/);
 });
+
+testCase('Rear range chimney caps', () => {
+  assert.match(palace, /'Rear range chimney cap'/);
+});

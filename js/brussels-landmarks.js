@@ -8352,6 +8352,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A boss marks the centre of the dome clock face.
     mesh(g, new THREE.SphereGeometry(0.12, 10, 8), bronze, 0, 34.2, 7.12, 'Dome clock center boss');
+
+    // Cap slabs finish the two palace chimney stacks.
+    for (const cx of [-40, 40]) {
+      box(g, 1.5, 0.18, 1.5, cx, 23.4, -54, ashlar, 'Rear range chimney cap');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
