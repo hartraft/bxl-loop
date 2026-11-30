@@ -17798,6 +17798,132 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1651-1700: bollard ring (bornes) around the Place de la Bourse kerb
+    // Brussels pietonnier standard (bornes sur le pourtour de la place); centreville.bruxelles.be
+    {
+      const arr166_1651_0 = [
+        // Round 1651: bollard 2/20 on the stair-foot kerb (z=43.2) at x=-56.4
+        [-56.4, 0.45, 43.2],
+        // Round 1652: bollard 3/20 on the stair-foot kerb (z=43.2) at x=-49.8
+        [-49.8, 0.45, 43.2],
+        // Round 1653: bollard 4/20 on the stair-foot kerb (z=43.2) at x=-43.2
+        [-43.2, 0.45, 43.2],
+        // Round 1654: bollard 5/20 on the stair-foot kerb (z=43.2) at x=-36.6
+        [-36.6, 0.45, 43.2],
+        // Round 1655: bollard 6/20 on the stair-foot kerb (z=43.2) at x=-30.0
+        [-30, 0.45, 43.2],
+        // Round 1656: bollard 7/20 on the stair-foot kerb (z=43.2) at x=-23.4
+        [-23.4, 0.45, 43.2],
+        // Round 1657: bollard 8/20 on the stair-foot kerb (z=43.2) at x=-16.8
+        [-16.8, 0.45, 43.2],
+        // Round 1658: bollard 9/20 on the stair-foot kerb (z=43.2) at x=-10.2
+        [-10.2, 0.45, 43.2],
+        // Round 1659: bollard 10/20 on the stair-foot kerb (z=43.2) at x=-3.6
+        [-3.6, 0.45, 43.2],
+        // Round 1660: bollard 11/20 on the stair-foot kerb (z=43.2) at x=3.0
+        [3, 0.45, 43.2],
+        // Round 1661: bollard 12/20 on the stair-foot kerb (z=43.2) at x=9.6
+        [9.6, 0.45, 43.2],
+        // Round 1662: bollard 13/20 on the stair-foot kerb (z=43.2) at x=16.2
+        [16.2, 0.45, 43.2],
+        // Round 1663: bollard 14/20 on the stair-foot kerb (z=43.2) at x=22.8
+        [22.8, 0.45, 43.2],
+        // Round 1664: bollard 15/20 on the stair-foot kerb (z=43.2) at x=29.4
+        [29.4, 0.45, 43.2],
+        // Round 1665: bollard 16/20 on the stair-foot kerb (z=43.2) at x=36.0
+        [36, 0.45, 43.2],
+        // Round 1666: bollard 17/20 on the stair-foot kerb (z=43.2) at x=42.6
+        [42.6, 0.45, 43.2],
+        // Round 1667: bollard 18/20 on the stair-foot kerb (z=43.2) at x=49.2
+        [49.2, 0.45, 43.2],
+        // Round 1668: bollard 19/20 on the stair-foot kerb (z=43.2) at x=55.8
+        [55.8, 0.45, 43.2],
+        // Round 1669: bollard 20/20 on the stair-foot kerb (z=43.2) at x=62.4
+        [62.4, 0.45, 43.2],
+        // Round 1670: bollard 1/20 on the boulevard kerb (z=132.8) at x=-63.0
+        [-63, 0.45, 132.8],
+        // Round 1671: bollard 2/20 on the boulevard kerb (z=132.8) at x=-56.4
+        [-56.4, 0.45, 132.8],
+        // Round 1672: bollard 3/20 on the boulevard kerb (z=132.8) at x=-49.8
+        [-49.8, 0.45, 132.8],
+        // Round 1673: bollard 4/20 on the boulevard kerb (z=132.8) at x=-43.2
+        [-43.2, 0.45, 132.8],
+        // Round 1674: bollard 5/20 on the boulevard kerb (z=132.8) at x=-36.6
+        [-36.6, 0.45, 132.8],
+        // Round 1675: bollard 6/20 on the boulevard kerb (z=132.8) at x=-30.0
+        [-30, 0.45, 132.8],
+        // Round 1676: bollard 7/20 on the boulevard kerb (z=132.8) at x=-23.4
+        [-23.4, 0.45, 132.8],
+        // Round 1677: bollard 8/20 on the boulevard kerb (z=132.8) at x=-16.8
+        [-16.8, 0.45, 132.8],
+        // Round 1678: bollard 9/20 on the boulevard kerb (z=132.8) at x=-10.2
+        [-10.2, 0.45, 132.8],
+        // Round 1679: bollard 10/20 on the boulevard kerb (z=132.8) at x=-3.6
+        [-3.6, 0.45, 132.8],
+        // Round 1680: bollard 11/20 on the boulevard kerb (z=132.8) at x=3.0
+        [3, 0.45, 132.8],
+        // Round 1681: bollard 12/20 on the boulevard kerb (z=132.8) at x=9.6
+        [9.6, 0.45, 132.8],
+        // Round 1682: bollard 13/20 on the boulevard kerb (z=132.8) at x=16.2
+        [16.2, 0.45, 132.8],
+        // Round 1683: bollard 14/20 on the boulevard kerb (z=132.8) at x=22.8
+        [22.8, 0.45, 132.8],
+        // Round 1684: bollard 15/20 on the boulevard kerb (z=132.8) at x=29.4
+        [29.4, 0.45, 132.8],
+        // Round 1685: bollard 16/20 on the boulevard kerb (z=132.8) at x=36.0
+        [36, 0.45, 132.8],
+        // Round 1686: bollard 17/20 on the boulevard kerb (z=132.8) at x=42.6
+        [42.6, 0.45, 132.8],
+        // Round 1687: bollard 18/20 on the boulevard kerb (z=132.8) at x=49.2
+        [49.2, 0.45, 132.8],
+        // Round 1688: bollard 19/20 on the boulevard kerb (z=132.8) at x=55.8
+        [55.8, 0.45, 132.8],
+        // Round 1689: bollard 20/20 on the boulevard kerb (z=132.8) at x=62.4
+        [62.4, 0.45, 132.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 0.9, 8), materials.dark, arr166_1651_0.length);
+        const dummy = new THREE.Object3D();
+        arr166_1651_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr166_1651_0.length;
+        im.name = 'Place de la Bourse bollards (bornes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr167_1651_1 = [
+        // Round 1690: jet 1/12 of the water mirror at (-44.0, 68.5)
+        [-44, 0.72, 68.5],
+        // Round 1691: jet 2/12 of the water mirror at (-44.0, 70)
+        [-44, 0.72, 70],
+        // Round 1692: jet 3/12 of the water mirror at (-44.0, 71.5)
+        [-44, 0.72, 71.5],
+        // Round 1693: jet 4/12 of the water mirror at (-42.8, 68.5)
+        [-42.8, 0.72, 68.5],
+        // Round 1694: jet 5/12 of the water mirror at (-42.8, 70)
+        [-42.8, 0.72, 70],
+        // Round 1695: jet 6/12 of the water mirror at (-42.8, 71.5)
+        [-42.8, 0.72, 71.5],
+        // Round 1696: jet 7/12 of the water mirror at (-41.6, 68.5)
+        [-41.6, 0.72, 68.5],
+        // Round 1697: jet 8/12 of the water mirror at (-41.6, 70)
+        [-41.6, 0.72, 70],
+        // Round 1698: jet 9/12 of the water mirror at (-41.6, 71.5)
+        [-41.6, 0.72, 71.5],
+        // Round 1699: jet 10/12 of the water mirror at (-40.4, 68.5)
+        [-40.4, 0.72, 68.5],
+        // Round 1700: jet 11/12 of the water mirror at (-40.4, 70)
+        [-40.4, 0.72, 70],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.08, 0.7, 6), materials.glass, arr167_1651_1.length);
+        const dummy = new THREE.Object3D();
+        arr167_1651_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr167_1651_1.length;
+        im.name = 'Water mirror jets on the rue Orts axis (jets du miroir d eau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

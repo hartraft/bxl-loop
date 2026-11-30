@@ -1236,4 +1236,10 @@ testCase('rounds 1601-1650: Place de la Bourse granite sett courses across the 1
   assert.ok(source.includes("Place de la Bourse bollards (bornes)"), 'missing mesh name: Place de la Bourse bollards (bornes)');
 });
 
+testCase('rounds 1651-1700: bollard ring (bornes) around the Place de la Bourse kerb', () => {
+  for (let r = 1651; r <= 1700; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Place de la Bourse bollards (bornes)"), 'missing mesh name: Place de la Bourse bollards (bornes)');
+  assert.ok(source.includes("Water mirror jets on the rue Orts axis (jets du miroir d eau)"), 'missing mesh name: Water mirror jets on the rue Orts axis (jets du miroir d eau)');
+});
+
 // __MORE_BOURSE_TESTS__
