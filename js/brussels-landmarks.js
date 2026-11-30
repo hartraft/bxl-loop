@@ -10469,6 +10469,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 7, 0.3, 61, side * 36, 0.15, 500, materials.pavingEdge, 'Place Royale colonnade base step');
     }
+
+    // Doors pierce the end faces of the two Palace of the Nation wings.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 6, 3.6, side * 91.05, 3, 413.4, materials.dark, 'Palace of the Nation wing end door');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
