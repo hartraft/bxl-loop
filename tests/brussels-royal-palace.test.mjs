@@ -2839,3 +2839,7 @@ testCase('hinge straps secure the Place Royale colonnade door leaves', () => {
 testCase('hinge straps secure the south avant-corps axial door', () => {
   assert.match(palace, /'South door hinge'/);
 });
+
+testCase('a coping course finishes the Place Royale parapet', () => {
+  assert.match(palace, /'Place Royale parapet coping'/);
+});
