@@ -8155,6 +8155,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.14, 8, 6), glass, side * 3.4, 1.1, 11 + s * 2.4, 'Garden walk bollard lamp globe');
       }
     }
+
+    // Lintels crown the terminal pavilion facade windows.
+    for (const x of [-76, 76]) {
+      for (const dx of [-2, 0, 2]) {
+        box(g, 2.2, 0.22, 0.3, x + dx, 15.8, 9.6, moulding, 'Terminal pavilion window lintel');
+        box(g, 2.2, 0.22, 0.3, x + dx, 8.6, 9.6, moulding, 'Terminal pavilion window lintel');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
