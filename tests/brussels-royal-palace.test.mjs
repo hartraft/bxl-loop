@@ -3128,3 +3128,7 @@ testCase('a stone bench furnishes the Academy Palace garden', () => {
 testCase('abacus blocks cap the Palace of the Nation peristyle columns', () => {
   assert.match(palace, /'Palace of the Nation peristyle column abacus'/);
 });
+
+testCase('gilded bosses cap the central fanlight radial bars', () => {
+  assert.match(palace, /'Central fanlight radial bar cap'/);
+});

@@ -7490,6 +7490,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A circular medallion marks the centre of the Cour d'honneur gravel court.
     cylinder(g, 3, 3, 0.1, 0, 0.1, -37, moulding, 20).name = 'Cour d’honneur medallion';
+
+    // Gilded bosses cap the outer ends of the central fanlight radial bars.
+    for (let ck = 0; ck < 4; ck++) {
+      const ca = (ck - 1.5) * 0.55;
+      mesh(g, new THREE.SphereGeometry(0.09, 8, 6), gilded, Math.sin(ca) * 2.0, 6.4 + Math.cos(ca) * 2.0, centralFace + 0.32, 'Central fanlight radial bar cap');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
