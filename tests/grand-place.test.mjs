@@ -1775,3 +1775,9 @@ test('rounds 1721-1740: guild-house set R — arcade keystone top beads, lintel 
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1741-1760: Town Hall batch Q — lancet sill/hood lower details, buttress plinth/finial, wing arcade arch pins, upper hood beads, balcony rail rings, merlon gap dots, tower string back beads, belfry chevron pins, lantern crown ribs, spire base/crocket, dragon spars, halo arc dots, portal step/jamb, shaft lancet rings, wing fascia bead, parapet water table pins', () => {
+  for (const s of ['Lancet sill lower gold beads', 'Lancet hood lower gold pins', 'Buttress plinth face gold dots', 'Buttress top finial gold beads', 'Wing arcade arch mid gold pins', 'Wing upper window hood base gold beads', 'Wing balcony rail mid gold rings', 'Merlon gap mid gold dots', 'Tower string course back gold beads', 'Belfry louver chevron gold pins', 'Lantern crown rib gold beads', 'Spire base pin ring gold studs', 'Spire crocket tier gold beads', 'Dragon wing spar gold pins', 'Halo lower arc gold dots', 'Portal step edge gold studs', 'Portal jamb knob gold beads', 'Tower shaft lancet mid gold rings', 'Wing cornice fascia center gold bead', 'Parapet water table gold pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
