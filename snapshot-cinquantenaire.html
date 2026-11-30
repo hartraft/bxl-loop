@@ -33,14 +33,18 @@ const ground=new THREE.Mesh(new THREE.CircleGeometry(700,48).rotateX(-Math.PI/2)
 ground.position.y=-0.05; scene.add(ground);
 const landmarks=buildBrusselsLandmarks(scene);
 const target=landmarks.landmarks.cinquantenaire.group;
-const bounds=new THREE.Box3().setFromObject(target);
+// Frame the arcade itself, not the whole complex (the esplanade/trench strips would push the
+// camera past the fog far plane — Codex finding #4741111830 on #144).
+let archGroup=target;
+target.traverse(o=>{ if(o.name==='Cinquantenaire monumental triple triumphal arch') archGroup=o; });
+const bounds=new THREE.Box3().setFromObject(archGroup);
 const size=bounds.getSize(new THREE.Vector3());
 const centre=bounds.getCenter(new THREE.Vector3());
 const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,0.1,1500);
 // The arcade faces the city centre: with rotation.y = PI/2 that is local -Z, i.e. world -X
 // (west). Pull the camera out along local -Z so the triple arch, attic and quadriga read head-on.
 const yaw=target.rotation.y;
-const dist=Math.max(190,size.x*1.35);
+const dist=Math.max(140,size.x*1.35);
 camera.position.set(centre.x-Math.sin(yaw)*dist,centre.y+Math.max(26,size.y*.55),centre.z-Math.cos(yaw)*dist);
 camera.lookAt(centre.x,centre.y+size.y*.22,centre.z);
 camera.updateMatrixWorld(true);

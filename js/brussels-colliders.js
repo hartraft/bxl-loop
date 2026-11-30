@@ -146,7 +146,21 @@ const cinquantenaireSurroundings = [
   { name: 'Congo monument curved wall', x: 315, z: -210, hx: 17, hz: 5, maxY: 11 },
   { name: 'Congo monument basin rim', x: 315, z: -210, hx: 16.5, hz: 16.5, maxY: 1.2 },
   { name: 'East great fountain basin rim', x: 49, z: 252, hx: 27, hz: 27, maxY: 1.2 },
-  { name: 'Retired people pavilion 1950s', x: 270, z: 70, hx: 5, hz: 4, maxY: 5 }
+  { name: 'Retired people pavilion 1950s', x: 270, z: 70, hx: 5, hz: 4, maxY: 5 },
+  // Schuman roundabout and the EU buildings west of the park.
+  { name: 'Schuman roundabout central island + Schuman bust', x: 150, z: -604, hx: 14, hz: 14, maxY: 4 },
+  { name: 'Berlaymont star building (EC HQ)', x: 378, z: -561, hx: 42, hz: 42, maxY: 98 },
+  { name: 'Europa building (former Résidence Palace)', x: 8, z: -491, hx: 75, hz: 13, maxY: 36 },
+  { name: 'Europa glass extension 2016', x: 8, z: -455, hx: 20, hz: 20, maxY: 42 },
+  { name: 'Justus Lipsius building', x: -8, z: -512, hx: 65, hz: 11, maxY: 46 },
+  { name: 'Lex building', x: -60, z: -470, hx: 30, hz: 10, maxY: 32 },
+  { name: 'Merode metro kiosk', x: -20, z: 330, hx: 5, hz: 5, maxY: 4 },
+  // Park statuary pedestals.
+  { name: 'Le Faucheur pedestal', x: -40, z: -180, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Les Bâtisseurs de villes pedestal', x: 40, z: -150, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Le dogue d Ulm pedestal', x: -60, z: 40, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Tour Beyaert pedestal', x: 180, z: -60, hx: 1.4, hz: 1.4, maxY: 5 },
+  { name: 'Monument Albert Thys pedestal', x: 220, z: -100, hx: 1.4, hz: 1.4, maxY: 5 }
 ];
 
 export const BRUSSELS_LANDMARK_COLLIDER_LAYOUT = Object.freeze({

@@ -9485,6 +9485,53 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 34, 0.2, 22, 250, 0.1, 90, materials.pavingB, 'Children’s playground (opened after 1945, northern part of the park)');
     box(g, 10, 4.5, 8, 270, 2.25, 70, materials.paleStone, 'Retired people’s pavilion (1950s)');
     box(g, 22, 0.16, 12, 250, 0.08, 120, materials.pavingA, 'Pétanque track (1950s)');
+    // Round 25: the Robert Schuman Roundabout at the west end of the rue de la Loi
+    // (50.8424, 4.3839) — ring and central island (en Wikipedia, Robert Schuman Roundabout).
+    cylinder(g, 46, 48, 0.3, 150, 0.15, -604, materials.pavingA, 40).name = 'Robert Schuman roundabout ring';
+    cylinder(g, 13, 14, 1.2, 150, 0.6, -604, materials.green, 24).name = 'Schuman roundabout central island';
+    // Round 26: bust of Robert Schuman (1987, Nat Neujean) on the roundabout (gardens.brussels).
+    box(g, 2.4, 1.6, 2.4, 150, 0.8, -604, materials.paleStone, 'Robert Schuman bust pedestal (1987, Nat Neujean)');
+    const schumanBust = mesh(g, new THREE.SphereGeometry(0.55, 12, 10), materials.bronze, 150, 2.6, -604, 'Bust of Robert Schuman (Nat Neujean, 1987)');
+    schumanBust.scale.set(0.8, 1.3, 0.8);
+    // Round 27: the Berlaymont building (European Commission HQ, 200 rue de la Loi) — a star
+    // plan of two crossed slabs, topped by a cupola that replaced the helipad
+    // (en Wikipedia, Berlaymont building).
+    box(g, 76, 88, 76, 378, 44, -561, materials.glass, 'Berlaymont star slab A (200 rue de la Loi, European Commission HQ)');
+    const slabB = box(g, 76, 88, 76, 378, 44, -561, materials.glass, 'Berlaymont star slab B (crossed, star plan)');
+    slabB.rotation.y = Math.PI / 4;
+    cylinder(g, 6, 8, 10, 378, 93, -561, materials.paleStone, 16).name = 'Berlaymont cupola (replaced the helipad; EC meeting room overlooking the roundabout)';
+    // Round 28: the Europa building — the former Résidence Palace at 155 rue de la Loi, south of
+    // the roundabout, extended 2011-2016 by Philippe Samyn & Partners (en Wikipedia).
+    box(g, 150, 34, 26, 8, 17, -491, materials.paleStone, 'Europa building (former Résidence Palace, 155 rue de la Loi, extended 2016 by Samyn & Partners)');
+    box(g, 40, 40, 40, 8, 20, -455, materials.glass, 'Europa building glass extension (2016)');
+    // Round 29: the Justus Lipsius building (175 rue de la Loi, inaugurated 1995) and the Lex
+    // building (145 rue de la Loi) on the south side of the roundabout (en Wikipedia).
+    box(g, 130, 44, 22, -8, 22, -512, materials.paleStone, 'Justus Lipsius building (175 rue de la Loi, 1995, Council of the EU)');
+    box(g, 60, 30, 20, -60, 15, -470, materials.paleStone, 'Lex building (145 rue de la Loi, Council of the EU)');
+    // Round 30: Place Jourdan south of the park, reached from the roundabout via rue Froissart
+    // (en Wikipedia, Robert Schuman Roundabout).
+    box(g, 80, 0.2, 80, -506, 0.1, -210, materials.pavingA, 'Place Jourdan square (south of the park, end of rue Froissart)');
+    // Round 31: the Merode metro station (lines 1/5) immediately east of the park, and the
+    // avenue de Tervueren leaving the park toward the east (en Wikipedia, Cinquantenaire).
+    box(g, 10, 4, 10, -20, 2, 330, materials.paleStone, 'Merode metro station entrance kiosk (lines 1/5, east of the park)');
+    box(g, 24, 0.18, 130, 0, 0.09, 365, materials.pavingA, 'Avenue de Tervueren beyond the park east edge (toward Tervuren)');
+    // Round 32: park statuary along the allées — Le Faucheur (Constantin Meunier), Les Bâtisseurs
+    // de villes (Charles van der Stappen), Le dogue d'Ulm, the four season allegories at the
+    // western entrance, the Tour Beyaert and the monument to Albert Thys
+    // (pl Wikipedia Cinquantenaire; brusselspictures.com).
+    const stat = (x, z, name) => {
+      box(g, 2.6, 2.2, 2.6, x, 1.1, z, materials.paleStone, name + ' pedestal');
+      const f = mesh(g, new THREE.SphereGeometry(0.7, 10, 8), materials.bronze, x, 3.3, z, name);
+      f.scale.set(0.9, 1.6, 0.9);
+      mesh(g, new THREE.SphereGeometry(0.38, 10, 8), materials.bronze, x, 4.7, z, name + ' head');
+    };
+    stat(-40, -180, 'Le Faucheur (Constantin Meunier)');
+    stat(40, -150, 'Les Bâtisseurs de villes (Charles van der Stappen)');
+    stat(-60, 40, "Le dogue d'Ulm");
+    const seasons = ['spring', 'summer', 'autumn', 'winter'];
+    for (let i = 0; i < 4; i++) stat(-14 + i * 9.3, -262, `Allegory of the seasons at the western entrance (${seasons[i]})`);
+    stat(180, -60, 'Tour Beyaert');
+    stat(220, -100, 'Monument Albert Thys');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);

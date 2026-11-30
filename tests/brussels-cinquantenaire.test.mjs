@@ -242,6 +242,13 @@ testCase('round 24: post-1945 children playground + 1950s retired pavilion + pet
   assert.match(surroundings, /'P.tanque track \(1950s\)'/);
 });
 
+testCase('review fix #4741111830: the cinquantenaire snapshot frames the arcade group, not the whole complex', () => {
+  const snap = readFileSync(new URL('../snapshot-cinquantenaire.html', import.meta.url), 'utf8');
+  assert.match(snap, /if\(o\.name==='Cinquantenaire monumental triple triumphal arch'\) archGroup=o;/);
+  assert.match(snap, /const bounds=new THREE\.Box3\(\)\.setFromObject\(archGroup\);/);
+  assert.match(snap, /const dist=Math\.max\(140,size\.x\*1\.35\);/);
+});
+
 testCase('rounds 17-24: surroundings colliders registered for the NW pavilions and basins', () => {
   const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
   for (const name of ['Great Mosque (Oriental Pavilion 1897)', 'Great Mosque minaret', 'Horta Pavilion of Human Passions', 'Congo monument curved wall', 'East great fountain basin rim']) {
@@ -251,4 +258,54 @@ testCase('rounds 17-24: surroundings colliders registered for the NW pavilions a
   const colliders = createBrusselsLandmarkColliders('cinquantenaireSurroundings', anchor, Math.PI / 2, 0);
   assert.equal(colliders.length, layout.length);
   for (const c of colliders) assert.ok(c.minX <= c.maxX && c.minZ <= c.maxZ && Number.isFinite(c.maxY));
+});
+
+testCase('round 25: Robert Schuman roundabout ring + central island at (50.8424, 4.3839)', () => {
+  assert.match(surroundings, /'Robert Schuman roundabout ring'/);
+  assert.match(surroundings, /cylinder\(g, 46, 48, 0\.3, 150, 0\.15, -604, materials\.pavingA, 40\)/);
+  assert.match(surroundings, /'Schuman roundabout central island'/);
+});
+
+testCase('round 26: bust of Robert Schuman (Nat Neujean, 1987) on the roundabout', () => {
+  assert.match(surroundings, /'Robert Schuman bust pedestal \(1987, Nat Neujean\)'/);
+  assert.match(surroundings, /'Bust of Robert Schuman \(Nat Neujean, 1987\)'/);
+});
+
+testCase('round 27: Berlaymont star building — two crossed slabs + cupola replacing the helipad', () => {
+  assert.match(surroundings, /'Berlaymont star slab A \(200 rue de la Loi, European Commission HQ\)'/);
+  assert.match(surroundings, /slabB\.rotation\.y = Math\.PI \/ 4;/);
+  assert.match(surroundings, /'Berlaymont cupola \(replaced the helipad; EC meeting room overlooking the roundabout\)'/);
+});
+
+testCase('round 28: Europa building (former Résidence Palace, 155 rue de la Loi) + 2016 glass extension', () => {
+  assert.match(surroundings, /'Europa building \(former Résidence Palace, 155 rue de la Loi, extended 2016 by Samyn & Partners\)'/);
+  assert.match(surroundings, /'Europa building glass extension \(2016\)'/);
+});
+
+testCase('round 29: Justus Lipsius (175) and Lex (145) buildings south of the roundabout', () => {
+  assert.match(surroundings, /'Justus Lipsius building \(175 rue de la Loi, 1995, Council of the EU\)'/);
+  assert.match(surroundings, /'Lex building \(145 rue de la Loi, Council of the EU\)'/);
+});
+
+testCase('round 30: Place Jourdan square south of the park (end of rue Froissart)', () => {
+  assert.match(surroundings, /box\(g, 80, 0\.2, 80, -506, 0\.1, -210, materials\.pavingA, 'Place Jourdan square \(south of the park, end of rue Froissart\)'\)/);
+});
+
+testCase('round 31: Merode metro kiosk east of the park + avenue de Tervueren beyond the east edge', () => {
+  assert.match(surroundings, /'Merode metro station entrance kiosk \(lines 1\/5, east of the park\)'/);
+  assert.match(surroundings, /'Avenue de Tervueren beyond the park east edge \(toward Tervuren\)'/);
+});
+
+testCase('round 32: park statuary — Meunier, van der Stappen, dogue d Ulm, four seasons, Beyaert, Thys', () => {
+  assert.match(surroundings, /stat\(-40, -180, 'Le Faucheur \(Constantin Meunier\)'\)/);
+  assert.match(surroundings, /stat\(40, -150, 'Les Bâtisseurs de villes \(Charles van der Stappen\)'\)/);
+  assert.match(surroundings, /stat\(-60, 40, "Le dogue d'Ulm"\)/);
+  assert.match(surroundings, /const seasons = \['spring', 'summer', 'autumn', 'winter'\];/);
+  assert.match(surroundings, /stat\(-14 \+ i \* 9\.3, -262, `Allegory of the seasons at the western entrance/);
+  assert.match(surroundings, /stat\(180, -60, 'Tour Beyaert'\)/);
+  assert.match(surroundings, /stat\(220, -100, 'Monument Albert Thys'\)/);
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  for (const name of ['Berlaymont star building (EC HQ)', 'Europa building (former Résidence Palace)', 'Justus Lipsius building', 'Schuman roundabout central island + Schuman bust']) {
+    assert.ok(layout.some(c => c.name === name), `surroundings collider layout must include ${name}`);
+  }
 });
