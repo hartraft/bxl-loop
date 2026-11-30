@@ -947,4 +947,10 @@ testCase('rounds 351-400: front cornice dentils (denticules) 1-100, ~1.04 m apar
   assert.ok(source.includes("Bourse front cornice dentils (denticules)"), 'missing mesh name: Bourse front cornice dentils (denticules)');
 });
 
+testCase('rounds 401-450: pediment raking-cornice dentils, 20 per slope (fronton denticules)', () => {
+  for (let r = 401; r <= 450; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse pediment raking cornice dentils"), 'missing mesh name: Bourse pediment raking cornice dentils');
+  assert.ok(source.includes("Bourse frieze abundance garland swags (festons)"), 'missing mesh name: Bourse frieze abundance garland swags (festons)');
+});
+
 // __MORE_BOURSE_TESTS__

@@ -11480,6 +11480,132 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 401-450: pediment raking-cornice dentils, 20 per slope (fronton denticules)
+    // A001/31241 (fronton triangulaire date 1873 a corniche denticulee)
+    {
+      const arr1_401 = [
+        // Round 401: raking-cornice dentil 1/20 on the west slope of the pediment (t=0.00)
+        [-19, 23.55, 37.15],
+        // Round 402: raking-cornice dentil 2/20 on the west slope of the pediment (t=0.05)
+        [-18, 23.997, 37.15],
+        // Round 403: raking-cornice dentil 3/20 on the west slope of the pediment (t=0.11)
+        [-17, 24.445, 37.15],
+        // Round 404: raking-cornice dentil 4/20 on the west slope of the pediment (t=0.16)
+        [-16, 24.892, 37.15],
+        // Round 405: raking-cornice dentil 5/20 on the west slope of the pediment (t=0.21)
+        [-15, 25.339, 37.15],
+        // Round 406: raking-cornice dentil 6/20 on the west slope of the pediment (t=0.26)
+        [-14, 25.787, 37.15],
+        // Round 407: raking-cornice dentil 7/20 on the west slope of the pediment (t=0.32)
+        [-13, 26.234, 37.15],
+        // Round 408: raking-cornice dentil 8/20 on the west slope of the pediment (t=0.37)
+        [-12, 26.682, 37.15],
+        // Round 409: raking-cornice dentil 9/20 on the west slope of the pediment (t=0.42)
+        [-11, 27.129, 37.15],
+        // Round 410: raking-cornice dentil 10/20 on the west slope of the pediment (t=0.47)
+        [-10, 27.576, 37.15],
+        // Round 411: raking-cornice dentil 11/20 on the west slope of the pediment (t=0.53)
+        [-9, 28.024, 37.15],
+        // Round 412: raking-cornice dentil 12/20 on the west slope of the pediment (t=0.58)
+        [-8, 28.471, 37.15],
+        // Round 413: raking-cornice dentil 13/20 on the west slope of the pediment (t=0.63)
+        [-7, 28.918, 37.15],
+        // Round 414: raking-cornice dentil 14/20 on the west slope of the pediment (t=0.68)
+        [-6, 29.366, 37.15],
+        // Round 415: raking-cornice dentil 15/20 on the west slope of the pediment (t=0.74)
+        [-5, 29.813, 37.15],
+        // Round 416: raking-cornice dentil 16/20 on the west slope of the pediment (t=0.79)
+        [-4, 30.261, 37.15],
+        // Round 417: raking-cornice dentil 17/20 on the west slope of the pediment (t=0.84)
+        [-3, 30.708, 37.15],
+        // Round 418: raking-cornice dentil 18/20 on the west slope of the pediment (t=0.89)
+        [-2, 31.155, 37.15],
+        // Round 419: raking-cornice dentil 19/20 on the west slope of the pediment (t=0.95)
+        [-1, 31.603, 37.15],
+        // Round 420: raking-cornice dentil 20/20 on the west slope of the pediment (t=1.00)
+        [0, 32.05, 37.15],
+        // Round 421: raking-cornice dentil 1/20 on the east slope of the pediment (t=0.00)
+        [19, 23.55, 37.15],
+        // Round 422: raking-cornice dentil 2/20 on the east slope of the pediment (t=0.05)
+        [18, 23.997, 37.15],
+        // Round 423: raking-cornice dentil 3/20 on the east slope of the pediment (t=0.11)
+        [17, 24.445, 37.15],
+        // Round 424: raking-cornice dentil 4/20 on the east slope of the pediment (t=0.16)
+        [16, 24.892, 37.15],
+        // Round 425: raking-cornice dentil 5/20 on the east slope of the pediment (t=0.21)
+        [15, 25.339, 37.15],
+        // Round 426: raking-cornice dentil 6/20 on the east slope of the pediment (t=0.26)
+        [14, 25.787, 37.15],
+        // Round 427: raking-cornice dentil 7/20 on the east slope of the pediment (t=0.32)
+        [13, 26.234, 37.15],
+        // Round 428: raking-cornice dentil 8/20 on the east slope of the pediment (t=0.37)
+        [12, 26.682, 37.15],
+        // Round 429: raking-cornice dentil 9/20 on the east slope of the pediment (t=0.42)
+        [11, 27.129, 37.15],
+        // Round 430: raking-cornice dentil 10/20 on the east slope of the pediment (t=0.47)
+        [10, 27.576, 37.15],
+        // Round 431: raking-cornice dentil 11/20 on the east slope of the pediment (t=0.53)
+        [9, 28.024, 37.15],
+        // Round 432: raking-cornice dentil 12/20 on the east slope of the pediment (t=0.58)
+        [8, 28.471, 37.15],
+        // Round 433: raking-cornice dentil 13/20 on the east slope of the pediment (t=0.63)
+        [7, 28.918, 37.15],
+        // Round 434: raking-cornice dentil 14/20 on the east slope of the pediment (t=0.68)
+        [6, 29.366, 37.15],
+        // Round 435: raking-cornice dentil 15/20 on the east slope of the pediment (t=0.74)
+        [5, 29.813, 37.15],
+        // Round 436: raking-cornice dentil 16/20 on the east slope of the pediment (t=0.79)
+        [4, 30.261, 37.15],
+        // Round 437: raking-cornice dentil 17/20 on the east slope of the pediment (t=0.84)
+        [3, 30.708, 37.15],
+        // Round 438: raking-cornice dentil 18/20 on the east slope of the pediment (t=0.89)
+        [2, 31.155, 37.15],
+        // Round 439: raking-cornice dentil 19/20 on the east slope of the pediment (t=0.95)
+        [1, 31.603, 37.15],
+        // Round 440: raking-cornice dentil 20/20 on the east slope of the pediment (t=1.00)
+        [0, 32.05, 37.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.24, 0.24), materials.warmStone, arr1_401.length);
+        const dummy = new THREE.Object3D();
+        arr1_401.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr1_401.length;
+        im.name = 'Bourse pediment raking cornice dentils';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr2_401 = [
+        // Round 441: abundance garland swag 1/50 on the frieze at x=-49.0 m
+        [-49, 21.15, 37.1, 0, 0, 3.142],
+        // Round 442: abundance garland swag 2/50 on the frieze at x=-47.0 m
+        [-47, 21.15, 37.1, 0, 0, 3.142],
+        // Round 443: abundance garland swag 3/50 on the frieze at x=-45.0 m
+        [-45, 21.15, 37.1, 0, 0, 3.142],
+        // Round 444: abundance garland swag 4/50 on the frieze at x=-43.0 m
+        [-43, 21.15, 37.1, 0, 0, 3.142],
+        // Round 445: abundance garland swag 5/50 on the frieze at x=-41.0 m
+        [-41, 21.15, 37.1, 0, 0, 3.142],
+        // Round 446: abundance garland swag 6/50 on the frieze at x=-39.0 m
+        [-39, 21.15, 37.1, 0, 0, 3.142],
+        // Round 447: abundance garland swag 7/50 on the frieze at x=-37.0 m
+        [-37, 21.15, 37.1, 0, 0, 3.142],
+        // Round 448: abundance garland swag 8/50 on the frieze at x=-35.0 m
+        [-35, 21.15, 37.1, 0, 0, 3.142],
+        // Round 449: abundance garland swag 9/50 on the frieze at x=-33.0 m
+        [-33, 21.15, 37.1, 0, 0, 3.142],
+        // Round 450: abundance garland swag 10/50 on the frieze at x=-31.0 m
+        [-31, 21.15, 37.1, 0, 0, 3.142],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.55, 0.09, 6, 14, Math.PI), materials.paleStone, arr2_401.length);
+        const dummy = new THREE.Object3D();
+        arr2_401.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_401.length;
+        im.name = 'Bourse frieze abundance garland swags (festons)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
