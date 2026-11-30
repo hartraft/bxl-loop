@@ -9197,6 +9197,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 2.4, 0.05, 0.05, -27 + i * 6.75, 4.3, 496.1, materials.bronze, 'Place Royale window guard');
     }
+
+    // Uprights support the guard rails of the Place Royale facade windows.
+    for (let i = 0; i < 9; i++) {
+      const gx = -27 + i * 6.75;
+      for (const e of [-1, 1]) {
+        box(g, 0.05, 0.6, 0.05, gx + e * 1.1, 4.6, 496.1, materials.bronze, 'Place Royale guard upright');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
