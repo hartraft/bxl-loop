@@ -9898,6 +9898,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A granite kerb ring edges the main pond rim stones on the lawn side.
     cylinder(g, 16.8, 17.0, 0.22, 0, 0.32, 150, materials.pavingEdge, 28).name = 'Park pond edge kerb';
+
+    // A glazed semicircular fanlight crowns the Palace of the Nation main door under the pediment.
+    mesh(g, new THREE.CircleGeometry(1.6, 16, 0, Math.PI), materials.glass, 0, 8.6, 402.85, 'Palace of the Nation main door fanlight');
+    box(g, 0.08, 3.2, 0.05, 0, 8.6, 402.9, materials.bronze, 'Palace of the Nation fanlight bar');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

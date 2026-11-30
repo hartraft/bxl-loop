@@ -3268,3 +3268,8 @@ testCase('colonnettes divide the oculi of the dome drum', () => {
 testCase('a granite kerb ring edges the main pond', () => {
   assert.match(palace, /'Park pond edge kerb'/);
 });
+
+testCase('a fanlight crowns the Palace of the Nation main door', () => {
+  assert.match(palace, /'Palace of the Nation main door fanlight'/);
+  assert.match(palace, /'Palace of the Nation fanlight bar'/);
+});
