@@ -1004,4 +1004,11 @@ testCase('rounds 651-700: front cella window dressings: keystones, sills, hood m
   assert.ok(source.includes("Bourse etage window balcony rails (garde-corps)"), 'missing mesh name: Bourse etage window balcony rails (garde-corps)');
 });
 
+testCase('rounds 701-750: front facade quoin chain blocks up both front corners (chaines d angle)', () => {
+  for (let r = 701; r <= 750; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse front facade quoin chain blocks"), 'missing mesh name: Bourse front facade quoin chain blocks');
+  assert.ok(source.includes("Bourse corner pavilion windows"), 'missing mesh name: Bourse corner pavilion windows');
+  assert.ok(source.includes("Bourse corner pavilion quoin blocks"), 'missing mesh name: Bourse corner pavilion quoin blocks');
+});
+
 // __MORE_BOURSE_TESTS__

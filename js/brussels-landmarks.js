@@ -12467,6 +12467,143 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 701-750: front facade quoin chain blocks up both front corners (chaines d angle)
+    // A001/31241 (facade fortement structuree, chaines d angle)
+    {
+      const arr29_701 = [
+        // Round 701: quoin block 1/8 on the west front corner at y=6.0 m
+        [-52.7, 6, 37.2],
+        // Round 702: quoin block 2/8 on the west front corner at y=8.2 m
+        [-52.7, 8.2, 37.2],
+        // Round 703: quoin block 3/8 on the west front corner at y=10.4 m
+        [-52.7, 10.4, 37.2],
+        // Round 704: quoin block 4/8 on the west front corner at y=12.6 m
+        [-52.7, 12.6, 37.2],
+        // Round 705: quoin block 5/8 on the west front corner at y=14.8 m
+        [-52.7, 14.8, 37.2],
+        // Round 706: quoin block 6/8 on the west front corner at y=17.0 m
+        [-52.7, 17, 37.2],
+        // Round 707: quoin block 7/8 on the west front corner at y=19.2 m
+        [-52.7, 19.2, 37.2],
+        // Round 708: quoin block 8/8 on the west front corner at y=21.4 m
+        [-52.7, 21.4, 37.2],
+        // Round 709: quoin block 1/8 on the east front corner at y=6.0 m
+        [52.7, 6, 37.2],
+        // Round 710: quoin block 2/8 on the east front corner at y=8.2 m
+        [52.7, 8.2, 37.2],
+        // Round 711: quoin block 3/8 on the east front corner at y=10.4 m
+        [52.7, 10.4, 37.2],
+        // Round 712: quoin block 4/8 on the east front corner at y=12.6 m
+        [52.7, 12.6, 37.2],
+        // Round 713: quoin block 5/8 on the east front corner at y=14.8 m
+        [52.7, 14.8, 37.2],
+        // Round 714: quoin block 6/8 on the east front corner at y=17.0 m
+        [52.7, 17, 37.2],
+        // Round 715: quoin block 7/8 on the east front corner at y=19.2 m
+        [52.7, 19.2, 37.2],
+        // Round 716: quoin block 8/8 on the east front corner at y=21.4 m
+        [52.7, 21.4, 37.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.9, 0.4), materials.warmStone, arr29_701.length);
+        const dummy = new THREE.Object3D();
+        arr29_701.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr29_701.length;
+        im.name = 'Bourse front facade quoin chain blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr30_701 = [
+        // Round 717: pavilion window at pavilion (-42, -31), bay x=-48, y=10
+        [-48, 10, -41.15],
+        // Round 718: pavilion window at pavilion (-42, -31), bay x=-48, y=17
+        [-48, 17, -41.15],
+        // Round 719: pavilion window at pavilion (-42, -31), bay x=-42, y=10
+        [-42, 10, -41.15],
+        // Round 720: pavilion window at pavilion (-42, -31), bay x=-42, y=17
+        [-42, 17, -41.15],
+        // Round 721: pavilion window at pavilion (-42, -31), bay x=-36, y=10
+        [-36, 10, -41.15],
+        // Round 722: pavilion window at pavilion (-42, -31), bay x=-36, y=17
+        [-36, 17, -41.15],
+        // Round 723: pavilion window at pavilion (-42, 31), bay x=-48, y=10
+        [-48, 10, 41.15],
+        // Round 724: pavilion window at pavilion (-42, 31), bay x=-48, y=17
+        [-48, 17, 41.15],
+        // Round 725: pavilion window at pavilion (-42, 31), bay x=-42, y=10
+        [-42, 10, 41.15],
+        // Round 726: pavilion window at pavilion (-42, 31), bay x=-42, y=17
+        [-42, 17, 41.15],
+        // Round 727: pavilion window at pavilion (-42, 31), bay x=-36, y=10
+        [-36, 10, 41.15],
+        // Round 728: pavilion window at pavilion (-42, 31), bay x=-36, y=17
+        [-36, 17, 41.15],
+        // Round 729: pavilion window at pavilion (42, -31), bay x=36, y=10
+        [36, 10, -41.15],
+        // Round 730: pavilion window at pavilion (42, -31), bay x=36, y=17
+        [36, 17, -41.15],
+        // Round 731: pavilion window at pavilion (42, -31), bay x=42, y=10
+        [42, 10, -41.15],
+        // Round 732: pavilion window at pavilion (42, -31), bay x=42, y=17
+        [42, 17, -41.15],
+        // Round 733: pavilion window at pavilion (42, -31), bay x=48, y=10
+        [48, 10, -41.15],
+        // Round 734: pavilion window at pavilion (42, -31), bay x=48, y=17
+        [48, 17, -41.15],
+        // Round 735: pavilion window at pavilion (42, 31), bay x=36, y=10
+        [36, 10, 41.15],
+        // Round 736: pavilion window at pavilion (42, 31), bay x=36, y=17
+        [36, 17, 41.15],
+        // Round 737: pavilion window at pavilion (42, 31), bay x=42, y=10
+        [42, 10, 41.15],
+        // Round 738: pavilion window at pavilion (42, 31), bay x=42, y=17
+        [42, 17, 41.15],
+        // Round 739: pavilion window at pavilion (42, 31), bay x=48, y=10
+        [48, 10, 41.15],
+        // Round 740: pavilion window at pavilion (42, 31), bay x=48, y=17
+        [48, 17, 41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 3, 0.3), materials.glass, arr30_701.length);
+        const dummy = new THREE.Object3D();
+        arr30_701.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr30_701.length;
+        im.name = 'Bourse corner pavilion windows';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr31_701 = [
+        // Round 741: pavilion (-42, -31) quoin 1/4 at y=8
+        [-52.8, 8, -40.8],
+        // Round 742: pavilion (-42, -31) quoin 2/4 at y=11
+        [-52.8, 11, -40.8],
+        // Round 743: pavilion (-42, -31) quoin 3/4 at y=14
+        [-52.8, 14, -40.8],
+        // Round 744: pavilion (-42, -31) quoin 4/4 at y=17
+        [-52.8, 17, -40.8],
+        // Round 745: pavilion (-42, 31) quoin 1/4 at y=8
+        [-52.8, 8, 40.8],
+        // Round 746: pavilion (-42, 31) quoin 2/4 at y=11
+        [-52.8, 11, 40.8],
+        // Round 747: pavilion (-42, 31) quoin 3/4 at y=14
+        [-52.8, 14, 40.8],
+        // Round 748: pavilion (-42, 31) quoin 4/4 at y=17
+        [-52.8, 17, 40.8],
+        // Round 749: pavilion (42, -31) quoin 1/4 at y=8
+        [52.8, 8, -40.8],
+        // Round 750: pavilion (42, -31) quoin 2/4 at y=11
+        [52.8, 11, -40.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.9, 0.45), materials.warmStone, arr31_701.length);
+        const dummy = new THREE.Object3D();
+        arr31_701.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr31_701.length;
+        im.name = 'Bourse corner pavilion quoin blocks';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
