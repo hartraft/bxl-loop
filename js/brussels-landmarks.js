@@ -11593,6 +11593,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A sett apron paves the Boulevard du Régent at the Place du Trône corner.
     box(g, 20, 0.08, 18, -150, 0.06, -125, materials.pavingB, 'Boulevard du Régent sett apron');
+
+    // A dentil course runs under the projecting cornice of the Palace of the Nation.
+    for (let dx = -26; dx <= 26; dx += 1.4) {
+      box(g, 0.3, 0.3, 0.4, dx, 16.6, 401.2, materials.warmStone, 'Palace of the Nation cornice dentil');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
