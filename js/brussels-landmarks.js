@@ -9523,6 +9523,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bed moulding runs under the Palace of the Nation pediment.
     box(g, 24, 0.2, 0.5, 0, 15.1, 401.7, materials.warmStone, 'Palace of the Nation pediment bed');
+
+    // Lintels crown the Academy stables hayloft windows.
+    for (let i = 0; i < 5; i++) {
+      box(g, 1.5, 0.18, 0.25, -168 - 15 + i * 7.5, 12.75, 71.9, materials.warmStone, 'Academy hayloft lintel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

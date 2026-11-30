@@ -2999,3 +2999,7 @@ testCase('keystones crown the pavilion outer-face windows', () => {
 testCase('a bed moulding runs under the Palace of the Nation pediment', () => {
   assert.match(palace, /'Palace of the Nation pediment bed'/);
 });
+
+testCase('lintels crown the Academy stables hayloft windows', () => {
+  assert.match(palace, /'Academy hayloft lintel'/);
+});
