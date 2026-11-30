@@ -83,6 +83,12 @@ for (let x = -60; x <= 60; x += 15) {
 palaisDeJustice.push({ name: 'arrêt Poelaert quai', x: -66, z: 150, hx: 17, hz: 3.5, maxY: 1.3 });
 palaisDeJustice.push({ name: 'abri Poelaert shelter', x: -66, z: 150, hx: 11, hz: 3.5, maxY: 4.3 });
 palaisDeJustice.push({ name: 'maison Poelaert rue des Minimes', x: 108, z: -14, hx: 10, hz: 7, maxY: 21 });
+// Esplanade monuments: Infantry monument platform, British soldiers monument, Bouffiaux
+// orientation table, and the Monument aux Marolles below rue de Wynants.
+palaisDeJustice.push({ name: 'Monument national à l\'Infanterie Belge platform', x: -35, z: 135, hx: 7.5, hz: 7.5, maxY: 2.9 });
+palaisDeJustice.push({ name: 'Monument aux soldats britanniques plinth', x: 34, z: 148, hx: 3, hz: 3, maxY: 1.1 });
+palaisDeJustice.push({ name: 'table d\'orientation Bouffiaux', x: 48, z: 118, hx: 2.8, hz: 2.8, maxY: 1.7 });
+palaisDeJustice.push({ name: 'Monument aux Marolles plinth', x: 0, z: -108, hx: 3.5, hz: 3.5, maxY: -0.5 });
 
 const montDesArts = [
   // Underground garage perimeter only; do not fill the garden deck with one solid collider.

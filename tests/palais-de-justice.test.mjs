@@ -149,6 +149,8 @@ test('series 2 round 1: TEMPORE lanterns line the parvis edges (Brussels Art Dec
   assert.ok(palace.includes("'Tunnel Stéphanie portal arch (east of the place)'"), 'tunnel Stéphanie portal on the east edge');
   assert.ok(palace.includes("'Podium corner quoins (rusticated)'"), 'rusticated quoins on the podium corners');
   assert.ok(palace.includes("'Porch door arched transom (cyclopean voussoirs)'"), 'arched transom over the bronze porch door');
+  const mon = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => /Monument|orientation/.test(c.name));
+  assert.ok(mon.length >= 4, 'esplanade monuments and Monument aux Marolles have colliders');
 });
 
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {
