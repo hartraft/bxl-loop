@@ -9046,6 +9046,20 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 194, 3.5, 4, 0, -5.9, -92.5, weathered, 'South massif lower tier (rue de Wynants)');
     box(g, 4, 3.5, 181, 95, -2.6, 0, weathered, 'West massif retaining tier (rue des Minimes)');
     box(g, 4, 3.5, 185, 97.5, -5.9, 0, weathered, 'West massif lower tier (rue des Minimes)');
+    // The podium is ringed by terraces, sloped planes and stairs that absorb the level
+    // differences (inventory 30442: 11.10 m at rue des Minimes, 6 m at rue de Wynants,
+    // 4.80 m at rue aux Laines). West side: a plan incliné ramp from rue des Minimes
+    // (y≈-5.6) up to the terrace (y≈3.2) at z=0.
+    const ramp = mesh(g, new THREE.BoxGeometry(15.5, 0.6, 9), light, 99.2, -1.5, 0, 'Plan incliné west ramp (rue des Minimes to terrace)');
+    ramp.rotation.z = Math.atan2(8.8, 11.6);
+    // South side: an escalier descending the massif from the terrace edge to rue de Wynants.
+    for (let i = 0; i < 10; i++) {
+      box(g, 9, 0.5, 1.3, 0, 2.9 - i * 0.92, -89 - i * 1.25, weathered, 'Escalier du podium vers la rue de Wynants');
+    }
+    // Monument aux Marolles (1980) in contrebas of the rue de Wynants.
+    box(g, 6, 1.6, 6, 0, -7.2, -108, bluestone, 'Monument aux Marolles plinth (1980)');
+    cylinder(g, 0.5, 0.7, 5.2, 0, -3.4, -108, bronze, 10);
+    mesh(g, new THREE.SphereGeometry(0.55, 10, 8), bronze, 0, -0.6, -108, 'Monument aux Marolles figure');
     // Mansard attic storey behind each range attic — real but invisible from the street
     // (UNESCO tentative list 5357: "la plupart des ailes disposent derrière l'attique d'un
     // étage mansardé, invisible depuis la rue").

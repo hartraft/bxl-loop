@@ -108,6 +108,9 @@ test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur gr
   assert.ok(palace.includes("'Drum Ionic column abacus'"), 'drum peristyle is cannelated Ionic (inventory 30442)');
   assert.ok(palace.includes("'Rusticated soubassement bossage (north facade)'"), 'rusticated bossage soubassement on the facades');
   assert.ok(palace.includes('if (Math.abs(x + 2) < 34) continue;'), 'bossage keeps the porch opening clear');
+  assert.ok(palace.includes("'Plan incliné west ramp (rue des Minimes to terrace)'"), 'sloped plane absorbs the 11.10 m Minimes level difference');
+  assert.ok(palace.includes("'Escalier du podium vers la rue de Wynants'"), 'stair absorbs the 6 m Wynants level difference');
+  assert.ok(palace.includes("'Monument aux Marolles plinth (1980)'"), 'Monument aux Marolles below rue de Wynants');
   const grilles = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => c.name.startsWith("cour d'honneur grille"));
   assert.equal(grilles.length, 2);
   for (const gr of grilles) assert.equal(gr.z, 93.5, 'grille colliders match the rendered grille at the stair head');
