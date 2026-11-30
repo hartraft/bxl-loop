@@ -642,3 +642,56 @@ testCase('round 104: bluestone (pierre bleue) quoin courses at both rear wall en
   assert.equal(quoins.length, 1, 'name appears once in the loop source');
   assert.match(cinquantenaire, /for \(let k = 0; k < 6; k\+\+\)/);
 });
+
+testCase('round 105: six bluestone pedestals (Bordiau 1902) mark the western park entrance', () => {
+  assert.match(surroundings, /for \(const px of \[-25, -15, -5, 5, 15, 25\]\)/);
+  assert.match(surroundings, /Western entrance bluestone pedestal \(Bordiau 1902, six pedestals marking the park entrance\)/);
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Western entrance pedestal row (Bordiau 1902, six bluestone pedestals)' && c.z === -276 && c.maxY === 5));
+});
+
+testCase('round 106: four Euville season statues (~1950) on the entrance pedestals with plaques', () => {
+  assert.match(surroundings, /Les quatre saisons - \$\{season\} \(\$\{sculptor\}, vers 1950/);
+  assert.match(surroundings, /Plaque de la saison - \$\{season\} \(\$\{sculptor\}\)/);
+  for (const s of ['Oscar Jespers', 'Henri Puvrez', 'Jean Canneel', 'Gustave Fontaine', 'Hiver', 'Printemps', 'Automne']) {
+    assert.ok(surroundings.includes(s), s);
+  }
+});
+
+testCase('round 107: grille leaves at the west entrance (Blaton ~1975; 1933 De Cuyper & Tussart pedestrian grille)', () => {
+  assert.equal([...surroundings.matchAll(/Western entrance grille leaf \(Blaton ~1975/g)].length, 2);
+  assert.ok(surroundings.includes('Western entrance north pedestrian grille (designed 1933 by G. De Cuyper and Ch. Tussart)'));
+});
+
+testCase('round 108: Tour Beyaert / Tour de Tournai (Beyaert 1880, Tournai stone + imitation slate, monogram, 1895 grille)', () => {
+  assert.ok(surroundings.includes('Tour Beyaert (Tour de Tournai) shaft - Tournai stone (Henri Beyaert, 1880, pseudo-medieval)'));
+  assert.ok(surroundings.includes('Tour Beyaert imitation slate roof'));
+  assert.ok(surroundings.includes('Beyaert monogram above the east entrance of the Tour Beyaert'));
+  assert.ok(surroundings.includes('Tour Beyaert wrought-iron grille (added 1895)'));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Tour Beyaert tower (Tour de Tournai, 1880)' && c.x === -290 && c.z === 170 && c.maxY === 19));
+});
+
+testCase('round 109: Congo monument estrade with three steps, crocodile and bilingual river inscription', () => {
+  assert.ok(surroundings.includes('Congo monument estrade (platform reached by three steps)'));
+  assert.match(surroundings, /Congo monument estrade step \$\{s \+ 1\}\/3/);
+  assert.ok(surroundings.includes('Crocodile at the feet of the Congo river youth'));
+  assert.ok(surroundings.includes('Inscription bilingue - Le fleuve Congo / De stroom Congo (base du groupe)'));
+});
+
+testCase('round 110: the three frieze titles of the Congo monument (Explorateurs / Missionnaire / Belges au Congo)', () => {
+  assert.match(surroundings, /Frise du monument du Congo - \$\{title\}/);
+  for (const t of ['ontdekkingsreizigers', 'De zendeling', 'De Belgen in Congoland']) {
+    assert.ok(surroundings.includes(t), t);
+  }
+});
+
+testCase('round 111: Congo monument end groups (Dhanis 1893; De Bruyne/Lippens) and Vincotte signature', () => {
+  assert.ok(surroundings.includes('Groupe - l\\u2019h\\u00e9ro\\u00efsme militaire belge an\\u00e9antit l\\u2019esclavagiste (campagne du baron Dhanis, 1893)'));
+  assert.ok(surroundings.includes('Groupe - le soldat belge se d\\u00e9voue pour son chef bless\\u00e9 \\u00e0 mort (sergent Henri De Bruyne pour le lieutenant Joseph Lippens)'));
+  assert.ok(surroundings.includes('Signature - Vincotte / Sculpt 1921 (en bas \\u00e0 droite du monument)'));
+});
+
+testCase('round 112: Leopold II 3-juin-1906 bilingual quote on the Congo monument entablature', () => {
+  assert.ok(surroundings.includes('Inscription de l\\u2019entablement - J\\u2019ai entrepris l\\u2019\\u0153uvre du Congo dans l\\u2019int\\u00e9r\\u00eat de la civilisation et pour le bien de la Belgique - L\\u00e9opold II, 3 juin 1906 (bilingue FR/NL)'));
+});

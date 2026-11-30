@@ -13166,6 +13166,104 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // baked OSM geodata, and modelling them here would balloon this landmark's bounding-box
     // exclusion zone across city blocks (Codex finding #4741529293). The Schuman roundabout and
     // the EU buildings west of the park live in the separate 'schumanQuarter' landmark.
+    // Round 105: the western entrance (rue de la Loi side) is an alignment of six imposing
+    // bluestone (pierre bleue) pedestals designed in 1902 by Gedeon Bordiau, joined by grilles,
+    // some of them movable (monument.heritage.brussels 18717, classified 18.11.1976).
+    for (const px of [-25, -15, -5, 5, 15, 25]) {
+      box(g, 2.4, 4.6, 2.4, px, 2.3, -276, materials.blueStone, 'Western entrance bluestone pedestal (Bordiau 1902, six pedestals marking the park entrance)');
+    }
+    // Round 106: four white Euville stone statues of the seasons, conceived around 1950, stand on
+    // four of the six pedestals: L'Hiver by Oscar Jespers (wrapped in a drape), Le Printemps by
+    // Henri Puvrez (arching under the sun), L'Ete by Jean Canneel (with a ram), L'Automne by
+    // Gustave Fontaine (meditative); each carries a plaque naming the season
+    // (monument.heritage.brussels 18708, classified 18.11.1976).
+    {
+      const seasons = [
+        [-25, 'L\u2019Hiver', 'Oscar Jespers'], [-5, 'Le Printemps', 'Henri Puvrez'],
+        [5, 'L\u2019\u00c9t\u00e9', 'Jean Canneel'], [25, 'L\u2019Automne', 'Gustave Fontaine']
+      ];
+      for (const [px, season, sculptor] of seasons) {
+        const fig = mesh(g, new THREE.SphereGeometry(0.75, 10, 8), materials.euville, px, 5.5, -276, `Les quatre saisons - ${season} (${sculptor}, vers 1950, pierre blanche d\u2019Euville)`);
+        fig.scale.set(0.9, 1.35, 0.85);
+        mesh(g, new THREE.SphereGeometry(0.34, 10, 8), materials.euville, px, 6.95, -276, `Les quatre saisons - ${season} t\u00eate (${sculptor})`);
+        box(g, 1.6, 0.5, 0.12, px, 2.0, -277.35, materials.dark, `Plaque de la saison - ${season} (${sculptor})`);
+      }
+    }
+    // Round 107: the movable grille leaves between the pedestals - the central grilles of the west
+    // entrance were placed around 1975 by the Blaton firm, simplified after the 1926 model, and a
+    // pedestrian grille north of the west entrance was designed in 1933 by G. De Cuyper and
+    // Ch. Tussart (monument.heritage.brussels 18717).
+    box(g, 9.4, 3.0, 0.25, -10, 1.5, -276, materials.dark, 'Western entrance grille leaf (Blaton ~1975, simplified after the 1926 model)');
+    box(g, 9.4, 3.0, 0.25, 10, 1.5, -276, materials.dark, 'Western entrance grille leaf (Blaton ~1975, simplified after the 1926 model)');
+    box(g, 3.0, 2.6, 0.2, -31, 1.3, -270, materials.dark, 'Western entrance north pedestrian grille (designed 1933 by G. De Cuyper and Ch. Tussart)');
+    // Round 108: the Tour Beyaert (Tour de Tournai) in the south part of the park near the avenue
+    // des Nerviens - a small pseudo-medieval tower by Henri Beyaert (1880) built in Tournai stone
+    // and covered with imitation slate to showcase the qualities of Tournai stone at the 1880
+    // National Exhibition; Beyaert's monogram above the east entrance; wrought-iron grille added
+    // in 1895; protected since 1976 (es/nl Wikipedia, Tour Beyaert; cehibrux.be).
+    {
+      const tx = -290, tz = 170;
+      cylinder(g, 3.4, 4.1, 18, tx, 9, tz, materials.paleStone, 12).name = 'Tour Beyaert (Tour de Tournai) shaft - Tournai stone (Henri Beyaert, 1880, pseudo-medieval)';
+      mesh(g, new THREE.ConeGeometry(4.5, 5.5, 12), materials.slate, tx, 20.75, tz, 'Tour Beyaert imitation slate roof');
+      box(g, 1.4, 0.9, 0.12, tx, 2.4, tz + 4.15, materials.dark, 'Beyaert monogram above the east entrance of the Tour Beyaert');
+      box(g, 2.8, 2.4, 0.1, tx, 1.6, tz + 4.16, materials.dark, 'Tour Beyaert wrought-iron grille (added 1895)');
+      box(g, 1.0, 3.0, 0.15, tx, 12, tz + 4.05, materials.dark, 'Tour Beyaert arched window');
+    }
+    // Round 109: the Congo monument stands on a platform (estrade) reached by three steps and its
+    // arc encloses an oval basin; at the basin edge a young Congolese lying in the vegetation with
+    // a crocodile at his feet personifies the Congo river, with the bilingual inscription
+    // "Le fleuve Congo / De stroom Congo" at the base of the group (fr Wikipedia).
+    {
+      const cx = 315, cz = -210;
+      box(g, 38, 1.0, 22, cx, 0.5, cz + 2, materials.euville, 'Congo monument estrade (platform reached by three steps)');
+      for (let s = 0; s < 3; s++) box(g, 16, 0.3, 1.1, cx, 0.15 + s * 0.3, cz + 13.6 + s * 1.0, materials.euville, `Congo monument estrade step ${s + 1}/3`);
+      const croc = mesh(g, new THREE.SphereGeometry(0.55, 10, 8), materials.euville, cx + 2.8, 1.15, cz + 15.6, 'Crocodile at the feet of the Congo river youth');
+      croc.scale.set(1.6, 0.4, 0.5);
+      box(g, 4.5, 0.8, 0.15, cx + 1.8, 1.0, cz + 14.9, materials.dark, 'Inscription bilingue - Le fleuve Congo / De stroom Congo (base du groupe)');
+    }
+    // Round 110: the sculpted frieze reads in three parts from right to left - "Les Explorateurs"
+    // (right) and "Le Missionnaire" (centre) leading Congolese to a bearded man surrounded by
+    // soldiers, "Les Belges au Congo" (left) (fr Wikipedia, Monument aux pionniers belges au Congo).
+    {
+      const cx = 315, cz = -210;
+      const friezes = [[4, 'Les Explorateurs / De ontdekkingsreizigers'], [2, 'Le Missionnaire / De zendeling'], [0, 'Les Belges au Congo / De Belgen in Congoland']];
+      for (const [i, title] of friezes) {
+        const a = -Math.PI / 2 + (i - 2) * 0.42;
+        const seg = box(g, 6.5, 0.7, 0.15, cx + Math.cos(a) * 15.2, 6.6, cz + Math.sin(a) * 15.2, materials.dark, `Frise du monument du Congo - ${title}`);
+        seg.rotation.y = -a;
+      }
+    }
+    // Round 111: the two end groups - left, Belgian military heroism crushing the (Arab) slave
+    // trader (baron Dhanis' 1893 campaign); right, the Belgian soldier sacrificing himself for his
+    // mortally wounded officer (sergeant Henri De Bruyne for lieutenant Joseph Lippens); plus
+    // Vincotte's signature "Vincotte / Sculpt 1921" at the bottom right (fr Wikipedia).
+    {
+      const cx = 315, cz = -210;
+      const aL = -Math.PI / 2 - 2 * 0.42;
+      const aR = -Math.PI / 2 + 2 * 0.42;
+      const gL = new THREE.Group();
+      gL.name = 'Groupe - l\u2019h\u00e9ro\u00efsme militaire belge an\u00e9antit l\u2019esclavagiste (campagne du baron Dhanis, 1893)';
+      gL.position.set(cx + Math.cos(aL) * 17.5, 5.2, cz + Math.sin(aL) * 17.5);
+      gL.rotation.y = -aL;
+      g.add(gL);
+      mesh(gL, new THREE.SphereGeometry(0.6, 10, 8), materials.euville, -0.7, 1.5, 0, 'Soldat belge (campagne Dhanis 1893)');
+      const fallen = mesh(gL, new THREE.SphereGeometry(0.5, 10, 8), materials.euville, 0.8, 0.4, 0, 'Esclavagiste jet\u00e9 au sol');
+      fallen.scale.set(1.6, 0.4, 0.7);
+      const gR = new THREE.Group();
+      gR.name = 'Groupe - le soldat belge se d\u00e9voue pour son chef bless\u00e9 \u00e0 mort (sergent Henri De Bruyne pour le lieutenant Joseph Lippens)';
+      gR.position.set(cx + Math.cos(aR) * 17.5, 5.2, cz + Math.sin(aR) * 17.5);
+      gR.rotation.y = -aR;
+      g.add(gR);
+      mesh(gR, new THREE.SphereGeometry(0.6, 10, 8), materials.euville, -0.6, 1.5, 0, 'Sergent Henri De Bruyne');
+      const officer = mesh(gR, new THREE.SphereGeometry(0.5, 10, 8), materials.euville, 0.7, 0.5, 0, 'Lieutenant Joseph Lippens bless\u00e9 \u00e0 mort');
+      officer.scale.set(1.5, 0.45, 0.7);
+      box(g, 3.0, 0.7, 0.12, cx + 3.5, 1.4, cz + 17.8, materials.dark, 'Signature - Vincotte / Sculpt 1921 (en bas \u00e0 droite du monument)');
+    }
+    // Round 112: the entablature carries Leopold II's quote of 3 June 1906, bilingual FR/NL -
+    // "J'ai entrepris l'oeuvre du Congo dans l'interet de la civilisation et pour le bien de la
+    // Belgique / Ik heb het Congo werk ondernomen in het belang der beschaving en voor het
+    // welzijn van Belgie - Leopold II, 3 juin 1906" (fr Wikipedia; collections.heritage.brussels).
+    box(g, 28, 0.9, 0.15, 315, 8.75, -208.4, materials.dark, 'Inscription de l\u2019entablement - J\u2019ai entrepris l\u2019\u0153uvre du Congo dans l\u2019int\u00e9r\u00eat de la civilisation et pour le bien de la Belgique - L\u00e9opold II, 3 juin 1906 (bilingue FR/NL)');
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.

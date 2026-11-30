@@ -153,7 +153,11 @@ const cinquantenaireSurroundings = [
   { name: 'Les Bâtisseurs de villes pedestal', x: 40, z: -150, hx: 1.4, hz: 1.4, maxY: 5 },
   { name: 'Le dogue d Ulm pedestal', x: -60, z: 40, hx: 1.4, hz: 1.4, maxY: 5 },
   { name: 'Tour Beyaert pedestal', x: 180, z: -60, hx: 1.4, hz: 1.4, maxY: 5 },
-  { name: 'Monument Albert Thys pedestal', x: 220, z: -100, hx: 1.4, hz: 1.4, maxY: 5 }
+  { name: 'Monument Albert Thys pedestal', x: 220, z: -100, hx: 1.4, hz: 1.4, maxY: 5 },
+  // Rounds 105-112: western entrance pedestal row, Tour Beyaert tower, Congo monument estrade.
+  { name: 'Western entrance pedestal row (Bordiau 1902, six bluestone pedestals)', x: 0, z: -276, hx: 27, hz: 2.5, maxY: 5 },
+  { name: 'Tour Beyaert tower (Tour de Tournai, 1880)', x: -290, z: 170, hx: 4.5, hz: 4.5, maxY: 19 },
+  { name: 'Congo monument estrade (three steps)', x: 315, z: -208, hx: 19, hz: 11, maxY: 1.2 }
 ];
 
 // The Schuman roundabout and the EU buildings west of the park — its own landmark so its
