@@ -7156,6 +7156,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       mesh(g, new THREE.SphereGeometry(0.12, 10, 8), gilded, side * 34, 1.6, 14, 'Railing end post finial');
     }
+
+    // A ring bases the dome lantern on the dome crown.
+    cylinder(g, 1.25, 1.3, 0.2, 0, 38.2, -1, ashlar, 10).name = 'Dome lantern base ring';
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

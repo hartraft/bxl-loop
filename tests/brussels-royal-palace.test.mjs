@@ -2573,3 +2573,7 @@ testCase('cage rings hold the Rue Royale lamp globes', () => {
 testCase('doors pierce the Place Royale side colonnades', () => {
   assert.match(palace, /'Place Royale colonnade door'/);
 });
+
+testCase('a ring bases the dome lantern on the dome crown', () => {
+  assert.match(palace, /'Dome lantern base ring'/);
+});
