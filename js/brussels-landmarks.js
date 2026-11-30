@@ -29745,6 +29745,165 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2751-2800: premetro Bourse-Grand-Place: per-access stairs, railings and station signage (Bourse-Grand-Place, renommée le 28 janvier 2019)
+    // fr.wikipedia Bourse-Grand-Place (8 accès, station renommée le 28 janv 2019; solution espagnole; ceiling Pol Bury Moving ceiling; peinture Delvaux Nos vieux trams)
+    {
+      const arr89_2751_0 = [
+        // Round 2751: stair tread of access no.3 Plattesteen
+        [-8, 0.15, 139.2],
+        // Round 2752: stair tread of access no.4 Plattesteen
+        [8, 0.15, 139.2],
+        // Round 2753: stair tread of access no.6 sud de la place (ascenseur)
+        [18, 0.15, 102.2],
+        // Round 2754: stair tread of access no.7 rue Orts (escalator)
+        [-52, 0.15, 105.2],
+        // Round 2755: stair tread of access no.8 rue Orts (escalator)
+        [-40, 0.15, 105.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.18, 0.5), materials.pavingEdge, arr89_2751_0.length);
+        const dummy = new THREE.Object3D();
+        arr89_2751_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr89_2751_0.length;
+        im.name = 'Premetro access stair treads (marches des acces)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr90_2751_1 = [
+        // Round 2756: handrail post of access no.1 Devaux west
+        [-71.4, 0.55, 128.2],
+        // Round 2757: handrail post of access no.1 Devaux east
+        [-68.6, 0.55, 128.2],
+        // Round 2758: handrail post of access no.2 Ancienne Belgique west
+        [-15.4, 0.55, 124.2],
+        // Round 2759: handrail post of access no.2 Ancienne Belgique east
+        [-12.6, 0.55, 124.2],
+        // Round 2760: handrail post of access no.5 Ancienne Belgique west
+        [12.6, 0.55, 124.2],
+        // Round 2761: handrail post of access no.5 Ancienne Belgique east
+        [15.4, 0.55, 124.2],
+        // Round 2762: handrail post of access no.3 Plattesteen west
+        [-9.4, 0.55, 139.2],
+        // Round 2763: handrail post of access no.3 Plattesteen east
+        [-6.6, 0.55, 139.2],
+        // Round 2764: handrail post of access no.4 Plattesteen west
+        [6.6, 0.55, 139.2],
+        // Round 2765: handrail post of access no.4 Plattesteen east
+        [9.4, 0.55, 139.2],
+        // Round 2766: handrail post of access no.6 sud de la place (ascenseur) west
+        [16.6, 0.55, 102.2],
+        // Round 2767: handrail post of access no.6 sud de la place (ascenseur) east
+        [19.4, 0.55, 102.2],
+        // Round 2768: handrail post of access no.7 rue Orts (escalator) west
+        [-53.4, 0.55, 105.2],
+        // Round 2769: handrail post of access no.7 rue Orts (escalator) east
+        [-50.6, 0.55, 105.2],
+        // Round 2770: handrail post of access no.8 rue Orts (escalator) west
+        [-41.4, 0.55, 105.2],
+        // Round 2771: handrail post of access no.8 rue Orts (escalator) east
+        [-38.6, 0.55, 105.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), materials.dark, arr90_2751_1.length);
+        const dummy = new THREE.Object3D();
+        arr90_2751_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr90_2751_1.length;
+        im.name = 'Premetro access handrail posts (poteaux de main courante)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr91_2751_2 = [
+        // Round 2772: station name sign of access no.1 Devaux
+        [-70, 2.7, 127.95],
+        // Round 2773: station name sign of access no.2 Ancienne Belgique
+        [-14, 2.7, 123.95],
+        // Round 2774: station name sign of access no.5 Ancienne Belgique
+        [14, 2.7, 123.95],
+        // Round 2775: station name sign of access no.3 Plattesteen
+        [-8, 2.7, 138.95],
+        // Round 2776: station name sign of access no.4 Plattesteen
+        [8, 2.7, 138.95],
+        // Round 2777: station name sign of access no.6 sud de la place (ascenseur)
+        [18, 2.7, 101.95],
+        // Round 2778: station name sign of access no.7 rue Orts (escalator)
+        [-52, 2.7, 104.95],
+        // Round 2779: station name sign of access no.8 rue Orts (escalator)
+        [-40, 2.7, 104.95],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.5, 0.06), materials.enamelBlue, arr91_2751_2.length);
+        const dummy = new THREE.Object3D();
+        arr91_2751_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr91_2751_2.length;
+        im.name = 'Premetro station name signs (Bourse-Grand-Place / Beurs-Grote Markt)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr92_2751_3 = [
+        // Round 2780: base flange of lamp column 1/14 at x=-81.0
+        [-81, 0.04, 125.8],
+        // Round 2781: base flange of lamp column 2/14 at x=-68.6
+        [-68.6, 0.04, 125.8],
+        // Round 2782: base flange of lamp column 3/14 at x=-56.2
+        [-56.2, 0.04, 125.8],
+        // Round 2783: base flange of lamp column 4/14 at x=-43.8
+        [-43.8, 0.04, 125.8],
+        // Round 2784: base flange of lamp column 5/14 at x=-31.4
+        [-31.4, 0.04, 125.8],
+        // Round 2785: base flange of lamp column 6/14 at x=-19.0
+        [-19, 0.04, 125.8],
+        // Round 2786: base flange of lamp column 7/14 at x=-6.6
+        [-6.6, 0.04, 125.8],
+        // Round 2787: base flange of lamp column 8/14 at x=5.8
+        [5.8, 0.04, 125.8],
+        // Round 2788: base flange of lamp column 9/14 at x=18.2
+        [18.2, 0.04, 125.8],
+        // Round 2789: base flange of lamp column 10/14 at x=30.6
+        [30.6, 0.04, 125.8],
+        // Round 2790: base flange of lamp column 11/14 at x=43.0
+        [43, 0.04, 125.8],
+        // Round 2791: base flange of lamp column 12/14 at x=55.4
+        [55.4, 0.04, 125.8],
+        // Round 2792: base flange of lamp column 13/14 at x=67.8
+        [67.8, 0.04, 125.8],
+        // Round 2793: base flange of lamp column 14/14 at x=80.2
+        [80.2, 0.04, 125.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.08, 0.24), materials.dark, arr92_2751_3.length);
+        const dummy = new THREE.Object3D();
+        arr92_2751_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr92_2751_3.length;
+        im.name = 'Pietonnier lamp base flanges (socles de poteaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr93_2751_4 = [
+        // Round 2794: cable span 1/7 between lamp columns 1 and 2
+        [-74.8, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2795: cable span 2/7 between lamp columns 2 and 3
+        [-62.4, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2796: cable span 3/7 between lamp columns 3 and 4
+        [-50, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2797: cable span 4/7 between lamp columns 4 and 5
+        [-37.6, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2798: cable span 5/7 between lamp columns 5 and 6
+        [-25.2, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2799: cable span 6/7 between lamp columns 6 and 7
+        [-12.8, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2800: cable span 7/7 between lamp columns 7 and 8
+        [-0.4, 7.3, 125.8, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.02, 0.02, 12, 4), materials.dark, arr93_2751_4.length);
+        const dummy = new THREE.Object3D();
+        arr93_2751_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr93_2751_4.length;
+        im.name = 'Pietonnier lamp cables between masts (cables)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

@@ -1420,4 +1420,13 @@ testCase('rounds 2701-2750: bollard caps (chapeaux) and chain links between boll
   assert.ok(source.includes("Premetro access stair treads (marches des acces)"), 'missing mesh name: Premetro access stair treads (marches des acces)');
 });
 
+testCase('rounds 2751-2800: premetro Bourse-Grand-Place: per-access stairs, railings and station signage (Bourse-Grand-Place, renommée le 28 janvier 2019)', () => {
+  for (let r = 2751; r <= 2800; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Premetro access stair treads (marches des acces)"), 'missing mesh name: Premetro access stair treads (marches des acces)');
+  assert.ok(source.includes("Premetro access handrail posts (poteaux de main courante)"), 'missing mesh name: Premetro access handrail posts (poteaux de main courante)');
+  assert.ok(source.includes("Premetro station name signs (Bourse-Grand-Place / Beurs-Grote Markt)"), 'missing mesh name: Premetro station name signs (Bourse-Grand-Place / Beurs-Grote Markt)');
+  assert.ok(source.includes("Pietonnier lamp base flanges (socles de poteaux)"), 'missing mesh name: Pietonnier lamp base flanges (socles de poteaux)');
+  assert.ok(source.includes("Pietonnier lamp cables between masts (cables)"), 'missing mesh name: Pietonnier lamp cables between masts (cables)');
+});
+
 // __MORE_BOURSE_TESTS__
