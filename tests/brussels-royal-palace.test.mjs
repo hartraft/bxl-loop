@@ -4381,3 +4381,7 @@ testCase('Rear range cornice dentils', () => {
 testCase('South avant-corps cornice dentil course', () => {
   assert.match(palace, /'South avant-corps cornice dentil course'/);
 });
+
+testCase('Cour d’honneur north gate leaf', () => {
+  assert.match(palace, /'Cour d’honneur north gate leaf'/);
+});

@@ -8253,6 +8253,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -12; dx <= 12; dx += 1.2) {
       box(g, 0.3, 0.3, 0.4, dx, 19.85, -63.55, moulding, 'South avant-corps cornice dentil course');
     }
+
+    // An iron leaf closes the north gate of the Cour d'honneur on the palace axis.
+    box(g, 5.6, 3.0, 0.12, 0, 1.6, -18.8, bronze, 'Cour d’honneur north gate leaf');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
