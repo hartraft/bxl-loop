@@ -10602,6 +10602,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip crowns the hipped roof of the Academy Palace stables.
     box(g, 34, 0.3, 0.6, -168, 20.3, 82, materials.roof, 'Academy stables roof cap');
+
+    // A cap strip finishes the architrave of the Palace of the Nation peristyle.
+    box(g, 53, 0.12, 2.5, 0, 16.35, 401.8, materials.warmStone, 'Palace of the Nation architrave cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
