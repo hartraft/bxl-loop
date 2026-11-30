@@ -4562,3 +4562,7 @@ testCase('Godfrey pedestal side plaque', () => {
 testCase('Boulevard du Régent sett apron', () => {
   assert.match(palace, /'Boulevard du Régent sett apron'/);
 });
+
+testCase('Portico arch voussoir ticks', () => {
+  assert.match(palace, /'Portico arch voussoir tick'/);
+});

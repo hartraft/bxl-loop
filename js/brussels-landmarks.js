@@ -8336,6 +8336,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A drain spout sheds rainwater from the central corps roof terrasson.
     box(g, 0.3, 0.3, 1.2, 11.5, 23.8, 8.5, bronze, 'Central corps roof drain spout');
+
+    // Voussoir tick marks radiate along each portico entrance arch.
+    for (let i = 0; i < 5; i++) {
+      for (let vk = -2; vk <= 2; vk++) {
+        const va = vk * 0.32;
+        box(g, 0.1, 0.5, 0.12, -10 + i * 5 + Math.sin(va) * 3.3, 8.5 + Math.cos(va) * 3.3, centralFace + 0.4, ashlar, 'Portico arch voussoir tick');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
