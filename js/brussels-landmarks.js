@@ -7176,6 +7176,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     spRkL.rotation.z = Math.atan2(2.6, 8);
     const spRkR = box(g, 8.41, 0.16, 0.18, 4, 22.15, -63.62, ashlar, 'South pediment raking cornice');
     spRkR.rotation.z = -Math.atan2(2.6, 8);
+
+    // A dentil course runs under the cornice of the palace south rear avant-corps.
+    const saDn = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.3, 0.28), ashlar, 16);
+    const saDd = new THREE.Object3D();
+    let saDi = 0;
+    for (let diB = 0; diB < 16; diB++) {
+      saDd.position.set(-12 + diB * 1.6, 19.85, -63.55); saDd.rotation.y = 0; saDd.updateMatrix();
+      saDn.setMatrixAt(saDi++, saDd.matrix);
+    }
+    saDn.count = saDi; saDn.name = 'South avant-corps cornice dentil'; g.add(saDn);
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
