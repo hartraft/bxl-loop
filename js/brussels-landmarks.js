@@ -7582,6 +7582,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 2.6, 0.22, 0.25, wx, 15.4, -63.5, ashlar, 'South avant-corps window lintel');
       box(g, 2.6, 0.22, 0.25, wx, 8.5, -63.5, ashlar, 'South avant-corps window lintel');
     }
+
+    // Lintels crown the rear wing windows facing the Cour d'honneur.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const wz = -14 - i * 6.5;
+        box(g, 2.6, 0.2, 0.3, side * 45, 14.2, wz, ashlar, 'Rear wing window lintel');
+        box(g, 2.6, 0.2, 0.3, side * 45, 8.0, wz, ashlar, 'Rear wing window lintel');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
