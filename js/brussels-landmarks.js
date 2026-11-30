@@ -7229,6 +7229,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 1.8, 1.0, 0.1, wx, 10.9, -63.5, ashlar, 'South window apron');
       box(g, 1.8, 1.0, 0.1, wx, 5.0, -63.5, ashlar, 'South ground window apron');
     }
+
+    // A projecting plinth bases the south rear avant-corps of the palace.
+    box(g, 27, 0.6, 7.8, 0, 0.3, -60, stone, 'South avant-corps plinth');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -2726,3 +2726,7 @@ testCase('bases finish the Place Royale colonnade pilasters', () => {
 testCase('capitals finish the Place Royale colonnade pilasters', () => {
   assert.match(palace, /'Place Royale colonnade pilaster capital'/);
 });
+
+testCase('a projecting plinth bases the south rear avant-corps', () => {
+  assert.match(palace, /'South avant-corps plinth'/);
+});
