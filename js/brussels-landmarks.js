@@ -11544,6 +11544,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.22, 6.5, 0.3, wx + side * 1.2, 7.5, 496.0, materials.warmStone, 'Place Royale window reveal');
       }
     }
+
+    // Cap strips finish the base steps of the Place Royale colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 7.4, 0.1, 61.4, side * 36, 0.34, 500, materials.warmStone, 'Place Royale colonnade base cap');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
