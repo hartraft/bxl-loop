@@ -8713,6 +8713,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A step leads up to the Godfrey of Bouillon pedestal on the Place Royale.
     box(g, 8, 0.3, 8, 0, 0.15, 500, materials.paleStone, 'Godfrey plinth step');
+
+    // Alternating quoins strengthen the front corners of the Place Royale facade block.
+    for (const side of [-1, 1]) {
+      for (let q = 0; q < 6; q++) {
+        box(g, 1.2, 2.0, 1.0, side * 35.2, 1 + q * 2, 496.0, materials.warmStone, 'Place Royale corner quoin');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

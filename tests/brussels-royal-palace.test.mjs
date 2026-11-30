@@ -2394,3 +2394,7 @@ testCase('a step leads up to the Godfrey pedestal on the Place Royale', () => {
 testCase('side rails close the ends of the wing balcony flower boxes', () => {
   assert.match(palace, /'Wing flower box side rail'/);
 });
+
+testCase('alternating quoins strengthen the Place Royale front corners', () => {
+  assert.match(palace, /'Place Royale corner quoin'/);
+});
