@@ -4361,3 +4361,7 @@ testCase('Boulevard du Régent lamps', () => {
   assert.match(palace, /'Boulevard du Régent lamp'/);
   assert.match(palace, /'Boulevard du Régent lamp globe'/);
 });
+
+testCase('Portico entablature cap', () => {
+  assert.match(palace, /'Portico entablature cap'/);
+});

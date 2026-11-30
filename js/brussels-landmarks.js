@@ -8222,6 +8222,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.TorusGeometry(1.15, 0.1, 6, 20), stone, cx, 0.25, centralFace - 3.2, 'Portico column base ring');
       }
     }
+
+    // A cap strip finishes the top of the portico entablature.
+    box(g, 27, 0.14, 2.6, 0, 16.9, centralFace - 2.6, moulding, 'Portico entablature cap');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
