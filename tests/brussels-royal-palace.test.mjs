@@ -2955,3 +2955,7 @@ testCase('dark soil fills the eleven great flower pots', () => {
 testCase('plantings crown the eleven great flower pots', () => {
   assert.match(palace, /'Flower pot planting'/);
 });
+
+testCase('sett pits surround the Rue Royale tree trunks', () => {
+  assert.match(palace, /'Rue Royale tree pit'/);
+});

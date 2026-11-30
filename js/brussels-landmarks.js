@@ -9445,6 +9445,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.04, 1.1, 0.04, side * 35.7, 5.65, 500, materials.bronze, 'Place Royale colonnade fanlight mullion');
     }
+
+    // Sett pits surround the tree trunks along the Rue Royale.
+    for (let i = 0; i < 5; i++) {
+      const tz = 425 + i * 15;
+      for (const side of [-1, 1]) {
+        box(g, 1.2, 0.06, 1.2, side * 9, 0.05, tz, materials.pavingB, 'Rue Royale tree pit');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
