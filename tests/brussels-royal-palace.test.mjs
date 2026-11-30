@@ -4184,3 +4184,8 @@ testCase('Cour d’honneur side gate leaves', () => {
 testCase('Parterre retaining wall caps', () => {
   assert.match(palace, /'Parterre retaining wall cap'/);
 });
+
+testCase('Garden walk bollard lamps', () => {
+  assert.match(palace, /'Garden walk bollard lamp'/);
+  assert.match(palace, /'Garden walk bollard lamp globe'/);
+});

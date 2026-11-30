@@ -8147,6 +8147,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, p.w + 0.2, 0.12, 0.3, p.x, 0.0, p.z - p.d / 2, ashlar, 'Parterre retaining wall cap');
       box(g, p.w + 0.2, 0.12, 0.3, p.x, 0.0, p.z + p.d / 2, ashlar, 'Parterre retaining wall cap');
     }
+
+    // Low bollard lamps light the garden walk to the railing gate.
+    for (const side of [-1, 1]) {
+      for (let s = 0; s < 2; s++) {
+        cylinder(g, 0.07, 0.1, 1.0, side * 3.4, 0.5, 11 + s * 2.4, bronze, 8).name = 'Garden walk bollard lamp';
+        mesh(g, new THREE.SphereGeometry(0.14, 8, 6), glass, side * 3.4, 1.1, 11 + s * 2.4, 'Garden walk bollard lamp globe');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
