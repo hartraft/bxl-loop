@@ -7864,6 +7864,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.5, 0.3, 42.6, side * 45, 18.9, -33, roof, 'Rear wing roof ridge');
     }
+
+    // Kerbs border the east and west sides of the Cour d'honneur gravel court.
+    for (const side of [-1, 1]) {
+      box(g, 0.3, 0.2, 36.4, side * 39, 0.1, -37, ashlar, 'Cour d’honneur side kerb');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
