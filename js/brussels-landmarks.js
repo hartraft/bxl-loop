@@ -10128,6 +10128,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A lamp standard lights the Royal Stables courtyard.
     cylinder(g, 0.07, 0.11, 4.5, -70, 2.25, -88, materials.dark, 8).name = 'Royal Stables courtyard lamp';
     mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.glass, -70, 4.75, -88, 'Royal Stables courtyard lamp globe');
+
+    // A kerb ring edges the sett ring around the Leopold II statue.
+    cylinder(g, 8.6, 8.8, 0.25, -120, 0.12, -60, materials.pavingEdge, 24).name = 'Place du Trône statue ring kerb';
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

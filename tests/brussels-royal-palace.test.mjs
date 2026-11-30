@@ -3433,3 +3433,7 @@ testCase('a lamp lights the Royal Stables courtyard', () => {
   assert.match(palace, /'Royal Stables courtyard lamp'/);
   assert.match(palace, /'Royal Stables courtyard lamp globe'/);
 });
+
+testCase('a kerb ring edges the Leopold II statue ring', () => {
+  assert.match(palace, /'Place du Trône statue ring kerb'/);
+});
