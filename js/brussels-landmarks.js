@@ -10389,6 +10389,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 4; i++) {
       box(g, 0.2, 4, 2.4, -100.05, 5, -85 - 18 + i * 12, materials.glass, 'Royal Stables west window');
     }
+
+    // Step rings base both park bandstands.
+    cylinder(g, 6.6, 7.0, 0.3, -46, 0.15, 150, materials.paleStone, 12).name = 'Park bandstand base step';
+    cylinder(g, 5.8, 6.2, 0.3, 46, 0.15, 210, materials.paleStone, 8).name = 'Park bandstand base step';
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

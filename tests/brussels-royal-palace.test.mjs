@@ -3632,3 +3632,7 @@ testCase('Royal Stables rear windows', () => {
 testCase('Royal Stables west windows', () => {
   assert.match(palace, /'Royal Stables west window'/);
 });
+
+testCase('Park bandstand base steps', () => {
+  assert.match(palace, /'Park bandstand base step'/);
+});
