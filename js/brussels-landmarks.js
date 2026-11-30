@@ -7151,6 +7151,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.36, 0.1, 0.36, side * 34, 1.5, 14, ashlar, 'Railing end post cap');
     }
+
+    // Gilded finials crown the end posts of the gilded garden railing.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.SphereGeometry(0.12, 10, 8), gilded, side * 34, 1.6, 14, 'Railing end post finial');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
