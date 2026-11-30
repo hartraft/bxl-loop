@@ -2995,3 +2995,7 @@ testCase('boxwood corner blocks close the parterre boxwood borders', () => {
 testCase('keystones crown the pavilion outer-face windows', () => {
   assert.match(palace, /'Pavilion window keystone'/);
 });
+
+testCase('a bed moulding runs under the Palace of the Nation pediment', () => {
+  assert.match(palace, /'Palace of the Nation pediment bed'/);
+});

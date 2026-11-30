@@ -9520,6 +9520,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const cz of [400.6, 400.0]) {
       box(g, 50, 0.04, 0.2, 0, 0.32, cz, materials.pavingEdge, 'Peristyle step nosing');
     }
+
+    // A bed moulding runs under the Palace of the Nation pediment.
+    box(g, 24, 0.2, 0.5, 0, 15.1, 401.7, materials.warmStone, 'Palace of the Nation pediment bed');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
