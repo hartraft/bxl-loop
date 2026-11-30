@@ -9130,6 +9130,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.06, 4.5, 0.08, side * 35.76, 4.5, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window mullion');
       }
     }
+
+    // Keystones crown the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.3, 0.45, 0.25, side * 35.78, 7.05, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window keystone');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
