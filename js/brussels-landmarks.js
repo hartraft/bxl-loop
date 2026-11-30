@@ -8908,6 +8908,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.1, 8, 6), materials.dark, side * 3.5, 5.55, lz, 'Rue Royale lamp finial');
       }
     }
+
+    // A sett square paves the Place Royale in front of the facade block.
+    box(g, 60, 0.08, 25, 0, 0.04, 483, materials.pavingA, 'Place Royale sett square');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
