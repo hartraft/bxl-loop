@@ -7882,6 +7882,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const x of wingXs) {
       box(g, wingW + 0.6, 0.35, 0.5, x, 20.6, facadeZ + 0.2, moulding, 'Wing mansard parapet');
     }
+
+    // Keystones crown each of the five central portico entrance arches.
+    for (let i = 0; i < 5; i++) {
+      box(g, 0.6, 0.8, 0.35, -10 + i * 5, 11.9, centralFace + 0.35, ashlar, 'Central arch keystone');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
