@@ -1475,3 +1475,9 @@ test('rounds 724-743: square batch D — polish streaks, kerb wear grooves, sign
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 744-763: guild-house set E \u2014 gable crest volutes, window aprons, keystone side blocks, door hood beads, plinth chamfers, chimney gold bands, awning rod finials, shutter strap loops, cornice fascia line, gable base rail, rear eave flashing, downpipe collars, transom bars, fanlight bosses, string-course caps, attic hood dots, cornice coping balls, threshold pins, valance end balls, gable nosing pins', () => {
+  for (const s of ['gable crest gold volutes', 'window apron stone panels', 'arcade keystone side gold blocks', 'door hood gold bead row', 'plinth corner chamfer stones', 'chimney stack gold bands', 'awning front rod gold finials', 'shutter strap gold loops', 'cornice fascia gold line', 'gable base top gold rail', 'rear eave gold valley flashing', 'downpipe mid gold collars', 'shopfront transom gold bars', 'fanlight corner gold bosses', 'string course end gold caps', 'attic hood gold apex dots', 'cornice coping gold balls', 'threshold gold pin dots', 'awning valance end gold balls', 'stepped gable gold nosing pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
