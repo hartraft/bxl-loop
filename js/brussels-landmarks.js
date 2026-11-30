@@ -12772,6 +12772,68 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Gare du Nord (1938-1956, Paul & Jacques Saintenoy + Jean Hendrickx-Van den Bosch), Rue du Progres 80.
     // Local frame: +Z = main west facade toward the forecourt (bearing 270 deg), +X = south
     // (clock tower at the south end), the twelve raised tracks run behind at z < -22.
+    // Round 1: station material palette — the protected facades are natural stone and beige
+    // brick, with long concrete V-canopies and yellow-ceramic under-track corridors
+    // (monument.heritage.brussels 24192; RTBF/BX1 2025: "façades en pierre naturelle et briques beiges").
+    materials.beigeBrick = new THREE.MeshStandardMaterial({ color: 0xd8c49c, roughness: 0.9 });
+    materials.yellowCeramic = new THREE.MeshStandardMaterial({ color: 0xd9a83e, roughness: 0.55 });
+    materials.concrete = new THREE.MeshStandardMaterial({ color: 0x9b9a92, roughness: 0.95 });
+    // Round 2: natural-stone socle (soubassement en pierre naturelle), 212 x 3 x 23 m, slightly
+    // proud of the hall wall — the building is 210 m long x 22 m deep, west of the tracks (PSS BE-21015-75665).
+    box(g, 212, 3, 23, 0, 1.5, -11, materials.paleStone, 'GdN natural-stone socle (pierre naturelle, soubassement)');
+    // Round 3: the main hall mass in beige brick, 210 x 22 m, facade plane at local z = 0.
+    box(g, 210, 13, 22, 0, 9.5, -11, materials.beigeBrick, 'GdN main hall 210 x 22 m in beige brick (briques beiges)');
+    // Round 4: the high central body at salle des pas perdus level, 70 m wide, rising to 24 m.
+    box(g, 70, 8, 22, 0, 20, -11, materials.beigeBrick, 'GdN high central body (haut corps central, salle des pas perdus)');
+    // Round 5: flat hall roof slab (the roofs are part of the 2025 protected ensemble).
+    box(g, 210, 0.7, 22, 0, 16.35, -11, materials.concrete, 'GdN hall flat roof (toitures)');
+    // Round 6: central body roof slab at 24.35 m.
+    box(g, 70, 0.7, 22, 0, 24.35, -11, materials.concrete, 'GdN central body flat roof');
+    // Round 7: hall roof parapet, 0.9 m, around the 210 x 22 m edge.
+    box(g, 210, 0.9, 0.5, 0, 17.1, -0.25, materials.concrete, 'GdN hall parapet west');
+    box(g, 210, 0.9, 0.5, 0, 17.1, -21.75, materials.concrete, 'GdN hall parapet east');
+    box(g, 0.5, 0.9, 22, -104.75, 17.1, -11, materials.concrete, 'GdN hall parapet north');
+    box(g, 0.5, 0.9, 22, 104.75, 17.1, -11, materials.concrete, 'GdN hall parapet south');
+    // Round 8: central body parapet around the 70 x 22 m roof.
+    box(g, 70, 0.9, 0.5, 0, 25.1, -0.25, materials.concrete, 'GdN central parapet west');
+    box(g, 70, 0.9, 0.5, 0, 25.1, -21.75, materials.concrete, 'GdN central parapet east');
+    box(g, 0.5, 0.9, 22, -34.75, 25.1, -11, materials.concrete, 'GdN central parapet north');
+    box(g, 0.5, 0.9, 22, 34.75, 25.1, -11, materials.concrete, 'GdN central parapet south');
+    // Round 9: the ten-storey clock tower at the SOUTH end of the building, 51 m tall, 13 x 13 m
+    // (PSS BE-21015-75665: "tour de dix niveaux flanquée d'une horloge, au Sud"; Train World: "tour de 51 m").
+    box(g, 13, 51, 13, 98, 25.5, -11, materials.paleStone, 'GdN ten-storey clock tower 51 m (tour de dix niveaux, au Sud)');
+    // Round 10: tower roof cap slab.
+    box(g, 13.4, 0.8, 13.4, 98, 51.4, -11, materials.concrete, 'GdN clock tower roof cap');
+    // Round 11: the two-storey salon-royal pavilion attached at the NORTH end
+    // (PSS BE-21015-75665: "pavillon de deux étages comprend le salon royal et son hall").
+    box(g, 14, 9, 18, -98, 4.5, -10, materials.paleStone, 'GdN salon-royal pavilion north (pavillon de deux etages)');
+    // Round 12: pavilion roof slab and parapet.
+    box(g, 14, 0.6, 18, -98, 9.3, -10, materials.concrete, 'GdN salon-royal pavilion roof');
+    box(g, 14, 0.8, 0.4, -98, 9.9, -1.2, materials.concrete, 'GdN pavilion parapet west');
+    // Round 13: west facade vertical piers — strict symmetry with powerful vertical lines
+    // (VRT/RTBF 2025: "symétrie rigoureuse", "lignes verticales"), 31 bays at 7 m over 210 m.
+    {
+      const piers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 16, 0.7), materials.paleStone, 31);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 31; i++) { d.position.set(-105 + i * 7, 8, 0.35); d.updateMatrix(); piers.setMatrixAt(i, d.matrix); }
+      piers.count = 31; piers.name = 'GdN west facade vertical piers (lignes verticales, 31 travees de 7 m)';
+      g.add(piers);
+    }
+    // Round 14: wider corner piers at both ends of the facade.
+    box(g, 1.8, 16, 1.1, -105, 8, 0.35, materials.paleStone, 'GdN west facade corner pier north');
+    box(g, 1.8, 16, 1.1, 105, 8, 0.35, materials.paleStone, 'GdN west facade corner pier south');
+    // Round 15: ground-floor natural-stone band across the facade (pierre naturelle at street level).
+    box(g, 210, 3.2, 0.5, 0, 1.6, 0.3, materials.paleStone, 'GdN west facade ground-floor stone band');
+    // Round 16: string course (bandeau) between ground floor and first floor, at 6.4 m.
+    box(g, 210, 0.35, 0.45, 0, 6.4, 0.28, materials.paleStone, 'GdN west facade string course at 6.4 m');
+    // Round 17: second string course at 12.8 m, under the hall cornice.
+    box(g, 210, 0.35, 0.45, 0, 12.8, 0.28, materials.paleStone, 'GdN west facade string course at 12.8 m');
+    // Round 18: projecting main cornice at the top of the hall (16.1 m).
+    box(g, 210, 0.8, 0.9, 0, 16.1, 0.4, materials.paleStone, 'GdN west facade main cornice');
+    // Round 19: cornice over the high central body (24.1 m).
+    box(g, 70, 0.8, 0.9, 0, 24.1, 0.4, materials.paleStone, 'GdN central body cornice');
+    // Round 20: blue-stone plinth under the clock tower, marking the tower base on the facade line.
+    box(g, 14, 2, 14.6, 98, 1, -11, materials.blueStone, 'GdN clock tower blue-stone plinth (pierre bleue)');
     // __GDN_ROUNDS__
   });
 

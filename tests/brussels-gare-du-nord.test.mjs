@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 0;
+const EXPECTED_ROUNDS = 20;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -74,4 +74,53 @@ testCase('round markers form a contiguous 1..N sequence across both builders', (
   const mine = [...source.matchAll(/\/\/ Round (\d+):/g)].filter((m) => m.index >= start).map((m) => Number(m[1]));
   for (let i = 0; i < mine.length; i++) assert.equal(mine[i], i + 1, `round markers must be contiguous from 1, got #${mine[i]} at index ${i}`);
   assert.equal(mine.length, EXPECTED_ROUNDS, `expected ${EXPECTED_ROUNDS} round markers, found ${mine.length}`);
+});
+
+testCase('round 1: station palette — beige brick, yellow ceramic, concrete materials', () => {
+  assert.match(gdn, /materials\.beigeBrick = new THREE\.MeshStandardMaterial\(\{ color: 0xd8c49c/);
+  assert.match(gdn, /materials\.yellowCeramic = new THREE\.MeshStandardMaterial\(\{ color: 0xd9a83e/);
+  assert.match(gdn, /materials\.concrete = new THREE\.MeshStandardMaterial\(\{ color: 0x9b9a92/);
+});
+
+testCase('rounds 2-4: socle, 210 x 22 m hall, high central body at pas-perdus level', () => {
+  assert.match(gdn, /box\(g, 212, 3, 23, 0, 1\.5, -11, materials\.paleStone, 'GdN natural-stone socle/);
+  assert.match(gdn, /box\(g, 210, 13, 22, 0, 9\.5, -11, materials\.beigeBrick, 'GdN main hall 210 x 22 m/);
+  assert.match(gdn, /box\(g, 70, 8, 22, 0, 20, -11, materials\.beigeBrick, 'GdN high central body/);
+});
+
+testCase('rounds 5-8: flat roofs and parapets of hall and central body', () => {
+  assert.match(gdn, /box\(g, 210, 0\.7, 22, 0, 16\.35, -11, materials\.concrete, 'GdN hall flat roof/);
+  assert.match(gdn, /box\(g, 70, 0\.7, 22, 0, 24\.35, -11, materials\.concrete, 'GdN central body flat roof/);
+  assert.match(gdn, /'GdN hall parapet west'/);
+  assert.match(gdn, /'GdN central parapet south'/);
+});
+
+testCase('rounds 9-10: ten-storey 51 m clock tower at the south end + roof cap', () => {
+  assert.match(gdn, /box\(g, 13, 51, 13, 98, 25\.5, -11, materials\.paleStone, 'GdN ten-storey clock tower 51 m/);
+  assert.match(gdn, /box\(g, 13\.4, 0\.8, 13\.4, 98, 51\.4, -11, materials\.concrete, 'GdN clock tower roof cap'/);
+});
+
+testCase('rounds 11-12: two-storey salon-royal pavilion at the north end', () => {
+  assert.match(gdn, /box\(g, 14, 9, 18, -98, 4\.5, -10, materials\.paleStone, 'GdN salon-royal pavilion north/);
+  assert.match(gdn, /box\(g, 14, 0\.6, 18, -98, 9\.3, -10, materials\.concrete, 'GdN salon-royal pavilion roof'/);
+});
+
+testCase('rounds 13-14: 31 vertical piers at 7 m + wide corner piers on the west facade', () => {
+  assert.match(gdn, /new THREE\.InstancedMesh\(new THREE\.BoxGeometry\(0\.9, 16, 0\.7\), materials\.paleStone, 31\)/);
+  assert.match(gdn, /d\.position\.set\(-105 \+ i \* 7, 8, 0\.35\)/);
+  assert.match(gdn, /piers\.count = 31; piers\.name = 'GdN west facade vertical piers/);
+  assert.match(gdn, /'GdN west facade corner pier north'/);
+  assert.match(gdn, /'GdN west facade corner pier south'/);
+});
+
+testCase('rounds 15-17: ground stone band and string courses at 6.4 / 12.8 m', () => {
+  assert.match(gdn, /box\(g, 210, 3\.2, 0\.5, 0, 1\.6, 0\.3, materials\.paleStone, 'GdN west facade ground-floor stone band'/);
+  assert.match(gdn, /box\(g, 210, 0\.35, 0\.45, 0, 6\.4, 0\.28/);
+  assert.match(gdn, /box\(g, 210, 0\.35, 0\.45, 0, 12\.8, 0\.28/);
+});
+
+testCase('rounds 18-20: cornices at 16.1 / 24.1 m and the tower blue-stone plinth', () => {
+  assert.match(gdn, /box\(g, 210, 0\.8, 0\.9, 0, 16\.1, 0\.4, materials\.paleStone, 'GdN west facade main cornice'/);
+  assert.match(gdn, /box\(g, 70, 0\.8, 0\.9, 0, 24\.1, 0\.4, materials\.paleStone, 'GdN central body cornice'/);
+  assert.match(gdn, /box\(g, 14, 2, 14\.6, 98, 1, -11, materials\.blueStone, 'GdN clock tower blue-stone plinth/);
 });
