@@ -1400,4 +1400,10 @@ testCase('rounds 2601-2650: Place de la Bourse fine sett courses (pavage 2015, 0
   assert.ok(source.includes("Place de la Bourse individual kerb stones (bordures)"), 'missing mesh name: Place de la Bourse individual kerb stones (bordures)');
 });
 
+testCase('rounds 2651-2700: kerb stones (bordures) individually along the stair-foot kerb of the square', () => {
+  for (let r = 2651; r <= 2700; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Place de la Bourse individual kerb stones (bordures)"), 'missing mesh name: Place de la Bourse individual kerb stones (bordures)');
+  assert.ok(source.includes("Place de la Bourse bollard caps (chapeaux de bornes)"), 'missing mesh name: Place de la Bourse bollard caps (chapeaux de bornes)');
+});
+
 // __MORE_BOURSE_TESTS__

@@ -29405,6 +29405,132 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2651-2700: kerb stones (bordures) individually along the stair-foot kerb of the square
+    // Brussels square kerb standard (bordures en pierre); PR #137 round 10 kerbs
+    {
+      const arr78_2651_0 = [
+        // Round 2651: kerb stone 11/30 on the stair-foot kerb at x=-21.0
+        [-21, 0.05, 41.5],
+        // Round 2652: kerb stone 12/30 on the stair-foot kerb at x=-16.8
+        [-16.8, 0.05, 41.5],
+        // Round 2653: kerb stone 13/30 on the stair-foot kerb at x=-12.6
+        [-12.6, 0.05, 41.5],
+        // Round 2654: kerb stone 14/30 on the stair-foot kerb at x=-8.4
+        [-8.4, 0.05, 41.5],
+        // Round 2655: kerb stone 15/30 on the stair-foot kerb at x=-4.2
+        [-4.2, 0.05, 41.5],
+        // Round 2656: kerb stone 16/30 on the stair-foot kerb at x=0.0
+        [0, 0.05, 41.5],
+        // Round 2657: kerb stone 17/30 on the stair-foot kerb at x=4.2
+        [4.2, 0.05, 41.5],
+        // Round 2658: kerb stone 18/30 on the stair-foot kerb at x=8.4
+        [8.4, 0.05, 41.5],
+        // Round 2659: kerb stone 19/30 on the stair-foot kerb at x=12.6
+        [12.6, 0.05, 41.5],
+        // Round 2660: kerb stone 20/30 on the stair-foot kerb at x=16.8
+        [16.8, 0.05, 41.5],
+        // Round 2661: kerb stone 21/30 on the stair-foot kerb at x=21.0
+        [21, 0.05, 41.5],
+        // Round 2662: kerb stone 22/30 on the stair-foot kerb at x=25.2
+        [25.2, 0.05, 41.5],
+        // Round 2663: kerb stone 23/30 on the stair-foot kerb at x=29.4
+        [29.4, 0.05, 41.5],
+        // Round 2664: kerb stone 24/30 on the stair-foot kerb at x=33.6
+        [33.6, 0.05, 41.5],
+        // Round 2665: kerb stone 25/30 on the stair-foot kerb at x=37.8
+        [37.8, 0.05, 41.5],
+        // Round 2666: kerb stone 26/30 on the stair-foot kerb at x=42.0
+        [42, 0.05, 41.5],
+        // Round 2667: kerb stone 27/30 on the stair-foot kerb at x=46.2
+        [46.2, 0.05, 41.5],
+        // Round 2668: kerb stone 28/30 on the stair-foot kerb at x=50.4
+        [50.4, 0.05, 41.5],
+        // Round 2669: kerb stone 29/30 on the stair-foot kerb at x=54.6
+        [54.6, 0.05, 41.5],
+        // Round 2670: kerb stone 30/30 on the stair-foot kerb at x=58.8
+        [58.8, 0.05, 41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.05, 0.22, 1.1), materials.pavingEdge, arr78_2651_0.length);
+        const dummy = new THREE.Object3D();
+        arr78_2651_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr78_2651_0.length;
+        im.name = 'Place de la Bourse individual kerb stones (bordures)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr79_2651_1 = [
+        // Round 2671: bollard cap 1/30 at x=-63.0, z=43.2
+        [-63, 0.95, 43.2],
+        // Round 2672: bollard cap 2/30 at x=-58.5, z=43.2
+        [-58.5, 0.95, 43.2],
+        // Round 2673: bollard cap 3/30 at x=-54.0, z=43.2
+        [-54, 0.95, 43.2],
+        // Round 2674: bollard cap 4/30 at x=-49.5, z=43.2
+        [-49.5, 0.95, 43.2],
+        // Round 2675: bollard cap 5/30 at x=-45.0, z=43.2
+        [-45, 0.95, 43.2],
+        // Round 2676: bollard cap 6/30 at x=-40.5, z=43.2
+        [-40.5, 0.95, 43.2],
+        // Round 2677: bollard cap 7/30 at x=-36.0, z=43.2
+        [-36, 0.95, 43.2],
+        // Round 2678: bollard cap 8/30 at x=-31.5, z=43.2
+        [-31.5, 0.95, 43.2],
+        // Round 2679: bollard cap 9/30 at x=-27.0, z=43.2
+        [-27, 0.95, 43.2],
+        // Round 2680: bollard cap 10/30 at x=-22.5, z=43.2
+        [-22.5, 0.95, 43.2],
+        // Round 2681: bollard cap 11/30 at x=-18.0, z=43.2
+        [-18, 0.95, 43.2],
+        // Round 2682: bollard cap 12/30 at x=-13.5, z=43.2
+        [-13.5, 0.95, 43.2],
+        // Round 2683: bollard cap 13/30 at x=-9.0, z=43.2
+        [-9, 0.95, 43.2],
+        // Round 2684: bollard cap 14/30 at x=-4.5, z=43.2
+        [-4.5, 0.95, 43.2],
+        // Round 2685: bollard cap 15/30 at x=0.0, z=43.2
+        [0, 0.95, 43.2],
+        // Round 2686: bollard cap 16/30 at x=4.5, z=43.2
+        [4.5, 0.95, 43.2],
+        // Round 2687: bollard cap 17/30 at x=9.0, z=43.2
+        [9, 0.95, 43.2],
+        // Round 2688: bollard cap 18/30 at x=13.5, z=43.2
+        [13.5, 0.95, 43.2],
+        // Round 2689: bollard cap 19/30 at x=18.0, z=43.2
+        [18, 0.95, 43.2],
+        // Round 2690: bollard cap 20/30 at x=22.5, z=43.2
+        [22.5, 0.95, 43.2],
+        // Round 2691: bollard cap 21/30 at x=27.0, z=43.2
+        [27, 0.95, 43.2],
+        // Round 2692: bollard cap 22/30 at x=31.5, z=43.2
+        [31.5, 0.95, 43.2],
+        // Round 2693: bollard cap 23/30 at x=36.0, z=43.2
+        [36, 0.95, 43.2],
+        // Round 2694: bollard cap 24/30 at x=40.5, z=43.2
+        [40.5, 0.95, 43.2],
+        // Round 2695: bollard cap 25/30 at x=45.0, z=43.2
+        [45, 0.95, 43.2],
+        // Round 2696: bollard cap 26/30 at x=49.5, z=43.2
+        [49.5, 0.95, 43.2],
+        // Round 2697: bollard cap 27/30 at x=54.0, z=43.2
+        [54, 0.95, 43.2],
+        // Round 2698: bollard cap 28/30 at x=58.5, z=43.2
+        [58.5, 0.95, 43.2],
+        // Round 2699: bollard cap 29/30 at x=63.0, z=43.2
+        [63, 0.95, 43.2],
+        // Round 2700: bollard cap 30/30 at x=67.5, z=43.2
+        [67.5, 0.95, 43.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 8, 6), materials.dark, arr79_2651_1.length);
+        const dummy = new THREE.Object3D();
+        arr79_2651_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr79_2651_1.length;
+        im.name = 'Place de la Bourse bollard caps (chapeaux de bornes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
