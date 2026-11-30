@@ -1565,3 +1565,9 @@ test('rounds 1021-1040: Town Hall batch H \u2014 lancet glass glints, buttress c
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1041-1060: Broodhuis batch H \u2014 arcade springer beads, newel balls, upper window reveals, niche canopy side balls, cornice bottom beads, dormer cheek pins, eave drip tips, shaft window frames, octagon parapet balls, dome base beads, clock hub ring, portal door studs, gable side pins, parapet urn balls, side door hinges, gallery arch apex dots, plinth corner dots, cornice end beads, bearer belt bands, oculus sill beads', () => {
+  for (const s of ['arcade springer gold beads', 'balustrade newel gold balls', 'upper window reveal gold lines', 'niche canopy side gold balls', 'cornice bottom gold beads', 'dormer cheek gold pins', 'eave drip gold tips', 'shaft window gold frames', 'octagon parapet gold balls', 'dome base gold beads', 'clock hand hub gold ring', 'portal door gold studs', 'gable side center gold pins', 'parapet corner urn gold balls', 'side door hinge gold straps', 'gallery arch apex gold dots', 'plinth corner gold dots', 'cornice end gold beads', 'standard-bearer belt gold bands', 'gable oculus sill gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
