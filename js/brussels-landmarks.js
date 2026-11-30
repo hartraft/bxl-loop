@@ -10061,6 +10061,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A standing figure tops the central pedestal of the Academy Palace garden.
     cylinder(g, 0.35, 0.5, 1.5, -168, 2.15, 64, materials.paleStone, 10).name = 'Academy garden statue';
     mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.paleStone, -168, 3.1, 64, 'Academy garden statue head');
+
+    // Kerbs flank the broad steps up to the Palace of the Nation peristyle.
+    for (const side of [-1, 1]) {
+      box(g, 0.4, 0.35, 2.2, side * 25.5, 0.18, 400.3, materials.pavingEdge, 'Palace of the Nation peristyle step kerb');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
