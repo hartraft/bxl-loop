@@ -11257,6 +11257,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, lx, 4.9, lz, 'Place du Trône lamp globe');
       }
     }
+
+    // Infill panels fill the park railing between the posts on the axis sides.
+    for (let rx = -170; rx <= 170; rx += 2.4) {
+      for (const rz of [62, 402]) {
+        box(g, 2.2, 0.7, 0.06, rx, 0.55, rz, materials.dark, 'Park railing panel');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

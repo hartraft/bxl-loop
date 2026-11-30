@@ -4336,3 +4336,7 @@ testCase('Royal Stables gate flag', () => {
 testCase('Place du Trône lamp globes', () => {
   assert.match(palace, /'Place du Trône lamp globe'/);
 });
+
+testCase('Park railing infill panels', () => {
+  assert.match(palace, /'Park railing panel'/);
+});
