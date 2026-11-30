@@ -3364,3 +3364,7 @@ testCase('modillions line the BELvue main cornice', () => {
 testCase('sill bands sit under the Academy ground windows', () => {
   assert.match(palace, /'Academy ground window sill band'/);
 });
+
+testCase('a nosing strip finishes the Palace of the Nation stylobate', () => {
+  assert.match(palace, /'Palace of the Nation stylobate nosing'/);
+});

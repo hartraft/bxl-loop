@@ -10029,6 +10029,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 7; i++) {
       box(g, 2.6, 0.2, 0.3, -168 - 24 + i * 8, 2.6, 20.9, materials.warmStone, 'Academy ground window sill band');
     }
+
+    // A projecting nosing strip finishes the front edge of the Palace of the Nation stylobate.
+    box(g, 54, 0.12, 0.25, 0, 0.52, 402.4, materials.warmStone, 'Palace of the Nation stylobate nosing');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
