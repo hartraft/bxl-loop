@@ -7833,6 +7833,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       mesh(g, new THREE.TorusGeometry(0.6, 0.07, 6, 14, Math.PI), moulding, side * 6.5, 24.3, centralFace + 0.6, 'Tympanum relief garland');
     }
+
+    // Archivolt rings mould each of the five portico entrance arches.
+    for (let i = 0; i < 5; i++) {
+      mesh(g, new THREE.TorusGeometry(3.3, 0.12, 8, 24, Math.PI), moulding, -10 + i * 5, 8.5, centralFace + 0.34, 'Portico arch archivolt');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
