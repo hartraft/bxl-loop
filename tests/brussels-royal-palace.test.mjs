@@ -3392,3 +3392,7 @@ testCase('a statue figure stands in the Academy Palace garden', () => {
 testCase('kerbs flank the Palace of the Nation peristyle steps', () => {
   assert.match(palace, /'Palace of the Nation peristyle step kerb'/);
 });
+
+testCase('lintels crown the central piano nobile doors', () => {
+  assert.match(palace, /'Central corps window lintel'/);
+});

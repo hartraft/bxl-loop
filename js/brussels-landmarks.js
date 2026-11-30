@@ -7638,6 +7638,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const ma = md * Math.PI / 12;
       box(g, 0.4, 0.4, 0.4, Math.cos(ma) * 9.3, 29.2, -1 + Math.sin(ma) * 9.3, moulding, 'Dome base cornice modillion');
     }
+
+    // Stone lintels crown the five central piano nobile doors of the corps.
+    for (let i = 0; i < 5; i++) {
+      box(g, 3.2, 0.25, 0.3, -10 + i * 5, 15.8, centralFace + 0.3, ashlar, 'Central corps window lintel');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
