@@ -8866,6 +8866,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.2, 4.5, 1.6, side * 35.75, 4.5, 476 + i * 12, materials.glass, 'Place Royale colonnade window');
       }
     }
+
+    // Cornices crown the Place Royale side colonnades.
+    for (const side of [-1, 1]) {
+      box(g, 6.4, 0.5, 60.4, side * 36, 9.25, 500, materials.warmStone, 'Place Royale colonnade cornice');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
