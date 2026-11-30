@@ -1115,4 +1115,15 @@ testCase('rounds 1051-1100: dome group: drum oculi, dentils, modillions, glazing
   assert.ok(source.includes("Bourse arm roof slate tile courses (ardoises, west/east arms)"), 'missing mesh name: Bourse arm roof slate tile courses (ardoises, west/east arms)');
 });
 
+testCase('rounds 1101-1150: arm roofs: slate tile courses on the four Greek-cross arms, dormer panes/pediments, chimney pots, ridge cresting, lead flashings', () => {
+  for (let r = 1101; r <= 1150; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse arm roof slate tile courses (ardoises, west/east arms)"), 'missing mesh name: Bourse arm roof slate tile courses (ardoises, west/east arms)');
+  assert.ok(source.includes("Bourse dormer glazing panes (vitres des lucarnes)"), 'missing mesh name: Bourse dormer glazing panes (vitres des lucarnes)');
+  assert.ok(source.includes("Bourse dormer pediments (frontons des lucarnes)"), 'missing mesh name: Bourse dormer pediments (frontons des lucarnes)');
+  assert.ok(source.includes("Bourse chimney pots (pots de cheminee)"), 'missing mesh name: Bourse chimney pots (pots de cheminee)');
+  assert.ok(source.includes("Bourse gilded ridge cresting (cretes dorees)"), 'missing mesh name: Bourse gilded ridge cresting (cretes dorees)');
+  assert.ok(source.includes("Bourse gilded ridge cresting EW (cretes dorees)"), 'missing mesh name: Bourse gilded ridge cresting EW (cretes dorees)');
+  assert.ok(source.includes("Bourse lead valley flashings (solins en plomb)"), 'missing mesh name: Bourse lead valley flashings (solins en plomb)');
+});
+
 // __MORE_BOURSE_TESTS__

@@ -14289,6 +14289,187 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1101-1150: arm roofs: slate tile courses on the four Greek-cross arms, dormer panes/pediments, chimney pots, ridge cresting, lead flashings
+    // A001/31241 (toits d ardoise); fr.wikipedia (toiture ardoise); PR #137 rounds 31-34/109/110
+    {
+      const arr98_1101_0 = [
+        // Round 1101: slate course 5/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-46.4, 28.5, 0],
+        // Round 1102: slate course 6/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-45, 29.05, 0],
+        // Round 1103: slate course 7/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-43.6, 29.6, 0],
+        // Round 1104: slate course 8/8 on the west (rue Henri Maus) arm roof slope (eave x=-52 to ridge x=-42)
+        [-42.2, 30.15, 0],
+        // Round 1105: slate course 1/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [52, 26.3, 0],
+        // Round 1106: slate course 2/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [50.6, 26.85, 0],
+        // Round 1107: slate course 3/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [49.2, 27.4, 0],
+        // Round 1108: slate course 4/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [47.8, 27.95, 0],
+        // Round 1109: slate course 5/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [46.4, 28.5, 0],
+        // Round 1110: slate course 6/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [45, 29.05, 0],
+        // Round 1111: slate course 7/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [43.6, 29.6, 0],
+        // Round 1112: slate course 8/8 on the east (rue de la Bourse) arm roof slope (eave x=52 to ridge x=42)
+        [42.2, 30.15, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.08, 33), materials.slate, arr98_1101_0.length);
+        const dummy = new THREE.Object3D();
+        arr98_1101_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr98_1101_0.length;
+        im.name = 'Bourse arm roof slate tile courses (ardoises, west/east arms)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr99_1101_1 = [
+        // Round 1113: glazing pane of dormer at (-10, 31)
+        [-10, 28, 31],
+        // Round 1114: glazing pane of dormer at (10, 31)
+        [10, 28, 31],
+        // Round 1115: glazing pane of dormer at (-10, -31)
+        [-10, 28, -31],
+        // Round 1116: glazing pane of dormer at (10, -31)
+        [10, 28, -31],
+        // Round 1117: glazing pane of dormer at (-42, -10)
+        [-42, 28, -10],
+        // Round 1118: glazing pane of dormer at (-42, 10)
+        [-42, 28, 10],
+        // Round 1119: glazing pane of dormer at (42, -10)
+        [42, 28, -10],
+        // Round 1120: glazing pane of dormer at (42, 10)
+        [42, 28, 10],
+        // Round 1121: glazing pane of dormer at (-46, 31)
+        [-46, 24.6, 31],
+        // Round 1122: glazing pane of dormer at (46, 31)
+        [46, 24.6, 31],
+        // Round 1123: glazing pane of dormer at (-46, -31)
+        [-46, 24.6, -31],
+        // Round 1124: glazing pane of dormer at (46, -31)
+        [46, 24.6, -31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 1.6, 0.15), materials.glass, arr99_1101_1.length);
+        const dummy = new THREE.Object3D();
+        arr99_1101_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr99_1101_1.length;
+        im.name = 'Bourse dormer glazing panes (vitres des lucarnes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr100_1101_2 = [
+        // Round 1125: pediment over dormer at (-10, 31)
+        [-10, 28.95, 31],
+        // Round 1126: pediment over dormer at (10, 31)
+        [10, 28.95, 31],
+        // Round 1127: pediment over dormer at (-10, -31)
+        [-10, 28.95, -31],
+        // Round 1128: pediment over dormer at (10, -31)
+        [10, 28.95, -31],
+        // Round 1129: pediment over dormer at (-42, -10)
+        [-42, 28.95, -10],
+        // Round 1130: pediment over dormer at (-42, 10)
+        [-42, 28.95, 10],
+        // Round 1131: pediment over dormer at (42, -10)
+        [42, 28.95, -10],
+        // Round 1132: pediment over dormer at (42, 10)
+        [42, 28.95, 10],
+        // Round 1133: pediment over dormer at (-46, 31)
+        [-46, 25.55, 31],
+        // Round 1134: pediment over dormer at (46, 31)
+        [46, 25.55, 31],
+        // Round 1135: pediment over dormer at (-46, -31)
+        [-46, 25.55, -31],
+        // Round 1136: pediment over dormer at (46, -31)
+        [46, 25.55, -31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.5, 1.8), materials.paleStone, arr100_1101_2.length);
+        const dummy = new THREE.Object3D();
+        arr100_1101_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr100_1101_2.length;
+        im.name = 'Bourse dormer pediments (frontons des lucarnes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr101_1101_3 = [
+        // Round 1137: chimney pot on the stack at (-14, 24)
+        [-14, 31.4, 24],
+        // Round 1138: chimney pot on the stack at (14, 24)
+        [14, 31.4, 24],
+        // Round 1139: chimney pot on the stack at (-14, -24)
+        [-14, 31.4, -24],
+        // Round 1140: chimney pot on the stack at (14, -24)
+        [14, 31.4, -24],
+        // Round 1141: chimney pot on the stack at (-46, 6)
+        [-46, 31.4, 6],
+        // Round 1142: chimney pot on the stack at (46, -6)
+        [46, 31.4, -6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 6), materials.dark, arr101_1101_3.length);
+        const dummy = new THREE.Object3D();
+        arr101_1101_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr101_1101_3.length;
+        im.name = 'Bourse chimney pots (pots de cheminee)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr102_1101_4 = [
+        // Round 1143: ridge cresting along the front arm roof ridge
+        [0, 30.9, 31],
+        // Round 1144: ridge cresting along the rear arm roof ridge
+        [0, 30.9, -31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 30), materials.gold, arr102_1101_4.length);
+        const dummy = new THREE.Object3D();
+        arr102_1101_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr102_1101_4.length;
+        im.name = 'Bourse gilded ridge cresting (cretes dorees)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr103_1101_5 = [
+        // Round 1145: ridge cresting along the west arm roof ridge
+        [-42, 30.9, 0],
+        // Round 1146: ridge cresting along the east arm roof ridge
+        [42, 30.9, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.25, 0.25), materials.gold, arr103_1101_5.length);
+        const dummy = new THREE.Object3D();
+        arr103_1101_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr103_1101_5.length;
+        im.name = 'Bourse gilded ridge cresting EW (cretes dorees)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr104_1101_6 = [
+        // Round 1147: lead flashing at the valley -20, -10
+        [-20, 27.2, -10, 0, 0.785, 0],
+        // Round 1148: lead flashing at the valley -20, 10
+        [-20, 27.2, 10, 0, -0.785, 0],
+        // Round 1149: lead flashing at the valley 20, -10
+        [20, 27.2, -10, 0, -0.785, 0],
+        // Round 1150: lead flashing at the valley 20, 10
+        [20, 27.2, 10, 0, 0.785, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.1, 20), materials.dark, arr104_1101_6.length);
+        const dummy = new THREE.Object3D();
+        arr104_1101_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr104_1101_6.length;
+        im.name = 'Bourse lead valley flashings (solins en plomb)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
