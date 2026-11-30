@@ -8261,6 +8261,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.5, 0.18, 3.4, side * 8.9, 1.62, centralFace + 1.2, moulding, 'Perron cheek wall string');
     }
+
+    // A base course runs under the posts of the gilded garden railing.
+    box(g, 69, 0.14, 0.3, 0, 0.07, 14, ashlar, 'Garden railing base course');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
