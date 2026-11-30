@@ -7124,6 +7124,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.26, 0.15, 0.26, side * 2.1, 0.075, 10.9, ashlar, 'Walk border post base');
     }
+
+    // A lantern and gilded finial crown the flattened dome of the central block.
+    cylinder(g, 0.9, 1.1, 1.6, 0, 38.9, -1, moulding, 10).name = 'Dome lantern';
+    mesh(g, new THREE.SphereGeometry(0.35, 10, 8), gilded, 0, 40.0, -1, 'Dome finial');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

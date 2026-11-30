@@ -2484,3 +2484,8 @@ testCase('a tympanum panel fills the Place Royale pediment', () => {
 testCase('an acroterion crowns the Place Royale pediment apex', () => {
   assert.match(palace, /'Place Royale acroterion'/);
 });
+
+testCase('a lantern and gilded finial crown the palace dome', () => {
+  assert.match(palace, /'Dome lantern'/);
+  assert.match(palace, /'Dome finial'/);
+});
