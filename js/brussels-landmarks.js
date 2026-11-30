@@ -10050,6 +10050,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let fx = -155; fx <= -85; fx += 5) {
       mesh(g, new THREE.SphereGeometry(0.14, 8, 6), materials.gold, fx, 2.9, -46, 'Place du Trône fence finial');
     }
+
+    // Bollards guard both ends of the Rue Royale crosswalk at the park exit.
+    for (const bz of [413.5, 416.5]) {
+      for (const bx of [-6.5, 6.5]) {
+        cylinder(g, 0.12, 0.15, 0.5, bx, 0.25, bz, materials.dark, 8).name = 'Rue Royale crosswalk bollard';
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -3380,3 +3380,7 @@ testCase('planted beds flank the main pond', () => {
 testCase('gilded finials crown the Place du Trône fence posts', () => {
   assert.match(palace, /'Place du Trône fence finial'/);
 });
+
+testCase('bollards guard the Rue Royale crosswalk', () => {
+  assert.match(palace, /'Rue Royale crosswalk bollard'/);
+});
