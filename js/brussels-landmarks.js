@@ -13417,6 +13417,66 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     cylinder(g, 0.2, 0.28, 3.4, -56, 1.7, 326, materials.dark, 8).name = 'Square Merode tree trunk';
     mesh(g, new THREE.SphereGeometry(2.0, 10, 8), materials.lawn, -56, 5, 326, 'Square Merode tree crown');
     box(g, 2.2, 0.5, 0.7, -56, 0.45, 322, materials.dark, 'Square Merode bench');
+    // Round 129: a semicircular sett ring radiates around the arcade base on the esplanade
+    // (radial paving courses in front of the arch).
+    {
+      const settGeo = new THREE.BoxGeometry(3, 0.08, 1.3);
+      const setts = new THREE.InstancedMesh(settGeo, materials.pavingB, 25);
+      setts.name = 'Esplanade semicircular sett ring around the arcade base (25 radial stones)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 25; i++) {
+        const t = -Math.PI / 2 + Math.PI * i / 24;
+        dummy.position.set(Math.sin(t) * 42, 0.26, -Math.cos(t) * 42);
+        dummy.rotation.y = t;
+        dummy.updateMatrix();
+        setts.setMatrixAt(i, dummy.matrix);
+      }
+      g.add(setts);
+    }
+    // Round 130: the esplanade hosts the start/finish of the 20 km of Brussels - a checkered
+    // band across the esplanade (fr Wikipedia, Parc du Cinquantenaire).
+    box(g, 120, 0.06, 1.4, 0, 0.25, -60, materials.dark, '20 km de Bruxelles start/finish checkered band across the esplanade');
+    // Round 131: ventilation grilles along both N3 trench retaining walls (18 grilles).
+    for (let i = 0; i < 9; i++) {
+      for (const side of [-1, 1]) {
+        box(g, 2.6, 0.14, 1.2, side * 8.6, 0.85, -180 - i * 14, materials.dark, 'N3 trench ventilation grille');
+      }
+    }
+    // Round 132: a pedestrian stair descends into the open cut at the west end of the trench.
+    for (let s = 0; s < 7; s++) box(g, 4, 0.32, 1.0, 0, 0.2 + s * 0.36, -298 + s * 0.95, materials.pavingB, `N3 trench pedestrian stair step ${s + 1}/7`);
+    for (const side of [-1, 1]) box(g, 0.3, 2.6, 7, side * 2.2, 1.3, -295.5, materials.dark, 'N3 trench stair side wall');
+    // Round 133: the avenue de Tervueren was once divided into three roadways; a central
+    // reservation hedge marks the middle one (en Wikipedia, Cinquantenaire Arcade).
+    box(g, 2.2, 0.9, 250, 0, 0.55, 140, materials.green, 'Avenue de Tervueren central reservation hedge (the avenue was once three roadways)');
+    // Round 134: railing posts along all four park perimeter railings (instanced).
+    {
+      const postGeo = new THREE.BoxGeometry(0.14, 1.15, 0.14);
+      const posts = new THREE.InstancedMesh(postGeo, materials.dark, 348);
+      posts.name = 'Park perimeter railing posts (instanced along all four sides)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 102; i++) { dummy.position.set(-355 + i * 8, 0.6, -280); dummy.updateMatrix(); posts.setMatrixAt(n++, dummy.matrix); }
+      for (let i = 0; i < 102; i++) { dummy.position.set(-355 + i * 8, 0.6, 295); dummy.updateMatrix(); posts.setMatrixAt(n++, dummy.matrix); }
+      for (let i = 0; i < 72; i++) { dummy.position.set(-355, 0.6, -275 + i * 8); dummy.updateMatrix(); posts.setMatrixAt(n++, dummy.matrix); }
+      for (let i = 0; i < 72; i++) { dummy.position.set(455, 0.6, -275 + i * 8); dummy.updateMatrix(); posts.setMatrixAt(n++, dummy.matrix); }
+      posts.count = n;
+      g.add(posts);
+    }
+    // Round 135: gate piers + lintels at the remaining park accesses - avenue des Gaulois (east),
+    // avenue des Nerviens (south), avenue de la Renaissance (west), avenue de Cortenbergh
+    // (north-west), avenue d'Auderghem (south) - besides Merode, Joyeuse Entree and Yser
+    // (gardens.brussels lists seven accesses).
+    for (const [x, z, name] of [[150, 300, 'avenue des Gaulois east gate'], [-200, -358, 'avenue des Nerviens south gate'], [-250, -280, 'avenue de la Renaissance west gate'], [430, -270, 'avenue de Cortenbergh north-west access gate'], [-330, 280, 'avenue d Auderghem south access gate']]) {
+      for (const dx of [-3, 3]) box(g, 1.4, 3.2, 1.4, x + dx, 1.6, z, materials.paleStone, `Park gate pier (${name})`);
+      box(g, 7, 0.9, 1.2, x, 3.4, z, materials.dark, `Park gate lintel (${name})`);
+    }
+    // Round 136: the belvedere hill (east park) carries a viewing terrace with a railing ring.
+    cylinder(g, 9, 9.5, 0.6, 0, 26, 285, materials.pavingA, 24).name = 'Belvedere hill viewing terrace (views back to the arcade)';
+    mesh(g, new THREE.TorusGeometry(9, 0.1, 6, 32), materials.dark, 0, 27.2, 285, 'Belvedere terrace railing ring');
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      box(g, 0.12, 1.1, 0.12, Math.cos(a) * 9, 26.9, 285 + Math.sin(a) * 9, materials.dark, 'Belvedere terrace railing post');
+    }
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.

@@ -792,3 +792,44 @@ testCase('round 128: square Princesse Jean de Merode (access 7 -> SNCB station) 
   assert.ok(surroundings.includes('Square Princesse Jean de Merode (metro access 7, direct link to SNCB Merode station)'));
   assert.ok(surroundings.includes('Square Merode bench'));
 });
+
+testCase('round 129: semicircular sett ring (25 radial stones) around the arcade base on the esplanade', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(settGeo, materials\.pavingB, 25\)/);
+  assert.ok(surroundings.includes('Esplanade semicircular sett ring around the arcade base (25 radial stones)'));
+});
+
+testCase('round 130: 20 km de Bruxelles start/finish checkered band across the esplanade', () => {
+  assert.match(surroundings, /box\(g, 120, 0\.06, 1\.4, 0, 0\.25, -60, materials\.dark, '20 km de Bruxelles start\/finish checkered band across the esplanade'\)/);
+});
+
+testCase('round 131: 18 ventilation grilles along both N3 trench retaining walls', () => {
+  assert.match(surroundings, /for \(let i = 0; i < 9; i\+\+\)/);
+  assert.ok(surroundings.includes("'N3 trench ventilation grille'"));
+});
+
+testCase('round 132: pedestrian stair (7 steps) down into the N3 trench at its west end', () => {
+  assert.match(surroundings, /for \(let s = 0; s < 7; s\+\+\) box\(g, 4, 0\.32, 1\.0, 0, 0\.2 \+ s \* 0\.36, -298 \+ s \* 0\.95/);
+  assert.ok(surroundings.includes('N3 trench stair side wall'));
+});
+
+testCase('round 133: central reservation hedge on the avenue de Tervueren (once three roadways)', () => {
+  assert.match(surroundings, /box\(g, 2\.2, 0\.9, 250, 0, 0\.55, 140, materials\.green, 'Avenue de Tervueren central reservation hedge/);
+});
+
+testCase('round 134: 348 instanced railing posts along all four park perimeter railings', () => {
+  assert.match(surroundings, /new THREE\.InstancedMesh\(postGeo, materials\.dark, 348\)/);
+  assert.ok(surroundings.includes('Park perimeter railing posts (instanced along all four sides)'));
+});
+
+testCase('round 135: gate piers + lintels at the five remaining park accesses (Gaulois/Nerviens/Renaissance/Cortenbergh/Auderghem)', () => {
+  assert.match(surroundings, /Park gate lintel \(\$\{name\}\)/);
+  for (const g of ["'avenue des Gaulois east gate'", "'avenue des Nerviens south gate'", "'avenue de la Renaissance west gate'", "'avenue de Cortenbergh north-west access gate'", "'avenue d Auderghem south access gate'"]) {
+    assert.ok(surroundings.includes(g), g);
+  }
+});
+
+testCase('round 136: belvedere hill viewing terrace + railing ring + 12 posts', () => {
+  assert.ok(surroundings.includes('Belvedere hill viewing terrace (views back to the arcade)'));
+  assert.ok(surroundings.includes('Belvedere terrace railing ring'));
+  assert.match(surroundings, /for \(let i = 0; i < 12; i\+\+\)/);
+});
