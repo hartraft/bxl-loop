@@ -2959,3 +2959,7 @@ testCase('plantings crown the eleven great flower pots', () => {
 testCase('sett pits surround the Rue Royale tree trunks', () => {
   assert.match(palace, /'Rue Royale tree pit'/);
 });
+
+testCase('a cap course finishes the Place Royale main cornice', () => {
+  assert.match(palace, /'Place Royale cornice cap'/);
+});

@@ -9453,6 +9453,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.2, 0.06, 1.2, side * 9, 0.05, tz, materials.pavingB, 'Rue Royale tree pit');
       }
     }
+
+    // A cap course finishes the Place Royale main cornice.
+    box(g, 72.4, 0.1, 19.4, 0, 12.8, 505, materials.paleStone, 'Place Royale cornice cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
