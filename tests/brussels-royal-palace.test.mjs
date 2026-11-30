@@ -3243,3 +3243,7 @@ testCase('pedestals carry the eight Hermes busts of the octagonal basin', () => 
 testCase('twelve columns ring the 1841 bandstand kiosk', () => {
   assert.match(palace, /'Park main bandstand column'/);
 });
+
+testCase('soffit bands close the wing arcade openings', () => {
+  assert.match(palace, /'Wing arcade soffit'/);
+});

@@ -7561,6 +7561,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A circular sett medallion is set into the centre of the perron top landing.
     cylinder(g, 1.6, 1.6, 0.06, 0, 1.14, centralFace + 1.1, moulding, 24).name = 'Perron landing medallion';
+
+    // A soffit band closes the top of each wing ground-floor arcade opening.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 4.6, 0.3, 0.3, bx, 6.9, facadeZ + 0.15, ashlar, 'Wing arcade soffit');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
