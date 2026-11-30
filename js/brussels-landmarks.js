@@ -11634,6 +11634,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.4, 1.8, 0.15, side * 12.5, 10.8, 415 + i * 12, materials.glass, 'Rue Royale facade attic window');
       }
     }
+
+    // Recessed niches pierce the Place Royale colonnade walls between the columns.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 8; i++) {
+        box(g, 4, 3, 0.15, side * 36, 1.5, 476 + i * 6, materials.dark, 'Place Royale colonnade niche');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

@@ -4631,3 +4631,7 @@ testCase('Park pond fountain rim cap', () => {
 testCase('Rue Royale facade attic windows', () => {
   assert.match(palace, /'Rue Royale facade attic window'/);
 });
+
+testCase('Place Royale colonnade niches', () => {
+  assert.match(palace, /'Place Royale colonnade niche'/);
+});
