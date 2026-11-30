@@ -2505,3 +2505,7 @@ testCase('a glazed oculus pierces the front of the dome lantern', () => {
 testCase('keystones crown the Place Royale facade windows', () => {
   assert.match(palace, /'Place Royale window keystone'/);
 });
+
+testCase('stone bases anchor the Rue Royale lamp standards', () => {
+  assert.match(palace, /'Rue Royale lamp base'/);
+});

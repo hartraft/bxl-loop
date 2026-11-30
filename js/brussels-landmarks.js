@@ -8848,6 +8848,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 0.4, 0.5, 0.3, -27 + i * 6.75, 11.2, 496.1, materials.warmStone, 'Place Royale window keystone');
     }
+
+    // Stone bases anchor the Rue Royale lamp standards.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        box(g, 0.3, 0.2, 0.3, side * 3.5, 0.1, lz, materials.paleStone, 'Rue Royale lamp base');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
