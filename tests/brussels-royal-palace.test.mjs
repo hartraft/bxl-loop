@@ -3521,3 +3521,8 @@ testCase('mullions divide the Academy ground windows', () => {
 testCase('lintels crown the Royal Stables arched windows', () => {
   assert.match(palace, /'Royal Stables arched window lintel'/);
 });
+
+testCase('a jet plays in the octagonal basin', () => {
+  assert.match(palace, /'Park octagonal basin jet'/);
+  assert.match(palace, /'Park octagonal basin spray'/);
+});

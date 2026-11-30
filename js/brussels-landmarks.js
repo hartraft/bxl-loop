@@ -10246,6 +10246,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 2.8, 0.24, 0.3, -70 - 16 + i * 8, 8.6, -72.9, materials.warmStone, 'Royal Stables arched window lintel');
     }
+
+    // A small jet plays in the centre of the 1780 octagonal basin.
+    cylinder(g, 0.12, 0.3, 3.2, 0, 1.7, 262, parkWater, 10).name = 'Park octagonal basin jet';
+    mesh(g, new THREE.ConeGeometry(0.8, 1.2, 8), parkWater, 0, 3.6, 262, 'Park octagonal basin spray');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
