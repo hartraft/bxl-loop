@@ -9143,6 +9143,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.3, 0.45, 0.25, side * 35.78, 7.05, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window keystone');
       }
     }
+
+    // A projecting base cornice sits above the Place Royale plinth.
+    box(g, 71, 0.4, 18.6, 0, 1.0, 505, materials.warmStone, 'Place Royale base cornice');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

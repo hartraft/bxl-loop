@@ -2746,3 +2746,7 @@ testCase('a cap finishes the south avant-corps cornice', () => {
 testCase('a projecting eave band rings the south avant-corps roof', () => {
   assert.match(palace, /'South avant-corps roof eave'/);
 });
+
+testCase('a projecting base cornice sits above the Place Royale plinth', () => {
+  assert.match(palace, /'Place Royale base cornice'/);
+});
