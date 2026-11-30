@@ -7617,6 +7617,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Gilded mid panels fill the garden railing between each pair of posts.
+    for (let px = -31.5; px <= 33; px += 3) {
+      box(g, 2.7, 0.3, 0.06, px, 0.86, 14, gilded, 'Gilded garden railing mid panel');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
