@@ -7627,6 +7627,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.3, 0.5, 1.2, side * 2.6, 11.6, centralFace + 1.1, moulding, 'Central balcony flower box cap');
     }
+
+    // Scroll finials finish the outer ends of the perron side rails.
+    for (const side of [-1, 1]) {
+      mesh(g, new THREE.SphereGeometry(0.18, 8, 6), bronze, side * 8.9, 1.7, centralFace + 0.6, 'Perron side rail scroll');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

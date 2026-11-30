@@ -3348,3 +3348,7 @@ testCase('gilded mid panels fill the garden railing', () => {
 testCase('end caps close the central balcony flower box', () => {
   assert.match(palace, /'Central balcony flower box cap'/);
 });
+
+testCase('scrolls finish the perron side rails', () => {
+  assert.match(palace, /'Perron side rail scroll'/);
+});
