@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 20;
+const EXPECTED_ROUNDS = 40;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -123,4 +123,43 @@ testCase('rounds 18-20: cornices at 16.1 / 24.1 m and the tower blue-stone plint
   assert.match(gdn, /box\(g, 210, 0\.8, 0\.9, 0, 16\.1, 0\.4, materials\.paleStone, 'GdN west facade main cornice'/);
   assert.match(gdn, /box\(g, 70, 0\.8, 0\.9, 0, 24\.1, 0\.4, materials\.paleStone, 'GdN central body cornice'/);
   assert.match(gdn, /box\(g, 14, 2, 14\.6, 98, 1, -11, materials\.blueStone, 'GdN clock tower blue-stone plinth/);
+});
+
+testCase('rounds 21-25: west facade glazing — 84 windows, surrounds, sills, mullions, transoms', () => {
+  assert.match(gdn, /new THREE\.InstancedMesh\(new THREE\.BoxGeometry\(1\.8, 2\.4, 0\.15\), materials\.glass, 84\)/);
+  assert.match(gdn, /win\.count = w; win\.name = 'GdN west facade windows \(28 travees x 3 etages\)'/);
+  assert.match(gdn, /if \(Math\.abs\(x\) < 7\) continue; \/\/ portal bays stay open/);
+  assert.match(gdn, /fr\.count = w; fr\.name = 'GdN west facade window stone surrounds'/);
+  assert.match(gdn, /si\.name = 'GdN west facade window sills \(appuis\)'/);
+  assert.match(gdn, /mu\.name = 'GdN west facade window mullions \(meneaux\)'/);
+  assert.match(gdn, /tr\.name = 'GdN west facade window transoms \(impostes\)'/);
+});
+
+testCase('rounds 26-28: main portal surround, glazed doors + fanlight, concrete V-canopy', () => {
+  assert.match(gdn, /box\(g, 14, 6, 1\.0, 0, 3, 0\.5, materials\.paleStone, 'GdN main portal stone surround/);
+  assert.match(gdn, /box\(g, 5\.4, 4\.2, 0\.2, 0, 2\.4, 0\.95, materials\.glass, 'GdN main portal glazed doors'/);
+  assert.match(gdn, /box\(g, 5\.4, 1\.2, 0\.2, 0, 5\.1, 0\.95, materials\.glass, 'GdN main portal fanlight/);
+  assert.match(gdn, /mesh\(g, v, materials\.concrete, 0, 6\.2, 3\.2, 'GdN portal concrete V-canopy/);
+});
+
+testCase('rounds 29-31: side entrances at +-70, portal steps, blue-stone threshold', () => {
+  assert.match(gdn, /for \(const sx of \[-70, 70\]\) \{/);
+  assert.match(gdn, /'GdN side entrance portal ' \+ \(sx < 0 \? 'west' : 'east'\)/);
+  assert.match(gdn, /for \(let i = 0; i < 3; i\+\+\) box\(g, 14 - i \* 1\.2/);
+  assert.match(gdn, /box\(g, 14, 0\.12, 1\.0, 0, 0\.06, 1\.7, materials\.blueStone, 'GdN portal blue-stone threshold'/);
+});
+
+testCase('rounds 32-34: bilingual name cartouche, enamel street plaque, 2025 heritage plaque', () => {
+  assert.match(gdn, /'GdN bilingual name cartouche BRUXELLES-NORD \/ BRUSSEL-NOORD'/);
+  assert.match(gdn, /'GdN enamel street plaque rue du Progres \/ Vooruitgangstraat'/);
+  assert.match(gdn, /'GdN 2025 protected-monument plaque \(patrimoine remarquable\)'/);
+});
+
+testCase('rounds 35-40: clerestory glazing + piers, downpipes, facade lamps, fanlight bars, kick plates', () => {
+  assert.match(gdn, /cl\.count = 15; cl\.name = 'GdN central body clerestory glazing/);
+  assert.match(gdn, /cp\.count = 16; cp\.name = 'GdN central body clerestory piers'/);
+  assert.match(gdn, /'GdN downpipe north end'/);
+  assert.match(gdn, /'GdN facade lamp east of portal'/);
+  assert.match(gdn, /'GdN side entrance fanlight bar ' \+ \(sx < 0 \? 'west' : 'east'\)/);
+  assert.match(gdn, /'GdN portal kick plate east leaf'/);
 });

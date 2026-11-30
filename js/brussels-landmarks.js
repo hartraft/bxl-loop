@@ -12834,6 +12834,132 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 70, 0.8, 0.9, 0, 24.1, 0.4, materials.paleStone, 'GdN central body cornice');
     // Round 20: blue-stone plinth under the clock tower, marking the tower base on the facade line.
     box(g, 14, 2, 14.6, 98, 1, -11, materials.blueStone, 'GdN clock tower blue-stone plinth (pierre bleue)');
+    // Round 21: west facade window grid — 28 bays x 3 floors of 1.8 x 2.4 m glazing between the
+    // piers (the two central bays stay open for the main portal). Glass glows at night like the hall.
+    {
+      const win = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 2.4, 0.15), materials.glass, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 4.8 + f * 4.8, 0.42); d.updateMatrix(); win.setMatrixAt(w++, d.matrix);
+      }
+      win.count = w; win.name = 'GdN west facade windows (28 travees x 3 etages)';
+      g.add(win);
+    }
+    // Round 22: pale-stone window surrounds (encadrements) for the same 84 windows.
+    {
+      const fr = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 2.8, 0.25), materials.paleStone, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 4.8 + f * 4.8, 0.32); d.updateMatrix(); fr.setMatrixAt(w++, d.matrix);
+      }
+      fr.count = w; fr.name = 'GdN west facade window stone surrounds';
+      g.add(fr);
+    }
+    // Round 23: projecting stone sills under every window.
+    {
+      const si = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.18, 0.5), materials.paleStone, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 3.55 + f * 4.8, 0.5); d.updateMatrix(); si.setMatrixAt(w++, d.matrix);
+      }
+      si.count = w; si.name = 'GdN west facade window sills (appuis)';
+      g.add(si);
+    }
+    // Round 24: centre mullions dividing each window into two lights.
+    {
+      const mu = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 2.4, 0.2), materials.dark, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 4.8 + f * 4.8, 0.46); d.updateMatrix(); mu.setMatrixAt(w++, d.matrix);
+      }
+      mu.count = w; mu.name = 'GdN west facade window mullions (meneaux)';
+      g.add(mu);
+    }
+    // Round 25: transom bars across each window head.
+    {
+      const tr = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.12, 0.2), materials.dark, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 5.85 + f * 4.8, 0.46); d.updateMatrix(); tr.setMatrixAt(w++, d.matrix);
+      }
+      tr.count = w; tr.name = 'GdN west facade window transoms (impostes)';
+      g.add(tr);
+    }
+    // Round 26: the main portal — a 14 x 6 m natural-stone surround framing the central entrance.
+    box(g, 14, 6, 1.0, 0, 3, 0.5, materials.paleStone, 'GdN main portal stone surround (portail central)');
+    // Round 27: portal glazed double doors + fanlight transom (verriere d'entree).
+    box(g, 5.4, 4.2, 0.2, 0, 2.4, 0.95, materials.glass, 'GdN main portal glazed doors');
+    box(g, 5.4, 1.2, 0.2, 0, 5.1, 0.95, materials.glass, 'GdN main portal fanlight (imposte)');
+    box(g, 0.18, 4.2, 0.25, 0, 2.4, 0.98, materials.dark, 'GdN main portal centre stile');
+    // Round 28: the first long concrete V-canopy over the portal (auvent de beton en V).
+    {
+      const v = new THREE.BufferGeometry();
+      v.setAttribute('position', new THREE.Float32BufferAttribute([
+        -8, 0, 0, 8, 0, 0, 0, -1.6, 5.2,
+        -8, 0, 0, 0, -1.6, 5.2, 8, 0, 0
+      ], 3));
+      v.setIndex([0, 1, 2, 3, 4, 5]); v.computeVertexNormals();
+      mesh(g, v, materials.concrete, 0, 6.2, 3.2, 'GdN portal concrete V-canopy (auvent de beton en V)');
+    }
+    // Round 29: two side entrances at x = +-70, smaller stone portals with glazed doors.
+    for (const sx of [-70, 70]) {
+      box(g, 6, 4.4, 0.8, sx, 2.2, 0.5, materials.paleStone, 'GdN side entrance portal ' + (sx < 0 ? 'west' : 'east'));
+      box(g, 3.2, 3.0, 0.18, sx, 1.8, 0.85, materials.glass, 'GdN side entrance glazed door ' + (sx < 0 ? 'west' : 'east'));
+    }
+    // Round 30: three stone steps down from the portal to the forecourt.
+    for (let i = 0; i < 3; i++) box(g, 14 - i * 1.2, 0.18, 0.5, 0, 0.09 + i * 0.18, 1.2 + (2 - i) * 0.5, materials.paleStone, 'GdN portal step ' + (i + 1));
+    // Round 31: blue-stone threshold slab at the portal foot (pierre bleue).
+    box(g, 14, 0.12, 1.0, 0, 0.06, 1.7, materials.blueStone, 'GdN portal blue-stone threshold');
+    // Round 32: bilingual station name cartouche above the portal — "BRUXELLES-NORD / BRUSSEL-NOORD"
+    // (the station's official bilingual name, en.wikipedia naming section).
+    box(g, 16, 1.4, 0.3, 0, 7.6, 0.4, materials.dark, 'GdN bilingual name cartouche BRUXELLES-NORD / BRUSSEL-NOORD');
+    box(g, 15.4, 0.9, 0.34, 0, 7.6, 0.4, materials.plaster, 'GdN name cartouche lettering panel');
+    // Round 33: blue enamel street-name plaque "RUE DU PROGRES / VOORUITGANGSTRAAT" on the facade.
+    box(g, 2.6, 0.7, 0.12, -12, 3.4, 0.42, materials.enamelBlue, 'GdN enamel street plaque rue du Progres / Vooruitgangstraat');
+    // Round 34: bronze heritage plaque for the 2025 protected-monument ensemble (RTBF/BX1/VRT 2025).
+    box(g, 1.4, 0.9, 0.1, 12, 3.4, 0.42, materials.bronze, 'GdN 2025 protected-monument plaque (patrimoine remarquable)');
+    // Round 35: clerestory glazing row on the high central body, y 17..23 (salle des pas perdus light).
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 5.4, 0.15), materials.glass, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-33 + i * 4.8, 20.5, 0.42); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 15; cl.name = 'GdN central body clerestory glazing (salle des pas perdus)';
+      g.add(cl);
+    }
+    // Round 36: central body pier strips between the clerestory lights.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 8, 0.5), materials.paleStone, 16);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 16; i++) { d.position.set(-35.4 + i * 4.8, 20, 0.35); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 16; cp.name = 'GdN central body clerestory piers';
+      g.add(cp);
+    }
+    // Round 37: downpipes at both facade ends.
+    mesh(g, new THREE.CylinderGeometry(0.12, 0.12, 16, 8), materials.dark, -105.5, 8, 0.3, 'GdN downpipe north end');
+    mesh(g, new THREE.CylinderGeometry(0.12, 0.12, 16, 8), materials.dark, 105.5, 8, 0.3, 'GdN downpipe south end');
+    // Round 38: wall-mounted facade lamps flanking the portal.
+    mesh(g, new THREE.CylinderGeometry(0.18, 0.24, 0.7, 10), materials.bronze, -8.2, 5.6, 0.7, 'GdN facade lamp west of portal');
+    mesh(g, new THREE.CylinderGeometry(0.18, 0.24, 0.7, 10), materials.bronze, 8.2, 5.6, 0.7, 'GdN facade lamp east of portal');
+    // Round 39: fanlight bars over the side entrance doors.
+    for (const sx of [-70, 70]) box(g, 3.2, 0.1, 0.2, sx, 3.4, 0.88, materials.dark, 'GdN side entrance fanlight bar ' + (sx < 0 ? 'west' : 'east'));
+    // Round 40: stainless kick plates on the portal door leaves.
+    box(g, 2.6, 0.5, 0.24, -1.35, 0.45, 0.98, materials.dark, 'GdN portal kick plate west leaf');
+    box(g, 2.6, 0.5, 0.24, 1.35, 0.45, 0.98, materials.dark, 'GdN portal kick plate east leaf');
     // __GDN_ROUNDS__
   });
 
