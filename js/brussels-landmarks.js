@@ -11152,6 +11152,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 0.9, 0.4, side * 34.8, qy, 496.0, materials.warmStone, 'Place Royale facade quoin');
       }
     }
+
+    // A bridle reins the horse of the Godfrey statue.
+    box(g, 0.1, 0.7, 0.1, 0, 6.6, 500.9, materials.gold, 'Godfrey horse bridle');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
