@@ -10986,6 +10986,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 6; i++) {
       box(g, 1.2, 3.6, 1.2, -204, 1.8, -6 + i * 12, materials.paleStone, 'Academy Rue Ducale wall pier');
     }
+
+    // Hoods cap the BELvue north-face windows.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.6, 0.18, 0.35, 168 - 13 + i * 6.5, 13.5, 50.1, materials.warmStone, 'BELvue north window hood');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
