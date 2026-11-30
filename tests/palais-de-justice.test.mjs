@@ -132,6 +132,12 @@ test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur gr
   assert.ok(Math.abs(Math.abs(grilles[0].x) - grilles[0].hx - 8) < 1e-9, 'central gate |x|<8 left traversable');
 });
 
+test('series 2 round 1: TEMPORE lanterns line the parvis edges (Brussels Art Deco signature)', () => {
+  assert.ok(palace.includes("'Place Poelaert TEMPORE lanterne cap (Art Deco)'"), 'TEMPORE lanterns around Place Poelaert');
+  const lamps = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => c.name === 'place Poelaert lanterne pole');
+  assert.ok(lamps.length >= 20, 'lantern poles have colliders');
+});
+
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {
   assert.ok(palace.includes('for (const m of [stone, light, weathered, ochre])'));
   assert.ok(palace.includes('facadeWashMats.push(m);'), 'floodlit facades after dark');

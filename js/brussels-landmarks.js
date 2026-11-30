@@ -15810,6 +15810,20 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Sett courses (pierre bleue) laid across the vast paved parvis, as on the real place.
     for (let x = -72; x <= 72; x += 9) box(g, 0.9, 0.36, 70, x, 0.17, 126, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
     for (let z = 94; z <= 158; z += 9) box(g, 148, 0.36, 0.9, 0, 0.17, z, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
+    // Brussels' signature Art Deco TEMPORE lanterne (Schréder, Sibelga heritage programme)
+    // lining the parvis edges.
+    const lampIron = new THREE.MeshStandardMaterial({ color: 0x2c2f31, roughness: 0.6, metalness: 0.5 });
+    const lampGlass = new THREE.MeshStandardMaterial({ color: 0xfff3d0, roughness: 0.3, emissive: new THREE.Color(0x000000) });
+    nightGlowMats.push(lampGlass);
+    const lampXs = [];
+    for (const lx of [-72, 72]) for (let z = 98; z <= 158; z += 12) lampXs.push([lx, z]);
+    for (let x = -60; x <= 60; x += 15) lampXs.push([x, 158]);
+    for (const [lx, lz] of lampXs) {
+      cylinder(g, 0.09, 0.13, 4.6, lx, 2.6, lz, lampIron, 8);
+      cylinder(g, 0.34, 0.12, 0.5, lx, 5.05, lz, lampIron, 8);
+      cylinder(g, 0.26, 0.2, 0.75, lx, 5.6, lz, lampGlass, 8);
+      mesh(g, new THREE.ConeGeometry(0.34, 0.45, 8), lampIron, lx, 6.2, lz, 'Place Poelaert TEMPORE lanterne cap (Art Deco)');
+    }
     // Balustrade of the belvédère de la Place Poelaert along the west and north esplanade
     // edges — the déambulatoire 63 m above the lower city (fr.wikipedia, Belvédère).
     // The rail leaves openings around the twin Poelaert lift shafts (z 114..128).

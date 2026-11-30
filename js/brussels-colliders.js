@@ -72,6 +72,13 @@ palaisDeJustice.push({ name: 'belvedere rail west north run', x: 88.5, z: 146, h
 palaisDeJustice.push({ name: 'belvedere rail west south run', x: 88.5, z: 110, hx: 0.4, hz: 4, maxY: 1.7 });
 palaisDeJustice.push({ name: 'belvedere rail north run', x: 73.5, z: 161.8, hx: 15.5, hz: 0.4, maxY: 1.7 });
 palaisDeJustice.push({ name: 'belvedere rail corner', x: 88.5, z: 161.8, hx: 0.5, hz: 0.5, maxY: 1.7 });
+// TEMPORE lantern poles lining the parvis edges.
+for (const lx of [-72, 72]) for (let z = 98; z <= 158; z += 12) {
+  palaisDeJustice.push({ name: 'place Poelaert lanterne pole', x: lx, z, hx: 0.25, hz: 0.25, maxY: 6.4 });
+}
+for (let x = -60; x <= 60; x += 15) {
+  palaisDeJustice.push({ name: 'place Poelaert lanterne pole', x, z: 158, hx: 0.25, hz: 0.25, maxY: 6.4 });
+}
 
 const montDesArts = [
   // Underground garage perimeter only; do not fill the garden deck with one solid collider.
