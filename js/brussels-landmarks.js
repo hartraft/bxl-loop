@@ -11519,6 +11519,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.22, 5, 0.28, wx + side * 1.3, 6, -72.9, materials.warmStone, 'Royal Stables main range window reveal');
       }
     }
+
+    // A cap strip finishes the top rail of the Place du Trône fence.
+    box(g, 70.3, 0.12, 0.55, -120, 2.62, -46, materials.paleStone, 'Place du Trône fence top cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
