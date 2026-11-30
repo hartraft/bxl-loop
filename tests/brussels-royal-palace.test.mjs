@@ -4554,3 +4554,7 @@ testCase('Place Royale window reveals', () => {
 testCase('Place Royale colonnade base caps', () => {
   assert.match(palace, /'Place Royale colonnade base cap'/);
 });
+
+testCase('Godfrey pedestal side plaque', () => {
+  assert.match(palace, /'Godfrey pedestal side plaque'/);
+});

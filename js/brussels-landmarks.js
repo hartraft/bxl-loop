@@ -11549,6 +11549,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 7.4, 0.1, 61.4, side * 36, 0.34, 500, materials.warmStone, 'Place Royale colonnade base cap');
     }
+
+    // A side dedication plaque adorns the Godfrey pedestal.
+    box(g, 0.1, 0.9, 2.2, 3.06, 3, 500, materials.bronze, 'Godfrey pedestal side plaque');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
