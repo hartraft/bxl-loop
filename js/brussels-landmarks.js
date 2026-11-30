@@ -10766,6 +10766,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A second sett crosswalk crosses the Rue Royale near the Place Royale.
     box(g, 14, 0.06, 3, 0, 0.06, 498, materials.pavingB, 'Rue Royale north crosswalk');
+
+    // A crown tops the lamp standard in the Place Royale square.
+    mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.glass, 0, 5.6, 483, 'Place Royale square lamp crown');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

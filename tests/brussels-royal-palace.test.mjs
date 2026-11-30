@@ -3944,3 +3944,7 @@ testCase('Park avenue kerbs', () => {
 testCase('Rue Royale north crosswalk', () => {
   assert.match(palace, /'Rue Royale north crosswalk'/);
 });
+
+testCase('Place Royale square lamp crown', () => {
+  assert.match(palace, /'Place Royale square lamp crown'/);
+});
