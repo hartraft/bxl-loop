@@ -1451,3 +1451,9 @@ test('rounds 644-663: square batch C — course chamfers, kerb bolts, sign mid c
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 664-683: guild-house set D — gable edge coping, reveal shelves, arch gold lines, fanlight side bars, modillion tips, plinth drip channels, attic gold surrounds, ridge gold pins, valance ties, sign chains, shutter mid rails, oculus diagonals, pier top rings, pot smoke caps, fanlight hub, course mid balls, pediment gold frame, sill gold drops, eave drip line, threshold strip', () => {
+  for (const s of ["' gable edge coping left'", "' window reveal bottom shelves'", "' arcade arch inner gold lines'", "' fanlight side bars'", "' modillion gold tips'", "' plinth side drip channels'", "' attic window gold surrounds'", "' roof ridge gold pins'", "' valance side ties'", "' shop sign side chains'", "' shutter mid rails'", "' oculus gold diagonals'", "' arcade pier top gold rings'", "' chimney pot smoke caps'", "' fanlight gold hub'", "' string course gold mid balls'", "' pediment inner gold frame top'", "' sill center gold drops'", "' eave gold drip line'", "' threshold gold strip'"]) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});

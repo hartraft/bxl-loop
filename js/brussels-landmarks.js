@@ -2013,6 +2013,129 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 2; i++) for (const r of [0, 1]) { gd11.position.set((i === 0 ? -1 : 1) * (width / 2 - 0.25), 4 + r * 7, 0.3); gd11.updateMatrix(); ob.setMatrixAt(i * 2 + r, gd11.matrix); }
       ob.count = 4; ob.name = name + ' downpipe offset brackets'; root.add(ob);
     }
+    const gd12 = new THREE.Object3D();
+    // R664: gable edge stone coping.
+    box(root, 0.18, 0.1, gableHeight + 0.8, -width / 4, height + (gableHeight + 0.8) / 2, 0.1, materials.warmStone, name + ' gable edge coping left');
+    box(root, 0.18, 0.1, gableHeight + 0.8, width / 4, height + (gableHeight + 0.8) / 2, 0.1, materials.warmStone, name + ' gable edge coping right');
+    // R665: window reveal bottom shelves.
+    {
+      const bs2 = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.08, 0.2), stone, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd12.position.set(wx, wy - 0.85, 0.18); gd12.updateMatrix(); bs2.setMatrixAt(n++, gd12.matrix); }
+      }
+      bs2.count = n; bs2.name = name + ' window reveal bottom shelves'; root.add(bs2);
+    }
+    // R666: arcade arch inner gold lines.
+    {
+      const ig = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.05, 0.06), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd12.position.set(wx, 3.42, 0.5); gd12.updateMatrix(); ig.setMatrixAt(bay, gd12.matrix); }
+      ig.count = bays; ig.name = name + ' arcade arch inner gold lines'; root.add(ig);
+    }
+    // R667: door fanlight side bars.
+    {
+      const fs2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.8, 0.04), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set((i === 0 ? -1 : 1) * 0.4, 3.02, 0.5); gd12.updateMatrix(); fs2.setMatrixAt(i, gd12.matrix); }
+      fs2.count = 2; fs2.name = name + ' fanlight side bars'; root.add(fs2);
+    }
+    // R668: cornice modillion gold tips.
+    {
+      const mt3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, modillionCount);
+      for (let i = 0; i < modillionCount; i++) { gd12.position.set(-width / 2 + 0.5 + i * (width - 1) / (modillionCount - 1), height - 0.95, 0.36); gd12.updateMatrix(); mt3.setMatrixAt(i, gd12.matrix); }
+      mt3.count = modillionCount; mt3.name = name + ' modillion gold tips'; root.add(mt3);
+    }
+    // R669: plinth side drip channels.
+    {
+      const dc = new THREE.InstancedMesh(new THREE.BoxGeometry(width - 0.2, 0.04, 0.06), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set(0, 1.34, 0.18 + i * 0.1); gd12.updateMatrix(); dc.setMatrixAt(i, gd12.matrix); }
+      dc.count = 2; dc.name = name + ' plinth side drip channels'; root.add(dc);
+    }
+    // R670: gable attic window gold surrounds.
+    {
+      const ga = new THREE.InstancedMesh(new THREE.BoxGeometry(0.58, 0.78, 0.05), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set((i === 0 ? -1 : 1) * 0.55, height + 1.25, 0.15); gd12.updateMatrix(); ga.setMatrixAt(i, gd12.matrix); }
+      ga.count = 2; ga.name = name + ' attic window gold surrounds'; root.add(ga);
+    }
+    // R671: roof ridge gold pins.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { gd12.position.set(-width / 4 + i * width / 8, height + 0.55, -depth / 2); gd12.updateMatrix(); rp.setMatrixAt(i, gd12.matrix); }
+      rp.count = 5; rp.name = name + ' roof ridge gold pins'; root.add(rp);
+    }
+    // R672: awning valance side ties.
+    {
+      const vt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.4, 0.03), materials.dark, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd12.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 3.45, 1.6); gd12.updateMatrix(); vt.setMatrixAt(n++, gd12.matrix); }
+      }
+      vt.count = n; vt.name = name + ' valance side ties'; root.add(vt);
+    }
+    // R673: shop sign side chains.
+    {
+      const sc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.5, 0.03), materials.bronze, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set((i === 0 ? -1 : 1) * 0.3, 3.45, 0.85); gd12.updateMatrix(); sc.setMatrixAt(i, gd12.matrix); }
+      sc.count = 2; sc.name = name + ' shop sign side chains'; root.add(sc);
+    }
+    // R674: window shutter mid rails.
+    {
+      const mr = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.05, 0.06), materials.dark, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd12.position.set(wx, wy, 0.1); gd12.updateMatrix(); mr.setMatrixAt(n++, gd12.matrix); }
+      }
+      mr.count = n; mr.name = name + ' shutter mid rails'; root.add(mr);
+    }
+    // R675: gable oculus gold cross diagonal.
+    {
+      const od2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.04), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd12.position.set(0, height + 1.6, 0.17); gd12.rotation.z = (i === 0 ? 1 : -1) * 0.7; gd12.updateMatrix(); od2.setMatrixAt(i, gd12.matrix); gd12.rotation.z = 0; }
+      od2.count = 2; od2.name = name + ' oculus gold diagonals'; root.add(od2);
+    }
+    // R676: arcade pier top gold rings.
+    {
+      const tr2 = new THREE.InstancedMesh(new THREE.TorusGeometry(0.24, 0.03, 6, 12).rotateX(Math.PI / 2), materials.gold, bays * 2);
+      let n = 0;
+      for (let bay = 0; bay < bays; bay++) {
+        const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1);
+        for (const side of [-1, 1]) { gd12.position.set(wx + side * ((width - 2.8) / bays / 2 - 0.1), 3.36, 0.44); gd12.updateMatrix(); tr2.setMatrixAt(n++, gd12.matrix); }
+      }
+      tr2.count = n; tr2.name = name + ' arcade pier top gold rings'; root.add(tr2);
+    }
+    // R677: chimney pot smoke caps (discs over the pots).
+    {
+      const sc2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 8), materials.dark, 4);
+      for (let i = 0; i < 4; i++) { const side = i < 2 ? -1 : 1; gd12.position.set(side * (width / 2 - 1.6) + (i % 2 ? 0.12 : -0.12), height + 2.36, -depth / 2 + 1.6); gd12.updateMatrix(); sc2.setMatrixAt(i, gd12.matrix); }
+      sc2.count = 4; sc2.name = name + ' chimney pot smoke caps'; root.add(sc2);
+    }
+    // R678: door fanlight gold hub.
+    mesh(root, new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 0, 3.02, 0.5, name + ' fanlight gold hub');
+    // R679: string course gold mid balls.
+    {
+      const mb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, floors);
+      for (let floor = 2; floor <= floors; floor++) { const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1)); gd12.position.set(0, wy - 1.24, 0.22); gd12.updateMatrix(); mb.setMatrixAt(floor - 2, gd12.matrix); }
+      mb.count = floors - 1; mb.name = name + ' string course gold mid balls'; root.add(mb);
+    }
+    // R680: gable pediment inner gold frame.
+    box(root, Math.min(2.8, width - 4.2), 0.06, 0.05, 0, height + 0.7, 0.18, materials.gold, name + ' pediment inner gold frame top');
+    box(root, Math.min(2.8, width - 4.2), 0.06, 0.05, 0, height + 0.12, 0.18, materials.gold, name + ' pediment inner gold frame bottom');
+    // R681: window sill center gold drops.
+    {
+      const cd4 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.06, 0.18, 6), materials.gold, bays * floors);
+      let n = 0;
+      for (let floor = 1; floor <= floors; floor++) {
+        const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1));
+        for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd12.position.set(wx, wy - 0.86, 0.22); gd12.updateMatrix(); cd4.setMatrixAt(n++, gd12.matrix); }
+      }
+      cd4.count = n; cd4.name = name + ' sill center gold drops'; root.add(cd4);
+    }
+    // R682: roof eave gold drip line.
+    box(root, width + 0.8, 0.04, 0.06, 0, height + 0.14, 0.4, materials.gold, name + ' eave gold drip line');
+    // R683: door threshold gold strip.
+    box(root, 1.2, 0.04, 0.05, 0, 0.08, 0.62, materials.gold, name + ' threshold gold strip');
     return root;
   }
 
