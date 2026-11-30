@@ -7545,6 +7545,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // A projecting sill band sits under every wing window of both registers.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (const f of [[9.9, 3.55], [16.0, 3.0]]) {
+          box(g, 2.6, 0.22, 0.3, bx, f[0] - f[1] / 2 - 0.11, facadeZ + 0.14, ashlar, 'Wing window sill band');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
