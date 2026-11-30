@@ -1381,4 +1381,17 @@ testCase('rounds 2501-2550: dome glazing panes per pane (verriere 1893): 24 mull
   assert.ok(source.includes("Bourse dome rib segments (arcs transversaux)"), 'missing mesh name: Bourse dome rib segments (arcs transversaux)');
 });
 
+testCase('rounds 2551-2600: lantern: per-pane glazing, cornice dentils, base moulding (lanterneau circulaire)', () => {
+  for (let r = 2551; r <= 2600; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse lantern per-pane glazing (vitres du lanterneau)"), 'missing mesh name: Bourse lantern per-pane glazing (vitres du lanterneau)');
+  assert.ok(source.includes("Bourse lantern cornice dentils"), 'missing mesh name: Bourse lantern cornice dentils');
+  assert.ok(source.includes("Bourse lantern base moulding ring"), 'missing mesh name: Bourse lantern base moulding ring');
+  assert.ok(source.includes("Bourse Brunfaut 1893 great skylight glazing bars (verriere de la salle des pas perdus)"), 'missing mesh name: Bourse Brunfaut 1893 great skylight glazing bars (verriere de la salle des pas perdus)');
+  assert.ok(source.includes("Bourse Brunfaut skylight frame ribs"), 'missing mesh name: Bourse Brunfaut skylight frame ribs');
+  assert.ok(source.includes("Bourse 1927 Malfait N-S walkway glass floors (passerelles beton et verre)"), 'missing mesh name: Bourse 1927 Malfait N-S walkway glass floors (passerelles beton et verre)');
+  assert.ok(source.includes("Bourse 1927 walkway railings"), 'missing mesh name: Bourse 1927 walkway railings');
+  assert.ok(source.includes("Bourse roof hatches (trappes de toit)"), 'missing mesh name: Bourse roof hatches (trappes de toit)');
+  assert.ok(source.includes("Bourse roof vents (ventilations)"), 'missing mesh name: Bourse roof vents (ventilations)');
+});
+
 // __MORE_BOURSE_TESTS__

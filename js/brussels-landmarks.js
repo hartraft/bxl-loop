@@ -25939,6 +25939,209 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2551-2600: lantern: per-pane glazing, cornice dentils, base moulding (lanterneau circulaire)
+    // A001/31241 (lanterneau circulaire); PR #137 rounds 105/106
+    {
+      const arr14_2551_0 = [
+        // Round 2551: lantern pane 1/8 at azimuth 23 deg
+        [1.531, 53.2, 3.696, 0, -0.393, 0],
+        // Round 2552: lantern pane 2/8 at azimuth 68 deg
+        [3.696, 53.2, 1.531, 0, -1.178, 0],
+        // Round 2553: lantern pane 3/8 at azimuth 113 deg
+        [3.696, 53.2, -1.531, 0, -1.963, 0],
+        // Round 2554: lantern pane 4/8 at azimuth 158 deg
+        [1.531, 53.2, -3.696, 0, -2.749, 0],
+        // Round 2555: lantern pane 5/8 at azimuth 202 deg
+        [-1.531, 53.2, -3.696, 0, -3.534, 0],
+        // Round 2556: lantern pane 6/8 at azimuth 247 deg
+        [-3.696, 53.2, -1.531, 0, -4.32, 0],
+        // Round 2557: lantern pane 7/8 at azimuth 293 deg
+        [-3.696, 53.2, 1.531, 0, -5.105, 0],
+        // Round 2558: lantern pane 8/8 at azimuth 337 deg
+        [-1.531, 53.2, 3.696, 0, -5.89, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 3.6, 0.05), materials.glass, arr14_2551_0.length);
+        const dummy = new THREE.Object3D();
+        arr14_2551_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr14_2551_0.length;
+        im.name = 'Bourse lantern per-pane glazing (vitres du lanterneau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr15_2551_1 = [
+        // Round 2559: lantern cornice dentil 1/8 at 0 deg
+        [0, 56.7, 4.85],
+        // Round 2560: lantern cornice dentil 2/8 at 45 deg
+        [3.429, 56.7, 3.429],
+        // Round 2561: lantern cornice dentil 3/8 at 90 deg
+        [4.85, 56.7, 0],
+        // Round 2562: lantern cornice dentil 4/8 at 135 deg
+        [3.429, 56.7, -3.429],
+        // Round 2563: lantern cornice dentil 5/8 at 180 deg
+        [0, 56.7, -4.85],
+        // Round 2564: lantern cornice dentil 6/8 at 225 deg
+        [-3.429, 56.7, -3.429],
+        // Round 2565: lantern cornice dentil 7/8 at 270 deg
+        [-4.85, 56.7, 0],
+        // Round 2566: lantern cornice dentil 8/8 at 315 deg
+        [-3.429, 56.7, 3.429],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.2, 0.18), materials.warmStone, arr15_2551_1.length);
+        const dummy = new THREE.Object3D();
+        arr15_2551_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr15_2551_1.length;
+        im.name = 'Bourse lantern cornice dentils';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr16_2551_2 = [
+        // Round 2567: base moulding ring at the foot of the lantern
+        [0, 49.6, 0, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(4.55, 0.1, 6, 18), materials.warmStone, arr16_2551_2.length);
+        const dummy = new THREE.Object3D();
+        arr16_2551_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr16_2551_2.length;
+        im.name = 'Bourse lantern base moulding ring';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr17_2551_3 = [
+        // Round 2568: skylight glazing bar 1/12 along the roof ridge (verriere Brunfaut 1893)
+        [-14, 30.6, 0],
+        // Round 2569: skylight glazing bar 2/12 along the roof ridge (verriere Brunfaut 1893)
+        [-11.45, 30.6, 0],
+        // Round 2570: skylight glazing bar 3/12 along the roof ridge (verriere Brunfaut 1893)
+        [-8.9, 30.6, 0],
+        // Round 2571: skylight glazing bar 4/12 along the roof ridge (verriere Brunfaut 1893)
+        [-6.35, 30.6, 0],
+        // Round 2572: skylight glazing bar 5/12 along the roof ridge (verriere Brunfaut 1893)
+        [-3.8, 30.6, 0],
+        // Round 2573: skylight glazing bar 6/12 along the roof ridge (verriere Brunfaut 1893)
+        [-1.25, 30.6, 0],
+        // Round 2574: skylight glazing bar 7/12 along the roof ridge (verriere Brunfaut 1893)
+        [1.3, 30.6, 0],
+        // Round 2575: skylight glazing bar 8/12 along the roof ridge (verriere Brunfaut 1893)
+        [3.85, 30.6, 0],
+        // Round 2576: skylight glazing bar 9/12 along the roof ridge (verriere Brunfaut 1893)
+        [6.4, 30.6, 0],
+        // Round 2577: skylight glazing bar 10/12 along the roof ridge (verriere Brunfaut 1893)
+        [8.95, 30.6, 0],
+        // Round 2578: skylight glazing bar 11/12 along the roof ridge (verriere Brunfaut 1893)
+        [11.5, 30.6, 0],
+        // Round 2579: skylight glazing bar 12/12 along the roof ridge (verriere Brunfaut 1893)
+        [14.05, 30.6, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.1, 1.1), materials.glass, arr17_2551_3.length);
+        const dummy = new THREE.Object3D();
+        arr17_2551_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr17_2551_3.length;
+        im.name = 'Bourse Brunfaut 1893 great skylight glazing bars (verriere de la salle des pas perdus)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr18_2551_4 = [
+        // Round 2580: skylight frame rib 1/8 at z=-5.6
+        [0, 30.7, -5.6],
+        // Round 2581: skylight frame rib 2/8 at z=-4.0
+        [0, 30.7, -4],
+        // Round 2582: skylight frame rib 3/8 at z=-2.4
+        [0, 30.7, -2.4],
+        // Round 2583: skylight frame rib 4/8 at z=-0.8
+        [0, 30.7, -0.8],
+        // Round 2584: skylight frame rib 5/8 at z=0.8
+        [0, 30.7, 0.8],
+        // Round 2585: skylight frame rib 6/8 at z=2.4
+        [0, 30.7, 2.4],
+        // Round 2586: skylight frame rib 7/8 at z=4.0
+        [0, 30.7, 4],
+        // Round 2587: skylight frame rib 8/8 at z=5.6
+        [0, 30.7, 5.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.25, 1.6), materials.paleStone, arr18_2551_4.length);
+        const dummy = new THREE.Object3D();
+        arr18_2551_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr18_2551_4.length;
+        im.name = 'Bourse Brunfaut skylight frame ribs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr19_2551_5 = [
+        // Round 2588: walkway glass floor north over the north corner pavilions (Malfait 1927)
+        [0, 24.4, 31],
+        // Round 2589: walkway glass floor south over the south corner pavilions (Malfait 1927)
+        [0, 24.4, -31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.8, 12), materials.glass, arr19_2551_5.length);
+        const dummy = new THREE.Object3D();
+        arr19_2551_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr19_2551_5.length;
+        im.name = 'Bourse 1927 Malfait N-S walkway glass floors (passerelles beton et verre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr20_2551_6 = [
+        // Round 2590: walkway railing west side of the south walkway
+        [-1.6, 24.9, -31],
+        // Round 2591: walkway railing west side of the north walkway
+        [-1.6, 24.9, 31],
+        // Round 2592: walkway railing east side of the south walkway
+        [1.6, 24.9, -31],
+        // Round 2593: walkway railing east side of the north walkway
+        [1.6, 24.9, 31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1, 12), materials.dark, arr20_2551_6.length);
+        const dummy = new THREE.Object3D();
+        arr20_2551_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr20_2551_6.length;
+        im.name = 'Bourse 1927 walkway railings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr21_2551_7 = [
+        // Round 2594: roof hatch at (-20, 31)
+        [-20, 28.6, 31],
+        // Round 2595: roof hatch at (20, 31)
+        [20, 28.6, 31],
+        // Round 2596: roof hatch at (-20, -31)
+        [-20, 28.6, -31],
+        // Round 2597: roof hatch at (20, -31)
+        [20, 28.6, -31],
+        // Round 2598: roof hatch at (-42, 8)
+        [-42, 28.6, 8],
+        // Round 2599: roof hatch at (42, -8)
+        [42, 28.6, -8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.5, 1.2), materials.dark, arr21_2551_7.length);
+        const dummy = new THREE.Object3D();
+        arr21_2551_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr21_2551_7.length;
+        im.name = 'Bourse roof hatches (trappes de toit)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr22_2551_8 = [
+        // Round 2600: roof vent at (-8, 20)
+        [-8, 29.2, 20],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.14, 1.1, 8), materials.dark, arr22_2551_8.length);
+        const dummy = new THREE.Object3D();
+        arr22_2551_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr22_2551_8.length;
+        im.name = 'Bourse roof vents (ventilations)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
