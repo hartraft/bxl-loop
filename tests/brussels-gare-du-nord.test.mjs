@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 900;
+const EXPECTED_ROUNDS = 925;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -1208,4 +1208,38 @@ testCase('rounds 888-900: tactile guidance network (portal->PdN, Solstice->Villo
   assert.match(surroundings, /name = 'GdN joint ring around hydrant'/);
   assert.match(surroundings, /name = 'GdN joint ring around clock pole'/);
   assert.match(surroundings, /'GdN joint ring around Au Solstice \(cercle\)'/);
+});
+
+testCase('rounds 901-912: night glow registered via nightGlowMats — lamp cores (45), plaque/cartouche/M-disc/site-sign/tunnel-sign glow, shelter + walkway + kiosk interior glow', () => {
+  assert.match(surroundings, /const surrGlow = materials\.glass\.clone\(\)/);
+  assert.match(surroundings, /nightGlowMats\.push\(surrGlow\)/);
+  assert.match(surroundings, /gc\.name = 'GdN night lamp glow cores'/);
+  assert.match(surroundings, /pg\.name = 'GdN night street plaque glow'/);
+  assert.match(surroundings, /'GdN portal cartouche night glow'/);
+  assert.match(surroundings, /'GdN kiosk M disc night glow'/);
+  assert.match(surroundings, /'GdN site sign night glow'/);
+  assert.match(surroundings, /'GdN tunnel exit sign night glow'/);
+  assert.match(surroundings, /'GdN STIB shelter interior glow'/);
+  assert.match(surroundings, /'GdN walkway night glow strip'/);
+  assert.match(surroundings, /'GdN kiosk interior night glow'/);
+  assert.match(surroundings, /cd\.name = 'GdN coach canopy night downlights'/);
+});
+
+testCase('rounds 913-925: downlight glow cores (De Lijn canopies, taxi, STIB, Albert II), newsstand + phone booth glow, walkway edge glow, Solstice/bust/tree/facade/bollard/mast glow cores, beacon + fountain water glow', () => {
+  assert.match(surroundings, /dd\.name = 'GdN De Lijn canopy night downlights'/);
+  assert.match(surroundings, /'GdN taxi canopy night downlight'/);
+  assert.match(surroundings, /'GdN STIB shelter night downlight'/);
+  assert.match(surroundings, /'GdN Albert II shelter night downlight'/);
+  assert.match(surroundings, /'GdN newsstand interior night glow'/);
+  assert.match(surroundings, /'GdN phone booth interior night glow'/);
+  assert.match(surroundings, /'GdN walkway edge glow west'/);
+  assert.match(surroundings, /ug\.name = 'GdN Solstice uplight glow cores'/);
+  assert.match(surroundings, /'GdN bust spotlight glow core'/);
+  assert.match(surroundings, /tg\.name = 'GdN PdN tree uplight glow cores'/);
+  assert.match(surroundings, /fg\.name = 'GdN facade downlight glow cores'/);
+  assert.match(surroundings, /bg\.name = 'GdN light bollard glow cores'/);
+  assert.match(surroundings, /mg\.name = 'GdN site mast glow heads'/);
+  assert.match(surroundings, /nightGlowMats\.push\(beaconGlow\)/);
+  assert.match(surroundings, /'GdN crane beacon glow core'/);
+  assert.match(surroundings, /'GdN Wallace fountain water glow'/);
 });

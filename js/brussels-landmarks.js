@@ -17519,6 +17519,129 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     cylinder(g, 0.35, 0.35, 0.04, 90, 0.32, 55, materials.dark, 10).name = 'GdN joint ring around clock pole';
     // Round 900: paving joint ring around the Au Solstice pedestal — 900-round milestone.
     mesh(g, new THREE.TorusGeometry(5.2, 0.06, 6, 28), materials.dark, 230, 0.32, 62, 'GdN joint ring around Au Solstice (cercle)').rotation.x = Math.PI / 2;
+    // Round 901: register a warm glow clone for the street/square lamp cores (lit at night).
+    const surrGlow = materials.glass.clone();
+    surrGlow.emissive = new THREE.Color(0x000000);
+    nightGlowMats.push(surrGlow);
+    {
+      const gc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.18, 8, 6), surrGlow, 45);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 8.15, 93.8); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 7.15, -125.8); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(68.8, 8.15, -140 + i * 28); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 8.15, -149.8); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (const [lx, lz] of [[200, 42], [260, 42], [200, 82], [260, 82]]) { d.position.set(lx, 7.15, lz); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 4; i++) { d.position.set(280 + i * 16, 7.15, 56); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      d.position.set(-145, 7.15, 87.5); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix);
+      for (let i = 0; i < 4; i++) { d.position.set(60, 10.2, -35 + i * 25); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      gc.count = n; gc.name = 'GdN night lamp glow cores';
+      g.add(gc);
+    }
+    // Round 902: night glow faces on the six enamel street plaques.
+    {
+      const pg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.45, 0.02), signGlow, 6);
+      const d = new THREE.Object3D();
+      const pts = [[-104, 2.2, 20.1], [100, 2.2, -124.9], [70, 2.2, -19.9], [40, 2.2, -150.9], [272, 2.2, 56.1], [190, 2.6, 60.1]];
+      pts.forEach(([x, y, z], i) => { d.position.set(x, y, z); d.updateMatrix(); pg.setMatrixAt(i, d.matrix); });
+      pg.count = 6; pg.name = 'GdN night street plaque glow';
+      g.add(pg);
+    }
+    // Round 903: night glow face of the portal name cartouche.
+    box(g, 13.6, 1.5, 0.05, 0, 13, 0.18, signGlow, 'GdN portal cartouche night glow');
+    // Round 904: night glow of the kiosk M disc.
+    mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.05, 20), signGlow, -30, 2.9, 52.65, 'GdN kiosk M disc night glow').rotation.x = Math.PI / 2;
+    // Round 905: night glow of the NOR.Bruxsels site sign.
+    box(g, 5.8, 1.5, 0.05, 20, 1.9, 90.65, signGlow, 'GdN site sign night glow');
+    // Round 906: night glow of the tunnel exit sign.
+    box(g, 2.8, 0.8, 0.05, -145, 5.6, 93.25, signGlow, 'GdN tunnel exit sign night glow');
+    // Round 907: interior glow strip of the STIB shelter.
+    box(g, 9, 0.08, 0.1, -60, 3.2, 89.6, surrGlow, 'GdN STIB shelter interior glow');
+    // Round 908: night glow strip under the covered walkway roof.
+    box(g, 80, 0.05, 0.1, 148, 3.92, 40, surrGlow, 'GdN walkway night glow strip');
+    // Round 909: interior night glow of the premetro kiosk.
+    box(g, 5, 0.1, 4.6, -30, 3.0, 50, surrGlow, 'GdN kiosk interior night glow');
+    // Round 910: downlight glow cores under the coach terminal canopy.
+    {
+      const cd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 0.2), surrGlow, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(4, 3.45, 30 + i * 10); d.updateMatrix(); cd.setMatrixAt(i, d.matrix); }
+      cd.count = 4; cd.name = 'GdN coach canopy night downlights';
+      g.add(cd);
+    }
+    // Round 911: downlight glow under the taxi canopy.
+    box(g, 0.3, 0.1, 0.3, 30, 3.05, 40, surrGlow, 'GdN taxi canopy night downlight');
+    // Round 912: downlight glow in the STIB shelter.
+    box(g, 0.3, 0.1, 0.3, -60, 3.3, 88, surrGlow, 'GdN STIB shelter night downlight');
+    // Round 913: downlight glow cores under the four De Lijn bay canopies.
+    {
+      const dd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 0.2), surrGlow, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 3.05, 70); d.updateMatrix(); dd.setMatrixAt(i, d.matrix); }
+      dd.count = 4; dd.name = 'GdN De Lijn canopy night downlights';
+      g.add(dd);
+    }
+    // Round 914: downlight glow in the bd Albert II shelter.
+    box(g, 0.3, 0.1, 0.3, 0, 2.85, -152, surrGlow, 'GdN Albert II shelter night downlight');
+    // Round 915: interior night glow of the newsstand.
+    box(g, 2.8, 2.4, 2.2, 170, 1.7, 93, surrGlow, 'GdN newsstand interior night glow');
+    // Round 916: interior night glow of the phone booth.
+    box(g, 1, 2.3, 1, -70, 1.5, 88, surrGlow, 'GdN phone booth interior night glow');
+    // Round 917: glow strips along the walkway roof edges.
+    box(g, 3.4, 0.05, 0.1, -8, 2.45, 60.2, surrGlow, 'GdN walkway edge glow west');
+    box(g, 3.4, 0.05, 0.1, -8, 2.45, 89.8, surrGlow, 'GdN walkway edge glow east');
+    // Round 918: glow cores of the Au Solstice uplights.
+    {
+      const ug = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 0.1), surrGlow, 4);
+      const d = new THREE.Object3D();
+      const pts = [[-1.8, -1.8], [1.8, -1.8], [-1.8, 1.8], [1.8, 1.8]];
+      pts.forEach(([ox, oz], i) => { d.position.set(230 + ox, 0.45, 62 + oz); d.updateMatrix(); ug.setMatrixAt(i, d.matrix); });
+      ug.count = 4; ug.name = 'GdN Solstice uplight glow cores';
+      g.add(ug);
+    }
+    // Round 919: glow core of the Bolivar bust spotlight.
+    box(g, 0.25, 0.25, 0.15, 84.5, 3.5, 55, surrGlow, 'GdN bust spotlight glow core');
+    // Round 920: glow cores of the Place du Nord tree uplights.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 0.1), surrGlow, 4);
+      const d = new THREE.Object3D();
+      const pts = [[206, 51.2], [254, 51.2], [206, 72.8], [254, 72.8]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.4, z); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); });
+      tg.count = 4; tg.name = 'GdN PdN tree uplight glow cores';
+      g.add(tg);
+    }
+    // Round 921: glow cores of the facade downlight spots.
+    {
+      const fg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.2, 0.1), surrGlow, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-100 + i * 20, 9.5, 0.35); d.updateMatrix(); fg.setMatrixAt(i, d.matrix); }
+      fg.count = 11; fg.name = 'GdN facade downlight glow cores';
+      g.add(fg);
+    }
+    // Round 922: glow cores of the forecourt light bollard heads.
+    {
+      const bg = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 6, 5), surrGlow, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 1.05, 88); d.updateMatrix(); bg.setMatrixAt(i, d.matrix); }
+      bg.count = 11; bg.name = 'GdN light bollard glow cores';
+      g.add(bg);
+    }
+    // Round 923: glow heads of the site lighting mast.
+    {
+      const mg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.55, 0.25, 0.15), surrGlow, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-96.5, 10.1, 30); d.updateMatrix(); mg.setMatrixAt(0, d.matrix);
+      d.position.set(-93.5, 10.1, 30); d.updateMatrix(); mg.setMatrixAt(1, d.matrix);
+      mg.count = 2; mg.name = 'GdN site mast glow heads';
+      g.add(mg);
+    }
+    // Round 924: blinking aviation beacon glow core (red) on the crane top.
+    const beaconGlow = materials.canvas.clone();
+    beaconGlow.emissive = new THREE.Color(0x000000);
+    nightGlowMats.push(beaconGlow);
+    mesh(g, new THREE.SphereGeometry(0.1, 8, 6), beaconGlow, 60, 43.6, 55, 'GdN crane beacon glow core');
+    // Round 925: night glow of the Wallace fountain water.
+    mesh(g, new THREE.CylinderGeometry(1.05, 1.05, 0.07, 20), glowWater, 245, 0.73, 55, 'GdN Wallace fountain water glow');
     // __GDN_SURR_ROUNDS__
   });
 
