@@ -7532,6 +7532,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.35, 0.5, 0.9, u[0], 0.45, u[1], potMat, 10).name = 'Parterre corner urn';
       mesh(g, new THREE.SphereGeometry(0.42, 10, 8), potMat, u[0], 1.15, u[1], 'Parterre corner urn foliage');
     }
+
+    // The Throne Room avant-corps has its own glazed door with a fanlight on the south front.
+    box(g, 3.6, 6.4, 0.3, 0, 3.2, -63.55, shadow, 'South avant-corps door');
+    mesh(g, new THREE.CircleGeometry(1.3, 16, 0, Math.PI), glass, 0, 6.55, -63.5, 'South avant-corps door fanlight');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

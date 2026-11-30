@@ -3181,3 +3181,8 @@ testCase('laurel urns mark the corners of the sunken parterres', () => {
   assert.match(palace, /'Parterre corner urn'/);
   assert.match(palace, /'Parterre corner urn foliage'/);
 });
+
+testCase('the south avant-corps carries a glazed door with fanlight', () => {
+  assert.match(palace, /'South avant-corps door'/);
+  assert.match(palace, /'South avant-corps door fanlight'/);
+});
