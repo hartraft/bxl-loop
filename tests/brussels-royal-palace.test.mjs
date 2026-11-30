@@ -2587,3 +2587,8 @@ testCase('string courses band the south rear avant-corps', () => {
   assert.match(palace, /'South string course piano'/);
   assert.match(palace, /'South string course ground'/);
 });
+
+testCase('a lamp stands at the centre of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square lamp'/);
+  assert.match(palace, /'Place Royale square lamp globe'/);
+});

@@ -8954,6 +8954,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
       box(g, 0.45, 0.3, 3.3, side * 35.68, 5.55, 500, materials.warmStone, 'Place Royale door lintel');
     }
+
+    // A lamp standard with globe stands at the centre of the Place Royale sett square.
+    cylinder(g, 0.07, 0.11, 5, 0, 2.5, 483, materials.dark, 8).name = 'Place Royale square lamp';
+    mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 0, 5.2, 483, 'Place Royale square lamp globe');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
