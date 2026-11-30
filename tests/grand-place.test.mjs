@@ -1847,3 +1847,9 @@ test('rounds 1961-1980: guild-house set U — arch outer edge pins, lintel top b
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1981-2000: Town Hall batch T — lancet tracery mid beads, glass quarter pins, buttress weathering studs, voussoir joint dots, window sill band beads, balcony coping pins, merlon front top studs, tower string side beads, belfry mid slat pins, lantern arch spring dots, spire lower rib beads, dragon claw pins, halo full ring dots, portal step side studs, portal jamb inner beads, shaft lancet glass pins, wing fascia end dots, inner water table beads, niche statue hand pins, spire apex bead (round 2000)', () => {
+  for (const s of ['Lancet tracery mid gold beads', 'Lancet glass quarter gold pins', 'Buttress weathering mid gold studs', 'Wing arcade voussoir joint gold dots', 'Wing window sill band gold beads', 'Balcony coping top gold pins', 'Merlon front top gold studs', 'Tower string side edge gold beads', 'Belfry louver mid slat gold pins', 'Lantern arch spring gold dots', 'Spire lower rib gold beads', 'Dragon claw tip gold pins', 'Halo full ring gold dots', 'Portal step side gold studs', 'Portal jamb inner edge gold beads', 'Tower shaft lancet glass gold pins', 'Wing cornice fascia end gold dots', 'Parapet inner water table gold beads', 'Facade niche statue hand gold pins', 'Town Hall spire apex gold bead (round 2000)']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
