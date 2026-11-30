@@ -10506,6 +10506,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 36.6, 0.18, 0.4, -70, 0.1, -108, materials.pavingEdge, 'Royal Stables courtyard kerb');
     box(g, 0.4, 0.18, 40.6, -88, 0.1, -88, materials.pavingEdge, 'Royal Stables courtyard kerb');
     box(g, 0.4, 0.18, 40.6, -52, 0.1, -88, materials.pavingEdge, 'Royal Stables courtyard kerb');
+
+    // Plinths anchor the lamps of the Place du Trône.
+    for (const lx of [-132, -108]) {
+      for (const lz of [-52, -68]) {
+        cylinder(g, 0.2, 0.26, 0.5, lx, 0.25, lz, materials.dark, 8).name = 'Place du Trône lamp plinth';
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
