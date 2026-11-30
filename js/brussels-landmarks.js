@@ -9123,6 +9123,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.7, 0.4, 0.8, side * 33.4, 9.0, 476 + i * 12, materials.paleStone, 'Place Royale colonnade pilaster capital');
       }
     }
+
+    // Mullions divide the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        box(g, 0.06, 4.5, 0.08, side * 35.76, 4.5, 476 + i * 12, materials.warmStone, 'Place Royale colonnade window mullion');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
