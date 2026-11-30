@@ -1429,4 +1429,14 @@ testCase('rounds 2751-2800: premetro Bourse-Grand-Place: per-access stairs, rail
   assert.ok(source.includes("Pietonnier lamp cables between masts (cables)"), 'missing mesh name: Pietonnier lamp cables between masts (cables)');
 });
 
+testCase('rounds 2801-2850: individual trees (arbres) around the Place de la Bourse with guards and grates', () => {
+  for (let r = 2801; r <= 2850; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Square perimeter tree trunks (troncs)"), 'missing mesh name: Square perimeter tree trunks (troncs)');
+  assert.ok(source.includes("Square perimeter tree canopies (houppiers)"), 'missing mesh name: Square perimeter tree canopies (houppiers)');
+  assert.ok(source.includes("Square tree guards (grilles d arbre)"), 'missing mesh name: Square tree guards (grilles d arbre)');
+  assert.ok(source.includes("Zebra stripes at the Devaux/Van Praet mouths"), 'missing mesh name: Zebra stripes at the Devaux/Van Praet mouths');
+  assert.ok(source.includes("Belisha poles at the Devaux/Van Praet mouths"), 'missing mesh name: Belisha poles at the Devaux/Van Praet mouths');
+  assert.ok(source.includes("Tactile paving strips at the crossings (bandes podotactiles)"), 'missing mesh name: Tactile paving strips at the crossings (bandes podotactiles)');
+});
+
 // __MORE_BOURSE_TESTS__

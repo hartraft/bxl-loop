@@ -29904,6 +29904,176 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2801-2850: individual trees (arbres) around the Place de la Bourse with guards and grates
+    // centreville.bruxelles.be (grands arbres, arbustes, parterres entre les boulevards); PR #137 round 10 (planters)
+    {
+      const arr94_2801_0 = [
+        // Round 2801: tree trunk 1/10 at (-60.0, 128)
+        [-60, 1.6, 128],
+        // Round 2802: tree trunk 2/10 at (-46.7, 50)
+        [-46.7, 1.6, 50],
+        // Round 2803: tree trunk 3/10 at (-33.4, 128)
+        [-33.4, 1.6, 128],
+        // Round 2804: tree trunk 4/10 at (-20.1, 50)
+        [-20.1, 1.6, 50],
+        // Round 2805: tree trunk 5/10 at (-6.8, 128)
+        [-6.8, 1.6, 128],
+        // Round 2806: tree trunk 6/10 at (6.5, 50)
+        [6.5, 1.6, 50],
+        // Round 2807: tree trunk 7/10 at (19.8, 128)
+        [19.8, 1.6, 128],
+        // Round 2808: tree trunk 8/10 at (33.1, 50)
+        [33.1, 1.6, 50],
+        // Round 2809: tree trunk 9/10 at (46.4, 128)
+        [46.4, 1.6, 128],
+        // Round 2810: tree trunk 10/10 at (59.7, 50)
+        [59.7, 1.6, 50],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.22, 3.2, 8), materials.warmStone, arr94_2801_0.length);
+        const dummy = new THREE.Object3D();
+        arr94_2801_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr94_2801_0.length;
+        im.name = 'Square perimeter tree trunks (troncs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr95_2801_1 = [
+        // Round 2811: tree canopy 1/10 at (-60.0, 128)
+        [-60, 5, 128],
+        // Round 2812: tree canopy 2/10 at (-46.7, 50)
+        [-46.7, 5, 50],
+        // Round 2813: tree canopy 3/10 at (-33.4, 128)
+        [-33.4, 5, 128],
+        // Round 2814: tree canopy 4/10 at (-20.1, 50)
+        [-20.1, 5, 50],
+        // Round 2815: tree canopy 5/10 at (-6.8, 128)
+        [-6.8, 5, 128],
+        // Round 2816: tree canopy 6/10 at (6.5, 50)
+        [6.5, 5, 50],
+        // Round 2817: tree canopy 7/10 at (19.8, 128)
+        [19.8, 5, 128],
+        // Round 2818: tree canopy 8/10 at (33.1, 50)
+        [33.1, 5, 50],
+        // Round 2819: tree canopy 9/10 at (46.4, 128)
+        [46.4, 5, 128],
+        // Round 2820: tree canopy 10/10 at (59.7, 50)
+        [59.7, 5, 50],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.3, 1.7, 3.6, 8), materials.green, arr95_2801_1.length);
+        const dummy = new THREE.Object3D();
+        arr95_2801_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr95_2801_1.length;
+        im.name = 'Square perimeter tree canopies (houppiers)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr96_2801_2 = [
+        // Round 2821: tree guard ring 1/10 at (-60.0, 128)
+        [-60, 0.08, 128, 1.571, 0, 0],
+        // Round 2822: tree guard ring 2/10 at (-46.7, 50)
+        [-46.7, 0.08, 50, 1.571, 0, 0],
+        // Round 2823: tree guard ring 3/10 at (-33.4, 128)
+        [-33.4, 0.08, 128, 1.571, 0, 0],
+        // Round 2824: tree guard ring 4/10 at (-20.1, 50)
+        [-20.1, 0.08, 50, 1.571, 0, 0],
+        // Round 2825: tree guard ring 5/10 at (-6.8, 128)
+        [-6.8, 0.08, 128, 1.571, 0, 0],
+        // Round 2826: tree guard ring 6/10 at (6.5, 50)
+        [6.5, 0.08, 50, 1.571, 0, 0],
+        // Round 2827: tree guard ring 7/10 at (19.8, 128)
+        [19.8, 0.08, 128, 1.571, 0, 0],
+        // Round 2828: tree guard ring 8/10 at (33.1, 50)
+        [33.1, 0.08, 50, 1.571, 0, 0],
+        // Round 2829: tree guard ring 9/10 at (46.4, 128)
+        [46.4, 0.08, 128, 1.571, 0, 0],
+        // Round 2830: tree guard ring 10/10 at (59.7, 50)
+        [59.7, 0.08, 50, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1.0, 0.06, 6, 14), materials.dark, arr96_2801_2.length);
+        const dummy = new THREE.Object3D();
+        arr96_2801_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr96_2801_2.length;
+        im.name = 'Square tree guards (grilles d arbre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr97_2801_3 = [
+        // Round 2831: zebra stripe 1/12 at the rue Paul Devaux mouth
+        [-60.5, 0.05, 88],
+        // Round 2832: zebra stripe 2/12 at the rue Paul Devaux mouth
+        [-59.5, 0.05, 88],
+        // Round 2833: zebra stripe 3/12 at the rue Paul Devaux mouth
+        [-58.5, 0.05, 88],
+        // Round 2834: zebra stripe 4/12 at the rue Paul Devaux mouth
+        [-57.5, 0.05, 88],
+        // Round 2835: zebra stripe 5/12 at the rue Paul Devaux mouth
+        [-56.5, 0.05, 88],
+        // Round 2836: zebra stripe 6/12 at the rue Paul Devaux mouth
+        [-55.5, 0.05, 88],
+        // Round 2837: zebra stripe 7/12 at the rue Jules Van Praet mouth
+        [-30.5, 0.05, 100],
+        // Round 2838: zebra stripe 8/12 at the rue Jules Van Praet mouth
+        [-29.5, 0.05, 100],
+        // Round 2839: zebra stripe 9/12 at the rue Jules Van Praet mouth
+        [-28.5, 0.05, 100],
+        // Round 2840: zebra stripe 10/12 at the rue Jules Van Praet mouth
+        [-27.5, 0.05, 100],
+        // Round 2841: zebra stripe 11/12 at the rue Jules Van Praet mouth
+        [-26.5, 0.05, 100],
+        // Round 2842: zebra stripe 12/12 at the rue Jules Van Praet mouth
+        [-25.5, 0.05, 100],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 4.2), materials.paleStone, arr97_2801_3.length);
+        const dummy = new THREE.Object3D();
+        arr97_2801_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr97_2801_3.length;
+        im.name = 'Zebra stripes at the Devaux/Van Praet mouths';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr98_2801_4 = [
+        // Round 2843: Belisha pole west of the Devaux mouth
+        [-61, 1.7, 88],
+        // Round 2844: Belisha pole east of the Devaux mouth
+        [-55, 1.7, 88],
+        // Round 2845: Belisha pole west of the Van Praet mouth
+        [-31, 1.7, 100],
+        // Round 2846: Belisha pole east of the Van Praet mouth
+        [-25, 1.7, 100],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 3.4, 8), materials.dark, arr98_2801_4.length);
+        const dummy = new THREE.Object3D();
+        arr98_2801_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr98_2801_4.length;
+        im.name = 'Belisha poles at the Devaux/Van Praet mouths';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr99_2801_5 = [
+        // Round 2847: tactile strip at (-8, 104)
+        [-8, 0.06, 104],
+        // Round 2848: tactile strip at (8, 104)
+        [8, 0.06, 104],
+        // Round 2849: tactile strip at (-8, 138)
+        [-8, 0.06, 138],
+        // Round 2850: tactile strip at (8, 138)
+        [8, 0.06, 138],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.03, 4), materials.dark, arr99_2801_5.length);
+        const dummy = new THREE.Object3D();
+        arr99_2801_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr99_2801_5.length;
+        im.name = 'Tactile paving strips at the crossings (bandes podotactiles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
