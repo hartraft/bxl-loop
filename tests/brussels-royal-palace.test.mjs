@@ -2851,3 +2851,7 @@ testCase('a sett line runs down the centre of the Place Royale square', () => {
 testCase('bases anchor the curved gallery columns', () => {
   assert.match(palace, /'Curved gallery column base'/);
 });
+
+testCase('balustrade panels run between the curved gallery columns', () => {
+  assert.match(palace, /'Curved gallery balustrade'/);
+});
