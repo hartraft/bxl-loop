@@ -9745,6 +9745,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const bench = box(g, 2.4, 0.14, 0.7, Math.cos(ba) * 15.8, 0.5, 262 + Math.sin(ba) * 15.8, materials.warmStone, 'Park octagonal basin bench');
       bench.rotation.y = -ba;
     }
+
+    // The four legs of the equestrian horse of Leopold II reach the pedestal top.
+    for (const lx of [-0.55, 0.55]) {
+      for (const lz of [-0.75, 0.75]) {
+        box(g, 0.34, 5.2, 0.34, -120 + lx, 2.6 + 2.4, -60 + lz, materials.bronze, 'Leopold II horse leg');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

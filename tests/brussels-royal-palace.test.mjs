@@ -3162,3 +3162,7 @@ testCase('gravel cross paths traverse the park east and west of the avenue', () 
 testCase('stone benches ring the octagonal Hermes basin', () => {
   assert.match(palace, /'Park octagonal basin bench'/);
 });
+
+testCase('the equestrian horse of Leopold II stands on four legs', () => {
+  assert.match(palace, /'Leopold II horse leg'/);
+});
