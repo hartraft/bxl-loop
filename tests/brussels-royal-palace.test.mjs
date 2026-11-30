@@ -3145,3 +3145,7 @@ testCase('the curved galleries are glazed between their columns', () => {
 testCase('glazed openings light the dome lantern drum', () => {
   assert.match(palace, /'Dome lantern window'/);
 });
+
+testCase('acroteria finish the central pediment corners and apex', () => {
+  assert.match(palace, /'Central pediment acroterion'/);
+});

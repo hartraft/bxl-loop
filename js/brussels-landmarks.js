@@ -7520,6 +7520,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const la = lw * Math.PI / 4;
       box(g, 0.5, 0.8, 0.06, Math.cos(la) * 1.45, 39.3, -1 + Math.sin(la) * 1.45, glass, 'Dome lantern window');
     }
+
+    // Stone acroteria finish the two base corners and the apex of the central pediment.
+    for (const ax of [-11.5, 11.5]) {
+      cylinder(g, 0.3, 0.45, 1.0, ax, 24.2, centralFace + 0.5, ashlar, 8).name = 'Central pediment acroterion';
+    }
+    mesh(g, new THREE.SphereGeometry(0.5, 12, 8), ashlar, 0, 29.9, centralFace + 0.5, 'Central pediment acroterion');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
