@@ -10519,6 +10519,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 344, 0.07, 0.1, 0, 0.62, 402, materials.dark, 'Park railing mid bar');
     box(g, 0.1, 0.07, 340, -172, 0.62, 232, materials.dark, 'Park railing mid bar');
     box(g, 0.1, 0.07, 340, 172, 0.62, 232, materials.dark, 'Park railing mid bar');
+
+    // Cap stones finish the piers of the two main axis gates.
+    for (const gz of [62, 402]) {
+      for (const gx of [-6, 6]) {
+        box(g, 1.5, 0.25, 0.7, gx, 3.35, gz, materials.paleStone, 'Park main gate pier cap');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
