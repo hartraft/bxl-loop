@@ -7409,6 +7409,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         }
       }
     }
+
+    // Keystones crown the pavilion outer-face windows on both end pavilions.
+    for (const side of [-1, 1]) {
+      for (let f = 0; f < 2; f++) {
+        for (let i = 0; i < 3; i++) {
+          box(g, 0.3, 0.4, 0.25, side * 80.14, 13 + f * 5.5 + 2.05, -5 - i * 5, ashlar, 'Pavilion window keystone');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
