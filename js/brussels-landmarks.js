@@ -8982,6 +8982,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         cylinder(g, 0.45, 0.55, 10, x + side * 0.8, 10.5, z, light, 12);
       }
       box(g, 4.5, 1.6, 19, x + side * 1.5, 16.3, 0, light, 'Side portal entablature ' + street);
+      // Each lateral facade is accentuated in its axis by a central ressaut (partie centrale
+      // en ressaut, inventory 30442) crowned with a triangular pediment.
+      box(g, 4, 31, 24, x + side * 2, 17.5, 0, ochre, 'Side facade central ressaut ' + street);
+      const rp = new THREE.Shape();
+      rp.moveTo(-8, 0); rp.lineTo(0, 5); rp.lineTo(8, 0); rp.closePath();
+      const rpm = mesh(g, new THREE.ExtrudeGeometry(rp, { depth: 0.8, bevelEnabled: false }), light, x + side * 4.3, 33.2, 0, 'Side ressaut pediment ' + street);
+      rpm.rotation.y = side * Math.PI / 2;
       // Attic allegory statues by A. Fassin and A. Cattier along each side facade
       // (UNESCO tentative list 5357: "des sculptures de A. Fassin et A. Cattier décorent l'attique").
       for (let z = -60; z <= 60; z += 12) {
