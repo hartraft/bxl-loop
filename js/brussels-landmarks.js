@@ -13863,6 +13863,168 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       ej.count = n; ej.name = 'GdN corridor floor expansion joints';
       g.add(ej);
     }
+    // Round 211: salle des pas perdus floor (protected 2025) inside the hall.
+    box(g, 208, 0.2, 20, 0, 0.1, -11, materials.pavingB, 'GdN salle des pas perdus floor');
+    // Round 212: the north-star compass inlay with the letter "B" (VRT 2025: "étoile du nord au chiffre B").
+    mesh(g, new THREE.TorusGeometry(6, 0.18, 8, 40), materials.blueStone, 0, 0.22, 0, 'GdN north-star ring inlay (étoile du nord, anneau)').rotation.x = Math.PI / 2;
+    box(g, 1.6, 0.06, 1.6, 0, 0.24, 0, materials.dark, 'GdN north-star centre disc with letter B');
+    // Round 213: eight star points, instanced.
+    {
+      const pts = new THREE.InstancedMesh(new THREE.ConeGeometry(0.5, 3.4, 4), materials.blueStone, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4;
+        d.position.set(Math.sin(a) * 4.6, 0.25, Math.cos(a) * 4.6);
+        d.rotation.set(Math.PI / 2, 0, -a); d.updateMatrix(); pts.setMatrixAt(i, d.matrix);
+      }
+      pts.count = 8; pts.name = 'GdN north-star points (pointes de l\'étoile du nord)';
+      g.add(pts);
+    }
+    // Round 214: cardinal letter markers N/E/S/W around the star.
+    for (const [tx, tz, tag] of [[0, -7.4, 'N'], [7.4, 0, 'E'], [0, 7.4, 'S'], [-7.4, 0, 'W']])
+      box(g, 0.9, 0.06, 0.9, tx, 0.24, tz, materials.dark, 'GdN compass cardinal ' + tag);
+    // Round 215: hall columns supporting the high central body — 12 instanced.
+    {
+      const cols = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.65, 16, 12), materials.paleStone, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-77 + i * 14, 8, -11); d.updateMatrix(); cols.setMatrixAt(i, d.matrix); }
+      cols.count = 12; cols.name = 'GdN salle des pas perdus columns (12 colonnes)';
+      g.add(cols);
+    }
+    // Round 216: column capitals.
+    {
+      const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.5, 1.6), materials.paleStone, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-77 + i * 14, 16.2, -11); d.updateMatrix(); caps.setMatrixAt(i, d.matrix); }
+      caps.count = 12; caps.name = 'GdN hall column capitals (chapiteaux)';
+      g.add(caps);
+    }
+    // Round 217: mezzanine slab along the west side of the hall (protected 2025).
+    box(g, 60, 0.4, 6, -20, 8, -4, materials.concrete, 'GdN mezzanine slab (mezzanine)');
+    // Round 218: mezzanine edge railing.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1.0, 0.07), materials.dark, 31);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 31; i++) { d.position.set(-49 + i * 2, 8.7, -1.2); d.updateMatrix(); rp.setMatrixAt(i, d.matrix); }
+      rp.count = 31; rp.name = 'GdN mezzanine railing posts';
+      g.add(rp);
+      box(g, 60, 0.06, 0.06, -20, 9.25, -1.2, materials.dark, 'GdN mezzanine top rail');
+    }
+    // Round 219: mezzanine access stair from the hall floor.
+    box(g, 4, 8, 8, -20, 4, 4, materials.paleStone, 'GdN mezzanine access stair (escalier mezzanine)');
+    // Round 220: ticket-hall counter row (salle des guichets, renovated from 2012) — 8 counters.
+    {
+      const counters = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 1.2, 1.4), materials.paleStone, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-42 + i * 12, 0.8, -16); d.updateMatrix(); counters.setMatrixAt(i, d.matrix); }
+      counters.count = 8; counters.name = 'GdN ticket counters (guichets, 8)';
+      g.add(counters);
+    }
+    // Round 221: counter glazing screens.
+    {
+      const cg = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.9, 0.1), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-42 + i * 12, 1.9, -15.2); d.updateMatrix(); cg.setMatrixAt(i, d.matrix); }
+      cg.count = 8; cg.name = 'GdN counter glazing screens (vitres des guichets)';
+      g.add(cg);
+    }
+    // Round 222: counter roof canopies.
+    {
+      const cr = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 0.15, 2), materials.concrete, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-42 + i * 12, 2.45, -16); d.updateMatrix(); cr.setMatrixAt(i, d.matrix); }
+      cr.count = 8; cr.name = 'GdN counter canopies (toits des guichets)';
+      g.add(cr);
+    }
+    // Round 223: tall openings in the hall rear (east) wall toward the platforms at track level.
+    {
+      const op = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 6, 0.5), materials.glass, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-70 + i * 35, 4, -21.8); d.updateMatrix(); op.setMatrixAt(i, d.matrix); }
+      op.count = 5; op.name = 'GdN hall-to-platform openings (ouvertures vers quais, 5)';
+      g.add(op);
+    }
+    // Round 224: rear wall piers between the openings.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.BoxGeometry(27, 7, 0.6), materials.beigeBrick, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-52.5 + i * 35, 3.5, -21.9); d.updateMatrix(); rp.setMatrixAt(i, d.matrix); }
+      rp.count = 4; rp.name = 'GdN hall rear wall piers (piliers arrière)';
+      g.add(rp);
+    }
+    // Round 225: rear wall blue-stone base at deck level.
+    box(g, 210, 1.2, 0.6, 0, 6.6, -21.9, materials.blueStone, 'GdN hall rear blue-stone base (soubassement pierre bleue, cote quais)');
+    // Round 226: hall-to-platform doors (7) on the rear wall at deck level.
+    {
+      const hd = new THREE.InstancedMesh(new THREE.BoxGeometry(3.4, 3.4, 0.2), materials.glass, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-90 + p * 30, 8.6, -21.8); d.updateMatrix(); hd.setMatrixAt(p, d.matrix); }
+      hd.count = 7; hd.name = 'GdN hall-to-platform doors (portes vers quais, 7)';
+      g.add(hd);
+    }
+    // Round 227: door frames (pale stone) around the 7 doors.
+    {
+      const df = new THREE.InstancedMesh(new THREE.BoxGeometry(4.2, 4.2, 0.35), materials.paleStone, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-90 + p * 30, 8.5, -21.95); d.updateMatrix(); df.setMatrixAt(p, d.matrix); }
+      df.count = 7; df.name = 'GdN hall door frames (huisseries)';
+      g.add(df);
+    }
+    // Round 228: clerestory glazing on the east face of the high central body.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 5.4, 0.15), materials.glass, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-33 + i * 4.8, 20.5, -20.6); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 15; cl.name = 'GdN central body east clerestory (facade est, salle des pas perdus)';
+      g.add(cl);
+    }
+    // Round 229: roof beams under the hall roof, instanced every 7 m.
+    {
+      const rb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.6, 22), materials.concrete, 30);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) { d.position.set(-105 + i * 7.24, 15.9, -11); d.updateMatrix(); rb.setMatrixAt(i, d.matrix); }
+      rb.count = 30; rb.name = 'GdN hall roof beams (poutres de toiture)';
+      g.add(rb);
+    }
+    // Round 230: suspended pendant lights over the salle des pas perdus (glow at night).
+    {
+      const pl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.7, 0.4, 12), materials.glass, 24);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 12; i++) for (const pz of [-16, -6]) { d.position.set(-77 + i * 14, 12, pz); d.updateMatrix(); pl.setMatrixAt(n++, d.matrix); }
+      pl.count = n; pl.name = 'GdN hall pendant lights (suspensions du hall)';
+      g.add(pl);
+    }
+    // Round 231: central information desk (accueil, post-2010 renovation).
+    box(g, 10, 1.2, 3, 20, 0.8, -11, materials.paleStone, 'GdN information desk (bureau d\'information)');
+    box(g, 10.6, 0.15, 3.6, 20, 1.55, -11, materials.concrete, 'GdN information desk canopy');
+    // Round 232: luggage trolleys (chariots a bagages) near the portal.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 0.9, 0.6), materials.bronze, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-6 + (i % 4) * 2.4, 0.65, 4 + Math.floor(i / 4) * 1.6); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 8; tg.name = 'GdN luggage trolleys (chariots a bagages)';
+      g.add(tg);
+    }
+    // Round 233: the big suspended hall clock (horloge du hall).
+    {
+      const hc = mesh(g, new THREE.CylinderGeometry(1.4, 1.4, 0.25, 28), materials.plaster, 0, 13.5, -11, 'GdN hall clock (grande horloge du hall)');
+      hc.rotation.x = Math.PI / 2;
+    }
+    // Round 234: clock suspension rods.
+    box(g, 0.06, 2.2, 0.06, -0.8, 14.9, -11, materials.dark, 'GdN hall clock suspension rod west');
+    box(g, 0.06, 2.2, 0.06, 0.8, 14.9, -11, materials.dark, 'GdN hall clock suspension rod east');
+    // Round 235: departure-boards gantry over the hall (portique des départs).
+    {
+      box(g, 0.5, 9, 0.5, -30, 4.5, -11, materials.dark, 'GdN boards gantry west post');
+      box(g, 0.5, 9, 0.5, 30, 4.5, -11, materials.dark, 'GdN boards gantry east post');
+      box(g, 61, 0.4, 0.4, 0, 9.2, -11, materials.dark, 'GdN boards gantry beam');
+      const scr = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 1.6, 0.15), materials.glass, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-25 + i * 10, 8.2, -11); d.updateMatrix(); scr.setMatrixAt(i, d.matrix); }
+      scr.count = 6; scr.name = 'GdN hall departure board screens (écrans, 6)';
+      g.add(scr);
+    }
     // __GDN_ROUNDS__
   });
 

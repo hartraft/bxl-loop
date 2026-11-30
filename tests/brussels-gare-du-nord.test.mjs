@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 210;
+const EXPECTED_ROUNDS = 235;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -368,4 +368,38 @@ testCase('rounds 195-210: lateral arrivals corridors, return stairs, platform st
   assert.match(gdn, /vg\.name = 'GdN corridor ventilation grilles'/);
   assert.match(gdn, /es\.name = 'GdN corridor emergency exit signs/);
   assert.match(gdn, /ej\.name = 'GdN corridor floor expansion joints'/);
+});
+
+testCase('rounds 211-214: salle des pas perdus floor + north-star inlay with letter B + cardinals', () => {
+  assert.match(gdn, /box\(g, 208, 0\.2, 20, 0, 0\.1, -11, materials\.pavingB, 'GdN salle des pas perdus floor'/);
+  assert.match(gdn, /'GdN north-star ring inlay/);
+  assert.match(gdn, /'GdN north-star centre disc with letter B'/);
+  assert.match(gdn, /pts\.count = 8; pts\.name = 'GdN north-star points/);
+  assert.match(gdn, /'GdN compass cardinal ' \+ tag/);
+});
+
+testCase('rounds 215-222: hall columns + capitals, mezzanine + railing + stair, ticket counters + glazing + canopies', () => {
+  assert.match(gdn, /cols\.count = 12; cols\.name = 'GdN salle des pas perdus columns/);
+  assert.match(gdn, /caps\.count = 12; caps\.name = 'GdN hall column capitals/);
+  assert.match(gdn, /'GdN mezzanine slab \(mezzanine\)'/);
+  assert.match(gdn, /'GdN mezzanine top rail'/);
+  assert.match(gdn, /'GdN mezzanine access stair/);
+  assert.match(gdn, /counters\.count = 8; counters\.name = 'GdN ticket counters/);
+  assert.match(gdn, /cg\.name = 'GdN counter glazing screens/);
+  assert.match(gdn, /cr\.name = 'GdN counter canopies/);
+});
+
+testCase('rounds 223-235: rear openings, piers, platform doors, clerestory, roof beams, pendants, desk, trolleys, hall clock, boards gantry', () => {
+  assert.match(gdn, /op\.count = 5; op\.name = 'GdN hall-to-platform openings/);
+  assert.match(gdn, /rp\.name = 'GdN hall rear wall piers/);
+  assert.match(gdn, /'GdN hall rear blue-stone base/);
+  assert.match(gdn, /hd\.count = 7; hd\.name = 'GdN hall-to-platform doors/);
+  assert.match(gdn, /df\.name = 'GdN hall door frames/);
+  assert.match(gdn, /cl\.count = 15; cl\.name = 'GdN central body east clerestory/);
+  assert.match(gdn, /rb\.name = 'GdN hall roof beams/);
+  assert.match(gdn, /pl\.name = 'GdN hall pendant lights/);
+  assert.match(gdn, /'GdN information desk canopy'/);
+  assert.match(gdn, /tg\.name = 'GdN luggage trolleys/);
+  assert.match(gdn, /'GdN hall clock \(grande horloge du hall\)'/);
+  assert.match(gdn, /scr\.count = 6; scr\.name = 'GdN hall departure board screens/);
 });
