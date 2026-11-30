@@ -4295,3 +4295,7 @@ testCase('Perron planter drip trays', () => {
 testCase('Portico column base rings', () => {
   assert.match(palace, /'Portico column base ring'/);
 });
+
+testCase('Palace of the Nation frieze triglyphs', () => {
+  assert.match(palace, /'Palace of the Nation frieze triglyph'/);
+});

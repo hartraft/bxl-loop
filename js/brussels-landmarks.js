@@ -11211,6 +11211,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Kerbs edge both sides of the Boulevard du Régent strip.
     box(g, 0.35, 0.16, 18, -260.4, 0.1, -125, materials.pavingEdge, 'Boulevard du Régent kerb');
     box(g, 0.35, 0.16, 18, -109.6, 0.1, -125, materials.pavingEdge, 'Boulevard du Régent kerb');
+
+    // Triglyph blocks divide the Palace of the Nation peristyle frieze.
+    for (let i = 0; i < 17; i++) {
+      box(g, 0.5, 0.8, 0.2, -24 + i * 3, 16.15, 402.0, materials.warmStone, 'Palace of the Nation frieze triglyph');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
