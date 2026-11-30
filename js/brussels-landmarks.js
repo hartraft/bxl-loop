@@ -9099,6 +9099,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // (y≈-5.6) up to the terrace (y≈3.2) at z=0.
     const ramp = mesh(g, new THREE.BoxGeometry(15.5, 0.6, 9), light, 99.2, -1.5, 0, 'Plan incliné west ramp (rue des Minimes to terrace)');
     ramp.rotation.z = -Math.atan2(8.8, 11.6); // street end (local +X) low, terrace end high
+    // East side: a shorter plan incliné from rue aux Laines (4.80 m level difference).
+    const rampE = mesh(g, new THREE.BoxGeometry(13, 0.6, 9), light, -99.2, -0.8, 0, 'Plan incliné east ramp (rue aux Laines to terrace)');
+    rampE.rotation.z = Math.atan2(4.8, 11.6); // street end (local -X) low, terrace end high
     // South side: an escalier descending the massif from the terrace edge to rue de Wynants.
     for (let i = 0; i < 10; i++) {
       box(g, 9, 0.5, 1.3, 0, 2.9 - i * 0.92, -89 - i * 1.25, weathered, 'Escalier du podium vers la rue de Wynants');
