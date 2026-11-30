@@ -9213,6 +9213,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.25, 0.45, 2.2, side * 35.68, 0.35, 500, materials.bronze, 'Place Royale colonnade door kick plate');
     }
+
+    // Bollards mark the corners of the Place Royale sett square.
+    for (const cx of [-29, 29]) {
+      for (const cz of [471.5, 494.5]) {
+        box(g, 0.5, 1.0, 0.5, cx, 0.5, cz, materials.paleStone, 'Place Royale square bollard');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

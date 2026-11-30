@@ -2803,3 +2803,7 @@ testCase('a glazed fanlight crowns the south avant-corps axial door', () => {
 testCase('kick plates protect the Place Royale colonnade doors', () => {
   assert.match(palace, /'Place Royale colonnade door kick plate'/);
 });
+
+testCase('bollards mark the corners of the Place Royale square', () => {
+  assert.match(palace, /'Place Royale square bollard'/);
+});
