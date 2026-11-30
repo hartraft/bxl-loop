@@ -1751,3 +1751,9 @@ test('rounds 1641-1660: guild-house set Q \u2014 reveal base pins, pier lower be
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1661-1680: Town Hall batch P \u2014 lancet lower stripes, buttress base face beads, pier lower mid beads, knight greave pins, wing cornice fascia mid beads, tower string front top pins, portal lantern flank beads, louver mid pins, lantern pier top beads, spire mid crown beads, dragon tail mid beads, halo mid top beads, merlon mid beads, arch crown pins, hood base mid beads, balcony mid top pins, niche lower pins, shaft window base pins, plinth base mid pins, parapet corner mid pins', () => {
+  for (const s of ['Lancet glass lower gold stripes', 'Buttress base face gold beads', 'Arcade pier lower mid gold beads', 'Knight greave gold pins', 'Wing cornice fascia mid gold beads', 'Tower string course front top gold pins', 'Portal lantern flank gold beads', 'Belfry louver mid gold pins', 'Lantern pier top gold beads', 'Spire mid crown gold beads', 'Dragon tail mid gold beads', 'Saint Michael halo mid top gold beads', 'Merlon mid gold beads', 'Arcade arch crown gold pins', 'Lancet hood base mid gold beads', 'Stone balcony mid top gold pins', 'Facade niche lower gold pins', 'Tower shaft window base gold pins', 'Wing plinth base mid gold pins', 'Parapet corner mid gold pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
