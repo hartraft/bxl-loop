@@ -3662,6 +3662,109 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th9.position.set(Math.cos(a) * 4.75, 73.9, Math.sin(a) * 4.75); th9.updateMatrix(); lp.setMatrixAt(i, th9.matrix); }
       lp.count = 8; lp.name = 'Lantern parapet gold tips'; tower.add(lp);
     }
+    const th10 = new THREE.Object3D();
+    // R524: gilded vertical ribs run up the tower shaft corners.
+    {
+      const vr2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 58, 0.1), materials.gold, 4);
+      for (let k = 0; k < 4; k++) { th10.position.set((k % 2 ? 1 : -1) * (towerW / 2 + 0.05), 30.5, (k < 2 ? 1 : -1) * (towerW / 2 + 0.05)); th10.updateMatrix(); vr2.setMatrixAt(k, th10.matrix); }
+      vr2.count = 4; vr2.name = 'Tower shaft corner gold ribs'; tower.add(vr2);
+    }
+    // R525: brackets carry each upper-floor window sill.
+    {
+      const sb2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.18, 0.26), darkStone, bays * 4);
+      let n = 0;
+      for (let floor = 0; floor < 2; floor++) { const y = floor === 0 ? 12.5 : 20.0; for (let i = 0; i < bays; i++) { const x = -width / 2 + bayW * (i + 0.5); for (const side of [-1, 1]) { th10.position.set(x + side * 1.15, y - 2.6, 0.3); th10.updateMatrix(); sb2.setMatrixAt(n++, th10.matrix); } } }
+      sb2.count = n; sb2.name = 'Upper window sill brackets (pair)'; root.add(sb2);
+    }
+    // R526: gilded bands on the facade buttresses at three heights.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.54, 0.08, 0.68), materials.gold, pin * 3);
+      let n = 0;
+      for (let i = 0; i <= bays; i++) if (i % 2 === 0) { for (const y of [6, 14, 22]) { th10.position.set(-width / 2 + i * bayW, y, 0.12); th10.updateMatrix(); bb.setMatrixAt(n++, th10.matrix); } }
+      bb.count = n; bb.name = 'Buttress gold bands'; root.add(bb);
+    }
+    // R527: gilded balls on the spire ribs at three heights.
+    {
+      const sb3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), materials.gold, 24);
+      let n = 0;
+      for (const y of [84, 90, 94]) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; const r = 3.9 - (y - 80) * 0.18; th10.position.set(Math.cos(a) * r, y, Math.sin(a) * r); th10.updateMatrix(); sb3.setMatrixAt(n++, th10.matrix); }
+      sb3.count = n; sb3.name = 'Spire rib gilded balls'; tower.add(sb3);
+    }
+    // R528: base rings under the gallery pinnacles.
+    {
+      const br2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.56, 0.18, 8), trim, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; th10.position.set(Math.cos(a) * 5.1, 58.0, Math.sin(a) * 5.1); th10.updateMatrix(); br2.setMatrixAt(i, th10.matrix); }
+      br2.count = 8; br2.name = 'Gallery pinnacle base rings'; tower.add(br2);
+    }
+    // R529: springer stones at each belfry arch.
+    {
+      const sp2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 0.4), trim, 48);
+      let n = 0;
+      for (let level = 0; level < 3; level++) { const y0 = 60.6 + level * 6.6; for (let i = 0; i < 8; i++) { for (const off of [-0.9, 0.9]) { const a = i * Math.PI / 4 + Math.PI / 8; th10.position.set(Math.cos(a) * 4.0 + Math.cos(a + off) * off * 0.9, y0 + 2.2, Math.sin(a) * 4.0); th10.rotation.y = -a; th10.updateMatrix(); sp2.setMatrixAt(n++, th10.matrix); th10.rotation.y = 0; } } }
+      sp2.count = n; sp2.name = 'Belfry arch springers'; tower.add(sp2);
+    }
+    // R530: projecting cornices separate the lantern tiers.
+    {
+      const lc = new THREE.InstancedMesh(new THREE.CylinderGeometry(4.55, 4.35, 0.22, 8), trim, 2);
+      for (let i = 0; i < 2; i++) { th10.position.set(0, 67.2 + i * 6.6, 0); th10.updateMatrix(); lc.setMatrixAt(i, th10.matrix); }
+      lc.count = 2; lc.name = 'Lantern tier cornices'; tower.add(lc);
+    }
+    // R531: valley flashing where the wings meet the tower shaft.
+    {
+      const vf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.08, height - 2), materials.dark, 2);
+      for (let i = 0; i < 2; i++) { th10.position.set(towerX + (i === 0 ? -1 : 1) * (towerW / 2 + 0.1), (height - 2) / 2 + 1, -depth / 2); th10.updateMatrix(); vf.setMatrixAt(i, th10.matrix); }
+      vf.count = 2; vf.name = 'Wing-tower valley flashing'; root.add(vf);
+    }
+    // R532: side cheeks on the arcade statue canopy hoods.
+    {
+      const ck = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.3, 0.5), trim, arcBays * 2);
+      let n = 0;
+      for (const [x, segW] of arcBaysList) for (const side of [-1, 1]) { th10.position.set(x + side * 0.44, 9.98, 0.3); th10.updateMatrix(); ck.setMatrixAt(n++, th10.matrix); }
+      ck.count = n; ck.name = 'Canopy hood side cheeks'; root.add(ck);
+    }
+    // R533: gilded halos on the two portal jamb knights.
+    for (const side of [-1, 1]) {
+      mesh(tower, new THREE.TorusGeometry(0.2, 0.03, 6, 14), materials.gold, side * 2.6, 6.25, towerW / 2 + 0.24, 'Portal jamb knight halo');
+    }
+    // R534: inner ring of the portal tympanum arch.
+    cylinder(tower, 2.9, 2.9, 0.12, 0, 9.6, towerW / 2 + 0.3, trim, 24).name = 'Portal tympanum inner ring';
+    // R535: gilded vertical strips on the buttress faces.
+    {
+      const gs2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, height - 1.8, 0.08), materials.gold, pin);
+      let n = 0;
+      for (let i = 0; i <= bays; i++) if (i % 2 === 0) { th10.position.set(-width / 2 + i * bayW, (height - 1.8) / 2 + 0.9, 0.2); th10.updateMatrix(); gs2.setMatrixAt(n++, th10.matrix); }
+      gs2.count = n; gs2.name = 'Buttress face gold strips'; root.add(gs2);
+    }
+    // R536: finial balls on the dormer pediment sides.
+    {
+      const df2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 8, 6), materials.gold, 22);
+      let n = 0;
+      for (let i = 0; i < 11; i++) for (const side of [-1, 1]) { th10.position.set(-width / 2 + 2.8 + i * 4.25 + side * 0.7, height + 3.4, -depth / 2 + (i % 2 ? -3.1 : 3.1)); th10.updateMatrix(); df2.setMatrixAt(n++, th10.matrix); }
+      df2.count = n; df2.name = 'Dormer pediment side balls'; root.add(df2);
+    }
+    // R537: gilded floor ring around the gallery.
+    cylinder(tower, 5.9, 5.9, 0.1, 0, 55.85, 0, materials.gold, 8).name = 'Gallery floor gold ring';
+    // R538: label stop on the blind arch under the east turret.
+    box(root, 0.2, 0.3, 0.24, -(width / 2 - 2.2), 6.4, 0.14, darkStone, 'Blind arch label stop');
+    // R539/R540: hood moulds over both corner turret base doors.
+    for (const side of [-1, 1]) {
+      box(root, 1.1, 0.12, 0.2, side * (width / 2 - 2.2), 2.25, 1.5, trim, 'Corner turret door hood');
+    }
+    // R541: gilded tips on alternate parapet merlons.
+    {
+      const mt2 = new THREE.InstancedMesh(new THREE.ConeGeometry(0.1, 0.24, 6), materials.gold, Math.floor(merlonCount / 2));
+      let n = 0;
+      for (let i = 0; i < merlonCount; i += 2) { th10.position.set(-width / 2 + 1.2 + i * 1.2, eaveY + 0.85, 0.6); th10.updateMatrix(); mt2.setMatrixAt(n++, th10.matrix); }
+      mt2.count = n; mt2.name = 'Parapet merlon alternate gold tips'; root.add(mt2);
+    }
+    // R542: drip edge under the wing balcony slab.
+    box(root, width + 1.2, 0.06, 0.16, 0, 8.48, 1.18, materials.dark, 'Wing balcony slab drip edge');
+    // R543: rays around Saint Michael's halo.
+    {
+      const ry = new THREE.InstancedMesh(new THREE.ConeGeometry(0.04, 0.22, 6), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; th10.position.set(Math.cos(a) * 0.5, 99.85 + Math.sin(a) * 0.5, -0.24); th10.rotation.z = a + Math.PI / 2; th10.updateMatrix(); ry.setMatrixAt(i, th10.matrix); th10.rotation.z = 0; }
+      ry.count = 8; ry.name = 'Saint Michael halo rays'; tower.add(ry);
+    }
   }
 
   function kingsHouse(parent) {

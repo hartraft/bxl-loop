@@ -1409,3 +1409,9 @@ test('rounds 504-523: guild-house micro-detail set B — glazing muntins, shutte
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 524-543: Town Hall batch B — shaft corner ribs, sill bracket pairs, buttress gold bands, spire rib balls, pinnacle base rings, belfry springers, lantern cornices, valley flashing, canopy cheeks, jamb knight halos, tympanum inner ring, buttress gold strips, dormer side balls, gallery floor ring, blind-arch label stop, turret door hoods, merlon tips, balcony drip edge, halo rays', () => {
+  for (const s of ['Tower shaft corner gold ribs', 'Upper window sill brackets (pair)', 'Buttress gold bands', 'Spire rib gilded balls', 'Gallery pinnacle base rings', 'Belfry arch springers', 'Lantern tier cornices', 'Wing-tower valley flashing', 'Canopy hood side cheeks', 'Portal jamb knight halo', 'Portal tympanum inner ring', 'Buttress face gold strips', 'Dormer pediment side balls', 'Gallery floor gold ring', 'Blind arch label stop', 'Corner turret door hood', 'Parapet merlon alternate gold tips', 'Wing balcony slab drip edge', 'Saint Michael halo rays']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
