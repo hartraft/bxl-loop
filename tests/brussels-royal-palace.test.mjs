@@ -4578,3 +4578,7 @@ testCase('Dome clock center boss', () => {
 testCase('Rear range chimney caps', () => {
   assert.match(palace, /'Rear range chimney cap'/);
 });
+
+testCase('South avant-corps fanlight bar', () => {
+  assert.match(palace, /'South avant-corps door fanlight bar'/);
+});

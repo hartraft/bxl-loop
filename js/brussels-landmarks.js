@@ -8357,6 +8357,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const cx of [-40, 40]) {
       box(g, 1.5, 0.18, 1.5, cx, 23.4, -54, ashlar, 'Rear range chimney cap');
     }
+
+    // A radial bar divides the south avant-corps door fanlight.
+    box(g, 0.07, 2.6, 0.05, 0, 6.55, -63.45, bronze, 'South avant-corps door fanlight bar');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
