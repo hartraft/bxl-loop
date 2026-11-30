@@ -10484,6 +10484,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let dx = -32; dx <= 32; dx += 2) {
       box(g, 0.45, 0.5, 0.5, -168 + dx, 17.9, 19.9, materials.warmStone, 'Academy main cornice modillion');
     }
+
+    // A gravel walk crosses the Academy Palace garden on the palace axis.
+    box(g, 4, 0.06, 16, -168, 0.04, 64, materials.pavingA, 'Academy garden walk');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
