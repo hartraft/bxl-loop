@@ -9841,6 +9841,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 7, 0.5, 61, side * 36, 9.25, 500, materials.roof, 'Place Royale colonnade roof');
     }
+
+    // A second basin tier rises above the main pond fountain jet (1855 basin).
+    cylinder(g, 2.6, 2.9, 0.5, 0, 1.0, 150, materials.paleStone, 24).name = 'Park fountain upper basin';
+    cylinder(g, 2.4, 2.4, 0.2, 0, 1.15, 150, parkWater, 24).name = 'Park fountain upper tier';
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

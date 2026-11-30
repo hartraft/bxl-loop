@@ -3230,3 +3230,8 @@ testCase('a sett path crosses the Cour d’honneur on the axis', () => {
 testCase('a sett medallion centres the perron landing', () => {
   assert.match(palace, /'Perron landing medallion'/);
 });
+
+testCase('an upper basin tier crowns the main pond fountain', () => {
+  assert.match(palace, /'Park fountain upper basin'/);
+  assert.match(palace, /'Park fountain upper tier'/);
+});
