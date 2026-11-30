@@ -3449,3 +3449,7 @@ testCase('cap stones finish the park corner piers', () => {
 testCase('a step ring bases the Godfrey pedestal', () => {
   assert.match(palace, /'Godfrey pedestal step'/);
 });
+
+testCase('sill bands sit under the BELvue piano nobile windows', () => {
+  assert.match(palace, /'BELvue piano nobile sill band'/);
+});

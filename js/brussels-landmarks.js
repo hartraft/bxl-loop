@@ -10146,6 +10146,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A step ring bases the Godfrey of Bouillon pedestal on the Place Royale.
     box(g, 7, 0.3, 7, 0, 0.15, 500, materials.pavingEdge, 'Godfrey pedestal step');
+
+    // Sill bands sit under the BELvue piano nobile windows on the square facade.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.4, 0.2, 0.3, 168 - 13 + i * 6.5, 12.8, 22.1, materials.warmStone, 'BELvue piano nobile sill band');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
