@@ -10776,6 +10776,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.1, 0.3, 1.1, side * 36, 0.15, 473 + i * 6, materials.warmStone, 'Place Royale colonnade plinth block');
       }
     }
+
+    // A mane crest runs along the neck of the Godfrey horse.
+    box(g, 0.24, 0.9, 0.5, 0, 6.3, 500.9, materials.bronze, 'Godfrey horse mane');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
