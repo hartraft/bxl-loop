@@ -4064,3 +4064,7 @@ testCase('Portico arch inner archivolts', () => {
 testCase('Wing window pediments', () => {
   assert.match(palace, /'Wing window pediment'/);
 });
+
+testCase('Central corps upper windows', () => {
+  assert.match(palace, /'Central corps upper window'/);
+});

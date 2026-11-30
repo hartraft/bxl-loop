@@ -8064,6 +8064,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.ShapeGeometry(wp), moulding, bx, 17.6, facadeZ + 0.28, 'Wing window pediment');
       }
     }
+
+    // Glazed windows light the upper register of the central corps.
+    for (let i = 0; i < 5; i++) {
+      box(g, 2.4, 3.2, 0.2, -10 + i * 5, 19.2, centralFace + 0.26, glass, 'Central corps upper window');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
