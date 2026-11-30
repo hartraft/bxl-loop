@@ -8879,6 +8879,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 6.4, 0.5, 60.4, side * 36, 0.25, 500, materials.paleStone, 'Place Royale colonnade plinth');
     }
+
+    // Arms carry the globes on the Rue Royale lamp standards.
+    for (let i = 0; i < 4; i++) {
+      const lz = 430 + i * 20;
+      for (const side of [-1, 1]) {
+        box(g, 0.6, 0.05, 0.05, side * 3.5 + side * 0.3, 5.0, lz, materials.dark, 'Rue Royale lamp arm');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
