@@ -10630,6 +10630,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A relief panel fills the tympanum of the Royal Stables gatehouse pediment.
     box(g, 6, 1.2, 0.12, -70, 16.6, -68.93, materials.warmStone, 'Royal Stables gatehouse tympanum');
+
+    // Stone piers terminate the monumental fence of the Place du Trône.
+    for (const fx of [-155, -85]) {
+      box(g, 1.0, 2.9, 1.0, fx, 1.45, -46, materials.paleStone, 'Place du Trône fence pier');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

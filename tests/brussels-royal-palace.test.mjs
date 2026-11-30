@@ -3828,3 +3828,7 @@ testCase('Royal Stables main cornice cap', () => {
 testCase('Royal Stables gatehouse tympanum', () => {
   assert.match(palace, /'Royal Stables gatehouse tympanum'/);
 });
+
+testCase('Place du Trône fence piers', () => {
+  assert.match(palace, /'Place du Trône fence pier'/);
+});
