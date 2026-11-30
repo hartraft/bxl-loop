@@ -2349,3 +2349,8 @@ testCase('lamp standards line the Rue Royale axis south of the park', () => {
   assert.match(palace, /'Rue Royale lamp standard'/);
   assert.match(palace, /'Rue Royale lamp globe'/);
 });
+
+testCase('keystones crown the wing end windows on both gable ends', () => {
+  assert.match(palace, /'Wing end window keystone'/);
+  assert.match(palace, /'Wing end ground window keystone'/);
+});
