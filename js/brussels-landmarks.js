@@ -9734,6 +9734,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const rx of [-172, 172]) {
       box(g, 0.12, 2.8, 5.6, rx, 1.5, 232, materials.dark, 'Park side gate leaf');
     }
+
+    // Gravel cross paths traverse the park lawn east and west of the central avenue.
+    box(g, 6, 0.08, 336, -60, 0.05, 232, materials.pavingA, 'Park west cross path');
+    box(g, 6, 0.08, 336, 60, 0.05, 232, materials.pavingA, 'Park east cross path');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

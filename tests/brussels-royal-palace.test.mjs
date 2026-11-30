@@ -3153,3 +3153,8 @@ testCase('acroteria finish the central pediment corners and apex', () => {
 testCase('wrought-iron leaves close the park side gates', () => {
   assert.match(palace, /'Park side gate leaf'/);
 });
+
+testCase('gravel cross paths traverse the park east and west of the avenue', () => {
+  assert.match(palace, /'Park west cross path'/);
+  assert.match(palace, /'Park east cross path'/);
+});
