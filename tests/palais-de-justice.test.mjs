@@ -99,6 +99,11 @@ test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur gr
   assert.ok(palace.includes("'Cour d\\'honneur grille bar'"), 'wrought-iron grille closes the cour d\'honneur (1883 design)');
   assert.ok(palace.includes("'Side facade attic allegory (A. Fassin / A. Cattier)'"), 'Fassin/Cattier attic allegories on the side facades');
   assert.ok(palace.includes("'Ascenseur Place Poelaert glazed shaft'"), 'ascenseur des Marolles lift on the esplanade west edge');
+  assert.ok(palace.includes('transparent: true, opacity: 0.32'), 'lift shaft rendered as glazing, cabin visible');
+  const grilles = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => c.name.startsWith("cour d'honneur grille"));
+  assert.equal(grilles.length, 2);
+  for (const gr of grilles) assert.equal(gr.z, 93.5, 'grille colliders match the rendered grille at the stair head');
+  assert.ok(Math.abs(Math.abs(grilles[0].x) - grilles[0].hx - 8) < 1e-9, 'central gate |x|<8 left traversable');
 });
 
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {

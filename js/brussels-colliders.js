@@ -35,7 +35,11 @@ const palaisDeJustice = [
   // North retaining wall wings: aligned with the rendered wall (x 38..93 / -93..-38, z 88.5..91.5),
   // leaving the 76 m-wide central stair corridor open.
   { name: 'north wall west wing', x: -65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 },
-  { name: 'north wall east wing', x: 65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 }
+  { name: 'north wall east wing', x: 65.5, z: 90, hx: 27.5, hz: 1.5, maxY: 2.5 },
+  // Cour d'honneur wrought-iron grille at the stair head (z=93.5), with a traversable
+  // central gate (|x| < 8) aligned with the stair corridor.
+  { name: 'cour d\'honneur grille west run', x: -22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 },
+  { name: 'cour d\'honneur grille east run', x: 22.5, z: 93.5, hx: 14.5, hz: 0.3, maxY: 2.6 }
 ];
 
 const montDesArts = [

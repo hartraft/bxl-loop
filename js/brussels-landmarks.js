@@ -8955,10 +8955,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 55, 1.8, 3, side * 65.5, 1.6, 90, weathered, 'Place Poelaert retaining wall ' + (side < 0 ? 'west' : 'east'));
     }
-    // Wrought-iron grille closing the cour d'honneur across the stair opening, inspired by the
-    // original fence placed before the 1883 inauguration (Regie des Batiments, phase 1 works).
-    box(g, 76, 0.25, 0.25, 0, 2.6, 88.5, bronze, 'Cour d\'honneur grille top rail');
-    for (let x = -37; x <= 37; x += 1.85) box(g, 0.12, 2.5, 0.12, x, 1.55, 88.5, bronze, 'Cour d\'honneur grille bar');
+    // Wrought-iron grille at the head of the emmarchement, inspired by the original fence placed
+    // before the 1883 inauguration (Regie des Batiments, phase 1 works). A central gate
+    // (|x| < 8) stays traversable and matches the stair-corridor collision opening.
+    box(g, 76, 0.25, 0.25, 0, 2.6, 93.5, bronze, 'Cour d\'honneur grille top rail');
+    for (let x = -37; x <= 37; x += 1.85) if (Math.abs(x) >= 8) box(g, 0.12, 2.5, 0.12, x, 1.55, 93.5, bronze, 'Cour d\'honneur grille bar');
+    box(g, 0.6, 3.0, 0.6, -8, 1.8, 93.5, bronze, 'Cour d\'honneur grille gate post west');
+    box(g, 0.6, 3.0, 0.6, 8, 1.8, 93.5, bronze, 'Cour d\'honneur grille gate post east');
     // Place Poelaert itself: the vast paved parvis stretching north from the palace toward
     // rue de la Regence, edged with blue-stone setts.
     box(g, 150, 0.3, 70, 0, 0.15, 126, materials.pavingA, 'Place Poelaert esplanade paving');
@@ -8997,8 +9000,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     mesh(g, new THREE.CylinderGeometry(2.6, 2.6, 0.18, 20), bronze, 48, 1.55, 118, 'Bronze orientation table (Bouffiaux 1928)');
     // Ascenseur de la Place Poelaert ("ascenseur des Marolles", 2011): a glazed urban lift
     // shaft at the west edge of the esplanade, linking the belvedere down to rue des Minimes.
+    // Glazed panels so the cabin inside reads as a glass lift (Beliris "Poelaertliften").
+    const liftGlass = new THREE.MeshStandardMaterial({ color: 0x9fb6bd, transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.15 });
     box(g, 4.4, 1.0, 4.4, 88, 0.8, 118, bluestone, 'Ascenseur Place Poelaert base');
-    box(g, 2.6, 13, 2.6, 88, 7.3, 118, zinc, 'Ascenseur Place Poelaert glazed shaft');
+    box(g, 2.6, 13, 2.6, 88, 7.3, 118, liftGlass, 'Ascenseur Place Poelaert glazed shaft');
     box(g, 2.0, 2.6, 2.0, 88, 3.2, 118, recess, 'Ascenseur Place Poelaert cabin');
     box(g, 3.2, 0.8, 3.2, 88, 14.2, 118, zinc, 'Ascenseur Place Poelaert roof cap');
     // The real terrace rests on a massive retaining massif, plainly visible from
