@@ -9482,6 +9482,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.lawn, side * 9 + side * 0.8, 5.2, tz, 'Rue Royale crown highlight');
       }
     }
+
+    // Stone archivolt rings crown each Place Royale arcade opening.
+    for (let i = 0; i < 9; i++) {
+      const ax = -24 + i * 6;
+      mesh(g, new THREE.TorusGeometry(1.6, 0.12, 8, 16, Math.PI), materials.warmStone, ax, 4.5, 496.05, 'Place Royale arcade archivolt');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

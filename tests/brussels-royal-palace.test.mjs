@@ -2975,3 +2975,7 @@ testCase('highlights crown the Rue Royale tree crowns', () => {
 testCase('lintels crown the pavilion outer-face windows', () => {
   assert.match(palace, /'Pavilion window lintel'/);
 });
+
+testCase('stone archivolt rings crown the Place Royale arcade openings', () => {
+  assert.match(palace, /'Place Royale arcade archivolt'/);
+});
