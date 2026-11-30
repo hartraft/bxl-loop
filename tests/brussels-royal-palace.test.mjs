@@ -3780,3 +3780,7 @@ testCase('Parterre cross walks', () => {
 testCase('Garden gate piers', () => {
   assert.match(palace, /'Garden gate pier'/);
 });
+
+testCase('Dome drum oculus keystones', () => {
+  assert.match(palace, /'Dome drum oculus keystone'/);
+});

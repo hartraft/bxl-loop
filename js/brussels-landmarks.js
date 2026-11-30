@@ -7917,6 +7917,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.5, 2.2, 0.5, gx + side * 1.6, 1.1, 14, ashlar, 'Garden gate pier');
       }
     }
+
+    // Keystones crown the four oculi of the dome drum.
+    for (const f of [[0, 8.0], [0, -10.0], [9.0, -1], [-10.0, -1]]) {
+      box(g, 0.3, 0.5, 0.2, f[0], 26.4, f[1], ashlar, 'Dome drum oculus keystone');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
