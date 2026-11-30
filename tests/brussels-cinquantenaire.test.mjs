@@ -958,3 +958,49 @@ testCase('round 160: IRPA 1962 entrance portico (4 columns, 5 windows, Renaissan
   assert.ok(cinquantenaire.includes('IRPA portico column'));
   assert.match(cinquantenaire, /IRPA portico window \$\{i \+ 1\}\/5/);
 });
+
+testCase('round 161: Quenast columns memorial plaque (porphyry, Zaman 1880, demolished 1974)', () => {
+  assert.ok(surroundings.includes('colonnes de Quenast (porphyre, don Zaman 1880'));
+  assert.ok(surroundings.includes('demolies en 1974 lors des travaux du tunnel'));
+});
+
+testCase('round 162: Memorial de l Aviation militaire (Rahir, October 2000) arc plaque + bronze aviator', () => {
+  assert.match(surroundings, /Memorial de l'Aviation militaire - arc plaque segment \$\{i \+ 1\}\/5/);
+  assert.ok(surroundings.includes('Aviation memorial stele'));
+  assert.ok(surroundings.includes('Bronze aviator (Claude Rahir, 2000)'));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Memorial de l Aviation militaire (Rahir 2000)' && c.maxY === 5.5));
+});
+
+testCase('round 163: Monument General Thys (1926, Huygelen) equestrian group', () => {
+  assert.ok(surroundings.includes('Monument General Thys pedestal (1926, Frans Huygelen)'));
+  assert.ok(surroundings.includes('General Thys equestrian horse'));
+});
+
+testCase('round 164: Le Faucheur (Meunier) reaper + scythe', () => {
+  assert.ok(surroundings.includes('Le Faucheur - reaper body (Meunier)'));
+  assert.ok(surroundings.includes('Le Faucheur - scythe blade'));
+});
+
+testCase('round 165: Les Batisseurs de villes (van der Stappen) three builder figures', () => {
+  assert.match(surroundings, /for \(const dx of \[-1\.1, 0, 1\.1\]\)/);
+  assert.ok(surroundings.includes('Les Batisseurs de villes - builder figure (van der Stappen)'));
+});
+
+testCase('round 166: Le dogue d Ulm dog figure with ears', () => {
+  assert.ok(surroundings.includes('Le dogue d Ulm - dog body'));
+  assert.ok(surroundings.includes('Dogue d Ulm - ear'));
+});
+
+testCase('round 167: Pavillon africain + Pavillon de gardien with hipped roofs', () => {
+  assert.ok(surroundings.includes("'Pavillon africain'"));
+  assert.ok(surroundings.includes("'Pavillon de gardien'"));
+  assert.match(surroundings, /\$\{name\} hipped roof/);
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Pavillon africain' && c.x === 260 && c.z === -40) && layout.some(c => c.name === 'Pavillon de gardien' && c.x === 280 && c.z === -20));
+});
+
+testCase('round 168: six esplanade event flag poles with tricolours', () => {
+  assert.ok(surroundings.includes('Esplanade event flag pole'));
+  assert.match(surroundings, /Esplanade event flag tricolour stripe \$\{s \+ 1\}\/3/);
+});

@@ -17460,6 +17460,71 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 159: a golden crescent crowns the mosque's central dome.
     mesh(g, new THREE.TorusGeometry(1.1, 0.16, 6, 20), materials.gold, 272, 20.9, -339, 'Great Mosque dome crescent finial').rotation.x = Math.PI / 2;
+    // Round 161: memorial plaque for the two Quenast porphyry columns - a gift of the Zaman
+    // company for the 1880 exhibition, topped by bronze allegories of Commerce and Industry,
+    // still standing on the city axis in 1921, demolished in 1974 by the tunnel works
+    // (cehibrux.be; monument.heritage.brussels 10005026).
+    box(g, 7, 1.3, 0.2, 0, 1.6, -170.8, materials.dark, 'Plaque - colonnes de Quenast (porphyre, don Zaman 1880, allegories du Commerce et de l Industrie, demolies en 1974 lors des travaux du tunnel)');
+    // Round 162: the Memorial of Military Aviation (Claude Rahir, inaugurated October 2000): a
+    // large arc-shaped plaque bearing the names of pilots, crew and passengers killed on duty
+    // (225 in the RAF 1940-1945, 350+ more during the Cold War), with a bronze aviator on a stele
+    // in front (cehibrux.be; gardens.brussels).
+    {
+      for (let i = 0; i < 5; i++) {
+        const seg = box(g, 5, 3.2, 0.4, 82 + i * 4.6, 2.1, 80 - Math.abs(i - 2) * 1.2, materials.paleStone, `Memorial de l'Aviation militaire - arc plaque segment ${i + 1}/5 (noms des aviateurs, Rahir 2000)`);
+        seg.rotation.y = (i - 2) * 0.18;
+      }
+      cylinder(g, 0.5, 0.7, 3.4, 90, 1.7, 84.5, materials.paleStone, 10).name = 'Aviation memorial stele';
+      mesh(g, new THREE.SphereGeometry(0.55, 10, 8), materials.bronze, 90, 4.2, 84.5, 'Bronze aviator (Claude Rahir, 2000)');
+      mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.bronze, 90, 5.1, 84.5, 'Aviator head (Rahir 2000)');
+    }
+    // Round 163: the Monument to General Albert Thys (inaugurated 1926, sculptor Frans
+    // Huygelen), pioneer of Belgian achievements in the Congo (gardens.brussels).
+    {
+      box(g, 4.5, 3, 4.5, 220, 1.5, -100, materials.euville, 'Monument General Thys pedestal (1926, Frans Huygelen)');
+      const horse = mesh(g, new THREE.SphereGeometry(1.1, 12, 10), materials.bronze, 220, 4.6, -100, 'General Thys equestrian horse');
+      horse.scale.set(1.7, 0.9, 0.75);
+      mesh(g, new THREE.SphereGeometry(0.5, 10, 8), materials.bronze, 220, 6.2, -100, 'General Thys rider (Frans Huygelen, 1926)');
+      mesh(g, new THREE.SphereGeometry(0.26, 10, 8), materials.bronze, 220, 7.0, -100, 'Rider head');
+    }
+    // Round 164: Le Faucheur (The Reaper, Constantin Meunier) on its pedestal - the reaper with
+    // his scythe.
+    {
+      mesh(g, new THREE.SphereGeometry(0.55, 10, 8), materials.bronze, -40, 3.6, -180, 'Le Faucheur - reaper body (Meunier)').scale.set(0.9, 1.3, 0.8);
+      mesh(g, new THREE.SphereGeometry(0.28, 10, 8), materials.bronze, -40, 5.0, -180, 'Le Faucheur - head');
+      const scythe = box(g, 0.08, 2.6, 0.08, -39, 4.4, -180, materials.dark, 'Le Faucheur - scythe handle');
+      scythe.rotation.z = 0.5;
+      const blade = box(g, 1.6, 0.08, 0.08, -38.2, 5.5, -180, materials.dark, 'Le Faucheur - scythe blade');
+      blade.rotation.z = 0.5;
+    }
+    // Round 165: Les Batisseurs de villes (The Town Builders, Charles van der Stappen) - three
+    // builder figures on the pedestal.
+    for (const dx of [-1.1, 0, 1.1]) {
+      mesh(g, new THREE.SphereGeometry(0.42, 10, 8), materials.bronze, 40 + dx, 3.5, -150, 'Les Batisseurs de villes - builder figure (van der Stappen)').scale.set(0.9, 1.35, 0.8);
+      mesh(g, new THREE.SphereGeometry(0.22, 10, 8), materials.bronze, 40 + dx, 4.85, -150, 'Builder head');
+    }
+    // Round 166: Le dogue d'Ulm (the Ulm dog) - the dog figure on its pedestal.
+    {
+      const dog = mesh(g, new THREE.SphereGeometry(0.6, 10, 8), materials.bronze, -60, 3.4, 40, 'Le dogue d Ulm - dog body');
+      dog.scale.set(1.5, 0.7, 0.7);
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.bronze, -58.9, 3.9, 40, 'Dogue d Ulm - head');
+      for (const dx of [-0.15, 0.15]) mesh(g, new THREE.ConeGeometry(0.1, 0.3, 6), materials.bronze, -58.9 + dx, 4.2, 40, 'Dogue d Ulm - ear');
+    }
+    // Round 167: the Pavillon africain and the Pavillon de gardien (keeper's pavilion) - two
+    // small park pavilions of unknown construction date (monument.heritage.brussels 10005026).
+    for (const [px, pz, name] of [[260, -40, 'Pavillon africain'], [280, -20, 'Pavillon de gardien']]) {
+      box(g, 6, 5, 6, px, 2.5, pz, materials.warmStone, `${name} (small park pavilion)`);
+      mesh(g, new THREE.ConeGeometry(4.6, 3, 4), materials.roof, px, 6.5, pz, `${name} hipped roof`);
+    }
+    // Round 168: six flag poles with Belgian tricolours along the esplanade edges for the
+    // events (military parades, concerts, festivals).
+    for (let i = 0; i < 6; i++) {
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.07, 0.09, 8, side * 58, 4, -40 - i * 20, materials.dark, 6).name = 'Esplanade event flag pole';
+      }
+      cylinder(g, 0.07, 0.09, 8, -58, 4, -40 - i * 20, materials.dark, 6).name = 'Esplanade event flag pole';
+      for (let s = 0; s < 3; s++) box(g, 0.02, 1.0, 1.5, -58 - 0.8, 7.2, -40 - i * 20 - 0.75 + s * 0.5, [materials.dark, materials.ochre, materials.canvas][s], `Esplanade event flag tricolour stripe ${s + 1}/3`);
+    }
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
