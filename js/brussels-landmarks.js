@@ -7373,6 +7373,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const px = -30 + k * 6;
       mesh(g, new THREE.SphereGeometry(0.45, 10, 8), flowerMat, px, 1.2, 11.0, 'Flower pot planting');
     }
+
+    // Sills sit under the pavilion outer-face windows on both end pavilions.
+    for (const side of [-1, 1]) {
+      for (let f = 0; f < 2; f++) {
+        for (let i = 0; i < 3; i++) {
+          box(g, 0.3, 0.18, 2.3, side * 80.12, 13 + f * 5.5 - 1.8, -5 - i * 5, ashlar, 'Pavilion window sill');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
