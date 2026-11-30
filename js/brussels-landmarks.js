@@ -12785,6 +12785,72 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.4, 0.25, 280, side * 9.2, 0.12, 145, materials.pavingEdge, 'Avenue de Tervueren axis kerb');
     }
+    // Round 97: the 360 m2 mosaic frieze (120 m long, 3 m high panels on a common horizon line,
+    // scale and palette) divides into "peaceful Belgium" left of the arcade (Fabry: material
+    // life, Vloors: intellectual life, Montald: moral life) and "heroic Belgium" right of it
+    // (Delville: Victory, Ciamberlani: Tribute to Heroes, Dierickx: War) (en Wikipedia, Jean
+    // Delville; pss-archi.eu). Six theme plaques above the panels on the 1905 rear wall.
+    {
+      const themes = [
+        ['Emile Fabry', 'Vie mat\u00e9rielle (material life)'],
+        ['Emile Vloors', 'Vie intellectuelle (intellectual life)'],
+        ['Constant Montald', 'Vie morale (moral life)'],
+        ['Jean Delville', 'La Victoire (Victory)'],
+        ['Albert Ciamberlani', 'Hommage aux h\u00e9ros (Tribute to Heroes)'],
+        ['Omer Dierickx', 'La Guerre (War)']
+      ];
+      themes.forEach(([artist, theme], k) => {
+        const a = Math.PI * (0.18 + 0.64 * (k + 0.5) / 6);
+        const plaque = box(g, 16, 0.8, 0.3, Math.cos(a) * 149.9, 13.4, 6 + Math.sin(a) * 149.9 * 0.55, cutStone, `Mosaic frieze theme plaque - ${theme} by ${artist}`);
+        plaque.rotation.y = Math.atan2(-(Math.cos(a) * 149.9 * 0.55), -Math.sin(a) * 149.9);
+      });
+    }
+    // Round 98: the mosaics were executed by Jean Lahaye and Emile Van Asbroeck of the company
+    // A. Godchol (en Wikipedia, Jean Delville) - maker's plaque at the centre of the frieze.
+    {
+      const a = Math.PI * 0.5;
+      const plaque = box(g, 20, 0.8, 0.3, Math.cos(a) * 149.9, 13.4, 6 + Math.sin(a) * 149.9 * 0.55, materials.gold, 'Mosaic maker plaque - Jean Lahaye & Emile Van Asbroeck (A. Godchol), 1932');
+      plaque.rotation.y = Math.atan2(-(Math.cos(a) * 149.9 * 0.55), -Math.sin(a) * 149.9);
+    }
+    // Round 99: the eight province statues are bronze and carry bilingual FR/NL cartouches (e.g.
+    // "Province de Flandre-Occidentale / Provincie West-Vlaanderen") - bronze cartouches on the
+    // outer faces of the statue pedestals (en Wikipedia, Cinquantenaire Arcade; heritage records).
+    const dutch = { Hainaut: 'Henegouwen', Limburg: 'Limburg', Antwerp: 'Antwerpen', 'Li\u00e8ge': 'Luik', 'East Flanders': 'Oost-Vlaanderen', 'West Flanders': 'West-Vlaanderen', Namur: 'Namen', Luxembourg: 'Luxemburg' };
+    provinces.forEach(([province, sculptor], i) => {
+      const x = pierX[i % 4];
+      const face = i < 4 ? -1 : 1;
+      box(arch, 1.5, 0.45, 0.08, x, 0.9, face * 6.56, bronze, `Province cartouche bilingual - ${province} / ${dutch[province]} (${sculptor})`);
+    });
+    // Round 100: the full dedicatory inscription on the avenue de Tervueren (east) face of the
+    // quadriga pedestal - "This monument was erected in 1905 for the glorification of the
+    // independence of Belgium", year in Roman numerals MCMV (en Wikipedia; Structurae).
+    box(arch, 17, 0.55, 0.12, 0, 41.3, 3.62, cutStone, 'Quadriga pedestal dedicatory inscription band - erected in 1905 for the glorification of the independence of Belgium (avenue de Tervueren face, MCMV)');
+    // Round 101: Corinthian capitals (acanthus-leaf rings) crown the 16 engaged columns on both
+    // faces of the four piers.
+    for (const x of pierX) {
+      for (const dx of [-1.3, 1.3]) {
+        for (const face of [-1, 1]) {
+          mesh(arch, new THREE.TorusGeometry(0.72, 0.14, 6, 16), cutStone, x + dx, 25.75, face * 4.85, 'Engaged column Corinthian capital (acanthus ring)');
+        }
+      }
+    }
+    // Round 102: basement ventilation grilles at the foot of each pier on both faces.
+    for (const x of pierX) {
+      for (const face of [-1, 1]) {
+        box(arch, 1.4, 0.9, 0.1, x, 1.1, face * 4.95, shadow, 'Pier basement ventilation grille');
+      }
+    }
+    // Round 103: a bronze beaded cornice crowns the quadriga pedestal.
+    box(arch, 20.8, 0.35, 7.6, 0, 42.35, 0, bronze, 'Quadriga pedestal bronze beaded cornice');
+    // Round 104: the hemicycle is entirely built in blue stone (pierre bleue) - quoin courses at
+    // both ends of the 1905 rear wall (pss-archi.eu, Arcades du Cinquantenaire).
+    for (const endA of [Math.PI * 0.18, Math.PI * 0.82]) {
+      for (let k = 0; k < 6; k++) {
+        const r = 149.5 + (k % 2) * 0.35;
+        const quoin = box(g, 2.2, 2.0, 1.4, Math.cos(endA) * r, 1.0 + k * 2.0, 6 + Math.sin(endA) * r * 0.55, stone, 'Hemicycle bluestone (pierre bleue) quoin course at rear wall end');
+        quoin.rotation.y = Math.atan2(-(Math.cos(endA) * r * 0.55), -Math.sin(endA) * r);
+      }
+    }
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):

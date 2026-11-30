@@ -597,3 +597,48 @@ testCase('zone safety (#4741529293): surroundings features stay inside the park 
     assert.ok(x > -370 && x < 470 && z > -360 && z < 340, `surroundings feature at (${x}, ${z}) outside the park bounds`);
   }
 });
+
+testCase('round 97: six mosaic frieze theme plaques (peaceful/heroic Belgium, artist per theme)', () => {
+  assert.match(cinquantenaire, /const themes = \[/);
+  for (const t of ["['Emile Fabry', 'Vie mat\\u00e9rielle (material life)']", "['Emile Vloors', 'Vie intellectuelle (intellectual life)']", "['Constant Montald', 'Vie morale (moral life)']", "['Jean Delville', 'La Victoire (Victory)']", "['Albert Ciamberlani', 'Hommage aux h\\u00e9ros (Tribute to Heroes)']", "['Omer Dierickx', 'La Guerre (War)']"]) {
+    assert.ok(cinquantenaire.includes(t), t);
+  }
+  assert.match(cinquantenaire, /Mosaic frieze theme plaque - \$\{theme\} by \$\{artist\}/);
+});
+
+testCase('round 98: mosaic maker plaque Lahaye & Van Asbroeck (A. Godchol), 1932', () => {
+  assert.ok(cinquantenaire.includes('Mosaic maker plaque - Jean Lahaye & Emile Van Asbroeck (A. Godchol), 1932'));
+});
+
+testCase('round 99: eight bilingual FR/NL province cartouches (bronze statues)', () => {
+  assert.match(cinquantenaire, /const dutch = \{[^}]+\}/);
+  const keys = cinquantenaire.match(/const dutch = \{([^}]+)\}/)[1].split(',').length;
+  assert.equal(keys, 8, 'one bilingual cartouche per province statue');
+  assert.ok(cinquantenaire.includes("'West Flanders': 'West-Vlaanderen'"));
+  assert.ok(cinquantenaire.includes("Hainaut: 'Henegouwen'"));
+  assert.match(cinquantenaire, /Province cartouche bilingual - \$\{province\} \/ \$\{dutch\[province\]\} \(\$\{sculptor\}\)/);
+});
+
+testCase('round 100: quadriga pedestal dedicatory inscription band (avenue de Tervueren face, MCMV)', () => {
+  assert.ok(cinquantenaire.includes('Quadriga pedestal dedicatory inscription band - erected in 1905 for the glorification of the independence of Belgium (avenue de Tervueren face, MCMV)'));
+});
+
+testCase('round 101: Corinthian acanthus capital rings on the 16 engaged columns', () => {
+  const caps = [...cinquantenaire.matchAll(/Engaged column Corinthian capital \(acanthus ring\)/g)];
+  assert.equal(caps.length, 1, 'name appears once in the loop source');
+  assert.match(cinquantenaire, /new THREE\.TorusGeometry\(0\.72, 0\.14, 6, 16\)/);
+});
+
+testCase('round 102: basement ventilation grilles at each pier foot (both faces)', () => {
+  assert.match(cinquantenaire, /'Pier basement ventilation grille'/);
+});
+
+testCase('round 103: bronze beaded cornice on the quadriga pedestal', () => {
+  assert.match(cinquantenaire, /box\(arch, 20\.8, 0\.35, 7\.6, 0, 42\.35, 0, bronze, 'Quadriga pedestal bronze beaded cornice'\)/);
+});
+
+testCase('round 104: bluestone (pierre bleue) quoin courses at both rear wall ends (12 quoins)', () => {
+  const quoins = [...cinquantenaire.matchAll(/Hemicycle bluestone \(pierre bleue\) quoin course at rear wall end/g)];
+  assert.equal(quoins.length, 1, 'name appears once in the loop source');
+  assert.match(cinquantenaire, /for \(let k = 0; k < 6; k\+\+\)/);
+});
