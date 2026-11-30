@@ -11351,6 +11351,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the Palace of the Nation stylobate on the facade side.
     box(g, 54.4, 0.12, 0.3, 0, 0.56, 402.45, materials.warmStone, 'Palace of the Nation stylobate cap');
+
+    // A stone surround frames the main door of the Palace of the Nation.
+    for (const side of [-1, 1]) {
+      box(g, 0.5, 8.5, 0.4, side * 2.6, 4.25, 402.85, materials.warmStone, 'Palace of the Nation main door surround');
+    }
+    box(g, 5.7, 0.4, 0.4, 0, 8.7, 402.85, materials.warmStone, 'Palace of the Nation main door surround');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
