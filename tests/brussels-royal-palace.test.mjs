@@ -3684,3 +3684,7 @@ testCase('Rear wing roof ridges', () => {
 testCase('Cour d’honneur side kerbs', () => {
   assert.match(palace, /'Cour d’honneur side kerb'/);
 });
+
+testCase('South pediment tympanum panel', () => {
+  assert.match(palace, /'South pediment tympanum panel'/);
+});

@@ -7869,6 +7869,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.3, 0.2, 36.4, side * 39, 0.1, -37, ashlar, 'Cour d’honneur side kerb');
     }
+
+    // A relief panel fills the tympanum of the south avant-corps pediment.
+    box(g, 10, 2, 0.15, 0, 22.3, -63.65, ashlar, 'South pediment tympanum panel');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
