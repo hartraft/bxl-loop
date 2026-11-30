@@ -2632,3 +2632,7 @@ testCase('a dentil course runs under the south avant-corps cornice', () => {
 testCase('kerbs edge both sides of the Place Royale door steps', () => {
   assert.match(palace, /'Place Royale door step kerb'/);
 });
+
+testCase('a sett crosswalk crosses the Rue Royale at the Place Royale end', () => {
+  assert.match(palace, /'Place Royale crosswalk'/);
+});

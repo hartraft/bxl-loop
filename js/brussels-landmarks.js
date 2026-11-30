@@ -9012,6 +9012,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.25, 0.2, 3.0, side * 35.5 + e * 1.7, 0.1, 500, materials.pavingEdge, 'Place Royale door step kerb');
       }
     }
+
+    // A contrasting sett crosswalk crosses the Rue Royale at the Place Royale end.
+    box(g, 14, 0.06, 3, 0, 0.06, 498, materials.pavingB, 'Place Royale crosswalk');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
