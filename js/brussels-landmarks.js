@@ -10971,6 +10971,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A frame lines the tympanum of the Palace of the Nation pediment.
     box(g, 26, 0.3, 0.3, 0, 15.5, 402.5, materials.warmStone, 'Palace of the Nation pediment tympanum frame');
+
+    // Sills sit under the windows of the two Academy Palace avant-corps.
+    for (const ax of [-193, -143]) {
+      box(g, 3.8, 0.2, 0.3, ax, 8.6, 20.9, materials.warmStone, 'Academy avant-corps window sill');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
