@@ -2458,3 +2458,8 @@ testCase('cap stones finish the garden walk border posts', () => {
 testCase('apron panels fill the wall beneath the Place Royale windows', () => {
   assert.match(palace, /'Place Royale window apron'/);
 });
+
+testCase('tree rows line the Rue Royale south of the park', () => {
+  assert.match(palace, /'Rue Royale tree trunk'/);
+  assert.match(palace, /'Rue Royale tree crown'/);
+});

@@ -8792,6 +8792,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 9; i++) {
       box(g, 2.2, 1.2, 0.12, -27 + i * 6.75, 3.4, 496.05, materials.warmStone, 'Place Royale window apron');
     }
+
+    // Tree rows line the Rue Royale between the park and the Place Royale.
+    for (let i = 0; i < 5; i++) {
+      const tz = 425 + i * 15;
+      for (const side of [-1, 1]) {
+        cylinder(g, 0.18, 0.24, 3.2, side * 9, 1.6, tz, materials.dark, 8).name = 'Rue Royale tree trunk';
+        mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.lawn, side * 9, 4.6, tz, 'Rue Royale tree crown');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
