@@ -3297,3 +3297,7 @@ testCase('sill bands sit under the Place Royale windows', () => {
 testCase('the Godfrey horse stands on four legs', () => {
   assert.match(palace, /'Godfrey horse leg'/);
 });
+
+testCase('an oculus lights the Royal Stables gatehouse', () => {
+  assert.match(palace, /'Royal Stables gatehouse oculus'/);
+});
