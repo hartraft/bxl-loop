@@ -4627,3 +4627,7 @@ testCase('Leopold II pedestal plaque frame', () => {
 testCase('Park pond fountain rim cap', () => {
   assert.match(palace, /'Park pond fountain rim cap'/);
 });
+
+testCase('Rue Royale facade attic windows', () => {
+  assert.match(palace, /'Rue Royale facade attic window'/);
+});

@@ -11627,6 +11627,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap ring finishes the rim of the 1855 main pond fountain basin.
     cylinder(g, 16.75, 16.75, 0.12, 0, 1.06, 150, materials.paleStone, 28).name = 'Park pond fountain rim cap';
+
+    // Small windows pierce the attic storeys of the Rue Royale hotels.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 7; i++) {
+        box(g, 1.4, 1.8, 0.15, side * 12.5, 10.8, 415 + i * 12, materials.glass, 'Rue Royale facade attic window');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
