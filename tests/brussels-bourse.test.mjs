@@ -908,14 +908,14 @@ testCase('rounds 296-300: metro M discs, street plaques, Cafe awning, fountain c
   assert.match(bourse, /acr\.count = n/);
 });
 
-testCase('all 2000 rounds are present and marked in the builders', () => {
+testCase('all 3000 rounds are present and marked in the builders', () => {
   const unique = new Set();
   for (const m of source.matchAll(/\/\/ Rounds (\d+)-(\d+):/g)) {
     for (let r = Number(m[1]); r <= Number(m[2]); r++) unique.add(r);
   }
   for (const m of source.matchAll(/\/\/ Round (\d+):/g)) unique.add(Number(m[1]));
-  assert.ok(unique.size >= 2000, `expected at least 2000 distinct round markers, got ${unique.size}`);
-  for (let r = 1; r <= 2000; r++) assert.ok(unique.has(r), `round ${r} missing`);
+  assert.ok(unique.size >= 3000, `expected at least 3000 distinct round markers, got ${unique.size}`);
+  for (let r = 1; r <= 3000; r++) assert.ok(unique.has(r), `round ${r} missing`);
 });
 
 testCase('review fix (P2): the Bourse is a teleport preset with a synced menu button, landing on the Boulevard Anspach crossing', () => {
