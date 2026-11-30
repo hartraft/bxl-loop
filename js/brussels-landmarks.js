@@ -9497,6 +9497,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const ax = -24 + i * 6;
       mesh(g, new THREE.TorusGeometry(1.6, 0.12, 8, 16, Math.PI), materials.warmStone, ax, 4.5, 496.05, 'Place Royale arcade archivolt');
     }
+
+    // Nosing strips edge both peristyle steps of the Palace of the Nation.
+    for (const cz of [400.6, 400.0]) {
+      box(g, 50, 0.04, 0.2, 0, 0.32, cz, materials.pavingEdge, 'Peristyle step nosing');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

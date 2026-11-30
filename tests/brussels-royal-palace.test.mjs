@@ -2983,3 +2983,7 @@ testCase('stone archivolt rings crown the Place Royale arcade openings', () => {
 testCase('mullions divide the pavilion outer-face windows', () => {
   assert.match(palace, /'Pavilion window mullion'/);
 });
+
+testCase('nosing strips edge both peristyle steps of the Palace of the Nation', () => {
+  assert.match(palace, /'Peristyle step nosing'/);
+});
