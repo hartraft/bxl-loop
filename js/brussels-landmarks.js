@@ -7934,6 +7934,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.0, 0.15, 0.4, x + dx, 23.75, 3.6, ashlar, 'Pavilion dormer sill');
       }
     }
+
+    // Flute lines run down each wing bay pilaster shaft.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        box(g, 0.08, 19, 0.06, bx - 0.42, 9.9, facadeZ + 0.22, ashlar, 'Wing pilaster flute');
+        box(g, 0.08, 19, 0.06, bx + 0.42, 9.9, facadeZ + 0.22, ashlar, 'Wing pilaster flute');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -3792,3 +3792,7 @@ testCase('Terminal pavilion cornice caps', () => {
 testCase('Pavilion dormer sills', () => {
   assert.match(palace, /'Pavilion dormer sill'/);
 });
+
+testCase('Wing pilaster flutes', () => {
+  assert.match(palace, /'Wing pilaster flute'/);
+});
