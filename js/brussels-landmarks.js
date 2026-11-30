@@ -4,7 +4,7 @@ import { GEO } from './brx-geodata.js';
 import { BRUSSELS_LANDMARK_ANCHORS, MONT_DES_ARTS_ROTATION, PALAIS_DE_JUSTICE_ROTATION, BOURSE_ROTATION, brusselsToWorld } from './brussels-frame.js';
 import { foundationSkirtBottom } from './brussels-terrain.js';
 import { createBrusselsLandmarkColliders, splitMontDesArtsWall } from './brussels-colliders.js';
-import { grandPlaceShadowFlags } from './grand-place-quality.mjs';
+import { grandPlaceShadowFlags, landmarkShadowFlags } from './grand-place-quality.mjs';
 
 export function buildBrusselsLandmarks(scene, opts = {}) {
   const group = new THREE.Group();
@@ -118,6 +118,71 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     skirtMaterial.side = THREE.DoubleSide;
     return mesh(parent, geometry, skirtMaterial, 0, 0, 0, name);
   }
+  // Merge a landmark's static plain meshes into one mesh per material. The palace and its
+  // surroundings were built from thousands of individual box()/mesh() calls; every one was a
+  // separate draw call in the view AND in each sun-shadow cascade. Merging by material keeps
+  // the exact same world-space geometry (bounding boxes, snapshot framing and colliders are
+  // untouched) while collapsing ~8k palace draws to ~20. Instanced meshes are already one draw
+  // and are left alone, as are animated/excluded objects (userData.keepUnmerged, onBeforeRender).
+  function mergeLandmarkStatics(root) {
+    const byMaterial = new Map();
+    const removable = [];
+    root.traverse((object) => {
+      if (!object.isMesh || object.isInstancedMesh || !object.geometry) return;
+      if (Array.isArray(object.material)) return;
+      if (object.userData.keepUnmerged) return;
+      if (Object.prototype.hasOwnProperty.call(object, 'onBeforeRender')) return;
+      if (Object.prototype.hasOwnProperty.call(object, 'onAfterRender')) return;
+      if (!object.visible) return;
+      let entry = byMaterial.get(object.material.uuid);
+      if (!entry) {
+        entry = { material: object.material, geos: [], names: [] };
+        byMaterial.set(object.material.uuid, entry);
+      }
+      let g = object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone();
+      if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+      if (!g.attributes.normal) g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+      g.applyMatrix4(object.matrixWorld);
+      entry.geos.push(g);
+      entry.names.push(object.name);
+      removable.push(object);
+    });
+    for (const object of removable) object.parent.remove(object);
+    let index = 0;
+    for (const entry of byMaterial.values()) {
+      let vertexCount = 0;
+      for (const g of entry.geos) vertexCount += g.attributes.position.count;
+      const pos = new Float32Array(vertexCount * 3);
+      const nor = new Float32Array(vertexCount * 3);
+      const uv = new Float32Array(vertexCount * 2);
+      let offset = 0;
+      for (const g of entry.geos) {
+        pos.set(g.attributes.position.array, offset * 3);
+        nor.set(g.attributes.normal.array, offset * 3);
+        uv.set(g.attributes.uv.array, offset * 2);
+        offset += g.attributes.position.count;
+        g.dispose();
+      }
+      const merged = new THREE.BufferGeometry();
+      merged.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      merged.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+      merged.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      merged.computeBoundingBox();
+      merged.computeBoundingSphere();
+      const mesh = new THREE.Mesh(merged, entry.material);
+      mesh.name = root.name + ':merged:' + index++;
+      mesh.userData.mergedNames = entry.names;
+      const size = new THREE.Vector3();
+      merged.boundingBox.getSize(size);
+      const maxExtent = Math.max(size.x, size.y, size.z);
+      const flags = landmarkShadowFlags(false, maxExtent);
+      // a merged all-detail mesh can be huge in extent; cap its shadow cost by triangle count
+      mesh.castShadow = flags.castShadow && vertexCount / 3 <= 80000;
+      mesh.receiveShadow = flags.receiveShadow;
+      root.add(mesh);
+    }
+  }
+
   function addLandmark(id, build) {
     const anchor = BRUSSELS_LANDMARK_ANCHORS[id];
     if (!anchor) return;
@@ -133,25 +198,26 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     if (id === 'cinquantenaire') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south
     if (id === 'bourse' || id === 'bourseSurroundings') root.rotation.y = BOURSE_ROTATION; // main facade faces Place de la Bourse (bearing ~306 deg)
     build(root);
-    if (id === 'grandPlace') {
-      // The square's detailed guild-house facades contain hundreds of repeated ornaments.
-      // Keep shadowing on the large architectural masses, but don't submit every tiny
-      // baluster, window trim, cobble and sign fitting to both sun-shadow cascades.
-      const detailSize = new THREE.Vector3();
-      root.traverse((object) => {
-        if (!object.isMesh || !object.geometry) return;
-        if (!object.geometry.boundingBox) object.geometry.computeBoundingBox();
-        object.geometry.boundingBox.getSize(detailSize);
-        const maxExtent = Math.max(
-          detailSize.x * Math.abs(object.scale.x),
-          detailSize.y * Math.abs(object.scale.y),
-          detailSize.z * Math.abs(object.scale.z)
-        );
-        const shadowFlags = grandPlaceShadowFlags(object.isInstancedMesh, maxExtent);
-        object.castShadow = shadowFlags.castShadow;
-        object.receiveShadow = shadowFlags.receiveShadow;
-      });
-    }
+    root.updateMatrixWorld(true);
+    // Every landmark's detailed facades contain hundreds of repeated ornaments. Keep shadowing
+    // on the large architectural masses, but don't submit every tiny baluster, window trim,
+    // kerb and sign fitting to both sun-shadow cascades (this is what dropped the palace to
+    // a few FPS: ~10k tiny casters re-rendered into the cascades every frame).
+    const detailSize = new THREE.Vector3();
+    root.traverse((object) => {
+      if (!object.isMesh || !object.geometry) return;
+      if (!object.geometry.boundingBox) object.geometry.computeBoundingBox();
+      object.geometry.boundingBox.getSize(detailSize);
+      const maxExtent = Math.max(
+        detailSize.x * Math.abs(object.scale.x),
+        detailSize.y * Math.abs(object.scale.y),
+        detailSize.z * Math.abs(object.scale.z)
+      );
+      const shadowFlags = landmarkShadowFlags(object.isInstancedMesh, maxExtent);
+      object.castShadow = shadowFlags.castShadow;
+      object.receiveShadow = shadowFlags.receiveShadow;
+    });
+    mergeLandmarkStatics(root);
     colliders.push(...createBrusselsLandmarkColliders(id, p, root.rotation.y, root.position.y));
     group.add(root);
     landmarks[id] = { group: root, anchor };

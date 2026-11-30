@@ -32,6 +32,13 @@ sun.position.set(-70,110,90); scene.add(sun);
 const ground=new THREE.Mesh(new THREE.CircleGeometry(700,48).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x8f8878,roughness:1}));
 ground.position.y=-0.05; scene.add(ground);
 const landmarks=buildBrusselsLandmarks(scene);
+// ?only=royalPalace,palaceSurroundings hides the other landmark groups (used by the FPS probe).
+const onlyParam=new URLSearchParams(location.search).get('only');
+if (onlyParam) {
+  const keep=new Set(onlyParam.split(','));
+  for (const [id, entry] of Object.entries(landmarks.landmarks)) entry.group.visible=keep.has(id);
+}
+window.__renderer=renderer;
 const target=landmarks.landmarks.royalPalace.group;
 const bounds=new THREE.Box3().setFromObject(target);
 const size=bounds.getSize(new THREE.Vector3());

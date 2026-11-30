@@ -7,9 +7,16 @@ export function isWithinGrandPlacePerformanceZone(x, z, centerX, centerZ, radius
 
 // The guild-house silhouettes still cast shadows, while the hundreds of tiny ornaments do not
 // each become extra shadow-map casters. Small details also do not need to sample shadow maps.
-export function grandPlaceShadowFlags(isInstanced, maxExtent) {
+// This rule now applies to every landmark, so a palace view does not submit thousands of tiny
+// shadow casters to the sun cascades either.
+export function landmarkShadowFlags(isInstanced, maxExtent) {
   return {
     castShadow: !isInstanced && maxExtent >= 8,
     receiveShadow: maxExtent >= 2.5
   };
+}
+
+// Grand-Place policy kept as an alias of the general landmark rule.
+export function grandPlaceShadowFlags(isInstanced, maxExtent) {
+  return landmarkShadowFlags(isInstanced, maxExtent);
 }

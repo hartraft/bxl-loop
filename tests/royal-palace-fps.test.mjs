@@ -1,0 +1,56 @@
+// Royal Palace FPS regression tests.
+//
+// The palace view used to render at single-digit FPS: the palace + surroundings builders created
+// thousands of individual meshes (each a draw call in the view AND in every sun-shadow cascade,
+// ~10k casters). Fixed by merging static landmark geometry by material and applying the landmark
+// shadow policy (js/grand-place-quality.mjs) to every landmark.
+//
+// Every test in this file measures a frame of the real scene (tests/helpers/palace-fps.mjs) and
+// asserts the estimated FPS is >= 60 (FPS_TARGET). The 1000-round loop appends one more viewpoint
+// test per round. CI additionally measures real browser FPS via tools/fps-probe.py.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { measurePalaceFps, landmarkSceneStats, FPS_TARGET } from './helpers/palace-fps.mjs';
+
+test('FPS round 1: palace north facade (snapshot view) renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 0, distance: 205, height: 26, night: 0 });
+  assert.ok(f.fps >= FPS_TARGET, `round 1: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws}, casters=${f.casters})`);
+});
+
+test('FPS round 2: palace from the north-east at 45 deg renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 45, distance: 240, height: 40, night: 0 });
+  assert.ok(f.fps >= FPS_TARGET, `round 2: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws})`);
+});
+
+test('FPS round 3: palace from the east renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 90, distance: 260, height: 30, night: 0 });
+  assert.ok(f.fps >= FPS_TARGET, `round 3: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws})`);
+});
+
+test('FPS round 4: Cour d’honneur side (south) renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 180, distance: 220, height: 24, night: 0 });
+  assert.ok(f.fps >= FPS_TARGET, `round 4: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws})`);
+});
+
+test('FPS round 5: high aerial view over palace and park renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 10, distance: 700, height: 320, night: 0 });
+  assert.ok(f.fps >= FPS_TARGET, `round 5: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws})`);
+});
+
+test('FPS round 6: palace at night (floodlit facades) renders at >= 60 FPS', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 0, distance: 205, height: 26, night: 1 });
+  assert.ok(f.fps >= FPS_TARGET, `round 6: expected >= ${FPS_TARGET} FPS, got ${f.fps.toFixed(1)} (frameMs=${f.frameMs.toFixed(2)}, draws=${f.draws})`);
+});
+
+test('FPS round 7: view draw-call budget holds at the palace (<= 2000 draws)', async () => {
+  const f = await measurePalaceFps({ azimuthDeg: 0, distance: 205, height: 26 });
+  assert.ok(f.draws <= 2000, `round 7: too many view draw calls: ${f.draws}`);
+  assert.ok(f.casters <= 300, `round 7: too many shadow casters in view: ${f.casters}`);
+});
+
+test('FPS round 8: static landmark geometry is merged (palace <= 300 meshes, scene casters <= 300)', async () => {
+  const s = await landmarkSceneStats();
+  assert.ok(s.palaceMeshes <= 300, `palace still has ${s.palaceMeshes} plain meshes (should be merged by material)`);
+  assert.ok(s.casters <= 300, `scene still has ${s.casters} shadow casters`);
+  assert.ok(s.meshes + s.instanced <= 3000, `scene has ${s.meshes + s.instanced} drawables`);
+});
