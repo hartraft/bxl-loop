@@ -29531,6 +29531,220 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2701-2750: bollard caps (chapeaux) and chain links between bollards on the square ring (bornes et chaines)
+    // Brussels pietonnier bollard-and-chain standard; centreville.bruxelles.be
+    {
+      const arr80_2701_0 = [
+        // Round 2701: chain link 1/10 between bollards at the stair-foot kerb, span x=-58
+        [-58, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2702: chain link 2/10 between bollards at the stair-foot kerb, span x=-53
+        [-53, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2703: chain link 3/10 between bollards at the stair-foot kerb, span x=-48
+        [-48, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2704: chain link 4/10 between bollards at the stair-foot kerb, span x=-43
+        [-43, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2705: chain link 5/10 between bollards at the stair-foot kerb, span x=-38
+        [-38, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2706: chain link 6/10 between bollards at the stair-foot kerb, span x=-33
+        [-33, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2707: chain link 7/10 between bollards at the stair-foot kerb, span x=-28
+        [-28, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2708: chain link 8/10 between bollards at the stair-foot kerb, span x=-23
+        [-23, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2709: chain link 9/10 between bollards at the stair-foot kerb, span x=-18
+        [-18, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2710: chain link 10/10 between bollards at the stair-foot kerb, span x=-13
+        [-13, 0.75, 43.2, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.09, 0.02, 5, 10, Math.PI), materials.dark, arr80_2701_0.length);
+        const dummy = new THREE.Object3D();
+        arr80_2701_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr80_2701_0.length;
+        im.name = 'Place de la Bourse bollard chain links (chaines entre bornes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr81_2701_1 = [
+        // Round 2711: bus shelter roof at (-20, 126)
+        [-20, 2.5, 126],
+        // Round 2712: bus shelter roof at (20, 126)
+        [20, 2.5, 126],
+        // Round 2713: bus shelter roof at (-20, 100)
+        [-20, 2.5, 100],
+        // Round 2714: bus shelter roof at (20, 100)
+        [20, 2.5, 100],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.12, 1.6), materials.glass, arr81_2701_1.length);
+        const dummy = new THREE.Object3D();
+        arr81_2701_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr81_2701_1.length;
+        im.name = 'Bus shelter roofs on the square (abris bus)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr82_2701_2 = [
+        // Round 2715: bus shelter back glass at (-20, 126)
+        [-20, 1.6, 125.25],
+        // Round 2716: bus shelter back glass at (20, 126)
+        [20, 1.6, 125.25],
+        // Round 2717: bus shelter back glass at (-20, 100)
+        [-20, 1.6, 99.25],
+        // Round 2718: bus shelter back glass at (20, 100)
+        [20, 1.6, 99.25],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.6, 1.8, 0.08), materials.glass, arr82_2701_2.length);
+        const dummy = new THREE.Object3D();
+        arr82_2701_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr82_2701_2.length;
+        im.name = 'Bus shelter glass panels';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr83_2701_3 = [
+        // Round 2719: route board at the stop (-20, 126)
+        [-20, 2, 126.8],
+        // Round 2720: route board at the stop (20, 126)
+        [20, 2, 126.8],
+        // Round 2721: route board at the stop (-20, 100)
+        [-20, 2, 100.8],
+        // Round 2722: route board at the stop (20, 100)
+        [20, 2, 100.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.9, 0.08), materials.enamelBlue, arr83_2701_3.length);
+        const dummy = new THREE.Object3D();
+        arr83_2701_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr83_2701_3.length;
+        im.name = 'Bus stop route boards (tableaux des lignes 33/46/48/89/95)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr84_2701_4 = [
+        // Round 2723: stop flag pole at (-22, 127.5)
+        [-22, 1.3, 127.5],
+        // Round 2724: stop flag pole at (22, 127.5)
+        [22, 1.3, 127.5],
+        // Round 2725: stop flag pole at (-22, 98.5)
+        [-22, 1.3, 98.5],
+        // Round 2726: stop flag pole at (22, 98.5)
+        [22, 1.3, 98.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 6), materials.dark, arr84_2701_4.length);
+        const dummy = new THREE.Object3D();
+        arr84_2701_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr84_2701_4.length;
+        im.name = 'Bus stop flag poles (poteaux de halte)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr85_2701_5 = [
+        // Round 2727: flag disc at (-22, 127.5)
+        [-22, 2.3, 127.5],
+        // Round 2728: flag disc at (22, 127.5)
+        [22, 2.3, 127.5],
+        // Round 2729: flag disc at (-22, 98.5)
+        [-22, 2.3, 98.5],
+        // Round 2730: flag disc at (22, 98.5)
+        [22, 2.3, 98.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.7, 0.06), materials.enamelBlue, arr85_2701_5.length);
+        const dummy = new THREE.Object3D();
+        arr85_2701_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr85_2701_5.length;
+        im.name = 'Bus stop flag discs (disques de halte)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr86_2701_6 = [
+        // Round 2731: pump house at the north end of the water mirror
+        [-38, 0.9, 66.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 1.8, 2), materials.pavingEdge, arr86_2701_6.length);
+        const dummy = new THREE.Object3D();
+        arr86_2701_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr86_2701_6.length;
+        im.name = 'Water mirror pump house (local technique du miroir d eau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr87_2701_7 = [
+        // Round 2732: rim light 1/4 of the water mirror
+        [-44, 0.2, 70, 0, 0, 0],
+        // Round 2733: rim light 2/4 of the water mirror
+        [-40, 0.2, 70, 0, 0, 0],
+        // Round 2734: rim light 3/4 of the water mirror
+        [-36, 0.2, 70, 0, 0, 0],
+        // Round 2735: rim light 4/4 of the water mirror
+        [-32, 0.2, 70, 0, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.08, 0.3), materials.glowGlass, arr87_2701_7.length);
+        const dummy = new THREE.Object3D();
+        arr87_2701_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr87_2701_7.length;
+        im.name = 'Water mirror rim lighting (eclairage du miroir d eau la nuit)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr88_2701_8 = [
+        // Round 2736: jet nozzle 1/12 at (-44.0, 68.5)
+        [-44, 0.42, 68.5],
+        // Round 2737: jet nozzle 2/12 at (-44.0, 70)
+        [-44, 0.42, 70],
+        // Round 2738: jet nozzle 3/12 at (-44.0, 71.5)
+        [-44, 0.42, 71.5],
+        // Round 2739: jet nozzle 4/12 at (-42.8, 68.5)
+        [-42.8, 0.42, 68.5],
+        // Round 2740: jet nozzle 5/12 at (-42.8, 70)
+        [-42.8, 0.42, 70],
+        // Round 2741: jet nozzle 6/12 at (-42.8, 71.5)
+        [-42.8, 0.42, 71.5],
+        // Round 2742: jet nozzle 7/12 at (-41.6, 68.5)
+        [-41.6, 0.42, 68.5],
+        // Round 2743: jet nozzle 8/12 at (-41.6, 70)
+        [-41.6, 0.42, 70],
+        // Round 2744: jet nozzle 9/12 at (-41.6, 71.5)
+        [-41.6, 0.42, 71.5],
+        // Round 2745: jet nozzle 10/12 at (-40.4, 68.5)
+        [-40.4, 0.42, 68.5],
+        // Round 2746: jet nozzle 11/12 at (-40.4, 70)
+        [-40.4, 0.42, 70],
+        // Round 2747: jet nozzle 12/12 at (-40.4, 71.5)
+        [-40.4, 0.42, 71.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.05, 0.15, 5), materials.bronze, arr88_2701_8.length);
+        const dummy = new THREE.Object3D();
+        arr88_2701_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr88_2701_8.length;
+        im.name = 'Water mirror jet nozzles (ajutages)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr89_2701_9 = [
+        // Round 2748: stair tread of access no.1 Devaux
+        [-70, 0.15, 128.2],
+        // Round 2749: stair tread of access no.2 Ancienne Belgique
+        [-14, 0.15, 124.2],
+        // Round 2750: stair tread of access no.5 Ancienne Belgique
+        [14, 0.15, 124.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.18, 0.5), materials.pavingEdge, arr89_2701_9.length);
+        const dummy = new THREE.Object3D();
+        arr89_2701_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr89_2701_9.length;
+        im.name = 'Premetro access stair treads (marches des acces)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

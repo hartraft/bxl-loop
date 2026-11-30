@@ -1406,4 +1406,18 @@ testCase('rounds 2651-2700: kerb stones (bordures) individually along the stair-
   assert.ok(source.includes("Place de la Bourse bollard caps (chapeaux de bornes)"), 'missing mesh name: Place de la Bourse bollard caps (chapeaux de bornes)');
 });
 
+testCase('rounds 2701-2750: bollard caps (chapeaux) and chain links between bollards on the square ring (bornes et chaines)', () => {
+  for (let r = 2701; r <= 2750; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Place de la Bourse bollard chain links (chaines entre bornes)"), 'missing mesh name: Place de la Bourse bollard chain links (chaines entre bornes)');
+  assert.ok(source.includes("Bus shelter roofs on the square (abris bus)"), 'missing mesh name: Bus shelter roofs on the square (abris bus)');
+  assert.ok(source.includes("Bus shelter glass panels"), 'missing mesh name: Bus shelter glass panels');
+  assert.ok(source.includes("Bus stop route boards (tableaux des lignes 33/46/48/89/95)"), 'missing mesh name: Bus stop route boards (tableaux des lignes 33/46/48/89/95)');
+  assert.ok(source.includes("Bus stop flag poles (poteaux de halte)"), 'missing mesh name: Bus stop flag poles (poteaux de halte)');
+  assert.ok(source.includes("Bus stop flag discs (disques de halte)"), 'missing mesh name: Bus stop flag discs (disques de halte)');
+  assert.ok(source.includes("Water mirror pump house (local technique du miroir d eau)"), 'missing mesh name: Water mirror pump house (local technique du miroir d eau)');
+  assert.ok(source.includes("Water mirror rim lighting (eclairage du miroir d eau la nuit)"), 'missing mesh name: Water mirror rim lighting (eclairage du miroir d eau la nuit)');
+  assert.ok(source.includes("Water mirror jet nozzles (ajutages)"), 'missing mesh name: Water mirror jet nozzles (ajutages)');
+  assert.ok(source.includes("Premetro access stair treads (marches des acces)"), 'missing mesh name: Premetro access stair treads (marches des acces)');
+});
+
 // __MORE_BOURSE_TESTS__
