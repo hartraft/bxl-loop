@@ -7608,6 +7608,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 1.2, 2.5, 1.2, cx, 21.15, -54, ashlar, 'Palace chimney');
       cylinder(g, 0.3, 0.35, 0.9, cx, 22.85, -54, ashlar, 8).name = 'Palace chimney pot';
     }
+
+    // End blocks terminate the wing string courses at the facade corners.
+    for (const x of wingXs) {
+      for (const qs of [-1, 1]) {
+        for (const sy of [7.45, 13.65]) {
+          box(g, 0.5, 0.55, 0.4, x + qs * (wingW / 2 - 0.05), sy, facadeZ + 0.1, moulding, 'Wing string course end block');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

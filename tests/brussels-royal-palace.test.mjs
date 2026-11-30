@@ -3336,3 +3336,7 @@ testCase('chimney stacks with pots rise from the rear range roof', () => {
   assert.match(palace, /'Palace chimney'/);
   assert.match(palace, /'Palace chimney pot'/);
 });
+
+testCase('end blocks terminate the wing string courses', () => {
+  assert.match(palace, /'Wing string course end block'/);
+});
