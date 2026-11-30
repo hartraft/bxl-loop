@@ -10376,6 +10376,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 8; i++) {
       box(g, 1.4, 0.35, 1.4, -174 + i * 4, 0.18, 19.5, materials.paleStone, 'Academy portico column plinth');
     }
+
+    // A fanlight crowns the BELvue north-face entrance door toward the park.
+    mesh(g, new THREE.CircleGeometry(1.4, 16, 0, Math.PI), materials.glass, 168, 5.0, 50.25, 'BELvue north door fanlight');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

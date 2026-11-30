@@ -3620,3 +3620,7 @@ testCase('Academy portico door fanlight', () => {
 testCase('Academy portico column plinths', () => {
   assert.match(palace, /'Academy portico column plinth'/);
 });
+
+testCase('BELvue north door fanlight', () => {
+  assert.match(palace, /'BELvue north door fanlight'/);
+});
