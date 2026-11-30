@@ -7922,6 +7922,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const f of [[0, 8.0], [0, -10.0], [9.0, -1], [-10.0, -1]]) {
       box(g, 0.3, 0.5, 0.2, f[0], 26.4, f[1], ashlar, 'Dome drum oculus keystone');
     }
+
+    // Cap strips finish the cornices of the two terminal pavilions.
+    for (const x of [-76, 76]) {
+      box(g, 10, 0.12, 22.5, x, 23.75, -1, moulding, 'Terminal pavilion cornice cap');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
