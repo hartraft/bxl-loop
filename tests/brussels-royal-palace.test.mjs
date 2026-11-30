@@ -2358,3 +2358,7 @@ testCase('keystones crown the wing end windows on both gable ends', () => {
 testCase('arched arcade openings pierce the Place Royale ground floor', () => {
   assert.match(palace, /'Place Royale arcade opening'/);
 });
+
+testCase('side rails close the ends of the central balcony flower box', () => {
+  assert.match(palace, /'Central flower box side rail'/);
+});
