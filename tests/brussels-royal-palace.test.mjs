@@ -2640,3 +2640,7 @@ testCase('a sett crosswalk crosses the Rue Royale at the Place Royale end', () =
 testCase('an acroterion crowns the south avant-corps pediment apex', () => {
   assert.match(palace, /'South pediment acroterion'/);
 });
+
+testCase('cap strips finish the Place Royale colonnade plinths', () => {
+  assert.match(palace, /'Place Royale colonnade plinth cap'/);
+});
