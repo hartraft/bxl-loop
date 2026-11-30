@@ -9465,6 +9465,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap course finishes the Place Royale main cornice.
     box(g, 72.4, 0.1, 19.4, 0, 12.8, 505, materials.paleStone, 'Place Royale cornice cap');
+
+    // Highlights crown the tree crowns along the Rue Royale.
+    for (let i = 0; i < 5; i++) {
+      const tz = 425 + i * 15;
+      for (const side of [-1, 1]) {
+        mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.lawn, side * 9 + side * 0.8, 5.2, tz, 'Rue Royale crown highlight');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

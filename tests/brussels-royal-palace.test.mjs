@@ -2967,3 +2967,7 @@ testCase('a cap course finishes the Place Royale main cornice', () => {
 testCase('sills sit under the pavilion outer-face windows', () => {
   assert.match(palace, /'Pavilion window sill'/);
 });
+
+testCase('highlights crown the Rue Royale tree crowns', () => {
+  assert.match(palace, /'Rue Royale crown highlight'/);
+});
