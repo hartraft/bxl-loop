@@ -27,7 +27,8 @@ const landmarkMeta = [
   ['cinquantenaire', 'Parc du Cinquantenaire / Jubelpark', 'Cinquantenaire', 'European Quarter', 150],
   ['europeanParliament', 'European Parliament', 'European Parliament', 'European Quarter', 100],
   ['koekelbergBasilica', 'National Basilica of the Sacred Heart', 'Koekelberg Basilica', 'Koekelberg', 130],
-  ['bourse', 'Palais de la Bourse / Beurspaleis', 'Bourse', 'Pentagon', 95]
+  ['bourse', 'Palais de la Bourse / Beurspaleis', 'Bourse', 'Pentagon', 95],
+  ['gareDuNord', 'Gare du Nord / Noordstation', 'Gare du Nord', 'Quartier Nord', 180]
 ];
 
 export const BRUSSELS_LANDMARKS = landmarkMeta.map(([id, name, short, district, r]) => {
@@ -45,7 +46,8 @@ const teleports = [
   ['palaisDeJustice', 'Palace of Justice', 'Place Poelaert', 50.83665, 4.35175],
   ['cinquantenaire', 'Cinquantenaire Park', 'Avenue de la Joyeuse Entrée', 50.84130, 4.39180],
   ['europeanParliament', 'European Parliament', 'Place du Luxembourg', 50.83870, 4.37480],
-  ['koekelbergBasilica', 'Koekelberg Basilica', 'Parvis de la Basilique', 50.86670, 4.31635]
+  ['koekelbergBasilica', 'Koekelberg Basilica', 'Parvis de la Basilique', 50.86670, 4.31635],
+  ['gareDuNord', 'Gare du Nord / Noordstation', 'Place du Nord', 50.85800, 4.36020]
 ];
 
 export const TELEPORT_LOCATIONS = Object.fromEntries(teleports.map(([id, name, sub, lat, lon]) => {

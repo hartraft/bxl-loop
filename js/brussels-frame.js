@@ -28,6 +28,14 @@ export const PALAIS_DE_JUSTICE_ROTATION = Math.PI - 0.727;
 // terminates the perspective of the rue Auguste Orts across the square.
 export const BOURSE_ROTATION = Math.PI - 5.34;
 
+// The 1952-1956 Gare du Nord (Saintenoy & Saintenoy / Hendrickx-Van den Bosch) passenger building
+// stands west of the twelve raised tracks: a 210 m x 22 m hall running north-south, whose main
+// (west) facade fronted the raised tram/pedestrian esplanade, later masked by the CCN (demolished 2024).
+// The facade normal (local +Z of the landmark model) therefore points due west, bearing 270 deg
+// (4.712 rad), and rotation.y = PI - 4.712 = -PI/2 maps local +Z onto that bearing; local +X then
+// points due south, where the 51 m ten-storey clock tower stands at the building's south end.
+export const GARE_DU_NORD_ROTATION = -Math.PI / 2;
+
 export const BRUSSELS_M_PER_DEG_LAT =
   111132.92 - 559.82 * Math.cos(2 * phi) + 1.175 * Math.cos(4 * phi);
 export const BRUSSELS_M_PER_DEG_LON =
@@ -69,5 +77,8 @@ export const BRUSSELS_LANDMARK_ANCHORS = {
   atomium: { lat: 50.89492, lon: 4.34155, name: 'Atomium' },
   koekelbergBasilica: { lat: 50.86684, lon: 4.31640, name: 'National Basilica of the Sacred Heart' },
   bourse: { lat: 50.84795, lon: 4.35043, name: 'Palais de la Bourse / Beurspaleis (Bruxelles Bourse)' },
-  bourseSurroundings: { lat: 50.84795, lon: 4.35043, name: 'Bourse surroundings (Place de la Bourse / Beursplein, Boulevard Anspach)' }
+  bourseSurroundings: { lat: 50.84795, lon: 4.35043, name: 'Bourse surroundings (Place de la Bourse / Beursplein, Boulevard Anspach)' },
+  // Wikipedia/OSM infobox coordinate of the station: 50 deg 51' 37" N, 4 deg 21' 42" E (Rue du Progres 80).
+  gareDuNord: { lat: 50.860278, lon: 4.361667, name: 'Gare de Bruxelles-Nord / Station Brussel-Noord (1938-1956)' },
+  gareDuNordSurroundings: { lat: 50.860278, lon: 4.361667, name: 'Gare du Nord surroundings (Place du Nord, rue du Progres, rue d\'Aerschot, boulevard Simon Bolivar, Quartier Nord)' }
 };

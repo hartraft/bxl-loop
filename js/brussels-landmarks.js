@@ -1,7 +1,7 @@
 // Brussels-specific, procedural landmark geometry. Kept behind the Brussels city selector.
 import * as THREE from 'three/webgpu';
 import { GEO } from './brx-geodata.js';
-import { BRUSSELS_LANDMARK_ANCHORS, MONT_DES_ARTS_ROTATION, PALAIS_DE_JUSTICE_ROTATION, BOURSE_ROTATION, brusselsToWorld } from './brussels-frame.js';
+import { BRUSSELS_LANDMARK_ANCHORS, MONT_DES_ARTS_ROTATION, PALAIS_DE_JUSTICE_ROTATION, BOURSE_ROTATION, GARE_DU_NORD_ROTATION, brusselsToWorld } from './brussels-frame.js';
 import { foundationSkirtBottom } from './brussels-terrain.js';
 import { createBrusselsLandmarkColliders, splitMontDesArtsWall } from './brussels-colliders.js';
 import { grandPlaceShadowFlags } from './grand-place-quality.mjs';
@@ -132,6 +132,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     if (id === 'montDesArts') root.rotation.y = MONT_DES_ARTS_ROTATION; // local +Z points southeast; the garden descends northwest
     if (id === 'cinquantenaire') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south
     if (id === 'bourse' || id === 'bourseSurroundings') root.rotation.y = BOURSE_ROTATION; // main facade faces Place de la Bourse (bearing ~306 deg)
+    if (id === 'gareDuNord' || id === 'gareDuNordSurroundings') root.rotation.y = GARE_DU_NORD_ROTATION; // main west facade faces the forecourt / rue du Progres (bearing 270 deg); +X = south toward the clock tower
     build(root);
     if (id === 'grandPlace') {
       // The square's detailed guild-house facades contain hundreds of repeated ornaments.
@@ -12765,6 +12766,19 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 299: stone coping ring around the Fontaine Orts basin (bordure du bassin).
     mesh(g, new THREE.TorusGeometry(2.45, 0.16, 6, 24), materials.blueStone, -52, 0.78, 78, 'Fontaine Orts basin rim coping (bordure du bassin)');
     // __SURROUNDINGS_ROUNDS__
+  });
+
+  addLandmark('gareDuNord', (g) => {
+    // Gare du Nord (1938-1956, Paul & Jacques Saintenoy + Jean Hendrickx-Van den Bosch), Rue du Progres 80.
+    // Local frame: +Z = main west facade toward the forecourt (bearing 270 deg), +X = south
+    // (clock tower at the south end), the twelve raised tracks run behind at z < -22.
+    // __GDN_ROUNDS__
+  });
+
+  addLandmark('gareDuNordSurroundings', (g) => {
+    // Place du Nord (laid out 1956), rue du Progres, rue d'Aerschot, boulevard Simon Bolivar,
+    // the CCN site (1974-1982, demolished 2024) forecourt, premetro/tram and bus infrastructure.
+    // __GDN_SURR_ROUNDS__
   });
 
   scene?.add(group);
