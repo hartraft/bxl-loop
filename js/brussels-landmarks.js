@@ -9005,6 +9005,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.6, 0.2, 3.0, side * 35.5, 0.1, 500, materials.pavingEdge, 'Place Royale door step');
     }
+
+    // Kerbs edge both sides of the Place Royale colonnade door steps.
+    for (const side of [-1, 1]) {
+      for (const e of [-1, 1]) {
+        box(g, 0.25, 0.2, 3.0, side * 35.5 + e * 1.7, 0.1, 500, materials.pavingEdge, 'Place Royale door step kerb');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
