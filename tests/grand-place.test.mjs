@@ -1517,3 +1517,9 @@ test('rounds 864-883: Broodhuis batch F \u2014 arcade voussoir caps, gallery key
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 884-903: square batch F \u2014 course end pins, banded row pins, street-name studs, gully bolts, lens dots, junction hinge pins, crosswalk center studs, ramp cheek lines, forecourt ring pins, diagonal joint pins, wear patch studs, tactile mid dots, chain swag drops, stub row separators, kerb end caps, expansion end studs, corner center dots, frontage cross centers, perimeter edge lines', () => {
+  for (const s of ['course end gold pins', 'banded row gold pins', 'street-name strip gold studs', 'gully cover gold bolts', 'floodlight lens gold dots', 'junction box gold hinge pins', 'crosswalk center gold studs', 'ramp cheek gold lines', 'Town Hall forecourt ring gold pins', 'Broodhuis forecourt ring gold pins', 'diagonal joint gold pins', 'wear patch gold corner studs', 'tactile strip gold mid dots', 'chain swag gold mid drops', 'street stub gold row separators', 'kerb shadow gold end caps', 'expansion joint gold end studs', 'corner stone gold center dots', 'frontage sett cross gold centers', 'perimeter gold edge lines']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
