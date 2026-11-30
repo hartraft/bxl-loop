@@ -10963,6 +10963,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // The rider of the Godfrey statue extends an arm toward the sword.
     box(g, 0.9, 0.16, 0.16, 0.4, 7.6, 500, materials.bronze, 'Godfrey rider arm');
+
+    // End blocks close both ends of the Palace of the Nation architrave beam.
+    for (const side of [-1, 1]) {
+      box(g, 1.2, 0.9, 2.4, side * 26.5, 15.6, 401.8, materials.warmStone, 'Palace of the Nation architrave end block');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

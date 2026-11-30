@@ -4096,3 +4096,7 @@ testCase('Garden railing end balls', () => {
 testCase('Central corps roof parapet', () => {
   assert.match(palace, /'Central corps roof parapet'/);
 });
+
+testCase('Palace of the Nation architrave end blocks', () => {
+  assert.match(palace, /'Palace of the Nation architrave end block'/);
+});
