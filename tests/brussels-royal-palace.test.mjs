@@ -4397,3 +4397,7 @@ testCase('Garden railing base course', () => {
 testCase('Central corps cornice cap', () => {
   assert.match(palace, /'Central corps cornice cap'/);
 });
+
+testCase('Terminal pavilion cornice dentils', () => {
+  assert.match(palace, /'Terminal pavilion cornice dentil'/);
+});

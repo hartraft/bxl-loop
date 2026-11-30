@@ -8267,6 +8267,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A cap strip finishes the cornice of the central corps on the facade.
     box(g, 24.6, 0.14, 1.2, 0, 23.6, centralFace + 0.45, moulding, 'Central corps cornice cap');
+
+    // Dentils line the underside of each terminal pavilion cornice.
+    for (const x of [-76, 76]) {
+      for (let dx = -4; dx <= 4; dx += 0.9) {
+        box(g, 0.28, 0.3, 0.6, x + dx, 22.7, 9.9, moulding, 'Terminal pavilion cornice dentil');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
