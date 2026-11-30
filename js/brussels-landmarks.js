@@ -10032,6 +10032,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A projecting nosing strip finishes the front edge of the Palace of the Nation stylobate.
     box(g, 54, 0.12, 0.25, 0, 0.52, 402.4, materials.warmStone, 'Palace of the Nation stylobate nosing');
+
+    // Eight columns ring the neo-Moorish Vauxhall bandstand of 1913.
+    for (let vc = 0; vc < 8; vc++) {
+      const va = vc * Math.PI / 4;
+      cylinder(g, 0.13, 0.17, 3.4, 46 + Math.cos(va) * 2.7, 2.2, 210 + Math.sin(va) * 2.7, materials.dark, 8).name = 'Park Vauxhall bandstand column';
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
