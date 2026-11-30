@@ -25276,6 +25276,154 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2301-2350: peristyle intercolumniation: architrave blocks, frieze panels and soffit coffers per bay (7 bays between the 8 columns)
+    // A001/31241 (peristyle, entablement a frise ornee); reflexcity.net (guirlande de l entablement)
+    {
+      const arr4_2301_0 = [
+        // Round 2301: architrave block of bay 1/7 between columns 1 and 2
+        [-15.43, 20.6, 36.4],
+        // Round 2302: architrave block of bay 2/7 between columns 2 and 3
+        [-10.29, 20.6, 36.4],
+        // Round 2303: architrave block of bay 3/7 between columns 3 and 4
+        [-5.15, 20.6, 36.4],
+        // Round 2304: architrave block of bay 4/7 between columns 4 and 5
+        [-0.01, 20.6, 36.4],
+        // Round 2305: architrave block of bay 5/7 between columns 5 and 6
+        [5.13, 20.6, 36.4],
+        // Round 2306: architrave block of bay 6/7 between columns 6 and 7
+        [10.27, 20.6, 36.4],
+        // Round 2307: architrave block of bay 7/7 between columns 7 and 8
+        [15.41, 20.6, 36.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 1.2, 0.5), materials.paleStone, arr4_2301_0.length);
+        const dummy = new THREE.Object3D();
+        arr4_2301_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr4_2301_0.length;
+        im.name = 'Bourse peristyle architrave blocks per bay';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr5_2301_1 = [
+        // Round 2308: frieze panel of bay 1/7 (abundance garland segment)
+        [-15.43, 22.2, 36.6],
+        // Round 2309: frieze panel of bay 2/7 (abundance garland segment)
+        [-10.29, 22.2, 36.6],
+        // Round 2310: frieze panel of bay 3/7 (abundance garland segment)
+        [-5.15, 22.2, 36.6],
+        // Round 2311: frieze panel of bay 4/7 (abundance garland segment)
+        [-0.01, 22.2, 36.6],
+        // Round 2312: frieze panel of bay 5/7 (abundance garland segment)
+        [5.13, 22.2, 36.6],
+        // Round 2313: frieze panel of bay 6/7 (abundance garland segment)
+        [10.27, 22.2, 36.6],
+        // Round 2314: frieze panel of bay 7/7 (abundance garland segment)
+        [15.41, 22.2, 36.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4.6, 2.2, 0.3), materials.warmStone, arr5_2301_1.length);
+        const dummy = new THREE.Object3D();
+        arr5_2301_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr5_2301_1.length;
+        im.name = 'Bourse peristyle frieze panels per bay';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr6_2301_2 = [
+        // Round 2315: soffit coffer 1/4 of bay 1/7 (plafond de la colonnade)
+        [-16.93, 20.35, 34.5],
+        // Round 2316: soffit coffer 2/4 of bay 1/7 (plafond de la colonnade)
+        [-15.93, 20.35, 34.5],
+        // Round 2317: soffit coffer 3/4 of bay 1/7 (plafond de la colonnade)
+        [-14.93, 20.35, 34.5],
+        // Round 2318: soffit coffer 4/4 of bay 1/7 (plafond de la colonnade)
+        [-13.93, 20.35, 34.5],
+        // Round 2319: soffit coffer 1/4 of bay 2/7 (plafond de la colonnade)
+        [-11.79, 20.35, 34.5],
+        // Round 2320: soffit coffer 2/4 of bay 2/7 (plafond de la colonnade)
+        [-10.79, 20.35, 34.5],
+        // Round 2321: soffit coffer 3/4 of bay 2/7 (plafond de la colonnade)
+        [-9.79, 20.35, 34.5],
+        // Round 2322: soffit coffer 4/4 of bay 2/7 (plafond de la colonnade)
+        [-8.79, 20.35, 34.5],
+        // Round 2323: soffit coffer 1/4 of bay 3/7 (plafond de la colonnade)
+        [-6.65, 20.35, 34.5],
+        // Round 2324: soffit coffer 2/4 of bay 3/7 (plafond de la colonnade)
+        [-5.65, 20.35, 34.5],
+        // Round 2325: soffit coffer 3/4 of bay 3/7 (plafond de la colonnade)
+        [-4.65, 20.35, 34.5],
+        // Round 2326: soffit coffer 4/4 of bay 3/7 (plafond de la colonnade)
+        [-3.65, 20.35, 34.5],
+        // Round 2327: soffit coffer 1/4 of bay 4/7 (plafond de la colonnade)
+        [-1.51, 20.35, 34.5],
+        // Round 2328: soffit coffer 2/4 of bay 4/7 (plafond de la colonnade)
+        [-0.51, 20.35, 34.5],
+        // Round 2329: soffit coffer 3/4 of bay 4/7 (plafond de la colonnade)
+        [0.49, 20.35, 34.5],
+        // Round 2330: soffit coffer 4/4 of bay 4/7 (plafond de la colonnade)
+        [1.49, 20.35, 34.5],
+        // Round 2331: soffit coffer 1/4 of bay 5/7 (plafond de la colonnade)
+        [3.63, 20.35, 34.5],
+        // Round 2332: soffit coffer 2/4 of bay 5/7 (plafond de la colonnade)
+        [4.63, 20.35, 34.5],
+        // Round 2333: soffit coffer 3/4 of bay 5/7 (plafond de la colonnade)
+        [5.63, 20.35, 34.5],
+        // Round 2334: soffit coffer 4/4 of bay 5/7 (plafond de la colonnade)
+        [6.63, 20.35, 34.5],
+        // Round 2335: soffit coffer 1/4 of bay 6/7 (plafond de la colonnade)
+        [8.77, 20.35, 34.5],
+        // Round 2336: soffit coffer 2/4 of bay 6/7 (plafond de la colonnade)
+        [9.77, 20.35, 34.5],
+        // Round 2337: soffit coffer 3/4 of bay 6/7 (plafond de la colonnade)
+        [10.77, 20.35, 34.5],
+        // Round 2338: soffit coffer 4/4 of bay 6/7 (plafond de la colonnade)
+        [11.77, 20.35, 34.5],
+        // Round 2339: soffit coffer 1/4 of bay 7/7 (plafond de la colonnade)
+        [13.91, 20.35, 34.5],
+        // Round 2340: soffit coffer 2/4 of bay 7/7 (plafond de la colonnade)
+        [14.91, 20.35, 34.5],
+        // Round 2341: soffit coffer 3/4 of bay 7/7 (plafond de la colonnade)
+        [15.91, 20.35, 34.5],
+        // Round 2342: soffit coffer 4/4 of bay 7/7 (plafond de la colonnade)
+        [16.91, 20.35, 34.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.6, 0.18, 3.4), materials.dark, arr6_2301_2.length);
+        const dummy = new THREE.Object3D();
+        arr6_2301_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr6_2301_2.length;
+        im.name = 'Bourse peristyle soffit coffers per bay';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr7_2301_3 = [
+        // Round 2343: front cyma segment 1/20 at x=-50.0
+        [-50, 20.2, 37.1],
+        // Round 2344: front cyma segment 2/20 at x=-44.7
+        [-44.74, 20.2, 37.1],
+        // Round 2345: front cyma segment 3/20 at x=-39.5
+        [-39.48, 20.2, 37.1],
+        // Round 2346: front cyma segment 4/20 at x=-34.2
+        [-34.22, 20.2, 37.1],
+        // Round 2347: front cyma segment 5/20 at x=-29.0
+        [-28.96, 20.2, 37.1],
+        // Round 2348: front cyma segment 6/20 at x=-23.7
+        [-23.7, 20.2, 37.1],
+        // Round 2349: front cyma segment 7/20 at x=-18.4
+        [-18.44, 20.2, 37.1],
+        // Round 2350: front cyma segment 8/20 at x=-13.2
+        [-13.18, 20.2, 37.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.22, 5), materials.paleStone, arr7_2301_3.length);
+        const dummy = new THREE.Object3D();
+        arr7_2301_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr7_2301_3.length;
+        im.name = 'Bourse front cyma moulding segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

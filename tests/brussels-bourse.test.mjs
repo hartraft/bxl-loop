@@ -1348,4 +1348,12 @@ testCase('rounds 2251-2300: cornice modillions per modillion on side and rear fa
   assert.ok(source.includes("Bourse side/rear lion-mouth dripstones (mufles de lion)"), 'missing mesh name: Bourse side/rear lion-mouth dripstones (mufles de lion)');
 });
 
+testCase('rounds 2301-2350: peristyle intercolumniation: architrave blocks, frieze panels and soffit coffers per bay (7 bays between the 8 columns)', () => {
+  for (let r = 2301; r <= 2350; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse peristyle architrave blocks per bay"), 'missing mesh name: Bourse peristyle architrave blocks per bay');
+  assert.ok(source.includes("Bourse peristyle frieze panels per bay"), 'missing mesh name: Bourse peristyle frieze panels per bay');
+  assert.ok(source.includes("Bourse peristyle soffit coffers per bay"), 'missing mesh name: Bourse peristyle soffit coffers per bay');
+  assert.ok(source.includes("Bourse front cyma moulding segments"), 'missing mesh name: Bourse front cyma moulding segments');
+});
+
 // __MORE_BOURSE_TESTS__
