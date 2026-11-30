@@ -2615,3 +2615,7 @@ testCase('an arm and finial finish the Place Royale square lamp', () => {
   assert.match(palace, /'Place Royale lamp arm'/);
   assert.match(palace, /'Place Royale lamp finial'/);
 });
+
+testCase('raking cornices follow both slopes of the south pediment', () => {
+  assert.match(palace, /'South pediment raking cornice'/);
+});

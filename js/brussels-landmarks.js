@@ -7170,6 +7170,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Sill bands run under the south avant-corps windows on the rear facade.
     box(g, 24, 0.18, 0.3, 0, 11.6, -63.55, ashlar, 'South window sill band');
     box(g, 24, 0.18, 0.3, 0, 5.6, -63.55, ashlar, 'South ground sill band');
+
+    // Raking cornices follow both slopes of the south avant-corps pediment.
+    const spRkL = box(g, 8.41, 0.16, 0.18, -4, 22.15, -63.62, ashlar, 'South pediment raking cornice');
+    spRkL.rotation.z = Math.atan2(2.6, 8);
+    const spRkR = box(g, 8.41, 0.16, 0.18, 4, 22.15, -63.62, ashlar, 'South pediment raking cornice');
+    spRkR.rotation.z = -Math.atan2(2.6, 8);
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
