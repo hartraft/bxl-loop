@@ -9480,6 +9480,136 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         for (let s = 0; s < 3; s++) box(arch, 5.6 - s * 0.6, 0.3, 0.8, x, 0.15 + s * 0.3, face * (6.3 + s * 0.8), cutStone, 'Pier base steps');
       }
     }
+    // Round 49: fluting on the hemicycle colonnade columns (4 grooves x 102 columns).
+    {
+      const fluteGeo = new THREE.BoxGeometry(0.12, 10.5, 0.12);
+      const flutes = new THREE.InstancedMesh(fluteGeo, shadow, 408);
+      flutes.name = 'Hemicycle colonnade column fluting (102 columns x 4 grooves)';
+      const dummy = new THREE.Object3D();
+      let nf = 0;
+      for (let row = 0; row < 2; row++) {
+        const radius = row === 0 ? 140 : 146;
+        for (let i = 0; i <= 50; i++) {
+          const a = Math.PI * (0.18 + 0.64 * i / 50);
+          const x = Math.cos(a) * radius;
+          const z = 6 + Math.sin(a) * radius * 0.55;
+          for (let k = 0; k < 4; k++) {
+            const b = a + (k - 1.5) * 0.5;
+            dummy.position.set(x + Math.cos(b) * 0.95, 6, z + Math.sin(b) * 0.95);
+            dummy.updateMatrix();
+            flutes.setMatrixAt(nf++, dummy.matrix);
+          }
+        }
+      }
+      flutes.count = nf;
+      flutes.castShadow = false;
+      g.add(flutes);
+    }
+    // Round 50: modillions under the hemicycle entablature (both rows).
+    {
+      const modGeo = new THREE.BoxGeometry(0.6, 0.8, 0.6);
+      const mods = new THREE.InstancedMesh(modGeo, cutStone, 132);
+      mods.name = 'Hemicycle entablature modillions (132, both colonnade rows)';
+      const dummy = new THREE.Object3D();
+      let nm = 0;
+      for (const radius of [140, 146]) {
+        for (let i = 0; i <= 65; i++) {
+          const a = Math.PI * (0.18 + 0.64 * i / 65);
+          dummy.position.set(Math.cos(a) * radius, 11.9, 6 + Math.sin(a) * radius * 0.55);
+          dummy.updateMatrix();
+          mods.setMatrixAt(nm++, dummy.matrix);
+        }
+      }
+      mods.count = nm;
+      mods.castShadow = false;
+      g.add(mods);
+    }
+    // Round 51: the rear wall's arcade niches between the colonnade columns (closed 1905 wall).
+    {
+      const nicheGeo = new THREE.BoxGeometry(5.5, 9, 0.5);
+      const niches = new THREE.InstancedMesh(nicheGeo, shadow, 33);
+      niches.name = 'Hemicycle rear wall arcade niches between columns (wall of 1905)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i <= 32; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 32);
+        dummy.position.set(Math.cos(a) * 148.2, 5.4, 6 + Math.sin(a) * 148.2 * 0.55);
+        dummy.rotation.y = Math.atan2(-(Math.cos(a) * 148.2 * 0.55), -Math.sin(a) * 148.2);
+        dummy.updateMatrix();
+        niches.setMatrixAt(i, dummy.matrix);
+      }
+      niches.castShadow = false;
+      g.add(niches);
+    }
+    // Round 52: border frames around the 36 Delville mosaic panels.
+    {
+      const frameGeo = new THREE.BoxGeometry(8.4, 3.4, 0.12);
+      const frames = new THREE.InstancedMesh(frameGeo, stone, 36);
+      frames.name = 'Delville mosaic panel border frames (36)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 36; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 35);
+        dummy.position.set(Math.cos(a) * 148.3, 11.2, 6 + Math.sin(a) * 148.3 * 0.55);
+        dummy.rotation.y = Math.atan2(-(Math.cos(a) * 148.3 * 0.55), -Math.sin(a) * 148.3);
+        dummy.updateMatrix();
+        frames.setMatrixAt(i, dummy.matrix);
+      }
+      frames.castShadow = false;
+      g.add(frames);
+    }
+    // Round 53: the eight vast arch openings recessed into the north hall's park facade
+    // (single-span iron frame of eight arches, cast-iron buttresses with arcades).
+    {
+      const archGeo = new THREE.BoxGeometry(12, 20, 0.5);
+      const openings = new THREE.InstancedMesh(archGeo, shadow, 8);
+      openings.name = 'North hall eight vast arch openings on the park facade (iron single-span frame)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        dummy.position.set(140 - 34.4, 10, 196 - 80 + i * 23);
+        dummy.updateMatrix();
+        openings.setMatrixAt(i, dummy.matrix);
+      }
+      openings.castShadow = false;
+      g.add(openings);
+    }
+    // Round 54: Girault's 1908 portico in front of the south hall (Palais Mondial / Autoworld
+    // entrance from the esplanade side), with steps.
+    {
+      const px = -82, pz = 51;
+      for (let i = 0; i < 6; i++) cylinder(g, 0.9, 1.05, 18, px, 9, pz - 12.5 + i * 5, stone, 16);
+      box(g, 34, 3, 30, px, 19, pz, cutStone, 'South hall portico entablature (Girault 1908, Autoworld entrance)');
+      const ped = new THREE.Shape();
+      ped.moveTo(-17, 0); ped.lineTo(17, 0); ped.lineTo(0, 6); ped.closePath();
+      const pedGeo = new THREE.ExtrudeGeometry(ped, { depth: 4, bevelEnabled: false });
+      pedGeo.translate(0, 0, -2);
+      mesh(g, pedGeo, stone, px, 22, pz, 'South hall portico pediment (Girault 1908)');
+      for (let i = 0; i < 5; i++) box(g, 30, 0.4, 3, px, 0.2 + i * 0.4, pz - 16.5, stone, 'South hall portico steps');
+    }
+    // Round 55: glazing bars on the two hall skylights (lantern glazing mullions).
+    {
+      const barGeo = new THREE.BoxGeometry(0.15, 9, 0.15);
+      const bars = new THREE.InstancedMesh(barGeo, materials.dark, 60);
+      bars.name = 'Hall skylight glazing bars (north saddleback + south lantern)';
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) {
+        dummy.position.set(140 + (i % 2 === 0 ? -4 : 4), 29, 196 - 85 + i * 6);
+        dummy.updateMatrix();
+        bars.setMatrixAt(i, dummy.matrix);
+        dummy.position.set(-140 + (i % 2 === 0 ? -3.5 : 3.5), 31.5, 196 - 100 + i * 7);
+        dummy.updateMatrix();
+        bars.setMatrixAt(30 + i, dummy.matrix);
+      }
+      bars.castShadow = false;
+      g.add(bars);
+    }
+    // Round 56: small pediments on the four north hall corner projections.
+    for (const cx of [-1, 1]) for (const cz of [-1, 1]) {
+      const ped = new THREE.Shape();
+      ped.moveTo(-6, 0); ped.lineTo(6, 0); ped.lineTo(0, 3); ped.closePath();
+      const pedGeo = new THREE.ExtrudeGeometry(ped, { depth: 12, bevelEnabled: false });
+      pedGeo.rotateY(Math.PI / 2);
+      pedGeo.translate(0, 0, -6);
+      mesh(g, pedGeo, stone, 140 + cx * 31, 28, 196 + cz * 88, 'North hall corner projection pediment');
+    }
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
@@ -9731,6 +9861,36 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Round 40: the small hill at the east end of the park giving views back toward the arcade
     // (opentravelguide.com, Parc du Cinquantenaire).
     mesh(g, new THREE.SphereGeometry(30, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), materials.green, 0, -4, 285, 'East park belvedere hill (views back to the arcade)');
+    // Rounds 57-64: the street grid around the park (strips aligned to the real axes; the
+    // drivable road network itself comes from the baked OSM geodata).
+    const roadStrip = (x0, z0, x1, z1, name) => {
+      const dx = x1 - x0, dz = z1 - z0;
+      const len = Math.hypot(dx, dz);
+      const strip = box(g, 18, 0.1, len, (x0 + x1) / 2, 0.06, (z0 + z1) / 2, materials.pavingA, name);
+      strip.rotation.y = Math.atan2(dx, dz);
+      return strip;
+    };
+    // Round 57: rue Belliard along the south-west of the park, to the Belliard tunnel west portal
+    // (portal at 50°50'25"N 4°22'45"E, fr Wikipedia Tunnel Belliard).
+    roadStrip(-320, -280, -86, -937, 'Rue Belliard strip along the park south-west edge');
+    box(g, 22, 6, 3, -86, 3, -937, materials.dark, 'Belliard tunnel west portal (rue Belliard entrance, 50°50' + "25" + '"N 4°22' + "45" + '"E)');
+    // Round 58: avenue de Cortenbergh north-east from the Schuman roundabout (to Place de Jamblinne de Meux).
+    roadStrip(150, -604, 731, -173, 'Avenue de Cortenbergh strip (roundabout to Schaerbeek)');
+    // Round 59: rue Archimède north from the roundabout to square Ambiorix.
+    roadStrip(150, -604, 611, -491, 'Rue Archimède strip (roundabout to square Ambiorix)');
+    // Round 60: avenue d’Auderghem south-east from the roundabout through Etterbeek.
+    roadStrip(150, -604, -250, -100, 'Avenue d’Auderghem strip (roundabout into Etterbeek)');
+    // Round 61: rue Froissart south from the roundabout to Place Jourdan.
+    roadStrip(150, -604, -506, -210, 'Rue Froissart strip (roundabout to Place Jourdan)');
+    // Round 62: avenue de l’Yser along the park's north edge.
+    box(g, 18, 0.1, 600, 445, 0.06, 10, materials.pavingA, 'Avenue de l’Yser strip along the park north edge');
+    // Round 63: avenue de la Renaissance along the park's west-north edge.
+    box(g, 18, 0.1, 760, 50, 0.06, -305, materials.pavingA, 'Avenue de la Renaissance strip along the park west edge');
+    // Round 64: avenue des Gaulois (east edge), avenue des Nerviens (south-east edge) and the
+    // avenue de la Chevalerie at the park's eastern tip in Etterbeek (pl Wikipedia, Cinquantenaire).
+    box(g, 18, 0.1, 620, 50, 0.06, 330, materials.pavingA, 'Avenue des Gaulois strip along the park east edge');
+    box(g, 18, 0.1, 600, -345, 0.06, 10, materials.pavingA, 'Avenue des Nerviens strip along the park south-east edge (parallels rue Belliard)');
+    roadStrip(-345, 300, -200, 420, 'Avenue de la Chevalerie strip at the park eastern tip (Etterbeek)');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);

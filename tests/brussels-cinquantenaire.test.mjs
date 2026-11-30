@@ -392,3 +392,81 @@ testCase('round 48: plinth course + three steps at each pier base, both faces', 
   assert.match(cinquantenaire, /'Pier base steps'/);
   assert.match(cinquantenaire, /for \(let s = 0; s < 3; s\+\+\) box\(arch, 5\.6 - s \* 0\.6, 0\.3, 0\.8, x, 0\.15 \+ s \* 0\.3, face \* \(6\.3 \+ s \* 0\.8\)/);
 });
+
+testCase('round 49: hemicycle column fluting (102 columns x 4 grooves = 408)', () => {
+  assert.match(cinquantenaire, /'Hemicycle colonnade column fluting \(102 columns x 4 grooves\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(fluteGeo, shadow, 408\)/);
+  assert.match(cinquantenaire, /flutes\.count = nf;/);
+});
+
+testCase('round 50: 132 hemicycle entablature modillions, both rows', () => {
+  assert.match(cinquantenaire, /'Hemicycle entablature modillions \(132, both colonnade rows\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(modGeo, cutStone, 132\)/);
+});
+
+testCase('round 51: 33 rear-wall arcade niches between the colonnade columns', () => {
+  assert.match(cinquantenaire, /'Hemicycle rear wall arcade niches between columns \(wall of 1905\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(nicheGeo, shadow, 33\)/);
+});
+
+testCase('round 52: border frames around the 36 Delville mosaic panels', () => {
+  assert.match(cinquantenaire, /'Delville mosaic panel border frames \(36\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(frameGeo, stone, 36\)/);
+});
+
+testCase('round 53: eight vast arch openings recessed in the north hall park facade', () => {
+  assert.match(cinquantenaire, /'North hall eight vast arch openings on the park facade \(iron single-span frame\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(archGeo, shadow, 8\)/);
+});
+
+testCase('round 54: Girault 1908 portico on the south hall (Autoworld entrance) + steps', () => {
+  assert.match(cinquantenaire, /'South hall portico entablature \(Girault 1908, Autoworld entrance\)'/);
+  assert.match(cinquantenaire, /'South hall portico pediment \(Girault 1908\)'/);
+  assert.match(cinquantenaire, /'South hall portico steps'/);
+});
+
+testCase('round 55: 60 glazing bars on the two hall skylights', () => {
+  assert.match(cinquantenaire, /'Hall skylight glazing bars \(north saddleback \+ south lantern\)'/);
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(barGeo, materials\.dark, 60\)/);
+});
+
+testCase('round 56: pediments on the four north hall corner projections', () => {
+  assert.match(cinquantenaire, /'North hall corner projection pediment'/);
+  assert.match(cinquantenaire, /for \(const cx of \[-1, 1\]\) for \(const cz of \[-1, 1\]\)/);
+});
+
+testCase('round 57: rue Belliard strip + Belliard tunnel west portal (50°50' + "25" + '"N)', () => {
+  assert.match(surroundings, /roadStrip\(-320, -280, -86, -937, 'Rue Belliard strip along the park south-west edge'\)/);
+  assert.match(surroundings, /'Belliard tunnel west portal/);
+});
+
+testCase('round 58: avenue de Cortenbergh strip roundabout → Schaerbeek', () => {
+  assert.match(surroundings, /roadStrip\(150, -604, 731, -173, 'Avenue de Cortenbergh strip/);
+});
+
+testCase('round 59: rue Archimède strip to square Ambiorix', () => {
+  assert.match(surroundings, /roadStrip\(150, -604, 611, -491, 'Rue Archimède strip/);
+});
+
+testCase('round 60: avenue d’Auderghem strip into Etterbeek', () => {
+  assert.match(surroundings, /roadStrip\(150, -604, -250, -100, 'Avenue d’Auderghem strip/);
+});
+
+testCase('round 61: rue Froissart strip to Place Jourdan', () => {
+  assert.match(surroundings, /roadStrip\(150, -604, -506, -210, 'Rue Froissart strip/);
+});
+
+testCase('round 62: avenue de l’Yser strip along the park north edge', () => {
+  assert.match(surroundings, /box\(g, 18, 0\.1, 600, 445, 0\.06, 10, materials\.pavingA, 'Avenue de l’Yser strip along the park north edge'\)/);
+});
+
+testCase('round 63: avenue de la Renaissance strip along the park west edge', () => {
+  assert.match(surroundings, /box\(g, 18, 0\.1, 760, 50, 0\.06, -305, materials\.pavingA, 'Avenue de la Renaissance strip along the park west edge'\)/);
+});
+
+testCase('round 64: avenue des Gaulois / Nerviens / Chevalerie strips at the east and south-east', () => {
+  assert.match(surroundings, /'Avenue des Gaulois strip along the park east edge'/);
+  assert.match(surroundings, /'Avenue des Nerviens strip along the park south-east edge/);
+  assert.match(surroundings, /roadStrip\(-345, 300, -200, 420, 'Avenue de la Chevalerie strip/);
+  assert.match(surroundings, /strip\.rotation\.y = Math\.atan2\(dx, dz\);/);
+});
