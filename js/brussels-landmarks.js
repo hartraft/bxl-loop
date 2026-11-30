@@ -10998,6 +10998,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       bp.moveTo(-0.8, 0); bp.lineTo(0.8, 0); bp.lineTo(0, 0.5); bp.closePath();
       mesh(g, new THREE.ShapeGeometry(bp), materials.warmStone, 168 + dx, 25.2, 26.5, 'BELvue dormer pediment');
     }
+
+    // Lintels crown the west range windows of the Royal Stables courtyard.
+    for (let i = 0; i < 4; i++) {
+      box(g, 0.3, 0.24, 2.8, -100.05, 7.2, -103 + i * 12, materials.warmStone, 'Royal Stables west window lintel');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

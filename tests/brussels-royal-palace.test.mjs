@@ -4124,3 +4124,7 @@ testCase('BELvue north window hoods', () => {
 testCase('BELvue dormer pediments', () => {
   assert.match(palace, /'BELvue dormer pediment'/);
 });
+
+testCase('Royal Stables west window lintels', () => {
+  assert.match(palace, /'Royal Stables west window lintel'/);
+});
