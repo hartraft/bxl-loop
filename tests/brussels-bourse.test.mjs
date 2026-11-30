@@ -1150,4 +1150,18 @@ testCase('rounds 1201-1250: rear facade (rue du Midi): caryatids Protection/Comm
   assert.ok(source.includes("Bourse great arch impost blocks (impostes)"), 'missing mesh name: Bourse great arch impost blocks (impostes)');
 });
 
+testCase('rounds 1251-1300: lateral facades ajourees (Brunfaut 1890-1898): great arch voussoirs, keystones, imposts, mullions, grilles, colossal pilasters, bay pediments, balcony balustrades', () => {
+  for (let r = 1251; r <= 1300; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse great arch impost blocks (impostes)"), 'missing mesh name: Bourse great arch impost blocks (impostes)');
+  assert.ok(source.includes("Bourse great arch mullions (meneaux)"), 'missing mesh name: Bourse great arch mullions (meneaux)');
+  assert.ok(source.includes("Bourse ground-floor arcade grilles (grilles en fer forge)"), 'missing mesh name: Bourse ground-floor arcade grilles (grilles en fer forge)');
+  assert.ok(source.includes("Bourse side facade colossal pilasters (pilastres colossaux)"), 'missing mesh name: Bourse side facade colossal pilasters (pilastres colossaux)');
+  assert.ok(source.includes("Bourse side bay pediments (frontons sur baies)"), 'missing mesh name: Bourse side bay pediments (frontons sur baies)');
+  assert.ok(source.includes("Bourse side facade balcony balusters"), 'missing mesh name: Bourse side facade balcony balusters');
+  assert.ok(source.includes("Bourse side facade string course segments (bandeaux)"), 'missing mesh name: Bourse side facade string course segments (bandeaux)');
+  assert.ok(source.includes("Bourse 2023 entrance black granito panels (granito noir)"), 'missing mesh name: Bourse 2023 entrance black granito panels (granito noir)');
+  assert.ok(source.includes("Bourse 2023 entrance gilded brass door leaves (laiton dore)"), 'missing mesh name: Bourse 2023 entrance gilded brass door leaves (laiton dore)');
+  assert.ok(source.includes("Bourse 2023 entrance door handles"), 'missing mesh name: Bourse 2023 entrance door handles');
+});
+
 // __MORE_BOURSE_TESTS__

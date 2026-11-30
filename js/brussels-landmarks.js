@@ -14854,6 +14854,220 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 1251-1300: lateral facades ajourees (Brunfaut 1890-1898): great arch voussoirs, keystones, imposts, mullions, grilles, colossal pilasters, bay pediments, balcony balustrades
+    // reflexcity.net (faourees laterales rue Henri Maus / rue de la Bourse ajourees, Brunfaut 1890-1893; 1930-1950); en.wikipedia (large arched skylight pierced by Brunfaut 1893)
+    {
+      const arr119_1251_0 = [
+        // Round 1251: impost east of great arch at (53.4, z=8)
+        [53.4, 13.2, 10.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 0.5, 0.4), materials.paleStone, arr119_1251_0.length);
+        const dummy = new THREE.Object3D();
+        arr119_1251_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr119_1251_0.length;
+        im.name = 'Bourse great arch impost blocks (impostes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr120_1251_1 = [
+        // Round 1252: mullion of great arch at (-53.4, z=-8)
+        [-53.4, 13, -8],
+        // Round 1253: mullion of great arch at (-53.4, z=0)
+        [-53.4, 13, 0],
+        // Round 1254: mullion of great arch at (-53.4, z=8)
+        [-53.4, 13, 8],
+        // Round 1255: mullion of great arch at (53.4, z=-8)
+        [53.4, 13, -8],
+        // Round 1256: mullion of great arch at (53.4, z=0)
+        [53.4, 13, 0],
+        // Round 1257: mullion of great arch at (53.4, z=8)
+        [53.4, 13, 8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 10, 0.12), materials.dark, arr120_1251_1.length);
+        const dummy = new THREE.Object3D();
+        arr120_1251_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr120_1251_1.length;
+        im.name = 'Bourse great arch mullions (meneaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr121_1251_2 = [
+        // Round 1258: iron grille closing the ground-floor arcade at (-53.4, z=-8)
+        [-53.4, 2.2, -8],
+        // Round 1259: iron grille closing the ground-floor arcade at (-53.4, z=0)
+        [-53.4, 2.2, 0],
+        // Round 1260: iron grille closing the ground-floor arcade at (-53.4, z=8)
+        [-53.4, 2.2, 8],
+        // Round 1261: iron grille closing the ground-floor arcade at (53.4, z=-8)
+        [53.4, 2.2, -8],
+        // Round 1262: iron grille closing the ground-floor arcade at (53.4, z=0)
+        [53.4, 2.2, 0],
+        // Round 1263: iron grille closing the ground-floor arcade at (53.4, z=8)
+        [53.4, 2.2, 8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.6, 4, 0.15), materials.dark, arr121_1251_2.length);
+        const dummy = new THREE.Object3D();
+        arr121_1251_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr121_1251_2.length;
+        im.name = 'Bourse ground-floor arcade grilles (grilles en fer forge)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr122_1251_3 = [
+        // Round 1264: colossal pilaster 1/4 on the side facade at x=-53.2, z=-12
+        [-53.2, 13, -12],
+        // Round 1265: colossal pilaster 2/4 on the side facade at x=-53.2, z=-4
+        [-53.2, 13, -4],
+        // Round 1266: colossal pilaster 3/4 on the side facade at x=-53.2, z=4
+        [-53.2, 13, 4],
+        // Round 1267: colossal pilaster 4/4 on the side facade at x=-53.2, z=12
+        [-53.2, 13, 12],
+        // Round 1268: colossal pilaster 1/4 on the side facade at x=53.2, z=-12
+        [53.2, 13, -12],
+        // Round 1269: colossal pilaster 2/4 on the side facade at x=53.2, z=-4
+        [53.2, 13, -4],
+        // Round 1270: colossal pilaster 3/4 on the side facade at x=53.2, z=4
+        [53.2, 13, 4],
+        // Round 1271: colossal pilaster 4/4 on the side facade at x=53.2, z=12
+        [53.2, 13, 12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 16, 0.8), materials.paleStone, arr122_1251_3.length);
+        const dummy = new THREE.Object3D();
+        arr122_1251_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr122_1251_3.length;
+        im.name = 'Bourse side facade colossal pilasters (pilastres colossaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr123_1251_4 = [
+        // Round 1272: pediment over the side bay at (-53.4, z=-8)
+        [-53.4, 19.2, -8],
+        // Round 1273: pediment over the side bay at (-53.4, z=0)
+        [-53.4, 19.2, 0],
+        // Round 1274: pediment over the side bay at (-53.4, z=8)
+        [-53.4, 19.2, 8],
+        // Round 1275: pediment over the side bay at (53.4, z=-8)
+        [53.4, 19.2, -8],
+        // Round 1276: pediment over the side bay at (53.4, z=0)
+        [53.4, 19.2, 0],
+        // Round 1277: pediment over the side bay at (53.4, z=8)
+        [53.4, 19.2, 8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 1.2, 0.6), materials.warmStone, arr123_1251_4.length);
+        const dummy = new THREE.Object3D();
+        arr123_1251_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr123_1251_4.length;
+        im.name = 'Bourse side bay pediments (frontons sur baies)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr124_1251_5 = [
+        // Round 1278: balustrade post 1/4 of the etage balcony at x=-53.2, z=-12
+        [-53.2, 15.6, -12],
+        // Round 1279: balustrade post 2/4 of the etage balcony at x=-53.2, z=-4
+        [-53.2, 15.6, -4],
+        // Round 1280: balustrade post 3/4 of the etage balcony at x=-53.2, z=4
+        [-53.2, 15.6, 4],
+        // Round 1281: balustrade post 4/4 of the etage balcony at x=-53.2, z=12
+        [-53.2, 15.6, 12],
+        // Round 1282: balustrade post 1/4 of the etage balcony at x=53.2, z=-12
+        [53.2, 15.6, -12],
+        // Round 1283: balustrade post 2/4 of the etage balcony at x=53.2, z=-4
+        [53.2, 15.6, -4],
+        // Round 1284: balustrade post 3/4 of the etage balcony at x=53.2, z=4
+        [53.2, 15.6, 4],
+        // Round 1285: balustrade post 4/4 of the etage balcony at x=53.2, z=12
+        [53.2, 15.6, 12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.9, 6), materials.warmStone, arr124_1251_5.length);
+        const dummy = new THREE.Object3D();
+        arr124_1251_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr124_1251_5.length;
+        im.name = 'Bourse side facade balcony balusters';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr125_1251_6 = [
+        // Round 1286: string course segment 1/4 on the side facade at y=8
+        [-53.3, 8, 0],
+        // Round 1287: string course segment 2/4 on the side facade at y=13
+        [-53.3, 13, 0],
+        // Round 1288: string course segment 3/4 on the side facade at y=18
+        [-53.3, 18, 0],
+        // Round 1289: string course segment 4/4 on the side facade at y=23
+        [-53.3, 23, 0],
+        // Round 1290: string course segment 1/4 on the side facade at y=8
+        [53.3, 8, 0],
+        // Round 1291: string course segment 2/4 on the side facade at y=13
+        [53.3, 13, 0],
+        // Round 1292: string course segment 3/4 on the side facade at y=18
+        [53.3, 18, 0],
+        // Round 1293: string course segment 4/4 on the side facade at y=23
+        [53.3, 23, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.15, 30), materials.warmStone, arr125_1251_6.length);
+        const dummy = new THREE.Object3D();
+        arr125_1251_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr125_1251_6.length;
+        im.name = 'Bourse side facade string course segments (bandeaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr126_1251_7 = [
+        // Round 1294: black granito panel -2.6 of the 2023 entrance recess (rue de Tabora side, opposite Saint-Nicolas)
+        [-2.6, 2.1, -41.55],
+        // Round 1295: black granito panel -0.9 of the 2023 entrance recess (rue de Tabora side, opposite Saint-Nicolas)
+        [-0.9, 2.1, -41.55],
+        // Round 1296: black granito panel 0.9 of the 2023 entrance recess (rue de Tabora side, opposite Saint-Nicolas)
+        [0.9, 2.1, -41.55],
+        // Round 1297: black granito panel 2.6 of the 2023 entrance recess (rue de Tabora side, opposite Saint-Nicolas)
+        [2.6, 2.1, -41.55],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 3.8, 0.1), materials.dark, arr126_1251_7.length);
+        const dummy = new THREE.Object3D();
+        arr126_1251_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr126_1251_7.length;
+        im.name = 'Bourse 2023 entrance black granito panels (granito noir)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr127_1251_8 = [
+        // Round 1298: west brass door leaf of the 2023 entrance
+        [-0.5, 2.1, -41.5],
+        // Round 1299: east brass door leaf of the 2023 entrance
+        [0.5, 2.1, -41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 3.6, 0.08), materials.gold, arr127_1251_8.length);
+        const dummy = new THREE.Object3D();
+        arr127_1251_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr127_1251_8.length;
+        im.name = 'Bourse 2023 entrance gilded brass door leaves (laiton dore)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr128_1251_9 = [
+        // Round 1300: brass handle west leaf
+        [-0.15, 2.1, -41.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 6, 5), materials.gold, arr128_1251_9.length);
+        const dummy = new THREE.Object3D();
+        arr128_1251_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr128_1251_9.length;
+        im.name = 'Bourse 2023 entrance door handles';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
