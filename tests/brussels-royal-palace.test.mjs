@@ -3469,3 +3469,7 @@ testCase('flower dots brighten the park lawn panels', () => {
 testCase('hoods cap the wing mansard dormers', () => {
   assert.match(palace, /'Wing mansard dormer hood'/);
 });
+
+testCase('a gilded ball crowns the palace flag staff', () => {
+  assert.match(palace, /'Flag staff ball'/);
+});

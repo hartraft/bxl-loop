@@ -7696,6 +7696,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 1.6, 0.18, 0.4, x + dx, 22.7, facadeZ + 0.56, moulding, 'Wing mansard dormer hood');
       }
     }
+
+    // A gilded ball crowns the palace flag staff on the dome lantern.
+    mesh(g, new THREE.SphereGeometry(0.16, 10, 8), gilded, 0, 46.5, -1, 'Flag staff ball');
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
