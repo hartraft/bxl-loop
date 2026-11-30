@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 650;
+const EXPECTED_ROUNDS = 675;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -892,4 +892,36 @@ testCase('rounds 638-650: tree pit borders, cable covers, zebra studs, stop line
   assert.match(surroundings, /'GdN bike repair stand post \(borne de reparation\)'/);
   assert.match(surroundings, /lg\.name = 'GdN district map panel legs'/);
   assert.match(surroundings, /aw\.name = 'GdN rue du Progres shop awnings \(marquises\)'/);
+});
+
+testCase('rounds 651-663: street joints (Aerschot/Bolivar/Albert II/Charbonniers/PdN), portal expansion joints, plinth gap, hoarding cap/braces/poster frames/sign posts, crane base/cab', () => {
+  assert.match(surroundings, /aj\.name = "GdN rue d'Aerschot paving joints"/);
+  assert.match(surroundings, /ab\.name = 'GdN bd Bolivar asphalt joints'/);
+  assert.match(surroundings, /'GdN bd Bolivar median kerb'/);
+  assert.match(surroundings, /aa\.name = 'GdN bd Albert II asphalt joints'/);
+  assert.match(surroundings, /kc\.name = 'GdN Place du Nord kerb chamfers'/);
+  assert.match(surroundings, /cj\.name = 'GdN rue des Charbonniers paving joints'/);
+  assert.match(surroundings, /ej\.name = 'GdN portal expansion joints'/);
+  assert.match(surroundings, /'GdN facade plinth shadow gap'/);
+  assert.match(surroundings, /'GdN hoarding top cap rail'/);
+  assert.match(surroundings, /hb\.name = 'GdN hoarding braces \(contreventements\)'/);
+  assert.match(surroundings, /pf\.name = 'GdN hoarding poster frames'/);
+  assert.match(surroundings, /sp\.name = 'GdN site sign posts'/);
+  assert.match(surroundings, /'GdN tower crane base \(socle\)'/);
+  assert.match(surroundings, /'GdN tower crane cab'/);
+});
+
+testCase('rounds 664-675: crane beacon, chantier barrier + cones, temporary walkway (floor/fence/roof/arrows), light bollards + reflectors, portal cartouche, zone 30 sign + marking', () => {
+  assert.match(surroundings, /'GdN crane beacon \(feu rouge\)'/);
+  assert.match(surroundings, /'GdN chantier barrier \(barriere mobile\)'/);
+  assert.match(surroundings, /tc\.name = 'GdN traffic cones \(plots de chantier\)'/);
+  assert.match(surroundings, /'GdN temporary pedestrian walkway \(passage provisoire\)'/);
+  assert.match(surroundings, /wf\.name = 'GdN walkway fence posts'/);
+  assert.match(surroundings, /'GdN walkway roof'/);
+  assert.match(surroundings, /ws\.name = 'GdN walkway arrow signs \(sens de passage\)'/);
+  assert.match(surroundings, /bl\.name = 'GdN forecourt light bollards \(bollards lumineux\)'/);
+  assert.match(surroundings, /br\.name = 'GdN bollard reflectors'/);
+  assert.match(surroundings, /'GdN portal name cartouche \(GARE DU NORD \/ NOORDSTATION\)'/);
+  assert.match(surroundings, /'GdN zone 30 sign \(limite 30\)'/);
+  assert.match(surroundings, /'GdN ZONE 30 road marking'/);
 });
