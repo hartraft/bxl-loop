@@ -1481,3 +1481,9 @@ test('rounds 744-763: guild-house set E \u2014 gable crest volutes, window apron
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 764-783: Town Hall batch E \u2014 buttress toe pins, weathering seams, spire base rings, sill drip noses, hood apex beads, arcade mid balls, knight halo rings, string-course corner blocks, tower corner strips, portal step nosings, wing fascia lines, drip end tips, balcony rail posts, gargoyle lip tips, blind-arch bead, merlon base line, spire pinnacle tips, louver top rails, lantern bead ring, sword tip ball', () => {
+  for (const s of ['Buttress plinth gold toe pins', 'Buttress weathering gold seam', 'Pinnacle spire base gold rings', 'Lancet sill gold drip noses', 'Lancet hood gold apex beads', 'Arcade string course gold mid balls', 'Knight statue gold halo rings', 'Tower string course gold corner blocks', 'Tower front corner gold edge strips', 'Portal step gold side nosings', 'Wing cornice gold fascia lines', 'Wing cornice drip gold end tips', 'Lancet balcony gold rail posts', 'Pinnacle gargoyle gold lip tips', 'Blind arch label gold bead', 'Parapet merlon gold base line', 'Spire base pinnacle gold tips', 'Belfry louver gold top rails', 'Lantern crown gold bead ring', 'Saint Michael sword tip gold ball']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
