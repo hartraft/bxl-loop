@@ -4225,3 +4225,7 @@ testCase('BELvue square window lintels', () => {
 testCase('BELvue attic band', () => {
   assert.match(palace, /'BELvue attic band'/);
 });
+
+testCase('Royal Stables main plinth', () => {
+  assert.match(palace, /'Royal Stables main plinth'/);
+});

@@ -11129,6 +11129,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A string band divides the BELvue attic storey from the main facade.
     box(g, 38.4, 0.5, 30.8, 168, 19.8, 36, materials.warmStone, 'BELvue attic band');
+
+    // A plinth course bases the Royal Stables main range.
+    box(g, 47, 0.8, 25, -70, 0.4, -85, materials.warmStone, 'Royal Stables main plinth');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
