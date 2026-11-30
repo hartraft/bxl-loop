@@ -4505,3 +4505,7 @@ testCase('Central corps roof drain spout', () => {
 testCase('Palace of the Nation peristyle column flutes', () => {
   assert.match(palace, /'Palace of the Nation peristyle column flute'/);
 });
+
+testCase('Palace of the Nation attic window hoods', () => {
+  assert.match(palace, /'Palace of the Nation attic window hood'/);
+});

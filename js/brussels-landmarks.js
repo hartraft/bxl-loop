@@ -11486,6 +11486,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.07, 14.2, 0.06, -24 + i * 6.85 + fk * 0.55, 7.5, 401.5 + 0.95, materials.plaster, 'Palace of the Nation peristyle column flute');
       }
     }
+
+    // Hoods cap the attic windows of the Palace of the Nation.
+    for (let i = 0; i < 7; i++) {
+      box(g, 2.2, 0.18, 0.35, -24 + i * 8, 21.0, 402.9, materials.warmStone, 'Palace of the Nation attic window hood');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
