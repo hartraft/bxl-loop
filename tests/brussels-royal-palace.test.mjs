@@ -3924,3 +3924,7 @@ testCase('BELvue roof ridge', () => {
 testCase('BELvue cornice cap', () => {
   assert.match(palace, /'BELvue cornice cap'/);
 });
+
+testCase('Royal Stables west roof', () => {
+  assert.match(palace, /'Royal Stables west roof'/);
+});
