@@ -4425,3 +4425,7 @@ testCase('Academy garden east grille panel', () => {
 testCase('BELvue north door surround', () => {
   assert.match(palace, /'BELvue north door surround'/);
 });
+
+testCase('BELvue roof terrace finial', () => {
+  assert.match(palace, /'BELvue roof terrace finial'/);
+});

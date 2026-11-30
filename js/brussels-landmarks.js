@@ -11373,6 +11373,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.4, 4.8, 0.5, 168 + side * 2.2, 2.4, 50.25, materials.warmStone, 'BELvue north door surround');
     }
+
+    // A finial crowns the apex of the BELvue pavilion roof.
+    mesh(g, new THREE.SphereGeometry(0.35, 10, 8), materials.warmStone, 168, 30.6, 36, 'BELvue roof terrace finial');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
