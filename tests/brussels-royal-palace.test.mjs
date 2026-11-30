@@ -2799,3 +2799,7 @@ testCase('uprights support the Place Royale window guard rails', () => {
 testCase('a glazed fanlight crowns the south avant-corps axial door', () => {
   assert.match(palace, /'South door fanlight'/);
 });
+
+testCase('kick plates protect the Place Royale colonnade doors', () => {
+  assert.match(palace, /'Place Royale colonnade door kick plate'/);
+});

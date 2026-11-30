@@ -9208,6 +9208,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.05, 0.6, 0.05, gx + e * 1.1, 4.6, 496.1, materials.bronze, 'Place Royale guard upright');
       }
     }
+
+    // Bronze kick plates protect the feet of the Place Royale colonnade doors.
+    for (const side of [-1, 1]) {
+      box(g, 0.25, 0.45, 2.2, side * 35.68, 0.35, 500, materials.bronze, 'Place Royale colonnade door kick plate');
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
