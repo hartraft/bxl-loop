@@ -7905,6 +7905,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 0.25, 0.14, 2.2, side * 8.6, 1.18, centralFace + 1.1, moulding, 'Perron landing side kerb');
     }
+
+    // Sett cross walks link the parterres along the facade.
+    for (const side of [-1, 1]) {
+      box(g, 2, 0.06, 4.6, side * 26, 0.04, 12.4, materials.pavingB, 'Parterre cross walk');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

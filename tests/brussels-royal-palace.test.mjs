@@ -3772,3 +3772,7 @@ testCase('Central door architrave', () => {
 testCase('Perron landing side kerbs', () => {
   assert.match(palace, /'Perron landing side kerb'/);
 });
+
+testCase('Parterre cross walks', () => {
+  assert.match(palace, /'Parterre cross walk'/);
+});
