@@ -2919,3 +2919,7 @@ testCase('cap stones finish the retaining edges of the sunken parterres', () => 
 testCase('coping courses finish the Place Royale colonnade parapets', () => {
   assert.match(palace, /'Place Royale colonnade coping'/);
 });
+
+testCase('a sett strip runs down the centre of the Rue Royale paving', () => {
+  assert.match(palace, /'Rue Royale centre sett strip'/);
+});

@@ -9391,6 +9391,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 6.6, 0.1, 60.6, side * 36, 10.65, 500, materials.paleStone, 'Place Royale colonnade coping');
     }
+
+    // A contrasting sett strip runs down the centre of the Rue Royale paving.
+    box(g, 0.4, 0.07, 90, 0, 0.06, 455, materials.pavingB, 'Rue Royale centre sett strip');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
