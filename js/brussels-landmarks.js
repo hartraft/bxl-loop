@@ -25561,6 +25561,143 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2401-2450: night-glow window panes (fenetres eclairees la nuit) on front, rear and pavilion windows
+    // PR #137 round 140 (facade windows glow warm after dark); night pass registers glowGlass panes
+    {
+      const arr10_2401_0 = [
+        // Round 2401: glowing pane of rear window (-12.5, y=9)
+        [-12.5, 9, -41.28],
+        // Round 2402: glowing pane of rear window (-7.5, y=9)
+        [-7.5, 9, -41.28],
+        // Round 2403: glowing pane of rear window (-2.5, y=9)
+        [-2.5, 9, -41.28],
+        // Round 2404: glowing pane of rear window (2.5, y=9)
+        [2.5, 9, -41.28],
+        // Round 2405: glowing pane of rear window (7.5, y=9)
+        [7.5, 9, -41.28],
+        // Round 2406: glowing pane of rear window (12.5, y=9)
+        [12.5, 9, -41.28],
+        // Round 2407: glowing pane of rear window (-12.5, y=15)
+        [-12.5, 15, -41.28],
+        // Round 2408: glowing pane of rear window (-7.5, y=15)
+        [-7.5, 15, -41.28],
+        // Round 2409: glowing pane of rear window (-2.5, y=15)
+        [-2.5, 15, -41.28],
+        // Round 2410: glowing pane of rear window (2.5, y=15)
+        [2.5, 15, -41.28],
+        // Round 2411: glowing pane of rear window (7.5, y=15)
+        [7.5, 15, -41.28],
+        // Round 2412: glowing pane of rear window (12.5, y=15)
+        [12.5, 15, -41.28],
+        // Round 2413: glowing pane of rear window (-12.5, y=21)
+        [-12.5, 21, -41.28],
+        // Round 2414: glowing pane of rear window (-7.5, y=21)
+        [-7.5, 21, -41.28],
+        // Round 2415: glowing pane of rear window (-2.5, y=21)
+        [-2.5, 21, -41.28],
+        // Round 2416: glowing pane of rear window (2.5, y=21)
+        [2.5, 21, -41.28],
+        // Round 2417: glowing pane of rear window (7.5, y=21)
+        [7.5, 21, -41.28],
+        // Round 2418: glowing pane of rear window (12.5, y=21)
+        [12.5, 21, -41.28],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.1, 3.9, 0.1), materials.glowGlass, arr10_2401_0.length);
+        const dummy = new THREE.Object3D();
+        arr10_2401_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr10_2401_0.length;
+        im.name = 'Bourse night-glow panes rear windows (rue du Midi)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr11_2401_1 = [
+        // Round 2419: glowing pane of pavilion (-42, -31) window x=-48, y=10
+        [-48, 10, -41.12],
+        // Round 2420: glowing pane of pavilion (-42, -31) window x=-48, y=17
+        [-48, 17, -41.12],
+        // Round 2421: glowing pane of pavilion (-42, -31) window x=-42, y=10
+        [-42, 10, -41.12],
+        // Round 2422: glowing pane of pavilion (-42, -31) window x=-42, y=17
+        [-42, 17, -41.12],
+        // Round 2423: glowing pane of pavilion (-42, -31) window x=-36, y=10
+        [-36, 10, -41.12],
+        // Round 2424: glowing pane of pavilion (-42, -31) window x=-36, y=17
+        [-36, 17, -41.12],
+        // Round 2425: glowing pane of pavilion (-42, 31) window x=-48, y=10
+        [-48, 10, 41.12],
+        // Round 2426: glowing pane of pavilion (-42, 31) window x=-48, y=17
+        [-48, 17, 41.12],
+        // Round 2427: glowing pane of pavilion (-42, 31) window x=-42, y=10
+        [-42, 10, 41.12],
+        // Round 2428: glowing pane of pavilion (-42, 31) window x=-42, y=17
+        [-42, 17, 41.12],
+        // Round 2429: glowing pane of pavilion (-42, 31) window x=-36, y=10
+        [-36, 10, 41.12],
+        // Round 2430: glowing pane of pavilion (-42, 31) window x=-36, y=17
+        [-36, 17, 41.12],
+        // Round 2431: glowing pane of pavilion (42, -31) window x=36, y=10
+        [36, 10, -41.12],
+        // Round 2432: glowing pane of pavilion (42, -31) window x=36, y=17
+        [36, 17, -41.12],
+        // Round 2433: glowing pane of pavilion (42, -31) window x=42, y=10
+        [42, 10, -41.12],
+        // Round 2434: glowing pane of pavilion (42, -31) window x=42, y=17
+        [42, 17, -41.12],
+        // Round 2435: glowing pane of pavilion (42, -31) window x=48, y=10
+        [48, 10, -41.12],
+        // Round 2436: glowing pane of pavilion (42, -31) window x=48, y=17
+        [48, 17, -41.12],
+        // Round 2437: glowing pane of pavilion (42, 31) window x=36, y=10
+        [36, 10, 41.12],
+        // Round 2438: glowing pane of pavilion (42, 31) window x=36, y=17
+        [36, 17, 41.12],
+        // Round 2439: glowing pane of pavilion (42, 31) window x=42, y=10
+        [42, 10, 41.12],
+        // Round 2440: glowing pane of pavilion (42, 31) window x=42, y=17
+        [42, 17, 41.12],
+        // Round 2441: glowing pane of pavilion (42, 31) window x=48, y=10
+        [48, 10, 41.12],
+        // Round 2442: glowing pane of pavilion (42, 31) window x=48, y=17
+        [48, 17, 41.12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.7, 0.1), materials.glowGlass, arr11_2401_1.length);
+        const dummy = new THREE.Object3D();
+        arr11_2401_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr11_2401_1.length;
+        im.name = 'Bourse night-glow panes corner pavilions';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr12_2401_2 = [
+        // Round 2443: glazing pane row 1/2 (higher/lower), bay 1/24 of the 1893 verriere at azimuth 0 deg
+        [0, 43.5, 13.2, 0, 0, 0],
+        // Round 2444: glazing pane row 1/2 (higher/lower), bay 2/24 of the 1893 verriere at azimuth 15 deg
+        [3.416, 43.5, 12.75, 0, -0.262, 0],
+        // Round 2445: glazing pane row 1/2 (higher/lower), bay 3/24 of the 1893 verriere at azimuth 30 deg
+        [6.6, 43.5, 11.432, 0, -0.524, 0],
+        // Round 2446: glazing pane row 1/2 (higher/lower), bay 4/24 of the 1893 verriere at azimuth 45 deg
+        [9.334, 43.5, 9.334, 0, -0.785, 0],
+        // Round 2447: glazing pane row 1/2 (higher/lower), bay 5/24 of the 1893 verriere at azimuth 60 deg
+        [11.432, 43.5, 6.6, 0, -1.047, 0],
+        // Round 2448: glazing pane row 1/2 (higher/lower), bay 6/24 of the 1893 verriere at azimuth 75 deg
+        [12.75, 43.5, 3.416, 0, -1.309, 0],
+        // Round 2449: glazing pane row 1/2 (higher/lower), bay 7/24 of the 1893 verriere at azimuth 90 deg
+        [13.2, 43.5, 0, 0, -1.571, 0],
+        // Round 2450: glazing pane row 1/2 (higher/lower), bay 8/24 of the 1893 verriere at azimuth 105 deg
+        [12.75, 43.5, -3.416, 0, -1.833, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.6, 0.06), materials.glass, arr12_2401_2.length);
+        const dummy = new THREE.Object3D();
+        arr12_2401_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_2401_2.length;
+        im.name = 'Bourse dome glazing panes (verre courbe 1893)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

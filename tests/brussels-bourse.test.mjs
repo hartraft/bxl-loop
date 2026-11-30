@@ -1363,4 +1363,11 @@ testCase('rounds 2351-2400: entablature cyma recta/reversa moulding segments on 
   assert.ok(source.includes("Bourse night-glow panes front wing windows"), 'missing mesh name: Bourse night-glow panes front wing windows');
 });
 
+testCase('rounds 2401-2450: night-glow window panes (fenetres eclairees la nuit) on front, rear and pavilion windows', () => {
+  for (let r = 2401; r <= 2450; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse night-glow panes rear windows (rue du Midi)"), 'missing mesh name: Bourse night-glow panes rear windows (rue du Midi)');
+  assert.ok(source.includes("Bourse night-glow panes corner pavilions"), 'missing mesh name: Bourse night-glow panes corner pavilions');
+  assert.ok(source.includes("Bourse dome glazing panes (verre courbe 1893)"), 'missing mesh name: Bourse dome glazing panes (verre courbe 1893)');
+});
+
 // __MORE_BOURSE_TESTS__
