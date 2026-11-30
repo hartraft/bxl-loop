@@ -2657,3 +2657,7 @@ testCase('a door with lintel pierces the Place Royale facade block', () => {
   assert.match(palace, /'Place Royale facade door'/);
   assert.match(palace, /'Place Royale facade door lintel'/);
 });
+
+testCase('a step leads up to the Place Royale facade door', () => {
+  assert.match(palace, /'Place Royale facade door step'/);
+});

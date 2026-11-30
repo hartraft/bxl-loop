@@ -9035,6 +9035,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // A door with lintel pierces the centre of the Place Royale facade block.
     box(g, 3.6, 7, 0.3, 0, 3.5, 496.0, materials.dark, 'Place Royale facade door');
     box(g, 4.2, 0.3, 0.4, 0, 7.2, 496.0, materials.warmStone, 'Place Royale facade door lintel');
+
+    // A step leads up to the Place Royale facade door.
+    box(g, 5, 0.25, 1.0, 0, 0.12, 495.4, materials.pavingEdge, 'Place Royale facade door step');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
