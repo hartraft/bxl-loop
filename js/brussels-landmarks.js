@@ -15917,6 +15917,27 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 194, 3.5, 4, 0, -5.9, -92.5, weathered, 'South massif lower tier (rue de Wynants)');
     box(g, 4, 3.5, 181, 95, -2.6, 0, weathered, 'West massif retaining tier (rue des Minimes)');
     box(g, 4, 3.5, 185, 97.5, -5.9, 0, weathered, 'West massif lower tier (rue des Minimes)');
+    // The second basement (lower ground floor) opens onto rue de Wynants: a row of
+    // openings on the south massif face (UNESCO 5357: the podium shelters a second basement
+    // overlooking rue de Wynants and rue des Minimes).
+    for (let x = -64; x <= 64; x += 8) {
+      box(g, 3.2, 3.4, 0.4, x, -4.6, -94.7, recess, 'Lower ground floor opening onto rue de Wynants');
+    }
+    // Tunnel Stéphanie portal on the east edge of the place (toward place Stéphanie).
+    for (const px of [-86, -74]) {
+      box(g, 3, 9, 3, px, 4.5, 128, weathered, 'Tunnel Stéphanie portal pier');
+    }
+    const tArch = new THREE.Shape();
+    tArch.moveTo(-80, 0); tArch.lineTo(-80, 5);
+    tArch.absarc(-80, 5, 6, Math.PI, 0, true);
+    tArch.lineTo(-74, 0); tArch.closePath();
+    const tHole = new THREE.Path();
+    tHole.moveTo(-80, 0); tHole.lineTo(-80, 5);
+    tHole.absarc(-80, 5, 3.4, Math.PI, 0, true);
+    tHole.lineTo(-74, 0); tHole.closePath();
+    tArch.holes.push(tHole);
+    const tMesh = mesh(g, new THREE.ExtrudeGeometry(tArch, { depth: 2.4, bevelEnabled: false }), weathered, 0, 0, 128, 'Tunnel Stéphanie portal arch (east of the place)');
+    tMesh.rotation.y = Math.PI / 2;
     // The podium is ringed by terraces, sloped planes and stairs that absorb the level
     // differences (inventory 30442: 11.10 m at rue des Minimes, 6 m at rue de Wynants,
     // 4.80 m at rue aux Laines). West side: a plan incliné ramp from rue des Minimes
