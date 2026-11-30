@@ -3864,3 +3864,7 @@ testCase('Central window aprons', () => {
 testCase('Wing plinth water tables', () => {
   assert.match(palace, /'Wing plinth water table'/);
 });
+
+testCase('Rear range cornice modillions', () => {
+  assert.match(palace, /'Rear range cornice modillion'/);
+});
