@@ -2895,3 +2895,7 @@ testCase('raking cornices follow both slopes of the Place Royale pediment', () =
 testCase('flower tufts mark the corners of the four sunken parterres', () => {
   assert.match(palace, /'Parterre corner tuft'/);
 });
+
+testCase('uprights support the Place Royale colonnade guard rails', () => {
+  assert.match(palace, /'Place Royale colonnade guard upright'/);
+});

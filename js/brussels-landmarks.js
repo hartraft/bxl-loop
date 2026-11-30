@@ -9359,6 +9359,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     prRkL.rotation.z = Math.atan2(3, 10);
     const prRkR = box(g, 10.44, 0.16, 0.18, 5, 13.5, 496.42, materials.warmStone, 'Place Royale raking cornice');
     prRkR.rotation.z = -Math.atan2(3, 10);
+
+    // Uprights support the guard rails of the Place Royale colonnade windows.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 5; i++) {
+        for (const e of [-1, 1]) {
+          box(g, 0.05, 0.5, 0.05, side * 35.77, 2.55, 476 + i * 12 + e * 0.85, materials.bronze, 'Place Royale colonnade guard upright');
+        }
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
