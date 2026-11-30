@@ -7927,6 +7927,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const x of [-76, 76]) {
       box(g, 10, 0.12, 22.5, x, 23.75, -1, moulding, 'Terminal pavilion cornice cap');
     }
+
+    // Sills sit under the pavilion dormer windows.
+    for (const x of [-76, 76]) {
+      for (const dx of [-3.2, 0, 3.2]) {
+        box(g, 1.0, 0.15, 0.4, x + dx, 23.75, 3.6, ashlar, 'Pavilion dormer sill');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
