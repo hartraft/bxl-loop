@@ -11285,6 +11285,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 0.45, 0.45, 0.4, -24 + i * 6 + side * 1.6, 4.5, 496.1, materials.warmStone, 'Place Royale arcade springer');
       }
     }
+
+    // A cap slab finishes the top of the Godfrey pedestal.
+    box(g, 6.4, 0.25, 6.4, 0, 4.12, 500, materials.paleStone, 'Place Royale Godfrey pedestal cap');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
