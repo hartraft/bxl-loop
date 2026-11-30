@@ -3056,3 +3056,7 @@ testCase('lamp standards light the Place du Trone', () => {
 testCase('stone bases anchor the Place du Trone lamp standards', () => {
   assert.match(palace, /'Place du Trone lamp base'/);
 });
+
+testCase('collars decorate the wing balcony balusters', () => {
+  assert.match(palace, /'Wing balcony baluster collar'/);
+});

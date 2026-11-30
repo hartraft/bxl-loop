@@ -7449,6 +7449,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 2.7, 0.08, 0.45, bx, 5.55, facadeZ + 0.14, moulding, 'Wing arcade impost cap');
       }
     }
+
+    // Collars decorate the wing balcony balusters.
+    for (const x of wingXs) {
+      for (let i = 0; i < 9; i++) {
+        const bx = x - 22 + i * 5.5;
+        for (let k = 0; k < 8; k++) {
+          box(g, 0.07, 0.05, 0.07, bx - 0.94 + k * 0.235, 8.0, facadeZ + 0.84, bronze, 'Wing balcony baluster collar');
+        }
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
