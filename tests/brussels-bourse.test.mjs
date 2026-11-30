@@ -1066,4 +1066,15 @@ testCase('rounds 851-900: stair lions (Jaquet brothers) and torch geniuses anato
   assert.ok(source.includes("Bourse allegory Art palette (attribute)"), 'missing mesh name: Bourse allegory Art palette (attribute)');
 });
 
+testCase('rounds 901-950: Guillaume De Groot four facade allegories: Art, Agriculture, Industrie, Science (vers 1870)', () => {
+  for (let r = 901; r <= 950; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse allegory Agriculture wheat sheaf"), 'missing mesh name: Bourse allegory Agriculture wheat sheaf');
+  assert.ok(source.includes("Bourse allegory Industrie cogwheel"), 'missing mesh name: Bourse allegory Industrie cogwheel');
+  assert.ok(source.includes("Bourse allegory Science open book"), 'missing mesh name: Bourse allegory Science open book');
+  assert.ok(source.includes("Bourse reclining figures on window pediments"), 'missing mesh name: Bourse reclining figures on window pediments');
+  assert.ok(source.includes("Bourse reclining figure heads"), 'missing mesh name: Bourse reclining figure heads');
+  assert.ok(source.includes("Bourse window pediment caps"), 'missing mesh name: Bourse window pediment caps');
+  assert.ok(source.includes("Bourse Carrier-Belleuse putti band (putti de la frise)"), 'missing mesh name: Bourse Carrier-Belleuse putti band (putti de la frise)');
+});
+
 // __MORE_BOURSE_TESTS__

@@ -13510,6 +13510,187 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 901-950: Guillaume De Groot four facade allegories: Art, Agriculture, Industrie, Science (vers 1870)
+    // en.wikipedia Bourse Palace (four allegorical figures by Guillaume de Groot: Art, Agriculture, Industry, Science); fr.wikipedia Guillaume De Groot
+    {
+      const arr69_901_0 = [
+        // Round 901: wheat sheaf attribute of L Agriculture (De Groot)
+        [-24, 26.2, 37.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.3, 0.9, 8), materials.gold, arr69_901_0.length);
+        const dummy = new THREE.Object3D();
+        arr69_901_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr69_901_0.length;
+        im.name = 'Bourse allegory Agriculture wheat sheaf';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr70_901_1 = [
+        // Round 902: cogwheel attribute of L Industrie (De Groot)
+        [24, 26.2, 37.3, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.4, 0.12, 12), materials.bronze, arr70_901_1.length);
+        const dummy = new THREE.Object3D();
+        arr70_901_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr70_901_1.length;
+        im.name = 'Bourse allegory Industrie cogwheel';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr71_901_2 = [
+        // Round 903: open book attribute of La Science (De Groot)
+        [30, 26.2, 37.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.1, 0.55), materials.dark, arr71_901_2.length);
+        const dummy = new THREE.Object3D();
+        arr71_901_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr71_901_2.length;
+        im.name = 'Bourse allegory Science open book';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr72_901_3 = [
+        // Round 904: reclining figure Le Travail on the pediment of window x=-31
+        [-31, 20.1, 30.35],
+        // Round 905: reclining figure L Abondance on the pediment of window x=-24
+        [-24, 20.1, 30.35],
+        // Round 906: reclining figure La Poste on the pediment of window x=24
+        [24, 20.1, 30.35],
+        // Round 907: reclining figure Le Telegraphe on the pediment of window x=31
+        [31, 20.1, 30.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.6, 0.4), materials.warmStone, arr72_901_3.length);
+        const dummy = new THREE.Object3D();
+        arr72_901_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr72_901_3.length;
+        im.name = 'Bourse reclining figures on window pediments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr73_901_4 = [
+        // Round 908: head of reclining figure Le Travail
+        [-30.2, 20.35, 30.35],
+        // Round 909: head of reclining figure L Abondance
+        [-23.2, 20.35, 30.35],
+        // Round 910: head of reclining figure La Poste
+        [24.8, 20.35, 30.35],
+        // Round 911: head of reclining figure Le Telegraphe
+        [31.8, 20.35, 30.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.28, 8, 6), materials.warmStone, arr73_901_4.length);
+        const dummy = new THREE.Object3D();
+        arr73_901_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr73_901_4.length;
+        im.name = 'Bourse reclining figure heads';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr74_901_5 = [
+        // Round 912: pediment cap over window x=-31 carrying Le Travail
+        [-31, 20.65, 30.35],
+        // Round 913: pediment cap over window x=-24 carrying L Abondance
+        [-24, 20.65, 30.35],
+        // Round 914: pediment cap over window x=24 carrying La Poste
+        [24, 20.65, 30.35],
+        // Round 915: pediment cap over window x=31 carrying Le Telegraphe
+        [31, 20.65, 30.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 0.2, 0.45), materials.paleStone, arr74_901_5.length);
+        const dummy = new THREE.Object3D();
+        arr74_901_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr74_901_5.length;
+        im.name = 'Bourse window pediment caps';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr75_901_6 = [
+        // Round 916: putto 1/50 of the Carrier-Belleuse frieze at x=-49.0 m
+        [-49, 21.62, 37.12],
+        // Round 917: putto 2/50 of the Carrier-Belleuse frieze at x=-47.0 m
+        [-46.96, 21.62, 37.12],
+        // Round 918: putto 3/50 of the Carrier-Belleuse frieze at x=-44.9 m
+        [-44.92, 21.62, 37.12],
+        // Round 919: putto 4/50 of the Carrier-Belleuse frieze at x=-42.9 m
+        [-42.88, 21.62, 37.12],
+        // Round 920: putto 5/50 of the Carrier-Belleuse frieze at x=-40.8 m
+        [-40.84, 21.62, 37.12],
+        // Round 921: putto 6/50 of the Carrier-Belleuse frieze at x=-38.8 m
+        [-38.8, 21.62, 37.12],
+        // Round 922: putto 7/50 of the Carrier-Belleuse frieze at x=-36.8 m
+        [-36.76, 21.62, 37.12],
+        // Round 923: putto 8/50 of the Carrier-Belleuse frieze at x=-34.7 m
+        [-34.72, 21.62, 37.12],
+        // Round 924: putto 9/50 of the Carrier-Belleuse frieze at x=-32.7 m
+        [-32.68, 21.62, 37.12],
+        // Round 925: putto 10/50 of the Carrier-Belleuse frieze at x=-30.6 m
+        [-30.64, 21.62, 37.12],
+        // Round 926: putto 11/50 of the Carrier-Belleuse frieze at x=-28.6 m
+        [-28.6, 21.62, 37.12],
+        // Round 927: putto 12/50 of the Carrier-Belleuse frieze at x=-26.6 m
+        [-26.56, 21.62, 37.12],
+        // Round 928: putto 13/50 of the Carrier-Belleuse frieze at x=-24.5 m
+        [-24.52, 21.62, 37.12],
+        // Round 929: putto 14/50 of the Carrier-Belleuse frieze at x=-22.5 m
+        [-22.48, 21.62, 37.12],
+        // Round 930: putto 15/50 of the Carrier-Belleuse frieze at x=-20.4 m
+        [-20.44, 21.62, 37.12],
+        // Round 931: putto 16/50 of the Carrier-Belleuse frieze at x=-18.4 m
+        [-18.4, 21.62, 37.12],
+        // Round 932: putto 17/50 of the Carrier-Belleuse frieze at x=-16.4 m
+        [-16.36, 21.62, 37.12],
+        // Round 933: putto 18/50 of the Carrier-Belleuse frieze at x=-14.3 m
+        [-14.32, 21.62, 37.12],
+        // Round 934: putto 19/50 of the Carrier-Belleuse frieze at x=-12.3 m
+        [-12.28, 21.62, 37.12],
+        // Round 935: putto 20/50 of the Carrier-Belleuse frieze at x=-10.2 m
+        [-10.24, 21.62, 37.12],
+        // Round 936: putto 21/50 of the Carrier-Belleuse frieze at x=-8.2 m
+        [-8.2, 21.62, 37.12],
+        // Round 937: putto 22/50 of the Carrier-Belleuse frieze at x=-6.2 m
+        [-6.16, 21.62, 37.12],
+        // Round 938: putto 23/50 of the Carrier-Belleuse frieze at x=-4.1 m
+        [-4.12, 21.62, 37.12],
+        // Round 939: putto 24/50 of the Carrier-Belleuse frieze at x=-2.1 m
+        [-2.08, 21.62, 37.12],
+        // Round 940: putto 25/50 of the Carrier-Belleuse frieze at x=-0.0 m
+        [-0.04, 21.62, 37.12],
+        // Round 941: putto 26/50 of the Carrier-Belleuse frieze at x=2.0 m
+        [2, 21.62, 37.12],
+        // Round 942: putto 27/50 of the Carrier-Belleuse frieze at x=4.0 m
+        [4.04, 21.62, 37.12],
+        // Round 943: putto 28/50 of the Carrier-Belleuse frieze at x=6.1 m
+        [6.08, 21.62, 37.12],
+        // Round 944: putto 29/50 of the Carrier-Belleuse frieze at x=8.1 m
+        [8.12, 21.62, 37.12],
+        // Round 945: putto 30/50 of the Carrier-Belleuse frieze at x=10.2 m
+        [10.16, 21.62, 37.12],
+        // Round 946: putto 31/50 of the Carrier-Belleuse frieze at x=12.2 m
+        [12.2, 21.62, 37.12],
+        // Round 947: putto 32/50 of the Carrier-Belleuse frieze at x=14.2 m
+        [14.24, 21.62, 37.12],
+        // Round 948: putto 33/50 of the Carrier-Belleuse frieze at x=16.3 m
+        [16.28, 21.62, 37.12],
+        // Round 949: putto 34/50 of the Carrier-Belleuse frieze at x=18.3 m
+        [18.32, 21.62, 37.12],
+        // Round 950: putto 35/50 of the Carrier-Belleuse frieze at x=20.4 m
+        [20.36, 21.62, 37.12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.18, 0.5, 8), materials.paleStone, arr75_901_6.length);
+        const dummy = new THREE.Object3D();
+        arr75_901_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr75_901_6.length;
+        im.name = 'Bourse Carrier-Belleuse putti band (putti de la frise)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
