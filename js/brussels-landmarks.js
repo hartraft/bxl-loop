@@ -11132,6 +11132,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A plinth course bases the Royal Stables main range.
     box(g, 47, 0.8, 25, -70, 0.4, -85, materials.warmStone, 'Royal Stables main plinth');
+
+    // A base course plinths the Royal Stables gatehouse.
+    box(g, 13, 0.9, 5, -70, 0.45, -71, materials.paleStone, 'Royal Stables gatehouse base');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');
