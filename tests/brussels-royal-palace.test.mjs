@@ -2619,3 +2619,7 @@ testCase('an arm and finial finish the Place Royale square lamp', () => {
 testCase('raking cornices follow both slopes of the south pediment', () => {
   assert.match(palace, /'South pediment raking cornice'/);
 });
+
+testCase('steps lead up to the Place Royale colonnade doors', () => {
+  assert.match(palace, /'Place Royale door step'/);
+});
