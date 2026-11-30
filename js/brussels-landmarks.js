@@ -9809,6 +9809,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, side * 3.5, 5.2, lz, 'Rue de la Loi lamp globe');
       }
     }
+
+    // Lamp standards line the east and west edges of the Place des Palais.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        const lz = 20 + i * 10;
+        cylinder(g, 0.07, 0.11, 5, side * 160, 2.5, lz, materials.dark, 8).name = 'Place des Palais lamp standard';
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, side * 160, 5.2, lz, 'Place des Palais lamp globe');
+      }
+    }
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

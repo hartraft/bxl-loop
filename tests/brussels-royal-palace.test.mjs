@@ -3204,3 +3204,8 @@ testCase('lamp standards light the Rue de la Loi', () => {
   assert.match(palace, /'Rue de la Loi lamp standard'/);
   assert.match(palace, /'Rue de la Loi lamp globe'/);
 });
+
+testCase('lamp standards line the Place des Palais edges', () => {
+  assert.match(palace, /'Place des Palais lamp standard'/);
+  assert.match(palace, /'Place des Palais lamp globe'/);
+});
