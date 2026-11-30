@@ -11155,6 +11155,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bridle reins the horse of the Godfrey statue.
     box(g, 0.1, 0.7, 0.1, 0, 6.6, 500.9, materials.gold, 'Godfrey horse bridle');
+
+    // Kerbs edge both sides of the Boulevard du Régent strip.
+    box(g, 0.35, 0.16, 18, -260.4, 0.1, -125, materials.pavingEdge, 'Boulevard du Régent kerb');
+    box(g, 0.35, 0.16, 18, -109.6, 0.1, -125, materials.pavingEdge, 'Boulevard du Régent kerb');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

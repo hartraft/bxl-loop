@@ -4253,3 +4253,7 @@ testCase('Place Royale facade quoins', () => {
 testCase('Godfrey horse bridle', () => {
   assert.match(palace, /'Godfrey horse bridle'/);
 });
+
+testCase('Boulevard du Régent kerbs', () => {
+  assert.match(palace, /'Boulevard du Régent kerb'/);
+});
