@@ -7201,6 +7201,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bronze kick plate protects the foot of the south avant-corps axial door.
     box(g, 3.8, 0.5, 0.06, 0, 0.4, -63.58, bronze, 'South door kick plate');
+
+    // Mullions divide the south avant-corps windows on the rear facade.
+    for (let i = 0; i < 4; i++) {
+      const wx = -9 + i * 6;
+      box(g, 0.07, 3.6, 0.08, wx, 13.5, -63.52, ashlar, 'South window mullion');
+      box(g, 0.07, 2.8, 0.08, wx, 7.0, -63.52, ashlar, 'South ground window mullion');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,
