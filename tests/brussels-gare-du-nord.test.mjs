@@ -14,7 +14,7 @@ const surroundings = source.slice(end, after);
 
 // Number of research rounds implemented so far (one `// Round NNN:` marker per round).
 // Bumped with every batch; the PR completes at 1000.
-const EXPECTED_ROUNDS = 185;
+const EXPECTED_ROUNDS = 210;
 
 testCase('the Gare du Nord anchor is the station infobox coordinate and the facade bearing is 270 deg', () => {
   const a = BRUSSELS_LANDMARK_ANCHORS.gareDuNord;
@@ -338,4 +338,34 @@ testCase('rounds 171-185: bins, totems, screens, timetable cases, loudspeakers, 
   assert.match(gdn, /'GdN shaft ' \+ \(p \+ 1\) \+ ' roof'/);
   assert.match(gdn, /lift\.name = 'GdN platform lift shafts/);
   assert.match(gdn, /ld\.name = 'GdN lift doors/);
+});
+
+testCase('rounds 186-194: central departures corridor — yellow ceramic walls, floor, ceiling, tiles, skirting, lighting, shops', () => {
+  assert.match(gdn, /box\(g, 0\.4, 4, 94, -3\.2, 2, -71, materials\.yellowCeramic, 'GdN central corridor west wall/);
+  assert.match(gdn, /box\(g, 6\.8, 0\.2, 94, 0, 0\.1, -71, materials\.pavingA, 'GdN central corridor floor/);
+  assert.match(gdn, /beams\.count = 12; beams\.name = 'GdN corridor cross beams'/);
+  assert.match(gdn, /tiles\.name = 'GdN corridor yellow ceramic tile panels/);
+  assert.match(gdn, /'GdN corridor west skirting \(plinthe\)'/);
+  assert.match(gdn, /li\.count = 2; li\.name = 'GdN corridor ceiling lighting strips'/);
+  assert.match(gdn, /shop\.name = 'GdN central corridor shop fronts/);
+  assert.match(gdn, /'GdN corridor shop sign band east'/);
+  assert.match(gdn, /sd\.name = 'GdN corridor shop doors'/);
+});
+
+testCase('rounds 195-210: lateral arrivals corridors, return stairs, platform stairs, portals, doors, signage, grilles, exits, joints', () => {
+  assert.match(gdn, /'GdN west arrivals corridor wall/);
+  assert.match(gdn, /'GdN east arrivals corridor wall'/);
+  assert.match(gdn, /'GdN west arrivals corridor floor'/);
+  assert.match(gdn, /'GdN east arrivals corridor lighting'/);
+  assert.match(gdn, /'GdN rue d\\'Aerschot return stair at x=' \+ cx/);
+  assert.match(gdn, /tr\.name = 'GdN corridor return stair treads/);
+  assert.match(gdn, /'GdN return stair handrail at x=' \+ cx/);
+  assert.match(gdn, /'GdN central corridor-to-platform stair/);
+  assert.match(gdn, /'GdN west corridor-to-platform stair'/);
+  assert.match(gdn, /'GdN corridor portal rue d\\'Aerschot side at x=' \+ cx/);
+  assert.match(gdn, /gd\.count = n; gd\.name = 'GdN corridor portal glazed doors \(6\)'/);
+  assert.match(gdn, /'GdN sign DEPARTS \/ VERTREK \(couloir central\)'/);
+  assert.match(gdn, /vg\.name = 'GdN corridor ventilation grilles'/);
+  assert.match(gdn, /es\.name = 'GdN corridor emergency exit signs/);
+  assert.match(gdn, /ej\.name = 'GdN corridor floor expansion joints'/);
 });

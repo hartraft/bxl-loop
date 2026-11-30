@@ -13732,6 +13732,137 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       ld.count = n; ld.name = 'GdN lift doors (portes d\'ascenseur)';
       g.add(ld);
     }
+    // Round 186: central departures corridor under the tracks at x=0 — yellow-ceramic walls
+    // (heritage 24192: "trois couloirs parallèles, parementés de céramique jaune, le central réservé aux départs").
+    box(g, 0.4, 4, 94, -3.2, 2, -71, materials.yellowCeramic, 'GdN central corridor west wall (céramique jaune)');
+    box(g, 0.4, 4, 94, 3.2, 2, -71, materials.yellowCeramic, 'GdN central corridor east wall (céramique jaune)');
+    // Round 187: central corridor floor slab.
+    box(g, 6.8, 0.2, 94, 0, 0.1, -71, materials.pavingA, 'GdN central corridor floor (couloir central des departs)');
+    // Round 188: corridor ceiling (deck underside) + cross beams.
+    box(g, 6.8, 0.3, 94, 0, 4.15, -71, materials.concrete, 'GdN central corridor ceiling (sous-face du tablier)');
+    {
+      const beams = new THREE.InstancedMesh(new THREE.BoxGeometry(6.8, 0.5, 0.4), materials.concrete, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(0, 3.9, -24 - i * 7.6); d.updateMatrix(); beams.setMatrixAt(i, d.matrix); }
+      beams.count = 12; beams.name = 'GdN corridor cross beams';
+      g.add(beams);
+    }
+    // Round 189: yellow-ceramic tile panel grid on the corridor walls.
+    {
+      const tiles = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 2.4, 1.2), materials.yellowCeramic, 2 * 48);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const wx of [-3.0, 3.0]) for (let i = 0; i < 48; i++) { d.position.set(wx, 2.3, -26 - i * 1.9); d.updateMatrix(); tiles.setMatrixAt(n++, d.matrix); }
+      tiles.count = n; tiles.name = 'GdN corridor yellow ceramic tile panels (carreaux céramique jaune)';
+      g.add(tiles);
+    }
+    // Round 190: dark skirting along the corridor walls.
+    box(g, 0.1, 0.5, 94, -2.95, 0.45, -71, materials.dark, 'GdN corridor west skirting (plinthe)');
+    box(g, 0.1, 0.5, 94, 2.95, 0.45, -71, materials.dark, 'GdN corridor east skirting (plinthe)');
+    // Round 191: lighting strips on the corridor ceiling.
+    {
+      const li = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.08, 90), materials.glass, 2);
+      const d = new THREE.Object3D();
+      for (const lx of [-1.5, 1.5]) { d.position.set(lx, 4.05, -71); d.updateMatrix(); li.setMatrixAt(lx < 0 ? 0 : 1, d.matrix); }
+      li.count = 2; li.name = 'GdN corridor ceiling lighting strips';
+      g.add(li);
+    }
+    // Round 192: shop fronts along the central corridor (magasins du couloir central, renovated).
+    {
+      const shop = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 2.6, 3), materials.glass, 2 * 10);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const wx of [-2.9, 2.9]) for (let i = 0; i < 10; i++) { d.position.set(wx, 1.5, -32 - i * 8); d.updateMatrix(); shop.setMatrixAt(n++, d.matrix); }
+      shop.count = n; shop.name = 'GdN central corridor shop fronts (magasins, vitrines)';
+      g.add(shop);
+    }
+    // Round 193: shop sign band above the fronts.
+    box(g, 0.1, 0.5, 94, -2.95, 3.4, -71, materials.enamelBlue, 'GdN corridor shop sign band (enseignes)');
+    box(g, 0.1, 0.5, 94, 2.95, 3.4, -71, materials.enamelBlue, 'GdN corridor shop sign band east');
+    // Round 194: shop doors.
+    {
+      const sd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 2.2, 1.2), materials.dark, 2 * 5);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const wx of [-2.9, 2.9]) for (let i = 0; i < 5; i++) { d.position.set(wx, 1.3, -36 - i * 16); d.updateMatrix(); sd.setMatrixAt(n++, d.matrix); }
+      sd.count = n; sd.name = 'GdN corridor shop doors';
+      g.add(sd);
+    }
+    // Round 195: west lateral arrivals corridor at x=-60, narrower (4 m).
+    box(g, 0.4, 4, 94, -62, 2, -71, materials.yellowCeramic, 'GdN west arrivals corridor wall (couloir lateral arrivees ouest)');
+    box(g, 0.4, 4, 94, -58, 2, -71, materials.yellowCeramic, 'GdN west arrivals corridor east wall');
+    // Round 196: east lateral arrivals corridor at x=+60.
+    box(g, 0.4, 4, 94, 58, 2, -71, materials.yellowCeramic, 'GdN east arrivals corridor west wall (couloir lateral arrivees est)');
+    box(g, 0.4, 4, 94, 62, 2, -71, materials.yellowCeramic, 'GdN east arrivals corridor wall');
+    // Round 197: lateral corridor floors.
+    box(g, 4.4, 0.2, 94, -60, 0.1, -71, materials.pavingA, 'GdN west arrivals corridor floor');
+    box(g, 4.4, 0.2, 94, 60, 0.1, -71, materials.pavingA, 'GdN east arrivals corridor floor');
+    // Round 198: lateral corridor lighting strips.
+    box(g, 0.3, 0.08, 90, -60, 4.05, -71, materials.glass, 'GdN west arrivals corridor lighting');
+    box(g, 0.3, 0.08, 90, 60, 4.05, -71, materials.glass, 'GdN east arrivals corridor lighting');
+    // Round 199: return stairs from rue d'Aerschot up into each of the three corridors
+    // (heritage 24192: "accessibles depuis la rue d'Aerschot, via des escaliers en retour").
+    for (const cx of [-60, 0, 60]) box(g, 4, 4, 6, cx, 2, -114, materials.paleStone, 'GdN rue d\'Aerschot return stair at x=' + cx);
+    // Round 200: stair treads on the three return stairs, instanced.
+    {
+      const tr = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.25, 0.5), materials.paleStone, 3 * 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (let i = 0; i < 12; i++) { d.position.set(cx, 0.25 + i * 0.33, -111.5 - (11 - i) * 0.5); d.updateMatrix(); tr.setMatrixAt(n++, d.matrix); }
+      tr.count = n; tr.name = 'GdN corridor return stair treads (marches en retour)';
+      g.add(tr);
+    }
+    // Round 201: handrails on the return stairs.
+    for (const cx of [-60, 0, 60]) box(g, 0.08, 0.9, 6, cx - 1.9, 0.9, -114, materials.dark, 'GdN return stair handrail at x=' + cx);
+    // Round 202: central stair from the corridor up to the platforms (x=0, to deck level 7).
+    box(g, 5, 7, 8, 0, 3.5, -40, materials.paleStone, 'GdN central corridor-to-platform stair (escalier vers quais)');
+    // Round 203: lateral stairs up to the platforms at x=+-60.
+    box(g, 4, 7, 8, -60, 3.5, -40, materials.paleStone, 'GdN west corridor-to-platform stair');
+    box(g, 4, 7, 8, 60, 3.5, -40, materials.paleStone, 'GdN east corridor-to-platform stair');
+    // Round 204: corridor entrance portals on the hall side (west, z=-22).
+    for (const cx of [-60, 0, 60]) box(g, 5, 3.6, 0.5, cx, 1.8, -22.5, materials.paleStone, 'GdN corridor portal hall side at x=' + cx);
+    // Round 205: corridor entrance portals on the rue d'Aerschot side (east, z=-118).
+    for (const cx of [-60, 0, 60]) box(g, 5, 3.6, 0.5, cx, 1.8, -117.5, materials.paleStone, 'GdN corridor portal rue d\'Aerschot side at x=' + cx);
+    // Round 206: glazed doors in all six portals.
+    {
+      const gd = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 2.6, 0.12), materials.glass, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (const pz of [-22.2, -117.8]) { d.position.set(cx, 1.5, pz); d.updateMatrix(); gd.setMatrixAt(n++, d.matrix); }
+      gd.count = n; gd.name = 'GdN corridor portal glazed doors (6)';
+      g.add(gd);
+    }
+    // Round 207: directional enamel signs — DEPARTS / ARRIVEES (central departures, laterals arrivals).
+    box(g, 2.4, 0.6, 0.12, 0, 3.6, -22.3, materials.enamelBlue, 'GdN sign DEPARTS / VERTREK (couloir central)');
+    box(g, 2.4, 0.6, 0.12, -60, 3.6, -22.3, materials.enamelBlue, 'GdN sign ARRIVEES / AANKOMST ouest');
+    box(g, 2.4, 0.6, 0.12, 60, 3.6, -22.3, materials.enamelBlue, 'GdN sign ARRIVEES / AANKOMST est');
+    // Round 208: ventilation grilles in the corridor ceilings.
+    {
+      const vg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.06, 0.5), materials.dark, 3 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (let i = 0; i < 8; i++) { d.position.set(cx, 4.12, -30 - i * 11); d.updateMatrix(); vg.setMatrixAt(n++, d.matrix); }
+      vg.count = n; vg.name = 'GdN corridor ventilation grilles';
+      g.add(vg);
+    }
+    // Round 209: emergency exit signs (sorties de secours) over the portals.
+    {
+      const es = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.3, 0.08), materials.canvas, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (const pz of [-22.2, -117.8]) { d.position.set(cx, 3.3, pz); d.updateMatrix(); es.setMatrixAt(n++, d.matrix); }
+      es.count = n; es.name = 'GdN corridor emergency exit signs (sorties de secours)';
+      g.add(es);
+    }
+    // Round 210: expansion joints across the corridor floors every 15 m.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(6.4, 0.04, 0.15), materials.dark, 3 * 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (let i = 0; i < 6; i++) { d.position.set(cx, 0.21, -30 - i * 15); d.updateMatrix(); ej.setMatrixAt(n++, d.matrix); }
+      ej.count = n; ej.name = 'GdN corridor floor expansion joints';
+      g.add(ej);
+    }
     // __GDN_ROUNDS__
   });
 
