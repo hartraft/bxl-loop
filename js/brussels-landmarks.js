@@ -8369,6 +8369,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       cylinder(g, 0.5, 0.5, 0.9, side * 9.6, 4.5, centralFace + 1.6, glass, 10).name = 'Perron lamp globe cage';
     }
+
+    // Base blocks anchor the posts of the gilded garden railing.
+    for (let px = -33; px <= 33; px += 3) {
+      box(g, 0.3, 0.2, 0.3, px, 0.1, 14, ashlar, 'Garden railing post base');
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -4590,3 +4590,7 @@ testCase('Cour d’honneur medallion ring', () => {
 testCase('Perron lamp globe cages', () => {
   assert.match(palace, /'Perron lamp globe cage'/);
 });
+
+testCase('Garden railing post bases', () => {
+  assert.match(palace, /'Garden railing post base'/);
+});
