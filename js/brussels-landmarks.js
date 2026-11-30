@@ -7043,6 +7043,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
     // A bronze medallion is set into the top perron step on the palace axis.
     cylinder(g, 0.5, 0.5, 0.06, 0, 0.96, centralFace + 0.9, bronze, 16).name = 'Perron step medallion';
+
+    // Front rails finish the wing balcony flower boxes.
+    for (const side of wingXs) {
+      for (let k = 0; k < 5; k++) {
+        const bx = side - 16 + k * 8;
+        box(g, 1.9, 0.06, 0.06, bx, 7.85, facadeZ + 1.05, bronze, 'Wing flower box front rail');
+      }
+    }
   });
   addLandmark('palaceSurroundings', (g) => {
     // Real-world sources: en/fr Wikipedia (Royal Palace of Brussels, Brussels Park, Place des Palais,

@@ -2328,3 +2328,7 @@ testCase('a bronze medallion is set into the top perron step', () => {
 testCase('taller corner piers strengthen the park railing corners', () => {
   assert.match(palace, /'Park railing corner pier'/);
 });
+
+testCase('front rails finish the wing balcony flower boxes', () => {
+  assert.match(palace, /'Wing flower box front rail'/);
+});
