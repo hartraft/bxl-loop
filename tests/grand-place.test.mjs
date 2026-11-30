@@ -1805,3 +1805,9 @@ test('rounds 1821-1840: Town Hall batch R — lancet glass top pins, lancet mull
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 1841-1860: Broodhuis batch R — arch spring crown pins, gallery rail top beads, niche halo dots, upper hood mid studs, gallery string course beads, cornice modillion tips, gable step field dots, clock quarter marks, tower shaft mid beads, octagon cornice pins, dome base rim dots, dormer peak studs, rear eave beads, bearer pole top pins, plinth top corners, arcade floor studs, upper window lower corners, parapet side urns, tower lancet hood tips, lightning rod base bead', () => {
+  for (const s of ['King’s House arch spring crown gold pins', 'King’s House gallery rail top gold beads', 'King’s House niche halo gold dots', 'King’s House upper hood mid gold studs', 'King’s House gallery string course gold beads', 'King’s House cornice modillion tip gold pins', 'King’s House gable step field gold dots', 'King’s House clock quarter mark gold studs', 'King’s House tower shaft mid gold beads', 'King’s House octagon cornice gold pins', 'King’s House dome base rim gold dots', 'King’s House dormer peak gold studs', 'King’s House rear eave gold beads', 'King’s House bearer standard pole top gold pins', 'King’s House plinth top corner gold dots', 'King’s House arcade floor line gold studs', 'King’s House upper window lower corner gold beads', 'King’s House parapet side urn gold pins', 'King’s House tower lancet hood tip gold dots', 'King’s House lightning rod base gold bead']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
