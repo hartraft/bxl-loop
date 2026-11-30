@@ -9535,6 +9535,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) {
       box(g, 1.5, 0.18, 0.25, -168 - 15 + i * 7.5, 12.75, 71.9, materials.warmStone, 'Academy hayloft lintel');
     }
+
+    // A parapet wall hides the BELvue pavilion roof behind the attic balustrade.
+    box(g, 38, 0.6, 30.6, 168, 23.45, 36, materials.warmStone, 'BELvue parapet');
   });
     addLandmark('cathedral', (g) => {
     box(g, 28, 13, 44, 0, 6.5, 0, materials.paleStone, 'Cathedral nave');

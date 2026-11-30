@@ -3007,3 +3007,7 @@ testCase('lintels crown the Academy stables hayloft windows', () => {
 testCase('abacus blocks top the wing end pilasters', () => {
   assert.match(palace, /'Wing end pilaster abacus'/);
 });
+
+testCase('a parapet hides the BELvue pavilion roof', () => {
+  assert.match(palace, /'BELvue parapet'/);
+});
