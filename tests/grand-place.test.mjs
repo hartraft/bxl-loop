@@ -1979,3 +1979,9 @@ test('rounds 2401-2420: guild-house set AA — arch spring mid beads, lintel upp
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 2421-2440: Town Hall batch Z — lancet tracery foot studs, hood foot pins, buttress upper side beads, arcade pier mid studs, window frame top beads, balcony coping lower pins, merlon gap top beads, tower string back mid pins, belfry louver foot dots, lantern base mid studs, spire lower ring pins, dragon tail upper studs, halo ring mid dots, portal step inner studs, portal column foot beads, shaft upper corner pins, wing gable top dots, dentil inner studs, niche base dots, parapet top inner pins', () => {
+  for (const s of ['Lancet tracery foot gold studs', 'Lancet hood foot gold pins', 'Buttress upper side gold beads', 'Wing arcade pier mid gold studs', 'Wing window frame top gold beads', 'Balcony coping lower gold pins', 'Merlon gap top gold beads', 'Tower string back mid gold pins', 'Belfry louver foot gold dots', 'Lantern base mid gold studs', 'Spire lower ring gold pins', 'Dragon tail upper gold studs', 'Halo ring mid gold dots', 'Portal step inner gold studs', 'Portal column foot gold beads', 'Tower shaft upper corner gold pins', 'Wing gable top gold dots', 'Cornice dentil inner gold studs', 'Facade niche base gold dots', 'Parapet top inner gold pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
