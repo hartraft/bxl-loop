@@ -1601,4 +1601,12 @@ testCase('rounds 3901-3950: Ancienne Belgique window pediments, marquee bulbs an
   assert.ok(source.includes("Ancienne Belgique cornice dentils (denticules)"), 'missing mesh name: Ancienne Belgique cornice dentils (denticules)');
 });
 
+
+testCase('rounds 3951-4000: square bollard base rings, chain pins and centre rose medallions (bornes, chaines, rose centrale)', () => {
+  for (let r = 3951; r <= 4000; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse square bollard base rings (bagues de bornes)"), 'missing mesh name: Bourse square bollard base rings (bagues de bornes)');
+  assert.ok(source.includes("Bourse square chain pins (goupilles de chaines)"), 'missing mesh name: Bourse square chain pins (goupilles de chaines)');
+  assert.ok(source.includes("Bourse square centre rose medallions (medaillons centraux)"), 'missing mesh name: Bourse square centre rose medallions (medaillons centraux)');
+});
+
 // __MORE_BOURSE_TESTS__

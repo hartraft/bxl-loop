@@ -32962,6 +32962,141 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3951-4000: square bollard base rings, chain pins and centre rose medallions (bornes, chaines, rose centrale).
+    // Real-world grounding: 16 bollards and chains guarding the street mouths of the pedestrianised square since 29 June 2015 (en.wikipedia Place de la Bourse).
+    {
+      const arr_3951_0 = [
+        // Round 3951: base ring of bollard 1/16
+        [-62, 0.12, 43.5, -1.571, 0, 0],
+        // Round 3952: base ring of bollard 2/16
+        [62, 0.12, 43.5, -1.571, 0, 0],
+        // Round 3953: base ring of bollard 3/16
+        [-62, 0.12, 133, -1.571, 0, 0],
+        // Round 3954: base ring of bollard 4/16
+        [62, 0.12, 133, -1.571, 0, 0],
+        // Round 3955: base ring of bollard 5/16
+        [-59, 0.12, 43.5, -1.571, 0, 0],
+        // Round 3956: base ring of bollard 6/16
+        [59, 0.12, 43.5, -1.571, 0, 0],
+        // Round 3957: base ring of bollard 7/16
+        [-59, 0.12, 133, -1.571, 0, 0],
+        // Round 3958: base ring of bollard 8/16
+        [59, 0.12, 133, -1.571, 0, 0],
+        // Round 3959: base ring of bollard 9/16
+        [-56, 0.12, 43.5, -1.571, 0, 0],
+        // Round 3960: base ring of bollard 10/16
+        [56, 0.12, 43.5, -1.571, 0, 0],
+        // Round 3961: base ring of bollard 11/16
+        [-56, 0.12, 133, -1.571, 0, 0],
+        // Round 3962: base ring of bollard 12/16
+        [56, 0.12, 133, -1.571, 0, 0],
+        // Round 3963: base ring of bollard 13/16
+        [-53, 0.12, 43.5, -1.571, 0, 0],
+        // Round 3964: base ring of bollard 14/16
+        [53, 0.12, 43.5, -1.571, 0, 0],
+        // Round 3965: base ring of bollard 15/16
+        [-53, 0.12, 133, -1.571, 0, 0],
+        // Round 3966: base ring of bollard 16/16
+        [53, 0.12, 133, -1.571, 0, 0],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.16, 0.04, 6, 14), materials.dark, arr_3951_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3951_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3951_0.length;
+      im.name = "Bourse square bollard base rings (bagues de bornes)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3951_1 = [
+        // Round 3967: chain pin 1/32 at mouth z=40
+        [-11, 0.8, 40],
+        // Round 3968: chain pin 2/32 at mouth z=40
+        [-9.56, 0.8, 40],
+        // Round 3969: chain pin 3/32 at mouth z=40
+        [-8.12, 0.8, 40],
+        // Round 3970: chain pin 4/32 at mouth z=40
+        [-6.68, 0.8, 40],
+        // Round 3971: chain pin 5/32 at mouth z=40
+        [-5.24, 0.8, 40],
+        // Round 3972: chain pin 6/32 at mouth z=40
+        [-3.8, 0.8, 40],
+        // Round 3973: chain pin 7/32 at mouth z=40
+        [-2.36, 0.8, 40],
+        // Round 3974: chain pin 8/32 at mouth z=40
+        [-0.92, 0.8, 40],
+        // Round 3975: chain pin 9/32 at mouth z=40
+        [0.52, 0.8, 40],
+        // Round 3976: chain pin 10/32 at mouth z=40
+        [1.96, 0.8, 40],
+        // Round 3977: chain pin 11/32 at mouth z=40
+        [3.4, 0.8, 40],
+        // Round 3978: chain pin 12/32 at mouth z=40
+        [4.84, 0.8, 40],
+        // Round 3979: chain pin 13/32 at mouth z=40
+        [6.28, 0.8, 40],
+        // Round 3980: chain pin 14/32 at mouth z=40
+        [7.72, 0.8, 40],
+        // Round 3981: chain pin 15/32 at mouth z=40
+        [9.16, 0.8, 40],
+        // Round 3982: chain pin 16/32 at mouth z=40
+        [10.6, 0.8, 40],
+        // Round 3983: chain pin 17/32 at mouth z=132
+        [-11, 0.8, 132],
+        // Round 3984: chain pin 18/32 at mouth z=132
+        [-9.56, 0.8, 132],
+        // Round 3985: chain pin 19/32 at mouth z=132
+        [-8.12, 0.8, 132],
+        // Round 3986: chain pin 20/32 at mouth z=132
+        [-6.68, 0.8, 132],
+        // Round 3987: chain pin 21/32 at mouth z=132
+        [-5.24, 0.8, 132],
+        // Round 3988: chain pin 22/32 at mouth z=132
+        [-3.8, 0.8, 132],
+        // Round 3989: chain pin 23/32 at mouth z=132
+        [-2.36, 0.8, 132],
+        // Round 3990: chain pin 24/32 at mouth z=132
+        [-0.92, 0.8, 132],
+        // Round 3991: chain pin 25/32 at mouth z=132
+        [0.52, 0.8, 132],
+        // Round 3992: chain pin 26/32 at mouth z=132
+        [1.96, 0.8, 132],
+        // Round 3993: chain pin 27/32 at mouth z=132
+        [3.4, 0.8, 132],
+        // Round 3994: chain pin 28/32 at mouth z=132
+        [4.84, 0.8, 132],
+        // Round 3995: chain pin 29/32 at mouth z=132
+        [6.28, 0.8, 132],
+        // Round 3996: chain pin 30/32 at mouth z=132
+        [7.72, 0.8, 132],
+        // Round 3997: chain pin 31/32 at mouth z=132
+        [9.16, 0.8, 132],
+        // Round 3998: chain pin 32/32 at mouth z=132
+        [10.6, 0.8, 132],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 10, 8), materials.dark, arr_3951_1.length);
+      const dummy = new THREE.Object3D();
+      arr_3951_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3951_1.length;
+      im.name = "Bourse square chain pins (goupilles de chaines)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3951_2 = [
+        // Round 3999: centre rose of the square paving
+        [0, 0.12, 88],
+        // Round 4000: Orts axis medallion toward the palace
+        [-30, 0.12, 94],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 10, 8), materials.gold, arr_3951_2.length);
+      const dummy = new THREE.Object3D();
+      arr_3951_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3951_2.length;
+      im.name = "Bourse square centre rose medallions (medaillons centraux)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
