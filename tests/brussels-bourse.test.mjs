@@ -1557,4 +1557,12 @@ testCase('rounds 3601-3650: premetro kiosk canopy mullions per mullion and roof 
   assert.ok(source.includes("Premetro kiosk canopy mullions and roof bosses (meneaux des kiosques)"), 'missing mesh name: Premetro kiosk canopy mullions and roof bosses (meneaux des kiosques)');
 });
 
+
+testCase('rounds 3651-3700: Fontaine Orts basin rim beads, column fluting and spout bowls (1888, Beyaert/Houtstont, bust Vinootte)', () => {
+  for (let r = 3651; r <= 3700; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Fontaine Orts basin rim beads (perles du bassin)"), 'missing mesh name: Fontaine Orts basin rim beads (perles du bassin)');
+  assert.ok(source.includes("Fontaine Orts column fluting ticks (cannelures)"), 'missing mesh name: Fontaine Orts column fluting ticks (cannelures)');
+  assert.ok(source.includes("Fontaine Orts spout bowls (gargouilles)"), 'missing mesh name: Fontaine Orts spout bowls (gargouilles)');
+});
+
 // __MORE_BOURSE_TESTS__

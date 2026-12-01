@@ -32196,6 +32196,141 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3651-3700: Fontaine Orts basin rim beads, column fluting and spout bowls (1888, Beyaert/Houtstont, bust Vinootte).
+    // Real-world grounding: Fontaine Orts 1888 high-flow drinking fountain at the rue Auguste Orts corner (fr.wikipedia Fontaine Orts).
+    {
+      const arr_3651_0 = [
+        // Round 3651: basin rim bead 1/24
+        [-49.4, 0.8, 78],
+        // Round 3652: basin rim bead 2/24
+        [-49.489, 0.8, 78.673],
+        // Round 3653: basin rim bead 3/24
+        [-49.748, 0.8, 79.3],
+        // Round 3654: basin rim bead 4/24
+        [-50.162, 0.8, 79.838],
+        // Round 3655: basin rim bead 5/24
+        [-50.7, 0.8, 80.252],
+        // Round 3656: basin rim bead 6/24
+        [-51.327, 0.8, 80.511],
+        // Round 3657: basin rim bead 7/24
+        [-52, 0.8, 80.6],
+        // Round 3658: basin rim bead 8/24
+        [-52.673, 0.8, 80.511],
+        // Round 3659: basin rim bead 9/24
+        [-53.3, 0.8, 80.252],
+        // Round 3660: basin rim bead 10/24
+        [-53.838, 0.8, 79.838],
+        // Round 3661: basin rim bead 11/24
+        [-54.252, 0.8, 79.3],
+        // Round 3662: basin rim bead 12/24
+        [-54.511, 0.8, 78.673],
+        // Round 3663: basin rim bead 13/24
+        [-54.6, 0.8, 78],
+        // Round 3664: basin rim bead 14/24
+        [-54.511, 0.8, 77.327],
+        // Round 3665: basin rim bead 15/24
+        [-54.252, 0.8, 76.7],
+        // Round 3666: basin rim bead 16/24
+        [-53.838, 0.8, 76.162],
+        // Round 3667: basin rim bead 17/24
+        [-53.3, 0.8, 75.748],
+        // Round 3668: basin rim bead 18/24
+        [-52.673, 0.8, 75.489],
+        // Round 3669: basin rim bead 19/24
+        [-52, 0.8, 75.4],
+        // Round 3670: basin rim bead 20/24
+        [-51.327, 0.8, 75.489],
+        // Round 3671: basin rim bead 21/24
+        [-50.7, 0.8, 75.748],
+        // Round 3672: basin rim bead 22/24
+        [-50.162, 0.8, 76.162],
+        // Round 3673: basin rim bead 23/24
+        [-49.748, 0.8, 76.7],
+        // Round 3674: basin rim bead 24/24
+        [-49.489, 0.8, 77.327],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 10, 8), materials.blueStone, arr_3651_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3651_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3651_0.length;
+      im.name = "Fontaine Orts basin rim beads (perles du bassin)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3651_1 = [
+        // Round 3675: fluting tick 1/24 on the column shaft
+        [-51.05, 1.6, 78],
+        // Round 3676: fluting tick 2/24 on the column shaft
+        [-51.082, 2.4, 78.246],
+        // Round 3677: fluting tick 3/24 on the column shaft
+        [-51.177, 1.6, 78.475],
+        // Round 3678: fluting tick 4/24 on the column shaft
+        [-51.328, 2.4, 78.672],
+        // Round 3679: fluting tick 5/24 on the column shaft
+        [-51.525, 1.6, 78.823],
+        // Round 3680: fluting tick 6/24 on the column shaft
+        [-51.754, 2.4, 78.918],
+        // Round 3681: fluting tick 7/24 on the column shaft
+        [-52, 1.6, 78.95],
+        // Round 3682: fluting tick 8/24 on the column shaft
+        [-52.246, 2.4, 78.918],
+        // Round 3683: fluting tick 9/24 on the column shaft
+        [-52.475, 1.6, 78.823],
+        // Round 3684: fluting tick 10/24 on the column shaft
+        [-52.672, 2.4, 78.672],
+        // Round 3685: fluting tick 11/24 on the column shaft
+        [-52.823, 1.6, 78.475],
+        // Round 3686: fluting tick 12/24 on the column shaft
+        [-52.918, 2.4, 78.246],
+        // Round 3687: fluting tick 13/24 on the column shaft
+        [-52.95, 1.6, 78],
+        // Round 3688: fluting tick 14/24 on the column shaft
+        [-52.918, 2.4, 77.754],
+        // Round 3689: fluting tick 15/24 on the column shaft
+        [-52.823, 1.6, 77.525],
+        // Round 3690: fluting tick 16/24 on the column shaft
+        [-52.672, 2.4, 77.328],
+        // Round 3691: fluting tick 17/24 on the column shaft
+        [-52.475, 1.6, 77.177],
+        // Round 3692: fluting tick 18/24 on the column shaft
+        [-52.246, 2.4, 77.082],
+        // Round 3693: fluting tick 19/24 on the column shaft
+        [-52, 1.6, 77.05],
+        // Round 3694: fluting tick 20/24 on the column shaft
+        [-51.754, 2.4, 77.082],
+        // Round 3695: fluting tick 21/24 on the column shaft
+        [-51.525, 1.6, 77.177],
+        // Round 3696: fluting tick 22/24 on the column shaft
+        [-51.328, 2.4, 77.328],
+        // Round 3697: fluting tick 23/24 on the column shaft
+        [-51.177, 1.6, 77.525],
+        // Round 3698: fluting tick 24/24 on the column shaft
+        [-51.082, 2.4, 77.754],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.7, 8), materials.blueStone, arr_3651_1.length);
+      const dummy = new THREE.Object3D();
+      arr_3651_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3651_1.length;
+      im.name = "Fontaine Orts column fluting ticks (cannelures)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3651_2 = [
+        // Round 3699: west spout bowl
+        [-53.2, 0.78, 78],
+        // Round 3700: east spout bowl
+        [-50.8, 0.78, 78],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.15, 0.3), materials.bronze, arr_3651_2.length);
+      const dummy = new THREE.Object3D();
+      arr_3651_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3651_2.length;
+      im.name = "Fontaine Orts spout bowls (gargouilles)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
