@@ -1539,4 +1539,10 @@ testCase('rounds 3451-3500: attic parapet coping stones per stone (pierres de co
   assert.ok(source.includes("Bourse attic parapet coping stones (couronnement de l attique)"), 'missing mesh name: Bourse attic parapet coping stones (couronnement de l attique)');
 });
 
+
+testCase('rounds 3501-3550: square perimeter kerb stones per stone, north and south edges (bordures perimetriques)', () => {
+  for (let r = 3501; r <= 3550; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Place de la Bourse perimeter kerb stones N/S (bordures perimetriques)"), 'missing mesh name: Place de la Bourse perimeter kerb stones N/S (bordures perimetriques)');
+});
+
 // __MORE_BOURSE_TESTS__

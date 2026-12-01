@@ -31857,6 +31857,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Rounds 3501-3550: square perimeter kerb stones per stone, north and south edges (bordures perimetriques).
+    // Real-world grounding: repaved 29 June 2015 square with granite kerbs (en.wikipedia Place de la Bourse; centreville.bruxelles.be).
+    {
+      const arr_3501_0 = [
+        // Round 3501: north kerb stone 1/25
+        [-49, 0.16, 42.2],
+        // Round 3502: north kerb stone 2/25
+        [-44.92, 0.16, 42.2],
+        // Round 3503: north kerb stone 3/25
+        [-40.84, 0.16, 42.2],
+        // Round 3504: north kerb stone 4/25
+        [-36.76, 0.16, 42.2],
+        // Round 3505: north kerb stone 5/25
+        [-32.68, 0.16, 42.2],
+        // Round 3506: north kerb stone 6/25
+        [-28.6, 0.16, 42.2],
+        // Round 3507: north kerb stone 7/25
+        [-24.52, 0.16, 42.2],
+        // Round 3508: north kerb stone 8/25
+        [-20.44, 0.16, 42.2],
+        // Round 3509: north kerb stone 9/25
+        [-16.36, 0.16, 42.2],
+        // Round 3510: north kerb stone 10/25
+        [-12.28, 0.16, 42.2],
+        // Round 3511: north kerb stone 11/25
+        [-8.2, 0.16, 42.2],
+        // Round 3512: north kerb stone 12/25
+        [-4.12, 0.16, 42.2],
+        // Round 3513: north kerb stone 13/25
+        [-0.04, 0.16, 42.2],
+        // Round 3514: north kerb stone 14/25
+        [4.04, 0.16, 42.2],
+        // Round 3515: north kerb stone 15/25
+        [8.12, 0.16, 42.2],
+        // Round 3516: north kerb stone 16/25
+        [12.2, 0.16, 42.2],
+        // Round 3517: north kerb stone 17/25
+        [16.28, 0.16, 42.2],
+        // Round 3518: north kerb stone 18/25
+        [20.36, 0.16, 42.2],
+        // Round 3519: north kerb stone 19/25
+        [24.44, 0.16, 42.2],
+        // Round 3520: north kerb stone 20/25
+        [28.52, 0.16, 42.2],
+        // Round 3521: north kerb stone 21/25
+        [32.6, 0.16, 42.2],
+        // Round 3522: north kerb stone 22/25
+        [36.68, 0.16, 42.2],
+        // Round 3523: north kerb stone 23/25
+        [40.76, 0.16, 42.2],
+        // Round 3524: north kerb stone 24/25
+        [44.84, 0.16, 42.2],
+        // Round 3525: north kerb stone 25/25
+        [48.92, 0.16, 42.2],
+        // Round 3526: south kerb stone 1/25
+        [-49, 0.16, 133.8],
+        // Round 3527: south kerb stone 2/25
+        [-44.92, 0.16, 133.8],
+        // Round 3528: south kerb stone 3/25
+        [-40.84, 0.16, 133.8],
+        // Round 3529: south kerb stone 4/25
+        [-36.76, 0.16, 133.8],
+        // Round 3530: south kerb stone 5/25
+        [-32.68, 0.16, 133.8],
+        // Round 3531: south kerb stone 6/25
+        [-28.6, 0.16, 133.8],
+        // Round 3532: south kerb stone 7/25
+        [-24.52, 0.16, 133.8],
+        // Round 3533: south kerb stone 8/25
+        [-20.44, 0.16, 133.8],
+        // Round 3534: south kerb stone 9/25
+        [-16.36, 0.16, 133.8],
+        // Round 3535: south kerb stone 10/25
+        [-12.28, 0.16, 133.8],
+        // Round 3536: south kerb stone 11/25
+        [-8.2, 0.16, 133.8],
+        // Round 3537: south kerb stone 12/25
+        [-4.12, 0.16, 133.8],
+        // Round 3538: south kerb stone 13/25
+        [-0.04, 0.16, 133.8],
+        // Round 3539: south kerb stone 14/25
+        [4.04, 0.16, 133.8],
+        // Round 3540: south kerb stone 15/25
+        [8.12, 0.16, 133.8],
+        // Round 3541: south kerb stone 16/25
+        [12.2, 0.16, 133.8],
+        // Round 3542: south kerb stone 17/25
+        [16.28, 0.16, 133.8],
+        // Round 3543: south kerb stone 18/25
+        [20.36, 0.16, 133.8],
+        // Round 3544: south kerb stone 19/25
+        [24.44, 0.16, 133.8],
+        // Round 3545: south kerb stone 20/25
+        [28.52, 0.16, 133.8],
+        // Round 3546: south kerb stone 21/25
+        [32.6, 0.16, 133.8],
+        // Round 3547: south kerb stone 22/25
+        [36.68, 0.16, 133.8],
+        // Round 3548: south kerb stone 23/25
+        [40.76, 0.16, 133.8],
+        // Round 3549: south kerb stone 24/25
+        [44.84, 0.16, 133.8],
+        // Round 3550: south kerb stone 25/25
+        [48.92, 0.16, 133.8],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 0.32, 0.45), materials.pavingEdge, arr_3501_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3501_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3501_0.length;
+      im.name = "Place de la Bourse perimeter kerb stones N/S (bordures perimetriques)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
