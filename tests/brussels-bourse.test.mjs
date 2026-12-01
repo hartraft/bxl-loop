@@ -1490,4 +1490,10 @@ testCase('rounds 3051-3100: peristyle capital volute beads per volute (perles de
   assert.ok(source.includes("Bourse peristyle capital volute beads (perles des volutes)"), 'missing mesh name: Bourse peristyle capital volute beads (perles des volutes)');
 });
 
+
+testCase('rounds 3101-3150: cella front coursing vertical joints per block (joints verticaux de la facade en pierre blanche)', () => {
+  for (let r = 3101; r <= 3150; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse cella front coursing vertical joints (joints verticaux)"), 'missing mesh name: Bourse cella front coursing vertical joints (joints verticaux)');
+});
+
 // __MORE_BOURSE_TESTS__

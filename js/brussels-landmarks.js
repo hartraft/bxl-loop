@@ -26368,6 +26368,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3101-3150: cella front coursing vertical joints per block (joints verticaux de la facade en pierre blanche).
+    // Real-world grounding: ashlar coursing of the neo-Renaissance cella wall (monument.heritage.brussels A001/31241).
+    {
+      const arr_3101_0 = [
+        // Round 3101: vertical joint 1/25 on course lower
+        [-48, 8, 30.06],
+        // Round 3102: vertical joint 2/25 on course lower
+        [-44, 8, 30.06],
+        // Round 3103: vertical joint 3/25 on course lower
+        [-40, 8, 30.06],
+        // Round 3104: vertical joint 4/25 on course lower
+        [-36, 8, 30.06],
+        // Round 3105: vertical joint 5/25 on course lower
+        [-32, 8, 30.06],
+        // Round 3106: vertical joint 6/25 on course lower
+        [-28, 8, 30.06],
+        // Round 3107: vertical joint 7/25 on course lower
+        [-24, 8, 30.06],
+        // Round 3108: vertical joint 8/25 on course lower
+        [-20, 8, 30.06],
+        // Round 3109: vertical joint 9/25 on course lower
+        [-16, 8, 30.06],
+        // Round 3110: vertical joint 10/25 on course lower
+        [-12, 8, 30.06],
+        // Round 3111: vertical joint 11/25 on course lower
+        [-8, 8, 30.06],
+        // Round 3112: vertical joint 12/25 on course lower
+        [-4, 8, 30.06],
+        // Round 3113: vertical joint 13/25 on course lower
+        [0, 8, 30.06],
+        // Round 3114: vertical joint 14/25 on course lower
+        [4, 8, 30.06],
+        // Round 3115: vertical joint 15/25 on course lower
+        [8, 8, 30.06],
+        // Round 3116: vertical joint 16/25 on course lower
+        [12, 8, 30.06],
+        // Round 3117: vertical joint 17/25 on course lower
+        [16, 8, 30.06],
+        // Round 3118: vertical joint 18/25 on course lower
+        [20, 8, 30.06],
+        // Round 3119: vertical joint 19/25 on course lower
+        [24, 8, 30.06],
+        // Round 3120: vertical joint 20/25 on course lower
+        [28, 8, 30.06],
+        // Round 3121: vertical joint 21/25 on course lower
+        [32, 8, 30.06],
+        // Round 3122: vertical joint 22/25 on course lower
+        [36, 8, 30.06],
+        // Round 3123: vertical joint 23/25 on course lower
+        [40, 8, 30.06],
+        // Round 3124: vertical joint 24/25 on course lower
+        [44, 8, 30.06],
+        // Round 3125: vertical joint 25/25 on course lower
+        [48, 8, 30.06],
+        // Round 3126: vertical joint 1/25 on course upper
+        [-48, 17, 30.06],
+        // Round 3127: vertical joint 2/25 on course upper
+        [-44, 17, 30.06],
+        // Round 3128: vertical joint 3/25 on course upper
+        [-40, 17, 30.06],
+        // Round 3129: vertical joint 4/25 on course upper
+        [-36, 17, 30.06],
+        // Round 3130: vertical joint 5/25 on course upper
+        [-32, 17, 30.06],
+        // Round 3131: vertical joint 6/25 on course upper
+        [-28, 17, 30.06],
+        // Round 3132: vertical joint 7/25 on course upper
+        [-24, 17, 30.06],
+        // Round 3133: vertical joint 8/25 on course upper
+        [-20, 17, 30.06],
+        // Round 3134: vertical joint 9/25 on course upper
+        [-16, 17, 30.06],
+        // Round 3135: vertical joint 10/25 on course upper
+        [-12, 17, 30.06],
+        // Round 3136: vertical joint 11/25 on course upper
+        [-8, 17, 30.06],
+        // Round 3137: vertical joint 12/25 on course upper
+        [-4, 17, 30.06],
+        // Round 3138: vertical joint 13/25 on course upper
+        [0, 17, 30.06],
+        // Round 3139: vertical joint 14/25 on course upper
+        [4, 17, 30.06],
+        // Round 3140: vertical joint 15/25 on course upper
+        [8, 17, 30.06],
+        // Round 3141: vertical joint 16/25 on course upper
+        [12, 17, 30.06],
+        // Round 3142: vertical joint 17/25 on course upper
+        [16, 17, 30.06],
+        // Round 3143: vertical joint 18/25 on course upper
+        [20, 17, 30.06],
+        // Round 3144: vertical joint 19/25 on course upper
+        [24, 17, 30.06],
+        // Round 3145: vertical joint 20/25 on course upper
+        [28, 17, 30.06],
+        // Round 3146: vertical joint 21/25 on course upper
+        [32, 17, 30.06],
+        // Round 3147: vertical joint 22/25 on course upper
+        [36, 17, 30.06],
+        // Round 3148: vertical joint 23/25 on course upper
+        [40, 17, 30.06],
+        // Round 3149: vertical joint 24/25 on course upper
+        [44, 17, 30.06],
+        // Round 3150: vertical joint 25/25 on course upper
+        [48, 17, 30.06],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1.5, 0.07), materials.dark, arr_3101_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3101_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3101_0.length;
+      im.name = "Bourse cella front coursing vertical joints (joints verticaux)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
