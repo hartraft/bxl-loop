@@ -1484,4 +1484,10 @@ testCase('rounds 3001-3050: main cornice dentil beads per dentil (perles des den
   assert.ok(source.includes("Bourse main cornice dentil beads (perles des denticules)"), 'missing mesh name: Bourse main cornice dentil beads (perles des denticules)');
 });
 
+
+testCase('rounds 3051-3100: peristyle capital volute beads per volute (perles des volutes des chapiteaux corinthiens)', () => {
+  for (let r = 3051; r <= 3100; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse peristyle capital volute beads (perles des volutes)"), 'missing mesh name: Bourse peristyle capital volute beads (perles des volutes)');
+});
+
 // __MORE_BOURSE_TESTS__

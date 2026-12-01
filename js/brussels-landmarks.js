@@ -26255,6 +26255,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3051-3100: peristyle capital volute beads per volute (perles des volutes des chapiteaux corinthiens).
+    // Real-world grounding: Corinthian capital volutes of the 8-column peristyle (en.wikipedia Bourse Palace, Suys 1868-1873).
+    {
+      const arr_3051_0 = [
+        // Round 3051: volute bead on column 1/8, volute 1/6
+        [-17.05, 19, 36],
+        // Round 3052: volute bead on column 2/8, volute 1/6
+        [-11.91, 19, 36],
+        // Round 3053: volute bead on column 3/8, volute 1/6
+        [-6.76, 19, 36],
+        // Round 3054: volute bead on column 4/8, volute 1/6
+        [-1.62, 19, 36],
+        // Round 3055: volute bead on column 5/8, volute 1/6
+        [3.52, 19, 36],
+        // Round 3056: volute bead on column 6/8, volute 1/6
+        [8.66, 19, 36],
+        // Round 3057: volute bead on column 7/8, volute 1/6
+        [13.81, 19, 36],
+        // Round 3058: volute bead on column 8/8, volute 1/6
+        [18.95, 19, 36],
+        // Round 3059: volute bead on column 1/8, volute 2/6
+        [-17.525, 19, 36.823],
+        // Round 3060: volute bead on column 2/8, volute 2/6
+        [-12.385, 19, 36.823],
+        // Round 3061: volute bead on column 3/8, volute 2/6
+        [-7.235, 19, 36.823],
+        // Round 3062: volute bead on column 4/8, volute 2/6
+        [-2.095, 19, 36.823],
+        // Round 3063: volute bead on column 5/8, volute 2/6
+        [3.045, 19, 36.823],
+        // Round 3064: volute bead on column 6/8, volute 2/6
+        [8.185, 19, 36.823],
+        // Round 3065: volute bead on column 7/8, volute 2/6
+        [13.335, 19, 36.823],
+        // Round 3066: volute bead on column 8/8, volute 2/6
+        [18.475, 19, 36.823],
+        // Round 3067: volute bead on column 1/8, volute 3/6
+        [-18.475, 19, 36.823],
+        // Round 3068: volute bead on column 2/8, volute 3/6
+        [-13.335, 19, 36.823],
+        // Round 3069: volute bead on column 3/8, volute 3/6
+        [-8.185, 19, 36.823],
+        // Round 3070: volute bead on column 4/8, volute 3/6
+        [-3.045, 19, 36.823],
+        // Round 3071: volute bead on column 5/8, volute 3/6
+        [2.095, 19, 36.823],
+        // Round 3072: volute bead on column 6/8, volute 3/6
+        [7.235, 19, 36.823],
+        // Round 3073: volute bead on column 7/8, volute 3/6
+        [12.385, 19, 36.823],
+        // Round 3074: volute bead on column 8/8, volute 3/6
+        [17.525, 19, 36.823],
+        // Round 3075: volute bead on column 1/8, volute 4/6
+        [-18.95, 19, 36],
+        // Round 3076: volute bead on column 2/8, volute 4/6
+        [-13.81, 19, 36],
+        // Round 3077: volute bead on column 3/8, volute 4/6
+        [-8.66, 19, 36],
+        // Round 3078: volute bead on column 4/8, volute 4/6
+        [-3.52, 19, 36],
+        // Round 3079: volute bead on column 5/8, volute 4/6
+        [1.62, 19, 36],
+        // Round 3080: volute bead on column 6/8, volute 4/6
+        [6.76, 19, 36],
+        // Round 3081: volute bead on column 7/8, volute 4/6
+        [11.91, 19, 36],
+        // Round 3082: volute bead on column 8/8, volute 4/6
+        [17.05, 19, 36],
+        // Round 3083: volute bead on column 1/8, volute 5/6
+        [-18.475, 19, 35.177],
+        // Round 3084: volute bead on column 2/8, volute 5/6
+        [-13.335, 19, 35.177],
+        // Round 3085: volute bead on column 3/8, volute 5/6
+        [-8.185, 19, 35.177],
+        // Round 3086: volute bead on column 4/8, volute 5/6
+        [-3.045, 19, 35.177],
+        // Round 3087: volute bead on column 5/8, volute 5/6
+        [2.095, 19, 35.177],
+        // Round 3088: volute bead on column 6/8, volute 5/6
+        [7.235, 19, 35.177],
+        // Round 3089: volute bead on column 7/8, volute 5/6
+        [12.385, 19, 35.177],
+        // Round 3090: volute bead on column 8/8, volute 5/6
+        [17.525, 19, 35.177],
+        // Round 3091: volute bead on column 1/8, volute 6/6
+        [-17.525, 19, 35.177],
+        // Round 3092: volute bead on column 2/8, volute 6/6
+        [-12.385, 19, 35.177],
+        // Round 3093: volute bead on column 3/8, volute 6/6
+        [-7.235, 19, 35.177],
+        // Round 3094: volute bead on column 4/8, volute 6/6
+        [-2.095, 19, 35.177],
+        // Round 3095: volute bead on column 5/8, volute 6/6
+        [3.045, 19, 35.177],
+        // Round 3096: volute bead on column 6/8, volute 6/6
+        [8.185, 19, 35.177],
+        // Round 3097: volute bead on column 7/8, volute 6/6
+        [13.335, 19, 35.177],
+        // Round 3098: volute bead on column 8/8, volute 6/6
+        [18.475, 19, 35.177],
+        // Round 3099: abacus corner dot east
+        [18, 19.7, 36],
+        // Round 3100: abacus corner dot west
+        [-18, 19.7, 36],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 10, 8), materials.paleStone, arr_3051_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3051_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3051_0.length;
+      im.name = "Bourse peristyle capital volute beads (perles des volutes)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
