@@ -147,6 +147,37 @@ const bourseSurroundings = [
   { name: 'Cafe de la Bourse no. 78', x: 34, z: 130, hx: 15, hz: 8, maxY: 25 }
 ];
 
+// Gare du Nord (1938-1956, Saintenoy & Saintenoy / Hendrickx-Van den Bosch), Rue du Progres 80.
+// Local frame: +Z = main west facade toward the forecourt / rue du Progres (bearing 270 deg);
+// +X = south, where the 51 m clock tower stands. The passenger building is 210 m long (x) by
+// 22 m deep (z), west of the twelve raised tracks; the track bed runs z in [-118, -24] and the
+// three yellow-ceramic under-track corridors stay open at x in [-63, -57], [-3, 3], [57, 63].
+const gareDuNord = [
+  // Passenger hall, split around the 20 m-wide central entrance corridor from the forecourt.
+  { name: 'station hall north range', x: -57.5, z: -11, hx: 47.5, hz: 11, maxY: 24 },
+  { name: 'station hall south range', x: 57.5, z: -11, hx: 47.5, hz: 11, maxY: 24 },
+  // Ten-storey clock tower at the south end (51 m, Train World).
+  { name: 'clock tower', x: 98, z: -11, hx: 6.5, hz: 6.5, maxY: 51 },
+  // Two-storey salon-royal pavilion at the north end (PSS BE-21015-75665).
+  { name: 'salon royal pavilion north', x: -98, z: -8, hx: 7, hz: 8, maxY: 12 },
+  // Raised track bed / embankment (12 tracks, 7 platforms of 305 m), split around the three
+  // under-track corridors (central departures corridor at x=0, lateral arrivals at x=+-60).
+  { name: 'track bed segment 1', x: -107.75, z: -71, hx: 44.75, hz: 47, maxY: 8 },
+  { name: 'track bed segment 2', x: -30, z: -71, hx: 27, hz: 47, maxY: 8 },
+  { name: 'track bed segment 3', x: 30, z: -71, hx: 27, hz: 47, maxY: 8 },
+  { name: 'track bed segment 4', x: 107.75, z: -71, hx: 44.75, hz: 47, maxY: 8 }
+];
+
+// Gare du Nord surroundings: the retaining wall of the raised tracks along rue d'Aerschot
+// (brick panels in chamfered blue-stone frames), the forecourt edge toward rue du Progres,
+// and the Place du Nord 'Au Solstice' sculpture pedestal (Paul Jouret, 2001). The forecourt,
+// tram stop and bus bays stay open.
+const gareDuNordSurroundings = [
+  { name: 'rue d\'Aerschot retaining wall', x: 0, z: -121, hx: 155, hz: 1.5, maxY: 8 },
+  { name: 'rue du Progres retaining edge', x: 0, z: 34, hx: 120, hz: 1.2, maxY: 2 },
+  { name: 'Au Solstice sculpture pedestal', x: 20, z: 44, hx: 1.6, hz: 1.6, maxY: 1.2 }
+];
+
 // Parc du Cinquantenaire arcade (Charles Girault, 1905). Local +X = north, local +Z = east:
 // the triple arch spans north-south, and the avenue de Tervueren axis runs through the central
 // bay, so the three arch openings (central bay x -6.6..6.6) must stay open.
@@ -230,6 +261,8 @@ export const BRUSSELS_LANDMARK_COLLIDER_LAYOUT = Object.freeze({
   montDesArts: Object.freeze(montDesArts.map(Object.freeze)),
   bourse: Object.freeze(bourse.map(Object.freeze)),
   bourseSurroundings: Object.freeze(bourseSurroundings.map(Object.freeze)),
+  gareDuNord: Object.freeze(gareDuNord.map(Object.freeze)),
+  gareDuNordSurroundings: Object.freeze(gareDuNordSurroundings.map(Object.freeze)),
   cinquantenaire: Object.freeze(cinquantenaire.map(Object.freeze)),
   cinquantenaireSurroundings: Object.freeze(cinquantenaireSurroundings.map(Object.freeze)),
   schumanQuarter: Object.freeze(schumanQuarter.map(Object.freeze))

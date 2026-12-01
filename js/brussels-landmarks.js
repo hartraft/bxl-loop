@@ -1,7 +1,7 @@
 // Brussels-specific, procedural landmark geometry. Kept behind the Brussels city selector.
 import * as THREE from 'three/webgpu';
 import { GEO } from './brx-geodata.js';
-import { BRUSSELS_LANDMARK_ANCHORS, MONT_DES_ARTS_ROTATION, PALAIS_DE_JUSTICE_ROTATION, BOURSE_ROTATION, brusselsToWorld } from './brussels-frame.js';
+import { BRUSSELS_LANDMARK_ANCHORS, MONT_DES_ARTS_ROTATION, PALAIS_DE_JUSTICE_ROTATION, BOURSE_ROTATION, GARE_DU_NORD_ROTATION, brusselsToWorld } from './brussels-frame.js';
 import { foundationSkirtBottom } from './brussels-terrain.js';
 import { createBrusselsLandmarkColliders, splitMontDesArtsWall } from './brussels-colliders.js';
 import { LANDMARK_PERF_MERGE_IDS, landmarkShadowFlags } from './landmark-quality.mjs';
@@ -133,6 +133,7 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     if (id === 'montDesArts') root.rotation.y = MONT_DES_ARTS_ROTATION; // local +Z points southeast; the garden descends northwest
     if (id === 'cinquantenaire' || id === 'cinquantenaireSurroundings' || id === 'schumanQuarter') root.rotation.y = Math.PI / 2; // triumphal axis east-west; pavilions north/south; schuman uses the same axes
     if (id === 'bourse' || id === 'bourseSurroundings') root.rotation.y = BOURSE_ROTATION; // main facade faces Place de la Bourse (bearing ~306 deg)
+    if (id === 'gareDuNord' || id === 'gareDuNordSurroundings') root.rotation.y = GARE_DU_NORD_ROTATION; // main west facade faces the forecourt / rue du Progres (bearing 270 deg); +X = south toward the clock tower
     build(root);
     // Every landmark is built from many small static meshes: merge them per material so a frame
     // looking at one costs a few dozen draw calls instead of hundreds. The monumental hotspots
@@ -41089,6 +41090,5147 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
     }
     // __SURROUNDINGS_ROUNDS__
+  });
+
+  addLandmark('gareDuNord', (g) => {
+    // Gare du Nord (1938-1956, Paul & Jacques Saintenoy + Jean Hendrickx-Van den Bosch), Rue du Progres 80.
+    // Local frame: +Z = main west facade toward the forecourt (bearing 270 deg), +X = south
+    // (clock tower at the south end), the twelve raised tracks run behind at z < -22.
+    // Round 1: station material palette — the protected facades are natural stone and beige
+    // brick, with long concrete V-canopies and yellow-ceramic under-track corridors
+    // (monument.heritage.brussels 24192; RTBF/BX1 2025: "façades en pierre naturelle et briques beiges").
+    materials.beigeBrick = new THREE.MeshStandardMaterial({ color: 0xd8c49c, roughness: 0.9 });
+    materials.yellowCeramic = new THREE.MeshStandardMaterial({ color: 0xd9a83e, roughness: 0.55 });
+    materials.concrete = new THREE.MeshStandardMaterial({ color: 0x9b9a92, roughness: 0.95 });
+    // Round 2: natural-stone socle (soubassement en pierre naturelle), 212 x 3 x 23 m, slightly
+    // proud of the hall wall — the building is 210 m long x 22 m deep, west of the tracks (PSS BE-21015-75665).
+    box(g, 212, 3, 23, 0, 1.5, -11, materials.paleStone, 'GdN natural-stone socle (pierre naturelle, soubassement)');
+    // Round 3: the main hall mass in beige brick, 210 x 22 m, facade plane at local z = 0.
+    box(g, 210, 13, 22, 0, 9.5, -11, materials.beigeBrick, 'GdN main hall 210 x 22 m in beige brick (briques beiges)');
+    // Round 4: the high central body at salle des pas perdus level, 70 m wide, rising to 24 m.
+    box(g, 70, 8, 22, 0, 20, -11, materials.beigeBrick, 'GdN high central body (haut corps central, salle des pas perdus)');
+    // Round 5: flat hall roof slab (the roofs are part of the 2025 protected ensemble).
+    box(g, 210, 0.7, 22, 0, 16.35, -11, materials.concrete, 'GdN hall flat roof (toitures)');
+    // Round 6: central body roof slab at 24.35 m.
+    box(g, 70, 0.7, 22, 0, 24.35, -11, materials.concrete, 'GdN central body flat roof');
+    // Round 7: hall roof parapet, 0.9 m, around the 210 x 22 m edge.
+    box(g, 210, 0.9, 0.5, 0, 17.1, -0.25, materials.concrete, 'GdN hall parapet west');
+    box(g, 210, 0.9, 0.5, 0, 17.1, -21.75, materials.concrete, 'GdN hall parapet east');
+    box(g, 0.5, 0.9, 22, -104.75, 17.1, -11, materials.concrete, 'GdN hall parapet north');
+    box(g, 0.5, 0.9, 22, 104.75, 17.1, -11, materials.concrete, 'GdN hall parapet south');
+    // Round 8: central body parapet around the 70 x 22 m roof.
+    box(g, 70, 0.9, 0.5, 0, 25.1, -0.25, materials.concrete, 'GdN central parapet west');
+    box(g, 70, 0.9, 0.5, 0, 25.1, -21.75, materials.concrete, 'GdN central parapet east');
+    box(g, 0.5, 0.9, 22, -34.75, 25.1, -11, materials.concrete, 'GdN central parapet north');
+    box(g, 0.5, 0.9, 22, 34.75, 25.1, -11, materials.concrete, 'GdN central parapet south');
+    // Round 9: the ten-storey clock tower at the SOUTH end of the building, 51 m tall, 13 x 13 m
+    // (PSS BE-21015-75665: "tour de dix niveaux flanquée d'une horloge, au Sud"; Train World: "tour de 51 m").
+    box(g, 13, 51, 13, 98, 25.5, -11, materials.paleStone, 'GdN ten-storey clock tower 51 m (tour de dix niveaux, au Sud)');
+    // Round 10: tower roof cap slab.
+    box(g, 13.4, 0.8, 13.4, 98, 51.4, -11, materials.concrete, 'GdN clock tower roof cap');
+    // Round 11: the two-storey salon-royal pavilion attached at the NORTH end
+    // (PSS BE-21015-75665: "pavillon de deux étages comprend le salon royal et son hall").
+    box(g, 14, 9, 18, -98, 4.5, -10, materials.paleStone, 'GdN salon-royal pavilion north (pavillon de deux etages)');
+    // Round 12: pavilion roof slab and parapet.
+    box(g, 14, 0.6, 18, -98, 9.3, -10, materials.concrete, 'GdN salon-royal pavilion roof');
+    box(g, 14, 0.8, 0.4, -98, 9.9, -1.2, materials.concrete, 'GdN pavilion parapet west');
+    // Round 13: west facade vertical piers — strict symmetry with powerful vertical lines
+    // (VRT/RTBF 2025: "symétrie rigoureuse", "lignes verticales"), 31 bays at 7 m over 210 m.
+    {
+      const piers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 16, 0.7), materials.paleStone, 31);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 31; i++) { d.position.set(-105 + i * 7, 8, 0.35); d.updateMatrix(); piers.setMatrixAt(i, d.matrix); }
+      piers.count = 31; piers.name = 'GdN west facade vertical piers (lignes verticales, 31 travees de 7 m)';
+      g.add(piers);
+    }
+    // Round 14: wider corner piers at both ends of the facade.
+    box(g, 1.8, 16, 1.1, -105, 8, 0.35, materials.paleStone, 'GdN west facade corner pier north');
+    box(g, 1.8, 16, 1.1, 105, 8, 0.35, materials.paleStone, 'GdN west facade corner pier south');
+    // Round 15: ground-floor natural-stone band across the facade (pierre naturelle at street level).
+    box(g, 210, 3.2, 0.5, 0, 1.6, 0.3, materials.paleStone, 'GdN west facade ground-floor stone band');
+    // Round 16: string course (bandeau) between ground floor and first floor, at 6.4 m.
+    box(g, 210, 0.35, 0.45, 0, 6.4, 0.28, materials.paleStone, 'GdN west facade string course at 6.4 m');
+    // Round 17: second string course at 12.8 m, under the hall cornice.
+    box(g, 210, 0.35, 0.45, 0, 12.8, 0.28, materials.paleStone, 'GdN west facade string course at 12.8 m');
+    // Round 18: projecting main cornice at the top of the hall (16.1 m).
+    box(g, 210, 0.8, 0.9, 0, 16.1, 0.4, materials.paleStone, 'GdN west facade main cornice');
+    // Round 19: cornice over the high central body (24.1 m).
+    box(g, 70, 0.8, 0.9, 0, 24.1, 0.4, materials.paleStone, 'GdN central body cornice');
+    // Round 20: blue-stone plinth under the clock tower, marking the tower base on the facade line.
+    box(g, 14, 2, 14.6, 98, 1, -11, materials.blueStone, 'GdN clock tower blue-stone plinth (pierre bleue)');
+    // Round 21: west facade window grid — 28 bays x 3 floors of 1.8 x 2.4 m glazing between the
+    // piers (the two central bays stay open for the main portal). Glass glows at night like the hall.
+    {
+      const win = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 2.4, 0.15), materials.glass, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 4.8 + f * 4.8, 0.42); d.updateMatrix(); win.setMatrixAt(w++, d.matrix);
+      }
+      win.count = w; win.name = 'GdN west facade windows (28 travees x 3 etages)';
+      g.add(win);
+    }
+    // Round 22: pale-stone window surrounds (encadrements) for the same 84 windows.
+    {
+      const fr = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 2.8, 0.25), materials.paleStone, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 4.8 + f * 4.8, 0.32); d.updateMatrix(); fr.setMatrixAt(w++, d.matrix);
+      }
+      fr.count = w; fr.name = 'GdN west facade window stone surrounds';
+      g.add(fr);
+    }
+    // Round 23: projecting stone sills under every window.
+    {
+      const si = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.18, 0.5), materials.paleStone, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 3.55 + f * 4.8, 0.5); d.updateMatrix(); si.setMatrixAt(w++, d.matrix);
+      }
+      si.count = w; si.name = 'GdN west facade window sills (appuis)';
+      g.add(si);
+    }
+    // Round 24: centre mullions dividing each window into two lights.
+    {
+      const mu = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 2.4, 0.2), materials.dark, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 4.8 + f * 4.8, 0.46); d.updateMatrix(); mu.setMatrixAt(w++, d.matrix);
+      }
+      mu.count = w; mu.name = 'GdN west facade window mullions (meneaux)';
+      g.add(mu);
+    }
+    // Round 25: transom bars across each window head.
+    {
+      const tr = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.12, 0.2), materials.dark, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 5.85 + f * 4.8, 0.46); d.updateMatrix(); tr.setMatrixAt(w++, d.matrix);
+      }
+      tr.count = w; tr.name = 'GdN west facade window transoms (impostes)';
+      g.add(tr);
+    }
+    // Round 26: the main portal — a 14 x 6 m natural-stone surround framing the central entrance.
+    box(g, 14, 6, 1.0, 0, 3, 0.5, materials.paleStone, 'GdN main portal stone surround (portail central)');
+    // Round 27: portal glazed double doors + fanlight transom (verriere d'entree).
+    box(g, 5.4, 4.2, 0.2, 0, 2.4, 0.95, materials.glass, 'GdN main portal glazed doors');
+    box(g, 5.4, 1.2, 0.2, 0, 5.1, 0.95, materials.glass, 'GdN main portal fanlight (imposte)');
+    box(g, 0.18, 4.2, 0.25, 0, 2.4, 0.98, materials.dark, 'GdN main portal centre stile');
+    // Round 28: the first long concrete V-canopy over the portal (auvent de beton en V).
+    {
+      const v = new THREE.BufferGeometry();
+      v.setAttribute('position', new THREE.Float32BufferAttribute([
+        -8, 0, 0, 8, 0, 0, 0, -1.6, 5.2,
+        -8, 0, 0, 0, -1.6, 5.2, 8, 0, 0
+      ], 3));
+      v.setIndex([0, 1, 2, 3, 4, 5]); v.computeVertexNormals();
+      mesh(g, v, materials.concrete, 0, 6.2, 3.2, 'GdN portal concrete V-canopy (auvent de beton en V)');
+    }
+    // Round 29: two side entrances at x = +-70, smaller stone portals with glazed doors.
+    for (const sx of [-70, 70]) {
+      box(g, 6, 4.4, 0.8, sx, 2.2, 0.5, materials.paleStone, 'GdN side entrance portal ' + (sx < 0 ? 'west' : 'east'));
+      box(g, 3.2, 3.0, 0.18, sx, 1.8, 0.85, materials.glass, 'GdN side entrance glazed door ' + (sx < 0 ? 'west' : 'east'));
+    }
+    // Round 30: three stone steps down from the portal to the forecourt.
+    for (let i = 0; i < 3; i++) box(g, 14 - i * 1.2, 0.18, 0.5, 0, 0.09 + i * 0.18, 1.2 + (2 - i) * 0.5, materials.paleStone, 'GdN portal step ' + (i + 1));
+    // Round 31: blue-stone threshold slab at the portal foot (pierre bleue).
+    box(g, 14, 0.12, 1.0, 0, 0.06, 1.7, materials.blueStone, 'GdN portal blue-stone threshold');
+    // Round 32: bilingual station name cartouche above the portal — "BRUXELLES-NORD / BRUSSEL-NOORD"
+    // (the station's official bilingual name, en.wikipedia naming section).
+    box(g, 16, 1.4, 0.3, 0, 7.6, 0.4, materials.dark, 'GdN bilingual name cartouche BRUXELLES-NORD / BRUSSEL-NOORD');
+    box(g, 15.4, 0.9, 0.34, 0, 7.6, 0.4, materials.plaster, 'GdN name cartouche lettering panel');
+    // Round 33: blue enamel street-name plaque "RUE DU PROGRES / VOORUITGANGSTRAAT" on the facade.
+    box(g, 2.6, 0.7, 0.12, -12, 3.4, 0.42, materials.enamelBlue, 'GdN enamel street plaque rue du Progres / Vooruitgangstraat');
+    // Round 34: bronze heritage plaque for the 2025 protected-monument ensemble (RTBF/BX1/VRT 2025).
+    box(g, 1.4, 0.9, 0.1, 12, 3.4, 0.42, materials.bronze, 'GdN 2025 protected-monument plaque (patrimoine remarquable)');
+    // Round 35: clerestory glazing row on the high central body, y 17..23 (salle des pas perdus light).
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 5.4, 0.15), materials.glass, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-33 + i * 4.8, 20.5, 0.42); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 15; cl.name = 'GdN central body clerestory glazing (salle des pas perdus)';
+      g.add(cl);
+    }
+    // Round 36: central body pier strips between the clerestory lights.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 8, 0.5), materials.paleStone, 16);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 16; i++) { d.position.set(-35.4 + i * 4.8, 20, 0.35); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 16; cp.name = 'GdN central body clerestory piers';
+      g.add(cp);
+    }
+    // Round 37: downpipes at both facade ends.
+    mesh(g, new THREE.CylinderGeometry(0.12, 0.12, 16, 8), materials.dark, -105.5, 8, 0.3, 'GdN downpipe north end');
+    mesh(g, new THREE.CylinderGeometry(0.12, 0.12, 16, 8), materials.dark, 105.5, 8, 0.3, 'GdN downpipe south end');
+    // Round 38: wall-mounted facade lamps flanking the portal.
+    mesh(g, new THREE.CylinderGeometry(0.18, 0.24, 0.7, 10), materials.bronze, -8.2, 5.6, 0.7, 'GdN facade lamp west of portal');
+    mesh(g, new THREE.CylinderGeometry(0.18, 0.24, 0.7, 10), materials.bronze, 8.2, 5.6, 0.7, 'GdN facade lamp east of portal');
+    // Round 39: fanlight bars over the side entrance doors.
+    for (const sx of [-70, 70]) box(g, 3.2, 0.1, 0.2, sx, 3.4, 0.88, materials.dark, 'GdN side entrance fanlight bar ' + (sx < 0 ? 'west' : 'east'));
+    // Round 40: stainless kick plates on the portal door leaves.
+    box(g, 2.6, 0.5, 0.24, -1.35, 0.45, 0.98, materials.dark, 'GdN portal kick plate west leaf');
+    box(g, 2.6, 0.5, 0.24, 1.35, 0.45, 0.98, materials.dark, 'GdN portal kick plate east leaf');
+    // Round 41: the long concrete V-canopies on pillars along the west facade
+    // (monument.heritage.brussels 24192: "de longs auvents de beton en V sur piliers").
+    {
+      const pillars = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.3, 5.4, 10), materials.concrete, 31);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 31; i++) { d.position.set(-105 + i * 7, 2.7, 8.6); d.updateMatrix(); pillars.setMatrixAt(i, d.matrix); }
+      pillars.count = 31; pillars.name = 'GdN V-canopy concrete pillars (piliers, 31)';
+      g.add(pillars);
+      // Round 42: each 7 m canopy segment is a valley-V: two sloped slabs meeting low at mid-depth.
+      const slope = new THREE.BoxGeometry(7, 0.12, 4.9);
+      const left = new THREE.InstancedMesh(slope, materials.concrete, 30);
+      const right = new THREE.InstancedMesh(slope, materials.concrete, 30);
+      const dl = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        dl.position.set(x, 6.35, 3.45); dl.rotation.set(-0.31, 0, 0); dl.updateMatrix(); left.setMatrixAt(i, dl.matrix);
+        dl.position.set(x, 6.35, 7.75); dl.rotation.set(0.31, 0, 0); dl.updateMatrix(); right.setMatrixAt(i, dl.matrix);
+        dl.rotation.set(0, 0, 0);
+      }
+      left.count = 30; left.name = 'GdN V-canopy west slope slabs (auvent en V, pente ouest)';
+      right.count = 30; right.name = 'GdN V-canopy east slope slabs (auvent en V, pente est)';
+      g.add(left); g.add(right);
+      // Round 43: outer edge fascia beam closing the canopy line.
+      box(g, 210, 0.35, 0.35, 0, 5.62, 10.6, materials.concrete, 'GdN canopy outer edge fascia beam');
+    }
+    // Round 44: drainage outlets at the valley low points every 14 m.
+    {
+      const drains = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 8), materials.dark, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-98 + i * 14, 5.45, 5.6); d.updateMatrix(); drains.setMatrixAt(i, d.matrix); }
+      drains.count = 15; drains.name = 'GdN canopy valley drainage outlets';
+      g.add(drains);
+    }
+    // Rounds 45-48: four beige-brick stair/escalator cages under the canopy
+    // ("cages d'escalier et escalators ... parementes de briques beiges").
+    for (const [i, cx] of [[0, -84], [1, -42], [2, 42], [3, 84]]) {
+      // Round 45: the cage mass in beige brick.
+      box(g, 6, 8, 6, cx, 4, 5.6, materials.beigeBrick, 'GdN stair/escalator cage ' + (i + 1) + ' (cage d\'escalier, briques beiges)');
+      // Round 46: glazed front to the street.
+      box(g, 4.2, 6.4, 0.2, cx, 3.6, 2.55, materials.glass, 'GdN stair cage ' + (i + 1) + ' glazed front');
+      // Round 47: concrete roof slab.
+      box(g, 6.4, 0.5, 6.4, cx, 8.25, 5.6, materials.concrete, 'GdN stair cage ' + (i + 1) + ' roof slab');
+      // Round 48: blue-stone plinth under each cage.
+      box(g, 6.4, 0.4, 6.4, cx, 0.2, 5.6, materials.blueStone, 'GdN stair cage ' + (i + 1) + ' plinth (pierre bleue)');
+    }
+    // Rounds 49-50: the luggage lift (monte-charges pour les bagages) at both facade ends.
+    for (const [sx, tag] of [[-100, 'north'], [100, 'south']]) {
+      // Round 49: the lift shaft in beige brick.
+      box(g, 5, 10, 5, sx, 5, 5.6, materials.beigeBrick, 'GdN luggage lift (monte-charges) ' + tag);
+      // Round 50: the lift door.
+      box(g, 2.4, 3.2, 0.2, sx, 1.9, 3.06, materials.dark, 'GdN luggage lift door ' + tag);
+    }
+    // Rounds 51-52: two closed shelters (abris fermes) under the canopy at x = +-28.
+    for (const [sx, tag] of [[-28, 'west'], [28, 'east']]) {
+      // Round 51: the glazed shelter body.
+      box(g, 6, 3.2, 4, sx, 1.6, 5.6, materials.glass, 'GdN closed shelter ' + tag + ' (abri ferme, vitre)');
+      // Round 52: roof slab and side frame.
+      box(g, 6.4, 0.3, 4.4, sx, 3.35, 5.6, materials.concrete, 'GdN closed shelter ' + tag + ' roof');
+      box(g, 0.3, 3.2, 4, sx - 2.85, 1.6, 5.6, materials.dark, 'GdN closed shelter ' + tag + ' side frame');
+    }
+    // Rounds 53-54: two open shelters (abris ouverts) at x = +-56.
+    for (const [sx, tag] of [[-56, 'west'], [56, 'east']]) {
+      // Round 53: the open shelter roof.
+      box(g, 5, 0.25, 3.4, sx, 3.1, 5.6, materials.concrete, 'GdN open shelter ' + tag + ' roof (abri ouvert)');
+      // Round 54: the shelter posts.
+      for (const px of [-2.3, 2.3]) box(g, 0.18, 3.1, 0.18, sx + px, 1.55, 4.0, materials.dark, 'GdN open shelter ' + tag + ' post');
+      for (const pz of [2.0, 7.2]) box(g, 0.18, 3.1, 0.18, sx + 2.3, 1.55, pz, materials.dark, 'GdN open shelter ' + tag + ' post east');
+    }
+    // Round 55: parapet rims on the four stair-cage roofs.
+    {
+      const par = new THREE.InstancedMesh(new THREE.BoxGeometry(6.4, 0.5, 0.25), materials.concrete, 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-84, -42, 42, 84]) for (const pz of [2.85, 8.35]) { d.position.set(cx, 8.75, pz); d.updateMatrix(); par.setMatrixAt(n++, d.matrix); }
+      par.count = n; par.name = 'GdN stair cage roof parapets';
+      g.add(par);
+    }
+    // Round 56: steel brackets tying each pillar head to the canopy valley.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.5, 3.4), materials.dark, 31);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 31; i++) { d.position.set(-105 + i * 7, 5.6, 6.9); d.updateMatrix(); br.setMatrixAt(i, d.matrix); }
+      br.count = 31; br.name = 'GdN canopy pillar head brackets';
+      g.add(br);
+    }
+    // Round 57: beige-brick cladding panel strips on the cage rear walls (parement de briques beiges).
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 8, 0.15), materials.beigeBrick, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set([-84, -42, 42, 84][i], 4, 8.55); d.updateMatrix(); bp.setMatrixAt(i, d.matrix); }
+      bp.count = 4; bp.name = 'GdN stair cage rear brick cladding (parement briques beiges)';
+      g.add(bp);
+    }
+    // Round 58: escalator handrail housings (dark steel) on the cage fronts.
+    for (const cx of [-84, -42, 42, 84]) box(g, 0.35, 1.0, 5.6, cx - 1.6, 1.2, 5.6, materials.dark, 'GdN escalator handrail housing at x=' + cx);
+    // Round 59: cage door leaves (dark steel) on each stair cage.
+    for (const cx of [-84, -42, 42, 84]) box(g, 1.6, 2.4, 0.12, cx + 1.6, 1.5, 2.56, materials.dark, 'GdN stair cage door at x=' + cx);
+    // Round 60: continuous lighting strip under the canopy valley (glows at night like the hall).
+    box(g, 208, 0.12, 0.12, 0, 5.5, 5.6, materials.glass, 'GdN canopy valley lighting strip');
+    // Round 61: first tower setback cornice at 20 m (13.6 x 0.6 x 13.6 m ledge).
+    box(g, 13.6, 0.6, 13.6, 98, 20.3, -11, materials.paleStone, 'GdN tower setback cornice at 20 m');
+    // Round 62: tower mid section, 11 x 11 m from 20 to 38 m.
+    box(g, 11, 18, 11, 98, 29, -11, materials.paleStone, 'GdN tower mid section 11 x 11 m (20-38 m)');
+    // Round 63: second setback cornice at 38 m.
+    box(g, 11.6, 0.6, 11.6, 98, 38.3, -11, materials.paleStone, 'GdN tower setback cornice at 38 m');
+    // Round 64: tower top section, 9 x 9 m from 38 to 51 m, where the clock sits.
+    box(g, 9, 13, 9, 98, 44.5, -11, materials.paleStone, 'GdN tower top section 9 x 9 m (38-51 m)');
+    // Round 65: tower top parapet ring at 51 m.
+    box(g, 9.4, 0.7, 0.4, 98, 51.35, -6.8, materials.concrete, 'GdN tower parapet north');
+    box(g, 9.4, 0.7, 0.4, 98, 51.35, -15.2, materials.concrete, 'GdN tower parapet south');
+    box(g, 0.4, 0.7, 9.4, 93.3, 51.35, -11, materials.concrete, 'GdN tower parapet west');
+    box(g, 0.4, 0.7, 9.4, 102.7, 51.35, -11, materials.concrete, 'GdN tower parapet east');
+    // Round 66: clock face on the west (+Z) side of the tower at 44 m — the iconic station clock.
+    {
+      const face = mesh(g, new THREE.CylinderGeometry(2.3, 2.3, 0.3, 32), materials.plaster, 98, 44, -6.35, 'GdN clock face west (horloge, face ouest)');
+      face.rotation.x = Math.PI / 2;
+      mesh(g, new THREE.TorusGeometry(2.3, 0.14, 8, 32), materials.bronze, 98, 44, -6.32, 'GdN clock rim west (cadre bronze)').rotation.x = Math.PI / 2;
+    }
+    // Round 67: clock face east (-Z).
+    {
+      const face = mesh(g, new THREE.CylinderGeometry(2.3, 2.3, 0.3, 32), materials.plaster, 98, 44, -15.65, 'GdN clock face east');
+      face.rotation.x = Math.PI / 2;
+    }
+    // Round 68: clock face south (+X).
+    {
+      const face = mesh(g, new THREE.CylinderGeometry(2.3, 2.3, 0.3, 32), materials.plaster, 102.85, 44, -11, 'GdN clock face south');
+      face.rotation.z = Math.PI / 2;
+    }
+    // Round 69: clock face north (-X).
+    {
+      const face = mesh(g, new THREE.CylinderGeometry(2.3, 2.3, 0.3, 32), materials.plaster, 93.15, 44, -11, 'GdN clock face north');
+      face.rotation.z = Math.PI / 2;
+    }
+    // Round 70: clock hands (hour + minute) on the west face.
+    box(g, 0.16, 1.5, 0.08, 98, 44.55, -6.28, materials.dark, 'GdN clock hour hand west');
+    box(g, 0.12, 2.0, 0.08, 98, 44.8, -6.28, materials.dark, 'GdN clock minute hand west');
+    // Round 71: twelve minute ticks around the west clock face.
+    {
+      const ticks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.4, 0.06), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) {
+        const a = i * Math.PI / 6;
+        d.position.set(98 + Math.sin(a) * 1.95, 44 + Math.cos(a) * 1.95, -6.28);
+        d.rotation.z = -a; d.updateMatrix(); ticks.setMatrixAt(i, d.matrix);
+      }
+      ticks.count = 12; ticks.name = 'GdN clock minute ticks west';
+      g.add(ticks);
+    }
+    // Round 72: clock centre boss on the west face.
+    mesh(g, new THREE.CylinderGeometry(0.22, 0.22, 0.12, 16), materials.bronze, 98, 44, -6.26, 'GdN clock centre boss west').rotation.x = Math.PI / 2;
+    // Round 73: tower windows — 8 per face on the mid section, 4 faces.
+    {
+      const tw = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 2.6, 0.15), materials.glass, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [fx, fz, ry] of [[98, -5.45, 0], [98, -16.55, 0], [103.45, -11, Math.PI / 2], [92.55, -11, Math.PI / 2]]) {
+        for (let i = 0; i < 8; i++) {
+          d.position.set(fx, 21.5 + i * 2.1, fz);
+          d.rotation.set(0, ry, 0); d.updateMatrix(); tw.setMatrixAt(n++, d.matrix);
+        }
+      }
+      tw.count = n; tw.name = 'GdN tower mid-section windows (32)';
+      g.add(tw);
+    }
+    // Round 74: vertical stone fins at the tower's four corners.
+    {
+      const fins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 51, 0.5), materials.paleStone, 4);
+      const d = new THREE.Object3D();
+      let n2 = 0;
+      for (const [fx, fz] of [[93.5, -6.5], [102.5, -6.5], [93.5, -15.5], [102.5, -15.5]]) { d.position.set(fx, 25.5, fz); d.updateMatrix(); fins.setMatrixAt(n2++, d.matrix); }
+      fins.count = 4; fins.name = 'GdN tower corner fins';
+      g.add(fins);
+    }
+    // Round 75: projecting stone ledges at both setbacks (20 m and 38 m).
+    box(g, 14.2, 0.25, 14.2, 98, 20.05, -11, materials.paleStone, 'GdN tower ledge at 20 m');
+    box(g, 12.2, 0.25, 12.2, 98, 38.05, -11, materials.paleStone, 'GdN tower ledge at 38 m');
+    // Round 76: tower base entrance — dark glazed door on the west face at street level.
+    box(g, 4, 3.4, 0.2, 98, 1.7, -4.4, materials.glass, 'GdN tower base entrance (entree sud, cote ouest)');
+    box(g, 4.6, 0.4, 0.6, 98, 3.6, -4.45, materials.paleStone, 'GdN tower base entrance lintel');
+    // Round 77: crown cap + lightning rod (3 m) on the tower top.
+    box(g, 5, 0.5, 5, 98, 51.9, -11, materials.concrete, 'GdN tower crown cap');
+    mesh(g, new THREE.CylinderGeometry(0.04, 0.08, 3, 6), materials.dark, 98, 53.4, -11, 'GdN tower lightning rod (paratonnerre)');
+    // Round 78: floodlight fixture at the tower base west side (the tower is floodlit at night).
+    mesh(g, new THREE.CylinderGeometry(0.25, 0.35, 0.5, 10), materials.dark, 95.5, 1.2, -4.6, 'GdN tower floodlight fixture');
+    // Round 79: storey string-course bands on the top section (every 1.3 m over 38-51 m).
+    {
+      const bands = new THREE.InstancedMesh(new THREE.BoxGeometry(9.3, 0.12, 9.3), materials.paleStone, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(98, 38.6 + i * 1.3, -11); d.updateMatrix(); bands.setMatrixAt(i, d.matrix); }
+      bands.count = 10; bands.name = 'GdN tower top storey string bands';
+      g.add(bands);
+    }
+    // Round 80: protective clock glass over the west face.
+    {
+      const gl = mesh(g, new THREE.CylinderGeometry(2.25, 2.25, 0.06, 32), materials.glass, 98, 44, -6.2, 'GdN clock glass west (verre de protection)');
+      gl.rotation.x = Math.PI / 2;
+    }
+    // Round 81: bronze "1952" date plaque at the tower base (inauguration year of the Jonction).
+    box(g, 1.6, 0.8, 0.1, 98, 4.6, -4.42, materials.bronze, 'GdN tower date plaque 1952 (inauguration jonction Nord-Midi)');
+    // Round 82: stone quoin blocks at the tower corners (chaines d'angle), instanced.
+    {
+      const q = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), materials.warmStone, 40);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let s = 0; s < 10; s++) for (const [fx, fz] of [[93.7, -6.7], [102.3, -6.7], [93.7, -15.3], [102.3, -15.3]]) {
+        d.position.set(fx, 1 + s * 5, fz); d.updateMatrix(); q.setMatrixAt(n++, d.matrix);
+      }
+      q.count = n; q.name = 'GdN tower corner quoins';
+      g.add(q);
+    }
+    // Round 83: tower window sills under the 32 mid-section windows.
+    {
+      const sw = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.15, 0.35), materials.paleStone, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [fx, fz, ry] of [[98, -5.45, 0], [98, -16.55, 0], [103.45, -11, Math.PI / 2], [92.55, -11, Math.PI / 2]]) {
+        for (let i = 0; i < 8; i++) {
+          d.position.set(fx, 20.25 + i * 2.1, fz);
+          d.rotation.set(0, ry, 0); d.updateMatrix(); sw.setMatrixAt(n++, d.matrix);
+        }
+      }
+      sw.count = n; sw.name = 'GdN tower window sills';
+      g.add(sw);
+    }
+    // Round 84: roof access door on the tower top section east face.
+    box(g, 0.2, 2.2, 1.2, 102.56, 40, -11, materials.dark, 'GdN tower roof access door');
+    // Round 85: clock mechanism housing box behind the west clock face.
+    box(g, 1.6, 1.6, 1.2, 98, 44, -7.2, materials.dark, 'GdN clock mechanism housing');
+    // Round 86: the museum avant-corps projecting from the north end of the facade
+    // (monument.heritage.brussels 24192: "au nord, donnant acces au musee, ... avant-corps a deux retraits").
+    box(g, 14, 8, 8, -98, 4, 4, materials.paleStone, 'GdN museum avant-corps base (avant-corps du musee, 1er retrait)');
+    // Round 87: second setback of the avant-corps, 10 m wide, 5 m higher.
+    box(g, 10, 5, 6, -98, 10.5, 3, materials.paleStone, 'GdN museum avant-corps second setback (2e retrait)');
+    // Round 88: coffered ceiling (plafond a caissons) under the glazed roof, 5 x 3 coffers.
+    {
+      const cof = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.25, 1.1), materials.paleStone, 15);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { d.position.set(-102 + i * 2.1, 12.6, 1.2 + j * 1.8); d.updateMatrix(); cof.setMatrixAt(n++, d.matrix); }
+      cof.count = n; cof.name = 'GdN museum avant-corps coffered ceiling (plafond a caissons)';
+      g.add(cof);
+    }
+    // Round 89: the glazed roof (verriere) over the avant-corps — two sloped glass panes.
+    {
+      const pane = new THREE.BoxGeometry(10, 0.1, 4.4);
+      const p1 = mesh(g, pane, materials.glass, -98, 13.6, 1.4, 'GdN verriere west pane (verriere, aile ouest)');
+      p1.rotation.x = -0.35;
+      const p2 = mesh(g, pane, materials.glass, -98, 13.6, 4.6, 'GdN verriere east pane (verriere, aile est)');
+      p2.rotation.x = 0.35;
+    }
+    // Round 90: verriere ridge beam along the top.
+    box(g, 10.2, 0.3, 0.3, -98, 14.55, 3, materials.concrete, 'GdN verriere ridge beam');
+    // Round 91: verriere glazing bars (muntins), instanced across both panes.
+    {
+      const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 0.08, 0.08), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-98, 13.62, 0.4 + i * 0.46); d.updateMatrix(); bars.setMatrixAt(i, d.matrix); }
+      bars.count = 10; bars.name = 'GdN verriere glazing bars (meneaux de la verriere)';
+      g.add(bars);
+    }
+    // Round 92: the monumental U-shaped staircase in front of the museum avant-corps — two flights + landing
+    // ("escalier en U amenage dans un avant-corps", RTBF/BX1 2025).
+    box(g, 12, 0.5, 3, -98, 0.25, 11, materials.paleStone, 'GdN U-stair landing slab (palier)');
+    // Round 93: U-stair flight treads, 10 per flight, instanced.
+    {
+      const tr = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.22, 0.45), materials.paleStone, 20);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const s of [-1, 1]) for (let i = 0; i < 10; i++) {
+        d.position.set(-98 + s * 4.5, 0.11 + i * 0.22, 9.6 - i * 0.45 * s * -1);
+        d.position.z = 9.6 + (s < 0 ? i * 0.45 : -i * 0.45);
+        d.updateMatrix(); tr.setMatrixAt(n++, d.matrix);
+      }
+      tr.count = n; tr.name = 'GdN U-stair treads (marches de l\'escalier en U)';
+      g.add(tr);
+    }
+    // Round 94: landing edge nosing strip.
+    box(g, 12, 0.08, 0.2, -98, 0.52, 9.55, materials.blueStone, 'GdN U-stair landing nosing');
+    // Round 95: blue-stone cheek walls along both U-stair flights.
+    box(g, 0.5, 1.6, 5.4, -103.6, 0.8, 10.4, materials.blueStone, 'GdN U-stair west cheek wall');
+    box(g, 0.5, 1.6, 5.4, -92.4, 0.8, 10.4, materials.blueStone, 'GdN U-stair east cheek wall');
+    // Round 96: dark steel handrails along the flights.
+    box(g, 0.08, 0.08, 5.2, -103.2, 2.2, 10.4, materials.dark, 'GdN U-stair handrail west');
+    box(g, 0.08, 0.08, 5.2, -92.8, 2.2, 10.4, materials.dark, 'GdN U-stair handrail east');
+    // Round 97: the former train-museum hall volume at the north end (protected 2025).
+    box(g, 25, 14, 22, -92.5, 7, -11, materials.beigeBrick, 'GdN former train-museum hall (salle de l\'ancien musee du train)');
+    // Round 98: museum hall roof slab and parapet.
+    box(g, 25, 0.7, 22, -92.5, 14.35, -11, materials.concrete, 'GdN museum hall roof');
+    box(g, 25, 0.8, 0.4, -92.5, 15, -0.2, materials.concrete, 'GdN museum hall parapet west');
+    // Round 99: great glazed end wall of the museum hall on its north face.
+    box(g, 24, 11, 0.3, -92.5, 6.5, -21.85, materials.glass, 'GdN museum hall glazed north end (verriere du musee)');
+    // Round 100: hall columns along the museum hall west edge, 6 instanced.
+    {
+      const cols = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.4, 13, 10), materials.paleStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-103 + i * 4.2, 6.5, -1.2); d.updateMatrix(); cols.setMatrixAt(i, d.matrix); }
+      cols.count = 6; cols.name = 'GdN museum hall columns';
+      g.add(cols);
+    }
+    // Round 101: salon-royal pavilion windows — 3 per storey, 2 storeys.
+    {
+      const pw = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 2.2, 0.15), materials.glass, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 2; f++) for (let i = 0; i < 3; i++) { d.position.set(-103.5 + i * 4.5, 2.6 + f * 4, -1.1); d.updateMatrix(); pw.setMatrixAt(n++, d.matrix); }
+      pw.count = n; pw.name = 'GdN salon-royal pavilion windows (pavillon du salon royal)';
+      g.add(pw);
+    }
+    // Round 102: salon-royal pavilion entrance door.
+    box(g, 2.2, 3, 0.2, -98, 1.5, -1.05, materials.dark, 'GdN salon-royal pavilion door');
+    // Round 103: pavilion cornice above the 2 storeys.
+    box(g, 14.6, 0.5, 18.6, -98, 9.5, -10, materials.paleStone, 'GdN salon-royal pavilion cornice');
+    // Round 104: north end face piers (x = -105 plane) — 4 piers.
+    {
+      const np = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 16, 0.9), materials.paleStone, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-105.35, 8, -18 + i * 6); d.rotation.y = Math.PI / 2; d.updateMatrix(); np.setMatrixAt(i, d.matrix); }
+      np.count = 4; np.name = 'GdN north end face piers';
+      g.add(np);
+    }
+    // Round 105: north end stone base band.
+    box(g, 0.5, 3.2, 22, -105.25, 1.6, -11, materials.paleStone, 'GdN north end stone base band');
+    // Round 106: museum entrance — glazed double door on the avant-corps front (z = 8 face).
+    box(g, 5, 3.6, 0.2, -98, 1.8, 8.05, materials.glass, 'GdN museum entrance glazed doors');
+    // Round 107: avant-corps flanking windows.
+    box(g, 2, 3, 0.15, -103, 5.5, 8.02, materials.glass, 'GdN avant-corps window west');
+    box(g, 2, 3, 0.15, -93, 5.5, 8.02, materials.glass, 'GdN avant-corps window east');
+    // Round 108: avant-corps cornice under the coffered ceiling.
+    box(g, 14.4, 0.4, 8.4, -98, 8.2, 4, materials.paleStone, 'GdN avant-corps cornice');
+    // Round 109: avant-corps blue-stone plinth.
+    box(g, 14.4, 0.5, 8.4, -98, 0.25, 4, materials.blueStone, 'GdN avant-corps plinth (pierre bleue)');
+    // Round 110: museum hall roof skylight strips (3).
+    for (let i = 0; i < 3; i++) box(g, 20, 0.12, 1.6, -92.5, 14.75, -6 + i * 5, materials.glass, 'GdN museum hall skylight strip ' + (i + 1));
+    // Round 111: embankment west wall between the hall and the tracks (12 raised tracks,
+    // monument.heritage.brussels 24192: "douze voies surlevees par rapport au niveau des rues").
+    box(g, 320, 7, 1.6, 0, 3.5, -22.8, materials.concrete, 'GdN embankment west wall (mur de soutènement ouest)');
+    // Round 112: blue-stone coping on the west embankment wall.
+    box(g, 320, 0.3, 2.0, 0, 7.15, -22.8, materials.blueStone, 'GdN west embankment coping (chaperon pierre bleue)');
+    // Round 113: embankment east wall toward rue d'Aerschot (the brick/blue-stone facing is in surroundings).
+    box(g, 320, 7, 1.6, 0, 3.5, -117.2, materials.concrete, 'GdN embankment east wall (mur de soutènement est, rue d\'Aerschot)');
+    // Round 114: track deck slab — 320 m long, 94 m wide, top at 7 m.
+    box(g, 320, 0.8, 94, 0, 6.6, -71, materials.concrete, 'GdN track deck slab (tablier, 320 x 94 m)');
+    // Round 115: ballast strip across the deck.
+    box(g, 320, 0.15, 92, 0, 7.08, -71, materials.pavingEdge, 'GdN track ballast (ballast)');
+    // Round 116: the twelve rails, instanced along x at 7.5 m spacing.
+    {
+      const rails = new THREE.InstancedMesh(new THREE.BoxGeometry(318, 0.14, 0.22), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(0, 7.22, -28 - i * 7.5); d.updateMatrix(); rails.setMatrixAt(i, d.matrix); }
+      rails.count = 12; rails.name = 'GdN twelve rails (12 voies, 7.5 m spacing)';
+      g.add(rails);
+    }
+    // Round 117: rail fastening clips, instanced every 10 m along all 12 rails.
+    {
+      const clips = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.1, 0.5), materials.dark, 12 * 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 12; i++) for (let k = 0; k < 32; k++) { d.position.set(-158 + k * 10, 7.16, -28 - i * 7.5); d.updateMatrix(); clips.setMatrixAt(n++, d.matrix); }
+      clips.count = n; clips.name = 'GdN rail fastening clips (attaches)';
+      g.add(clips);
+    }
+    // Round 118: deck expansion joints across the deck every 40 m.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 92), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 40, 7.12, -71); d.updateMatrix(); ej.setMatrixAt(i, d.matrix); }
+      ej.count = 8; ej.name = 'GdN deck expansion joints';
+      g.add(ej);
+    }
+    // Round 119: drainage grates along the deck edges.
+    {
+      const gr = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.06, 0.4), materials.dark, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-156 + i * 8, 7.13, i % 2 ? -24.5 : -117.5); d.updateMatrix(); gr.setMatrixAt(i, d.matrix); }
+      gr.count = 40; gr.name = 'GdN deck drainage grates (avaloirs)';
+      g.add(gr);
+    }
+    // Round 120: cable trough along the deck west edge.
+    box(g, 318, 0.25, 0.8, 0, 7.15, -24.5, materials.dark, 'GdN cable trough (chemin de cables)');
+    // Rounds 121-127: the seven platforms, each 305 m long (quais de 305 m, heritage 24192).
+    // Round 121: platform 1 (quai 1).
+    box(g, 305, 0.6, 10, 0, 7.3, -34, materials.concrete, 'GdN platform 1 (quai 1, 305 m)');
+    // Round 122: platform 2 (quai 2).
+    box(g, 305, 0.6, 10, 0, 7.3, -46, materials.concrete, 'GdN platform 2 (quai 2, 305 m)');
+    // Round 123: platform 3 (quai 3).
+    box(g, 305, 0.6, 10, 0, 7.3, -58, materials.concrete, 'GdN platform 3 (quai 3, 305 m)');
+    // Round 124: platform 4 (quai 4).
+    box(g, 305, 0.6, 10, 0, 7.3, -70, materials.concrete, 'GdN platform 4 (quai 4, 305 m)');
+    // Round 125: platform 5 (quai 5).
+    box(g, 305, 0.6, 10, 0, 7.3, -82, materials.concrete, 'GdN platform 5 (quai 5, 305 m)');
+    // Round 126: platform 6 (quai 6).
+    box(g, 305, 0.6, 10, 0, 7.3, -94, materials.concrete, 'GdN platform 6 (quai 6, 305 m)');
+    // Round 127: platform 7 (quai 7).
+    box(g, 305, 0.6, 10, 0, 7.3, -106, materials.concrete, 'GdN platform 7 (quai 7, 305 m)');
+    // Round 128: white safety lines along the platform track edges.
+    {
+      const wl = new THREE.InstancedMesh(new THREE.BoxGeometry(305, 0.04, 0.35), materials.plaster, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const e of [-4.8, 4.8]) { d.position.set(0, 7.62, -34 - p * 12 + e); d.updateMatrix(); wl.setMatrixAt(n++, d.matrix); }
+      wl.count = n; wl.name = 'GdN platform white safety lines (lignes de securite)';
+      g.add(wl);
+    }
+    // Round 129: tactile paving strips along the platform edges (bandes podotactiles).
+    {
+      const tp = new THREE.InstancedMesh(new THREE.BoxGeometry(305, 0.05, 0.6), materials.pavingEdge, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 7.63, -34 - p * 12 - 4.2); d.updateMatrix(); tp.setMatrixAt(p, d.matrix); }
+      tp.count = 7; tp.name = 'GdN platform tactile paving strips (bandes podotactiles)';
+      g.add(tp);
+    }
+    // Round 130: platform number signs 1-7 at the south end of each platform.
+    {
+      const signs = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 1.2, 0.15), materials.enamelBlue, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(148, 9.2, -34 - p * 12); d.updateMatrix(); signs.setMatrixAt(p, d.matrix); }
+      signs.count = 7; signs.name = 'GdN platform number signs 1-7 (panneaux de quai)';
+      g.add(signs);
+    }
+    // Round 131: platform end ramps down at the north end.
+    for (let p = 0; p < 7; p++) box(g, 4, 0.6, 10, -154, 7.3, -34 - p * 12, materials.concrete, 'GdN platform ' + (p + 1) + ' north end ramp');
+    // Round 132: lighting masts on the platforms, every 40 m, instanced.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 6, 8), materials.dark, 7 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 8; k++) { d.position.set(-140 + k * 40, 10.6, -34 - p * 12); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = n; lm.name = 'GdN platform lighting masts (matts d\'eclairage, 56)';
+      g.add(lm);
+    }
+    // Round 133: safety railing along the deck west edge (hall side) — posts + top rail.
+    {
+      const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), materials.dark, 65);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 65; i++) { d.position.set(-160 + i * 5, 7.75, -24.2); d.updateMatrix(); posts.setMatrixAt(i, d.matrix); }
+      posts.count = 65; posts.name = 'GdN deck west safety railing posts';
+      g.add(posts);
+      box(g, 320, 0.07, 0.07, 0, 8.35, -24.2, materials.dark, 'GdN deck west safety top rail');
+    }
+    // Round 134: safety railing along the deck east edge (rue d'Aerschot side).
+    {
+      const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), materials.dark, 65);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 65; i++) { d.position.set(-160 + i * 5, 7.75, -117.8); d.updateMatrix(); posts.setMatrixAt(i, d.matrix); }
+      posts.count = 65; posts.name = 'GdN deck east safety railing posts';
+      g.add(posts);
+      box(g, 320, 0.07, 0.07, 0, 8.35, -117.8, materials.dark, 'GdN deck east safety top rail');
+    }
+    // Round 135: signal gantry mast over the tracks at the corridor x = 0.
+    {
+      box(g, 0.6, 10, 0.6, -14, 12.2, -71, materials.dark, 'GdN signal gantry west post');
+      box(g, 0.6, 10, 0.6, 14, 12.2, -71, materials.dark, 'GdN signal gantry east post');
+      box(g, 28.6, 0.5, 0.5, 0, 17.2, -71, materials.dark, 'GdN signal gantry beam');
+      box(g, 1.2, 1.8, 0.4, 0, 16, -71, materials.dark, 'GdN signal head (feu de signalisation)');
+    }
+    // Round 136: platform canopy columns — 16 per platform, every 20 m (auvents des quais, protected 2025).
+    {
+      const cols = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28, 0.34, 4.4, 10), materials.concrete, 7 * 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 9.8, -34 - p * 12); d.updateMatrix(); cols.setMatrixAt(n++, d.matrix); }
+      cols.count = n; cols.name = 'GdN platform canopy columns (112 piliers d\'auvent)';
+      g.add(cols);
+    }
+    // Rounds 137-143: one canopy roof per platform — 300 m long slabs at 12 m over each quai.
+    // Round 137: platform 1 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -34, materials.concrete, 'GdN platform 1 canopy roof (auvent quai 1)');
+    // Round 138: platform 2 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -46, materials.concrete, 'GdN platform 2 canopy roof (auvent quai 2)');
+    // Round 139: platform 3 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -58, materials.concrete, 'GdN platform 3 canopy roof (auvent quai 3)');
+    // Round 140: platform 4 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -70, materials.concrete, 'GdN platform 4 canopy roof (auvent quai 4)');
+    // Round 141: platform 5 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -82, materials.concrete, 'GdN platform 5 canopy roof (auvent quai 5)');
+    // Round 142: platform 6 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -94, materials.concrete, 'GdN platform 6 canopy roof (auvent quai 6)');
+    // Round 143: platform 7 canopy roof.
+    box(g, 300, 0.3, 8, 0, 12, -106, materials.concrete, 'GdN platform 7 canopy roof (auvent quai 7)');
+    // Round 144: canopy fascia beams along the track edge of each roof.
+    {
+      const fa = new THREE.InstancedMesh(new THREE.BoxGeometry(300, 0.5, 0.3), materials.concrete, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 11.95, -34 - p * 12 + 4.1); d.updateMatrix(); fa.setMatrixAt(p, d.matrix); }
+      fa.count = 7; fa.name = 'GdN canopy fascia beams (bandeaux d\'auvent)';
+      g.add(fa);
+    }
+    // Round 145: gutter along each canopy fascia.
+    {
+      const gu = new THREE.InstancedMesh(new THREE.BoxGeometry(300, 0.12, 0.25), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 11.8, -34 - p * 12 + 4.35); d.updateMatrix(); gu.setMatrixAt(p, d.matrix); }
+      gu.count = 7; gu.name = 'GdN canopy gutters (gouttieres d\'auvent)';
+      g.add(gu);
+    }
+    // Round 146: downpipes at canopy fascia, every 40 m.
+    {
+      const dp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.07, 4.6, 6), materials.dark, 7 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 8; k++) { d.position.set(-140 + k * 40, 9.8, -34 - p * 12 + 4.4); d.updateMatrix(); dp.setMatrixAt(n++, d.matrix); }
+      dp.count = n; dp.name = 'GdN canopy downpipes (descentes)';
+      g.add(dp);
+    }
+    // Round 147: lighting strips under each canopy roof.
+    for (let p = 0; p < 7; p++) box(g, 298, 0.1, 0.15, 0, 11.8, -34 - p * 12, materials.glass, 'GdN canopy ' + (p + 1) + ' lighting strip');
+    // Round 148: steel brackets tying columns to canopy roofs.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.4, 1.4), materials.dark, 112);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 12.1, -34 - p * 12); d.updateMatrix(); br.setMatrixAt(n++, d.matrix); }
+      br.count = n; br.name = 'GdN canopy column brackets';
+      g.add(br);
+    }
+    // Round 149: canopy roof expansion joints every 50 m.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.06, 8), materials.dark, 7 * 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 6; k++) { d.position.set(-125 + k * 50, 12.16, -34 - p * 12); d.updateMatrix(); ej.setMatrixAt(n++, d.matrix); }
+      ej.count = n; ej.name = 'GdN canopy roof expansion joints';
+      g.add(ej);
+    }
+    // Round 150: wind screens (glass) at the south end of each platform under the canopy.
+    for (let p = 0; p < 7; p++) box(g, 0.15, 2.6, 8, 146, 9.2, -34 - p * 12, materials.glass, 'GdN platform ' + (p + 1) + ' south wind screen');
+    // Round 151: sign hangers under canopies for the quai number signs.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.8, 0.06), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(148, 11.4, -34 - p * 12); d.updateMatrix(); sh.setMatrixAt(p, d.matrix); }
+      sh.count = 7; sh.name = 'GdN canopy sign hangers';
+      g.add(sh);
+    }
+    // Round 152: roof access hatches on each canopy.
+    for (let p = 0; p < 7; p++) box(g, 1.2, 0.1, 1.2, -100 + p * 30, 12.18, -34 - p * 12, materials.dark, 'GdN canopy ' + (p + 1) + ' roof access hatch');
+    // Round 153: kerb along the hall-side edge of each canopy roofline on the deck.
+    {
+      const ke = new THREE.InstancedMesh(new THREE.BoxGeometry(300, 0.25, 0.25), materials.pavingEdge, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 7.75, -34 - p * 12 - 4.4); d.updateMatrix(); ke.setMatrixAt(p, d.matrix); }
+      ke.count = 7; ke.name = 'GdN platform deck kerbs';
+      g.add(ke);
+    }
+    // Round 154: coffered underside panels under each canopy, instanced.
+    {
+      const cof = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.12, 1.6), materials.concrete, 7 * 15);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 15; k++) { d.position.set(-145 + k * 20, 11.78, -34 - p * 12 - 2 + (k % 2) * 3); d.updateMatrix(); cof.setMatrixAt(n++, d.matrix); }
+      cof.count = n; cof.name = 'GdN canopy coffered underside panels';
+      g.add(cof);
+    }
+    // Round 155: south gable infill walls at the end of each canopy.
+    for (let p = 0; p < 7; p++) box(g, 0.3, 4.4, 8, 150, 9.8, -34 - p * 12, materials.concrete, 'GdN canopy ' + (p + 1) + ' south gable infill');
+    // Round 156: north gable infill walls at the end of each canopy.
+    for (let p = 0; p < 7; p++) box(g, 0.3, 4.4, 8, -150, 9.8, -34 - p * 12, materials.concrete, 'GdN canopy ' + (p + 1) + ' north gable infill');
+    // Round 157: longitudinal beam over the column line of each canopy.
+    for (let p = 0; p < 7; p++) box(g, 300, 0.5, 0.5, 0, 12.25, -34 - p * 12, materials.concrete, 'GdN canopy ' + (p + 1) + ' longitudinal beam');
+    // Round 158: transverse canopy beams every 20 m, instanced.
+    {
+      const tb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.4, 8), materials.concrete, 7 * 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 12.1, -34 - p * 12); d.updateMatrix(); tb.setMatrixAt(n++, d.matrix); }
+      tb.count = n; tb.name = 'GdN canopy transverse beams';
+      g.add(tb);
+    }
+    // Round 159: column sleeves at mid-height, instanced.
+    {
+      const sl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.36, 0.36, 0.6, 10), materials.dark, 112);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 9.8, -34 - p * 12); d.updateMatrix(); sl.setMatrixAt(n++, d.matrix); }
+      sl.count = n; sl.name = 'GdN canopy column sleeves';
+      g.add(sl);
+    }
+    // Round 160: waterproofing upstand around each canopy roof edge.
+    {
+      const up = new THREE.InstancedMesh(new THREE.BoxGeometry(300, 0.2, 0.12), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const e of [-4.05, 4.05]) { d.position.set(0, 12.28, -34 - p * 12 + e); d.updateMatrix(); up.setMatrixAt(n++, d.matrix); }
+      up.count = n; up.name = 'GdN canopy roof waterproofing upstands';
+      g.add(up);
+    }
+    // Round 161: solid-wood benches on the platforms (bancs en bois massif, protected 2025) — 10 per quai.
+    {
+      const benches = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.08, 0.6), materials.warmStone, 70);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 10; k++) { d.position.set(-135 + k * 30, 7.95, -34 - p * 12 - 3); d.updateMatrix(); benches.setMatrixAt(n++, d.matrix); }
+      benches.count = n; benches.name = 'GdN solid wooden benches (bancs en bois massif, 70)';
+      g.add(benches);
+    }
+    // Round 162: bench supports (metal feet).
+    {
+      const sup = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.35, 0.08), materials.dark, 70);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 10; k++) { d.position.set(-135 + k * 30, 7.78, -34 - p * 12 - 3); d.updateMatrix(); sup.setMatrixAt(n++, d.matrix); }
+      sup.count = n; sup.name = 'GdN bench supports (pieds de banc)';
+      g.add(sup);
+    }
+    // Round 163: platform clocks (horloges de quai) — one per platform on a pole.
+    {
+      const ck = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.7, 0.7, 0.15, 20), materials.plaster, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 10.6, -34 - p * 12 + 3); d.rotation.x = Math.PI / 2; d.updateMatrix(); ck.setMatrixAt(p, d.matrix); d.rotation.set(0, 0, 0); }
+      ck.count = 7; ck.name = 'GdN platform clocks (horloges de quai, 7)';
+      g.add(ck);
+    }
+    // Round 164: clock poles.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 3.2, 8), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 9, -34 - p * 12 + 3); d.updateMatrix(); cp.setMatrixAt(p, d.matrix); }
+      cp.count = 7; cp.name = 'GdN clock poles (matts d\'horloge)';
+      g.add(cp);
+    }
+    // Round 165: former wooden telephone booths (anciennes cabines telephoniques en bois) — one per platform.
+    {
+      const booth = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 2.3, 1.1), materials.warmStone, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(20, 8.75, -34 - p * 12 - 3); d.updateMatrix(); booth.setMatrixAt(p, d.matrix); }
+      booth.count = 7; booth.name = 'GdN wooden telephone booths (cabines telephoniques, 7)';
+      g.add(booth);
+    }
+    // Round 166: booth roofs.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.15, 1.3), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(20, 10.05, -34 - p * 12 - 3); d.updateMatrix(); br.setMatrixAt(p, d.matrix); }
+      br.count = 7; br.name = 'GdN telephone booth roofs';
+      g.add(br);
+    }
+    // Round 167: waiting-room shelters (salles d'attente / abris) — one per platform, mid-length.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 3, 3.5), materials.beigeBrick, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-40, 9.1, -34 - p * 12 + 2.5); d.updateMatrix(); sh.setMatrixAt(p, d.matrix); }
+      sh.count = 7; sh.name = 'GdN waiting-room shelters (abris de quai, 7)';
+      g.add(sh);
+    }
+    // Round 168: shelter glazed fronts.
+    {
+      const gf = new THREE.InstancedMesh(new THREE.BoxGeometry(7.6, 2.2, 0.12), materials.glass, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-40, 9.2, -34 - p * 12 + 0.8); d.updateMatrix(); gf.setMatrixAt(p, d.matrix); }
+      gf.count = 7; gf.name = 'GdN shelter glazed fronts';
+      g.add(gf);
+    }
+    // Round 169: shelter roofs.
+    for (let p = 0; p < 7; p++) box(g, 8.6, 0.25, 4.1, -40, 10.75, -34 - p * 12 + 2.5, materials.concrete, 'GdN shelter ' + (p + 1) + ' roof (toit d\'abri)');
+    // Round 170: benches inside the shelters.
+    {
+      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.08, 0.5), materials.warmStone, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-40, 8.3, -34 - p * 12 + 2.2); d.updateMatrix(); sb.setMatrixAt(p, d.matrix); }
+      sb.count = 7; sb.name = 'GdN shelter benches (bancs d\'abri)';
+      g.add(sb);
+    }
+    // Round 171: litter bins on the platforms every 40 m.
+    {
+      const bins = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.35, 0.9, 10), materials.dark, 7 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 8; k++) { d.position.set(-140 + k * 40, 8.05, -34 - p * 12 - 3.6); d.updateMatrix(); bins.setMatrixAt(n++, d.matrix); }
+      bins.count = n; bins.name = 'GdN platform litter bins (corbeilles, 56)';
+      g.add(bins);
+    }
+    // Round 172: departure-board totems on each platform.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 3.4, 0.25), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(60, 9.3, -34 - p * 12 + 3.4); d.updateMatrix(); tt.setMatrixAt(p, d.matrix); }
+      tt.count = 7; tt.name = 'GdN departure-board totems (totems, 7)';
+      g.add(tt);
+    }
+    // Round 173: departure board screens (glass) on the totems.
+    {
+      const sc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 1.1, 2.2), materials.glass, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(60, 10.4, -34 - p * 12 + 3.55); d.updateMatrix(); sc.setMatrixAt(p, d.matrix); }
+      sc.count = 7; sc.name = 'GdN departure board screens (ecrans de depart)';
+      g.add(sc);
+    }
+    // Round 174: timetable display cases.
+    {
+      const tc = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.0, 0.12), materials.plaster, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const tx of [-40, 60]) { d.position.set(tx, 9.6, -34 - p * 12 + 0.75); d.updateMatrix(); tc.setMatrixAt(n++, d.matrix); }
+      tc.count = n; tc.name = 'GdN timetable display cases (vitrines horaires)';
+      g.add(tc);
+    }
+    // Round 175: loudspeakers under the canopies.
+    {
+      const ls = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.2, 0.5), materials.dark, 7 * 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 4; k++) { d.position.set(-120 + k * 80, 11.6, -34 - p * 12); d.updateMatrix(); ls.setMatrixAt(n++, d.matrix); }
+      ls.count = n; ls.name = 'GdN platform loudspeakers (haut-parleurs)';
+      g.add(ls);
+    }
+    // Round 176: emergency call points (points d'appel d'urgence) at platform ends.
+    {
+      const sos = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.5, 0.15), materials.canvas, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const ex of [-148, 148]) { d.position.set(ex, 9.4, -34 - p * 12 + 3.5); d.updateMatrix(); sos.setMatrixAt(n++, d.matrix); }
+      sos.count = n; sos.name = 'GdN emergency call points (SOS)';
+      g.add(sos);
+    }
+    // Round 177: fire extinguisher cabinets (armoires incendie).
+    {
+      const fe = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.8, 0.25), materials.canvas, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-40, 9.5, -34 - p * 12 + 4.2); d.updateMatrix(); fe.setMatrixAt(p, d.matrix); }
+      fe.count = 7; fe.name = 'GdN fire extinguisher cabinets (armoires incendie)';
+      g.add(fe);
+    }
+    // Round 178: platform edge lighting bollards along the safety line.
+    {
+      const lb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 0.8, 8), materials.bronze, 7 * 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 16; k++) { d.position.set(-150 + k * 20, 8.0, -34 - p * 12 - 4.5); d.updateMatrix(); lb.setMatrixAt(n++, d.matrix); }
+      lb.count = n; lb.name = 'GdN platform edge lighting bollards (bornes lumineuses)';
+      g.add(lb);
+    }
+    // Round 179: drainage channels along the platform backs.
+    for (let p = 0; p < 7; p++) box(g, 305, 0.05, 0.4, 0, 7.62, -34 - p * 12 + 4.6, materials.dark, 'GdN platform ' + (p + 1) + ' drainage channel');
+    // Round 180: platform surface paving joints every 5 m.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 10), materials.pavingEdge, 7 * 61);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (let k = 0; k < 61; k++) { d.position.set(-152.5 + k * 5, 7.615, -34 - p * 12); d.updateMatrix(); pj.setMatrixAt(n++, d.matrix); }
+      pj.count = n; pj.name = 'GdN platform paving joints';
+      g.add(pj);
+    }
+    // Round 181: kerb chamfers at the platform ends.
+    for (let p = 0; p < 7; p++) box(g, 0.3, 0.3, 10, 152, 7.6, -34 - p * 12, materials.pavingEdge, 'GdN platform ' + (p + 1) + ' south kerb chamfer');
+    // Round 182: stair/escalator shafts from each platform down to the under-track corridors.
+    {
+      const shafts = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 5.4, 4), materials.beigeBrick, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(0, 4.9, -34 - p * 12); d.updateMatrix(); shafts.setMatrixAt(p, d.matrix); }
+      shafts.count = 7; shafts.name = 'GdN platform-to-corridor stair shafts (cages, 7)';
+      g.add(shafts);
+    }
+    // Round 183: shaft roofs on the platforms.
+    for (let p = 0; p < 7; p++) box(g, 4.4, 0.3, 4.4, 0, 7.85, -34 - p * 12, materials.concrete, 'GdN shaft ' + (p + 1) + ' roof');
+    // Round 184: lift shafts (ascenseurs) at both platform ends — accessibility, renovation from 2010.
+    {
+      const lift = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 6.4, 2.6), materials.glass, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const ex of [-145, 145]) { d.position.set(ex, 10.4, -34 - p * 12); d.updateMatrix(); lift.setMatrixAt(n++, d.matrix); }
+      lift.count = n; lift.name = 'GdN platform lift shafts (ascenseurs, 14)';
+      g.add(lift);
+    }
+    // Round 185: lift doors (portes d'ascenseur) on the platform face of each lift.
+    {
+      const ld = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 2.2, 0.1), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let p = 0; p < 7; p++) for (const ex of [-145, 145]) { d.position.set(ex, 8.9, -34 - p * 12 + 1.36); d.updateMatrix(); ld.setMatrixAt(n++, d.matrix); }
+      ld.count = n; ld.name = 'GdN lift doors (portes d\'ascenseur)';
+      g.add(ld);
+    }
+    // Round 186: central departures corridor under the tracks at x=0 — yellow-ceramic walls
+    // (heritage 24192: "trois couloirs parallèles, parementés de céramique jaune, le central réservé aux départs").
+    box(g, 0.4, 4, 94, -3.2, 2, -71, materials.yellowCeramic, 'GdN central corridor west wall (céramique jaune)');
+    box(g, 0.4, 4, 94, 3.2, 2, -71, materials.yellowCeramic, 'GdN central corridor east wall (céramique jaune)');
+    // Round 187: central corridor floor slab.
+    box(g, 6.8, 0.2, 94, 0, 0.1, -71, materials.pavingA, 'GdN central corridor floor (couloir central des departs)');
+    // Round 188: corridor ceiling (deck underside) + cross beams.
+    box(g, 6.8, 0.3, 94, 0, 4.15, -71, materials.concrete, 'GdN central corridor ceiling (sous-face du tablier)');
+    {
+      const beams = new THREE.InstancedMesh(new THREE.BoxGeometry(6.8, 0.5, 0.4), materials.concrete, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(0, 3.9, -24 - i * 7.6); d.updateMatrix(); beams.setMatrixAt(i, d.matrix); }
+      beams.count = 12; beams.name = 'GdN corridor cross beams';
+      g.add(beams);
+    }
+    // Round 189: yellow-ceramic tile panel grid on the corridor walls.
+    {
+      const tiles = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 2.4, 1.2), materials.yellowCeramic, 2 * 48);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const wx of [-3.0, 3.0]) for (let i = 0; i < 48; i++) { d.position.set(wx, 2.3, -26 - i * 1.9); d.updateMatrix(); tiles.setMatrixAt(n++, d.matrix); }
+      tiles.count = n; tiles.name = 'GdN corridor yellow ceramic tile panels (carreaux céramique jaune)';
+      g.add(tiles);
+    }
+    // Round 190: dark skirting along the corridor walls.
+    box(g, 0.1, 0.5, 94, -2.95, 0.45, -71, materials.dark, 'GdN corridor west skirting (plinthe)');
+    box(g, 0.1, 0.5, 94, 2.95, 0.45, -71, materials.dark, 'GdN corridor east skirting (plinthe)');
+    // Round 191: lighting strips on the corridor ceiling.
+    {
+      const li = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.08, 90), materials.glass, 2);
+      const d = new THREE.Object3D();
+      for (const lx of [-1.5, 1.5]) { d.position.set(lx, 4.05, -71); d.updateMatrix(); li.setMatrixAt(lx < 0 ? 0 : 1, d.matrix); }
+      li.count = 2; li.name = 'GdN corridor ceiling lighting strips';
+      g.add(li);
+    }
+    // Round 192: shop fronts along the central corridor (magasins du couloir central, renovated).
+    {
+      const shop = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 2.6, 3), materials.glass, 2 * 10);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const wx of [-2.9, 2.9]) for (let i = 0; i < 10; i++) { d.position.set(wx, 1.5, -32 - i * 8); d.updateMatrix(); shop.setMatrixAt(n++, d.matrix); }
+      shop.count = n; shop.name = 'GdN central corridor shop fronts (magasins, vitrines)';
+      g.add(shop);
+    }
+    // Round 193: shop sign band above the fronts.
+    box(g, 0.1, 0.5, 94, -2.95, 3.4, -71, materials.enamelBlue, 'GdN corridor shop sign band (enseignes)');
+    box(g, 0.1, 0.5, 94, 2.95, 3.4, -71, materials.enamelBlue, 'GdN corridor shop sign band east');
+    // Round 194: shop doors.
+    {
+      const sd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 2.2, 1.2), materials.dark, 2 * 5);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const wx of [-2.9, 2.9]) for (let i = 0; i < 5; i++) { d.position.set(wx, 1.3, -36 - i * 16); d.updateMatrix(); sd.setMatrixAt(n++, d.matrix); }
+      sd.count = n; sd.name = 'GdN corridor shop doors';
+      g.add(sd);
+    }
+    // Round 195: west lateral arrivals corridor at x=-60, narrower (4 m).
+    box(g, 0.4, 4, 94, -62, 2, -71, materials.yellowCeramic, 'GdN west arrivals corridor wall (couloir lateral arrivees ouest)');
+    box(g, 0.4, 4, 94, -58, 2, -71, materials.yellowCeramic, 'GdN west arrivals corridor east wall');
+    // Round 196: east lateral arrivals corridor at x=+60.
+    box(g, 0.4, 4, 94, 58, 2, -71, materials.yellowCeramic, 'GdN east arrivals corridor west wall (couloir lateral arrivees est)');
+    box(g, 0.4, 4, 94, 62, 2, -71, materials.yellowCeramic, 'GdN east arrivals corridor wall');
+    // Round 197: lateral corridor floors.
+    box(g, 4.4, 0.2, 94, -60, 0.1, -71, materials.pavingA, 'GdN west arrivals corridor floor');
+    box(g, 4.4, 0.2, 94, 60, 0.1, -71, materials.pavingA, 'GdN east arrivals corridor floor');
+    // Round 198: lateral corridor lighting strips.
+    box(g, 0.3, 0.08, 90, -60, 4.05, -71, materials.glass, 'GdN west arrivals corridor lighting');
+    box(g, 0.3, 0.08, 90, 60, 4.05, -71, materials.glass, 'GdN east arrivals corridor lighting');
+    // Round 199: return stairs from rue d'Aerschot up into each of the three corridors
+    // (heritage 24192: "accessibles depuis la rue d'Aerschot, via des escaliers en retour").
+    for (const cx of [-60, 0, 60]) box(g, 4, 4, 6, cx, 2, -114, materials.paleStone, 'GdN rue d\'Aerschot return stair at x=' + cx);
+    // Round 200: stair treads on the three return stairs, instanced.
+    {
+      const tr = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.25, 0.5), materials.paleStone, 3 * 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (let i = 0; i < 12; i++) { d.position.set(cx, 0.25 + i * 0.33, -111.5 - (11 - i) * 0.5); d.updateMatrix(); tr.setMatrixAt(n++, d.matrix); }
+      tr.count = n; tr.name = 'GdN corridor return stair treads (marches en retour)';
+      g.add(tr);
+    }
+    // Round 201: handrails on the return stairs.
+    for (const cx of [-60, 0, 60]) box(g, 0.08, 0.9, 6, cx - 1.9, 0.9, -114, materials.dark, 'GdN return stair handrail at x=' + cx);
+    // Round 202: central stair from the corridor up to the platforms (x=0, to deck level 7).
+    box(g, 5, 7, 8, 0, 3.5, -40, materials.paleStone, 'GdN central corridor-to-platform stair (escalier vers quais)');
+    // Round 203: lateral stairs up to the platforms at x=+-60.
+    box(g, 4, 7, 8, -60, 3.5, -40, materials.paleStone, 'GdN west corridor-to-platform stair');
+    box(g, 4, 7, 8, 60, 3.5, -40, materials.paleStone, 'GdN east corridor-to-platform stair');
+    // Round 204: corridor entrance portals on the hall side (west, z=-22).
+    for (const cx of [-60, 0, 60]) box(g, 5, 3.6, 0.5, cx, 1.8, -22.5, materials.paleStone, 'GdN corridor portal hall side at x=' + cx);
+    // Round 205: corridor entrance portals on the rue d'Aerschot side (east, z=-118).
+    for (const cx of [-60, 0, 60]) box(g, 5, 3.6, 0.5, cx, 1.8, -117.5, materials.paleStone, 'GdN corridor portal rue d\'Aerschot side at x=' + cx);
+    // Round 206: glazed doors in all six portals.
+    {
+      const gd = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 2.6, 0.12), materials.glass, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (const pz of [-22.2, -117.8]) { d.position.set(cx, 1.5, pz); d.updateMatrix(); gd.setMatrixAt(n++, d.matrix); }
+      gd.count = n; gd.name = 'GdN corridor portal glazed doors (6)';
+      g.add(gd);
+    }
+    // Round 207: directional enamel signs — DEPARTS / ARRIVEES (central departures, laterals arrivals).
+    box(g, 2.4, 0.6, 0.12, 0, 3.6, -22.3, materials.enamelBlue, 'GdN sign DEPARTS / VERTREK (couloir central)');
+    box(g, 2.4, 0.6, 0.12, -60, 3.6, -22.3, materials.enamelBlue, 'GdN sign ARRIVEES / AANKOMST ouest');
+    box(g, 2.4, 0.6, 0.12, 60, 3.6, -22.3, materials.enamelBlue, 'GdN sign ARRIVEES / AANKOMST est');
+    // Round 208: ventilation grilles in the corridor ceilings.
+    {
+      const vg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.06, 0.5), materials.dark, 3 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (let i = 0; i < 8; i++) { d.position.set(cx, 4.12, -30 - i * 11); d.updateMatrix(); vg.setMatrixAt(n++, d.matrix); }
+      vg.count = n; vg.name = 'GdN corridor ventilation grilles';
+      g.add(vg);
+    }
+    // Round 209: emergency exit signs (sorties de secours) over the portals.
+    {
+      const es = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.3, 0.08), materials.canvas, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (const pz of [-22.2, -117.8]) { d.position.set(cx, 3.3, pz); d.updateMatrix(); es.setMatrixAt(n++, d.matrix); }
+      es.count = n; es.name = 'GdN corridor emergency exit signs (sorties de secours)';
+      g.add(es);
+    }
+    // Round 210: expansion joints across the corridor floors every 15 m.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(6.4, 0.04, 0.15), materials.dark, 3 * 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (let i = 0; i < 6; i++) { d.position.set(cx, 0.21, -30 - i * 15); d.updateMatrix(); ej.setMatrixAt(n++, d.matrix); }
+      ej.count = n; ej.name = 'GdN corridor floor expansion joints';
+      g.add(ej);
+    }
+    // Round 211: salle des pas perdus floor (protected 2025) inside the hall.
+    box(g, 208, 0.2, 20, 0, 0.1, -11, materials.pavingB, 'GdN salle des pas perdus floor');
+    // Round 212: the north-star compass inlay with the letter "B" (VRT 2025: "étoile du nord au chiffre B").
+    mesh(g, new THREE.TorusGeometry(6, 0.18, 8, 40), materials.blueStone, 0, 0.22, 0, 'GdN north-star ring inlay (étoile du nord, anneau)').rotation.x = Math.PI / 2;
+    box(g, 1.6, 0.06, 1.6, 0, 0.24, 0, materials.dark, 'GdN north-star centre disc with letter B');
+    // Round 213: eight star points, instanced.
+    {
+      const pts = new THREE.InstancedMesh(new THREE.ConeGeometry(0.5, 3.4, 4), materials.blueStone, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4;
+        d.position.set(Math.sin(a) * 4.6, 0.25, Math.cos(a) * 4.6);
+        d.rotation.set(Math.PI / 2, 0, -a); d.updateMatrix(); pts.setMatrixAt(i, d.matrix);
+      }
+      pts.count = 8; pts.name = 'GdN north-star points (pointes de l\'étoile du nord)';
+      g.add(pts);
+    }
+    // Round 214: cardinal letter markers N/E/S/W around the star.
+    for (const [tx, tz, tag] of [[0, -7.4, 'N'], [7.4, 0, 'E'], [0, 7.4, 'S'], [-7.4, 0, 'W']])
+      box(g, 0.9, 0.06, 0.9, tx, 0.24, tz, materials.dark, 'GdN compass cardinal ' + tag);
+    // Round 215: hall columns supporting the high central body — 12 instanced.
+    {
+      const cols = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.65, 16, 12), materials.paleStone, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-77 + i * 14, 8, -11); d.updateMatrix(); cols.setMatrixAt(i, d.matrix); }
+      cols.count = 12; cols.name = 'GdN salle des pas perdus columns (12 colonnes)';
+      g.add(cols);
+    }
+    // Round 216: column capitals.
+    {
+      const caps = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.5, 1.6), materials.paleStone, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-77 + i * 14, 16.2, -11); d.updateMatrix(); caps.setMatrixAt(i, d.matrix); }
+      caps.count = 12; caps.name = 'GdN hall column capitals (chapiteaux)';
+      g.add(caps);
+    }
+    // Round 217: mezzanine slab along the west side of the hall (protected 2025).
+    box(g, 60, 0.4, 6, -20, 8, -4, materials.concrete, 'GdN mezzanine slab (mezzanine)');
+    // Round 218: mezzanine edge railing.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1.0, 0.07), materials.dark, 31);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 31; i++) { d.position.set(-49 + i * 2, 8.7, -1.2); d.updateMatrix(); rp.setMatrixAt(i, d.matrix); }
+      rp.count = 31; rp.name = 'GdN mezzanine railing posts';
+      g.add(rp);
+      box(g, 60, 0.06, 0.06, -20, 9.25, -1.2, materials.dark, 'GdN mezzanine top rail');
+    }
+    // Round 219: mezzanine access stair from the hall floor.
+    box(g, 4, 8, 8, -20, 4, 4, materials.paleStone, 'GdN mezzanine access stair (escalier mezzanine)');
+    // Round 220: ticket-hall counter row (salle des guichets, renovated from 2012) — 8 counters.
+    {
+      const counters = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 1.2, 1.4), materials.paleStone, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-42 + i * 12, 0.8, -16); d.updateMatrix(); counters.setMatrixAt(i, d.matrix); }
+      counters.count = 8; counters.name = 'GdN ticket counters (guichets, 8)';
+      g.add(counters);
+    }
+    // Round 221: counter glazing screens.
+    {
+      const cg = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.9, 0.1), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-42 + i * 12, 1.9, -15.2); d.updateMatrix(); cg.setMatrixAt(i, d.matrix); }
+      cg.count = 8; cg.name = 'GdN counter glazing screens (vitres des guichets)';
+      g.add(cg);
+    }
+    // Round 222: counter roof canopies.
+    {
+      const cr = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 0.15, 2), materials.concrete, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-42 + i * 12, 2.45, -16); d.updateMatrix(); cr.setMatrixAt(i, d.matrix); }
+      cr.count = 8; cr.name = 'GdN counter canopies (toits des guichets)';
+      g.add(cr);
+    }
+    // Round 223: tall openings in the hall rear (east) wall toward the platforms at track level.
+    {
+      const op = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 6, 0.5), materials.glass, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-70 + i * 35, 4, -21.8); d.updateMatrix(); op.setMatrixAt(i, d.matrix); }
+      op.count = 5; op.name = 'GdN hall-to-platform openings (ouvertures vers quais, 5)';
+      g.add(op);
+    }
+    // Round 224: rear wall piers between the openings.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.BoxGeometry(27, 7, 0.6), materials.beigeBrick, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-52.5 + i * 35, 3.5, -21.9); d.updateMatrix(); rp.setMatrixAt(i, d.matrix); }
+      rp.count = 4; rp.name = 'GdN hall rear wall piers (piliers arrière)';
+      g.add(rp);
+    }
+    // Round 225: rear wall blue-stone base at deck level.
+    box(g, 210, 1.2, 0.6, 0, 6.6, -21.9, materials.blueStone, 'GdN hall rear blue-stone base (soubassement pierre bleue, cote quais)');
+    // Round 226: hall-to-platform doors (7) on the rear wall at deck level.
+    {
+      const hd = new THREE.InstancedMesh(new THREE.BoxGeometry(3.4, 3.4, 0.2), materials.glass, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-90 + p * 30, 8.6, -21.8); d.updateMatrix(); hd.setMatrixAt(p, d.matrix); }
+      hd.count = 7; hd.name = 'GdN hall-to-platform doors (portes vers quais, 7)';
+      g.add(hd);
+    }
+    // Round 227: door frames (pale stone) around the 7 doors.
+    {
+      const df = new THREE.InstancedMesh(new THREE.BoxGeometry(4.2, 4.2, 0.35), materials.paleStone, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-90 + p * 30, 8.5, -21.95); d.updateMatrix(); df.setMatrixAt(p, d.matrix); }
+      df.count = 7; df.name = 'GdN hall door frames (huisseries)';
+      g.add(df);
+    }
+    // Round 228: clerestory glazing on the east face of the high central body.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 5.4, 0.15), materials.glass, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-33 + i * 4.8, 20.5, -20.6); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 15; cl.name = 'GdN central body east clerestory (facade est, salle des pas perdus)';
+      g.add(cl);
+    }
+    // Round 229: roof beams under the hall roof, instanced every 7 m.
+    {
+      const rb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.6, 22), materials.concrete, 30);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) { d.position.set(-105 + i * 7.24, 15.9, -11); d.updateMatrix(); rb.setMatrixAt(i, d.matrix); }
+      rb.count = 30; rb.name = 'GdN hall roof beams (poutres de toiture)';
+      g.add(rb);
+    }
+    // Round 230: suspended pendant lights over the salle des pas perdus (glow at night).
+    {
+      const pl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.7, 0.4, 12), materials.glass, 24);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 12; i++) for (const pz of [-16, -6]) { d.position.set(-77 + i * 14, 12, pz); d.updateMatrix(); pl.setMatrixAt(n++, d.matrix); }
+      pl.count = n; pl.name = 'GdN hall pendant lights (suspensions du hall)';
+      g.add(pl);
+    }
+    // Round 231: central information desk (accueil, post-2010 renovation).
+    box(g, 10, 1.2, 3, 20, 0.8, -11, materials.paleStone, 'GdN information desk (bureau d\'information)');
+    box(g, 10.6, 0.15, 3.6, 20, 1.55, -11, materials.concrete, 'GdN information desk canopy');
+    // Round 232: luggage trolleys (chariots a bagages) near the portal.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 0.9, 0.6), materials.bronze, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-6 + (i % 4) * 2.4, 0.65, 4 + Math.floor(i / 4) * 1.6); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 8; tg.name = 'GdN luggage trolleys (chariots a bagages)';
+      g.add(tg);
+    }
+    // Round 233: the big suspended hall clock (horloge du hall).
+    {
+      const hc = mesh(g, new THREE.CylinderGeometry(1.4, 1.4, 0.25, 28), materials.plaster, 0, 13.5, -11, 'GdN hall clock (grande horloge du hall)');
+      hc.rotation.x = Math.PI / 2;
+    }
+    // Round 234: clock suspension rods.
+    box(g, 0.06, 2.2, 0.06, -0.8, 14.9, -11, materials.dark, 'GdN hall clock suspension rod west');
+    box(g, 0.06, 2.2, 0.06, 0.8, 14.9, -11, materials.dark, 'GdN hall clock suspension rod east');
+    // Round 235: departure-boards gantry over the hall (portique des départs).
+    {
+      box(g, 0.5, 9, 0.5, -30, 4.5, -11, materials.dark, 'GdN boards gantry west post');
+      box(g, 0.5, 9, 0.5, 30, 4.5, -11, materials.dark, 'GdN boards gantry east post');
+      box(g, 61, 0.4, 0.4, 0, 9.2, -11, materials.dark, 'GdN boards gantry beam');
+      const scr = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 1.6, 0.15), materials.glass, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-25 + i * 10, 8.2, -11); d.updateMatrix(); scr.setMatrixAt(i, d.matrix); }
+      scr.count = 6; scr.name = 'GdN hall departure board screens (écrans, 6)';
+      g.add(scr);
+    }
+    // Round 236: ground floodlight fixtures along the west facade (the facade is floodlit at night) — 10.
+    {
+      const fl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.3, 0.6, 10), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-94.5 + i * 21, 0.5, 1.6); d.updateMatrix(); fl.setMatrixAt(i, d.matrix); }
+      fl.count = 10; fl.name = 'GdN west facade floodlights (projecteurs de façade, 10)';
+      g.add(fl);
+    }
+    // Round 237: floodlight aim arms.
+    {
+      const ar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.12, 1.1), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-94.5 + i * 21, 0.85, 1.1); d.updateMatrix(); ar.setMatrixAt(i, d.matrix); }
+      ar.count = 10; ar.name = 'GdN floodlight aim arms';
+      g.add(ar);
+    }
+    // Round 238: two pillars carrying the portal V-canopy.
+    box(g, 0.4, 6.2, 0.4, -7.6, 3.1, 3.2, materials.concrete, 'GdN portal canopy pillar west');
+    box(g, 0.4, 6.2, 0.4, 7.6, 3.1, 3.2, materials.concrete, 'GdN portal canopy pillar east');
+    // Round 239: automatic door operators above the portal doors.
+    box(g, 5.6, 0.35, 0.4, 0, 4.75, 0.95, materials.dark, 'GdN portal door operators (boîtiers de porte automatique)');
+    // Round 240: recessed entrance mat at the portal.
+    box(g, 5.2, 0.05, 1.6, 0, 0.16, 1.2, materials.pavingEdge, 'GdN portal entrance mat (tapis d\'entrée)');
+    // Round 241: stone coursing lines (joints horizontaux) on the hall facade, instanced.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(210, 0.05, 0.06), materials.warmStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(0, 4 + i * 2.1, 0.12); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 6; cl.name = 'GdN facade stone coursing lines';
+      g.add(cl);
+    }
+    // Round 242: brick panel joints on the high central body.
+    {
+      const bj = new THREE.InstancedMesh(new THREE.BoxGeometry(70, 0.05, 0.06), materials.warmStone, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(0, 17.5 + i * 2.2, 0.12); d.updateMatrix(); bj.setMatrixAt(i, d.matrix); }
+      bj.count = 3; bj.name = 'GdN central body brick joints';
+      g.add(bj);
+    }
+    // Round 243: quoin chains at the two facade corners (chaînes d'angle).
+    {
+      const q = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.8, 0.9), materials.warmStone, 2 * 10);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-105, 105]) for (let i = 0; i < 10; i++) { d.position.set(cx, 0.8 + i * 1.6, 0.35); d.updateMatrix(); q.setMatrixAt(n++, d.matrix); }
+      q.count = n; q.name = 'GdN facade corner quoin chains';
+      g.add(q);
+    }
+    // Round 244: window head lintels over the 84 west windows.
+    {
+      const ln = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.25, 0.3), materials.paleStone, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 6.1 + f * 4.8, 0.35); d.updateMatrix(); ln.setMatrixAt(w++, d.matrix);
+      }
+      ln.count = w; ln.name = 'GdN west window lintels (linteaux)';
+      g.add(ln);
+    }
+    // Round 245: drip grooves under the 84 sills.
+    {
+      const dg = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.06, 0.1), materials.dark, 84);
+      const d = new THREE.Object3D();
+      let w = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 3.44 + f * 4.8, 0.62); d.updateMatrix(); dg.setMatrixAt(w++, d.matrix);
+      }
+      dg.count = w; dg.name = 'GdN sill drip grooves (gouttes)';
+      g.add(dg);
+    }
+    // Round 246: vertical expansion joints in the facade at x = +-70.
+    box(g, 0.08, 16, 0.1, -70, 8, 0.15, materials.dark, 'GdN facade expansion joint west');
+    box(g, 0.08, 16, 0.1, 70, 8, 0.15, materials.dark, 'GdN facade expansion joint east');
+    // Round 247: ground-floor retail glazing between the piers (commerces de la gare).
+    {
+      const rg = new THREE.InstancedMesh(new THREE.BoxGeometry(5.4, 2.6, 0.12), materials.glass, 28);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 1.9, 0.4); d.updateMatrix(); rg.setMatrixAt(n++, d.matrix);
+      }
+      rg.count = n; rg.name = 'GdN ground-floor retail glazing (vitrines, 28)';
+      g.add(rg);
+    }
+    // Round 248: retail sign bands above the glazing.
+    {
+      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(5.4, 0.45, 0.18), materials.enamelBlue, 28);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7) continue;
+        d.position.set(x, 3.35, 0.42); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix);
+      }
+      sb.count = n; sb.name = 'GdN retail sign bands (enseignes, 28)';
+      g.add(sb);
+    }
+    // Round 249: four canvas awnings over retail bays (stores bannes).
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 5, 0.1, 1.6, ax, 3.1, 1.3, materials.canvas, 'GdN retail awning at x=' + ax);
+    // Round 250: portal canopy side wings closing the V-canopy ends.
+    box(g, 0.3, 1.4, 5.2, -8, 6.2, 3.2, materials.concrete, 'GdN portal canopy west wing');
+    box(g, 0.3, 1.4, 5.2, 8, 6.2, 3.2, materials.concrete, 'GdN portal canopy east wing');
+    // Round 251: four bollards in front of the portal.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.14, 1.0, 10), materials.dark, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [bx, bz] of [[-6, 2.6], [-2, 2.6], [2, 2.6], [6, 2.6]]) { d.position.set(bx, 0.5, bz); d.updateMatrix(); bo.setMatrixAt(n++, d.matrix); }
+      bo.count = 4; bo.name = 'GdN portal bollards (bornes, 4)';
+      g.add(bo);
+    }
+    // Round 252: chains between the portal bollards.
+    for (let i = 0; i < 3; i++) mesh(g, new THREE.TorusGeometry(0.9, 0.03, 6, 16), materials.dark, -4 + i * 4, 0.55, 2.6, 'GdN bollard chain ' + (i + 1)).rotation.x = Math.PI / 2;
+    // Round 253: timetable display cases flanking the portal.
+    box(g, 1.8, 1.2, 0.15, -9.5, 2.2, 0.5, materials.plaster, 'GdN timetable case west of portal');
+    box(g, 1.8, 1.2, 0.15, 9.5, 2.2, 0.5, materials.plaster, 'GdN timetable case east of portal');
+    // Round 254: blue enamel premetro "M" disc beside the portal (station Gare du Nord, lignes 3/4/25/55 — M3 from 2025).
+    {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.5, 0.5, 0.1, 20), materials.enamelBlue, -11, 3.2, 0.45, 'GdN premetro M disc (disque M prémétro Gare du Nord)');
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 255: premetro direction enamel sign under the M disc.
+    box(g, 2.2, 0.55, 0.1, -11, 2.5, 0.45, materials.enamelBlue, 'GdN premetro direction sign (lignes 3 4 25 55 / M3)');
+    // Round 256: south end face windows (x = 105 plane) — 4 x 3.
+    {
+      const sw = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 2.4, 1.8), materials.glass, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 4; i++) { d.position.set(105.1, 4.8 + f * 4.8, -17 + i * 6); d.rotation.y = Math.PI / 2; d.updateMatrix(); sw.setMatrixAt(n++, d.matrix); d.rotation.set(0, 0, 0); }
+      sw.count = n; sw.name = 'GdN south end face windows (12)';
+      g.add(sw);
+    }
+    // Round 257: north end face windows (x = -105 plane).
+    {
+      const nw = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 2.4, 1.8), materials.glass, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 3; f++) for (let i = 0; i < 4; i++) { d.position.set(-105.1, 4.8 + f * 4.8, -17 + i * 6); d.rotation.y = Math.PI / 2; d.updateMatrix(); nw.setMatrixAt(n++, d.matrix); d.rotation.set(0, 0, 0); }
+      nw.count = n; nw.name = 'GdN north end face windows (12)';
+      g.add(nw);
+    }
+    // Round 258: string course on the rear (track-side) face, running the 210 m length.
+    box(g, 0.45, 0.35, 210, 0, 6.4, -21.8, materials.paleStone, 'GdN rear face string course 1').rotation.y = Math.PI / 2;
+    // Round 259: gutter along the hall west roof edge.
+    box(g, 210, 0.12, 0.22, 0, 16.85, -0.4, materials.dark, 'GdN hall west gutter (gouttière)');
+    // Round 260: downpipe outlets at the parapet west edge.
+    {
+      const dp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.07, 1.2, 6), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-75 + i * 50, 16.3, -0.4); d.updateMatrix(); dp.setMatrixAt(i, d.matrix); }
+      dp.count = 4; dp.name = 'GdN hall parapet downpipe outlets';
+      g.add(dp);
+    }
+    // Round 261: hall roof access hatch.
+    box(g, 1.6, 0.4, 1.6, 30, 16.9, -11, materials.dark, 'GdN hall roof access hatch (trappe de toit)');
+    // Round 262: roof ventilation grilles, instanced along the hall roof.
+    {
+      const vg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.2, 1.0), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-90 + i * 20, 16.8, -14); d.updateMatrix(); vg.setMatrixAt(i, d.matrix); }
+      vg.count = 10; vg.name = 'GdN hall roof ventilation grilles (grilles de ventilation)';
+      g.add(vg);
+    }
+    // Round 263: small radio mast on the central body roof.
+    mesh(g, new THREE.CylinderGeometry(0.05, 0.1, 4, 6), materials.dark, 10, 26.7, -11, 'GdN central roof radio mast');
+    // Round 264: plant screen around the central body roof edge.
+    box(g, 70, 0.8, 0.3, 0, 25.0, -0.3, materials.dark, 'GdN central roof plant screen west');
+    box(g, 70, 0.8, 0.3, 0, 25.0, -21.7, materials.dark, 'GdN central roof plant screen east');
+    // Round 265: gutter along the central body roof west edge.
+    box(g, 70, 0.12, 0.22, 0, 24.85, -0.4, materials.dark, 'GdN central roof gutter');
+    // Round 266: downpipe from the central roof at the south end.
+    mesh(g, new THREE.CylinderGeometry(0.08, 0.08, 24, 8), materials.dark, 34.5, 12, -0.4, 'GdN central roof downpipe south');
+    // Round 267: blue-stone coping on the hall west parapet.
+    box(g, 210, 0.18, 0.7, 0, 17.65, -0.25, materials.blueStone, 'GdN hall parapet coping west (chaperon pierre bleue)');
+    // Round 268: expansion joint in the socle at mid-length.
+    box(g, 0.1, 3, 23.2, 0, 1.5, -11, materials.dark, 'GdN socle expansion joint');
+    // Round 269: socle coursing lines, instanced.
+    {
+      const sc = new THREE.InstancedMesh(new THREE.BoxGeometry(212, 0.05, 0.06), materials.warmStone, 2);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 2; i++) { d.position.set(0, 1 + i * 1.1, 0.2); d.updateMatrix(); sc.setMatrixAt(i, d.matrix); }
+      sc.count = 2; sc.name = 'GdN socle coursing lines';
+      g.add(sc);
+    }
+    // Round 270: socle corner blocks at the four corners.
+    {
+      const cb = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 3, 1.6), materials.warmStone, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [cx, cz] of [[-105, -0.2], [105, -0.2], [-105, -21.8], [105, -21.8]]) { d.position.set(cx, 1.5, cz); d.updateMatrix(); cb.setMatrixAt(n++, d.matrix); }
+      cb.count = 4; cb.name = 'GdN socle corner blocks';
+      g.add(cb);
+    }
+    // Round 271: banner brackets flanking the portal (no operator logos — plain bilingual banners).
+    box(g, 0.15, 0.6, 0.15, -10.5, 6.4, 0.6, materials.dark, 'GdN banner bracket west');
+    box(g, 0.15, 0.6, 0.15, 10.5, 6.4, 0.6, materials.dark, 'GdN banner bracket east');
+    // Round 272: three recycling/waste bins at the portal sides.
+    {
+      const wb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.36, 1.0, 10), materials.dark, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-13 + i * 1.4, 0.5, 2.2); d.updateMatrix(); wb.setMatrixAt(i, d.matrix); }
+      wb.count = 3; wb.name = 'GdN portal waste bins (poubelles, 3)';
+      g.add(wb);
+    }
+    // Round 273: bin lids.
+    {
+      const bl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.36, 0.36, 0.08, 10), materials.dark, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-13 + i * 1.4, 1.04, 2.2); d.updateMatrix(); bl.setMatrixAt(i, d.matrix); }
+      bl.count = 3; bl.name = 'GdN bin lids (couvercles)';
+      g.add(bl);
+    }
+    // Round 274: cigarette disposal bins on top of the waste bins.
+    {
+      const cb2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.1, 0.25, 8), materials.bronze, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-13 + i * 1.4, 1.2, 2.2); d.updateMatrix(); cb2.setMatrixAt(i, d.matrix); }
+      cb2.count = 3; cb2.name = 'GdN cigarette bins (cendriers)';
+      g.add(cb2);
+    }
+    // Round 275: two planter boxes flanking the portal steps.
+    box(g, 3, 0.6, 1.2, -11, 0.3, 2.4, materials.blueStone, 'GdN portal planter box west (bac)');
+    box(g, 3, 0.6, 1.2, 11, 0.3, 2.4, materials.blueStone, 'GdN portal planter box east (bac)');
+    // Round 276: planter soil.
+    box(g, 2.8, 0.1, 1.0, -11, 0.62, 2.4, materials.dark, 'GdN planter soil west');
+    box(g, 2.8, 0.1, 1.0, 11, 0.62, 2.4, materials.dark, 'GdN planter soil east');
+    // Round 277: shrub balls in the planters, instanced.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.45, 10, 8), materials.green, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const px of [-11, 11]) for (let i = 0; i < 3; i++) { d.position.set(px - 1 + i * 1, 1.05, 2.4); d.updateMatrix(); sh.setMatrixAt(n++, d.matrix); }
+      sh.count = n; sh.name = 'GdN planter shrubs (arbustes)';
+      g.add(sh);
+    }
+    // Round 278: accessibility ramp (PMR) at the portal's west side.
+    box(g, 1.6, 0.12, 5, -8.6, 0.35, 1.6, materials.pavingEdge, 'GdN PMR access ramp (rampe PMR)');
+    // Round 279: ramp handrails.
+    box(g, 0.06, 0.8, 5, -9.5, 0.8, 1.6, materials.dark, 'GdN ramp handrail outer');
+    box(g, 0.06, 0.8, 5, -7.7, 0.8, 1.6, materials.dark, 'GdN ramp handrail inner');
+    // Round 280: tactile paving at the portal approach (bande podotactile d'accès).
+    box(g, 6, 0.06, 2.2, 0, 0.22, 3.2, materials.pavingEdge, 'GdN portal tactile paving strip');
+    // Round 281: forecourt paving strip in front of the station (z 10..30).
+    box(g, 240, 0.3, 20, 0, 0.15, 20, materials.pavingA, 'GdN station forecourt paving (esplanade)');
+    // Round 282: forecourt kerb along its west edge (z = 30).
+    box(g, 240, 0.25, 0.5, 0, 0.32, 30, materials.pavingEdge, 'GdN forecourt kerb (bordure)');
+    // Round 283: rear face upper clerestory windows at hall level, instanced (20).
+    {
+      const rw = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 2.2, 0.15), materials.glass, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-95 + i * 10, 13.5, -21.85); d.updateMatrix(); rw.setMatrixAt(i, d.matrix); }
+      rw.count = 20; rw.name = 'GdN rear face clerestory windows (20)';
+      g.add(rw);
+    }
+    // Round 284: rear face cornice at deck level (7 m).
+    box(g, 210, 0.4, 0.7, 0, 7.2, -22.1, materials.paleStone, 'GdN rear face cornice at deck level');
+    // Round 285: tower south face base door (tower entrance from the south).
+    box(g, 3.6, 3.2, 0.2, 98, 1.6, -17.6, materials.dark, 'GdN tower south base door (entree sud de la tour)');
+    // Round 286: awning hinge barrels on the four retail awnings.
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 0.12, 0.12, 5, ax, 3.18, 0.6, materials.dark, 'GdN awning hinge barrel at x=' + ax);
+    // Round 287: awning side cheeks.
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 0.08, 0.9, 1.6, ax - 2.45, 2.75, 1.3, materials.dark, 'GdN awning cheek west at x=' + ax);
+    // Round 288: awning support arms.
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 0.08, 1.6, 0.08, ax + 2.2, 2.6, 1.1, materials.dark, 'GdN awning support arm at x=' + ax);
+    // Round 289: awning valance strips (bandeau de store).
+    for (const ax of [-52.5, -17.5, 17.5, 52.5]) box(g, 5, 0.35, 0.06, ax, 2.45, 2.05, materials.canvas, 'GdN awning valance at x=' + ax);
+    // Round 290: shop door leaves in the retail bays (every other bay).
+    {
+      const sd = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 2.4, 0.1), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7 || i % 2) continue;
+        d.position.set(x, 1.4, 0.42); d.updateMatrix(); sd.setMatrixAt(n++, d.matrix);
+      }
+      sd.count = n; sd.name = 'GdN retail door leaves (portes, 14)';
+      g.add(sd);
+    }
+    // Round 291: door handles on the retail doors.
+    {
+      const dh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.5, 0.12), materials.bronze, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7 || i % 2) continue;
+        d.position.set(x + 0.55, 1.3, 0.5); d.updateMatrix(); dh.setMatrixAt(n++, d.matrix);
+      }
+      dh.count = n; dh.name = 'GdN retail door handles (poignées)';
+      g.add(dh);
+    }
+    // Round 292: retail kick plates.
+    {
+      const kp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.3, 0.12), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 30; i++) {
+        const x = -101.5 + i * 7;
+        if (Math.abs(x) < 7 || i % 2) continue;
+        d.position.set(x, 0.35, 0.44); d.updateMatrix(); kp.setMatrixAt(n++, d.matrix);
+      }
+      kp.count = n; kp.name = 'GdN retail kick plates (plinthes)';
+      g.add(kp);
+    }
+    // Round 293: rear face brick panel joints (east face), instanced.
+    {
+      const bj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.05, 210), materials.warmStone, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-21.85, 4 + i * 2.6, 0); d.rotation.y = Math.PI / 2; d.updateMatrix(); bj.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      bj.count = 5; bj.name = 'GdN rear face brick joints';
+      g.add(bj);
+    }
+    // Round 294: rear face corner quoins (track side).
+    {
+      const q = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.8, 1.1), materials.warmStone, 2 * 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-105, 105]) for (let i = 0; i < 8; i++) { d.position.set(cx, 0.8 + i * 2, -21.9); d.rotation.y = Math.PI / 2; d.updateMatrix(); q.setMatrixAt(n++, d.matrix); d.rotation.set(0, 0, 0); }
+      q.count = n; q.name = 'GdN rear face corner quoins';
+      g.add(q);
+    }
+    // Round 295: rear face downpipes at both ends.
+    mesh(g, new THREE.CylinderGeometry(0.12, 0.12, 7, 8), materials.dark, -105.5, 3.5, -21.9, 'GdN rear downpipe north');
+    mesh(g, new THREE.CylinderGeometry(0.12, 0.12, 7, 8), materials.dark, 105.5, 3.5, -21.9, 'GdN rear downpipe south');
+    // Round 296: tower base surround on the facade line (pierre naturelle frame around the tower).
+    box(g, 15, 16, 1.2, 98, 8, -3.9, materials.paleStone, 'GdN tower base facade frame');
+    // Round 297: tower base windows flanking the entrance.
+    box(g, 2, 3, 0.15, 93.5, 3, -4.35, materials.glass, 'GdN tower base window west');
+    box(g, 2, 3, 0.15, 102.5, 3, -4.35, materials.glass, 'GdN tower base window east');
+    // Round 298: forecourt lamps along the station front, every 24 m.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-108 + i * 24, 3.5, 28); d.updateMatrix(); lm.setMatrixAt(i, d.matrix); }
+      lm.count = 10; lm.name = 'GdN forecourt lamp posts (matts, 10)';
+      g.add(lm);
+    }
+    // Round 299: lamp heads (glow at night).
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.35, 10, 8), materials.glass, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-108 + i * 24, 7.15, 28); d.updateMatrix(); lh.setMatrixAt(i, d.matrix); }
+      lh.count = 10; lh.name = 'GdN forecourt lamp heads (lanternes)';
+      g.add(lh);
+    }
+    // Round 300: lamp base flanges.
+    {
+      const lf = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.24, 0.28, 0.15, 10), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-108 + i * 24, 0.08, 28); d.updateMatrix(); lf.setMatrixAt(i, d.matrix); }
+      lf.count = 10; lf.name = 'GdN lamp base flanges (platines)';
+      g.add(lf);
+    }
+    // Round 301: forecourt benches facing the facade.
+    {
+      const fb = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.08, 0.6), materials.warmStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-60 + i * 24, 0.75, 26); d.updateMatrix(); fb.setMatrixAt(i, d.matrix); }
+      fb.count = 6; fb.name = 'GdN forecourt benches (bancs, 6)';
+      g.add(fb);
+    }
+    // Round 302: bench legs.
+    {
+      const bl2 = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.7, 0.5), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (const lx of [-1, 1]) { d.position.set(-60 + i * 24 + lx, 0.35, 26); d.updateMatrix(); bl2.setMatrixAt(n++, d.matrix); }
+      bl2.count = n; bl2.name = 'GdN bench legs';
+      g.add(bl2);
+    }
+    // Round 303: forecourt bollards along the kerb, every 12 m.
+    {
+      const fb2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-114 + i * 12, 0.45, 29.6); d.updateMatrix(); fb2.setMatrixAt(i, d.matrix); }
+      fb2.count = 20; fb2.name = 'GdN forecourt kerb bollards (bornes, 20)';
+      g.add(fb2);
+    }
+    // Round 304: forecourt paving joints every 6 m.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 20), materials.pavingEdge, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-120 + i * 6, 0.31, 20); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 40; pj.name = 'GdN forecourt paving joints';
+      g.add(pj);
+    }
+    // Round 305: kerb chamfer caps at the forecourt corners.
+    box(g, 0.8, 0.3, 0.8, -120, 0.35, 30, materials.pavingEdge, 'GdN forecourt kerb corner north');
+    box(g, 0.8, 0.3, 0.8, 120, 0.35, 30, materials.pavingEdge, 'GdN forecourt kerb corner south');
+    // Round 306: gully gratings along the forecourt kerb.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-108 + i * 24, 0.33, 29.8); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      gg.count = 10; gg.name = 'GdN forecourt gully gratings (grilles d\'avaloir)';
+      g.add(gg);
+    }
+    // Round 307: tree pits along the forecourt, 8 instanced (grilles + guards).
+    {
+      const tp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-84 + i * 24, 0.36, 24); d.updateMatrix(); tp.setMatrixAt(i, d.matrix); }
+      tp.count = 8; tp.name = 'GdN forecourt tree grates (grilles d\'arbre, 8)';
+      g.add(tp);
+    }
+    // Round 308: tree trunks in the forecourt pits.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.4, 8), materials.warmStone, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-84 + i * 24, 2.0, 24); d.updateMatrix(); tt.setMatrixAt(i, d.matrix); }
+      tt.count = 8; tt.name = 'GdN forecourt tree trunks (fûts)';
+      g.add(tt);
+    }
+    // Round 309: tree crowns (Brussels planes), instanced.
+    {
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.9, 12, 10), materials.green, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-84 + i * 24, 5.2, 24); d.scale.set(1, 1.25, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1); }
+      tc.count = 8; tc.name = 'GdN forecourt tree crowns (houppiers)';
+      g.add(tc);
+    }
+    // Round 310: forecourt directional sign to the premetro/bus station (CCN side, west).
+    box(g, 0.25, 3.2, 0.25, -118, 1.6, 20, materials.dark, 'GdN forecourt sign post');
+    box(g, 2.6, 0.9, 0.12, -118, 3.6, 20, materials.enamelBlue, 'GdN forecourt direction sign (prémétro + bus + taxis)');
+    // Round 311: blue enamel street-name plaques on all four faces of the station.
+    box(g, 2.6, 0.7, 0.12, -40, 3.4, 0.42, materials.enamelBlue, 'GdN plaque rue du Progres / Vooruitgangstraat (west face)');
+    box(g, 2.6, 0.7, 0.12, 40, 3.4, 0.42, materials.enamelBlue, 'GdN plaque boulevard Simon Bolivar / Simon Bolivarlaan (west face)');
+    box(g, 0.12, 0.7, 2.6, -105.4, 3.4, -11, materials.enamelBlue, 'GdN plaque rue des Palais (north face)');
+    box(g, 0.12, 0.7, 2.6, -21.9, 3.4, 60, materials.enamelBlue, 'GdN plaque rue d\'Aerschot / Aarschotstraat (east face)').rotation.y = Math.PI / 2;
+    // Round 312: plaque wall brackets.
+    for (const [bx, bz, ry] of [[-40, 0.36, 0], [40, 0.36, 0], [-105.5, -11, Math.PI / 2], [-21.9, 60, 0]]) {
+      const br = box(g, 0.08, 0.08, 0.4, bx, 3.4, bz, materials.dark, 'GdN plaque bracket');
+      br.rotation.y = ry;
+    }
+    // Round 313: plaque fixing bolts (4 per plaque).
+    {
+      const pb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.06, 0.08), materials.dark, 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [bx, bz, ry] of [[-40, 0.5, 0], [40, 0.5, 0]]) for (const [ox, oy] of [[-1.1, 0.22], [1.1, 0.22], [-1.1, -0.22], [1.1, -0.22]]) {
+        d.position.set(bx + ox, 3.4 + oy, bz); d.updateMatrix(); pb.setMatrixAt(n++, d.matrix);
+      }
+      pb.count = n; pb.name = 'GdN plaque fixing bolts';
+      g.add(pb);
+    }
+    // Round 314: second hand on the west clock face.
+    box(g, 0.07, 2.2, 0.06, 98, 44.95, -6.27, materials.canvas, 'GdN clock second hand west');
+    // Round 315: clock face illumination ring (the clock is lit at night).
+    mesh(g, new THREE.TorusGeometry(2.05, 0.06, 6, 32), materials.glass, 98, 44, -6.24, 'GdN clock illumination ring west').rotation.x = Math.PI / 2;
+    // Round 316: glass side panels of the portal canopy.
+    box(g, 0.1, 2.6, 5.2, -7.9, 4.9, 3.2, materials.glass, 'GdN portal canopy glazed west side');
+    box(g, 0.1, 2.6, 5.2, 7.9, 4.9, 3.2, materials.glass, 'GdN portal canopy glazed east side');
+    // Round 317: hall floor sett pattern (calepinage), instanced over the pas perdus floor.
+    {
+      const setts = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 0.05, 1.9), materials.pavingB, 100);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) { d.position.set(-94.5 + i * 21 * 0.9, 0.22, -20 + j * 2.1); d.updateMatrix(); setts.setMatrixAt(n++, d.matrix); }
+      setts.count = n; setts.name = 'GdN hall floor sett pattern (calepinage, 100)';
+      g.add(setts);
+    }
+    // Round 318: hall floor border ring around the pas perdus.
+    mesh(g, new THREE.TorusGeometry(9.5, 0.12, 6, 48), materials.blueStone, 0, 0.23, 0, 'GdN hall floor border ring').rotation.x = Math.PI / 2;
+    // Round 319: mezzanine glazing (3rd-floor offices are protected) along the mezzanine edge.
+    {
+      const mg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 2.4, 0.1), materials.glass, 30);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) { d.position.set(-49 + i * 2, 9.4, -1.1); d.updateMatrix(); mg.setMatrixAt(i, d.matrix); }
+      mg.count = 30; mg.name = 'GdN mezzanine office glazing (bureaux du 3e étage, 30)';
+      g.add(mg);
+    }
+    // Round 320: office windows row on the central body west face at 22 m.
+    {
+      const ow = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 1.8, 0.15), materials.glass, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-33 + i * 4.8, 22.6, 0.42); d.updateMatrix(); ow.setMatrixAt(i, d.matrix); }
+      ow.count = 15; ow.name = 'GdN central body office windows (bureaux, 15)';
+      g.add(ow);
+    }
+    // Round 321: salon-royal pavilion sign band.
+    box(g, 10, 0.6, 0.2, -98, 7.6, -1.05, materials.enamelBlue, 'GdN salon-royal pavilion sign band (salon royal)');
+    // Round 322: museum entrance door frame.
+    box(g, 5.8, 4.0, 0.35, -98, 2.0, 8.1, materials.paleStone, 'GdN museum entrance door frame');
+    // Round 323: second row of museum hall columns.
+    {
+      const c2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.4, 13, 10), materials.paleStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-103 + i * 4.2, 6.5, -20.8); d.updateMatrix(); c2.setMatrixAt(i, d.matrix); }
+      c2.count = 6; c2.name = 'GdN museum hall columns row 2';
+      g.add(c2);
+    }
+    // Round 324: verrière end frames (north + south ends of the glazed roof).
+    box(g, 10.2, 1.6, 0.25, -98, 13.4, 0.6, materials.concrete, 'GdN verriere end frame south');
+    box(g, 10.2, 1.6, 0.25, -98, 13.4, 5.4, materials.concrete, 'GdN verriere end frame north');
+    // Round 325: verrière ridge cap flashing.
+    box(g, 10.3, 0.12, 0.4, -98, 14.72, 3, materials.dark, 'GdN verriere ridge cap flashing');
+    // Round 326: U-stair newel posts at the landing corners.
+    for (const [nx, nz] of [[-103.4, 9.6], [-92.6, 9.6], [-103.4, 12.4], [-92.6, 12.4]]) box(g, 0.14, 1.6, 0.14, nx, 1.3, nz, materials.dark, 'GdN U-stair newel post');
+    // Round 327: U-stair landing rail along the landing edge.
+    box(g, 12, 0.07, 0.07, -98, 2.35, 9.5, materials.dark, 'GdN U-stair landing rail');
+    // Round 328: portal canopy edge trim.
+    box(g, 16, 0.1, 0.12, 0, 6.28, 0.6, materials.dark, 'GdN portal canopy edge trim');
+    // Round 329: canopy scuppers (water spouts) at the V low points near the portal.
+    mesh(g, new THREE.CylinderGeometry(0.06, 0.08, 0.7, 6), materials.dark, -4, 6.0, 5.6, 'GdN portal canopy scupper west');
+    mesh(g, new THREE.CylinderGeometry(0.06, 0.08, 0.7, 6), materials.dark, 4, 6.0, 5.6, 'GdN portal canopy scupper east');
+    // Round 330: vertical shadow joint between hall and tower at x = 91.5.
+    box(g, 0.12, 16, 22.4, 91.5, 8, -11, materials.dark, 'GdN hall-tower shadow joint');
+    // Round 331: tower facade setback shadow line at the mid cornice.
+    box(g, 11.8, 0.08, 11.8, 98, 38.6, -11, materials.dark, 'GdN tower mid-cornice shadow line');
+    // Round 332: blue-stone sett border around the forecourt paving.
+    {
+      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.1, 1), materials.blueStone, 80);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 40; i++) { d.position.set(-120 + i * 6.1, 0.33, 10.3); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); d.position.set(-120 + i * 6.1, 0.33, 29.7); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); }
+      sb.count = n; sb.name = 'GdN forecourt blue-stone sett border';
+      g.add(sb);
+    }
+    // Round 333: entrance sett strips from the forecourt toward Place du Nord (west edge, z=30).
+    {
+      const es = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.08, 0.9), materials.pavingB, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-50 + i * 20, 0.34, 31.5); d.updateMatrix(); es.setMatrixAt(i, d.matrix); }
+      es.count = 6; es.name = 'GdN forecourt entrance sett strips (passerelles vers place du Nord)';
+      g.add(es);
+    }
+    // Round 334: manhole covers on the forecourt.
+    {
+      const mh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 14), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-80 + i * 40, 0.32, 20); d.updateMatrix(); mh.setMatrixAt(i, d.matrix); }
+      mh.count = 5; mh.name = 'GdN forecourt manhole covers (tampons)';
+      g.add(mh);
+    }
+    // Round 335: cable covers across the forecourt joints.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 20), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-90 + i * 60, 0.32, 20); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); }
+      cc.count = 4; cc.name = 'GdN forecourt cable covers';
+      g.add(cc);
+    }
+    // Round 336: platform access signs "QUAI N" on the rear wall above each hall-to-platform door.
+    {
+      const qs = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.7, 0.12), materials.enamelBlue, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-90 + p * 30, 10.6, -21.8); d.updateMatrix(); qs.setMatrixAt(p, d.matrix); }
+      qs.count = 7; qs.name = 'GdN platform access signs QUAI 1-7 (quais)';
+      g.add(qs);
+    }
+    // Round 337: rear wall ventilation louvres, instanced between the doors.
+    {
+      const lv = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.8, 0.15), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-75 + i * 30, 10.2, -21.85); d.updateMatrix(); lv.setMatrixAt(i, d.matrix); }
+      lv.count = 6; lv.name = 'GdN rear wall ventilation louvres (ouïes)';
+      g.add(lv);
+    }
+    // Round 338: lighting strips on the rear wall at deck level.
+    box(g, 208, 0.1, 0.12, 0, 7.5, -21.8, materials.glass, 'GdN rear wall lighting strip (deck level)');
+    // Round 339: blue-stone thresholds under the 7 platform doors.
+    {
+      const th = new THREE.InstancedMesh(new THREE.BoxGeometry(3.6, 0.15, 0.5), materials.blueStone, 7);
+      const d = new THREE.Object3D();
+      for (let p = 0; p < 7; p++) { d.position.set(-90 + p * 30, 7.0, -21.6); d.updateMatrix(); th.setMatrixAt(p, d.matrix); }
+      th.count = 7; th.name = 'GdN platform door thresholds (seuils pierre bleue)';
+      g.add(th);
+    }
+    // Round 340: rear wall pier caps (pierre naturelle) at deck level.
+    {
+      const pc = new THREE.InstancedMesh(new THREE.BoxGeometry(27, 0.3, 0.8), materials.paleStone, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-52.5 + i * 35, 7.1, -21.9); d.updateMatrix(); pc.setMatrixAt(i, d.matrix); }
+      pc.count = 4; pc.name = 'GdN rear wall pier caps';
+      g.add(pc);
+    }
+    // Round 341: brick facing panels in chamfered blue-stone frames on the hall-side retaining wall
+    // (heritage 24192: "mur de soutènement ... à panneaux de briques dans des encadrements biseautés en pierre bleue").
+    {
+      const pn = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 4, 0.2), materials.beigeBrick, 26);
+      const fr = new THREE.InstancedMesh(new THREE.BoxGeometry(6.8, 4.8, 0.3), materials.blueStone, 26);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 26; i++) {
+        d.position.set(-156 + i * 12.3, 3.5, -23.6);
+        d.updateMatrix(); fr.setMatrixAt(i, d.matrix);
+        d.position.set(-156 + i * 12.3, 3.5, -23.5);
+        d.updateMatrix(); pn.setMatrixAt(i, d.matrix);
+      }
+      fr.count = 26; fr.name = 'GdN retaining wall blue-stone chamfered frames (encadrements biseautés)';
+      pn.count = 26; pn.name = 'GdN retaining wall brick panels (panneaux de briques)';
+      g.add(fr); g.add(pn);
+    }
+    // Round 342: weep holes in the retaining wall, instanced at the base of every other panel.
+    {
+      const wh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 6), materials.dark, 13);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 13; i++) { d.position.set(-150 + i * 24.6, 0.4, -23.7); d.rotation.x = Math.PI / 2; d.updateMatrix(); wh.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      wh.count = 13; wh.name = 'GdN retaining wall weep holes (barbacanes)';
+      g.add(wh);
+    }
+    // Round 343: north end wall coping (blue stone).
+    box(g, 0.7, 0.2, 22, -105.3, 16.8, -11, materials.blueStone, 'GdN north end wall coping');
+    // Round 344: south end wall coping + corner quoin.
+    box(g, 0.7, 0.2, 22, 105.3, 16.8, -11, materials.blueStone, 'GdN south end wall coping');
+    box(g, 1.2, 1.2, 1.2, 105.3, 16.2, -0.3, materials.warmStone, 'GdN south end corner quoin');
+    // Round 345: tower east face windows (rear of the tower), 4 instanced.
+    {
+      const tw = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 2.6, 1.2), materials.glass, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(102.6, 22 + i * 7, -14 + i * 2); d.rotation.y = Math.PI / 2; d.updateMatrix(); tw.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      tw.count = 4; tw.name = 'GdN tower east face windows (4)';
+      g.add(tw);
+    }
+    // Round 346: tower north face windows.
+    {
+      const tw = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 2.6, 1.2), materials.glass, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(95 + i * 2, 22 + i * 7, -15.6); d.rotation.y = Math.PI / 2; d.updateMatrix(); tw.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      tw.count = 4; tw.name = 'GdN tower north face windows (4)';
+      g.add(tw);
+    }
+    // Round 347: tower corner fin caps.
+    {
+      const fc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.5, 0.7), materials.paleStone, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [fx, fz] of [[93.5, -6.5], [102.5, -6.5], [93.5, -15.5], [102.5, -15.5]]) { d.position.set(fx, 51.2, fz); d.updateMatrix(); fc.setMatrixAt(n++, d.matrix); }
+      fc.count = 4; fc.name = 'GdN tower fin caps';
+      g.add(fc);
+    }
+    // Round 348: clock hands on the east face.
+    box(g, 0.16, 1.5, 0.08, 98, 44.55, -15.72, materials.dark, 'GdN clock hour hand east');
+    box(g, 0.12, 2.0, 0.08, 98, 44.8, -15.72, materials.dark, 'GdN clock minute hand east');
+    // Round 349: lightning rod base collar.
+    mesh(g, new THREE.CylinderGeometry(0.16, 0.2, 0.3, 8), materials.bronze, 98, 52.1, -11, 'GdN lightning rod base collar');
+    // Round 350: tower parapet inner coping.
+    box(g, 8.6, 0.15, 0.2, 98, 51.5, -7.2, materials.blueStone, 'GdN tower parapet inner coping north');
+    box(g, 8.6, 0.15, 0.2, 98, 51.5, -14.8, materials.blueStone, 'GdN tower parapet inner coping south');
+    // Round 351: bike rack near the portal west side (arceaux vélos).
+    box(g, 4, 0.1, 0.8, -13, 0.3, 5, materials.dark, 'GdN bike rack base');
+    // Round 352: bike rack stands, instanced.
+    {
+      const st = new THREE.InstancedMesh(new THREE.TorusGeometry(0.28, 0.04, 6, 12), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-14.6 + i * 0.55, 0.62, 5); d.updateMatrix(); st.setMatrixAt(i, d.matrix); }
+      st.count = 8; st.name = 'GdN bike rack stands (arceaux, 8)';
+      g.add(st);
+    }
+    // Round 353: forecourt cigarette bin.
+    mesh(g, new THREE.CylinderGeometry(0.16, 0.18, 0.9, 10), materials.bronze, 13, 0.75, 5, 'GdN forecourt cigarette bin');
+    // Round 354: forecourt information totem.
+    box(g, 0.5, 3.4, 0.35, 118, 1.9, 22, materials.dark, 'GdN forecourt info totem post');
+    // Round 355: totem screen.
+    box(g, 0.08, 1.4, 2.2, 118, 3.4, 22, materials.glass, 'GdN forecourt info totem screen');
+    // Round 356: forecourt emergency phone (borne d'appel).
+    box(g, 0.3, 1.8, 0.3, -118, 1.1, 22, materials.canvas, 'GdN forecourt emergency phone (borne SOS)');
+    // Round 357: drainage channel across the forecourt kerb.
+    box(g, 1.2, 0.12, 1.4, 0, 0.35, 30, materials.dark, 'GdN forecourt kerb drainage channel');
+    // Round 358: PMR kerb ramp at the forecourt south edge.
+    box(g, 3, 0.12, 1.2, 20, 0.35, 30, materials.pavingEdge, 'GdN forecourt PMR kerb ramp');
+    // Round 359: tactile strip at the kerb ramp.
+    box(g, 3, 0.06, 0.8, 20, 0.38, 29.6, materials.pavingEdge, 'GdN kerb ramp tactile strip');
+    // Round 360: forecourt lighting control cabinet.
+    box(g, 0.9, 1.6, 0.5, 116, 0.8, 27, materials.dark, 'GdN lighting control cabinet (armoire électrique)');
+    // Round 361: forecourt tram track bed — the esplanade was reserved for trams (heritage 24192).
+    box(g, 240, 0.12, 9, 0, 0.25, 15, materials.pavingEdge, 'GdN forecourt tram track bed (rails zone, esplanade aux tramways)');
+    // Rounds 362-365: the four tram rails (two tracks, 1.435 m gauge) running south-north (local X).
+    // Round 362: track 1 rail west (line 25/55 + 4/10 surface).
+    box(g, 200, 0.12, 0.18, 0, 0.34, 12.3, materials.dark, 'GdN tram rail track 1 west');
+    // Round 363: track 1 rail east.
+    box(g, 200, 0.12, 0.18, 0, 0.34, 13.74, materials.dark, 'GdN tram rail track 1 east');
+    // Round 364: track 2 rail west.
+    box(g, 200, 0.12, 0.18, 0, 0.34, 17.26, materials.dark, 'GdN tram rail track 2 west');
+    // Round 365: track 2 rail east.
+    box(g, 200, 0.12, 0.18, 0, 0.34, 18.7, materials.dark, 'GdN tram rail track 2 east');
+    // Round 366: catenary poles on the forecourt, every 30 m along the island.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 6, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-105 + i * 30, 3.3, 15.5); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 8; cp.name = 'GdN tram catenary poles (poteaux de caténaire, 8)';
+      g.add(cp);
+    }
+    // Round 367: catenary wires (contact + messenger) along the forecourt.
+    box(g, 200, 0.04, 0.04, 0, 5.9, 12.9, materials.dark, 'GdN catenary contact wire track 1');
+    box(g, 200, 0.04, 0.04, 0, 6.3, 12.9, materials.dark, 'GdN catenary messenger wire track 1');
+    box(g, 200, 0.04, 0.04, 0, 5.9, 17.9, materials.dark, 'GdN catenary contact wire track 2');
+    box(g, 200, 0.04, 0.04, 0, 6.3, 17.9, materials.dark, 'GdN catenary messenger wire track 2');
+    // Round 368: catenary droppers, instanced.
+    {
+      const dr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.03, 0.4, 0.03), materials.dark, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-100 + i * 5, 6.1, i % 2 ? 12.9 : 17.9); d.updateMatrix(); dr.setMatrixAt(i, d.matrix); }
+      dr.count = 40; dr.name = 'GdN catenary droppers';
+      g.add(dr);
+    }
+    // Round 369: tram stop island platform between the two tracks (quai îlot de l'arrêt Gare du Nord).
+    box(g, 90, 0.35, 3.4, -10, 0.35, 15.5, materials.pavingB, 'GdN tram stop island platform (îlot Gare du Nord)');
+    // Round 370: tram stop canopy over the island.
+    box(g, 60, 0.25, 4.4, -10, 3.4, 15.5, materials.concrete, 'GdN tram stop canopy (auvent de l\'arrêt)');
+    // Round 371: canopy columns.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 3.2, 8), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-35 + i * 14, 1.85, 15.5); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); }
+      cc.count = 6; cc.name = 'GdN tram stop canopy columns (6)';
+      g.add(cc);
+    }
+    // Round 372: tram stop bench on the island.
+    box(g, 3, 0.08, 0.55, -10, 0.75, 15.5, materials.warmStone, 'GdN tram stop bench (banc de l\'arrêt)');
+    // Round 373: tram stop timetable case.
+    box(g, 1.6, 1.1, 0.14, -10, 1.6, 17.4, materials.plaster, 'GdN tram stop timetable case (vitrine)');
+    // Round 374: blue enamel M disc on the island (lignes 3, 4, 25, 55 — prémétro/M3).
+    {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.5, 0.5, 0.1, 20), materials.enamelBlue, -10, 2.6, 17.55, 'GdN tram/premetro M disc island (disque M, lignes 3 4 25 55)');
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 375: stop name sign "GARE DU NORD / NOORDSTATION" (official bilingual name).
+    box(g, 3.2, 0.7, 0.12, -10, 2.9, 17.55, materials.enamelBlue, 'GdN stop name sign GARE DU NORD / NOORDSTATION');
+    // Round 376: tactile paving on the island edges.
+    box(g, 90, 0.05, 0.5, -10, 0.55, 13.7, materials.pavingEdge, 'GdN tram island tactile strip west');
+    box(g, 90, 0.05, 0.5, -10, 0.55, 17.3, materials.pavingEdge, 'GdN tram island tactile strip east');
+    // Round 377: island lighting strip under the canopy.
+    box(g, 58, 0.08, 0.1, -10, 3.28, 15.5, materials.glass, 'GdN tram stop canopy lighting strip');
+    // Round 378: island litter bin.
+    mesh(g, new THREE.CylinderGeometry(0.28, 0.32, 0.85, 10), materials.dark, 32, 0.95, 15.5, 'GdN tram island litter bin');
+    // Round 379: island emergency call point.
+    box(g, 0.25, 0.5, 0.15, -42, 1.6, 17.4, materials.canvas, 'GdN tram island SOS point');
+    // Round 380: track ballast strips under the rails.
+    box(g, 200, 0.06, 2.6, 0, 0.29, 13.0, materials.pavingEdge, 'GdN tram track 1 ballast');
+    box(g, 200, 0.06, 2.6, 0, 0.29, 18.0, materials.pavingEdge, 'GdN tram track 2 ballast');
+    // Round 381: sleepers, instanced under both tracks.
+    {
+      const sl = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.08, 0.24), materials.dark, 2 * 50);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const tz of [13.0, 18.0]) for (let i = 0; i < 50; i++) { d.position.set(-98 + i * 4, 0.28, tz); d.updateMatrix(); sl.setMatrixAt(n++, d.matrix); }
+      sl.count = n; sl.name = 'GdN tram sleepers (traverses, 100)';
+      g.add(sl);
+    }
+    // Round 382: rail fastenings on the forecourt tracks.
+    {
+      const rf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.08, 0.4), materials.dark, 4 * 25);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const tz of [12.3, 13.74, 17.26, 18.7]) for (let i = 0; i < 25; i++) { d.position.set(-95 + i * 8, 0.32, tz); d.updateMatrix(); rf.setMatrixAt(n++, d.matrix); }
+      rf.count = n; rf.name = 'GdN forecourt rail fastenings';
+      g.add(rf);
+    }
+    // Round 383: point machine housing at the track junction (aiguillage).
+    box(g, 2.2, 0.5, 1.4, 60, 0.5, 15.5, materials.dark, 'GdN tram point machine housing (moteur d\'aiguillage)');
+    // Round 384: cable duct along the tracks.
+    box(g, 200, 0.1, 0.5, 0, 0.3, 20.6, materials.dark, 'GdN forecourt cable duct (caniveau)');
+    // Round 385: pedestrian crossing slabs over the tracks at z = 21.
+    {
+      const xc = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 0.06, 0.9), materials.pavingB, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-50 + i * 20, 0.33, 21); d.updateMatrix(); xc.setMatrixAt(i, d.matrix); }
+      xc.count = 6; xc.name = 'GdN forecourt track crossing slabs (passages à niveau pietons)';
+      g.add(xc);
+    }
+    // Round 386: premetro tunnel exit portal at the north end of the forecourt, along rue du Progres
+    // (fr.wikipedia Gare du Nord prémétro: "au nord de la gare, le long de la rue du Progrès se situe
+    // la sortie du tunnel du prémétro").
+    box(g, 12, 5, 1.0, -150, 2.5, 15.5, materials.paleStone, 'GdN premetro tunnel exit portal (sortie du tunnel, nord)');
+    // Round 387: portal lintel band.
+    box(g, 12.6, 0.6, 1.2, -150, 5.3, 15.5, materials.concrete, 'GdN premetro portal lintel');
+    // Round 388: M disc over the tunnel exit.
+    {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20), materials.enamelBlue, -150, 6.2, 16.1, 'GdN premetro tunnel exit M disc (disque M, sortie nord)');
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 389: tram tracks continuing out of the portal to the north (stub).
+    box(g, 60, 0.12, 0.18, -180, 0.34, 13.0, materials.dark, 'GdN premetro surface track north stub rail west');
+    box(g, 60, 0.12, 0.18, -180, 0.34, 18.0, materials.dark, 'GdN premetro surface track north stub rail east');
+    // Round 390: portal retaining wings.
+    box(g, 0.8, 5, 10, -156.4, 2.5, 15.5, materials.concrete, 'GdN premetro portal west wing');
+    box(g, 0.8, 5, 10, -143.6, 2.5, 15.5, materials.concrete, 'GdN premetro portal east wing');
+    // Round 391: portal lighting strip.
+    box(g, 11, 0.1, 0.12, -150, 4.9, 16.05, materials.glass, 'GdN premetro portal lighting strip');
+    // Round 392: boundary bollards at the north forecourt edge.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-128 + i * 20, 0.45, 29); d.updateMatrix(); bb.setMatrixAt(i, d.matrix); }
+      bb.count = 8; bb.name = 'GdN north forecourt boundary bollards';
+      g.add(bb);
+    }
+    // Round 393: north forecourt paving extension.
+    box(g, 120, 0.3, 14, -90, 0.15, 37, materials.pavingA, 'GdN north forecourt paving extension');
+    // Round 394: north kerb.
+    box(g, 120, 0.25, 0.5, -90, 0.32, 44, materials.pavingEdge, 'GdN north forecourt kerb');
+    // Round 395: station name in relief on the socle (lettering strip, no operator logos).
+    box(g, 30, 1.1, 0.18, 0, 2.2, 0.25, materials.dark, 'GdN socle name strip GARE DU NORD / NOORDSTATION (lettrage en relief)');
+    // Round 396: name strip backing plate.
+    box(g, 30.6, 1.3, 0.12, 0, 2.2, 0.22, materials.paleStone, 'GdN socle name strip backing');
+    // Round 397: forecourt sett diamond accents.
+    {
+      const sd = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.06, 1.2), materials.pavingB, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 12; i++) { d.position.set(-66 + i * 12, 0.32, 20 + (i % 2) * 4); d.rotation.y = Math.PI / 4; d.updateMatrix(); sd.setMatrixAt(n++, d.matrix); d.rotation.set(0, 0, 0); }
+      sd.count = n; sd.name = 'GdN forecourt sett diamonds (diamants)';
+      g.add(sd);
+    }
+    // Round 398: forecourt wheel-stop blocks at the kerb.
+    {
+      const ws = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.18, 0.3), materials.pavingEdge, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-114 + i * 12, 0.38, 29.2); d.updateMatrix(); ws.setMatrixAt(i, d.matrix); }
+      ws.count = 20; ws.name = 'GdN forecourt wheel stops (butées de roue)';
+      g.add(ws);
+    }
+    // Round 399: forecourt surface-mounted cable protectors at the tram crossing.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.09, 2.6), materials.canvas, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-30 + i * 20, 0.36, 15.5); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 4; cp.name = 'GdN forecourt cable ramp protectors (passages de cables)';
+      g.add(cp);
+    }
+    // Round 400: register the station glazing for night glow — the real hall and facade windows
+    // glow warm after dark (like the Grand-Place windows) while the clock faces stay lit.
+    {
+      const gdnGlow = materials.glass.clone();
+      gdnGlow.emissive = new THREE.Color(0x000000);
+      nightGlowMats.push(gdnGlow);
+      g.traverse((o) => {
+        if (o.name && (o.name.startsWith('GdN west facade windows') || o.name.startsWith('GdN central body clerestory') || o.name.startsWith('GdN hall pendant') || o.name.startsWith('GdN counter glazing') || o.name.startsWith('GdN mezzanine office') || o.name.startsWith('GdN central body office') || o.name.startsWith('GdN hall-to-platform openings'))) o.material = gdnGlow;
+      });
+      g.userData.nightGlowRegistered = true;
+    }
+    // __GDN_ROUNDS__
+  });
+
+  addLandmark('gareDuNordSurroundings', (g) => {
+    // Place du Nord (laid out 1956), rue du Progres, rue d'Aerschot, boulevard Simon Bolivar,
+    // the CCN site (1974-1982, demolished 2024) forecourt, premetro/tram and bus infrastructure.
+    // Round 401: Place du Nord paved square (laid out 1956, fr.wikipedia Place du Nord) — local frame
+    // shares the station's: +X south, +Z west toward rue du Progrès. The square sits south-west of the
+    // station, on rue du Progrès at the height of rue des Charbonniers.
+    box(g, 80, 0.3, 56, 230, 0.15, 62, materials.pavingA, 'GdN surroundings Place du Nord paving (amenagee en 1956)');
+    // Round 402: kerbs around Place du Nord.
+    box(g, 80, 0.25, 0.5, 230, 0.32, 34.5, materials.pavingEdge, 'GdN Place du Nord kerb north');
+    box(g, 80, 0.25, 0.5, 230, 0.32, 89.5, materials.pavingEdge, 'GdN Place du Nord kerb south');
+    box(g, 0.5, 0.25, 56, 189.7, 0.32, 62, materials.pavingEdge, 'GdN Place du Nord kerb west');
+    box(g, 0.5, 0.25, 56, 270.3, 0.32, 62, materials.pavingEdge, 'GdN Place du Nord kerb east');
+    // Round 403: "Au Solstice" sculpture pedestal (Paul Jouret, since 2001, centre of the place).
+    box(g, 3.2, 1.1, 3.2, 230, 0.85, 62, materials.blueStone, 'GdN Au Solstice pedestal (Paul Jouret, 2001)');
+    // Round 404: the Au Solstice abstract bronze sculpture mass.
+    mesh(g, new THREE.SphereGeometry(1.1, 14, 10), materials.bronze, 230, 2.6, 62, 'GdN Au Solstice sculpture (Paul Jouret, bronze)');
+    // Round 405: sculpture upper element.
+    mesh(g, new THREE.ConeGeometry(0.55, 1.6, 10), materials.bronze, 230, 4.0, 62, 'GdN Au Solstice upper element');
+    // Round 406: plaque on the pedestal.
+    box(g, 0.9, 0.5, 0.08, 230, 1.6, 63.7, materials.bronze, 'GdN Au Solstice plaque (cartouche)');
+    // Round 407: Villo! bike-share station n°58 on the place (fr.wikipedia Place du Nord).
+    box(g, 6, 0.25, 2.2, 214, 0.42, 78, materials.dark, 'GdN Villo! station 58 base (station n°58)');
+    // Round 408: Villo! totem.
+    box(g, 0.5, 2.6, 0.4, 214, 1.7, 78.8, materials.enamelBlue, 'GdN Villo! 58 totem (borne)');
+    // Round 409: Villo! docking points, instanced.
+    {
+      const dk = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 1.1, 0.18), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(211 + i * 0.62, 0.85, 77.2); d.updateMatrix(); dk.setMatrixAt(i, d.matrix); }
+      dk.count = 10; dk.name = 'GdN Villo! 58 docking points (points d\'attache, 10)';
+      g.add(dk);
+    }
+    // Round 410: three shared bikes docked.
+    {
+      const bk = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.08, 0.45), materials.canvas, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(212.5 + i * 0.62, 1.35, 77.2); d.updateMatrix(); bk.setMatrixAt(i, d.matrix); }
+      bk.count = 3; bk.name = 'GdN Villo! bikes docked (velos partages)';
+      g.add(bk);
+    }
+    // Round 411: protective railing around the sculpture.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1.0, 0.07), materials.dark, 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; d.position.set(230 + Math.sin(a) * 3.4, 0.8, 62 + Math.cos(a) * 3.4); d.updateMatrix(); rp.setMatrixAt(n++, d.matrix); }
+      rp.count = n; rp.name = 'GdN Au Solstice railing posts';
+      g.add(rp);
+      mesh(g, new THREE.TorusGeometry(3.4, 0.05, 6, 24), materials.dark, 230, 1.35, 62, 'GdN Au Solstice railing ring').rotation.x = Math.PI / 2;
+    }
+    // Round 412: four lamps around Place du Nord.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [lx, lz] of [[200, 42], [260, 42], [200, 82], [260, 82]]) { d.position.set(lx, 3.5, lz); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = 4; lm.name = 'GdN Place du Nord lamp posts (4)';
+      g.add(lm);
+    }
+    // Round 413: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.35, 10, 8), materials.glass, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [lx, lz] of [[200, 42], [260, 42], [200, 82], [260, 82]]) { d.position.set(lx, 7.15, lz); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); }
+      lh.count = 4; lh.name = 'GdN Place du Nord lamp heads';
+      g.add(lh);
+    }
+    // Round 414: enamel plaque "PLACE DU NORD / NOORDPLEIN".
+    box(g, 2.6, 0.7, 0.12, 190, 2.6, 60, materials.enamelBlue, 'GdN plaque place du Nord / Noordplein');
+    // Round 415: four plane trees on the square.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.26, 3.6, 8), materials.warmStone, 4);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(2.1, 12, 10), materials.green, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) {
+        const [tx, tz] = [[206, 50], [254, 50], [206, 74], [254, 74]][i];
+        d.position.set(tx, 2.1, tz); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(tx, 5.6, tz); d.scale.set(1, 1.2, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+      }
+      tt.count = 4; tt.name = 'GdN Place du Nord tree trunks (platanes)';
+      tc.count = 4; tc.name = 'GdN Place du Nord tree crowns';
+      g.add(tt); g.add(tc);
+    }
+    // Round 416: tree grates on Place du Nord.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.12, 1.7), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { const [tx, tz] = [[206, 50], [254, 50], [206, 74], [254, 74]][i]; d.position.set(tx, 0.36, tz); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 4; tg.name = 'GdN Place du Nord tree grates';
+      g.add(tg);
+    }
+    // Round 417: bollards at the square entrances (6).
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(196 + i * 10.8, 0.45, 36.5); d.updateMatrix(); bo.setMatrixAt(i, d.matrix); }
+      bo.count = 6; bo.name = 'GdN Place du Nord entrance bollards (6)';
+      g.add(bo);
+    }
+    // Round 418: blue-stone sett border around the square.
+    {
+      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.1, 1), materials.blueStone, 96);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 40; i++) { d.position.set(190.5 + i * 2, 0.33, 34.8); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); d.position.set(190.5 + i * 2, 0.33, 89.2); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 28; i++) { d.position.set(189.8, 0.33, 35.5 + i * 2); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); d.position.set(270.2, 0.33, 35.5 + i * 2); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); }
+      sb.count = n; sb.name = 'GdN Place du Nord blue-stone sett border';
+      g.add(sb);
+    }
+    // Round 419: paving joints across the square.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 56), materials.pavingEdge, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(194 + i * 4, 0.31, 62); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 20; pj.name = 'GdN Place du Nord paving joints (sens NS)';
+      g.add(pj);
+    }
+    // Round 420: paving joints across the square (EW).
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(80, 0.04, 0.07), materials.pavingEdge, 14);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 14; i++) { d.position.set(230, 0.31, 38 + i * 4); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 14; pj.name = 'GdN Place du Nord paving joints (sens EW)';
+      g.add(pj);
+    }
+    // Round 421: gully gratings along the square kerbs.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(198 + i * 9.5, 0.33, 35.2); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      gg.count = 8; gg.name = 'GdN Place du Nord gully gratings';
+      g.add(gg);
+    }
+    // Round 422: manhole cover on the square.
+    mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.06, 14), materials.dark, 246, 0.32, 66, 'GdN Place du Nord manhole cover');
+    // Round 423: tactile paving strips at the square's west crossing (rue du Progrès).
+    box(g, 6, 0.06, 1.0, 192, 0.38, 62, materials.pavingEdge, 'GdN Place du Nord tactile strip west crossing');
+    // Round 424: zebra crossing from the square to the forecourt (east edge, toward the station).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.05, 4), materials.plaster, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(268 + (i % 2) * 0.0, 0.33, 44 + i * 3); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 7; zb.name = 'GdN Place du Nord zebra crossing (passage pieton, bandes)';
+      g.add(zb);
+    }
+    // Round 425: square lighting control box.
+    box(g, 0.9, 1.4, 0.5, 268, 0.7, 40, materials.dark, 'GdN Place du Nord lighting cabinet');
+    // Round 426: the ex-CCN forecourt slab west of the station — the Centre de Communication Nord
+    // (1974-1982, Groupe Structures) was demolished in 2024, reopening the view to the facade
+    // (fr.wikipedia CCN; RTBF/BRAL 2023-2025; NOR.Bruxsels PPAS).
+    box(g, 150, 0.35, 60, 40, 0.17, 62, materials.pavingB, 'GdN ex-CCN forecourt slab (CCN demoli en 2024, esplanade rouverte)');
+    // Round 427: forecourt kerb along rue du Progrès (west edge, z = 92).
+    box(g, 150, 0.25, 0.5, 40, 0.35, 92, materials.pavingEdge, 'GdN forecourt rue du Progres kerb');
+    // Round 428: construction hoarding ring around the NOR.Bruxsels works site (2024+ demolition).
+    {
+      const ho = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 2.6, 0.12), materials.warmStone, 30);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 15; i++) { d.position.set(-32 + i * 10, 1.3, 91); d.updateMatrix(); ho.setMatrixAt(n++, d.matrix); d.position.set(-32 + i * 10, 1.3, 33); d.updateMatrix(); ho.setMatrixAt(n++, d.matrix); }
+      ho.count = n; ho.name = 'GdN NOR.Bruxsels works hoarding panels (palissade de chantier, 30)';
+      g.add(ho);
+    }
+    // Round 429: hoarding posts.
+    {
+      const hp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 2.8, 0.15), materials.dark, 30);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-32 + i * 10, 1.4, 91); d.updateMatrix(); hp.setMatrixAt(i, d.matrix); d.position.set(-32 + i * 10, 1.4, 33); d.updateMatrix(); hp.setMatrixAt(15 + i, d.matrix); }
+      hp.count = 30; hp.name = 'GdN hoarding posts';
+      g.add(hp);
+    }
+    // Round 430: hoarding cap rails.
+    box(g, 150, 0.12, 0.2, 40, 2.66, 91, materials.dark, 'GdN hoarding cap rail north');
+    box(g, 150, 0.12, 0.2, 40, 2.66, 33, materials.dark, 'GdN hoarding cap rail south');
+    // Round 431: site entrance gate on the forecourt (chantier NOR.Bruxsels).
+    box(g, 6, 2.8, 0.2, 40, 1.4, 33, materials.dark, 'GdN works site gate (portail de chantier)');
+    // Round 432: gate warning sign.
+    box(g, 2.4, 0.8, 0.1, 40, 2.2, 33.15, materials.canvas, 'GdN works gate sign (chantier interdit au public)');
+    // Round 433: site information board (panneau de chantier).
+    box(g, 3, 1.8, 0.12, 30, 1.2, 33.2, materials.plaster, 'GdN works information board (panneau de chantier NOR.Bruxsels)');
+    // Round 434: site lighting masts (projecteurs de chantier), 4.
+    {
+      const sm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.14, 8, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-20 + i * 26, 4, 88); d.updateMatrix(); sm.setMatrixAt(i, d.matrix); }
+      sm.count = 4; sm.name = 'GdN works site lighting masts (4)';
+      g.add(sm);
+    }
+    // Round 435: mast head floodlights.
+    {
+      const fh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.3, 0.3), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-20 + i * 26, 8.15, 88); d.updateMatrix(); fh.setMatrixAt(i, d.matrix); }
+      fh.count = 4; fh.name = 'GdN works floodlight heads';
+      g.add(fh);
+    }
+    // Round 436: forecourt paving joints on the ex-CCN slab.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 60), materials.pavingEdge, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(-32 + i * 10, 0.36, 62); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 15; pj.name = 'GdN ex-CCN slab paving joints';
+      g.add(pj);
+    }
+    // Round 437: cable covers across the slab.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 60), materials.dark, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-10 + i * 30, 0.36, 62); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); }
+      cc.count = 3; cc.name = 'GdN ex-CCN slab cable covers';
+      g.add(cc);
+    }
+    // Round 438: ramp from the forecourt down toward rue du Progrès level (west edge).
+    box(g, 6, 0.3, 20, 8, 0.3, 62, materials.pavingEdge, 'GdN forecourt west ramp (rampe vers rue du Progres)');
+    // Round 439: ramp side rails.
+    box(g, 0.08, 0.7, 20, 5.6, 0.65, 62, materials.dark, 'GdN ramp rail west');
+    box(g, 0.08, 0.7, 20, 10.4, 0.65, 62, materials.dark, 'GdN ramp rail east');
+    // Round 440: forecourt benches along the hoarding (bancs de chantier riverains).
+    {
+      const fb = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.08, 0.6), materials.warmStone, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-16 + i * 16, 0.75, 88.5); d.updateMatrix(); fb.setMatrixAt(i, d.matrix); }
+      fb.count = 5; fb.name = 'GdN forecourt hoarding-side benches (5)';
+      g.add(fb);
+    }
+    // Round 441: bench legs.
+    {
+      const bl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.7, 0.5), materials.dark, 10);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 5; i++) for (const lx of [-1, 1]) { d.position.set(-16 + i * 16 + lx, 0.35, 88.5); d.updateMatrix(); bl.setMatrixAt(n++, d.matrix); }
+      bl.count = n; bl.name = 'GdN forecourt bench legs';
+      g.add(bl);
+    }
+    // Round 442: litter bins along the hoarding.
+    {
+      const bn = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.9, 10), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-8 + i * 20, 0.75, 89.5); d.updateMatrix(); bn.setMatrixAt(i, d.matrix); }
+      bn.count = 4; bn.name = 'GdN forecourt hoarding bins (4)';
+      g.add(bn);
+    }
+    // Round 443: forecourt tree line along rue du Progrès kerb, 6 trees.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.4, 8), materials.warmStone, 6);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.9, 12, 10), materials.green, 6);
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) {
+        d.position.set(-25 + i * 22, 2.0, 90.5); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(-25 + i * 22, 5.2, 90.5); d.scale.set(1, 1.25, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+        d.position.set(-25 + i * 22, 0.4, 90.5); d.updateMatrix(); tg.setMatrixAt(i, d.matrix);
+      }
+      tt.count = 6; tt.name = 'GdN forecourt rue du Progres tree trunks';
+      tc.count = 6; tc.name = 'GdN forecourt rue du Progres tree crowns';
+      tg.count = 6; tg.name = 'GdN forecourt rue du Progres tree grates';
+      g.add(tt); g.add(tc); g.add(tg);
+    }
+    // Round 444: enamel plaque on the forecourt hoarding line.
+    box(g, 2.6, 0.7, 0.14, 0, 2.0, 91.2, materials.enamelBlue, 'GdN plaque rue du Progres / Vooruitgangstraat (forecourt)');
+    // Round 445: bollards along the forecourt/rue du Progrès kerb.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-30 + i * 12, 0.45, 91.4); d.updateMatrix(); bo.setMatrixAt(i, d.matrix); }
+      bo.count = 12; bo.name = 'GdN forecourt rue du Progres bollards (12)';
+      g.add(bo);
+    }
+    // Round 446: tactile paving along the forecourt kerb (guidance strip).
+    box(g, 148, 0.06, 0.6, 40, 0.38, 90.6, materials.pavingEdge, 'GdN forecourt tactile guidance strip');
+    // Round 447: pedestrian crossing from forecourt to Place du Nord (south edge, z=33).
+    {
+      const xc = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.05, 0.6), materials.plaster, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(20 + i * 10, 0.35, 32); d.updateMatrix(); xc.setMatrixAt(i, d.matrix); }
+      xc.count = 6; xc.name = 'GdN forecourt-to-Place du Nord zebra (bandes)';
+      g.add(xc);
+    }
+    // Round 448: kerb ramp at that crossing.
+    box(g, 3, 0.12, 1.2, 70, 0.36, 32.6, materials.pavingEdge, 'GdN zebra kerb ramp');
+    // Round 449: manholes on the ex-CCN slab.
+    {
+      const mh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 14), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-20 + i * 30, 0.36, 50 + (i % 2) * 24); d.updateMatrix(); mh.setMatrixAt(i, d.matrix); }
+      mh.count = 4; mh.name = 'GdN ex-CCN slab manholes';
+      g.add(mh);
+    }
+    // Round 450: gully gratings along the ex-CCN slab kerb.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-30 + i * 12, 0.36, 91.2); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      gg.count = 12; gg.name = 'GdN ex-CCN slab gully gratings';
+      g.add(gg);
+    }
+    // Round 451: rue du Progrès carriageway strip along the forecourt (local +Z = west side of the
+    // tracks; the street runs N-S = local X). Paving z 95..112, x -170..+300.
+    box(g, 470, 0.3, 17, 65, 0.15, 103.5, materials.pavingA, 'GdN rue du Progres carriageway (chaussée, Vooruitgangstraat)');
+    // Round 452: sidewalk strip west of the carriageway.
+    box(g, 470, 0.34, 6, 65, 0.17, 116, materials.pavingB, 'GdN rue du Progres sidewalk (trottoir ouest)');
+    // Round 453: carriageway kerb.
+    box(g, 470, 0.22, 0.5, 65, 0.3, 95, materials.pavingEdge, 'GdN rue du Progres kerb (bordure)');
+    // Round 454: centre line marking (ligne axiale discontinue).
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.04, 0.15), materials.plaster, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-165 + i * 12, 0.31, 103.5); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 40; cl.name = 'GdN rue du Progres centre line (ligne axiale)';
+      g.add(cl);
+    }
+    // Round 455: edge lines (lignes de rive).
+    box(g, 470, 0.04, 0.12, 65, 0.31, 96.2, materials.plaster, 'GdN rue du Progres edge line east');
+    box(g, 470, 0.04, 0.12, 65, 0.31, 110.8, materials.plaster, 'GdN rue du Progres edge line west');
+    // Round 456: cycle lane along the east side (bande cyclable).
+    box(g, 470, 0.05, 2.2, 65, 0.32, 97.6, materials.canvas, 'GdN rue du Progres cycle lane (bande cyclable)');
+    // Round 457: cycle lane bicycle pictograms, instanced.
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.04, 0.9), materials.plaster, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-150 + i * 16, 0.33, 97.6); d.updateMatrix(); bp.setMatrixAt(i, d.matrix); }
+      bp.count = 20; bp.name = 'GdN rue du Progres cycle pictograms (pictogrammes velo)';
+      g.add(bp);
+    }
+    // Round 458: street lamps along rue du Progrès, every 30 m, both sides.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 16; i++) { d.position.set(-160 + i * 20, 3.5, 95.6); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); d.position.set(-160 + i * 20, 3.5, 113.5); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = n; lm.name = 'GdN rue du Progres lamp posts (32)';
+      g.add(lm);
+    }
+    // Round 459: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), materials.glass, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 16; i++) { d.position.set(-160 + i * 20, 7.15, 95.6); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); d.position.set(-160 + i * 20, 7.15, 113.5); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); }
+      lh.count = n; lh.name = 'GdN rue du Progres lamp heads';
+      g.add(lh);
+    }
+    // Round 460: lamp arms.
+    {
+      const la = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 1.6), materials.dark, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 16; i++) { d.position.set(-160 + i * 20, 6.9, 96.4); d.updateMatrix(); la.setMatrixAt(n++, d.matrix); d.position.set(-160 + i * 20, 6.9, 112.7); d.updateMatrix(); la.setMatrixAt(n++, d.matrix); }
+      la.count = n; la.name = 'GdN rue du Progres lamp arms';
+      g.add(la);
+    }
+    // Round 461: lamp base flanges.
+    {
+      const lf = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.26, 0.15, 10), materials.dark, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 16; i++) { d.position.set(-160 + i * 20, 0.08, 95.6); d.updateMatrix(); lf.setMatrixAt(n++, d.matrix); d.position.set(-160 + i * 20, 0.08, 113.5); d.updateMatrix(); lf.setMatrixAt(n++, d.matrix); }
+      lf.count = n; lf.name = 'GdN rue du Progres lamp flanges';
+      g.add(lf);
+    }
+    // Round 462: enamel street plaques along the street, every 60 m.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.7, 0.12), materials.enamelBlue, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-150 + i * 45, 2.4, 95.3); d.updateMatrix(); pl.setMatrixAt(i, d.matrix); }
+      pl.count = 8; pl.name = 'GdN rue du Progres enamel plaques (plaques de rue, 8)';
+      g.add(pl);
+    }
+    // Round 463: plaque brackets.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 0.4), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-150 + i * 45, 2.4, 95.0); d.updateMatrix(); br.setMatrixAt(i, d.matrix); }
+      br.count = 8; br.name = 'GdN rue du Progres plaque brackets';
+      g.add(br);
+    }
+    // Round 464: zebra crossing at boulevard Simon Bolivar (local x ≈ +70).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.05, 14), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(66 + i * 1.2, 0.32, 103.5); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN rue du Progres zebra at bd Simon Bolivar';
+      g.add(zb);
+    }
+    // Round 465: kerb ramps at that crossing (both sides).
+    box(g, 3, 0.12, 1.4, 63, 0.36, 96.3, materials.pavingEdge, 'GdN zebra kerb ramp north');
+    box(g, 3, 0.12, 1.4, 63, 0.36, 110.7, materials.pavingEdge, 'GdN zebra kerb ramp south');
+    // Round 466: tactile strips at the crossing.
+    box(g, 3, 0.06, 0.8, 63, 0.39, 96.9, materials.pavingEdge, 'GdN zebra tactile strip north');
+    box(g, 3, 0.06, 0.8, 63, 0.39, 110.1, materials.pavingEdge, 'GdN zebra tactile strip south');
+    // Round 467: bollards at the crossing corners.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [bx, bz] of [[60, 95], [60, 112], [76, 95], [76, 112]]) { d.position.set(bx, 0.45, bz); d.updateMatrix(); bo.setMatrixAt(n++, d.matrix); }
+      bo.count = 4; bo.name = 'GdN crossing corner bollards';
+      g.add(bo);
+    }
+    // Round 468: stop line at the crossing (ligne d'effet).
+    box(g, 2.5, 0.05, 14, 78, 0.32, 103.5, materials.plaster, 'GdN rue du Progres stop line (ligne d\'effet)');
+    // Round 469: carriageway paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 17), materials.pavingEdge, 24);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 24; i++) { d.position.set(-160 + i * 20, 0.31, 103.5); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 24; pj.name = 'GdN rue du Progres carriageway joints';
+      g.add(pj);
+    }
+    // Round 470: sidewalk paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 6), materials.pavingEdge, 24);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 24; i++) { d.position.set(-160 + i * 20, 0.35, 116); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 24; pj.name = 'GdN rue du Progres sidewalk joints';
+      g.add(pj);
+    }
+    // Round 471: gully gratings along the rue du Progrès kerb.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 16);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 16; i++) { d.position.set(-155 + i * 20, 0.32, 95.2); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      gg.count = 16; gg.name = 'GdN rue du Progres gullies';
+      g.add(gg);
+    }
+    // Round 472: manholes in the carriageway.
+    {
+      const mh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 14), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-140 + i * 50, 0.31, 103.5); d.updateMatrix(); mh.setMatrixAt(i, d.matrix); }
+      mh.count = 6; mh.name = 'GdN rue du Progres manholes';
+      g.add(mh);
+    }
+    // Round 473: tree pits along the east sidewalk, 8.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-150 + i * 25, 0.4, 114); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 8; tg.name = 'GdN rue du Progres sidewalk tree grates (8)';
+      g.add(tg);
+    }
+    // Round 474: sidewalk tree trunks + crowns.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.4, 8), materials.warmStone, 8);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.8, 12, 10), materials.green, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-150 + i * 25, 2.1, 114); d.updateMatrix(); tt.setMatrixAt(i, d.matrix); d.position.set(-150 + i * 25, 5.1, 114); d.scale.set(1, 1.25, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1); }
+      tt.count = 8; tt.name = 'GdN rue du Progres sidewalk trunks';
+      tc.count = 8; tc.name = 'GdN rue du Progres sidewalk crowns';
+      g.add(tt); g.add(tc);
+    }
+    // Round 475: bus stop board on rue du Progrès (STIB 14/20/57/58/61/88 serve Gare du Nord).
+    box(g, 0.25, 2.8, 0.25, 40, 1.4, 95.4, materials.dark, 'GdN rue du Progres bus stop pole');
+    box(g, 2.2, 0.6, 0.1, 40, 2.7, 95.5, materials.enamelBlue, 'GdN bus stop sign (lignes 14 20 57 58 61 88)');
+    // Round 476: rue d'Aerschot carriageway east of the raised tracks (local z -126..-142).
+    // Heritage 24192: "Cette rue est bordée par le mur de soutènement des voies".
+    box(g, 340, 0.3, 16, 0, 0.15, -134, materials.pavingA, 'GdN rue d\'Aerschot carriageway (Aarschotstraat)');
+    // Round 477: sidewalk strip east of the carriageway.
+    box(g, 340, 0.34, 6, 0, 0.17, -146, materials.pavingB, 'GdN rue d\'Aerschot sidewalk');
+    // Round 478: carriageway kerb at the retaining wall.
+    box(g, 340, 0.22, 0.5, 0, 0.3, -126, materials.pavingEdge, 'GdN rue d\'Aerschot kerb (bordure, mur de soutènement)');
+    // Round 479: retaining wall facing on the rue d'Aerschot side — brick panels in chamfered
+    // blue-stone frames (heritage 24192: "mur de soutènement des voies, à panneaux de briques dans
+    // des encadrements biseautés en pierre bleue"), full 340 m length at z = -121.
+    {
+      const fr = new THREE.InstancedMesh(new THREE.BoxGeometry(7.4, 6.4, 0.4), materials.blueStone, 46);
+      const pn = new THREE.InstancedMesh(new THREE.BoxGeometry(6.6, 5.6, 0.25), materials.beigeBrick, 46);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 46; i++) {
+        d.position.set(-160 + i * 7.4, 4.2, -121.5);
+        d.updateMatrix(); fr.setMatrixAt(i, d.matrix);
+        d.position.set(-160 + i * 7.4, 4.2, -121.3);
+        d.updateMatrix(); pn.setMatrixAt(i, d.matrix);
+      }
+      fr.count = 46; fr.name = 'GdN rue d\'Aerschot retaining wall blue-stone frames (46 panneaux, encadrements biseautés)';
+      pn.count = 46; pn.name = 'GdN rue d\'Aerschot retaining wall brick panels (panneaux de briques)';
+      g.add(fr); g.add(pn);
+    }
+    // Round 480: blue-stone coping on the rue d'Aerschot retaining wall.
+    box(g, 340, 0.3, 1.0, 0, 7.5, -121.5, materials.blueStone, 'GdN rue d\'Aerschot wall coping (chaperon)');
+    // Round 481: wall weep holes, instanced at every other panel base.
+    {
+      const wh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 6), materials.dark, 23);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 23; i++) { d.position.set(-153 + i * 14.8, 0.4, -121.7); d.rotation.x = Math.PI / 2; d.updateMatrix(); wh.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      wh.count = 23; wh.name = 'GdN rue d\'Aerschot wall weep holes';
+      g.add(wh);
+    }
+    // Rounds 482-484: the three corridor stair entrances from rue d'Aerschot (return stairs,
+    // heritage 24192: "accessibles depuis la rue d'Aerschot, via des escaliers en retour") at x = -60, 0, +60.
+    // Round 482: entrance kiosk west (x=-60).
+    box(g, 6, 3.4, 5, -60, 1.7, -123.5, materials.paleStone, 'GdN rue d\'Aerschot corridor entrance kiosk west (x=-60)');
+    // Round 483: entrance kiosk central (x=0).
+    box(g, 6, 3.4, 5, 0, 1.7, -123.5, materials.paleStone, 'GdN rue d\'Aerschot corridor entrance kiosk central (x=0, départs)');
+    // Round 484: entrance kiosk east (x=+60).
+    box(g, 6, 3.4, 5, 60, 1.7, -123.5, materials.paleStone, 'GdN rue d\'Aerschot corridor entrance kiosk east (x=+60)');
+    // Round 485: kiosk glazed fronts.
+    for (const cx of [-60, 0, 60]) box(g, 4.4, 2.2, 0.15, cx, 1.6, -121.1, materials.glass, 'GdN corridor kiosk glazed front at x=' + cx);
+    // Round 486: kiosk roofs.
+    for (const cx of [-60, 0, 60]) box(g, 6.6, 0.3, 5.6, cx, 3.55, -123.5, materials.concrete, 'GdN corridor kiosk roof at x=' + cx);
+    // Round 487: kiosk M discs (premetro access).
+    for (const cx of [-60, 0, 60]) {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.1, 16), materials.enamelBlue, cx, 3.0, -120.9, 'GdN corridor kiosk M disc at x=' + cx);
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 488: kiosk steps down to street.
+    for (const cx of [-60, 0, 60]) box(g, 5, 0.18, 1.6, cx, 0.09, -122.8, materials.paleStone, 'GdN corridor kiosk step at x=' + cx);
+    // Round 489: rue d'Aerschot centre line.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.04, 0.15), materials.plaster, 30);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 30; i++) { d.position.set(-160 + i * 11.5, 0.31, -134); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 30; cl.name = 'GdN rue d\'Aerschot centre line';
+      g.add(cl);
+    }
+    // Round 490: edge lines.
+    box(g, 340, 0.04, 0.12, 0, 0.31, -126.8, materials.plaster, 'GdN rue d\'Aerschot edge line west');
+    box(g, 340, 0.04, 0.12, 0, 0.31, -141.2, materials.plaster, 'GdN rue d\'Aerschot edge line east');
+    // Round 491: lamps along rue d'Aerschot, every 30 m.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 22);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 11; i++) { d.position.set(-150 + i * 30, 3.5, -126.6); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); d.position.set(-150 + i * 30, 3.5, -144.5); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = n; lm.name = 'GdN rue d\'Aerschot lamp posts (22)';
+      g.add(lm);
+    }
+    // Round 492: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), materials.glass, 22);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 11; i++) { d.position.set(-150 + i * 30, 7.15, -126.6); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); d.position.set(-150 + i * 30, 7.15, -144.5); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); }
+      lh.count = n; lh.name = 'GdN rue d\'Aerschot lamp heads';
+      g.add(lh);
+    }
+    // Round 493: enamel plaques "RUE D'AERSCHOT / AARSCHOTSTRAAT", 6.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.7, 2.6), materials.enamelBlue, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-130 + i * 50, 2.4, -126.3); d.rotation.y = Math.PI / 2; d.updateMatrix(); pl.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      pl.count = 6; pl.name = 'GdN rue d\'Aerschot enamel plaques (6)';
+      g.add(pl);
+    }
+    // Round 494: zebra crossing at bd Simon Bolivar (local x ≈ +70) across rue d'Aerschot.
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(14, 0.05, 0.6), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(70, 0.32, -128 + i * 2); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN rue d\'Aerschot zebra at bd Simon Bolivar';
+      g.add(zb);
+    }
+    // Round 495: kerb ramps + tactile strips at that crossing.
+    box(g, 3, 0.12, 1.4, 70, 0.36, -126.2, materials.pavingEdge, 'GdN Aerschot zebra kerb ramp west');
+    box(g, 3, 0.12, 1.4, 70, 0.36, -141.8, materials.pavingEdge, 'GdN Aerschot zebra kerb ramp east');
+    box(g, 3, 0.06, 0.8, 70, 0.39, -125.6, materials.pavingEdge, 'GdN Aerschot tactile strip west');
+    // Round 496: the planned full station entrance on rue d'Aerschot (en.wikipedia: "la Rue
+    // d'Aerschot [aura] une entrée à part entière") — entrance frame in the retaining wall at x=+20.
+    box(g, 8, 5, 1.2, 20, 3.5, -120.9, materials.paleStone, 'GdN rue d\'Aerschot station entrance frame (entree à part entière, prevue)');
+    // Round 497: entrance glazed doors.
+    box(g, 6, 3.4, 0.2, 20, 1.9, -120.6, materials.glass, 'GdN rue d\'Aerschot entrance glazed doors');
+    // Round 498: entrance canopy.
+    box(g, 9, 0.25, 3, 20, 4.6, -119.6, materials.concrete, 'GdN rue d\'Aerschot entrance canopy');
+    // Round 499: carriageway paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 16), materials.pavingEdge, 18);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 18; i++) { d.position.set(-160 + i * 20, 0.31, -134); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 18; pj.name = 'GdN rue d\'Aerschot carriageway joints';
+      g.add(pj);
+    }
+    // Round 500: gullies + manholes on rue d'Aerschot.
+    {
+      const gg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.4), materials.dark, 10);
+      const mh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 14), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-150 + i * 33, 0.32, -126.3); d.updateMatrix(); gg.setMatrixAt(i, d.matrix); }
+      for (let i = 0; i < 5; i++) { d.position.set(-130 + i * 60, 0.31, -134); d.updateMatrix(); mh.setMatrixAt(i, d.matrix); }
+      gg.count = 10; gg.name = 'GdN rue d\'Aerschot gullies';
+      mh.count = 5; mh.name = 'GdN rue d\'Aerschot manholes';
+      g.add(gg); g.add(mh);
+    }
+    // Round 501: boulevard Simon Bolivar west approach — the boulevard "débute à l'entrée
+    // principale de la gare du Nord, rue du Progrès" (fr.wikipedia) and runs east (local -Z).
+    box(g, 26, 0.3, 120, 70, 0.15, 35, materials.pavingA, 'GdN bd Simon Bolivar west approach (depuis l\'entree principale de la gare)');
+    // Round 502: its kerbs.
+    box(g, 0.5, 0.22, 120, 57, 0.3, 35, materials.pavingEdge, 'GdN bd Simon Bolivar kerb north');
+    box(g, 0.5, 0.22, 120, 83, 0.3, 35, materials.pavingEdge, 'GdN bd Simon Bolivar kerb south');
+    // Round 503: centre line.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.04, 3), materials.plaster, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(70, 0.31, 88 - i * 6); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 20; cl.name = 'GdN bd Simon Bolivar centre line';
+      g.add(cl);
+    }
+    // Round 504: cycle lanes both sides.
+    box(g, 2.2, 0.05, 120, 58.6, 0.32, 35, materials.canvas, 'GdN bd Simon Bolivar cycle lane north');
+    box(g, 2.2, 0.05, 120, 81.4, 0.32, 35, materials.canvas, 'GdN bd Simon Bolivar cycle lane south');
+    // Round 505: road bridge over the raised tracks (z -24..-118), deck at 7.4 m.
+    box(g, 26, 0.5, 94, 70, 7.15, -71, materials.concrete, 'GdN bd Simon Bolivar rail overbridge deck (pont, tablier)');
+    // Round 506: bridge parapets.
+    box(g, 0.5, 1.1, 94, 56.5, 7.9, -71, materials.dark, 'GdN overbridge parapet north');
+    box(g, 0.5, 1.1, 94, 83.5, 7.9, -71, materials.dark, 'GdN overbridge parapet south');
+    // Round 507: bridge piers at the embankment walls.
+    box(g, 26, 7, 1.4, 70, 3.5, -23.5, materials.concrete, 'GdN overbridge pier west');
+    box(g, 26, 7, 1.4, 70, 3.5, -118.5, materials.concrete, 'GdN overbridge pier east');
+    // Round 508: west ramp up to the bridge (z -24..-6).
+    box(g, 26, 0.3, 18, 70, 0.15, -15, materials.pavingA, 'GdN overbridge west ramp');
+    // Round 509: east ramp down (z -118..-136).
+    box(g, 26, 0.3, 18, 70, 0.15, -127, materials.pavingA, 'GdN overbridge east ramp');
+    // Round 510: east approach to bd du Roi Albert II (z -136..-150).
+    box(g, 26, 0.3, 14, 70, 0.15, -143, materials.pavingA, 'GdN bd Simon Bolivar east approach (vers bd du Roi Albert II)');
+    // Round 511: Simón Bolívar bust pedestal (buste inauguré le 2 décembre 2011, fr.wikipedia bd Simon Bolivar).
+    box(g, 2.4, 1.6, 2.4, 82, 1.1, 55, materials.blueStone, 'GdN Simon Bolivar bust pedestal (buste, inaugure 2 dec 2011)');
+    // Round 512: the bust itself (bronze).
+    mesh(g, new THREE.SphereGeometry(0.55, 12, 10), materials.bronze, 82, 2.7, 55, 'GdN Simon Bolivar bust (bronze)');
+    // Round 513: bust shoulders.
+    mesh(g, new THREE.CylinderGeometry(0.7, 0.9, 0.7, 10), materials.bronze, 82, 2.1, 55, 'GdN Simon Bolivar shoulders');
+    // Round 514: pedestal plaque.
+    box(g, 1.4, 0.7, 0.1, 82, 1.5, 56.25, materials.bronze, 'GdN Bolivar pedestal plaque');
+    // Round 515: pedestal cap.
+    box(g, 2.7, 0.15, 2.7, 82, 1.95, 55, materials.blueStone, 'GdN Bolivar pedestal cap');
+    // Round 516: median strip along the boulevard west approach.
+    box(g, 2, 0.35, 118, 70, 0.17, 35, materials.green, 'GdN bd Simon Bolivar median (terre-plein central)');
+    // Round 517: median kerbs.
+    box(g, 0.4, 0.2, 118, 68.9, 0.3, 35, materials.pavingEdge, 'GdN median kerb west');
+    box(g, 0.4, 0.2, 118, 71.1, 0.3, 35, materials.pavingEdge, 'GdN median kerb east');
+    // Round 518: median shrubs, instanced every 8 m.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.8, 10, 8), materials.green, 15);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 15; i++) { d.position.set(70, 0.9, 90 - i * 8); d.updateMatrix(); sh.setMatrixAt(i, d.matrix); }
+      sh.count = 15; sh.name = 'GdN bd Simon Bolivar median shrubs (15)';
+      g.add(sh);
+    }
+    // Round 519: bd Simon Bolivar lamps, every 30 m on the south side.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(84, 3.5, 90 - i * 15); d.updateMatrix(); lm.setMatrixAt(i, d.matrix); }
+      lm.count = 8; lm.name = 'GdN bd Simon Bolivar lamp posts (8)';
+      g.add(lm);
+    }
+    // Round 520: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(84, 7.15, 90 - i * 15); d.updateMatrix(); lh.setMatrixAt(i, d.matrix); }
+      lh.count = 8; lh.name = 'GdN bd Simon Bolivar lamp heads';
+      g.add(lh);
+    }
+    // Round 521: enamel plaque "BOULEVARD SIMON BOLIVAR / SIMON BOLIVARLAAN" near the station end.
+    box(g, 2.6, 0.7, 0.12, 83.5, 2.4, 88, materials.enamelBlue, 'GdN plaque boulevard Simon Bolivar / Simon Bolivarlaan');
+    // Round 522: zebra crossing of the boulevard at the forecourt edge (z ≈ 90).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(24, 0.05, 0.6), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(70, 0.32, 84 + i * 1.6); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN bd Simon Bolivar zebra at forecourt';
+      g.add(zb);
+    }
+    // Round 523: kerb ramps + tactile at that crossing.
+    box(g, 3, 0.12, 1.2, 62, 0.36, 90, materials.pavingEdge, 'GdN bd Bolivar zebra kerb ramp west');
+    box(g, 3, 0.12, 1.2, 78, 0.36, 90, materials.pavingEdge, 'GdN bd Bolivar zebra kerb ramp east');
+    box(g, 3, 0.06, 0.8, 62, 0.39, 90, materials.pavingEdge, 'GdN bd Bolivar tactile strip west');
+    // Round 524: bollards at the boulevard/station entrance corner.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 0.9, 8), materials.dark, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const [bx, bz] of [[58, 92], [66, 92], [74, 92], [82, 92], [58, 96], [82, 96]]) { d.position.set(bx, 0.45, bz); d.updateMatrix(); bo.setMatrixAt(n++, d.matrix); }
+      bo.count = 6; bo.name = 'GdN bd Bolivar entrance bollards (6)';
+      g.add(bo);
+    }
+    // Round 525: boulevard paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 0.04, 0.07), materials.pavingEdge, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(70, 0.31, 92 - i * 6); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 20; pj.name = 'GdN bd Simon Bolivar paving joints';
+      g.add(pj);
+    }
+    // Round 526: boulevard du Roi Albert II carriageway east of the tracks (local z -150..-166),
+    // running N-S (local X) past the WTC corner (fr.wikipedia bd du Roi Albert II: de la petite
+    // Ceinture à l'avenue de l'Héliport, passant par le bd Simon Bolivar; tours Proximus n°27, North Galaxy n°33).
+    box(g, 240, 0.3, 16, -20, 0.15, -158, materials.pavingA, 'GdN bd du Roi Albert II carriageway (Koning Albert II-laan)');
+    // Round 527: sidewalks both sides.
+    box(g, 240, 0.34, 6, -20, 0.17, -149, materials.pavingB, 'GdN bd du Roi Albert II sidewalk west');
+    box(g, 240, 0.34, 6, -20, 0.17, -167, materials.pavingB, 'GdN bd du Roi Albert II sidewalk east');
+    // Round 528: kerbs.
+    box(g, 240, 0.22, 0.5, -20, 0.3, -151, materials.pavingEdge, 'GdN bd Roi Albert II kerb west');
+    box(g, 240, 0.22, 0.5, -20, 0.3, -165, materials.pavingEdge, 'GdN bd Roi Albert II kerb east');
+    // Round 529: centre line + edge lines.
+    {
+      const cl = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.04, 0.15), materials.plaster, 20);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 20; i++) { d.position.set(-140 + i * 12, 0.31, -158); d.updateMatrix(); cl.setMatrixAt(i, d.matrix); }
+      cl.count = 20; cl.name = 'GdN bd Roi Albert II centre line';
+      g.add(cl);
+    }
+    box(g, 240, 0.04, 0.12, -20, 0.31, -152.2, materials.plaster, 'GdN bd Roi Albert II edge line west');
+    box(g, 240, 0.04, 0.12, -20, 0.31, -163.8, materials.plaster, 'GdN bd Roi Albert II edge line east');
+    // Round 530: lamps every 30 m.
+    {
+      const lm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 30, 3.5, -151.6); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); d.position.set(-140 + i * 30, 3.5, -164.5); d.updateMatrix(); lm.setMatrixAt(n++, d.matrix); }
+      lm.count = n; lm.name = 'GdN bd Roi Albert II lamp posts (16)';
+      g.add(lm);
+    }
+    // Round 531: lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), materials.glass, 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 30, 7.15, -151.6); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); d.position.set(-140 + i * 30, 7.15, -164.5); d.updateMatrix(); lh.setMatrixAt(n++, d.matrix); }
+      lh.count = n; lh.name = 'GdN bd Roi Albert II lamp heads';
+      g.add(lh);
+    }
+    // Round 532: enamel plaques "BOULEVARD DU ROI ALBERT II / KONING ALBERT II-LAAN", 4.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.7, 2.8), materials.enamelBlue, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-20.6, 2.4, -140 + i * 40); d.rotation.y = Math.PI / 2; d.updateMatrix(); pl.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      pl.count = 4; pl.name = 'GdN bd Roi Albert II enamel plaques (4)';
+      g.add(pl);
+    }
+    // Round 533: tree line along bd Roi Albert II west sidewalk, 8 trees.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.4, 8), materials.warmStone, 8);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.8, 12, 10), materials.green, 8);
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        d.position.set(-140 + i * 32, 2.1, -148.6); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(-140 + i * 32, 5.1, -148.6); d.scale.set(1, 1.25, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+        d.position.set(-140 + i * 32, 0.4, -148.6); d.updateMatrix(); tg.setMatrixAt(i, d.matrix);
+      }
+      tt.count = 8; tt.name = 'GdN bd Roi Albert II trunks';
+      tc.count = 8; tc.name = 'GdN bd Roi Albert II crowns';
+      tg.count = 8; tg.name = 'GdN bd Roi Albert II tree grates';
+      g.add(tt); g.add(tc); g.add(tg);
+    }
+    // Round 534: De Lijn regional bus bays on the forecourt (30+ regional lines depart from
+    // Brussels-North, incl. R14 R15 R29 R30 R31 R40 R41 R45 R50 R60 R90 X60 126 127 128 270-272 318 410 470 714).
+    {
+      const bays = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.1, 30), materials.pavingB, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 0.4, 70); d.updateMatrix(); bays.setMatrixAt(i, d.matrix); }
+      bays.count = 4; bays.name = 'GdN De Lijn bus bays (quais De Lijn, 4)';
+      g.add(bays);
+    }
+    // Round 535: bus bay canopies.
+    for (let i = 0; i < 4; i++) box(g, 3.6, 0.2, 26, -100 + i * 8, 3.2, 70, materials.concrete, 'GdN De Lijn bay canopy ' + (i + 1));
+    // Round 536: canopy columns.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 3, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 4; i++) for (const pz of [58, 82]) { d.position.set(-100 + i * 8, 1.6, pz); d.updateMatrix(); cc.setMatrixAt(n++, d.matrix); }
+      cc.count = n; cc.name = 'GdN De Lijn bay canopy columns';
+      g.add(cc);
+    }
+    // Round 537: bus destination blinds (enamel, route numbers) on the bays.
+    {
+      const db = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.5, 0.1), materials.enamelBlue, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 2.8, 70); d.updateMatrix(); db.setMatrixAt(i, d.matrix); }
+      db.count = 4; db.name = 'GdN De Lijn destination blinds (blinds R-lignes)';
+      g.add(db);
+    }
+    // Round 538: bus stop shelter on the forecourt for STIB 14/20/57/58/61/88.
+    box(g, 10, 3, 3.4, -60, 1.7, 88, materials.glass, 'GdN STIB bus shelter (abri, lignes 14 20 57 58 61 88)');
+    box(g, 10.6, 0.25, 3.9, -60, 3.5, 88, materials.concrete, 'GdN STIB bus shelter roof');
+    // Round 539: shelter bench.
+    box(g, 6, 0.08, 0.5, -60, 0.8, 87.4, materials.warmStone, 'GdN STIB shelter bench');
+    // Round 540: coach terminal bays (Eurolines/FlixBus international coaches at the CCN node).
+    {
+      const cb = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.1, 40), materials.pavingB, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(0 + i * 8, 0.4, 45); d.updateMatrix(); cb.setMatrixAt(i, d.matrix); }
+      cb.count = 3; cb.name = 'GdN coach terminal bays (autocars internationaux Eurolines/FlixBus, 3)';
+      g.add(cb);
+    }
+    // Round 541: coach terminal canopy.
+    box(g, 22, 0.25, 42, 4, 3.6, 45, materials.concrete, 'GdN coach terminal canopy (marquise autocars)');
+    // Round 542: coach terminal sign.
+    box(g, 4, 1.0, 0.15, 4, 4.4, 45, materials.enamelBlue, 'GdN coach terminal sign (autocars)');
+    // Round 543: taxi stand on the forecourt (station de taxis, CCN node).
+    box(g, 12, 0.08, 4, 30, 0.4, 40, materials.pavingB, 'GdN taxi stand bay (station de taxis)');
+    // Round 544: taxi sign.
+    box(g, 0.3, 3, 0.3, 30, 1.8, 42.4, materials.dark, 'GdN taxi sign post');
+    box(g, 2.2, 0.7, 0.12, 30, 3.5, 42.5, materials.plaster, 'GdN taxi sign (TAXI)');
+    // Round 545: taxi stand kerb markings (yellow line).
+    box(g, 12, 0.05, 0.3, 30, 0.42, 42.2, materials.yellowCeramic, 'GdN taxi stand yellow line (ligne jaune)');
+    // Round 546: STIB bus stop road markings (bus stop zigzag / yellow box at the kerb).
+    box(g, 30, 0.05, 2, -60, 0.32, 93.5, materials.yellowCeramic, 'GdN STIB bus stop yellow box (case jaune)');
+    // Round 547: bus bay pavement joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.04, 30), materials.pavingEdge, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-103 + i * 8.5, 0.41, 70); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 8; pj.name = 'GdN bus bay joints';
+      g.add(pj);
+    }
+    // Round 548: forecourt directional sign to bus/coach/taxi stands.
+    box(g, 0.25, 3.2, 0.25, -20, 1.9, 60, materials.dark, 'GdN bus/coach/taxi sign post');
+    box(g, 3, 0.9, 0.12, -20, 3.6, 60, materials.enamelBlue, 'GdN sign bus / autocars / taxis');
+    // Round 549: forecourt bins near the bus bays.
+    {
+      const bn = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.9, 10), materials.dark, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-92 + i * 10, 0.75, 84); d.updateMatrix(); bn.setMatrixAt(i, d.matrix); }
+      bn.count = 3; bn.name = 'GdN forecourt bus-area bins';
+      g.add(bn);
+    }
+    // Round 550: forecourt tactile guidance from the portal to the bus bays.
+    box(g, 0.6, 0.06, 40, 10, 0.38, 42, materials.pavingEdge, 'GdN forecourt tactile line portal->bus bays');
+    // Round 551: premetro access kiosk on the forecourt (station Gare du Nord at level -2,
+    // fr.wikipedia Gare du Nord prémétro) — glazed kiosk with M disc.
+    box(g, 7, 3.2, 5, -30, 1.6, 50, materials.paleStone, 'GdN premetro forecourt kiosk (acces niveau -2, Gare du Nord)');
+    // Round 552: kiosk glazed front.
+    box(g, 5.6, 2.2, 0.15, -30, 1.6, 52.4, materials.glass, 'GdN premetro kiosk glazed front');
+    // Round 553: kiosk roof.
+    box(g, 7.6, 0.3, 5.6, -30, 3.35, 50, materials.concrete, 'GdN premetro kiosk roof');
+    // Round 554: kiosk M disc (lignes 3 4 25 55 — M3 from 2025, metro3.be).
+    {
+      const disc = mesh(g, new THREE.CylinderGeometry(0.5, 0.5, 0.1, 20), materials.enamelBlue, -30, 2.9, 52.6, 'GdN premetro kiosk M disc (M3 / lignes 3 4 25 55)');
+      disc.rotation.x = Math.PI / 2;
+    }
+    // Round 555: kiosk steps.
+    box(g, 6, 0.2, 1.8, -30, 0.1, 53.8, materials.paleStone, 'GdN premetro kiosk steps');
+    // Round 556: kiosk lighting strip.
+    box(g, 6.8, 0.08, 0.1, -30, 3.2, 52.5, materials.glass, 'GdN premetro kiosk lighting strip');
+    // Round 557: north forecourt paving toward the premetro tunnel exit (x -170..-120).
+    box(g, 60, 0.3, 60, -140, 0.15, 62, materials.pavingA, 'GdN north forecourt paving (vers sortie tunnel prémétro)');
+    // Round 558: north forecourt kerb.
+    box(g, 60, 0.25, 0.5, -140, 0.32, 92, materials.pavingEdge, 'GdN north forecourt kerb');
+    // Round 559: pedestrian link from forecourt to rue des Palais side (north edge, x=-170).
+    {
+      const xc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.05, 8), materials.plaster, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-168, 0.33, 50 + i * 3); d.updateMatrix(); xc.setMatrixAt(i, d.matrix); }
+      xc.count = 5; xc.name = 'GdN north link zebra (passage pieton vers rue des Palais)';
+      g.add(xc);
+    }
+    // Round 560: kerb ramps at that link.
+    box(g, 3, 0.12, 1.2, -168, 0.36, 62, materials.pavingEdge, 'GdN north link kerb ramp');
+    // Round 561: Quartier Nord pedestrian wayfinding totem on the forecourt.
+    box(g, 0.5, 3.6, 0.4, 100, 2.1, 60, materials.dark, 'GdN wayfinding totem post (quartier Nord)');
+    box(g, 0.1, 1.6, 2.6, 100, 3.6, 60, materials.enamelBlue, 'GdN wayfinding totem panel (Quartier Nord / Noordwijk)');
+    // Round 562: totem map screen.
+    box(g, 0.08, 1.0, 1.8, 100, 2.6, 60, materials.glass, 'GdN wayfinding totem map screen');
+    // Round 563: forecourt CCTV pole (camera de surveillance).
+    mesh(g, new THREE.CylinderGeometry(0.08, 0.12, 6, 8), materials.dark, -110, 3, 88, 'GdN forecourt CCTV pole');
+    // Round 564: CCTV camera head.
+    box(g, 0.5, 0.2, 0.2, -110, 6.1, 88, materials.dark, 'GdN CCTV camera head');
+    // Round 565: forecourt hydrant (borne incendie).
+    mesh(g, new THREE.CylinderGeometry(0.15, 0.18, 0.9, 10), materials.canvas, -95, 0.75, 90, 'GdN forecourt fire hydrant (borne incendie)');
+    // Round 566: hydrant cap.
+    mesh(g, new THREE.SphereGeometry(0.18, 8, 6), materials.canvas, -95, 1.25, 90, 'GdN hydrant cap');
+    // Round 567: forecourt parking payment machine? no — Villo done. → forecourt clock (horloge publique).
+    {
+      const ck = mesh(g, new THREE.CylinderGeometry(0.8, 0.8, 0.2, 24), materials.plaster, 90, 4.6, 55, 'GdN forecourt public clock (horloge publique)');
+      ck.rotation.x = Math.PI / 2;
+    }
+    // Round 568: clock pole.
+    mesh(g, new THREE.CylinderGeometry(0.1, 0.13, 4.2, 8), materials.dark, 90, 2.1, 55, 'GdN public clock pole');
+    // Round 569: clock hands.
+    box(g, 0.08, 0.5, 0.24, 90, 4.75, 55, materials.dark, 'GdN public clock hour hand');
+    box(g, 0.06, 0.7, 0.24, 90, 4.9, 55, materials.dark, 'GdN public clock minute hand');
+    // Round 570: forecourt planter rows near the hoarding.
+    {
+      const pb = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.5, 1.0), materials.blueStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-25 + i * 12, 0.55, 36); d.updateMatrix(); pb.setMatrixAt(i, d.matrix); }
+      pb.count = 6; pb.name = 'GdN forecourt planter boxes (bacs, 6)';
+      g.add(pb);
+    }
+    // Round 571: planter shrubs.
+    {
+      const sh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.5, 10, 8), materials.green, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (const ox of [-0.7, 0.7]) { d.position.set(-25 + i * 12 + ox, 1.05, 36); d.updateMatrix(); sh.setMatrixAt(n++, d.matrix); }
+      sh.count = n; sh.name = 'GdN forecourt planter shrubs';
+      g.add(sh);
+    }
+    // Round 572: forecourt wheelchair charging? no → forecourt info panel (plan du quartier).
+    box(g, 2.2, 1.4, 0.12, 105, 1.2, 75, materials.plaster, 'GdN forecourt district map panel (plan du quartier Nord)');
+    // Round 573: panel frame.
+    box(g, 2.5, 1.7, 0.1, 105, 1.2, 74.9, materials.dark, 'GdN district map panel frame');
+    // Round 574: forecourt litter bin cluster.
+    {
+      const bn = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.9, 10), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-40 + i * 15, 0.75, 36); d.updateMatrix(); bn.setMatrixAt(i, d.matrix); }
+      bn.count = 5; bn.name = 'GdN forecourt planter-line bins (5)';
+      g.add(bn);
+    }
+    // Round 575: forecourt surface water channel (caniveau) along the hoarding.
+    box(g, 140, 0.06, 0.5, 40, 0.36, 90.2, materials.dark, 'GdN forecourt hoarding drainage channel');
+    // Round 576: rue des Charbonniers paving link east from Place du Nord (x 270..332).
+    box(g, 62, 0.3, 15, 301, 0.15, 62, materials.pavingA, 'GdN rue des Charbonniers paving link');
+    // Round 577: rue des Charbonniers kerbs.
+    box(g, 62, 0.25, 0.5, 301, 0.32, 54.5, materials.pavingEdge, 'GdN rue des Charbonniers kerb north');
+    box(g, 62, 0.25, 0.5, 301, 0.32, 69.5, materials.pavingEdge, 'GdN rue des Charbonniers kerb south');
+    // Round 578: rue des Palais paving strip on the north side (z 88..96, x -170..-120).
+    box(g, 50, 0.3, 8, -145, 0.15, 92, materials.pavingB, 'GdN rue des Palais paving strip');
+    // Round 579: rue des Palais kerb.
+    box(g, 50, 0.25, 0.5, -145, 0.32, 88.2, materials.pavingEdge, 'GdN rue des Palais kerb');
+    // Round 580: enamel street plaque RUE DU PROGRES / PROGRESSSTRAAT at the forecourt corner.
+    box(g, 1.8, 0.5, 0.1, -104, 2.2, 20, materials.enamelBlue, 'GdN plaque rue du Progres / Progressstraat');
+    // Round 581: enamel street plaque RUE D'AERSCHOT / AERSCHOTSTRAAT at the south corner.
+    box(g, 1.8, 0.5, 0.1, 100, 2.2, -125, materials.enamelBlue, "GdN plaque rue d'Aerschot / Aerschotstraat");
+    // Round 582: plaque boulevard Simon Bolivar / Simon Bolivarlaan at x=70.
+    box(g, 1.8, 0.5, 0.1, 70, 2.2, -20, materials.enamelBlue, 'GdN plaque bd Simon Bolivar / Simon Bolivarlaan');
+    // Round 583: plaque boulevard du Roi Albert II / Koning Albert II-laan.
+    box(g, 2.2, 0.5, 0.1, 40, 2.2, -151, materials.enamelBlue, 'GdN plaque bd Roi Albert II / Koning Albert II-laan');
+    // Round 584: plaque rue des Charbonniers.
+    box(g, 1.6, 0.5, 0.1, 272, 2.2, 56, materials.enamelBlue, 'GdN plaque rue des Charbonniers');
+    // Round 585: zebra crossing at the forecourt entrance over rue du Progres (stripes along z).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.05, 21), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-24 + i * 6, 0.33, 105.5); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN zebra forecourt x rue du Progres';
+      g.add(zb);
+    }
+    // Round 586: zebra crossing at Place du Nord over rue du Progres.
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.05, 21), materials.plaster, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(200 + i * 6, 0.33, 105.5); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 10; zb.name = 'GdN zebra Place du Nord x rue du Progres';
+      g.add(zb);
+    }
+    // Round 587: zebra crossing over bd Simon Bolivar at the rue du Progres junction (stripes along x).
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(21, 0.05, 0.7), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(70, 0.33, 97 + i * 2.4); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 8; zb.name = 'GdN zebra bd Bolivar x rue du Progres';
+      g.add(zb);
+    }
+    // Round 588: kerb ramps at the three crossings.
+    box(g, 3, 0.12, 1.4, 0, 0.36, 94.6, materials.pavingEdge, 'GdN kerb ramp forecourt crossing');
+    box(g, 3, 0.12, 1.4, 230, 0.36, 94.6, materials.pavingEdge, 'GdN kerb ramp Place du Nord crossing');
+    box(g, 1.4, 0.12, 3, 69.4, 0.36, 105.5, materials.pavingEdge, 'GdN kerb ramp bd Bolivar crossing');
+    // Round 589: stop sign (STOP) at the rue des Charbonniers junction.
+    cylinder(g, 0.06, 0.08, 3, 272, 1.5, 70.5, materials.dark, 8).name = 'GdN stop sign pole (STOP)';
+    {
+      const st = mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.08, 8), materials.canvas, 272, 3.2, 70.5, 'GdN stop sign (STOP) rue des Charbonniers');
+      st.rotation.x = Math.PI / 2;
+    }
+    // Round 590: yield sign (priorite a droite) at the Place du Nord west corner.
+    cylinder(g, 0.06, 0.08, 3, 196, 1.5, 40, materials.dark, 8).name = 'GdN yield sign pole';
+    {
+      const ys = mesh(g, new THREE.CylinderGeometry(0.5, 0.5, 0.06, 3), materials.plaster, 196, 3.1, 40, 'GdN yield sign (priorite a droite)');
+      ys.rotation.x = Math.PI / 2; ys.rotation.z = Math.PI;
+    }
+    // Round 591: one-way arrow signs (sens unique) along rue du Progres.
+    {
+      const ow = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.35, 0.08), materials.enamelBlue, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-60 + i * 40, 2.6, 116.5); d.updateMatrix(); ow.setMatrixAt(i, d.matrix); }
+      ow.count = 4; ow.name = 'GdN one-way signs (sens unique, rue du Progres)';
+      g.add(ow);
+    }
+    // Round 592: no-entry sign (acces interdit) at the bd Roi Albert II service entry.
+    cylinder(g, 0.06, 0.08, 2.4, 20, 1.2, -150.5, materials.dark, 8).name = 'GdN no-entry sign pole';
+    {
+      const ne = mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.06, 20), materials.canvas, 20, 2.4, -150.5, 'GdN no-entry sign (acces interdit) bd Roi Albert II');
+      ne.rotation.x = Math.PI / 2;
+    }
+    // Round 593: bus lane marking (BUS) on rue du Progres.
+    box(g, 30, 0.05, 1.2, -40, 0.33, 113, materials.plaster, 'GdN bus lane marking (BUS) rue du Progres');
+    // Round 594: cycle lane (piste cyclable) red strip along bd Roi Albert II.
+    box(g, 180, 0.05, 2, 40, 0.33, -165, materials.canvas, 'GdN cycle lane strip bd Roi Albert II (piste cyclable)');
+    // Round 595: cycle pictograms along that lane.
+    {
+      const cp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.05, 0.9), materials.plaster, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-50 + i * 18, 0.34, -165); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 8; cp.name = 'GdN cycle pictograms bd Roi Albert II';
+      g.add(cp);
+    }
+    // Round 596: parking lines along the south side of rue du Progres.
+    {
+      const pk = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.04, 5), materials.plaster, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-90 + i * 6, 0.32, 96.8); d.updateMatrix(); pk.setMatrixAt(i, d.matrix); }
+      pk.count = 12; pk.name = 'GdN parking lines rue du Progres';
+      g.add(pk);
+    }
+    // Round 597: loading zone markings (zone de livraison) on rue du Progres near Place du Nord.
+    box(g, 12, 0.05, 3, 150, 0.33, 100, materials.ochre, 'GdN loading zone markings (zone de livraison) rue du Progres');
+    // Round 598: street manholes (trappes) on the Quartier Nord streets.
+    {
+      const mh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.4, 0.05, 14), materials.dark, 8);
+      const d = new THREE.Object3D();
+      const pts = [[-40, 100], [0, 108], [60, 100], [230, 50], [270, 62], [70, 105], [-145, 92], [40, -155]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.32, z); d.updateMatrix(); mh.setMatrixAt(i, d.matrix); });
+      mh.count = 8; mh.name = 'GdN street manholes (trappes)';
+      g.add(mh);
+    }
+    // Round 599: kerb gullies (avaloirs) along rue du Progres.
+    {
+      const gu = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.04, 0.3), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 20, 0.32, 94.6); d.updateMatrix(); gu.setMatrixAt(i, d.matrix); }
+      gu.count = 8; gu.name = 'GdN kerb gullies (avaloirs)';
+      g.add(gu);
+    }
+    // Round 600: bollards (potelets) along the forecourt hoarding line.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.9, 8), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-100 + i * 18, 0.45, 92); d.updateMatrix(); bo.setMatrixAt(i, d.matrix); }
+      bo.count = 12; bo.name = 'GdN forecourt bollards (potelets)';
+      g.add(bo);
+    }
+    // Round 601: forecourt paving joints (dalles) grid.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 60), materials.pavingEdge, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-90 + i * 20, 0.31, 45); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 10; pj.name = 'GdN forecourt paving joints';
+      g.add(pj);
+    }
+    // Round 602: raised planters (jardinieres) along the esplanade.
+    {
+      const jp = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.6, 1.2), materials.blueStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 0.6, 20); d.updateMatrix(); jp.setMatrixAt(i, d.matrix); }
+      jp.count = 6; jp.name = 'GdN forecourt raised planters (jardinieres)';
+      g.add(jp);
+    }
+    // Round 603: planter trees (trunks + crowns).
+    {
+      const pt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 2.2, 8), materials.warmStone, 6);
+      const pc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.3, 10, 8), materials.green, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) {
+        d.position.set(-80 + i * 32, 1.7, 20); d.updateMatrix(); pt.setMatrixAt(i, d.matrix);
+        d.position.set(-80 + i * 32, 3.4, 20); d.updateMatrix(); pc.setMatrixAt(i, d.matrix);
+      }
+      pt.count = 6; pt.name = 'GdN forecourt planter tree trunks';
+      pc.count = 6; pc.name = 'GdN forecourt planter tree crowns';
+      g.add(pt); g.add(pc);
+    }
+    // Round 604: forecourt benches (assises) facing the facade.
+    {
+      const bn = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.08, 0.6), materials.warmStone, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-60 + i * 40, 0.55, 30); d.updateMatrix(); bn.setMatrixAt(i, d.matrix); }
+      bn.count = 4; bn.name = 'GdN forecourt benches';
+      g.add(bn);
+    }
+    // Round 605: bench backs.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.5, 0.08), materials.warmStone, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-60 + i * 40, 0.85, 29.6); d.updateMatrix(); bb.setMatrixAt(i, d.matrix); }
+      bb.count = 4; bb.name = 'GdN forecourt bench backs';
+      g.add(bb);
+    }
+    // Round 606: tactile guidance strip (bandes podotactiles) at the main portal.
+    box(g, 20, 0.06, 2, 0, 0.4, 8, materials.pavingEdge, 'GdN portal tactile paving strip (bandes podotactiles)');
+    // Round 607: rue du Progres lamp posts.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 8, 8), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 4, 93.8); d.updateMatrix(); lp.setMatrixAt(i, d.matrix); }
+      lp.count = 8; lp.name = 'GdN rue du Progres lamp posts';
+      g.add(lp);
+    }
+    // Round 608: rue du Progres lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 8.15, 93.8); d.updateMatrix(); lh.setMatrixAt(i, d.matrix); }
+      lh.count = 8; lh.name = 'GdN rue du Progres lamp heads';
+      g.add(lh);
+    }
+    // Round 609: rue d'Aerschot lamps (posts + heads) along the retaining wall.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 8);
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        d.position.set(-100 + i * 28, 3.5, -125.8); d.updateMatrix(); lp.setMatrixAt(i, d.matrix);
+        d.position.set(-100 + i * 28, 7.15, -125.8); d.updateMatrix(); lh.setMatrixAt(i, d.matrix);
+      }
+      lp.count = 8; lp.name = "GdN rue d'Aerschot lamp posts";
+      lh.count = 8; lh.name = "GdN rue d'Aerschot lamp heads";
+      g.add(lp); g.add(lh);
+    }
+    // Round 610: bd Simon Bolivar lamps.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 8, 8), materials.dark, 8);
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        d.position.set(68.8, 4, -140 + i * 28); d.updateMatrix(); lp.setMatrixAt(i, d.matrix);
+        d.position.set(68.8, 8.15, -140 + i * 28); d.updateMatrix(); lh.setMatrixAt(i, d.matrix);
+      }
+      lp.count = 8; lp.name = 'GdN bd Bolivar lamp posts';
+      lh.count = 8; lh.name = 'GdN bd Bolivar lamp heads';
+      g.add(lp); g.add(lh);
+    }
+    // Round 611: bd Roi Albert II lamps.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 8, 8), materials.dark, 8);
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) {
+        d.position.set(-100 + i * 28, 4, -149.8); d.updateMatrix(); lp.setMatrixAt(i, d.matrix);
+        d.position.set(-100 + i * 28, 8.15, -149.8); d.updateMatrix(); lh.setMatrixAt(i, d.matrix);
+      }
+      lp.count = 8; lp.name = 'GdN bd Albert II lamp posts';
+      lh.count = 8; lh.name = 'GdN bd Albert II lamp heads';
+      g.add(lp); g.add(lh);
+    }
+    // Round 612: bench on Place du Nord (seat + back).
+    box(g, 2, 0.08, 0.6, 250, 0.55, 40, materials.warmStone, 'GdN Place du Nord bench seat');
+    box(g, 2, 0.5, 0.08, 250, 0.85, 39.7, materials.warmStone, 'GdN Place du Nord bench back');
+    // Round 613: cycle racks (arceaux a velos) on Place du Nord.
+    {
+      const ar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.75, 0.55), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(205 + i * 0.9, 0.4, 84); d.updateMatrix(); ar.setMatrixAt(i, d.matrix); }
+      ar.count = 8; ar.name = 'GdN Place du Nord cycle racks (arceaux)';
+      g.add(ar);
+    }
+    // Round 614: cafe terrace platform on the rue du Progres sidewalk (terrasse).
+    box(g, 30, 0.15, 5, 135, 0.4, 92.5, materials.pavingB, 'GdN rue du Progres cafe terrace platform');
+    // Round 615: terrace tables (tops + legs).
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.5, 0.06, 12), materials.plaster, 3);
+      const tl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.07, 0.75, 8), materials.dark, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) {
+        d.position.set(125 + i * 8, 0.85, 92.5); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(125 + i * 8, 0.48, 92.5); d.updateMatrix(); tl.setMatrixAt(i, d.matrix);
+      }
+      tt.count = 3; tt.name = 'GdN cafe terrace tables';
+      tl.count = 3; tl.name = 'GdN cafe terrace table legs';
+      g.add(tt); g.add(tl);
+    }
+    // Round 616: terrace umbrella (parasol).
+    cylinder(g, 0.05, 0.07, 2.2, 135, 1.3, 92.5, materials.dark, 8).name = 'GdN cafe terrace umbrella pole';
+    mesh(g, new THREE.ConeGeometry(1.6, 0.7, 12), materials.canvas, 135, 2.6, 92.5, 'GdN cafe terrace umbrella');
+    // Round 617: terrace chairs.
+    {
+      const ch = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.06, 0.45), materials.warmStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(124 + (i % 3) * 8, 0.5, 90.8 + Math.floor(i / 3) * 3); d.updateMatrix(); ch.setMatrixAt(i, d.matrix); }
+      ch.count = 6; ch.name = 'GdN cafe terrace chairs';
+      g.add(ch);
+    }
+    // Round 618: newsstand kiosk (kiosque a journaux) on rue du Progres.
+    box(g, 3, 2.6, 2.4, 170, 1.6, 93, materials.gobertange, 'GdN newsstand kiosk (kiosque a journaux) rue du Progres');
+    // Round 619: newsstand roof.
+    box(g, 3.4, 0.2, 2.8, 170, 3.0, 93, materials.slate, 'GdN newsstand kiosk roof');
+    // Round 620: phone booth (cabine telephonique) on the forecourt.
+    box(g, 1.1, 2.4, 1.1, -70, 1.5, 88, materials.glass, 'GdN phone booth (cabine telephonique) forecourt');
+    box(g, 1.3, 0.15, 1.3, -70, 2.8, 88, materials.enamelBlue, 'GdN phone booth frame');
+    // Round 621: Morris advertising column (colonne Morris) on Place du Nord.
+    mesh(g, new THREE.CylinderGeometry(0.55, 0.6, 3.2, 14), materials.green, 222, 1.9, 44, 'GdN advertising column (colonne Morris) Place du Nord');
+    // Round 622: poster panels (affiches) on the NOR.Bruxsels hoarding.
+    {
+      const af = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 1.8, 0.06), materials.plaster, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-90 + i * 20, 1.9, 90.5); d.updateMatrix(); af.setMatrixAt(i, d.matrix); }
+      af.count = 10; af.name = 'GdN hoarding poster panels (affiches)';
+      g.add(af);
+    }
+    // Round 623: hoarding panel seams.
+    {
+      const hs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 3, 0.06), materials.dark, 16);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 16; i++) { d.position.set(-100 + i * 13.4, 1.5, 90.4); d.updateMatrix(); hs.setMatrixAt(i, d.matrix); }
+      hs.count = 16; hs.name = 'GdN hoarding panel seams';
+      g.add(hs);
+    }
+    // Round 624: NOR.Bruxsels construction site sign on the hoarding (CCN demolished 2024).
+    box(g, 6, 1.6, 0.15, 20, 1.9, 90.6, materials.enamelBlue, 'GdN NOR.Bruxsels chantier site sign');
+    // Round 625: tower crane on the CCN site (mast + jib + counter-jib + hoist + hook).
+    cylinder(g, 0.6, 0.8, 40, 60, 20, 55, materials.ochre, 10).name = 'GdN CCN site tower crane mast';
+    box(g, 0.8, 0.8, 28, 60, 40.5, 41, materials.ochre, 'GdN tower crane jib');
+    box(g, 0.8, 0.8, 10, 60, 40.5, 69, materials.dark, 'GdN tower crane counter-jib');
+    cylinder(g, 0.02, 0.02, 12, 60, 34, 41, materials.dark, 6).name = 'GdN tower crane hoist cable';
+    box(g, 0.6, 0.8, 0.6, 60, 27.5, 41, materials.canvas, 'GdN tower crane hook block');
+    // Round 626: forecourt paving joints, cross direction.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(190, 0.04, 0.08), materials.pavingEdge, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(0, 0.31, 10 + i * 8); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 8; pj.name = 'GdN forecourt paving joints cross';
+      g.add(pj);
+    }
+    // Round 627: Place du Nord paving joints.
+    {
+      const pj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 56), materials.pavingEdge, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(200 + i * 10, 0.31, 62); d.updateMatrix(); pj.setMatrixAt(i, d.matrix); }
+      pj.count = 8; pj.name = 'GdN Place du Nord paving joints';
+      g.add(pj);
+    }
+    // Round 628: rue du Progres asphalt joints.
+    {
+      const aj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 21), materials.dark, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 0.32, 105.5); d.updateMatrix(); aj.setMatrixAt(i, d.matrix); }
+      aj.count = 9; aj.name = 'GdN rue du Progres asphalt joints';
+      g.add(aj);
+    }
+    // Round 629: kerb chamfer strips along the forecourt hoarding kerb.
+    {
+      const kc = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.05, 0.3), materials.pavingEdge, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(-90 + i * 30, 0.37, 92); d.updateMatrix(); kc.setMatrixAt(i, d.matrix); }
+      kc.count = 7; kc.name = 'GdN forecourt kerb chamfers';
+      g.add(kc);
+    }
+    // Round 630: tactile guidance strips at the three zebra crossing ends.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.06, 0.6), materials.pavingEdge, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-12, 12, 230]) for (const cz of [95.5, 115.5]) { d.position.set(cx, 0.36, cz); d.updateMatrix(); tg.setMatrixAt(n++, d.matrix); }
+      tg.count = n; tg.name = 'GdN zebra tactile strips (guidage)';
+      g.add(tg);
+    }
+    // Round 631: lamp head brackets under the rue du Progres heads.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.08, 0.08), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 7.9, 93.8); d.updateMatrix(); br.setMatrixAt(i, d.matrix); }
+      br.count = 8; br.name = 'GdN lamp head brackets';
+      g.add(br);
+    }
+    // Round 632: lamp base flanges on all Quartier Nord lamp posts.
+    {
+      const fl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 10), materials.dark, 32);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 0.33, 93.8); d.updateMatrix(); fl.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 0.3, -125.8); d.updateMatrix(); fl.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(68.8, 0.3, -140 + i * 28); d.updateMatrix(); fl.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 0.3, -149.8); d.updateMatrix(); fl.setMatrixAt(n++, d.matrix); }
+      fl.count = n; fl.name = 'GdN lamp base flanges';
+      g.add(fl);
+    }
+    // Round 633: lamp arms reaching over the rue du Progres carriageway.
+    {
+      const la = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 2), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 7.9, 94.8); d.updateMatrix(); la.setMatrixAt(i, d.matrix); }
+      la.count = 8; la.name = 'GdN rue du Progres lamp arms';
+      g.add(la);
+    }
+    // Round 634: hoarding kick plates at the base.
+    {
+      const kp = new THREE.InstancedMesh(new THREE.BoxGeometry(13, 0.3, 0.1), materials.dark, 16);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 16; i++) { d.position.set(-100 + i * 13.4, 0.15, 90.4); d.updateMatrix(); kp.setMatrixAt(i, d.matrix); }
+      kp.count = 16; kp.name = 'GdN hoarding kick plates';
+      g.add(kp);
+    }
+    // Round 635: chantier gate panel + handle in the hoarding.
+    box(g, 4, 3, 0.12, -20, 1.5, 90.6, materials.dark, 'GdN chantier gate panel (porte de chantier)');
+    box(g, 0.2, 0.8, 0.06, -21.2, 1.5, 90.7, materials.canvas, 'GdN chantier gate handle');
+    // Round 636: lids on the planter-line bins.
+    {
+      const bl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 10), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-40 + i * 15, 1.22, 36); d.updateMatrix(); bl.setMatrixAt(i, d.matrix); }
+      bl.count = 5; bl.name = 'GdN forecourt bin lids';
+      g.add(bl);
+    }
+    // Round 637: tree pit grilles around the Place du Nord plane trees.
+    {
+      const tp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.06, 1.8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      const pts = [[206, 50], [254, 50], [206, 74], [254, 74]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.34, z); d.updateMatrix(); tp.setMatrixAt(i, d.matrix); });
+      tp.count = 4; tp.name = 'GdN Place du Nord tree pit grilles';
+      g.add(tp);
+    }
+    // Round 638: tree pit borders (bordures d'arbre).
+    {
+      const tb = new THREE.InstancedMesh(new THREE.BoxGeometry(2.0, 0.12, 2.0), materials.blueStone, 4);
+      const d = new THREE.Object3D();
+      const pts = [[206, 50], [254, 50], [206, 74], [254, 74]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.33, z); d.updateMatrix(); tb.setMatrixAt(i, d.matrix); });
+      tb.count = 4; tb.name = 'GdN Place du Nord tree pit borders';
+      g.add(tb);
+    }
+    // Round 639: cable/inspection covers (plaques de visite) at the facade base.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.05, 0.8), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 0.3, 1.5); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); }
+      cc.count = 6; cc.name = 'GdN facade cable covers (plaques)';
+      g.add(cc);
+    }
+    // Round 640: anti-slip studs at the forecourt zebra stripe ends.
+    {
+      const zs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.08, 0.2), materials.plaster, 16);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-24 + i * 6, 0.36, 95.2); d.updateMatrix(); zs.setMatrixAt(i, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(-24 + i * 6, 0.36, 115.8); d.updateMatrix(); zs.setMatrixAt(8 + i, d.matrix); }
+      zs.count = 16; zs.name = 'GdN zebra end studs (rivets antiderapants)';
+      g.add(zs);
+    }
+    // Round 641: stop line (ligne d'arret) before the forecourt zebra.
+    box(g, 21, 0.06, 0.5, 0, 0.33, 96, materials.plaster, "GdN stop line (ligne d'arret) forecourt x rue du Progres");
+    // Round 642: give-way shark teeth (dents de requin) at the Place du Nord north kerb.
+    {
+      const dt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.25, 0.05, 3), materials.plaster, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(190 + i * 1.2, 0.32, 35); d.updateMatrix(); dt.setMatrixAt(i, d.matrix); }
+      dt.count = 6; dt.name = 'GdN give-way shark teeth (dents de requin)';
+      g.add(dt);
+    }
+    // Round 643: bus stop line (ligne d'arret bus) at the STIB shelter.
+    box(g, 0.5, 0.05, 10, -60, 0.34, 88, materials.plaster, 'GdN bus stop line (ligne bus) STIB');
+    // Round 644: taxi stand ground marking.
+    box(g, 3, 0.05, 1, 30, 0.43, 40, materials.plaster, 'GdN taxi stand ground marking (TAXI)');
+    // Round 645: PMR disabled parking bay (marking + sign).
+    box(g, 3, 0.05, 5, 100, 0.33, 98, materials.enamelBlue, 'GdN PMR disabled bay marking (PMR)');
+    cylinder(g, 0.06, 0.08, 2.6, 103.5, 1.3, 96.5, materials.dark, 8).name = 'GdN PMR sign post';
+    box(g, 0.8, 0.6, 0.08, 103.5, 2.7, 96.5, materials.plaster, 'GdN PMR sign panel');
+    // Round 646: EV charging station (borne de recharge) on the forecourt + screen.
+    box(g, 0.6, 1.6, 0.4, -20, 1.1, 30, materials.dark, 'GdN EV charging station (borne de recharge) forecourt');
+    box(g, 0.4, 0.5, 0.05, -20, 1.5, 29.8, materials.glass, 'GdN EV charger screen');
+    // Round 647: charging cable coil + plug.
+    mesh(g, new THREE.TorusGeometry(0.15, 0.03, 6, 12), materials.dark, -19.5, 0.5, 30.3, 'GdN EV charging cable').rotation.x = Math.PI / 2;
+    box(g, 0.15, 0.25, 0.1, -19.5, 0.65, 30.3, materials.canvas, 'GdN EV charging plug');
+    // Round 648: bike repair station (borne de reparation velo) on Place du Nord.
+    cylinder(g, 0.05, 0.07, 1.2, 215, 0.6, 80, materials.dark, 8).name = 'GdN bike repair stand post (borne de reparation)';
+    box(g, 0.2, 0.5, 0.15, 215, 1.0, 80.2, materials.canvas, 'GdN bike repair pump');
+    // Round 649: legs of the district map panel.
+    {
+      const lg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.9, 0.08), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(104.3, 0.75, 75); d.updateMatrix(); lg.setMatrixAt(0, d.matrix);
+      d.position.set(105.7, 0.75, 75); d.updateMatrix(); lg.setMatrixAt(1, d.matrix);
+      lg.count = 2; lg.name = 'GdN district map panel legs';
+      g.add(lg);
+    }
+    // Round 650: shop awnings (marquises) on the rue du Progres north frontage.
+    {
+      const aw = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.12, 1.4), materials.canvas, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 3.4, 117.8); d.updateMatrix(); aw.setMatrixAt(i, d.matrix); }
+      aw.count = 6; aw.name = 'GdN rue du Progres shop awnings (marquises)';
+      g.add(aw);
+    }
+    // Round 651: rue d'Aerschot paving joints.
+    {
+      const aj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 20), materials.dark, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 0.32, -136); d.updateMatrix(); aj.setMatrixAt(i, d.matrix); }
+      aj.count = 9; aj.name = "GdN rue d'Aerschot paving joints";
+      g.add(aj);
+    }
+    // Round 652: bd Simon Bolivar asphalt joints + median kerb.
+    {
+      const ab = new THREE.InstancedMesh(new THREE.BoxGeometry(14, 0.04, 0.08), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(70, 0.32, -145 + i * 28); d.updateMatrix(); ab.setMatrixAt(i, d.matrix); }
+      ab.count = 6; ab.name = 'GdN bd Bolivar asphalt joints';
+      g.add(ab);
+    }
+    box(g, 0.5, 0.2, 150, 70, 0.4, -75, materials.pavingEdge, 'GdN bd Bolivar median kerb');
+    // Round 653: bd Roi Albert II asphalt joints.
+    {
+      const aa = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 17), materials.dark, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 0.32, -158.5); d.updateMatrix(); aa.setMatrixAt(i, d.matrix); }
+      aa.count = 9; aa.name = 'GdN bd Albert II asphalt joints';
+      g.add(aa);
+    }
+    // Round 654: Place du Nord kerb chamfers.
+    {
+      const kc = new THREE.InstancedMesh(new THREE.BoxGeometry(20, 0.05, 0.3), materials.pavingEdge, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(210 + i * 20, 0.37, 34.5); d.updateMatrix(); kc.setMatrixAt(i, d.matrix); }
+      kc.count = 4; kc.name = 'GdN Place du Nord kerb chamfers';
+      g.add(kc);
+    }
+    // Round 655: rue des Charbonniers paving joints.
+    {
+      const cj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 15), materials.pavingEdge, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(275 + i * 10, 0.31, 62); d.updateMatrix(); cj.setMatrixAt(i, d.matrix); }
+      cj.count = 6; cj.name = 'GdN rue des Charbonniers paving joints';
+      g.add(cj);
+    }
+    // Round 656: expansion joints around the main portal.
+    {
+      const ej = new THREE.InstancedMesh(new THREE.BoxGeometry(24, 0.05, 0.6), materials.dark, 1);
+      const d = new THREE.Object3D();
+      d.position.set(0, 0.32, 2); d.updateMatrix(); ej.setMatrixAt(0, d.matrix);
+      ej.count = 1; ej.name = 'GdN portal expansion joints';
+      g.add(ej);
+      box(g, 0.6, 0.05, 6, -12, 0.32, 5, materials.dark, 'GdN portal expansion joint west');
+      box(g, 0.6, 0.05, 6, 12, 0.32, 5, materials.dark, 'GdN portal expansion joint east');
+    }
+    // Round 657: plinth shadow gap at the facade base.
+    box(g, 210, 0.15, 0.3, 0, 0.075, 0.2, materials.dark, 'GdN facade plinth shadow gap');
+    // Round 658: hoarding top cap rail.
+    box(g, 210, 0.12, 0.35, 0, 3.06, 90.5, materials.dark, 'GdN hoarding top cap rail');
+    // Round 659: hoarding braces (contreventements) behind the panels.
+    {
+      const hb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 2.6, 0.1), materials.dark, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 26.8, 1.3, 90.9); d.updateMatrix(); hb.setMatrixAt(i, d.matrix); }
+      hb.count = 9; hb.name = 'GdN hoarding braces (contreventements)';
+      g.add(hb);
+    }
+    // Round 660: frames around the hoarding posters.
+    {
+      const pf = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 1.9, 0.04), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-90 + i * 20, 1.9, 90.55); d.updateMatrix(); pf.setMatrixAt(i, d.matrix); }
+      pf.count = 10; pf.name = 'GdN hoarding poster frames';
+      g.add(pf);
+    }
+    // Round 661: posts of the NOR.Bruxsels site sign.
+    {
+      const sp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.06, 2, 8), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(17, 1.0, 90.8); d.updateMatrix(); sp.setMatrixAt(0, d.matrix);
+      d.position.set(23, 1.0, 90.8); d.updateMatrix(); sp.setMatrixAt(1, d.matrix);
+      sp.count = 2; sp.name = 'GdN site sign posts';
+      g.add(sp);
+    }
+    // Round 662: tower crane base (socle) + outriggers.
+    box(g, 4, 1.2, 4, 60, 0.6, 55, materials.concrete, 'GdN tower crane base (socle)');
+    {
+      const ou = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.3, 0.5), materials.dark, 4);
+      const d = new THREE.Object3D();
+      const pts = [[60, 55], [57.5, 55], [62.5, 55], [60, 57.5], [60, 52.5]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.3, z); d.updateMatrix(); ou.setMatrixAt(i, d.matrix); });
+      ou.count = 4; ou.name = 'GdN crane outriggers';
+      g.add(ou);
+    }
+    // Round 663: crane cab.
+    box(g, 1.6, 1.4, 1.6, 60, 41.2, 55, materials.glass, 'GdN tower crane cab');
+    // Round 664: crane warning beacon (feu rouge).
+    mesh(g, new THREE.SphereGeometry(0.12, 8, 6), materials.canvas, 60, 41.3, 55, 'GdN crane beacon (feu rouge)');
+    // Round 665: mobile chantier barrier near the gate + legs.
+    box(g, 2.4, 0.9, 0.08, -20, 0.75, 88.5, materials.canvas, 'GdN chantier barrier (barriere mobile)');
+    box(g, 0.15, 0.6, 0.5, -21, 0.3, 88.5, materials.dark, 'GdN barrier leg west');
+    box(g, 0.15, 0.6, 0.5, -19, 0.3, 88.5, materials.dark, 'GdN barrier leg east');
+    // Round 666: traffic cones (plots de chantier) by the gate.
+    {
+      const tc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.3, 0.7, 8), materials.canvas, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-25 + i * 2.5, 0.35, 87); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); }
+      tc.count = 6; tc.name = 'GdN traffic cones (plots de chantier)';
+      g.add(tc);
+    }
+    // Round 667: temporary pedestrian walkway (passage provisoire) to rue du Progres.
+    box(g, 3, 0.1, 30, -8, 0.35, 75, materials.pavingB, 'GdN temporary pedestrian walkway (passage provisoire)');
+    // Round 668: walkway fence posts.
+    {
+      const wf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), materials.dark, 16);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) {
+        d.position.set(-9.5, 0.85, 61 + i * 4); d.updateMatrix(); wf.setMatrixAt(n++, d.matrix);
+        d.position.set(-6.5, 0.85, 61 + i * 4); d.updateMatrix(); wf.setMatrixAt(n++, d.matrix);
+      }
+      wf.count = n; wf.name = 'GdN walkway fence posts';
+      g.add(wf);
+    }
+    // Round 669: walkway roof.
+    box(g, 3.4, 0.08, 30, -8, 2.5, 75, materials.slate, 'GdN walkway roof');
+    // Round 670: direction arrow signs on the walkway fence.
+    {
+      const ws = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.3, 0.06), materials.enamelBlue, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-8, 2.0, 66 + i * 8); d.updateMatrix(); ws.setMatrixAt(i, d.matrix); }
+      ws.count = 3; ws.name = 'GdN walkway arrow signs (sens de passage)';
+      g.add(ws);
+    }
+    // Round 671: light bollards (bollards lumineux) along the forecourt edge.
+    {
+      const bl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.11, 1.0, 8), materials.dark, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 0.5, 88); d.updateMatrix(); bl.setMatrixAt(i, d.matrix); }
+      bl.count = 11; bl.name = 'GdN forecourt light bollards (bollards lumineux)';
+      g.add(bl);
+    }
+    // Round 672: reflector strips on those bollards.
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.12, 0.06), materials.plaster, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 0.75, 88); d.updateMatrix(); br.setMatrixAt(i, d.matrix); }
+      br.count = 11; br.name = 'GdN bollard reflectors';
+      g.add(br);
+    }
+    // Round 673: bilingual name cartouche above the main portal.
+    box(g, 14, 1.6, 0.3, 0, 13, 0.15, materials.enamelBlue, 'GdN portal name cartouche (GARE DU NORD / NOORDSTATION)');
+    // Round 674: zone 30 sign (pole + disc + red ring) at the forecourt entry.
+    cylinder(g, 0.06, 0.08, 3, -105, 1.5, 94, materials.dark, 8).name = 'GdN zone 30 sign pole';
+    {
+      const z3 = mesh(g, new THREE.CylinderGeometry(0.5, 0.5, 0.06, 20), materials.plaster, -105, 3.2, 94, 'GdN zone 30 sign (limite 30)');
+      z3.rotation.x = Math.PI / 2;
+      mesh(g, new THREE.TorusGeometry(0.42, 0.05, 6, 20), materials.canvas, -105, 3.2, 94.04, 'GdN zone 30 sign red ring').rotation.x = Math.PI / 2;
+    }
+    // Round 675: ZONE 30 road marking.
+    box(g, 2, 0.05, 6, -100, 0.33, 100, materials.plaster, 'GdN ZONE 30 road marking');
+    // Round 676: shop glazing (vitrines) on the rue du Progres north frontage.
+    {
+      const vg = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 2.2, 0.1), materials.glass, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 1.4, 117.5); d.updateMatrix(); vg.setMatrixAt(i, d.matrix); }
+      vg.count = 6; vg.name = 'GdN rue du Progres shop glazing (vitrines)';
+      g.add(vg);
+    }
+    // Round 677: shop doors.
+    {
+      const sd = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 2.4, 0.12), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-64 + i * 32, 1.5, 117.4); d.updateMatrix(); sd.setMatrixAt(i, d.matrix); }
+      sd.count = 6; sd.name = 'GdN rue du Progres shop doors';
+      g.add(sd);
+    }
+    // Round 678: generic shop sign bands (enseignes, no brand logos).
+    {
+      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 0.6, 0.15), materials.plaster, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 3.2, 117.5); d.updateMatrix(); sb.setMatrixAt(i, d.matrix); }
+      sb.count = 6; sb.name = 'GdN rue du Progres shop sign bands (enseignes)';
+      g.add(sb);
+    }
+    // Round 679: facade downlight spots (spots encastrés) washing the west facade at night.
+    {
+      const dl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 0.15), materials.glass, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-100 + i * 20, 9.5, 0.3); d.updateMatrix(); dl.setMatrixAt(i, d.matrix); }
+      dl.count = 11; dl.name = 'GdN facade downlight spots';
+      g.add(dl);
+    }
+    // Round 680: downlight brackets.
+    {
+      const db = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.4, 0.2), materials.dark, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-100 + i * 20, 9.2, 0.25); d.updateMatrix(); db.setMatrixAt(i, d.matrix); }
+      db.count = 11; db.name = 'GdN downlight brackets';
+      g.add(db);
+    }
+    // Round 681: forecourt surface drains (avaloirs de surface) grid.
+    {
+      const sd = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.25, 0.04, 10), materials.dark, 18);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { d.position.set(-80 + i * 32, 0.32, 25 + j * 20); d.updateMatrix(); sd.setMatrixAt(n++, d.matrix); }
+      sd.count = n; sd.name = 'GdN forecourt surface drains';
+      g.add(sd);
+    }
+    // Round 682: trench drain grilles (caniveaux) across the forecourt.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(20, 0.05, 0.4), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-75 + i * 50, 0.33, 45); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 4; tg.name = 'GdN forecourt trench drain grilles';
+      g.add(tg);
+    }
+    // Round 683: premetro kiosk door frame + handle.
+    box(g, 1.4, 2.2, 0.1, -30, 1.3, 52.5, materials.dark, 'GdN premetro kiosk door frame');
+    box(g, 0.06, 0.5, 0.06, -29.5, 1.3, 52.62, materials.gold, 'GdN premetro kiosk door handle');
+    // Round 684: Place du Nord surface drains.
+    {
+      const pd = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.25, 0.04, 10), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { d.position.set(210 + i * 20, 0.32, 40 + j * 20); d.updateMatrix(); pd.setMatrixAt(n++, d.matrix); }
+      pd.count = n; pd.name = 'GdN Place du Nord surface drains';
+      g.add(pd);
+    }
+    // Round 685: bd Simon Bolivar central reservation shrubs (massif central).
+    {
+      const ms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.6, 8, 6), materials.green, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(70, 0.75, -140 + i * 24); d.updateMatrix(); ms.setMatrixAt(i, d.matrix); }
+      ms.count = 7; ms.name = 'GdN bd Bolivar central reservation shrubs (massif central)';
+      g.add(ms);
+    }
+    // Round 686: pedestrian refuge (refuge central) at the bd Bolivar crossing + tactile surface.
+    box(g, 2, 0.15, 6, 70, 0.4, 105.5, materials.pavingB, 'GdN bd Bolivar pedestrian refuge (refuge central)');
+    box(g, 1.8, 0.06, 5.8, 70, 0.48, 105.5, materials.pavingEdge, 'GdN refuge tactile surface');
+    // Round 687: noise barrier (ecran anti-bruit) panels along bd Roi Albert II.
+    {
+      const nb = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 2.2, 0.12), materials.glass, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 1.4, -150.3); d.updateMatrix(); nb.setMatrixAt(i, d.matrix); }
+      nb.count = 9; nb.name = 'GdN bd Albert II noise barrier panels (ecran anti-bruit)';
+      g.add(nb);
+    }
+    // Round 688: noise barrier posts.
+    {
+      const np = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 2.4, 0.15), materials.dark, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 1.5, -150.3); d.updateMatrix(); np.setMatrixAt(i, d.matrix); }
+      np.count = 9; np.name = 'GdN noise barrier posts';
+      g.add(np);
+    }
+    // Round 689: stair railings (garde-corps) at the three rue d'Aerschot corridor kiosks.
+    {
+      const gr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.9, 3), materials.dark, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (const ox of [-2.4, 2.4]) { d.position.set(cx + ox, 0.6, -123.5); d.updateMatrix(); gr.setMatrixAt(n++, d.matrix); }
+      gr.count = n; gr.name = "GdN rue d'Aerschot stair railings (garde-corps)";
+      g.add(gr);
+    }
+    // Round 690: ventilation grilles high on the retaining wall.
+    {
+      const vg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 0.4, 0.1), materials.dark, 22);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 22; i++) { d.position.set(-160 + i * 15, 6.2, -121.2); d.updateMatrix(); vg.setMatrixAt(i, d.matrix); }
+      vg.count = 22; vg.name = 'GdN retaining wall ventilation grilles';
+      g.add(vg);
+    }
+    // Round 691: chamfer strips on the coping (chaperons biseautés).
+    {
+      const cp = new THREE.InstancedMesh(new THREE.BoxGeometry(20, 0.08, 0.3), materials.blueStone, 17);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 17; i++) { d.position.set(-160 + i * 20, 7.66, -121.5); d.updateMatrix(); cp.setMatrixAt(i, d.matrix); }
+      cp.count = 17; cp.name = 'GdN retaining wall coping chamfers (chaperons biseautes)';
+      g.add(cp);
+    }
+    // Round 692: barbacane (weep) pipes under the coping.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.08, 0.5, 8), materials.dark, 17);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 17; i++) { d.position.set(-150 + i * 20, 6.9, -121.3); d.rotation.x = Math.PI / 2; d.updateMatrix(); bb.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      bb.count = 17; bb.name = 'GdN retaining wall barbacane pipes';
+      g.add(bb);
+    }
+    // Round 693: luggage trolleys (chariots) clustered near the portal.
+    {
+      const lt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.5, 0.9), materials.canvas, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-15 + i * 1.1, 0.55, 20); d.updateMatrix(); lt.setMatrixAt(i, d.matrix); }
+      lt.count = 6; lt.name = 'GdN forecourt luggage trolleys (chariots)';
+      g.add(lt);
+    }
+    // Round 694: trolley return station (consigne chariots) + roof.
+    box(g, 2, 1.2, 1, -12, 0.9, 20, materials.dark, 'GdN trolley return station (consigne chariots)');
+    box(g, 2.2, 0.15, 1.2, -12, 1.6, 20, materials.concrete, 'GdN trolley station roof');
+    // Round 695: emergency exit signs (sortie de secours) flanking the portal.
+    box(g, 1.6, 0.5, 0.12, -11, 10, 0.2, materials.green, 'GdN emergency exit sign west (sortie de secours)');
+    box(g, 1.6, 0.5, 0.12, 11, 10, 0.2, materials.green, 'GdN emergency exit sign east (sortie de secours)');
+    // Round 696: short zebra from the forecourt to the premetro kiosk.
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.05, 12), materials.plaster, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-33 + i * 3, 0.33, 48); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 5; zb.name = 'GdN zebra forecourt x premetro kiosk';
+      g.add(zb);
+    }
+    // Round 697: tactile strip in front of the premetro kiosk.
+    box(g, 7.4, 0.06, 0.5, -30, 0.38, 52.9, materials.pavingEdge, 'GdN premetro kiosk tactile strip');
+    // Round 698: pedestrian refuge on rue du Progres at the bus stop.
+    box(g, 2, 0.15, 8, -60, 0.4, 105.5, materials.pavingB, 'GdN rue du Progres pedestrian refuge (refuge) bus stop');
+    // Round 699: banner poles (mats de banniere) on Place du Nord.
+    {
+      const bp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.06, 4, 8), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(200, 2, 38); d.updateMatrix(); bp.setMatrixAt(0, d.matrix);
+      d.position.set(260, 2, 86); d.updateMatrix(); bp.setMatrixAt(1, d.matrix);
+      bp.count = 2; bp.name = 'GdN Place du Nord banner poles (mats de banniere)';
+      g.add(bp);
+    }
+    // Round 700: coach layover markings (stationnement autocars) on bd Roi Albert II.
+    box(g, 10, 0.05, 3, 40, 0.33, -153, materials.ochre, 'GdN coach layover markings (stationnement autocars) bd Albert II');
+    // Round 701: granite sett patch (paves) around the main portal.
+    box(g, 24, 0.08, 12, 0, 0.34, 6, materials.warmStone, 'GdN forecourt granite setts (paves) portal zone');
+    // Round 702: sett joint lines in that patch.
+    {
+      const st = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 12), materials.dark, 10);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 10; i++) { d.position.set(-10.8 + i * 2.4, 0.35, 6); d.updateMatrix(); st.setMatrixAt(i, d.matrix); }
+      st.count = 10; st.name = 'GdN sett joint lines (paves)';
+      g.add(st);
+    }
+    // Round 703: sett ring around the Au Solstice sculpture.
+    mesh(g, new THREE.TorusGeometry(4.6, 0.4, 6, 24), materials.warmStone, 230, 0.33, 62, 'GdN Place du Nord sett ring (paves autour Au Solstice)').rotation.x = Math.PI / 2;
+    // Round 704: sett strip along the rue du Progres south frontage.
+    box(g, 200, 0.06, 1.5, 0, 0.33, 94, materials.warmStone, 'GdN rue du Progres sett strip (paves)');
+    // Round 705: kerb blocks (bordures) along rue du Progres south side.
+    {
+      const kb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.22, 0.3), materials.pavingEdge, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-100 + i * 5, 0.31, 94.2); d.updateMatrix(); kb.setMatrixAt(i, d.matrix); }
+      kb.count = 40; kb.name = 'GdN rue du Progres kerb blocks';
+      g.add(kb);
+    }
+    // Round 706: kerb block joints.
+    {
+      const kj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.2, 0.32), materials.dark, 40);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 40; i++) { d.position.set(-97.5 + i * 5, 0.31, 94.2); d.updateMatrix(); kj.setMatrixAt(i, d.matrix); }
+      kj.count = 40; kj.name = 'GdN kerb block joints';
+      g.add(kj);
+    }
+    // Round 707: centre-line road studs (plots retroreflechissants) on rue du Progres.
+    {
+      const rs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.06, 0.15), materials.plaster, 21);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 21; i++) { d.position.set(-100 + i * 10, 0.34, 105.5); d.updateMatrix(); rs.setMatrixAt(i, d.matrix); }
+      rs.count = 21; rs.name = 'GdN rue du Progres centre studs (plots)';
+      g.add(rs);
+    }
+    // Round 708: centre studs on bd Roi Albert II.
+    {
+      const rs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.06, 0.15), materials.plaster, 21);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 21; i++) { d.position.set(-100 + i * 10, 0.34, -158.5); d.updateMatrix(); rs.setMatrixAt(i, d.matrix); }
+      rs.count = 21; rs.name = 'GdN bd Albert II centre studs (plots)';
+      g.add(rs);
+    }
+    // Round 709: centre studs on bd Simon Bolivar.
+    {
+      const rs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.06, 0.15), materials.plaster, 13);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 13; i++) { d.position.set(70, 0.34, -140 + i * 12); d.updateMatrix(); rs.setMatrixAt(i, d.matrix); }
+      rs.count = 13; rs.name = 'GdN bd Bolivar centre studs (plots)';
+      g.add(rs);
+    }
+    // Round 710: dashed centre line (pointilles) on rue du Progres.
+    {
+      const dc = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.04, 0.12), materials.plaster, 34);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 34; i++) { d.position.set(-100 + i * 6, 0.33, 105.5); d.updateMatrix(); dc.setMatrixAt(i, d.matrix); }
+      dc.count = 34; dc.name = 'GdN rue du Progres dashed centre line (pointilles)';
+      g.add(dc);
+    }
+    // Round 711: dashed centre line on bd Roi Albert II.
+    {
+      const dc = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.04, 0.12), materials.plaster, 34);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 34; i++) { d.position.set(-100 + i * 6, 0.33, -158.5); d.updateMatrix(); dc.setMatrixAt(i, d.matrix); }
+      dc.count = 34; dc.name = 'GdN bd Albert II dashed centre line';
+      g.add(dc);
+    }
+    // Round 712: edge lines on rue des Charbonniers.
+    box(g, 60, 0.04, 0.12, 301, 0.31, 56.5, materials.plaster, 'GdN rue des Charbonniers edge line north');
+    box(g, 60, 0.04, 0.12, 301, 0.31, 67.5, materials.plaster, 'GdN rue des Charbonniers edge line south');
+    // Round 713: no-parking zigzag (zigzag jaune) at the forecourt entry.
+    {
+      const zz = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.04, 0.5), materials.ochre, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-30 + i * 3, 0.33, 99); d.updateMatrix(); zz.setMatrixAt(i, d.matrix); }
+      zz.count = 5; zz.name = 'GdN no-parking zigzag (zigzag jaune) forecourt entry';
+      g.add(zz);
+    }
+    // Round 714: fire-lane X marking (croix) near the hydrant.
+    mesh(g, new THREE.BoxGeometry(2.4, 0.05, 0.4), materials.canvas, -95, 0.34, 99.5, 'GdN fire lane X bar 1').rotation.z = 0.7;
+    mesh(g, new THREE.BoxGeometry(2.4, 0.05, 0.4), materials.canvas, -95, 0.34, 99.5, 'GdN fire lane X bar 2').rotation.z = -0.7;
+    // Round 715: fire lane marking (interdit de stationner) along the hydrant zone.
+    box(g, 8, 0.05, 1.5, -95, 0.335, 97, materials.ochre, 'GdN fire lane marking (interdit de stationner) hydrant zone');
+    // Round 716: hydrant marker sign (panneau borne incendie, H) + pole.
+    cylinder(g, 0.05, 0.07, 2.2, -95, 1.1, 91.8, materials.dark, 8).name = 'GdN hydrant marker sign pole (panneau borne)';
+    box(g, 0.7, 0.5, 0.08, -95, 2.3, 91.8, materials.canvas, 'GdN hydrant marker sign (H) borne incendie');
+    // Round 717: underground hydrant cover (plaque bouche incendie) by the kerb.
+    box(g, 0.6, 0.05, 0.4, -95, 0.33, 93, materials.canvas, 'GdN underground hydrant cover (plaque bouche incendie)');
+    // Round 718: gas valve covers (couvercles vanne gaz).
+    {
+      const gv = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 8), materials.ochre, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 40, 0.32, 110); d.updateMatrix(); gv.setMatrixAt(i, d.matrix); }
+      gv.count = 6; gv.name = 'GdN gas valve covers (couvercles gaz)';
+      g.add(gv);
+    }
+    // Round 719: telecom chamber covers (tampons telecom).
+    {
+      const tc = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.05, 0.7), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-60 + i * 40, 0.32, 108); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); }
+      tc.count = 5; tc.name = 'GdN telecom chamber covers (tampons)';
+      g.add(tc);
+    }
+    // Round 720: electricity chamber covers.
+    {
+      const ec = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.05, 0.6), materials.ochre, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-40 + i * 40, 0.32, 112); d.updateMatrix(); ec.setMatrixAt(i, d.matrix); }
+      ec.count = 5; ec.name = 'GdN electricity chamber covers';
+      g.add(ec);
+    }
+    // Round 721: water valve covers (vannes eau).
+    {
+      const wv = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 8), materials.enamelBlue, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-20 + i * 40, 0.32, 110); d.updateMatrix(); wv.setMatrixAt(i, d.matrix); }
+      wv.count = 5; wv.name = 'GdN water valve covers (vannes eau)';
+      g.add(wv);
+    }
+    // Round 722: survey markers (reperes geodesiques) brass discs.
+    {
+      const sm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 0.04, 8), materials.gold, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-90 + i * 45, 0.32, 62); d.updateMatrix(); sm.setMatrixAt(i, d.matrix); }
+      sm.count = 5; sm.name = 'GdN survey markers (reperes geodesiques)';
+      g.add(sm);
+    }
+    // Round 723: tree stakes (tuteurs) on the young bd Albert II trees.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1.6, 0.08), materials.warmStone, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 32 + 0.4, 0.8, -148.9); d.updateMatrix(); tt.setMatrixAt(i, d.matrix); }
+      tt.count = 8; tt.name = 'GdN tree stakes (tuteurs) bd Albert II';
+      g.add(tt);
+    }
+    // Round 724: tree watering bags (sacs d'arrosage) at the trunks.
+    {
+      const wb = new THREE.InstancedMesh(new THREE.TorusGeometry(0.25, 0.12, 6, 12), materials.canvas, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 32, 0.35, -148.6); d.updateMatrix(); wb.setMatrixAt(i, d.matrix); }
+      wb.count = 8; wb.name = 'GdN tree watering bags (sacs arrosage)';
+      g.add(wb);
+    }
+    // Round 725: hedge (haie) along the bd Albert II noise barrier foot.
+    {
+      const ha = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.8, 0.6), materials.green, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 0.7, -149.5); d.updateMatrix(); ha.setMatrixAt(i, d.matrix); }
+      ha.count = 9; ha.name = 'GdN bd Albert II hedge (haie) at noise barrier';
+      g.add(ha);
+    }
+    // Round 726: STIB shelter back frame.
+    box(g, 10, 3, 0.15, -60, 1.7, 89.65, materials.dark, 'GdN STIB shelter back frame');
+    // Round 727: STIB shelter route map (plan des lignes 14 20 57 58 61 88).
+    box(g, 2.4, 1.2, 0.08, -63, 1.9, 89.6, materials.enamelBlue, 'GdN STIB shelter route map (plan des lignes)');
+    // Round 728: STIB shelter timetable case (horaires).
+    box(g, 1.2, 0.9, 0.08, -57, 1.8, 89.6, materials.plaster, 'GdN STIB shelter timetable case (horaires)');
+    // Round 729: benches at the four De Lijn bays.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 0.08, 0.5), materials.warmStone, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 0.5, 70); d.updateMatrix(); bb.setMatrixAt(i, d.matrix); }
+      bb.count = 4; bb.name = 'GdN De Lijn bay benches';
+      g.add(bb);
+    }
+    // Round 730: luggage lockers (consignes) at the coach terminal.
+    {
+      const lk = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.8, 0.5), materials.dark, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-2 + i * 0.55, 1.2, 24); d.updateMatrix(); lk.setMatrixAt(i, d.matrix); }
+      lk.count = 12; lk.name = 'GdN coach terminal luggage lockers (consignes, 12)';
+      g.add(lk);
+    }
+    // Round 731: coach check-in desk (guichet autocars).
+    box(g, 4, 1.1, 1.5, 4, 0.85, 66, materials.paleStone, 'GdN coach check-in desk (guichet autocars)');
+    // Round 732: departure board (tableau des departs) + posts.
+    box(g, 6, 1.8, 0.15, 4, 3.2, 66, materials.dark, 'GdN coach departure board (tableau des departs)');
+    {
+      const dp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.08, 2.4, 8), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(2, 1.2, 66); d.updateMatrix(); dp.setMatrixAt(0, d.matrix);
+      d.position.set(6, 1.2, 66); d.updateMatrix(); dp.setMatrixAt(1, d.matrix);
+      dp.count = 2; dp.name = 'GdN departure board posts';
+      g.add(dp);
+    }
+    // Round 733: taxi queue barrier (posts + rail) at the taxi stand.
+    {
+      const tp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1, 0.08), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(24 + i * 3, 0.5, 42); d.updateMatrix(); tp.setMatrixAt(i, d.matrix); }
+      tp.count = 4; tp.name = 'GdN taxi queue posts';
+      g.add(tp);
+    }
+    box(g, 10, 0.06, 0.06, 28.5, 1, 42, materials.dark, "GdN taxi queue rail (file d'attente)");
+    // Round 734: pedestrian island (ilot central) on the forecourt.
+    box(g, 3, 0.18, 30, -10, 0.39, 45, materials.pavingB, 'GdN forecourt pedestrian island (ilot central)');
+    // Round 735: tactile strip along the esplanade edge.
+    box(g, 210, 0.06, 0.6, 0, 0.4, 0.6, materials.pavingEdge, 'GdN esplanade edge tactile strip (bande podotactile)');
+    // Round 736: expansion joint at the esplanade edge.
+    box(g, 210, 0.05, 0.15, 0, 0.36, 0.45, materials.dark, 'GdN esplanade edge expansion joint');
+    // Round 737: Wallace fountain column (fontaine) on Place du Nord.
+    cylinder(g, 0.25, 0.35, 3, 245, 1.8, 55, materials.green, 12).name = 'GdN Wallace fountain column (fontaine) Place du Nord';
+    // Round 738: fountain basin + rim.
+    mesh(g, new THREE.CylinderGeometry(1.2, 1.35, 0.5, 20), materials.green, 245, 0.5, 55, 'GdN Wallace fountain basin');
+    mesh(g, new THREE.TorusGeometry(1.2, 0.12, 8, 20), materials.green, 245, 0.55, 55, 'GdN Wallace fountain basin rim').rotation.x = Math.PI / 2;
+    // Round 739: fountain water disc.
+    mesh(g, new THREE.CylinderGeometry(1.05, 1.05, 0.06, 20), materials.glass, 245, 0.72, 55, 'GdN Wallace fountain water');
+    // Round 740: flexible delineator posts (balises souples) along the bd Albert II cycle lane.
+    {
+      const dp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 6), materials.canvas, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 0.45, -164); d.updateMatrix(); dp.setMatrixAt(i, d.matrix); }
+      dp.count = 11; dp.name = 'GdN cycle lane delineator posts (balises souples)';
+      g.add(dp);
+    }
+    // Round 741: reflectors on the delineator posts.
+    {
+      const dr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.15, 0.08), materials.plaster, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 0.8, -164); d.updateMatrix(); dr.setMatrixAt(i, d.matrix); }
+      dr.count = 11; dr.name = 'GdN delineator reflectors';
+      g.add(dr);
+    }
+    // Round 742: bus-stop H markings at the four De Lijn bays.
+    {
+      const hm = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.04, 1), materials.plaster, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 0.34, 70); d.updateMatrix(); hm.setMatrixAt(i, d.matrix); }
+      hm.count = 4; hm.name = 'GdN bus bay H markings (arret de bus)';
+      g.add(hm);
+    }
+    // Round 743: STIB shelter roof front + back trims.
+    box(g, 10.6, 0.1, 0.15, -60, 3.6, 86.2, materials.dark, 'GdN STIB shelter roof front trim');
+    box(g, 10.6, 0.1, 0.15, -60, 3.6, 89.8, materials.dark, 'GdN STIB shelter roof back trim');
+    // Round 744: coach terminal canopy columns.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.12, 3.4, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      const pts = [[-7, 24], [15, 24], [-7, 66], [15, 66]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 1.7, z); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); });
+      cc.count = 4; cc.name = 'GdN coach canopy columns';
+      g.add(cc);
+    }
+    // Round 745: taxi stand canopy (marquise) + columns.
+    box(g, 12, 0.2, 4, 30, 3.2, 40, materials.concrete, 'GdN taxi stand canopy (marquise)');
+    {
+      const tcx = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.11, 3.1, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      const pts = [[24.5, 38.2], [35.5, 38.2], [24.5, 41.8], [35.5, 41.8]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 1.55, z); d.updateMatrix(); tcx.setMatrixAt(i, d.matrix); });
+      tcx.count = 4; tcx.name = 'GdN taxi canopy columns';
+      g.add(tcx);
+    }
+    // Round 746: covered walkway (passerelle couverte) columns from forecourt to Place du Nord.
+    {
+      const wc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.18, 4, 8), materials.paleStone, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(112 + i * 12, 2, 40); d.updateMatrix(); wc.setMatrixAt(i, d.matrix); }
+      wc.count = 7; wc.name = 'GdN covered walkway columns (passerelle vers Place du Nord)';
+      g.add(wc);
+    }
+    // Round 747: covered walkway roof.
+    box(g, 84, 0.2, 6, 148, 4.1, 40, materials.slate, 'GdN covered walkway roof');
+    // Round 748: lighting strip under the walkway roof.
+    box(g, 80, 0.06, 0.15, 148, 3.9, 40, materials.glass, 'GdN covered walkway lighting strip');
+    // Round 749: amphitheatre steps south of the Au Solstice pedestal.
+    box(g, 10, 0.3, 0.8, 230, 0.45, 66, materials.paleStone, 'GdN Au Solstice amphitheatre step 1');
+    box(g, 10, 0.25, 0.8, 230, 0.32, 66.9, materials.paleStone, 'GdN Au Solstice amphitheatre step 2');
+    box(g, 10, 0.2, 0.8, 230, 0.2, 67.8, materials.paleStone, 'GdN Au Solstice amphitheatre step 3');
+    // Round 750: granite border (bordure) along the esplanade.
+    box(g, 210, 0.1, 0.4, 0, 0.35, 1.2, materials.warmStone, 'GdN esplanade granite border (bordure)');
+    // Round 751: window sills (appuis) on the rue du Progres frontage.
+    {
+      const ws = new THREE.InstancedMesh(new THREE.BoxGeometry(6.2, 0.1, 0.2), materials.blueStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 0.35, 117.6); d.updateMatrix(); ws.setMatrixAt(i, d.matrix); }
+      ws.count = 6; ws.name = 'GdN rue du Progres window sills (appuis)';
+      g.add(ws);
+    }
+    // Round 752: shop door thresholds (seuils).
+    {
+      const th = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.06, 0.3), materials.blueStone, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-64 + i * 32, 0.32, 117.3); d.updateMatrix(); th.setMatrixAt(i, d.matrix); }
+      th.count = 6; th.name = 'GdN shop door thresholds (seuils)';
+      g.add(th);
+    }
+    // Round 753: rainwater downpipes (descentes EP) on the frontage.
+    {
+      const dp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.07, 6, 8), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(-96 + i * 32, 3, 117.7); d.updateMatrix(); dp.setMatrixAt(i, d.matrix); }
+      dp.count = 7; dp.name = 'GdN frontage downpipes (descentes EP)';
+      g.add(dp);
+    }
+    // Round 754: downpipe brackets (colliers).
+    {
+      const br = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.06, 0.25), materials.dark, 14);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 7; i++) for (const by of [1.5, 4.5]) { d.position.set(-96 + i * 32, by, 117.75); d.updateMatrix(); br.setMatrixAt(n++, d.matrix); }
+      br.count = n; br.name = 'GdN downpipe brackets (colliers)';
+      g.add(br);
+    }
+    // Round 755: forecourt info totem screen.
+    box(g, 1.2, 2, 0.1, 40, 2.2, 88, materials.glass, 'GdN forecourt info totem screen');
+    // Round 756: info totem column + base.
+    box(g, 0.3, 1, 0.3, 40, 1.5, 88, materials.dark, 'GdN info totem column');
+    box(g, 1.6, 1.2, 0.5, 40, 0.6, 88, materials.dark, 'GdN info totem base');
+    // Round 757: Place du Nord information panel + legs.
+    box(g, 2.5, 1.5, 0.12, 200, 1.3, 88, materials.plaster, 'GdN Place du Nord information panel');
+    {
+      const lg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.8, 0.08), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(199, 0.7, 88); d.updateMatrix(); lg.setMatrixAt(0, d.matrix);
+      d.position.set(201, 0.7, 88); d.updateMatrix(); lg.setMatrixAt(1, d.matrix);
+      lg.count = 2; lg.name = 'GdN info panel legs';
+      g.add(lg);
+    }
+    // Round 758: forecourt lighting control cabinet (coffret eclairage).
+    box(g, 1, 1.8, 0.6, -50, 1.2, 88.5, materials.dark, 'GdN forecourt lighting control cabinet (coffret)');
+    // Round 759: cabinet door.
+    box(g, 0.8, 1.5, 0.05, -50, 1.2, 88.2, materials.blueStone, 'GdN control cabinet door');
+    // Round 760: zebra across rue d'Aerschot at the central corridor kiosk.
+    {
+      const zb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.05, 16), materials.plaster, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-4.5 + i * 3, 0.32, -134); d.updateMatrix(); zb.setMatrixAt(i, d.matrix); }
+      zb.count = 4; zb.name = "GdN zebra rue d'Aerschot x kiosk central";
+      g.add(zb);
+    }
+    // Round 761: kerb ramps at that crossing.
+    box(g, 3, 0.12, 1.2, 0, 0.36, -125.6, materials.pavingEdge, 'GdN kerb ramp Aerschot crossing south');
+    box(g, 3, 0.12, 1.2, 0, 0.36, -142.4, materials.pavingEdge, 'GdN kerb ramp Aerschot crossing north');
+    // Round 762: shop roller shutters (rideaux metalliques).
+    {
+      const rs = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 2.2, 0.08), materials.slate, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-64 + i * 32, 1.4, 117.45); d.updateMatrix(); rs.setMatrixAt(i, d.matrix); }
+      rs.count = 6; rs.name = 'GdN shop roller shutters (rideaux metalliques)';
+      g.add(rs);
+    }
+    // Round 763: shutter side guides.
+    {
+      const sg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 2.4, 0.1), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (const ox of [-0.9, 0.9]) { d.position.set(-64 + i * 32 + ox, 1.4, 117.4); d.updateMatrix(); sg.setMatrixAt(n++, d.matrix); }
+      sg.count = n; sg.name = 'GdN shutter side guides';
+      g.add(sg);
+    }
+    // Round 764: kiss & ride drop-off zone marking (depose-minute) on rue du Progres.
+    box(g, 10, 0.05, 3, 60, 0.33, 100, materials.ochre, 'GdN kiss & ride zone (depose-minute) rue du Progres');
+    // Round 765: depose-minute sign + pole.
+    cylinder(g, 0.06, 0.08, 2.6, 66, 1.3, 94, materials.dark, 8).name = 'GdN depose-minute sign pole';
+    box(g, 1.4, 0.7, 0.08, 66, 2.7, 94, materials.enamelBlue, 'GdN depose-minute sign (15 min)');
+    // Round 766: Place du Nord paving field joints.
+    {
+      const fj = new THREE.InstancedMesh(new THREE.BoxGeometry(80, 0.04, 0.08), materials.pavingEdge, 4);
+      const d = new THREE.Object3D();
+      for (let j = 0; j < 4; j++) { d.position.set(230, 0.31, 42 + j * 12); d.updateMatrix(); fj.setMatrixAt(j, d.matrix); }
+      fj.count = 4; fj.name = 'GdN Place du Nord field joints';
+      g.add(fj);
+    }
+    // Round 767: light bollard heads (tetes lumineuses).
+    {
+      const bh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 8, 6), materials.glass, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 1.05, 88); d.updateMatrix(); bh.setMatrixAt(i, d.matrix); }
+      bh.count = 11; bh.name = 'GdN light bollard heads (tetes lumineuses)';
+      g.add(bh);
+    }
+    // Round 768: light bollard bases.
+    {
+      const bb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.16, 0.1, 8), materials.dark, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 0.32, 88); d.updateMatrix(); bb.setMatrixAt(i, d.matrix); }
+      bb.count = 11; bb.name = 'GdN light bollard bases';
+      g.add(bb);
+    }
+    // Round 769: north service door (porte de service) in the facade.
+    box(g, 2, 2.6, 0.15, -98, 1.3, 0.2, materials.dark, 'GdN north service door (porte de service)');
+    // Round 770: service door handle + kick plate.
+    box(g, 0.08, 0.5, 0.08, -97.4, 1.3, 0.3, materials.gold, 'GdN service door handle');
+    box(g, 1.8, 0.3, 0.18, -98, 0.25, 0.2, materials.blueStone, 'GdN service door kick plate');
+    // Round 771: ashtray tops (cendriers) on the planter-line bins.
+    {
+      const cd = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.1, 0.05, 8), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-40 + i * 15, 1.24, 36); d.updateMatrix(); cd.setMatrixAt(i, d.matrix); }
+      cd.count = 5; cd.name = 'GdN bin ashtray tops (cendriers)';
+      g.add(cd);
+    }
+    // Round 772: pedestrian-zone signs (zone pietonne) at the Place du Nord entries.
+    {
+      const zp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.08, 2.6, 8), materials.dark, 2);
+      const zd = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.5, 0.5, 0.06, 20), materials.enamelBlue, 2);
+      const d = new THREE.Object3D();
+      const pts = [[192, 60], [268, 88]];
+      pts.forEach(([x, z], i) => {
+        d.position.set(x, 1.3, z); d.rotation.set(0, 0, 0); d.updateMatrix(); zp.setMatrixAt(i, d.matrix);
+        d.position.set(x, 2.7, z); d.rotation.set(Math.PI / 2, 0, 0); d.updateMatrix(); zd.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0);
+      });
+      zp.count = 2; zp.name = 'GdN zone pietonne sign poles';
+      zd.count = 2; zd.name = 'GdN zone pietonne signs (zone pedestrianale)';
+      g.add(zp); g.add(zd);
+    }
+    // Round 773: central medallion (medaillon) on Place du Nord.
+    mesh(g, new THREE.CylinderGeometry(0.8, 0.8, 0.04, 20), materials.gold, 230, 0.33, 40, 'GdN Place du Nord central medallion (medaillon)');
+    // Round 774: bus shelter (abri De Lijn) on bd Roi Albert II + roof.
+    box(g, 6, 2.6, 2, 0, 1.6, -152, materials.glass, 'GdN bd Albert II bus shelter (abri De Lijn)');
+    box(g, 6.5, 0.2, 2.5, 0, 3, -152, materials.concrete, 'GdN bd Albert II shelter roof');
+    // Round 775: shelter bench + timetable.
+    box(g, 4, 0.08, 0.5, 0, 0.5, -152.8, materials.warmStone, 'GdN bd Albert II shelter bench');
+    box(g, 1, 0.8, 0.08, -2.8, 1.7, -152.9, materials.plaster, 'GdN bd Albert II shelter timetable (horaires)');
+    // Round 776: tactile strips at the De Lijn bay entries.
+    {
+      const ts = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.06, 0.6), materials.pavingEdge, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 0.42, 86); d.updateMatrix(); ts.setMatrixAt(i, d.matrix); }
+      ts.count = 4; ts.name = 'GdN De Lijn bay tactile strips';
+      g.add(ts);
+    }
+    // Round 777: coach bay number signs (quais autocars 1-3) on the canopy fascia.
+    {
+      const cs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.6, 0.08), materials.enamelBlue, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(i * 8, 3.45, 24.1); d.updateMatrix(); cs.setMatrixAt(i, d.matrix); }
+      cs.count = 3; cs.name = 'GdN coach bay number signs (quais autocars 1-3)';
+      g.add(cs);
+    }
+    // Round 778: coach bay ground numbers.
+    {
+      const gn = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.04, 0.8), materials.plaster, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(i * 8, 0.34, 45); d.updateMatrix(); gn.setMatrixAt(i, d.matrix); }
+      gn.count = 3; gn.name = 'GdN coach bay ground numbers';
+      g.add(gn);
+    }
+    // Round 779: taxi roof sign (TAXI) on the stand canopy.
+    box(g, 2.2, 0.5, 0.1, 30, 3.55, 40, materials.enamelBlue, 'GdN taxi roof sign (TAXI)');
+    // Round 780: direction arrows painted on the forecourt (fleches au sol).
+    {
+      const ar = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.04, 1.2), materials.enamelBlue, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-30 + i * 12, 0.33, 55); d.updateMatrix(); ar.setMatrixAt(i, d.matrix); }
+      ar.count = 6; ar.name = 'GdN forecourt pavement arrows (fleches au sol)';
+      g.add(ar);
+    }
+    // Round 781: bus pictograms on the rue du Progres bus lane.
+    {
+      const bp = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 0.04, 0.9), materials.plaster, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-55 + i * 15, 0.34, 113); d.updateMatrix(); bp.setMatrixAt(i, d.matrix); }
+      bp.count = 4; bp.name = 'GdN bus lane pictograms (bus au sol)';
+      g.add(bp);
+    }
+    // Round 782: stop line at the bd Albert II service entry.
+    box(g, 17, 0.06, 0.5, 20, 0.33, -150.5, materials.plaster, "GdN stop line (ligne d'arret) bd Albert II service entry");
+    // Round 783: uplight spots around the Au Solstice pedestal.
+    {
+      const up = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 0.15), materials.glass, 4);
+      const d = new THREE.Object3D();
+      const pts = [[-1.8, -1.8], [1.8, -1.8], [-1.8, 1.8], [1.8, 1.8]];
+      pts.forEach(([ox, oz], i) => { d.position.set(230 + ox, 0.4, 62 + oz); d.updateMatrix(); up.setMatrixAt(i, d.matrix); });
+      up.count = 4; up.name = 'GdN Au Solstice uplight spots';
+      g.add(up);
+    }
+    // Round 784: bolts on the Au Solstice plaque corners.
+    {
+      const pb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 4), materials.gold, 4);
+      const d = new THREE.Object3D();
+      const pts = [[-0.38, -0.2], [0.38, -0.2], [-0.38, 0.2], [0.38, 0.2]];
+      pts.forEach(([ox, oy], i) => { d.position.set(230 + ox, 1.6 + oy, 63.74); d.updateMatrix(); pb.setMatrixAt(i, d.matrix); });
+      pb.count = 4; pb.name = 'GdN Au Solstice plaque bolts';
+      g.add(pb);
+    }
+    // Round 785: bench supports (pieds de banc) under the forecourt benches.
+    {
+      const bs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.5, 0.5), materials.dark, 8);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 4; i++) for (const ox of [-0.9, 0.9]) { d.position.set(-60 + i * 40 + ox, 0.28, 30); d.updateMatrix(); bs.setMatrixAt(n++, d.matrix); }
+      bs.count = n; bs.name = 'GdN bench supports (pieds de banc)';
+      g.add(bs);
+    }
+    // Round 786: bench slat joints.
+    {
+      const sj = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.02, 0.05), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 4; i++) for (const oz of [-0.2, 0, 0.2]) { d.position.set(-60 + i * 40, 0.595, 30 + oz); d.updateMatrix(); sj.setMatrixAt(n++, d.matrix); }
+      sj.count = n; sj.name = 'GdN bench slat joints';
+      g.add(sj);
+    }
+    // Round 787: rue des Charbonniers lamps (posts + heads).
+    {
+      const lp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 8), materials.dark, 4);
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), materials.glass, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) {
+        d.position.set(280 + i * 16, 3.5, 56); d.updateMatrix(); lp.setMatrixAt(i, d.matrix);
+        d.position.set(280 + i * 16, 7.15, 56); d.updateMatrix(); lh.setMatrixAt(i, d.matrix);
+      }
+      lp.count = 4; lp.name = 'GdN rue des Charbonniers lamp posts';
+      lh.count = 4; lh.name = 'GdN rue des Charbonniers lamp heads';
+      g.add(lp); g.add(lh);
+    }
+    // Round 788: rue des Palais lamp (post + head).
+    cylinder(g, 0.12, 0.16, 7, -145, 3.5, 87.5, materials.dark, 8).name = 'GdN rue des Palais lamp post';
+    mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.glass, -145, 7.15, 87.5, 'GdN rue des Palais lamp head');
+    // Round 789: kerb ramp on rue des Palais.
+    box(g, 3, 0.12, 1.2, -145, 0.36, 87.8, materials.pavingEdge, 'GdN rue des Palais kerb ramp');
+    // Round 790: drainage holes at the planter bases (evacuations).
+    {
+      const dh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 6), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 6; i++) for (const ox of [-1.5, 1.5]) { d.position.set(-80 + i * 32 + ox, 0.32, 20); d.updateMatrix(); dh.setMatrixAt(n++, d.matrix); }
+      dh.count = n; dh.name = 'GdN planter drainage holes (evacuations)';
+      g.add(dh);
+    }
+    // Round 791: soil (terreau) surface in the planters.
+    {
+      const so = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.8, 1.8, 0.04, 12), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 0.88, 20); d.updateMatrix(); so.setMatrixAt(i, d.matrix); }
+      so.count = 6; so.name = 'GdN planter soil (terreau)';
+      g.add(so);
+    }
+    // Round 792: premetro tunnel exit portal (sortie tunnel) on the north forecourt — the tunnel
+    // runs north along rue du Progres after the Gare du Nord stop (level -2).
+    box(g, 24, 5, 1, -145, 2.5, 93, materials.concrete, 'GdN premetro tunnel exit portal (sortie tunnel vers rue du Progres)');
+    // Round 793: interior glow strip in the portal.
+    box(g, 20, 0.15, 0.1, -145, 4.6, 93.2, materials.glass, 'GdN tunnel exit interior glow strip');
+    // Round 794: retaining wings flanking the portal.
+    box(g, 0.8, 5, 8, -158, 2.5, 96, materials.concrete, 'GdN tunnel exit wing west');
+    box(g, 0.8, 5, 8, -132, 2.5, 96, materials.concrete, 'GdN tunnel exit wing east');
+    // Round 795: overbridge parapet lamp posts.
+    {
+      const lp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 2.5, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(60, 8.65, -35 + i * 25); d.updateMatrix(); lp.setMatrixAt(i, d.matrix); }
+      lp.count = 4; lp.name = 'GdN overbridge lamp posts';
+      g.add(lp);
+    }
+    // Round 796: overbridge lamp heads.
+    {
+      const lh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.25, 8, 6), materials.glass, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(60, 10.2, -35 + i * 25); d.updateMatrix(); lh.setMatrixAt(i, d.matrix); }
+      lh.count = 4; lh.name = 'GdN overbridge lamp heads';
+      g.add(lh);
+    }
+    // Round 797: Villo! station 58 lighting strip.
+    box(g, 6.2, 0.08, 0.1, 214, 0.55, 78.9, materials.glass, 'GdN Villo! 58 lighting strip');
+    // Round 798: Villo! 58 map screen on the totem.
+    box(g, 1.2, 0.8, 0.06, 214, 2.2, 78.9, materials.glass, 'GdN Villo! 58 map screen');
+    // Round 799: left-luggage door (consigne bagages) in the west facade.
+    box(g, 3, 2.8, 0.15, -90, 1.4, 0.2, materials.dark, 'GdN left-luggage door (consigne bagages)');
+    // Round 800: left-luggage sign above the door.
+    box(g, 2.4, 0.7, 0.12, -90, 3.2, 0.2, materials.enamelBlue, 'GdN left-luggage sign (consigne bagages)');
+    // Round 801: granite border around the forecourt pedestrian island.
+    box(g, 3.6, 0.12, 0.3, -10, 0.45, 30.2, materials.warmStone, 'GdN island border north');
+    box(g, 3.6, 0.12, 0.3, -10, 0.45, 59.8, materials.warmStone, 'GdN island border south');
+    box(g, 0.3, 0.12, 30, -11.6, 0.45, 45, materials.warmStone, 'GdN island border west');
+    box(g, 0.3, 0.12, 30, -8.4, 0.45, 45, materials.warmStone, 'GdN island border east');
+    // Round 802: tactile edges on the island.
+    box(g, 0.6, 0.06, 29, -8.2, 0.5, 45, materials.pavingEdge, 'GdN island tactile edge east');
+    box(g, 0.6, 0.06, 29, -11.8, 0.5, 45, materials.pavingEdge, 'GdN island tactile edge west');
+    // Round 803: kerb ramp on Place du Nord for access to the Au Solstice.
+    box(g, 3, 0.12, 1.2, 230, 0.36, 34.7, materials.pavingEdge, 'GdN Place du Nord kerb ramp (acces Au Solstice)');
+    // Round 804: uplights at the Place du Nord plane trees.
+    {
+      const tu = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.3, 0.15), materials.glass, 4);
+      const d = new THREE.Object3D();
+      const pts = [[206, 51.2], [254, 51.2], [206, 72.8], [254, 72.8]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.35, z); d.updateMatrix(); tu.setMatrixAt(i, d.matrix); });
+      tu.count = 4; tu.name = 'GdN Place du Nord tree uplights';
+      g.add(tu);
+    }
+    // Round 805: litter bins on Place du Nord.
+    {
+      const pb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.9, 10), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(195, 0.75, 80); d.updateMatrix(); pb.setMatrixAt(0, d.matrix);
+      d.position.set(265, 0.75, 44); d.updateMatrix(); pb.setMatrixAt(1, d.matrix);
+      pb.count = 2; pb.name = 'GdN Place du Nord bins';
+      g.add(pb);
+    }
+    // Round 806: lids on those bins.
+    {
+      const bl = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 10), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(195, 1.22, 80); d.updateMatrix(); bl.setMatrixAt(0, d.matrix);
+      d.position.set(265, 1.22, 44); d.updateMatrix(); bl.setMatrixAt(1, d.matrix);
+      bl.count = 2; bl.name = 'GdN Place du Nord bin lids';
+      g.add(bl);
+    }
+    // Round 807: awning support struts (bras de marquises).
+    {
+      const ab = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 1.3), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-78.2 + i * 32, 3.2, 117.6); d.updateMatrix(); ab.setMatrixAt(i, d.matrix); }
+      ab.count = 6; ab.name = 'GdN awning supports (bras de marquises)';
+      g.add(ab);
+    }
+    // Round 808: awning valances (lambrequins).
+    {
+      const va = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.3, 0.06), materials.canvas, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-80 + i * 32, 3.2, 118.4); d.updateMatrix(); va.setMatrixAt(i, d.matrix); }
+      va.count = 6; va.name = 'GdN awning valance (lambrequin)';
+      g.add(va);
+    }
+    // Round 809: terrace railing posts around the cafe platform.
+    {
+      const rp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.9, 0.06), materials.dark, 12);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let j = 0; j < 6; j++) for (const rz of [90, 95]) { d.position.set(121 + j * 2.8, 0.85, rz); d.updateMatrix(); rp.setMatrixAt(n++, d.matrix); }
+      rp.count = n; rp.name = 'GdN terrace railing posts';
+      g.add(rp);
+    }
+    // Round 810: terrace railing top rails.
+    box(g, 30, 0.06, 0.08, 135, 1.3, 90, materials.dark, 'GdN terrace railing top rail front');
+    box(g, 30, 0.06, 0.08, 135, 1.3, 95, materials.dark, 'GdN terrace railing top rail back');
+    // Round 811: string lights (guirlande) over the terrace.
+    {
+      const gl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.08, 6, 5), materials.glass, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(124 + i * 2.6, 2.9, 92.5); d.updateMatrix(); gl.setMatrixAt(i, d.matrix); }
+      gl.count = 8; gl.name = 'GdN terrace string lights (guirlande)';
+      g.add(gl);
+    }
+    // Round 812: A-board (chevalet) on the forecourt.
+    mesh(g, new THREE.BoxGeometry(0.9, 1.1, 0.04), materials.plaster, -20, 0.8, 60, 'GdN forecourt A-board (chevalet)').rotation.x = -0.2;
+    // Round 813: A-board legs.
+    box(g, 0.06, 0.4, 0.8, -20, 0.35, 60.3, materials.dark, 'GdN A-board legs');
+    // Round 814: bench in front of the premetro kiosk.
+    box(g, 2, 0.08, 0.4, -30, 0.5, 54.5, materials.warmStone, 'GdN premetro kiosk bench');
+    // Round 815: poster case (horaires) on the kiosk side.
+    box(g, 1, 1.2, 0.08, -33.5, 1.6, 52.5, materials.plaster, 'GdN premetro kiosk poster case (horaires)');
+    // Round 816: handrails at the kiosk steps.
+    box(g, 0.05, 0.8, 1.8, -32.8, 0.6, 53.8, materials.dark, 'GdN premetro kiosk step handrail west');
+    box(g, 0.05, 0.8, 1.8, -27.2, 0.6, 53.8, materials.dark, 'GdN premetro kiosk step handrail east');
+    // Round 817: handrails flanking the main portal (rampe d'escalier).
+    box(g, 0.06, 0.9, 8, -10.5, 0.75, 4, materials.dark, "GdN portal handrail west (rampe d'escalier)");
+    box(g, 0.06, 0.9, 8, 10.5, 0.75, 4, materials.dark, "GdN portal handrail east (rampe d'escalier)");
+    // Round 818: bollard line across the north forecourt.
+    {
+      const bo = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.09, 0.8, 8), materials.dark, 7);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 7; i++) { d.position.set(-165 + i * 9, 0.4, 92); d.updateMatrix(); bo.setMatrixAt(i, d.matrix); }
+      bo.count = 7; bo.name = 'GdN north forecourt bollards';
+      g.add(bo);
+    }
+    // Round 819: sign above the tunnel exit (premetro toward Thomas / rue du Progres).
+    box(g, 3, 0.9, 0.1, -145, 5.6, 93.2, materials.enamelBlue, 'GdN tunnel exit sign (premetro vers Thomas / rue du Progres)');
+    // Round 820: tactile surface on the rue du Progres refuge.
+    box(g, 1.8, 0.06, 7, -60, 0.48, 105.5, materials.pavingEdge, 'GdN rue du Progres refuge tactile');
+    // Round 821: tactile strips along the bd Bolivar zebra.
+    box(g, 0.6, 0.06, 20, 68.5, 0.36, 105.5, materials.pavingEdge, 'GdN bd Bolivar zebra tactile west');
+    box(g, 0.6, 0.06, 20, 71.5, 0.36, 105.5, materials.pavingEdge, 'GdN bd Bolivar zebra tactile east');
+    // Round 822: kerb ramps at the bd Albert II barrier gaps.
+    box(g, 3, 0.12, 1.2, -50, 0.36, -149.7, materials.pavingEdge, 'GdN bd Albert II kerb ramp west gap');
+    box(g, 3, 0.12, 1.2, 50, 0.36, -149.7, materials.pavingEdge, 'GdN bd Albert II kerb ramp east gap');
+    // Round 823: edge line around the taxi stand.
+    box(g, 12, 0.04, 0.12, 30, 0.42, 38.2, materials.plaster, 'GdN taxi stand edge line');
+    // Round 824: drainage channel at the coach terminal.
+    box(g, 22, 0.06, 0.4, 4, 0.36, 65.5, materials.dark, 'GdN coach terminal drainage channel');
+    // Round 825: protective bollards flanking the EV charger.
+    {
+      const eb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 0.7, 8), materials.canvas, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-21.2, 0.35, 30); d.updateMatrix(); eb.setMatrixAt(0, d.matrix);
+      d.position.set(-18.8, 0.35, 30); d.updateMatrix(); eb.setMatrixAt(1, d.matrix);
+      eb.count = 2; eb.name = 'GdN EV charger protective bollards';
+      g.add(eb);
+    }
+    // Round 826: sett patch (paves) around the premetro kiosk.
+    box(g, 9, 0.08, 7, -30, 0.34, 50, materials.warmStone, 'GdN kiosk sett patch (paves)');
+    // Round 827: joints in the kiosk sett patch.
+    {
+      const sj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 7), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-33.5 + i * 2.3, 0.35, 50); d.updateMatrix(); sj.setMatrixAt(i, d.matrix); }
+      sj.count = 4; sj.name = 'GdN kiosk sett joints';
+      g.add(sj);
+    }
+    // Round 828: surround kerb of the kiosk patch.
+    box(g, 9.6, 0.12, 7.6, -30, 0.33, 50, materials.pavingEdge, 'GdN kiosk surround kerb');
+    // Round 829: sett patch around the wayfinding totem.
+    box(g, 3, 0.08, 3, 100, 0.34, 60, materials.warmStone, 'GdN totem sett patch (paves)');
+    // Round 830: totem base plate.
+    box(g, 1, 0.12, 0.8, 100, 0.36, 60, materials.dark, 'GdN totem base plate');
+    // Round 831: sett patch around the public clock.
+    box(g, 3, 0.08, 3, 90, 0.34, 55, materials.warmStone, 'GdN clock sett patch (paves)');
+    // Round 832: clock base plate.
+    cylinder(g, 0.4, 0.45, 0.12, 90, 0.36, 55, materials.dark, 10).name = 'GdN clock base plate';
+    // Round 833: sett patch around the Villo! station.
+    box(g, 8, 0.08, 4, 214, 0.36, 78, materials.warmStone, 'GdN Villo sett patch (paves)');
+    // Round 834: Villo! base plate.
+    box(g, 6.4, 0.12, 2.6, 214, 0.4, 78, materials.dark, 'GdN Villo base plate');
+    // Round 835: sett patch around the newsstand.
+    box(g, 5, 0.08, 4, 170, 0.34, 93, materials.warmStone, 'GdN newsstand sett patch (paves)');
+    // Round 836: newsstand base plate.
+    box(g, 3.6, 0.12, 2.8, 170, 0.36, 93, materials.dark, 'GdN newsstand base plate');
+    // Round 837: sett patch around the Bolivar bust pedestal.
+    box(g, 6, 0.08, 6, 82, 0.34, 55, materials.warmStone, 'GdN Bolivar bust sett patch (paves)');
+    // Round 838: plaque (cartouche) on the bust pedestal.
+    box(g, 0.9, 0.5, 0.06, 82, 1.4, 57.3, materials.bronze, 'GdN Bolivar bust plaque (cartouche)');
+    // Round 839: spotlight on the bust (pole + head).
+    cylinder(g, 0.04, 0.05, 3.4, 84.5, 1.7, 55, materials.dark, 6).name = 'GdN bust spotlight pole';
+    box(g, 0.3, 0.3, 0.2, 84.5, 3.5, 55, materials.glass, 'GdN Bolivar bust spotlight');
+    // Round 840: sett patches at the bd Albert II noise barrier gaps.
+    {
+      const sp = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 0.08, 3), materials.warmStone, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-50, 0.34, -149); d.updateMatrix(); sp.setMatrixAt(0, d.matrix);
+      d.position.set(50, 0.34, -149); d.updateMatrix(); sp.setMatrixAt(1, d.matrix);
+      sp.count = 2; sp.name = 'GdN bd Albert II sett patches at barrier gaps';
+      g.add(sp);
+    }
+    // Round 841: trim edge (bordure) along the Albert II hedge.
+    {
+      const he = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.06, 0.1), materials.blueStone, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 1.12, -149.5); d.updateMatrix(); he.setMatrixAt(i, d.matrix); }
+      he.count = 9; he.name = 'GdN hedge trim edge (bordure de haie)';
+      g.add(he);
+    }
+    // Round 842: station services sign panel by the portal (consigne / toilettes / PMR / premetro).
+    box(g, 3, 1, 0.1, -5, 2.8, 0.2, materials.enamelBlue, 'GdN station services sign (consigne / toilettes / PMR / premetro)');
+    // Round 843: services sign pole.
+    cylinder(g, 0.06, 0.08, 2.6, -5, 1.3, 0.2, materials.dark, 8).name = 'GdN services sign pole';
+    // Round 844: drinking fountain (fontaine d'eau potable) on the forecourt.
+    cylinder(g, 0.2, 0.28, 1.1, -45, 0.85, 88, materials.green, 10).name = 'GdN forecourt drinking fountain (fontaine eau potable)';
+    // Round 845: fountain spout + push button.
+    box(g, 0.15, 0.06, 0.1, -45, 1.25, 87.9, materials.gold, 'GdN drinking fountain spout');
+    mesh(g, new THREE.SphereGeometry(0.05, 6, 5), materials.canvas, -45, 1.1, 87.9, 'GdN drinking fountain button');
+    // Round 846: service stairs on rue des Palais (3 treads).
+    box(g, 4, 0.25, 1, -150, 0.35, 87.5, materials.paleStone, 'GdN rue des Palais service stair 1');
+    box(g, 4, 0.2, 1, -150, 0.22, 86.4, materials.paleStone, 'GdN rue des Palais service stair 2');
+    box(g, 4, 0.15, 1, -150, 0.12, 85.3, materials.paleStone, 'GdN rue des Palais service stair 3');
+    // Round 847: railing along those stairs.
+    box(g, 0.06, 0.9, 3, -151.8, 0.7, 86.4, materials.dark, 'GdN rue des Palais stair railing');
+    // Round 848: service hatch (trappe de service) on rue des Charbonniers.
+    box(g, 1.5, 0.1, 0.8, 310, 0.35, 62, materials.dark, 'GdN rue des Charbonniers service hatch (trappe)');
+    // Round 849: kerb ramp at the east end of rue des Charbonniers.
+    box(g, 3, 0.12, 1.2, 328, 0.36, 62, materials.pavingEdge, 'GdN rue des Charbonniers kerb ramp east');
+    // Round 850: event sockets (prises evenementielles) at the Place du Nord corners.
+    {
+      const ev = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.14, 0.15, 8), materials.dark, 4);
+      const d = new THREE.Object3D();
+      const pts = [[192, 36], [268, 36], [192, 88], [268, 88]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.38, z); d.updateMatrix(); ev.setMatrixAt(i, d.matrix); });
+      ev.count = 4; ev.name = 'GdN Place du Nord event sockets (prises evenementielles)';
+      g.add(ev);
+    }
+    // Round 851: corner posts of the hoarding.
+    box(g, 0.4, 3.2, 0.4, -105, 1.6, 90.4, materials.dark, 'GdN hoarding corner post west');
+    box(g, 0.4, 3.2, 0.4, 105, 1.6, 90.4, materials.dark, 'GdN hoarding corner post east');
+    // Round 852: corner caps.
+    box(g, 0.5, 0.15, 0.5, -105, 3.25, 90.4, materials.dark, 'GdN hoarding corner cap west');
+    box(g, 0.5, 0.15, 0.5, 105, 3.25, 90.4, materials.dark, 'GdN hoarding corner cap east');
+    // Round 853: entrance arch (portique) of the temporary walkway.
+    box(g, 0.15, 2.6, 0.15, -9.4, 1.3, 60, materials.dark, 'GdN walkway entrance post west');
+    box(g, 0.15, 2.6, 0.15, -6.6, 1.3, 60, materials.dark, 'GdN walkway entrance post east');
+    box(g, 3.2, 0.2, 0.2, -8, 2.65, 60, materials.dark, 'GdN walkway entrance lintel');
+    // Round 854: exit arch at the rue du Progres end.
+    box(g, 0.15, 2.6, 0.15, -9.4, 1.3, 90, materials.dark, 'GdN walkway exit post west');
+    box(g, 0.15, 2.6, 0.15, -6.6, 1.3, 90, materials.dark, 'GdN walkway exit post east');
+    box(g, 3.2, 0.2, 0.2, -8, 2.65, 90, materials.dark, 'GdN walkway exit lintel');
+    // Round 855: floor joints of the walkway.
+    {
+      const wj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.03, 30), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-9, 0.36, 75); d.updateMatrix(); wj.setMatrixAt(0, d.matrix);
+      d.position.set(-7, 0.36, 75); d.updateMatrix(); wj.setMatrixAt(1, d.matrix);
+      wj.count = 2; wj.name = 'GdN walkway floor joints';
+      g.add(wj);
+    }
+    // Round 856: skirting (plinthes) along the walkway fence.
+    {
+      const wp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.15, 30), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-9.4, 0.4, 75); d.updateMatrix(); wp.setMatrixAt(0, d.matrix);
+      d.position.set(-6.6, 0.4, 75); d.updateMatrix(); wp.setMatrixAt(1, d.matrix);
+      wp.count = 2; wp.name = 'GdN walkway skirting (plinthe)';
+      g.add(wp);
+    }
+    // Round 857: crane cab window frame.
+    box(g, 1.2, 0.1, 1.2, 60, 41.5, 55, materials.dark, 'GdN crane cab window frame');
+    // Round 858: crane access ladder rungs.
+    {
+      const lr = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.04, 0.04), materials.dark, 26);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 26; i++) { d.position.set(60.4, 2 + i * 1.5, 55); d.updateMatrix(); lr.setMatrixAt(i, d.matrix); }
+      lr.count = 26; lr.name = 'GdN crane ladder rungs';
+      g.add(lr);
+    }
+    // Round 859: ladder safety cage rings.
+    {
+      const lc = new THREE.InstancedMesh(new THREE.TorusGeometry(0.45, 0.03, 6, 12), materials.dark, 13);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 13; i++) { d.position.set(60.4, 2 + i * 3, 55); d.rotation.x = Math.PI / 2; d.updateMatrix(); lc.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      lc.count = 13; lc.name = 'GdN crane ladder cage rings';
+      g.add(lc);
+    }
+    // Round 860: aviation beacon mast + top beacon.
+    cylinder(g, 0.03, 0.04, 2, 60, 42.5, 55, materials.dark, 6).name = 'GdN crane beacon mast';
+    mesh(g, new THREE.SphereGeometry(0.1, 8, 6), materials.canvas, 60, 43.6, 55, 'GdN crane top beacon');
+    // Round 861: site hoist tower (monte-charge).
+    box(g, 2, 12, 2, 20, 6, 55, materials.dark, 'GdN site hoist tower (monte-charge)');
+    // Round 862: hoist cage.
+    box(g, 1.6, 2, 1.6, 20, 2, 55, materials.glass, 'GdN monte-charge cage');
+    // Round 863: site office bungalow (chantier).
+    box(g, 6, 3, 2.5, -60, 1.8, 60, materials.plaster, 'GdN site office bungalow (chantier)');
+    // Round 864: bungalow windows.
+    {
+      const bw = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.8, 0.06), materials.glass, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-62 + i * 2, 2.1, 61.3); d.updateMatrix(); bw.setMatrixAt(i, d.matrix); }
+      bw.count = 3; bw.name = 'GdN bungalow windows';
+      g.add(bw);
+    }
+    // Round 865: bungalow door.
+    box(g, 0.9, 2, 0.08, -57, 1.3, 61.3, materials.dark, 'GdN bungalow door');
+    // Round 866: bungalow steps.
+    box(g, 1.2, 0.2, 0.8, -57, 0.45, 62, materials.paleStone, 'GdN bungalow steps');
+    // Round 867: bungalow AC unit.
+    box(g, 0.8, 0.6, 0.4, -60, 3.3, 60, materials.dark, 'GdN bungalow AC unit');
+    // Round 868: site fence posts (cloture de chantier) along the east edge.
+    {
+      const fp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 2, 0.08), materials.dark, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-100 + i * 20, 1, 20); d.updateMatrix(); fp.setMatrixAt(i, d.matrix); }
+      fp.count = 11; fp.name = 'GdN site fence posts (cloture)';
+      g.add(fp);
+    }
+    // Round 869: fence mesh panels between the posts.
+    {
+      const fm = new THREE.InstancedMesh(new THREE.BoxGeometry(20, 1.8, 0.04), materials.slate, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-90 + i * 20, 1.3, 20.05); d.updateMatrix(); fm.setMatrixAt(i, d.matrix); }
+      fm.count = 11; fm.name = 'GdN site fence mesh panels';
+      g.add(fm);
+    }
+    // Round 870: site gate barrier arm (barriere levante).
+    mesh(g, new THREE.BoxGeometry(4, 0.15, 0.15), materials.canvas, -20, 1.6, 88.8, 'GdN site gate barrier arm (barriere levante)').rotation.z = 0.5;
+    // Round 871: gate motor housing.
+    box(g, 0.6, 0.8, 0.6, -22.5, 0.7, 88.8, materials.dark, 'GdN gate motor housing');
+    // Round 872: site lighting mast (mat d'eclairage).
+    cylinder(g, 0.12, 0.16, 10, -95, 5, 30, materials.dark, 8).name = 'GdN site lighting mast (mat eclairage)';
+    // Round 873: mast light heads + base.
+    {
+      const mh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.3, 0.2), materials.glass, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-96.5, 10.1, 30); d.updateMatrix(); mh.setMatrixAt(0, d.matrix);
+      d.position.set(-93.5, 10.1, 30); d.updateMatrix(); mh.setMatrixAt(1, d.matrix);
+      mh.count = 2; mh.name = 'GdN site mast light heads';
+      g.add(mh);
+    }
+    cylinder(g, 0.3, 0.4, 0.4, -95, 0.2, 30, materials.concrete, 10).name = 'GdN site mast base';
+    // Round 874: stacked material pallets (palettes).
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.1, 0.8), materials.warmStone, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(-80 + i * 1.6, 0.35, 75); d.updateMatrix(); pl.setMatrixAt(i, d.matrix); }
+      pl.count = 5; pl.name = 'GdN site material pallets (palettes)';
+      g.add(pl);
+    }
+    // Round 875: stacked pipes (tuyaux) on site.
+    {
+      const pp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.15, 6, 10), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-40 + i * 0.5, 0.35, 80); d.rotation.z = Math.PI / 2; d.updateMatrix(); pp.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      pp.count = 8; pp.name = 'GdN site stacked pipes (tuyaux)';
+      g.add(pp);
+    }
+    // Round 876: edge line along the esplanade (ligne de rive).
+    box(g, 210, 0.04, 0.12, 0, 0.32, 1.8, materials.plaster, 'GdN esplanade edge line (ligne de rive)');
+    // Round 877: diagonal paving joints on Place du Nord.
+    {
+      const dj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 40), materials.pavingEdge, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(210 + i * 20, 0.31, 62); d.rotation.y = Math.PI / 4; d.updateMatrix(); dj.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      dj.count = 4; dj.name = 'GdN Place du Nord diagonal joints';
+      g.add(dj);
+    }
+    // Round 878: loading bay (emplacement de livraison) near rue des Charbonniers.
+    box(g, 8, 0.05, 3, 300, 0.33, 100, materials.ochre, 'GdN loading bay (emplacement de livraison) rue des Charbonniers');
+    // Round 879: traffic island at the overbridge west ramp.
+    box(g, 3, 0.15, 8, 70, 0.4, -15, materials.pavingB, 'GdN overbridge west ramp island (ilot)');
+    // Round 880: tactile edge on that ramp island.
+    box(g, 0.6, 0.06, 8, 71.6, 0.5, -15, materials.pavingEdge, 'GdN overbridge ramp tactile edge');
+    // Round 881: deck joints on the overbridge.
+    {
+      const dj = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 0.03, 0.08), materials.dark, 5);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 5; i++) { d.position.set(70, 7.42, -30 - i * 20); d.updateMatrix(); dj.setMatrixAt(i, d.matrix); }
+      dj.count = 5; dj.name = 'GdN overbridge deck joints';
+      g.add(dj);
+    }
+    // Round 882: anti-slip strips (bandes antiderapantes) at both deck ends.
+    {
+      const as = new THREE.InstancedMesh(new THREE.BoxGeometry(26, 0.04, 0.5), materials.pavingEdge, 2);
+      const d = new THREE.Object3D();
+      d.position.set(70, 7.44, -26); d.updateMatrix(); as.setMatrixAt(0, d.matrix);
+      d.position.set(70, 7.44, -116); d.updateMatrix(); as.setMatrixAt(1, d.matrix);
+      as.count = 2; as.name = 'GdN overbridge anti-slip strips (bandes antiderapantes)';
+      g.add(as);
+    }
+    // Round 883: drainage scuppers (gargouilles) through the north parapet.
+    {
+      const sc = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.08, 0.3, 6), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(57, 7.3, -40 - i * 25); d.rotation.x = Math.PI / 2; d.updateMatrix(); sc.setMatrixAt(i, d.matrix); d.rotation.set(0, 0, 0); }
+      sc.count = 4; sc.name = 'GdN overbridge drainage scuppers (gargouilles)';
+      g.add(sc);
+    }
+    // Round 884: expansion joint (joint de dilatation) over the west pier.
+    box(g, 26, 0.05, 0.2, 70, 7.42, -23.5, materials.dark, 'GdN overbridge expansion joint (joint de dilatation) pier west');
+    // Round 885: sidewalk joints on rue d'Aerschot.
+    {
+      const sj = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.04, 6), materials.dark, 9);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 9; i++) { d.position.set(-100 + i * 25, 0.36, -146); d.updateMatrix(); sj.setMatrixAt(i, d.matrix); }
+      sj.count = 9; sj.name = "GdN rue d'Aerschot sidewalk joints";
+      g.add(sj);
+    }
+    // Round 886: kerb ramp at the west corridor kiosk on rue d'Aerschot.
+    box(g, 3, 0.12, 1.2, -60, 0.36, -125.6, materials.pavingEdge, 'GdN kerb ramp Aerschot kiosk west');
+    // Round 887: kerb ramp at the east corridor kiosk.
+    box(g, 3, 0.12, 1.2, 60, 0.36, -125.6, materials.pavingEdge, 'GdN kerb ramp Aerschot kiosk east');
+    // Round 888: long tactile guidance line (bande de guidage) from the portal to Place du Nord.
+    box(g, 0.6, 0.06, 84, 148, 0.42, 40, materials.pavingEdge, 'GdN tactile line portal -> Place du Nord (bande de guidage)');
+    // Round 889: tactile line from the Au Solstice to the Villo! station.
+    box(g, 0.6, 0.06, 30, 222, 0.42, 68, materials.pavingEdge, 'GdN tactile line Solstice -> Villo (bande de guidage)');
+    // Round 890: tactile line from the portal to the premetro kiosk.
+    box(g, 0.6, 0.06, 20, -30, 0.4, 40, materials.pavingEdge, 'GdN tactile line portal -> kiosk premetro');
+    // Round 891: tactile line along the De Lijn bays.
+    box(g, 0.6, 0.06, 32, -100, 0.42, 84, materials.pavingEdge, 'GdN tactile line along De Lijn bays');
+    // Round 892: tactile line to the coach lockers.
+    box(g, 0.6, 0.06, 20, 4, 0.4, 34, materials.pavingEdge, 'GdN tactile line to coach lockers');
+    // Round 893: tactile line at the taxi stand.
+    box(g, 0.6, 0.06, 12, 30, 0.42, 44, materials.pavingEdge, 'GdN tactile line taxi stand');
+    // Round 894: tactile line at the bd Albert II shelter.
+    box(g, 0.6, 0.06, 8, 0, 0.4, -151, materials.pavingEdge, 'GdN tactile line bd Albert II shelter');
+    // Round 895: tactile guidance line along the rue d'Aerschot sidewalk.
+    box(g, 200, 0.06, 0.6, 0, 0.4, -146, materials.pavingEdge, "GdN rue d'Aerschot tactile line (bande de guidage)");
+    // Round 896: paving joint ring around the EV charger.
+    box(g, 2, 0.05, 1, -20, 0.32, 30, materials.dark, 'GdN joint ring around EV charger');
+    // Round 897: joint ring around the CCTV pole.
+    cylinder(g, 0.3, 0.3, 0.04, -110, 0.32, 88, materials.dark, 10).name = 'GdN joint ring around CCTV pole';
+    // Round 898: joint ring around the hydrant.
+    cylinder(g, 0.4, 0.4, 0.04, -95, 0.32, 90, materials.dark, 10).name = 'GdN joint ring around hydrant';
+    // Round 899: joint ring around the public clock pole.
+    cylinder(g, 0.35, 0.35, 0.04, 90, 0.32, 55, materials.dark, 10).name = 'GdN joint ring around clock pole';
+    // Round 900: paving joint ring around the Au Solstice pedestal — 900-round milestone.
+    mesh(g, new THREE.TorusGeometry(5.2, 0.06, 6, 28), materials.dark, 230, 0.32, 62, 'GdN joint ring around Au Solstice (cercle)').rotation.x = Math.PI / 2;
+    // Round 901: register a warm glow clone for the street/square lamp cores (lit at night).
+    const surrGlow = materials.glass.clone();
+    surrGlow.emissive = new THREE.Color(0x000000);
+    nightGlowMats.push(surrGlow);
+    {
+      const gc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.18, 8, 6), surrGlow, 45);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 8.15, 93.8); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 7.15, -125.8); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(68.8, 8.15, -140 + i * 28); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 8; i++) { d.position.set(-100 + i * 28, 8.15, -149.8); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (const [lx, lz] of [[200, 42], [260, 42], [200, 82], [260, 82]]) { d.position.set(lx, 7.15, lz); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      for (let i = 0; i < 4; i++) { d.position.set(280 + i * 16, 7.15, 56); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      d.position.set(-145, 7.15, 87.5); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix);
+      for (let i = 0; i < 4; i++) { d.position.set(60, 10.2, -35 + i * 25); d.updateMatrix(); gc.setMatrixAt(n++, d.matrix); }
+      gc.count = n; gc.name = 'GdN night lamp glow cores';
+      g.add(gc);
+    }
+    // Round 902: night glow faces on the six enamel street plaques.
+    {
+      const pg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.45, 0.02), signGlow, 6);
+      const d = new THREE.Object3D();
+      const pts = [[-104, 2.2, 20.1], [100, 2.2, -124.9], [70, 2.2, -19.9], [40, 2.2, -150.9], [272, 2.2, 56.1], [190, 2.6, 60.1]];
+      pts.forEach(([x, y, z], i) => { d.position.set(x, y, z); d.updateMatrix(); pg.setMatrixAt(i, d.matrix); });
+      pg.count = 6; pg.name = 'GdN night street plaque glow';
+      g.add(pg);
+    }
+    // Round 903: night glow face of the portal name cartouche.
+    box(g, 13.6, 1.5, 0.05, 0, 13, 0.18, signGlow, 'GdN portal cartouche night glow');
+    // Round 904: night glow of the kiosk M disc.
+    mesh(g, new THREE.CylinderGeometry(0.45, 0.45, 0.05, 20), signGlow, -30, 2.9, 52.65, 'GdN kiosk M disc night glow').rotation.x = Math.PI / 2;
+    // Round 905: night glow of the NOR.Bruxsels site sign.
+    box(g, 5.8, 1.5, 0.05, 20, 1.9, 90.65, signGlow, 'GdN site sign night glow');
+    // Round 906: night glow of the tunnel exit sign.
+    box(g, 2.8, 0.8, 0.05, -145, 5.6, 93.25, signGlow, 'GdN tunnel exit sign night glow');
+    // Round 907: interior glow strip of the STIB shelter.
+    box(g, 9, 0.08, 0.1, -60, 3.2, 89.6, surrGlow, 'GdN STIB shelter interior glow');
+    // Round 908: night glow strip under the covered walkway roof.
+    box(g, 80, 0.05, 0.1, 148, 3.92, 40, surrGlow, 'GdN walkway night glow strip');
+    // Round 909: interior night glow of the premetro kiosk.
+    box(g, 5, 0.1, 4.6, -30, 3.0, 50, surrGlow, 'GdN kiosk interior night glow');
+    // Round 910: downlight glow cores under the coach terminal canopy.
+    {
+      const cd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 0.2), surrGlow, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(4, 3.45, 30 + i * 10); d.updateMatrix(); cd.setMatrixAt(i, d.matrix); }
+      cd.count = 4; cd.name = 'GdN coach canopy night downlights';
+      g.add(cd);
+    }
+    // Round 911: downlight glow under the taxi canopy.
+    box(g, 0.3, 0.1, 0.3, 30, 3.05, 40, surrGlow, 'GdN taxi canopy night downlight');
+    // Round 912: downlight glow in the STIB shelter.
+    box(g, 0.3, 0.1, 0.3, -60, 3.3, 88, surrGlow, 'GdN STIB shelter night downlight');
+    // Round 913: downlight glow cores under the four De Lijn bay canopies.
+    {
+      const dd = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.1, 0.2), surrGlow, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-100 + i * 8, 3.05, 70); d.updateMatrix(); dd.setMatrixAt(i, d.matrix); }
+      dd.count = 4; dd.name = 'GdN De Lijn canopy night downlights';
+      g.add(dd);
+    }
+    // Round 914: downlight glow in the bd Albert II shelter.
+    box(g, 0.3, 0.1, 0.3, 0, 2.85, -152, surrGlow, 'GdN Albert II shelter night downlight');
+    // Round 915: interior night glow of the newsstand.
+    box(g, 2.8, 2.4, 2.2, 170, 1.7, 93, surrGlow, 'GdN newsstand interior night glow');
+    // Round 916: interior night glow of the phone booth.
+    box(g, 1, 2.3, 1, -70, 1.5, 88, surrGlow, 'GdN phone booth interior night glow');
+    // Round 917: glow strips along the walkway roof edges.
+    box(g, 3.4, 0.05, 0.1, -8, 2.45, 60.2, surrGlow, 'GdN walkway edge glow west');
+    box(g, 3.4, 0.05, 0.1, -8, 2.45, 89.8, surrGlow, 'GdN walkway edge glow east');
+    // Round 918: glow cores of the Au Solstice uplights.
+    {
+      const ug = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 0.1), surrGlow, 4);
+      const d = new THREE.Object3D();
+      const pts = [[-1.8, -1.8], [1.8, -1.8], [-1.8, 1.8], [1.8, 1.8]];
+      pts.forEach(([ox, oz], i) => { d.position.set(230 + ox, 0.45, 62 + oz); d.updateMatrix(); ug.setMatrixAt(i, d.matrix); });
+      ug.count = 4; ug.name = 'GdN Solstice uplight glow cores';
+      g.add(ug);
+    }
+    // Round 919: glow core of the Bolivar bust spotlight.
+    box(g, 0.25, 0.25, 0.15, 84.5, 3.5, 55, surrGlow, 'GdN bust spotlight glow core');
+    // Round 920: glow cores of the Place du Nord tree uplights.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.25, 0.1), surrGlow, 4);
+      const d = new THREE.Object3D();
+      const pts = [[206, 51.2], [254, 51.2], [206, 72.8], [254, 72.8]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.4, z); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); });
+      tg.count = 4; tg.name = 'GdN PdN tree uplight glow cores';
+      g.add(tg);
+    }
+    // Round 921: glow cores of the facade downlight spots.
+    {
+      const fg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.2, 0.1), surrGlow, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-100 + i * 20, 9.5, 0.35); d.updateMatrix(); fg.setMatrixAt(i, d.matrix); }
+      fg.count = 11; fg.name = 'GdN facade downlight glow cores';
+      g.add(fg);
+    }
+    // Round 922: glow cores of the forecourt light bollard heads.
+    {
+      const bg = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 6, 5), surrGlow, 11);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 11; i++) { d.position.set(-95 + i * 19, 1.05, 88); d.updateMatrix(); bg.setMatrixAt(i, d.matrix); }
+      bg.count = 11; bg.name = 'GdN light bollard glow cores';
+      g.add(bg);
+    }
+    // Round 923: glow heads of the site lighting mast.
+    {
+      const mg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.55, 0.25, 0.15), surrGlow, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-96.5, 10.1, 30); d.updateMatrix(); mg.setMatrixAt(0, d.matrix);
+      d.position.set(-93.5, 10.1, 30); d.updateMatrix(); mg.setMatrixAt(1, d.matrix);
+      mg.count = 2; mg.name = 'GdN site mast glow heads';
+      g.add(mg);
+    }
+    // Round 924: blinking aviation beacon glow core (red) on the crane top.
+    const beaconGlow = materials.canvas.clone();
+    beaconGlow.emissive = new THREE.Color(0x000000);
+    nightGlowMats.push(beaconGlow);
+    mesh(g, new THREE.SphereGeometry(0.1, 8, 6), beaconGlow, 60, 43.6, 55, 'GdN crane beacon glow core');
+    // Round 925: night glow of the Wallace fountain water.
+    mesh(g, new THREE.CylinderGeometry(1.05, 1.05, 0.07, 20), glowWater, 245, 0.73, 55, 'GdN Wallace fountain water glow');
+    // Round 926: parking bays on the north side of rue du Progres.
+    {
+      const pb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.04, 5), materials.plaster, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-90 + i * 6, 0.32, 115.2); d.updateMatrix(); pb.setMatrixAt(i, d.matrix); }
+      pb.count = 12; pb.name = 'GdN parking bays north side rue du Progres';
+      g.add(pb);
+    }
+    // Round 927: wheel stops (butoirs) in those bays.
+    {
+      const ws = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.15, 0.15), materials.concrete, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-88.5 + i * 6, 0.25, 114); d.updateMatrix(); ws.setMatrixAt(i, d.matrix); }
+      ws.count = 12; ws.name = 'GdN wheel stops (butoirs)';
+      g.add(ws);
+    }
+    // Round 928: separator posts (poteaux) along the rue du Progres bus lane.
+    {
+      const sp = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 6), materials.canvas, 12);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 12; i++) { d.position.set(-55 + i * 10, 0.45, 112.4); d.updateMatrix(); sp.setMatrixAt(i, d.matrix); }
+      sp.count = 12; sp.name = 'GdN bus lane separator posts';
+      g.add(sp);
+    }
+    // Round 929: sidewalk trees (south side of rue du Progres) — trunks + crowns.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.18, 3.2, 8), materials.warmStone, 4);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.7, 10, 8), materials.green, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) {
+        d.position.set(-70 + i * 40, 1.9, 93.6); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(-70 + i * 40, 4.6, 93.6); d.scale.set(1, 1.2, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+      }
+      tt.count = 4; tt.name = 'GdN rue du Progres sidewalk tree trunks';
+      tc.count = 4; tc.name = 'GdN rue du Progres sidewalk tree crowns';
+      g.add(tt); g.add(tc);
+    }
+    // Round 930: tree pit grilles for those sidewalk trees.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.06, 1.5), materials.dark, 4);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 4; i++) { d.position.set(-70 + i * 40, 0.34, 93.6); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 4; tg.name = 'GdN rue du Progres tree pit grilles';
+      g.add(tg);
+    }
+    // Round 931: plane trees along the east side of bd Simon Bolivar.
+    {
+      const tt = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.2, 3.4, 8), materials.warmStone, 6);
+      const tc = new THREE.InstancedMesh(new THREE.SphereGeometry(1.9, 10, 8), materials.green, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) {
+        d.position.set(78, 2, -130 + i * 22); d.updateMatrix(); tt.setMatrixAt(i, d.matrix);
+        d.position.set(78, 4.9, -130 + i * 22); d.scale.set(1, 1.2, 1); d.updateMatrix(); tc.setMatrixAt(i, d.matrix); d.scale.set(1, 1, 1);
+      }
+      tt.count = 6; tt.name = 'GdN bd Bolivar tree trunks (platanes)';
+      tc.count = 6; tc.name = 'GdN bd Bolivar tree crowns';
+      g.add(tt); g.add(tc);
+    }
+    // Round 932: tree grates for the bd Bolivar trees.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.06, 1.6), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(78, 0.34, -130 + i * 22); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 6; tg.name = 'GdN bd Bolivar tree grates';
+      g.add(tg);
+    }
+    // Round 933: granite corner bollards (bornes) on Place du Nord.
+    {
+      const cb = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.22, 1, 10), materials.blueStone, 4);
+      const d = new THREE.Object3D();
+      const pts = [[192, 36], [268, 36], [192, 88], [268, 88]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 0.8, z); d.updateMatrix(); cb.setMatrixAt(i, d.matrix); });
+      cb.count = 4; cb.name = 'GdN Place du Nord corner bollards (bornes)';
+      g.add(cb);
+    }
+    // Round 934: caps on those bollards.
+    {
+      const cc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), materials.blueStone, 4);
+      const d = new THREE.Object3D();
+      const pts = [[192, 36], [268, 36], [192, 88], [268, 88]];
+      pts.forEach(([x, z], i) => { d.position.set(x, 1.35, z); d.updateMatrix(); cc.setMatrixAt(i, d.matrix); });
+      cc.count = 4; cc.name = 'GdN PdN bollard caps';
+      g.add(cc);
+    }
+    // Round 935: shadow gap at the premetro kiosk base.
+    box(g, 7.2, 0.08, 5.2, -30, 0.3, 50, materials.dark, 'GdN shadow gap kiosk base');
+    // Round 936: shadow gap at the wayfinding totem.
+    box(g, 0.8, 0.08, 0.6, 100, 0.3, 60, materials.dark, 'GdN shadow gap totem base');
+    // Round 937: shadow gap at the public clock base.
+    cylinder(g, 0.3, 0.35, 0.06, 90, 0.3, 55, materials.dark, 10).name = 'GdN shadow gap clock base';
+    // Round 938: shadow gap at the STIB shelter.
+    box(g, 10.2, 0.08, 3.6, -60, 0.3, 88, materials.dark, 'GdN shadow gap STIB shelter');
+    // Round 939: shadow gap at the coach terminal canopy line.
+    box(g, 22.4, 0.08, 42.4, 4, 0.3, 45, materials.dark, 'GdN shadow gap coach terminal');
+    // Round 940: shadow gap at the taxi canopy.
+    box(g, 12.4, 0.08, 4.4, 30, 0.3, 40, materials.dark, 'GdN shadow gap taxi canopy');
+    // Round 941: shadow gap around the Au Solstice pedestal.
+    box(g, 3.6, 0.08, 3.6, 230, 0.3, 62, materials.dark, 'GdN shadow gap Solstice pedestal');
+    // Round 942: shadow gap at the Villo! base.
+    box(g, 6.4, 0.08, 2.6, 214, 0.34, 78, materials.dark, 'GdN shadow gap Villo base');
+    // Round 943: shadow gaps at the three rue d'Aerschot kiosks.
+    {
+      const sk = new THREE.InstancedMesh(new THREE.BoxGeometry(6.4, 0.08, 5.4), materials.dark, 3);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 3; i++) { d.position.set(-60 + i * 60, 0.3, -123.5); d.updateMatrix(); sk.setMatrixAt(i, d.matrix); }
+      sk.count = 3; sk.name = 'GdN shadow gaps Aerschot kiosks';
+      g.add(sk);
+    }
+    // Round 944: shadow gap at the Bolivar bust pedestal.
+    box(g, 2.8, 0.08, 2.8, 82, 0.3, 55, materials.dark, 'GdN shadow gap bust pedestal');
+    // Round 945: shadow gap along the hoarding base.
+    box(g, 210, 0.08, 0.5, 0, 0.3, 90.6, materials.dark, 'GdN shadow gap hoarding base');
+    // Round 946: shadow gap along the walkway floor edges.
+    box(g, 3.2, 0.05, 30, -8, 0.31, 75, materials.dark, 'GdN walkway floor shadow gap');
+    // Round 947: shadow gap at the newsstand base.
+    box(g, 3.4, 0.08, 2.8, 170, 0.3, 93, materials.dark, 'GdN shadow gap newsstand base');
+    // Round 948: shadow gap at the phone booth.
+    box(g, 1.3, 0.08, 1.3, -70, 0.3, 88, materials.dark, 'GdN shadow gap phone booth');
+    // Round 949: shadow gap at the tunnel exit portal base.
+    box(g, 24.5, 0.08, 1.4, -145, 0.3, 93.4, materials.dark, 'GdN shadow gap tunnel portal');
+    // Round 950: shadow gap at the EV charger.
+    box(g, 1, 0.08, 0.8, -20, 0.3, 30, materials.dark, 'GdN shadow gap EV charger');
+    // Round 951: kiosk side name strip (GARE DU NORD / NOORDSTATION, bilingual).
+    box(g, 0.4, 4, 0.08, -33.4, 1.6, 50, materials.enamelBlue, 'GdN kiosk side name strip (GARE DU NORD / NOORDSTATION)');
+    // Round 952: wayfinding totem cap.
+    box(g, 0.6, 0.15, 0.5, 100, 4.35, 60, materials.dark, 'GdN totem cap');
+    // Round 953: totem finial.
+    cylinder(g, 0.04, 0.04, 0.5, 100, 4.6, 60, materials.dark, 8).name = 'GdN totem finial';
+    // Round 954: back panel of the district map panel.
+    box(g, 2.5, 1.7, 0.05, 105, 1.2, 74.85, materials.dark, 'GdN district map panel back');
+    // Round 955: back panel of the Place du Nord info panel.
+    box(g, 2.5, 1.5, 0.05, 200, 1.3, 88.06, materials.dark, 'GdN PdN info panel back');
+    // Round 956: side glazing frames of the STIB shelter.
+    {
+      const sf = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 2.6, 3.4), materials.dark, 2);
+      const d = new THREE.Object3D();
+      d.position.set(-65.05, 1.7, 88); d.updateMatrix(); sf.setMatrixAt(0, d.matrix);
+      d.position.set(-54.95, 1.7, 88); d.updateMatrix(); sf.setMatrixAt(1, d.matrix);
+      sf.count = 2; sf.name = 'GdN STIB shelter side frames';
+      g.add(sf);
+    }
+    // Round 957: STIB shelter roof gutters.
+    box(g, 10.7, 0.12, 0.15, -60, 3.45, 86.15, materials.dark, 'GdN STIB shelter gutter front');
+    box(g, 10.7, 0.12, 0.15, -60, 3.45, 89.85, materials.dark, 'GdN STIB shelter gutter back');
+    // Round 958: gutter on the coach terminal canopy.
+    box(g, 22.2, 0.12, 0.2, 4, 3.5, 24.1, materials.dark, 'GdN coach canopy gutter');
+    // Round 959: gutter on the taxi canopy.
+    box(g, 12.2, 0.12, 0.2, 30, 3.1, 38.1, materials.dark, 'GdN taxi canopy gutter');
+    // Round 960: gutter on the premetro kiosk roof.
+    box(g, 7.7, 0.1, 0.15, -30, 3.25, 52.7, materials.dark, 'GdN kiosk roof gutter');
+    // Round 961: gutter on the newsstand roof.
+    box(g, 3.5, 0.1, 0.15, 170, 3.05, 94.3, materials.dark, 'GdN newsstand roof gutter');
+    // Round 962: roof of the site bungalow.
+    box(g, 6.4, 0.15, 2.9, -60, 3.35, 60, materials.slate, 'GdN bungalow roof');
+    // Round 963: bungalow gutter.
+    box(g, 6.5, 0.1, 0.15, -60, 3.25, 61.4, materials.dark, 'GdN bungalow gutter');
+    // Round 964: gutters on the temporary walkway roof.
+    box(g, 0.15, 0.1, 30, -9.6, 2.45, 75, materials.dark, 'GdN walkway roof gutter west');
+    box(g, 0.15, 0.1, 30, -6.4, 2.45, 75, materials.dark, 'GdN walkway roof gutter east');
+    // Round 965: gutters on the covered walkway (colonnade) roof.
+    box(g, 84.2, 0.1, 0.15, 148, 4.0, 37.1, materials.dark, 'GdN colonnade gutter north');
+    box(g, 84.2, 0.1, 0.15, 148, 4.0, 42.9, materials.dark, 'GdN colonnade gutter south');
+    // Round 966: gutters on the De Lijn bay canopies.
+    box(g, 0.2, 0.1, 26.2, -103.7, 3.1, 70, materials.dark, 'GdN De Lijn canopy gutter west');
+    box(g, 0.2, 0.1, 26.2, -96.3, 3.1, 70, materials.dark, 'GdN De Lijn canopy gutter east');
+    // Round 967: sidewalks (trottoirs) along the overbridge deck.
+    box(g, 1.5, 0.3, 94, 58.5, 7.3, -71, materials.pavingB, 'GdN overbridge sidewalk north');
+    box(g, 1.5, 0.3, 94, 81.5, 7.3, -71, materials.pavingB, 'GdN overbridge sidewalk south');
+    // Round 968: tactile edges on those sidewalks.
+    box(g, 0.5, 0.06, 94, 59.4, 7.48, -71, materials.pavingEdge, 'GdN overbridge sidewalk tactile north');
+    box(g, 0.5, 0.06, 94, 80.6, 7.48, -71, materials.pavingEdge, 'GdN overbridge sidewalk tactile south');
+    // Round 969: kerbs (bordures) along the overbridge deck edges.
+    box(g, 0.3, 0.2, 94, 57.2, 7.4, -71, materials.pavingEdge, 'GdN overbridge deck kerb north');
+    box(g, 0.3, 0.2, 94, 82.8, 7.4, -71, materials.pavingEdge, 'GdN overbridge deck kerb south');
+    // Round 970: tactile strips on both overbridge ramps.
+    box(g, 0.6, 0.06, 18, 68.5, 0.25, -15, materials.pavingEdge, 'GdN overbridge west ramp tactile');
+    box(g, 0.6, 0.06, 18, 68.5, 0.25, -127, materials.pavingEdge, 'GdN overbridge east ramp tactile');
+    // Round 971: carriageway patch (reparation) on bd Simon Bolivar.
+    box(g, 6, 0.03, 4, 70, 0.33, -60, materials.dark, 'GdN bd Bolivar carriageway patch (reparation)');
+    // Round 972: carriageway patch on rue du Progres.
+    box(g, 8, 0.03, 5, 20, 0.33, 108, materials.dark, 'GdN rue du Progres carriageway patch');
+    // Round 973: paving patch on Place du Nord.
+    box(g, 5, 0.04, 4, 245, 0.33, 70, materials.pavingA, 'GdN Place du Nord paving patch');
+    // Round 974: paving patch on the forecourt near the portal.
+    box(g, 6, 0.04, 4, -20, 0.34, 12, materials.pavingA, 'GdN forecourt paving patch');
+    // Round 975: carriageway patch on bd Roi Albert II.
+    box(g, 10, 0.03, 6, -20, 0.33, -160, materials.dark, 'GdN bd Albert II carriageway patch');
+    // Round 976: no-smoking sign at the main portal (interdiction de fumer).
+    box(g, 0.8, 0.8, 0.06, -8, 3, 0.2, materials.plaster, 'GdN no-smoking sign (interdiction de fumer) portal');
+    // Round 977: dog waste bag dispenser on the forecourt.
+    box(g, 0.5, 0.8, 0.3, -12, 1.2, 88, materials.dark, 'GdN dog bag dispenser (distributeur sacs canins)');
+    // Round 978: community notice board (tableau d'affichage) on Place du Nord + frame.
+    box(g, 1.8, 1.2, 0.08, 196, 1.5, 50, materials.plaster, "GdN Place du Nord notice board (tableau d'affichage)");
+    box(g, 2, 1.4, 0.06, 196, 1.5, 49.9, materials.dark, 'GdN notice board frame');
+    // Round 979: taxi phone (telephone pour taxis) at the stand + pole.
+    box(g, 0.5, 0.7, 0.2, 26, 2.2, 44, materials.enamelBlue, 'GdN taxi phone (telephone taxis)');
+    cylinder(g, 0.05, 0.07, 2.2, 26, 1.1, 44, materials.dark, 8).name = 'GdN taxi phone pole';
+    // Round 980: ATM (distributeur de billets) against the west facade + screen.
+    box(g, 1.2, 2.2, 0.8, -80, 1.4, 0.5, materials.dark, 'GdN forecourt ATM (distributeur billets)');
+    box(g, 0.8, 0.5, 0.05, -80, 1.8, 0.92, materials.glass, 'GdN ATM screen');
+    // Round 981: parcel locker row (lockers colis) against the facade.
+    {
+      const pl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 1.6, 0.4), materials.dark, 6);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 6; i++) { d.position.set(-70 + i * 0.6, 1.1, 0.5); d.updateMatrix(); pl.setMatrixAt(i, d.matrix); }
+      pl.count = 6; pl.name = 'GdN parcel lockers (lockers colis)';
+      g.add(pl);
+    }
+    // Round 982: parcel locker touch screen.
+    box(g, 0.8, 0.5, 0.05, -67, 2, 0.92, materials.glass, 'GdN parcel locker screen');
+    // Round 983: cafe menu board (ardoise) on the terrace.
+    box(g, 0.8, 1, 0.05, 128, 1.2, 92, materials.dark, 'GdN cafe menu board (ardoise)');
+    // Round 984: shop hours plate (heures d'ouverture) on the rue du Progres frontage.
+    box(g, 0.6, 0.3, 0.05, 168, 2.2, 117.4, materials.plaster, "GdN shop hours plate (heures d'ouverture)");
+    // Round 985: direction sign to quai de Willebroeck (bd Bolivar continues east) + pole.
+    box(g, 2.6, 0.8, 0.1, 70, 3.4, -30, materials.enamelBlue, 'GdN sign quai de Willebroeck');
+    cylinder(g, 0.06, 0.08, 2.8, 70, 1.4, -30, materials.dark, 8).name = 'GdN Willebroeck sign pole';
+    // Round 986: direction sign to the Proximus Towers / North Galaxy (bd Albert II 27) + pole.
+    box(g, 3, 0.8, 0.1, 20, 3.2, -150.5, materials.enamelBlue, 'GdN sign Proximus Towers / North Galaxy (bd Albert II 27)');
+    cylinder(g, 0.06, 0.08, 2.6, 20, 1.6, -150.5, materials.dark, 8).name = 'GdN towers sign pole';
+    // Round 987: direction sign to Place Rogier (tour Rogier, 137 m, 2006) + pole.
+    box(g, 2.6, 0.8, 0.1, 210, 3, 88, materials.enamelBlue, 'GdN sign Place Rogier (tour Rogier, 137 m)');
+    cylinder(g, 0.06, 0.08, 2.6, 210, 1.5, 88, materials.dark, 8).name = 'GdN Rogier sign pole';
+    // Round 988: exit sign (SORTIE) toward rue du Progres.
+    box(g, 1.6, 0.5, 0.1, 5, 3, 0.2, materials.green, 'GdN exit sign (SORTIE) rue du Progres');
+    // Round 989: first-aid sign (premiers secours) at the portal.
+    box(g, 1.2, 0.5, 0.1, -5, 3.4, 0.2, materials.plaster, 'GdN first-aid sign (premiers secours)');
+    // Round 990: premetro level indicator (niveau -2) on the kiosk.
+    box(g, 0.8, 0.4, 0.06, -26.5, 2.6, 52.55, materials.enamelBlue, 'GdN kiosk level sign (niveau -2)');
+    // Round 991: line direction arrows (lignes 3 4 25 55) above the tunnel exit.
+    box(g, 2, 0.5, 0.08, -145, 4.2, 93.25, materials.enamelBlue, 'GdN tunnel exit line arrows (lignes 3 4 25 55)');
+    // Round 992: departures board (tableau des departs) at the central rue d'Aerschot kiosk.
+    box(g, 3, 1.2, 0.1, 0, 2.6, -120.8, materials.dark, 'GdN Aerschot central departures board');
+    // Round 993: queue barriers (garde-corps de file) at the three Aerschot kiosks.
+    {
+      const qb = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.8, 2), materials.dark, 6);
+      const d = new THREE.Object3D();
+      let n = 0;
+      for (const cx of [-60, 0, 60]) for (const ox of [-3.5, 3.5]) { d.position.set(cx + ox, 0.4, -125); d.updateMatrix(); qb.setMatrixAt(n++, d.matrix); }
+      qb.count = n; qb.name = 'GdN Aerschot kiosk queue barriers';
+      g.add(qb);
+    }
+    // Round 994: cyclist dismount sign (priere de descendre du velo) at the rue du Progres cycle entry + pole.
+    box(g, 1.2, 0.6, 0.08, -60, 2.6, 94, materials.plaster, 'GdN dismount sign (priere de descendre du velo)');
+    cylinder(g, 0.06, 0.08, 2.6, -60, 1.3, 94, materials.dark, 8).name = 'GdN dismount sign pole';
+    // Round 995: cycle lane entry arrow on bd Roi Albert II.
+    box(g, 2, 0.05, 1, -95, 0.35, -165, materials.plaster, 'GdN cycle lane entry arrow bd Albert II');
+    // Round 996: heritage plaque of Place du Nord (place amenagee en 1956).
+    box(g, 1.2, 0.6, 0.08, 190.2, 1.8, 59, materials.bronze, 'GdN PdN heritage plaque (place amenagee en 1956)');
+    // Round 997: heritage plaque of the station (1938-1956, Saintenoy; monument classe 2025).
+    box(g, 1.4, 0.7, 0.1, 8, 2.4, 0.2, materials.bronze, 'GdN station heritage plaque (1938-1956, monument 2025)');
+    // Round 998: air quality sensor + solar panel on a rue du Progres lamp post.
+    box(g, 0.3, 0.5, 0.2, -72, 5, 93.8, materials.dark, 'GdN air quality sensor (capteur qualite air)');
+    box(g, 0.3, 0.02, 0.2, -72, 5.5, 93.8, materials.slate, 'GdN sensor solar panel');
+    // Round 999: noise sensor (sonometre) on another lamp post.
+    box(g, 0.25, 0.4, 0.15, 20, 5, 93.8, materials.dark, 'GdN noise sensor (sonometre)');
+    // Round 1000: tree guards (protections d'arbres) around the bd Albert II plane trees — 1000-round completion.
+    {
+      const tg = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.5, 0.15), materials.dark, 8);
+      const d = new THREE.Object3D();
+      for (let i = 0; i < 8; i++) { d.position.set(-140 + i * 32, 0.55, -147.7); d.updateMatrix(); tg.setMatrixAt(i, d.matrix); }
+      tg.count = 8; tg.name = "GdN tree guards (protections d'arbres) bd Albert II";
+      g.add(tg);
+    }
+    // __GDN_SURR_ROUNDS__
   });
 
   scene?.add(group);

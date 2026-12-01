@@ -64,6 +64,7 @@ jobs:
           node --check js/brussels-ui.js
           node --check js/brussels-postcodes.js
           node --check tests/brussels-postcodes.test.mjs
+          node --check tests/brussels-gare-du-nord.test.mjs
           node --check js/brx-geodata.js
           node --check js/road-network.js
           node --check tests/traffic-side.test.mjs
@@ -102,7 +103,7 @@ jobs:
         run: ruby -e "require 'yaml'; YAML.load_file('.github/workflows/deploy-brussels.yml')"
       - name: Test Brussels frame and anchors
         run: |
-          node --test tests/brussels-frame.test.mjs tests/brussels-build-frame.test.mjs tests/traffic-side.test.mjs tests/boot.test.cjs tests/module-graph-audit.test.mjs tests/brussels-bus-selection.test.mjs tests/brussels-street-infrastructure.test.mjs tests/brussels-postcodes.test.mjs tests/brussels-terrain.test.mjs tests/brussels-landmark-colliders.test.mjs tests/scene-culling-math.test.mjs tests/grand-place-quality.test.mjs tests/landmark-quality.test.mjs tests/landmark-merge.test.mjs tests/perf-loops.test.mjs
+          node --test tests/brussels-frame.test.mjs tests/brussels-build-frame.test.mjs tests/traffic-side.test.mjs tests/boot.test.cjs tests/module-graph-audit.test.mjs tests/brussels-bus-selection.test.mjs tests/brussels-street-infrastructure.test.mjs tests/brussels-postcodes.test.mjs tests/brussels-terrain.test.mjs tests/brussels-landmark-colliders.test.mjs tests/scene-culling-math.test.mjs tests/grand-place-quality.test.mjs tests/landmark-quality.test.mjs tests/landmark-merge.test.mjs tests/perf-loops.test.mjs tests/brussels-gare-du-nord.test.mjs
 
   # Pull-request-only visual validation. No Pages/OIDC credentials are granted to this job.
   # Kept inside this established workflow so
