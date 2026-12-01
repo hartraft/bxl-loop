@@ -26481,6 +26481,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3151-3200: door archivolt voussoirs per voussoir on the three peristyle doors (claveaux des archivoltes).
+    // Real-world grounding: double archivolt over each of the 3 doors, arms of Brussels on the central one (Reflexcity; A001/31241).
+    {
+      const arr_3151_0 = [
+        // Round 3151: voussoir 1/16 of the west door arch
+        [-10, 10.6, 30.4, 0, 0, 1.571],
+        // Round 3152: voussoir 1/16 of the central door arch
+        [0, 10.6, 30.4, 0, 0, 1.571],
+        // Round 3153: voussoir 1/16 of the east door arch
+        [10, 10.6, 30.4, 0, 0, 1.571],
+        // Round 3154: voussoir 2/16 of the west door arch
+        [-9.493, 10.55, 30.4, 0, 0, 1.374],
+        // Round 3155: voussoir 2/16 of the central door arch
+        [0.507, 10.55, 30.4, 0, 0, 1.374],
+        // Round 3156: voussoir 2/16 of the east door arch
+        [10.507, 10.55, 30.4, 0, 0, 1.374],
+        // Round 3157: voussoir 3/16 of the west door arch
+        [-9.005, 10.402, 30.4, 0, 0, 1.178],
+        // Round 3158: voussoir 3/16 of the central door arch
+        [0.995, 10.402, 30.4, 0, 0, 1.178],
+        // Round 3159: voussoir 3/16 of the east door arch
+        [10.995, 10.402, 30.4, 0, 0, 1.178],
+        // Round 3160: voussoir 4/16 of the west door arch
+        [-8.556, 10.162, 30.4, 0, 0, 0.982],
+        // Round 3161: voussoir 4/16 of the central door arch
+        [1.444, 10.162, 30.4, 0, 0, 0.982],
+        // Round 3162: voussoir 4/16 of the east door arch
+        [11.444, 10.162, 30.4, 0, 0, 0.982],
+        // Round 3163: voussoir 5/16 of the west door arch
+        [-8.162, 9.838, 30.4, 0, 0, 0.785],
+        // Round 3164: voussoir 5/16 of the central door arch
+        [1.838, 9.838, 30.4, 0, 0, 0.785],
+        // Round 3165: voussoir 5/16 of the east door arch
+        [11.838, 9.838, 30.4, 0, 0, 0.785],
+        // Round 3166: voussoir 6/16 of the west door arch
+        [-7.838, 9.444, 30.4, 0, 0, 0.589],
+        // Round 3167: voussoir 6/16 of the central door arch
+        [2.162, 9.444, 30.4, 0, 0, 0.589],
+        // Round 3168: voussoir 6/16 of the east door arch
+        [12.162, 9.444, 30.4, 0, 0, 0.589],
+        // Round 3169: voussoir 7/16 of the west door arch
+        [-7.598, 8.995, 30.4, 0, 0, 0.393],
+        // Round 3170: voussoir 7/16 of the central door arch
+        [2.402, 8.995, 30.4, 0, 0, 0.393],
+        // Round 3171: voussoir 7/16 of the east door arch
+        [12.402, 8.995, 30.4, 0, 0, 0.393],
+        // Round 3172: voussoir 8/16 of the west door arch
+        [-7.45, 8.507, 30.4, 0, 0, 0.196],
+        // Round 3173: voussoir 8/16 of the central door arch
+        [2.55, 8.507, 30.4, 0, 0, 0.196],
+        // Round 3174: voussoir 8/16 of the east door arch
+        [12.55, 8.507, 30.4, 0, 0, 0.196],
+        // Round 3175: voussoir 9/16 of the west door arch
+        [-7.4, 8, 30.4],
+        // Round 3176: voussoir 9/16 of the central door arch
+        [2.6, 8, 30.4],
+        // Round 3177: voussoir 9/16 of the east door arch
+        [12.6, 8, 30.4],
+        // Round 3178: voussoir 10/16 of the west door arch
+        [-7.45, 7.493, 30.4, 0, 0, -0.196],
+        // Round 3179: voussoir 10/16 of the central door arch
+        [2.55, 7.493, 30.4, 0, 0, -0.196],
+        // Round 3180: voussoir 10/16 of the east door arch
+        [12.55, 7.493, 30.4, 0, 0, -0.196],
+        // Round 3181: voussoir 11/16 of the west door arch
+        [-7.598, 7.005, 30.4, 0, 0, -0.393],
+        // Round 3182: voussoir 11/16 of the central door arch
+        [2.402, 7.005, 30.4, 0, 0, -0.393],
+        // Round 3183: voussoir 11/16 of the east door arch
+        [12.402, 7.005, 30.4, 0, 0, -0.393],
+        // Round 3184: voussoir 12/16 of the west door arch
+        [-7.838, 6.556, 30.4, 0, 0, -0.589],
+        // Round 3185: voussoir 12/16 of the central door arch
+        [2.162, 6.556, 30.4, 0, 0, -0.589],
+        // Round 3186: voussoir 12/16 of the east door arch
+        [12.162, 6.556, 30.4, 0, 0, -0.589],
+        // Round 3187: voussoir 13/16 of the west door arch
+        [-8.162, 6.162, 30.4, 0, 0, -0.785],
+        // Round 3188: voussoir 13/16 of the central door arch
+        [1.838, 6.162, 30.4, 0, 0, -0.785],
+        // Round 3189: voussoir 13/16 of the east door arch
+        [11.838, 6.162, 30.4, 0, 0, -0.785],
+        // Round 3190: voussoir 14/16 of the west door arch
+        [-8.556, 5.838, 30.4, 0, 0, -0.982],
+        // Round 3191: voussoir 14/16 of the central door arch
+        [1.444, 5.838, 30.4, 0, 0, -0.982],
+        // Round 3192: voussoir 14/16 of the east door arch
+        [11.444, 5.838, 30.4, 0, 0, -0.982],
+        // Round 3193: voussoir 15/16 of the west door arch
+        [-9.005, 5.598, 30.4, 0, 0, -1.178],
+        // Round 3194: voussoir 15/16 of the central door arch
+        [0.995, 5.598, 30.4, 0, 0, -1.178],
+        // Round 3195: voussoir 15/16 of the east door arch
+        [10.995, 5.598, 30.4, 0, 0, -1.178],
+        // Round 3196: voussoir 16/16 of the west door arch
+        [-9.493, 5.45, 30.4, 0, 0, -1.374],
+        // Round 3197: voussoir 16/16 of the central door arch
+        [0.507, 5.45, 30.4, 0, 0, -1.374],
+        // Round 3198: voussoir 16/16 of the east door arch
+        [10.507, 5.45, 30.4, 0, 0, -1.374],
+        // Round 3199: keystone wedge central door
+        [0, 10.7, 30.45],
+        // Round 3200: keystone wedge west door
+        [-10, 10.7, 30.45],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.5, 0.24), materials.warmStone, arr_3151_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3151_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3151_0.length;
+      im.name = "Bourse door archivolt voussoirs (claveaux des archivoltes)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

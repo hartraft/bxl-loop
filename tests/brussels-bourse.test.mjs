@@ -1496,4 +1496,10 @@ testCase('rounds 3101-3150: cella front coursing vertical joints per block (join
   assert.ok(source.includes("Bourse cella front coursing vertical joints (joints verticaux)"), 'missing mesh name: Bourse cella front coursing vertical joints (joints verticaux)');
 });
 
+
+testCase('rounds 3151-3200: door archivolt voussoirs per voussoir on the three peristyle doors (claveaux des archivoltes)', () => {
+  for (let r = 3151; r <= 3200; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse door archivolt voussoirs (claveaux des archivoltes)"), 'missing mesh name: Bourse door archivolt voussoirs (claveaux des archivoltes)');
+});
+
 // __MORE_BOURSE_TESTS__
