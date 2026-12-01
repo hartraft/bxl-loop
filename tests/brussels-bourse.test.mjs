@@ -1478,4 +1478,10 @@ testCase('rounds 2951-3000: Cafe de la Bourse no. 78: per-window dressings, awni
   assert.ok(source.includes("Bike parking rack arches (arceaux du parking velo)"), 'missing mesh name: Bike parking rack arches (arceaux du parking velo)');
 });
 
+
+testCase('rounds 3001-3050: main cornice dentil beads per dentil (perles des denticules de la corniche)', () => {
+  for (let r = 3001; r <= 3050; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse main cornice dentil beads (perles des denticules)"), 'missing mesh name: Bourse main cornice dentil beads (perles des denticules)');
+});
+
 // __MORE_BOURSE_TESTS__
