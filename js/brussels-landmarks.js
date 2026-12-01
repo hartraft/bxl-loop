@@ -22192,6 +22192,20 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const rise = terraces[0].y - terraces[1].y;
     for (const { index: i, width, y, z, depth: terraceDepth, wallZ } of terraces) {
       box(g, width, 0.48, terraceDepth, 0, y, z, limestone, 'Mont des Arts terrace paving');
+      // Patterned stone paving: one instanced joint row per terrace deck.
+      const jointCount = Math.max(2, Math.floor(width / 2.4));
+      const joints = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.06, terraceDepth - 1), blueStone, jointCount);
+      const jd = new THREE.Object3D();
+      for (let k = 0; k < jointCount; k++) {
+        jd.position.set(-width / 2 + 1.2 + k * 2.4, y + 0.25, z);
+        jd.updateMatrix();
+        joints.setMatrixAt(k, jd.matrix);
+      }
+      joints.count = jointCount;
+      joints.name = 'Terrace paving joint row';
+      joints.receiveShadow = true;
+      g.add(joints);
+      box(g, 10.5, 0.1, 1.6, 0, y + 0.3, wallZ - 0.9, materials.pavingEdge, 'Tactile paving strip at stair head');
       box(g, width - 5, 0.18, terraceDepth - 3.0, 0, y + 0.32, z, lawn, 'Formal garden lawn panel');
       // Péchère's plan reads as five lawned parterres flanked by box (buis) hedges and
       // separated by cross-cutting paths; each lawn panel here carries its clipped boxwood border.
@@ -22248,15 +22262,30 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 2.15, 2.35, 0.55, x, basinY + 0.30, z, blueStone, 24);
       cylinder(g, 1.65, 1.65, 0.12, x, basinY + 0.64, z, water, 24);
     }
-    // Formal tree rows at the garden margins, kept low enough to preserve the vista.
+    // Formal rows of pollarded lime trees at the garden margins, kept low enough to
+    // preserve the vista: bare trunk, pollard head, clipped crown.
     for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
       const x = side * (43 - (i % 2) * 2);
       const z = 39 - i * 14;
       const treeY = 1.1 + (7 - i) * rise;
-      cylinder(g, 0.35, 0.48, 4.4, x, treeY + 2.2, z, materials.warmStone, 10);
-      const crown = mesh(g, new THREE.SphereGeometry(2.8, 12, 10), hedge, x, treeY + 5.2, z, 'Pruned garden tree');
-      crown.scale.set(1, 0.82, 1);
+      cylinder(g, 0.22, 0.34, 3.6, x, treeY + 1.8, z, materials.warmStone, 10); // trunk
+      cylinder(g, 0.42, 0.3, 0.5, x, treeY + 3.85, z, materials.warmStone, 8); // pollard knuckle
+      const crown = mesh(g, new THREE.SphereGeometry(2.2, 12, 10), hedge, x, treeY + 4.9, z, 'Pollarded lime crown');
+      crown.scale.set(1, 0.78, 1);
     }
+    // Low shrub underplanting along each terrace edge, inside the boxwood borders.
+    for (const t of terraces) {
+      for (const side of [-1, 1]) {
+        for (let k = 0; k < 6; k++) {
+          const x = side * (t.width / 2 - 7.5 - k * 2.2);
+          const shrub = mesh(g, new THREE.SphereGeometry(0.75, 8, 6), hedge, x, t.y + 0.75, t.z, 'Terrace shrub underplanting');
+          shrub.scale.set(1, 0.7, 1);
+        }
+      }
+    }
+    // The garden is floodlit after dark like the real esplanade: register its stone.
+    facadeWashMats.push(limestone, blueStone);
+    nightGlowMats.push(glass);
     // Lower landing and covered passage: carillon sits on the rear of the Palais de la Dynastie arch.
     box(g, 94, 0.65, 18, 0, 0.9, -54, limestone, 'Lower Mont des Arts landing');
     terrainFoundationSkirt(g, g, mdaAnchor, 94, 18, 0.575, limestone, 'Lower landing terrain skirt', 0, -54);

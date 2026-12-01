@@ -159,3 +159,17 @@ test('surroundings: Coudenberg stair + parapet, Albertine apron, Galerie Ravenst
     assert.ok(Math.abs(c.x) >= 12, 'colonnade wings leave the central passage open');
   }
 });
+
+test('planting and paving detail: pollarded limes, shrub underplanting, night floodlight', () => {
+  assert.ok(mda.includes('Pollarded lime crown') && mda.includes('pollard knuckle'), 'pollarded lime tree rows');
+  assert.ok(mda.includes('Terrace shrub underplanting'), 'shrub beds along the terrace edges');
+  assert.ok(mda.includes('facadeWashMats.push(limestone, blueStone)'), 'the esplanade stone is floodlit at night');
+  assert.ok(mda.includes('nightGlowMats.push(glass)'), 'glazing registered for night glow');
+});
+
+test('terrace decks carry instanced paving joints and tactile stair-head strips', () => {
+  assert.ok(mda.includes("new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.06, terraceDepth - 1), blueStone, jointCount)"),
+    'one instanced joint row per terrace (draw-call friendly)');
+  assert.ok(mda.includes("joints.name = 'Terrace paving joint row'"));
+  assert.ok(mda.includes("'Tactile paving strip at stair head'"));
+});
