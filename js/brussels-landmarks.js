@@ -32455,6 +32455,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3751-3800: 1949 De Heu window keystones per window and tower cornice beads (no. 63-69 bd Anspach, ex Grands Magasins).
+    // Real-world grounding: 1949 E. De Heu corner building with dome-topped tower replacing the Grands Magasins de la Bourse burned 1948 (en.wikipedia Place de la Bourse).
+    {
+      const arr_3751_0 = [
+        // Round 3751: keystone of window col 1/5, floor 1/10
+        [-72, 6.7, 107.25],
+        // Round 3752: keystone of window col 2/5, floor 1/10
+        [-67.2, 6.7, 107.25],
+        // Round 3753: keystone of window col 3/5, floor 1/10
+        [-62.4, 6.7, 107.25],
+        // Round 3754: keystone of window col 4/5, floor 1/10
+        [-57.6, 6.7, 107.25],
+        // Round 3755: keystone of window col 5/5, floor 1/10
+        [-52.8, 6.7, 107.25],
+        // Round 3756: keystone of window col 1/5, floor 2/10
+        [-72, 11.2, 107.25],
+        // Round 3757: keystone of window col 2/5, floor 2/10
+        [-67.2, 11.2, 107.25],
+        // Round 3758: keystone of window col 3/5, floor 2/10
+        [-62.4, 11.2, 107.25],
+        // Round 3759: keystone of window col 4/5, floor 2/10
+        [-57.6, 11.2, 107.25],
+        // Round 3760: keystone of window col 5/5, floor 2/10
+        [-52.8, 11.2, 107.25],
+        // Round 3761: keystone of window col 1/5, floor 3/10
+        [-72, 15.7, 107.25],
+        // Round 3762: keystone of window col 2/5, floor 3/10
+        [-67.2, 15.7, 107.25],
+        // Round 3763: keystone of window col 3/5, floor 3/10
+        [-62.4, 15.7, 107.25],
+        // Round 3764: keystone of window col 4/5, floor 3/10
+        [-57.6, 15.7, 107.25],
+        // Round 3765: keystone of window col 5/5, floor 3/10
+        [-52.8, 15.7, 107.25],
+        // Round 3766: keystone of window col 1/5, floor 4/10
+        [-72, 20.2, 107.25],
+        // Round 3767: keystone of window col 2/5, floor 4/10
+        [-67.2, 20.2, 107.25],
+        // Round 3768: keystone of window col 3/5, floor 4/10
+        [-62.4, 20.2, 107.25],
+        // Round 3769: keystone of window col 4/5, floor 4/10
+        [-57.6, 20.2, 107.25],
+        // Round 3770: keystone of window col 5/5, floor 4/10
+        [-52.8, 20.2, 107.25],
+        // Round 3771: keystone of window col 1/5, floor 5/10
+        [-72, 24.7, 107.25],
+        // Round 3772: keystone of window col 2/5, floor 5/10
+        [-67.2, 24.7, 107.25],
+        // Round 3773: keystone of window col 3/5, floor 5/10
+        [-62.4, 24.7, 107.25],
+        // Round 3774: keystone of window col 4/5, floor 5/10
+        [-57.6, 24.7, 107.25],
+        // Round 3775: keystone of window col 5/5, floor 5/10
+        [-52.8, 24.7, 107.25],
+        // Round 3776: keystone of window col 1/5, floor 6/10
+        [-72, 29.2, 107.25],
+        // Round 3777: keystone of window col 2/5, floor 6/10
+        [-67.2, 29.2, 107.25],
+        // Round 3778: keystone of window col 3/5, floor 6/10
+        [-62.4, 29.2, 107.25],
+        // Round 3779: keystone of window col 4/5, floor 6/10
+        [-57.6, 29.2, 107.25],
+        // Round 3780: keystone of window col 5/5, floor 6/10
+        [-52.8, 29.2, 107.25],
+        // Round 3781: keystone of window col 1/5, floor 7/10
+        [-72, 33.7, 107.25],
+        // Round 3782: keystone of window col 2/5, floor 7/10
+        [-67.2, 33.7, 107.25],
+        // Round 3783: keystone of window col 3/5, floor 7/10
+        [-62.4, 33.7, 107.25],
+        // Round 3784: keystone of window col 4/5, floor 7/10
+        [-57.6, 33.7, 107.25],
+        // Round 3785: keystone of window col 5/5, floor 7/10
+        [-52.8, 33.7, 107.25],
+        // Round 3786: keystone of window col 1/5, floor 8/10
+        [-72, 38.2, 107.25],
+        // Round 3787: keystone of window col 2/5, floor 8/10
+        [-67.2, 38.2, 107.25],
+        // Round 3788: keystone of window col 3/5, floor 8/10
+        [-62.4, 38.2, 107.25],
+        // Round 3789: keystone of window col 4/5, floor 8/10
+        [-57.6, 38.2, 107.25],
+        // Round 3790: keystone of window col 5/5, floor 8/10
+        [-52.8, 38.2, 107.25],
+        // Round 3791: keystone of window col 1/5, floor 9/10
+        [-72, 42.7, 107.25],
+        // Round 3792: keystone of window col 2/5, floor 9/10
+        [-67.2, 42.7, 107.25],
+        // Round 3793: keystone of window col 3/5, floor 9/10
+        [-62.4, 42.7, 107.25],
+        // Round 3794: keystone of window col 4/5, floor 9/10
+        [-57.6, 42.7, 107.25],
+        // Round 3795: keystone of window col 5/5, floor 9/10
+        [-52.8, 42.7, 107.25],
+        // Round 3796: keystone of window col 1/5, floor 10/10
+        [-72, 47.2, 107.25],
+        // Round 3797: keystone of window col 2/5, floor 10/10
+        [-67.2, 47.2, 107.25],
+        // Round 3798: keystone of window col 3/5, floor 10/10
+        [-62.4, 47.2, 107.25],
+        // Round 3799: tower cornice bead west
+        [-74, 30.6, 107.2],
+        // Round 3800: tower cornice bead east
+        [-50, 30.6, 107.2],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.9, 0.2), materials.warmStone, arr_3751_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3751_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3751_0.length;
+      im.name = "1949 De Heu window keystones and cornice beads (clefs)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

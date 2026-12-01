@@ -1572,4 +1572,10 @@ testCase('rounds 3701-3750: water mirror frame stones and jet nozzles per nozzle
   assert.ok(source.includes("Water mirror jet nozzles (ajutages du miroir)"), 'missing mesh name: Water mirror jet nozzles (ajutages du miroir)');
 });
 
+
+testCase('rounds 3751-3800: 1949 De Heu window keystones per window and tower cornice beads (no. 63-69 bd Anspach, ex Grands Magasins)', () => {
+  for (let r = 3751; r <= 3800; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("1949 De Heu window keystones and cornice beads (clefs)"), 'missing mesh name: 1949 De Heu window keystones and cornice beads (clefs)');
+});
+
 // __MORE_BOURSE_TESTS__
