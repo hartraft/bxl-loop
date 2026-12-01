@@ -5642,6 +5642,127 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 6; i++) { gd38.position.set(-width / 2 + 1 + i * (width - 2) / 5, 0.42, 0.37); gd38.updateMatrix(); pmi2.setMatrixAt(i, gd38.matrix); }
       pmi2.count = 6; pmi2.name = name + ' plinth inner mid gold studs'; root.add(pmi2);
     }
+    const gd39 = new THREE.Object3D();
+    // R2721: beads mid each arcade arch inner of the real ground arcades.
+    {
+      const ami3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd39.position.set(wx, 3.46, 0.45); gd39.updateMatrix(); ami3.setMatrixAt(bay, gd39.matrix); }
+      ami3.count = bays; ami3.name = name + ' arch inner upper gold beads'; root.add(ami3);
+    }
+    // R2722: pins top-mid each arcade lintel of the real facades.
+    {
+      const ltm3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, bays);
+      for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); gd39.position.set(wx, 3.54, 0.47); gd39.updateMatrix(); ltm3.setMatrixAt(bay, gd39.matrix); }
+      ltm3.count = bays; ltm3.name = name + ' lintel top mid gold pins'; root.add(ltm3);
+    }
+    // R2723: dots flank the keystone top of each real arcade bay.
+    {
+      const kft = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 2 * bays);
+      let n = 0; for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); for (const s of [-1, 1]) { gd39.position.set(wx + s * 0.3, 3.58, 0.47); gd39.updateMatrix(); kft.setMatrixAt(n++, gd39.matrix); } }
+      kft.count = 2 * bays; kft.name = name + ' keystone top flank gold dots'; root.add(kft);
+    }
+    // R2724: studs face the pier top of the real arcade.
+    {
+      const pft3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 2 * bays);
+      let n = 0; for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); for (const s of [-1, 1]) { gd39.position.set(wx + s * ((width - 2.8) / bays / 2 - 0.1), 2.9, 0.44); gd39.updateMatrix(); pft3.setMatrixAt(n++, gd39.matrix); } }
+      pft3.count = 2 * bays; pft3.name = name + ' pier top face gold studs'; root.add(pft3);
+    }
+    // R2725: beads mid the awning top rail of the real shop awnings.
+    {
+      const atr = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { gd39.position.set((i - 1) * 0.9, 3.35, 1.06); gd39.updateMatrix(); atr.setMatrixAt(i, gd39.matrix); }
+      atr.count = 3; atr.name = name + ' awning top rail gold beads'; root.add(atr);
+    }
+    // R2726: pins seam the valance top of the real shopfronts.
+    {
+      const vst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { gd39.position.set((i - 1.5) * 0.8, 2.9, 1.45); gd39.updateMatrix(); vst.setMatrixAt(i, gd39.matrix); }
+      vst.count = 4; vst.name = name + ' valance top seam gold pins'; root.add(vst);
+    }
+    // R2727: dots cross the door mid rail of the real oak doors.
+    {
+      const dmr = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd39.position.set((i === 0 ? -1 : 1) * 0.3, 2.3, 0.46); gd39.updateMatrix(); dmr.setMatrixAt(i, gd39.matrix); }
+      dmr.count = 2; dmr.name = name + ' door mid rail gold dots'; root.add(dmr);
+    }
+    // R2728: pins arc the fanlight top of the real entrances.
+    {
+      const fat = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 3);
+      for (let i = 0; i < 3; i++) { const a = (i + 0.5) / 3 * Math.PI; gd39.position.set(Math.cos(a) * 0.44, 3.02 + Math.sin(a) * 0.44, 0.52); gd39.updateMatrix(); fat.setMatrixAt(i, gd39.matrix); }
+      fat.count = 3; fat.name = name + ' fanlight top arc gold pins'; root.add(fat);
+    }
+    // R2729: beads top the window hood mid of each real storey.
+    {
+      const whm3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, floors);
+      for (let floor = 1; floor <= floors; floor++) { const wy = 4.4 + (floor - 1) * ((height - 6.6) / Math.max(1, floors - 1)); gd39.position.set(0, wy + 1.15, 0.41); gd39.updateMatrix(); whm3.setMatrixAt(floor - 1, gd39.matrix); }
+      whm3.count = floors; whm3.name = name + ' window hood mid top gold beads'; root.add(whm3);
+    }
+    // R2730: studs mid-upper the window sills of the real ground floor.
+    {
+      const wsm4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 2 * bays);
+      let n = 0; for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); for (const s of [-1, 1]) { gd39.position.set(wx + s * 0.4, 4.55, 0.4); gd39.updateMatrix(); wsm4.setMatrixAt(n++, gd39.matrix); } }
+      wsm4.count = 2 * bays; wsm4.name = name + ' window sill upper mid gold studs'; root.add(wsm4);
+    }
+    // R2731: pins face the shutter top of the real ground floor.
+    {
+      const sft2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 2 * bays);
+      let n = 0; for (let bay = 0; bay < bays; bay++) { const wx = (bay - (bays - 1) / 2) * (width - 2.8) / Math.max(1, bays - 1); for (const s of [-1, 1]) { gd39.position.set(wx + s * 0.58, 4.9, 0.38); gd39.updateMatrix(); sft2.setMatrixAt(n++, gd39.matrix); } }
+      sft2.count = 2 * bays; sft2.name = name + ' shutter top face gold pins'; root.add(sft2);
+    }
+    // R2732: dots upper the cornice top of the real facade front.
+    {
+      const cut = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { gd39.position.set(-width / 2 + 1 + i * (width - 2) / 7, height - 0.27, 0.47); gd39.updateMatrix(); cut.setMatrixAt(i, gd39.matrix); }
+      cut.count = 8; cut.name = name + ' cornice top upper gold dots'; root.add(cut);
+    }
+    // R2733: beads mid the modillion top of the real cornice.
+    {
+      const mmt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { gd39.position.set(-width / 2 + 1.5 + i * (width - 3) / 5, height - 0.72, 0.45); gd39.updateMatrix(); mmt.setMatrixAt(i, gd39.matrix); }
+      mmt.count = 6; mmt.name = name + ' modillion top mid gold beads'; root.add(mmt);
+    }
+    // R2734: pins upper the gable panel of the real stepped gables.
+    {
+      const gpu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd39.position.set((i === 0 ? -1 : 1) * width / 8, height + 0.85, 0.11); gd39.updateMatrix(); gpu.setMatrixAt(i, gd39.matrix); }
+      gpu.count = 2; gpu.name = name + ' gable panel upper gold pins'; root.add(gpu);
+    }
+    // R2735: dots mid the attic window frames of the real gable attics.
+    {
+      const afm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd39.position.set((i === 0 ? -1 : 1) * width / 4, height + 0.95, 0.17); gd39.updateMatrix(); afm.setMatrixAt(i, gd39.matrix); }
+      afm.count = 2; afm.name = name + ' attic frame mid gold dots'; root.add(afm);
+    }
+    // R2736: studs ring the oculus top of the real house fronts.
+    {
+      const out = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; gd39.position.set(Math.cos(a) * 0.34, height + 0.85 + Math.sin(a) * 0.34, 0.26); gd39.updateMatrix(); out.setMatrixAt(i, gd39.matrix); }
+      out.count = 4; out.name = name + ' oculus top ring gold studs'; root.add(out);
+    }
+    // R2737: pins mid the pediment frame top of the real gable fronts.
+    {
+      const pft4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 4);
+      let n = 0; for (const sx of [-1, 1]) for (const sy of [-1, 1]) { gd39.position.set(sx * 1.2, height + 0.7 + sy * 0.55, 0.23); gd39.updateMatrix(); pft4.setMatrixAt(n++, gd39.matrix); }
+      pft4.count = 4; pft4.name = name + ' pediment top frame gold pins'; root.add(pft4);
+    }
+    // R2738: beads base the chimney top of the real roof chimneys.
+    {
+      const cbt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { gd39.position.set((i === 0 ? -1 : 1) * (width / 2 - 1.6), height + 2.6, -depth / 2 + 1.6); gd39.updateMatrix(); cbt.setMatrixAt(i, gd39.matrix); }
+      cbt.count = 2; cbt.name = name + ' chimney top base gold beads'; root.add(cbt);
+    }
+    // R2739: pins front the roof ridge mid of the real houses.
+    {
+      const rrm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { gd39.position.set(-width / 2 + 2 + i * (width - 4) / 5, height + 2.1, 0.02); gd39.updateMatrix(); rrm.setMatrixAt(i, gd39.matrix); }
+      rrm.count = 6; rrm.name = name + ' roof ridge mid front gold pins'; root.add(rrm);
+    }
+    // R2740: studs top the plinth mid of the real facade bases.
+    {
+      const pmt2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { gd39.position.set(-width / 2 + 1 + i * (width - 2) / 5, 0.5, 0.38); gd39.updateMatrix(); pmt2.setMatrixAt(i, gd39.matrix); }
+      pmt2.count = 6; pmt2.name = name + ' plinth mid upper gold studs'; root.add(pmt2);
+    }
     return root;
   }
 
