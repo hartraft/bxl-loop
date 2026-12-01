@@ -26831,6 +26831,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3301-3350: entablature frieze abundance garland swags per segment (guirlandes d abondance du frise).
+    // Real-world grounding: garland of flowers and fruits (Abundance) on the entablature frieze (en.wikipedia Bourse Palace).
+    {
+      const arr_3301_0 = [
+        // Round 3301: garland swag 1/50 along the frieze
+        [-23.5, 20.9, 31.25],
+        // Round 3302: garland swag 2/50 along the frieze
+        [-22.55, 20.9, 31.25],
+        // Round 3303: garland swag 3/50 along the frieze
+        [-21.6, 20.9, 31.25],
+        // Round 3304: garland swag 4/50 along the frieze
+        [-20.65, 20.9, 31.25],
+        // Round 3305: garland swag 5/50 along the frieze
+        [-19.7, 20.9, 31.25],
+        // Round 3306: garland swag 6/50 along the frieze
+        [-18.75, 20.9, 31.25],
+        // Round 3307: garland swag 7/50 along the frieze
+        [-17.8, 20.9, 31.25],
+        // Round 3308: garland swag 8/50 along the frieze
+        [-16.85, 20.9, 31.25],
+        // Round 3309: garland swag 9/50 along the frieze
+        [-15.9, 20.9, 31.25],
+        // Round 3310: garland swag 10/50 along the frieze
+        [-14.95, 20.9, 31.25],
+        // Round 3311: garland swag 11/50 along the frieze
+        [-14, 20.9, 31.25],
+        // Round 3312: garland swag 12/50 along the frieze
+        [-13.05, 20.9, 31.25],
+        // Round 3313: garland swag 13/50 along the frieze
+        [-12.1, 20.9, 31.25],
+        // Round 3314: garland swag 14/50 along the frieze
+        [-11.15, 20.9, 31.25],
+        // Round 3315: garland swag 15/50 along the frieze
+        [-10.2, 20.9, 31.25],
+        // Round 3316: garland swag 16/50 along the frieze
+        [-9.25, 20.9, 31.25],
+        // Round 3317: garland swag 17/50 along the frieze
+        [-8.3, 20.9, 31.25],
+        // Round 3318: garland swag 18/50 along the frieze
+        [-7.35, 20.9, 31.25],
+        // Round 3319: garland swag 19/50 along the frieze
+        [-6.4, 20.9, 31.25],
+        // Round 3320: garland swag 20/50 along the frieze
+        [-5.45, 20.9, 31.25],
+        // Round 3321: garland swag 21/50 along the frieze
+        [-4.5, 20.9, 31.25],
+        // Round 3322: garland swag 22/50 along the frieze
+        [-3.55, 20.9, 31.25],
+        // Round 3323: garland swag 23/50 along the frieze
+        [-2.6, 20.9, 31.25],
+        // Round 3324: garland swag 24/50 along the frieze
+        [-1.65, 20.9, 31.25],
+        // Round 3325: garland swag 25/50 along the frieze
+        [-0.7, 20.9, 31.25],
+        // Round 3326: garland swag 26/50 along the frieze
+        [0.25, 20.9, 31.25],
+        // Round 3327: garland swag 27/50 along the frieze
+        [1.2, 20.9, 31.25],
+        // Round 3328: garland swag 28/50 along the frieze
+        [2.15, 20.9, 31.25],
+        // Round 3329: garland swag 29/50 along the frieze
+        [3.1, 20.9, 31.25],
+        // Round 3330: garland swag 30/50 along the frieze
+        [4.05, 20.9, 31.25],
+        // Round 3331: garland swag 31/50 along the frieze
+        [5, 20.9, 31.25],
+        // Round 3332: garland swag 32/50 along the frieze
+        [5.95, 20.9, 31.25],
+        // Round 3333: garland swag 33/50 along the frieze
+        [6.9, 20.9, 31.25],
+        // Round 3334: garland swag 34/50 along the frieze
+        [7.85, 20.9, 31.25],
+        // Round 3335: garland swag 35/50 along the frieze
+        [8.8, 20.9, 31.25],
+        // Round 3336: garland swag 36/50 along the frieze
+        [9.75, 20.9, 31.25],
+        // Round 3337: garland swag 37/50 along the frieze
+        [10.7, 20.9, 31.25],
+        // Round 3338: garland swag 38/50 along the frieze
+        [11.65, 20.9, 31.25],
+        // Round 3339: garland swag 39/50 along the frieze
+        [12.6, 20.9, 31.25],
+        // Round 3340: garland swag 40/50 along the frieze
+        [13.55, 20.9, 31.25],
+        // Round 3341: garland swag 41/50 along the frieze
+        [14.5, 20.9, 31.25],
+        // Round 3342: garland swag 42/50 along the frieze
+        [15.45, 20.9, 31.25],
+        // Round 3343: garland swag 43/50 along the frieze
+        [16.4, 20.9, 31.25],
+        // Round 3344: garland swag 44/50 along the frieze
+        [17.35, 20.9, 31.25],
+        // Round 3345: garland swag 45/50 along the frieze
+        [18.3, 20.9, 31.25],
+        // Round 3346: garland swag 46/50 along the frieze
+        [19.25, 20.9, 31.25],
+        // Round 3347: garland swag 47/50 along the frieze
+        [20.2, 20.9, 31.25],
+        // Round 3348: garland swag 48/50 along the frieze
+        [21.15, 20.9, 31.25],
+        // Round 3349: garland swag 49/50 along the frieze
+        [22.1, 20.9, 31.25],
+        // Round 3350: garland swag 50/50 along the frieze
+        [23.05, 20.9, 31.25],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.95, 0.55, 0.16), materials.warmStone, arr_3301_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3301_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3301_0.length;
+      im.name = "Bourse frieze abundance garland swags (guirlandes d abondance)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

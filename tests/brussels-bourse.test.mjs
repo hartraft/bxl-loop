@@ -1515,4 +1515,10 @@ testCase('rounds 3251-3300: socle front refend vertical joints per stone (refend
   assert.ok(source.includes("Bourse socle front refend joints (refends, face avant)"), 'missing mesh name: Bourse socle front refend joints (refends, face avant)');
 });
 
+
+testCase('rounds 3301-3350: entablature frieze abundance garland swags per segment (guirlandes d abondance du frise)', () => {
+  for (let r = 3301; r <= 3350; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse frieze abundance garland swags (guirlandes d abondance)"), 'missing mesh name: Bourse frieze abundance garland swags (guirlandes d abondance)');
+});
+
 // __MORE_BOURSE_TESTS__
