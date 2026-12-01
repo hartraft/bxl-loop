@@ -958,3 +958,200 @@ testCase('round 160: IRPA 1962 entrance portico (4 columns, 5 windows, Renaissan
   assert.ok(cinquantenaire.includes('IRPA portico column'));
   assert.match(cinquantenaire, /IRPA portico window \$\{i \+ 1\}\/5/);
 });
+
+testCase('round 161: Quenast columns memorial plaque (porphyry, Zaman 1880, demolished 1974)', () => {
+  assert.ok(surroundings.includes('colonnes de Quenast (porphyre, don Zaman 1880'));
+  assert.ok(surroundings.includes('demolies en 1974 lors des travaux du tunnel'));
+});
+
+testCase('round 162: Memorial de l Aviation militaire (Rahir, October 2000) arc plaque + bronze aviator', () => {
+  assert.match(surroundings, /Memorial de l'Aviation militaire - arc plaque segment \$\{i \+ 1\}\/5/);
+  assert.ok(surroundings.includes('Aviation memorial stele'));
+  assert.ok(surroundings.includes('Bronze aviator (Claude Rahir, 2000)'));
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Memorial de l Aviation militaire (Rahir 2000)' && c.maxY === 5.5));
+});
+
+testCase('round 163: Monument General Thys (1926, Huygelen) equestrian group', () => {
+  assert.ok(surroundings.includes('Monument General Thys pedestal (1926, Frans Huygelen)'));
+  assert.ok(surroundings.includes('General Thys equestrian horse'));
+});
+
+testCase('round 164: Le Faucheur (Meunier) reaper + scythe', () => {
+  assert.ok(surroundings.includes('Le Faucheur - reaper body (Meunier)'));
+  assert.ok(surroundings.includes('Le Faucheur - scythe blade'));
+});
+
+testCase('round 165: Les Batisseurs de villes (van der Stappen) three builder figures', () => {
+  assert.match(surroundings, /for \(const dx of \[-1\.1, 0, 1\.1\]\)/);
+  assert.ok(surroundings.includes('Les Batisseurs de villes - builder figure (van der Stappen)'));
+});
+
+testCase('round 166: Le dogue d Ulm dog figure with ears', () => {
+  assert.ok(surroundings.includes('Le dogue d Ulm - dog body'));
+  assert.ok(surroundings.includes('Dogue d Ulm - ear'));
+});
+
+testCase('round 167: Pavillon africain + Pavillon de gardien with hipped roofs', () => {
+  assert.ok(surroundings.includes("'Pavillon africain'"));
+  assert.ok(surroundings.includes("'Pavillon de gardien'"));
+  assert.match(surroundings, /\$\{name\} hipped roof/);
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.cinquantenaireSurroundings;
+  assert.ok(layout.some(c => c.name === 'Pavillon africain' && c.x === 260 && c.z === -40) && layout.some(c => c.name === 'Pavillon de gardien' && c.x === 280 && c.z === -20));
+});
+
+testCase('round 168: six esplanade event flag poles with tricolours', () => {
+  assert.ok(surroundings.includes('Esplanade event flag pole'));
+  assert.match(surroundings, /Esplanade event flag tricolour stripe \$\{s \+ 1\}\/3/);
+});
+
+testCase('round 169: plaque - Bordiau 1880 temporary wooden arch (dismantled 1900)', () => {
+  assert.ok(cinquantenaire.includes('arc provisoire de Bordiau 1880 (panneaux de bois et ciment, demonte en 1900)'));
+});
+
+testCase('round 170: plaque - 1897 facsimile + Devis & Lynen quadriga canvas', () => {
+  assert.ok(cinquantenaire.includes('facsimile de l arc et toile du quadrige (Devis et Lynen, Exposition de Bruxelles 1897)'));
+});
+
+testCase('round 171: heritage plaque - classified 18.11.1976 / protected 29.06.1984 / 22.04.2004 / IRPA 29.11.2007', () => {
+  assert.ok(cinquantenaire.includes('site classe le 18.11.1976, arcade protegee le 29.06.1984, extension 22.04.2004, IRPA 29.11.2007'));
+});
+
+testCase('round 172: south wing city facade (Piron 1905-1906)', () => {
+  assert.match(cinquantenaire, /box\(g, 0\.6, 30, 60, -174\.3, 15, 196, stone, 'South wing city facade \(Leopold Piron, 1905-1906\)'\)/);
+});
+
+testCase('round 173: Nerviens rotunda (Bordiau 1904, built from 1905) + dome', () => {
+  assert.ok(cinquantenaire.includes('Rotonda along the avenue des Nerviens (Bordiau 1904, built from 1905)'));
+  assert.ok(cinquantenaire.includes('Nerviens rotunda dome'));
+});
+
+testCase('round 174: MRAH west cloister colonnade (Piron from 1908)', () => {
+  assert.ok(cinquantenaire.includes('MRAH west cloister column (Piron, from 1908)'));
+  assert.ok(cinquantenaire.includes('MRAH west cloister entablature (Piron, from 1908)'));
+});
+
+testCase('round 175: Autoworld sign on Girault 1908 portico (since 29 Sep 1986)', () => {
+  assert.ok(cinquantenaire.includes('Autoworld - musee de l automobile (depuis le 29 septembre 1986)'));
+});
+
+testCase('round 176: MRAH sign (since 22 Jul 1923) + 2 tricolour flag poles at the north hall', () => {
+  assert.ok(cinquantenaire.includes('Musee royal de l Armee et d Histoire militaire (depuis le 22 juillet 1923)'));
+  assert.ok(cinquantenaire.includes('MRAH entrance flag pole'));
+  assert.ok(cinquantenaire.includes('MRAH entrance Belgian tricolour stripe'));
+});
+
+testCase('round 177: enamel street signs at rond-point Merode (Tervueren / Celtes / Tongres)', () => {
+  assert.match(surroundings, /Enamel street sign - \$\{name\}/);
+  for (const s of ['avenue de Tervueren / Tervurenlaan', 'avenue des Celtes / Keltenlaan', 'rue des Tongres / Tongresstraat']) {
+    assert.ok(surroundings.includes(`'${s}'`), s);
+  }
+});
+
+testCase('round 178: rond-point Merode island bench + lamp', () => {
+  assert.ok(surroundings.includes('Rond-point Merode island bench'));
+  assert.ok(surroundings.includes('Rond-point Merode island lamp head'));
+});
+
+testCase('round 179: Beaux-Arts building 8-9 rond-point Schuman (listed 19 Aug 2024) + 12 windows', () => {
+  assert.ok(schuman.includes('Beaux-Arts building 8-9 rond-point Schuman / 19 rue de la Loi (listed 19 Aug 2024)'));
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 12\)/);
+});
+
+testCase('round 180: Schuman forecourt bollards (6) + 2 lamps', () => {
+  assert.ok(schuman.includes('Schuman forecourt bollard'));
+  assert.ok(schuman.includes('Schuman forecourt lamp post'));
+});
+
+testCase('round 181: Joyeuse Entree cycle lane + 4 flower beds south of the roundabout', () => {
+  assert.ok(schuman.includes('Avenue de la Joyeuse Entree two-way cycle lane'));
+  assert.match(schuman, /Joyeuse Entree flower bed \$\{i \+ 1\}\/4/);
+});
+
+testCase('round 182: Berlaymont entrance canopy + columns + 2 EU flags on the forecourt', () => {
+  assert.ok(schuman.includes('Berlaymont main entrance canopy (200 rue de la Loi)'));
+  assert.ok(schuman.includes('EU flag on the Berlaymont forecourt'));
+});
+
+testCase('round 183: Europa Art Deco cornice band (Residence Palace, Polak 1922-27, listed 2004)', () => {
+  assert.ok(schuman.includes('Europa Art Deco facade cornice band (Residence Palace, Polak 1922-1927, listed 2004)'));
+});
+
+testCase('round 184: low stone wall ring around the Schuman bust', () => {
+  assert.ok(schuman.includes('Schuman bust low wall ring'));
+});
+
+testCase('round 185: mosque lease plaque (99-year lease 13 Jun 1969; 1978 inauguration; 2018 termination / 2019 EMB)', () => {
+  assert.ok(surroundings.includes('bail emphyteotique de 99 ans (13 juin 1969, Arabie saoudite)'));
+  assert.ok(surroundings.includes('convention resiliee mars 2018, gestion reprise par l Executif des musulmans de Belgique (mars 2019)'));
+});
+
+testCase('round 186: two rotunda string courses (three levels inside, 1975-77 works)', () => {
+  assert.ok(surroundings.includes('Rotunda string course level 1 (1975-77 works, three levels inside)'));
+  assert.ok(surroundings.includes('Rotunda string course level 2 (1975-77 works)'));
+});
+
+testCase('round 187: Les Passions humaines theme plaque (Lambeaux 1886-1899)', () => {
+  assert.ok(surroundings.includes('Plaque - Les Passions humaines (Jef Lambeaux, 1886-1899)'));
+});
+
+testCase('round 188: torch of the Congo monument top group', () => {
+  assert.ok(surroundings.includes('Torch of the welcoming Belgium figure (Congo monument top group)'));
+});
+
+testCase('round 189: plaque - chiselled/restored "arabe" word (1992 restoration)', () => {
+  assert.ok(surroundings.includes('mot "arabe" martelé puis restauré en 1992'));
+});
+
+testCase('round 190: six central allee benches (both sides)', () => {
+  assert.match(surroundings, /Central allee bench \$\{i \+ 1\}\/6/);
+  assert.match(surroundings, /for \(let i = 0; i < 6; i\+\+\)/);
+});
+
+testCase('round 191: four diagonal park path strips arcade-to-corner', () => {
+  assert.match(surroundings, /Diagonal park path arcade-to-corner/);
+  assert.match(surroundings, /\[\[-180, 60, 0\.42\], \[180, 60, -0\.42\], \[-180, -140, -0\.42\], \[180, -140, 0\.42\]\]/);
+});
+
+testCase('round 192: great fountain central jet nozzle + 24 basin rim copings', () => {
+  assert.ok(surroundings.includes('Great fountain central jet nozzle'));
+  assert.match(surroundings, /Great fountain basin rim coping \$\{i \+ 1\}\/24/);
+});
+
+testCase('round 193: springing stones (voussoir end blocks) at the foot of all three arch rings, both faces', () => {
+  assert.ok(cinquantenaire.includes('Arch ring springing stone (voussoir end block)'));
+  assert.match(cinquantenaire, /for \(const cx of \[-18\.667, 0, 18\.667\]\)/);
+});
+
+testCase('round 194: intermediate cornice at the arch springing level', () => {
+  assert.match(cinquantenaire, /box\(arch, 61, 0\.8, 10, 0, 18\.4, 0, cutStone, 'Arcade intermediate cornice at the arch springing level'\)/);
+});
+
+testCase('round 195: inner architrave tube between the two hemicycle colonnade rows (r 143)', () => {
+  assert.ok(cinquantenaire.includes('Hemicycle inner architrave (between the two colonnade rows)'));
+  assert.match(cinquantenaire, /Math\.cos\(a\) \* 143/);
+});
+
+testCase('round 196: seven arched openings between the north hall buttresses', () => {
+  assert.match(cinquantenaire, /for \(let i = 0; i < 7; i\+\+\) box\(g, 6, 10, 0\.5, 104, 8/);
+  assert.ok(cinquantenaire.includes('North hall buttress arcade opening'));
+});
+
+testCase('round 197: glazed skylights on the two 1910 link buildings', () => {
+  assert.match(cinquantenaire, /for \(const lx of \[118, -118\]\) box\(g, 20, 2, 30, lx, 14\.9, 86, materials\.glass/);
+});
+
+testCase('round 198: Lex building entrance canopy + sign (145 rue de la Loi)', () => {
+  assert.ok(schuman.includes('Lex building entrance canopy (145 rue de la Loi)'));
+  assert.ok(schuman.includes('Sign - Lex building (145 rue de la Loi, Council of the EU)'));
+});
+
+testCase('round 199: 12 solar panels on the Europa roof (2016 eco design + rainwater recycling)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(panelGeo, materials\.enamelBlue, 12\)/);
+  assert.ok(schuman.includes('Europa building roof solar panels (2016 eco design, with rainwater recycling)'));
+});
+
+testCase('round 200: welcome sign at the Merode east gate + park rules board at the west entrance', () => {
+  assert.ok(surroundings.includes('Sign - Parc du Cinquantenaire / Jubelpark (Merode east gate)'));
+  assert.ok(surroundings.includes('Park rules board at the western entrance'));
+});
