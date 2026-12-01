@@ -154,6 +154,7 @@ test('series 2 round 1: TEMPORE lanterns line the parvis edges (Brussels Art Dec
   assert.ok(palace.includes("'Range chimney stack'"), 'chimney stacks on the range roofs');
   assert.ok(palace.includes("'Terrace balustrade (side coping edge)'"), 'balustrade along the side coping edges');
   assert.ok(palace.includes("'Plateforme élévatrice PMR glazed cabin (portique gauche, 2026)'"), 'PMR lift in the left porch (2026 accessibility works)');
+  assert.ok(palace.includes("'Pediment tympanum figure head — Justice (tympanum center)'"), 'tympanum sculptural group on the principal pediment');
 });
 
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {

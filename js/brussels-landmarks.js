@@ -15542,6 +15542,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     cylinder(g, 0.55, 0.7, 2.8, 0, 33.9, 77.5, stone, 12);
     mesh(g, new THREE.SphereGeometry(0.55, 12, 10), stone, 0, 36.0, 77.5, 'Pediment crest figure head');
     for (const x of [-24.5, 24.5]) box(g, 1.2, 1.6, 1.2, x, 25.2, 77.5, stone, 'Pediment corner acroterion');
+    // Tympanum sculptural group on the pediment face: Justice seated at the center, flanked
+    // by two allegories (the real pediment carries a sculpted group over the porch).
+    const tymp = [[0, 28.2, 'Justice (tympanum center)'], [-7.5, 26.6, 'Allegory left (tympanum)'], [7.5, 26.6, 'Allegory right (tympanum)']];
+    for (const [tx, ty, nm] of tymp) {
+      cylinder(g, 0.5, 0.65, 2.6, tx, ty, 79.75, stone, 10);
+      mesh(g, new THREE.SphereGeometry(0.42, 10, 8), stone, tx, ty + 1.7, 79.75, 'Pediment tympanum figure head — ' + nm);
+    }
     // The porch attic rises above the pediment, closed by a frieze band up to the facade
     // entablature, and carries a balustrade with the bust of Minerva-Athena by J. Ducaju
     // (UNESCO tentative list 5357: "en attique, une balustrade surmontée du buste de Minerve").
