@@ -15913,6 +15913,127 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       kh36.position.set(0, height - 0.6, 0.51); kh36.updateMatrix(); fctm.setMatrixAt(0, kh36.matrix);
       fctm.count = 1; fctm.name = 'King’s House facade center topmost gold stud'; root.add(fctm);
     }
+    const kh37 = new THREE.Object3D();
+    // R2761: studs mid-upper each arcade arch of the real Jamaer arcade.
+    {
+      const amu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 9);
+      for (let i = 0; i < 9; i++) { kh37.position.set(-width / 2 + bayW * (i + 0.5), 3.38, 0.46); kh37.updateMatrix(); amu.setMatrixAt(i, kh37.matrix); }
+      amu.count = 9; amu.name = 'King’s House arch upper mid gold studs'; root.add(amu);
+    }
+    // R2762: beads face the pier tops of the real arcade.
+    {
+      const pft4 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 18);
+      let n = 0; for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { kh37.position.set(-width / 2 + bayW * (i + 0.5) + s * (bayW / 2 - 0.1), 2.95, 0.44); kh37.updateMatrix(); pft4.setMatrixAt(n++, kh37.matrix); }
+      pft4.count = 18; pft4.name = 'King’s House pier top face gold beads'; root.add(pft4);
+    }
+    // R2763: pins mid the gallery rail mid of the real first gallery.
+    {
+      const grm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 8);
+      for (let i = 1; i < 9; i++) { kh37.position.set(-width / 2 + bayW * i, 8.1, 0.42); kh37.updateMatrix(); grm.setMatrixAt(i - 1, kh37.matrix); }
+      grm.count = 8; grm.name = 'King’s House gallery rail mid gold pins'; root.add(grm);
+    }
+    // R2764: dots upper the niche canopies of the real facade.
+    {
+      const ncu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 8);
+      for (let i = 1; i < 9; i++) { kh37.position.set(-width / 2 + bayW * i, 13.35, 0.46); kh37.updateMatrix(); ncu.setMatrixAt(i - 1, kh37.matrix); }
+      ncu.count = 8; ncu.name = 'King’s House canopy upper gold dots'; root.add(ncu);
+    }
+    // R2765: pins upper the upper window frames of the real second floor.
+    {
+      const ufu2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 9);
+      for (let i = 0; i < 9; i++) { kh37.position.set(-width / 2 + bayW * (i + 0.5), 17.7, 0.44); kh37.updateMatrix(); ufu2.setMatrixAt(i, kh37.matrix); }
+      ufu2.count = 9; ufu2.name = 'King’s House upper frame upper gold pins'; root.add(ufu2);
+    }
+    // R2766: beads mid the string course upper of the real facade.
+    {
+      const stu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 10);
+      for (let i = 0; i < 10; i++) { kh37.position.set(-width / 2 + 1.5 + i * (width - 3) / 9, 6.82, 0.48); kh37.updateMatrix(); stu.setMatrixAt(i, kh37.matrix); }
+      stu.count = 10; stu.name = 'King’s House string upper mid gold beads'; root.add(stu);
+    }
+    // R2767: dots face the cornice dentil upper of the real upper cornice.
+    {
+      const cdu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 12);
+      for (let i = 0; i < 12; i++) { kh37.position.set(-width / 2 + 0.9 + i * (width - 1.8) / 11, height - 0.62, 0.47); kh37.updateMatrix(); cdu.setMatrixAt(i, kh37.matrix); }
+      cdu.count = 12; cdu.name = 'King’s House dentil upper gold dots'; root.add(cdu);
+    }
+    // R2768: pins mid the gable steps upper of the real central gable.
+    {
+      const gsu3 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let k = 0; k < 6; k++) { kh37.position.set((k % 2 === 0 ? -1 : 1) * (gw / 2) * (1 - k / 6) * 0.7, height + 2.5 + 0.75 * k + 0.45, 0.38); kh37.updateMatrix(); gsu3.setMatrixAt(k, kh37.matrix); }
+      gsu3.count = 6; gsu3.name = 'King’s House gable step upper mid gold pins'; root.add(gsu3);
+    }
+    // R2769: beads mid the clock bezel of the real tower clock.
+    {
+      const cbz = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 12);
+      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; kh37.position.set(Math.cos(a) * 1.42, 29 + Math.sin(a) * 1.42, towerZ + 1.52); kh37.updateMatrix(); cbz.setMatrixAt(i, kh37.matrix); }
+      cbz.count = 12; cbz.name = 'King’s House clock bezel mid gold beads'; root.add(cbz);
+    }
+    // R2770: dots upper the tower shaft of the real clock tower.
+    {
+      const tsu5 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; kh37.position.set(Math.cos(a) * 1.78, 50.5, towerZ + Math.sin(a) * 1.78); kh37.updateMatrix(); tsu5.setMatrixAt(i, kh37.matrix); }
+      tsu5.count = 8; tsu5.name = 'King’s House shaft top gold dots'; root.add(tsu5);
+    }
+    // R2771: pins face the octagon top of the real tower stage.
+    {
+      const otp = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2; kh37.position.set(Math.cos(a) * 1.82, 34.85, towerZ + Math.sin(a) * 1.82); kh37.updateMatrix(); otp.setMatrixAt(i, kh37.matrix); }
+      otp.count = 8; otp.name = 'King’s House octagon top gold pins'; root.add(otp);
+    }
+    // R2772: dots upper the dome crest of the real tower dome.
+    {
+      const dcr = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; kh37.position.set(Math.cos(a) * 1.05, 38.3, towerZ + Math.sin(a) * 1.05); kh37.updateMatrix(); dcr.setMatrixAt(i, kh37.matrix); }
+      dcr.count = 8; dcr.name = 'King’s House dome crest gold dots'; root.add(dcr);
+    }
+    // R2773: studs upper the dormer hoods of the real roof dormers.
+    {
+      const dhu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 7);
+      for (let i = 0; i < 7; i++) { kh37.position.set(-width / 2 + 3 + i * 4.3, height + 3.4, -depth / 2 + 2.6); kh37.updateMatrix(); dhu.setMatrixAt(i, kh37.matrix); }
+      dhu.count = 7; dhu.name = 'King’s House dormer hood upper gold studs'; root.add(dhu);
+    }
+    // R2774: beads top the roof ridge of the real slate roof.
+    {
+      const rgt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 10);
+      for (let i = 0; i < 10; i++) { kh37.position.set(-width / 2 + 1.5 + i * (width - 3) / 9, height + 6.62, 0); kh37.updateMatrix(); rgt.setMatrixAt(i, kh37.matrix); }
+      rgt.count = 10; rgt.name = 'King’s House ridge top gold beads'; root.add(rgt);
+    }
+    // R2775: pins upper the bearer statue standards of the real roofline.
+    {
+      const bsu2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh37.position.set(-width / 2 + 1.2 + i * (width - 2.4) / 5, height + 2.6, 0.38); kh37.updateMatrix(); bsu2.setMatrixAt(i, kh37.matrix); }
+      bsu2.count = 6; bsu2.name = 'King’s House bearer standard upper gold pins'; root.add(bsu2);
+    }
+    // R2776: dots mid the plinth top of the real facade base.
+    {
+      const pmf7 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 10);
+      for (let i = 0; i < 10; i++) { kh37.position.set(-width / 2 + 1 + i * (width - 2) / 9, 0.62, 0.43); kh37.updateMatrix(); pmf7.setMatrixAt(i, kh37.matrix); }
+      pmf7.count = 10; pmf7.name = 'King’s House plinth top upper gold dots'; root.add(pmf7);
+    }
+    // R2777: beads upper the gallery arches of the real first gallery.
+    {
+      const gau = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 9);
+      for (let i = 0; i < 9; i++) { kh37.position.set(-width / 2 + bayW * (i + 0.5), 10.95, 0.45); kh37.updateMatrix(); gau.setMatrixAt(i, kh37.matrix); }
+      gau.count = 9; gau.name = 'King’s House gallery arch upper gold beads'; root.add(gau);
+    }
+    // R2778: studs upper the crossbars of the real upper windows.
+    {
+      const cbu2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 9);
+      for (let i = 0; i < 9; i++) { kh37.position.set(-width / 2 + bayW * (i + 0.5), 18.0, 0.44); kh37.updateMatrix(); cbu2.setMatrixAt(i, kh37.matrix); }
+      cbu2.count = 9; cbu2.name = 'King’s House crossbar upper gold studs'; root.add(cbu2);
+    }
+    // R2779: dots upper the rear parapet of the real roof edge.
+    {
+      const pru2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { kh37.position.set(-width / 2 + 2.5 + i * (width - 5) / 5, height + 0.95, -(depth / 2 - 0.55)); kh37.updateMatrix(); pru2.setMatrixAt(i, kh37.matrix); }
+      pru2.count = 6; pru2.name = 'King’s House parapet rear top gold dots'; root.add(pru2);
+    }
+    // R2780: a bead marks the facade centre top of the real 31 m front.
+    {
+      const fct2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 8, 6), materials.gold, 1);
+      kh37.position.set(0, height - 0.4, 0.52); kh37.updateMatrix(); fct2.setMatrixAt(0, kh37.matrix);
+      fct2.count = 1; fct2.name = 'King’s House facade center top gold bead'; root.add(fct2);
+    }
   }
 
   function grandPlace(g) {
