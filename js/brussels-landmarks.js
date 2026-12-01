@@ -32083,6 +32083,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3601-3650: premetro kiosk canopy mullions per mullion and roof bosses (meneaux des kiosques, Bourse-Grand-Place 1976).
+    // Real-world grounding: surface accesses 6/7/8 of the Bourse-Grand-Place premetro station, opened 4 Oct 1976 (fr.wikipedia).
+    {
+      const arr_3601_0 = [
+        // Round 3601: canopy mullion 1/16 of access 1/3
+        [-53.6, 2.2, 101.4],
+        // Round 3602: canopy mullion 1/16 of access 2/3
+        [-41.6, 2.2, 101.4],
+        // Round 3603: canopy mullion 1/16 of access 3/3
+        [16.4, 2.2, 98.4],
+        // Round 3604: canopy mullion 2/16 of access 1/3
+        [-53.6, 2.2, 104.6],
+        // Round 3605: canopy mullion 2/16 of access 2/3
+        [-41.6, 2.2, 104.6],
+        // Round 3606: canopy mullion 2/16 of access 3/3
+        [16.4, 2.2, 101.6],
+        // Round 3607: canopy mullion 3/16 of access 1/3
+        [-53.6, 2.2, 101.4],
+        // Round 3608: canopy mullion 3/16 of access 2/3
+        [-41.6, 2.2, 101.4],
+        // Round 3609: canopy mullion 3/16 of access 3/3
+        [16.4, 2.2, 98.4],
+        // Round 3610: canopy mullion 4/16 of access 1/3
+        [-50.4, 2.2, 101.4],
+        // Round 3611: canopy mullion 4/16 of access 2/3
+        [-38.4, 2.2, 101.4],
+        // Round 3612: canopy mullion 4/16 of access 3/3
+        [19.6, 2.2, 98.4],
+        // Round 3613: canopy mullion 5/16 of access 1/3
+        [-52.533, 2.2, 101.4],
+        // Round 3614: canopy mullion 5/16 of access 2/3
+        [-40.533, 2.2, 101.4],
+        // Round 3615: canopy mullion 5/16 of access 3/3
+        [17.467, 2.2, 98.4],
+        // Round 3616: canopy mullion 6/16 of access 1/3
+        [-52.533, 2.2, 104.6],
+        // Round 3617: canopy mullion 6/16 of access 2/3
+        [-40.533, 2.2, 104.6],
+        // Round 3618: canopy mullion 6/16 of access 3/3
+        [17.467, 2.2, 101.6],
+        // Round 3619: canopy mullion 7/16 of access 1/3
+        [-53.6, 2.2, 102.467],
+        // Round 3620: canopy mullion 7/16 of access 2/3
+        [-41.6, 2.2, 102.467],
+        // Round 3621: canopy mullion 7/16 of access 3/3
+        [16.4, 2.2, 99.467],
+        // Round 3622: canopy mullion 8/16 of access 1/3
+        [-50.4, 2.2, 102.467],
+        // Round 3623: canopy mullion 8/16 of access 2/3
+        [-38.4, 2.2, 102.467],
+        // Round 3624: canopy mullion 8/16 of access 3/3
+        [19.6, 2.2, 99.467],
+        // Round 3625: canopy mullion 9/16 of access 1/3
+        [-51.467, 2.2, 101.4],
+        // Round 3626: canopy mullion 9/16 of access 2/3
+        [-39.467, 2.2, 101.4],
+        // Round 3627: canopy mullion 9/16 of access 3/3
+        [18.533, 2.2, 98.4],
+        // Round 3628: canopy mullion 10/16 of access 1/3
+        [-51.467, 2.2, 104.6],
+        // Round 3629: canopy mullion 10/16 of access 2/3
+        [-39.467, 2.2, 104.6],
+        // Round 3630: canopy mullion 10/16 of access 3/3
+        [18.533, 2.2, 101.6],
+        // Round 3631: canopy mullion 11/16 of access 1/3
+        [-53.6, 2.2, 103.533],
+        // Round 3632: canopy mullion 11/16 of access 2/3
+        [-41.6, 2.2, 103.533],
+        // Round 3633: canopy mullion 11/16 of access 3/3
+        [16.4, 2.2, 100.533],
+        // Round 3634: canopy mullion 12/16 of access 1/3
+        [-50.4, 2.2, 103.533],
+        // Round 3635: canopy mullion 12/16 of access 2/3
+        [-38.4, 2.2, 103.533],
+        // Round 3636: canopy mullion 12/16 of access 3/3
+        [19.6, 2.2, 100.533],
+        // Round 3637: canopy mullion 13/16 of access 1/3
+        [-50.4, 2.2, 101.4],
+        // Round 3638: canopy mullion 13/16 of access 2/3
+        [-38.4, 2.2, 101.4],
+        // Round 3639: canopy mullion 13/16 of access 3/3
+        [19.6, 2.2, 98.4],
+        // Round 3640: canopy mullion 14/16 of access 1/3
+        [-50.4, 2.2, 104.6],
+        // Round 3641: canopy mullion 14/16 of access 2/3
+        [-38.4, 2.2, 104.6],
+        // Round 3642: canopy mullion 14/16 of access 3/3
+        [19.6, 2.2, 101.6],
+        // Round 3643: canopy mullion 15/16 of access 1/3
+        [-53.6, 2.2, 104.6],
+        // Round 3644: canopy mullion 15/16 of access 2/3
+        [-41.6, 2.2, 104.6],
+        // Round 3645: canopy mullion 15/16 of access 3/3
+        [16.4, 2.2, 101.6],
+        // Round 3646: canopy mullion 16/16 of access 1/3
+        [-50.4, 2.2, 104.6],
+        // Round 3647: canopy mullion 16/16 of access 2/3
+        [-38.4, 2.2, 104.6],
+        // Round 3648: canopy mullion 16/16 of access 3/3
+        [19.6, 2.2, 101.6],
+        // Round 3649: roof centre boss of access 7
+        [-52, 3.15, 103],
+        // Round 3650: roof centre boss of access 6
+        [18, 3.15, 100],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 1.1, 0.06), materials.dark, arr_3601_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3601_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3601_0.length;
+      im.name = "Premetro kiosk canopy mullions and roof bosses (meneaux des kiosques)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

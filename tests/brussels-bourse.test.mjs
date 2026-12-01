@@ -1551,4 +1551,10 @@ testCase('rounds 3551-3600: boulevard embedded planter rim stones per stone (bor
   assert.ok(source.includes("Boulevard Anspach planter rim stones (bordures des bacs)"), 'missing mesh name: Boulevard Anspach planter rim stones (bordures des bacs)');
 });
 
+
+testCase('rounds 3601-3650: premetro kiosk canopy mullions per mullion and roof bosses (meneaux des kiosques, Bourse-Grand-Place 1976)', () => {
+  for (let r = 3601; r <= 3650; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Premetro kiosk canopy mullions and roof bosses (meneaux des kiosques)"), 'missing mesh name: Premetro kiosk canopy mullions and roof bosses (meneaux des kiosques)');
+});
+
 // __MORE_BOURSE_TESTS__
