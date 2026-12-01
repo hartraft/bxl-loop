@@ -1155,3 +1155,39 @@ testCase('round 200: welcome sign at the Merode east gate + park rules board at 
   assert.ok(surroundings.includes('Sign - Parc du Cinquantenaire / Jubelpark (Merode east gate)'));
   assert.ok(surroundings.includes('Park rules board at the western entrance'));
 });
+
+testCase('round 201: attic garland band on both faces (60 swags)', () => {
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(garGeo, cutStone, 60\)/);
+  assert.ok(cinquantenaire.includes('Attic garland band (swags of flowers/leaves) on both faces'));
+});
+
+testCase('round 202: Leopold II monogram plaque on the attic, both faces', () => {
+  assert.ok(cinquantenaire.includes('Attic plaque - monogramme de Leopold II'));
+});
+
+testCase('round 203: four bronze statue socles on the attic corners', () => {
+  assert.ok(cinquantenaire.includes('Attic statue socle'));
+  assert.ok(cinquantenaire.includes('Attic corner statue (bronze)'));
+});
+
+testCase('round 204: two roof-terraces beside the quadriga pedestal', () => {
+  assert.ok(cinquantenaire.includes('Arcade roof-terrace beside the quadriga pedestal'));
+});
+
+testCase('round 205: hemicycle colonnade roof band (both rows)', () => {
+  assert.ok(cinquantenaire.includes('Hemicycle colonnade roof band'));
+  assert.match(cinquantenaire, /for \(const radius of \[140, 146\]\)/);
+});
+
+testCase('round 206: two stylobate step rings at the colonnade foot (r 138.5 / 147.5)', () => {
+  assert.ok(cinquantenaire.includes('Hemicycle colonnade stylobate step ring'));
+  assert.match(cinquantenaire, /for \(const radius of \[138\.5, 147\.5\]\)/);
+});
+
+testCase('round 207: eight windows on the north hall corner projections', () => {
+  assert.ok(cinquantenaire.includes('North hall corner projection window'));
+});
+
+testCase('round 208: hood mould above the south hall rose window', () => {
+  assert.ok(cinquantenaire.includes('Rose window hood mould (south hall, 1946 fire survivor)'));
+});

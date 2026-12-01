@@ -29986,6 +29986,62 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 7; i++) box(g, 6, 10, 0.5, 104, 8, 196 - 80 + i * 23 + 11.5, shadow, 'North hall buttress arcade opening');
     // Round 197: glazed skylights on the two 1910 link buildings between halls and colonnade.
     for (const lx of [118, -118]) box(g, 20, 2, 30, lx, 14.9, 86, materials.glass, '1910 link building glazed skylight');
+    // Round 201: the attic is decorated with garland bands on both faces (monument.heritage.brussels
+    // 18722: "rehaussé de guirlandes").
+    {
+      const garGeo = new THREE.SphereGeometry(0.28, 8, 6);
+      const gar = new THREE.InstancedMesh(garGeo, cutStone, 60);
+      gar.name = 'Attic garland band (swags of flowers/leaves) on both faces';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (const face of [-1, 1]) {
+        for (let i = 0; i < 30; i++) {
+          dummy.position.set(-27 + i * 1.9, 36.6 + Math.sin(i * 0.9) * 0.35, face * 4.85);
+          dummy.updateMatrix();
+          gar.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      gar.count = n;
+      arch.add(gar);
+    }
+    // Round 202: the attic bears the monogram of Leopold II on both faces (monument.heritage.brussels).
+    for (const face of [-1, 1]) box(arch, 3, 1.2, 0.15, 0, 34, face * 4.92, materials.gold, 'Attic plaque - monogramme de Leopold II');
+    // Round 203: the attic is "scande de socles de statues" - four statue socles on its corners with
+    // bronze figures (monument.heritage.brussels 18722).
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        box(arch, 1.6, 1.6, 1.6, sx * 27.5, 40.2, sz * 3.8, stone, 'Attic statue socle');
+        mesh(arch, new THREE.SphereGeometry(0.4, 10, 8), bronze, sx * 27.5, 41.6, sz * 3.8, 'Attic corner statue (bronze)');
+      }
+    }
+    // Round 204: two roof-terraces flank the monumental quadriga pedestal on the attic roof.
+    for (const side of [-1, 1]) box(arch, 8, 0.4, 6, side * 13, 39.8, 0, roof, 'Arcade roof-terrace beside the quadriga pedestal');
+    // Round 205: a roof band crowns the hemicycle colonnade above the entablature (both rows).
+    for (const radius of [140, 146]) {
+      const pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 64);
+        pts.push(new THREE.Vector3(Math.cos(a) * radius, 13.9, 6 + Math.sin(a) * radius * 0.55));
+      }
+      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.8, 8, false), roof, 0, 0, 0, 'Hemicycle colonnade roof band');
+    }
+    // Round 206: two step rings at the foot of the hemicycle colonnade (stylobate steps).
+    for (const radius of [138.5, 147.5]) {
+      const pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 64);
+        pts.push(new THREE.Vector3(Math.cos(a) * radius, 0.35, 6 + Math.sin(a) * radius * 0.55));
+      }
+      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.35, 8, false), materials.pavingEdge, 0, 0, 0, 'Hemicycle colonnade stylobate step ring');
+    }
+    // Round 207: windows on the four north hall corner projections (outer faces).
+    for (const cx of [-1, 1]) {
+      for (const cz of [-1, 1]) {
+        box(g, 0.3, 10, 4, 140 + cx * 37.2, 14, 196 + cz * 88, materials.glass, 'North hall corner projection window');
+      }
+    }
+    // Round 208: hood mould above the surviving south hall rose window.
+    box(g, 9, 1.2, 0.8, -140, 23.2, 81.7, stone, 'Rose window hood mould (south hall, 1946 fire survivor)');
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
