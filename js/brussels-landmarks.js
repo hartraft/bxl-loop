@@ -22188,7 +22188,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // descend by measured increments; each has a retaining wall and a clear upper landing.
     // The stack is the shared montDesArtsTerraceProfile, so the colliders in
     // brussels-colliders.js always match the rendered walls and copings exactly.
-    for (const { index: i, width, y, z, depth: terraceDepth, wallZ } of montDesArtsTerraceProfile()) {
+    const terraces = montDesArtsTerraceProfile();
+    const rise = terraces[0].y - terraces[1].y;
+    for (const { index: i, width, y, z, depth: terraceDepth, wallZ } of terraces) {
       box(g, width, 0.48, terraceDepth, 0, y, z, limestone, 'Mont des Arts terrace paving');
       box(g, width - 5, 0.18, terraceDepth - 3.0, 0, y + 0.32, z, lawn, 'Formal garden lawn panel');
       // Péchère's plan reads as five lawned parterres flanked by box (buis) hedges and
@@ -22374,6 +22376,39 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const benchY = 1.1 + (7 - i) * rise;
       box(g, 4.2, 0.55, 1.1, x, benchY + 0.28, z, materials.warmStone, 'Mont des Arts garden bench');
       box(g, 4.2, 0.8, 0.18, x, benchY + 0.93, z - 0.42, materials.warmStone, 'Bench backrest');
+    }
+    // Stone balustrades flank the central stair on every terrace (the real garden's
+    // stair edges are railed), with handrails on the central and flank flights.
+    for (const t of terraces) {
+      for (const side of [-1, 1]) {
+        const bx = side * 10.5;
+        box(g, 0.3, 1.0, t.depth + 1.6, bx, t.y + 0.55, t.z, limestone, 'Terrace stair-edge balustrade post run');
+        box(g, 0.24, 0.12, t.depth + 1.6, bx, t.y + 1.1, t.z, blueStone, 'Balustrade handrail');
+      }
+      box(g, 10.5, 0.1, 0.24, 0, t.y + 1.05, t.wallZ - 2.9, limestone, 'Central stair upper handrail');
+      box(g, 10.5, 0.1, 0.24, 0, t.y - 0.4, t.wallZ - 2.9, limestone, 'Central stair lower handrail');
+    }
+    // Cast-iron lampposts line the central axis and the esplanade, kept off the vista.
+    const lamp = new THREE.MeshStandardMaterial({ color: 0x2e3436, roughness: 0.6, metalness: 0.55 });
+    const lampXs = [-30, -10.5, 10.5, 30];
+    for (let i = 0; i < 8; i++) {
+      const z = 40 - i * 12.2;
+      const ly = 1.1 + (7 - i) * rise;
+      for (const x of (i === 0 ? lampXs : [i % 2 ? -10.5 : 10.5])) {
+        cylinder(g, 0.09, 0.16, 4.6, x, ly + 2.3, z, lamp, 8); // post
+        cylinder(g, 0.42, 0.5, 0.55, x, ly + 4.75, z, lamp, 8); // lantern head
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), glass, x, ly + 4.72, z, 'Garden lamppost lantern glass');
+      }
+    }
+    // Litter bins at the terrace landings and bollards at the garden mouths.
+    for (let i = 0; i < 8; i++) {
+      const z = 38 - i * 12.2, by = 1.1 + (7 - i) * rise;
+      for (const side of [-1, 1]) cylinder(g, 0.32, 0.36, 0.85, side * 26, by + 0.43, z, lamp, 10); // bin
+      g.children[g.children.length - 1].name = 'Garden litter bin';
+    }
+    for (const side of [-1, 1]) for (const z of [-62, 58]) {
+      cylinder(g, 0.14, 0.14, 1.0, side * 8, 0.5, z, lamp, 8); // entrance bollard
+      g.children[g.children.length - 1].name = 'Mont des Arts entrance bollard';
     }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });

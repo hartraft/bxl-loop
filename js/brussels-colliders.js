@@ -118,7 +118,16 @@ const montDesArts = [
   { name: 'King Albert I equestrian statue plinth', x: 52, z: -55, hx: 1.7, hz: 1.7, maxY: 12.6 },
   { name: 'Queen Elisabeth statue pedestal', x: 44, z: -58, hx: 1.2, hz: 1.2, maxY: 4.4 },
   // Calder's The Whirling Ear stabile at the top of the garden stairs.
-  { name: 'Whirling Ear sculpture (Calder 2000)', x: -20, z: 50, hx: 2.0, hz: 2.0, maxY: 8.6 }
+  { name: 'Whirling Ear sculpture (Calder 2000)', x: -20, z: 50, hx: 2.0, hz: 2.0, maxY: 8.6 },
+  // Cast-iron garden lampposts, all outside the 18 m central stair corridor.
+  ...Array.from({ length: 8 }, (_, i) => {
+    const z = 40 - i * 12.2;
+    const xs = i === 0 ? [-30, -10.5, 10.5, 30] : [i % 2 ? -10.5 : 10.5];
+    return xs.map(x => ({
+      name: `garden lamppost terrace ${i + 1}`,
+      x, z, hx: 0.2, hz: 0.2, maxY: 1.1 + (7 - i) * 1.65 + 5.1
+    }));
+  }).flat()
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.

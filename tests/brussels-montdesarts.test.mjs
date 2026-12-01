@@ -132,3 +132,16 @@ test('the flanking institutions and monuments match the real Mont des Arts', () 
   assert.ok(names.includes('Queen Elisabeth statue pedestal'));
   assert.ok(names.includes('Whirling Ear sculpture (Calder 2000)'), 'monuments carry collision bounds');
 });
+
+test('garden circulation: railed stair edges, lampposts, bins and bollards with collision', () => {
+  assert.ok(mda.includes('Terrace stair-edge balustrade post run'), 'balustrades flank the central stair');
+  assert.ok(mda.includes('Balustrade handrail') && mda.includes('Central stair upper handrail'));
+  assert.ok(mda.includes('Garden lamppost lantern glass'), 'cast-iron lampposts with lanterns');
+  assert.ok(mda.includes("'Garden litter bin'"), 'litter bins at the landings');
+  assert.ok(mda.includes('Mont des Arts entrance bollard'), 'bollards at the garden mouths');
+  const lamps = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.filter(c => c.name.startsWith('garden lamppost'));
+  assert.equal(lamps.length, 11, 'four lamps on the top terrace, one per lower terrace');
+  for (const lamp of lamps) assert.ok(Math.abs(lamp.x) >= 10.5 - 1e-9, 'lampposts stay off the central corridor');
+  // regression: the rise constant is derived from the shared profile, never dangling
+  assert.ok(mda.includes('const rise = terraces[0].y - terraces[1].y;'), 'terrace rise derived from the shared profile');
+});
