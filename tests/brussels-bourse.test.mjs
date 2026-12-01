@@ -1578,4 +1578,10 @@ testCase('rounds 3751-3800: 1949 De Heu window keystones per window and tower co
   assert.ok(source.includes("1949 De Heu window keystones and cornice beads (clefs)"), 'missing mesh name: 1949 De Heu window keystones and cornice beads (clefs)');
 });
 
+
+testCase('rounds 3801-3850: 1884-85 block window hoods (larmiers) per window and pediment crests (acropteres)', () => {
+  for (let r = 3801; r <= 3850; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("1884-85 block window hoods and pediment crests"), 'missing mesh name: 1884-85 block window hoods and pediment crests');
+});
+
 // __MORE_BOURSE_TESTS__

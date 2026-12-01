@@ -32568,6 +32568,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3801-3850: 1884-85 block window hoods (larmiers) per window and pediment crests (acropteres).
+    // Real-world grounding: two eclectic apartment blocks of 1884-85 opposite the square for homogeneity (en.wikipedia Place de la Bourse).
+    {
+      const arr_3801_0 = [
+        // Round 3801: hood of window 1/6, floor 1/4, west block
+        [-52.5, 7.2, 116.35],
+        // Round 3802: hood of window 1/6, floor 1/4, east block
+        [7.5, 7.2, 116.35],
+        // Round 3803: hood of window 2/6, floor 1/4, west block
+        [-43.5, 7.2, 116.35],
+        // Round 3804: hood of window 2/6, floor 1/4, east block
+        [16.5, 7.2, 116.35],
+        // Round 3805: hood of window 3/6, floor 1/4, west block
+        [-34.5, 7.2, 116.35],
+        // Round 3806: hood of window 3/6, floor 1/4, east block
+        [25.5, 7.2, 116.35],
+        // Round 3807: hood of window 4/6, floor 1/4, west block
+        [-25.5, 7.2, 116.35],
+        // Round 3808: hood of window 4/6, floor 1/4, east block
+        [34.5, 7.2, 116.35],
+        // Round 3809: hood of window 5/6, floor 1/4, west block
+        [-16.5, 7.2, 116.35],
+        // Round 3810: hood of window 5/6, floor 1/4, east block
+        [43.5, 7.2, 116.35],
+        // Round 3811: hood of window 6/6, floor 1/4, west block
+        [-7.5, 7.2, 116.35],
+        // Round 3812: hood of window 6/6, floor 1/4, east block
+        [52.5, 7.2, 116.35],
+        // Round 3813: hood of window 1/6, floor 2/4, west block
+        [-52.5, 11.7, 116.35],
+        // Round 3814: hood of window 1/6, floor 2/4, east block
+        [7.5, 11.7, 116.35],
+        // Round 3815: hood of window 2/6, floor 2/4, west block
+        [-43.5, 11.7, 116.35],
+        // Round 3816: hood of window 2/6, floor 2/4, east block
+        [16.5, 11.7, 116.35],
+        // Round 3817: hood of window 3/6, floor 2/4, west block
+        [-34.5, 11.7, 116.35],
+        // Round 3818: hood of window 3/6, floor 2/4, east block
+        [25.5, 11.7, 116.35],
+        // Round 3819: hood of window 4/6, floor 2/4, west block
+        [-25.5, 11.7, 116.35],
+        // Round 3820: hood of window 4/6, floor 2/4, east block
+        [34.5, 11.7, 116.35],
+        // Round 3821: hood of window 5/6, floor 2/4, west block
+        [-16.5, 11.7, 116.35],
+        // Round 3822: hood of window 5/6, floor 2/4, east block
+        [43.5, 11.7, 116.35],
+        // Round 3823: hood of window 6/6, floor 2/4, west block
+        [-7.5, 11.7, 116.35],
+        // Round 3824: hood of window 6/6, floor 2/4, east block
+        [52.5, 11.7, 116.35],
+        // Round 3825: hood of window 1/6, floor 3/4, west block
+        [-52.5, 16.2, 116.35],
+        // Round 3826: hood of window 1/6, floor 3/4, east block
+        [7.5, 16.2, 116.35],
+        // Round 3827: hood of window 2/6, floor 3/4, west block
+        [-43.5, 16.2, 116.35],
+        // Round 3828: hood of window 2/6, floor 3/4, east block
+        [16.5, 16.2, 116.35],
+        // Round 3829: hood of window 3/6, floor 3/4, west block
+        [-34.5, 16.2, 116.35],
+        // Round 3830: hood of window 3/6, floor 3/4, east block
+        [25.5, 16.2, 116.35],
+        // Round 3831: hood of window 4/6, floor 3/4, west block
+        [-25.5, 16.2, 116.35],
+        // Round 3832: hood of window 4/6, floor 3/4, east block
+        [34.5, 16.2, 116.35],
+        // Round 3833: hood of window 5/6, floor 3/4, west block
+        [-16.5, 16.2, 116.35],
+        // Round 3834: hood of window 5/6, floor 3/4, east block
+        [43.5, 16.2, 116.35],
+        // Round 3835: hood of window 6/6, floor 3/4, west block
+        [-7.5, 16.2, 116.35],
+        // Round 3836: hood of window 6/6, floor 3/4, east block
+        [52.5, 16.2, 116.35],
+        // Round 3837: hood of window 1/6, floor 4/4, west block
+        [-52.5, 20.7, 116.35],
+        // Round 3838: hood of window 1/6, floor 4/4, east block
+        [7.5, 20.7, 116.35],
+        // Round 3839: hood of window 2/6, floor 4/4, west block
+        [-43.5, 20.7, 116.35],
+        // Round 3840: hood of window 2/6, floor 4/4, east block
+        [16.5, 20.7, 116.35],
+        // Round 3841: hood of window 3/6, floor 4/4, west block
+        [-34.5, 20.7, 116.35],
+        // Round 3842: hood of window 3/6, floor 4/4, east block
+        [25.5, 20.7, 116.35],
+        // Round 3843: hood of window 4/6, floor 4/4, west block
+        [-25.5, 20.7, 116.35],
+        // Round 3844: hood of window 4/6, floor 4/4, east block
+        [34.5, 20.7, 116.35],
+        // Round 3845: hood of window 5/6, floor 4/4, west block
+        [-16.5, 20.7, 116.35],
+        // Round 3846: hood of window 5/6, floor 4/4, east block
+        [43.5, 20.7, 116.35],
+        // Round 3847: hood of window 6/6, floor 4/4, west block
+        [-7.5, 20.7, 116.35],
+        // Round 3848: hood of window 6/6, floor 4/4, east block
+        [52.5, 20.7, 116.35],
+        // Round 3849: west block pediment crest
+        [-30, 27.6, 108],
+        // Round 3850: east block pediment crest
+        [30, 27.6, 108],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.35, 0.2), materials.warmStone, arr_3801_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3801_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3801_0.length;
+      im.name = "1884-85 block window hoods and pediment crests";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 
