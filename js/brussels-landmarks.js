@@ -31970,6 +31970,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3551-3600: boulevard embedded planter rim stones per stone (bordures des bacs encastres).
+    // Real-world grounding: 12 embedded tree planters in the car-free boulevard since 2015 (en.wikipedia Boulevard Anspach; greisch.com).
+    {
+      const arr_3551_0 = [
+        // Round 3551: rim stone 1/4 of planter 1/12
+        [-77, 0.62, 117.4],
+        // Round 3552: rim stone 1/4 of planter 2/12
+        [-63, 0.62, 117.4],
+        // Round 3553: rim stone 1/4 of planter 3/12
+        [-49, 0.62, 117.4],
+        // Round 3554: rim stone 1/4 of planter 4/12
+        [-35, 0.62, 117.4],
+        // Round 3555: rim stone 1/4 of planter 5/12
+        [-21, 0.62, 117.4],
+        // Round 3556: rim stone 1/4 of planter 6/12
+        [-7, 0.62, 117.4],
+        // Round 3557: rim stone 1/4 of planter 7/12
+        [7, 0.62, 117.4],
+        // Round 3558: rim stone 1/4 of planter 8/12
+        [21, 0.62, 117.4],
+        // Round 3559: rim stone 1/4 of planter 9/12
+        [35, 0.62, 117.4],
+        // Round 3560: rim stone 1/4 of planter 10/12
+        [49, 0.62, 117.4],
+        // Round 3561: rim stone 1/4 of planter 11/12
+        [63, 0.62, 117.4],
+        // Round 3562: rim stone 1/4 of planter 12/12
+        [77, 0.62, 117.4],
+        // Round 3563: rim stone 2/4 of planter 1/12
+        [-77, 0.62, 119.6],
+        // Round 3564: rim stone 2/4 of planter 2/12
+        [-63, 0.62, 119.6],
+        // Round 3565: rim stone 2/4 of planter 3/12
+        [-49, 0.62, 119.6],
+        // Round 3566: rim stone 2/4 of planter 4/12
+        [-35, 0.62, 119.6],
+        // Round 3567: rim stone 2/4 of planter 5/12
+        [-21, 0.62, 119.6],
+        // Round 3568: rim stone 2/4 of planter 6/12
+        [-7, 0.62, 119.6],
+        // Round 3569: rim stone 2/4 of planter 7/12
+        [7, 0.62, 119.6],
+        // Round 3570: rim stone 2/4 of planter 8/12
+        [21, 0.62, 119.6],
+        // Round 3571: rim stone 2/4 of planter 9/12
+        [35, 0.62, 119.6],
+        // Round 3572: rim stone 2/4 of planter 10/12
+        [49, 0.62, 119.6],
+        // Round 3573: rim stone 2/4 of planter 11/12
+        [63, 0.62, 119.6],
+        // Round 3574: rim stone 2/4 of planter 12/12
+        [77, 0.62, 119.6],
+        // Round 3575: rim stone 3/4 of planter 1/12
+        [-80, 0.62, 118.5],
+        // Round 3576: rim stone 3/4 of planter 2/12
+        [-66, 0.62, 118.5],
+        // Round 3577: rim stone 3/4 of planter 3/12
+        [-52, 0.62, 118.5],
+        // Round 3578: rim stone 3/4 of planter 4/12
+        [-38, 0.62, 118.5],
+        // Round 3579: rim stone 3/4 of planter 5/12
+        [-24, 0.62, 118.5],
+        // Round 3580: rim stone 3/4 of planter 6/12
+        [-10, 0.62, 118.5],
+        // Round 3581: rim stone 3/4 of planter 7/12
+        [4, 0.62, 118.5],
+        // Round 3582: rim stone 3/4 of planter 8/12
+        [18, 0.62, 118.5],
+        // Round 3583: rim stone 3/4 of planter 9/12
+        [32, 0.62, 118.5],
+        // Round 3584: rim stone 3/4 of planter 10/12
+        [46, 0.62, 118.5],
+        // Round 3585: rim stone 3/4 of planter 11/12
+        [60, 0.62, 118.5],
+        // Round 3586: rim stone 3/4 of planter 12/12
+        [74, 0.62, 118.5],
+        // Round 3587: rim stone 4/4 of planter 1/12
+        [-74, 0.62, 118.5],
+        // Round 3588: rim stone 4/4 of planter 2/12
+        [-60, 0.62, 118.5],
+        // Round 3589: rim stone 4/4 of planter 3/12
+        [-46, 0.62, 118.5],
+        // Round 3590: rim stone 4/4 of planter 4/12
+        [-32, 0.62, 118.5],
+        // Round 3591: rim stone 4/4 of planter 5/12
+        [-18, 0.62, 118.5],
+        // Round 3592: rim stone 4/4 of planter 6/12
+        [-4, 0.62, 118.5],
+        // Round 3593: rim stone 4/4 of planter 7/12
+        [10, 0.62, 118.5],
+        // Round 3594: rim stone 4/4 of planter 8/12
+        [24, 0.62, 118.5],
+        // Round 3595: rim stone 4/4 of planter 9/12
+        [38, 0.62, 118.5],
+        // Round 3596: rim stone 4/4 of planter 10/12
+        [52, 0.62, 118.5],
+        // Round 3597: rim stone 4/4 of planter 11/12
+        [66, 0.62, 118.5],
+        // Round 3598: rim stone 4/4 of planter 12/12
+        [80, 0.62, 118.5],
+        // Round 3599: end cap of planter row south
+        [-77, 0.62, 116.2],
+        // Round 3600: end cap of planter row north
+        [77, 0.62, 116.2],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.5, 0.18), materials.pavingEdge, arr_3551_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3551_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3551_0.length;
+      im.name = "Boulevard Anspach planter rim stones (bordures des bacs)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

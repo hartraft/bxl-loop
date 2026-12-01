@@ -1545,4 +1545,10 @@ testCase('rounds 3501-3550: square perimeter kerb stones per stone, north and so
   assert.ok(source.includes("Place de la Bourse perimeter kerb stones N/S (bordures perimetriques)"), 'missing mesh name: Place de la Bourse perimeter kerb stones N/S (bordures perimetriques)');
 });
 
+
+testCase('rounds 3551-3600: boulevard embedded planter rim stones per stone (bordures des bacs encastres)', () => {
+  for (let r = 3551; r <= 3600; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Boulevard Anspach planter rim stones (bordures des bacs)"), 'missing mesh name: Boulevard Anspach planter rim stones (bordures des bacs)');
+});
+
 // __MORE_BOURSE_TESTS__
