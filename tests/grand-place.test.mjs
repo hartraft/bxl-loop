@@ -2315,3 +2315,9 @@ test('rounds 3521-3540: Town Hall batch S5-7 — Lancet tracery I nib I pins, La
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 3541-3560: Broodhuis batch S5-7 — King’s House arch I keel I studs, King’s House pier I toe I beads, King’s House I heel I pins, King’s House canopy I verge I dots, King’s House I brow I pins, King’s House string I soffit I beads, King’s House dentil I intrados I dots, King’s House gable step I extrados I pins, King’s House clock bezel I apron I beads, King’s House shaft I drip I dots, King’s House octagon I cavetto I pins, King’s House dome I scotia I dots, King’s House dormer hood I astragal I studs, King’s House ridge I arris I beads, King’s House bearer standard I chamfer I pins, King’s House plinth I rebate I dots, King’s House gallery arch I fillet I beads, King’s House crossbar I ovolo I studs, King’s House parapet I quirk I dots, King’s House facade I nib I bead', () => {
+  for (const s of ['King’s House arch gold I keel I studs', 'King’s House pier gold I toe I beads', 'King’s House gold I heel I pins', 'King’s House canopy gold I verge I dots', 'King’s House gold I brow I pins', 'King’s House string gold I soffit I beads', 'King’s House dentil gold I intrados I dots', 'King’s House gable step gold I extrados I pins', 'King’s House clock bezel gold I apron I beads', 'King’s House shaft gold I drip I dots', 'King’s House octagon gold I cavetto I pins', 'King’s House dome gold I scotia I dots', 'King’s House dormer hood gold I astragal I studs', 'King’s House ridge gold I arris I beads', 'King’s House bearer standard gold I chamfer I pins', 'King’s House plinth gold I rebate I dots', 'King’s House gallery arch gold I fillet I beads', 'King’s House crossbar gold I ovolo I studs', 'King’s House parapet gold I quirk I dots', 'King’s House facade gold I nib I bead']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
