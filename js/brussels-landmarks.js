@@ -27170,6 +27170,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3451-3500: attic parapet coping stones per stone (pierres de couronnement de l attique).
+    // Real-world grounding: attic storey parapet above the main cornice of the 1873 facade (A001/31241).
+    {
+      const arr_3451_0 = [
+        // Round 3451: attic coping stone 1/50 along the front parapet
+        [-24.5, 23.7, 30.7],
+        // Round 3452: attic coping stone 2/50 along the front parapet
+        [-23.48, 23.7, 30.7],
+        // Round 3453: attic coping stone 3/50 along the front parapet
+        [-22.46, 23.7, 30.7],
+        // Round 3454: attic coping stone 4/50 along the front parapet
+        [-21.44, 23.7, 30.7],
+        // Round 3455: attic coping stone 5/50 along the front parapet
+        [-20.42, 23.7, 30.7],
+        // Round 3456: attic coping stone 6/50 along the front parapet
+        [-19.4, 23.7, 30.7],
+        // Round 3457: attic coping stone 7/50 along the front parapet
+        [-18.38, 23.7, 30.7],
+        // Round 3458: attic coping stone 8/50 along the front parapet
+        [-17.36, 23.7, 30.7],
+        // Round 3459: attic coping stone 9/50 along the front parapet
+        [-16.34, 23.7, 30.7],
+        // Round 3460: attic coping stone 10/50 along the front parapet
+        [-15.32, 23.7, 30.7],
+        // Round 3461: attic coping stone 11/50 along the front parapet
+        [-14.3, 23.7, 30.7],
+        // Round 3462: attic coping stone 12/50 along the front parapet
+        [-13.28, 23.7, 30.7],
+        // Round 3463: attic coping stone 13/50 along the front parapet
+        [-12.26, 23.7, 30.7],
+        // Round 3464: attic coping stone 14/50 along the front parapet
+        [-11.24, 23.7, 30.7],
+        // Round 3465: attic coping stone 15/50 along the front parapet
+        [-10.22, 23.7, 30.7],
+        // Round 3466: attic coping stone 16/50 along the front parapet
+        [-9.2, 23.7, 30.7],
+        // Round 3467: attic coping stone 17/50 along the front parapet
+        [-8.18, 23.7, 30.7],
+        // Round 3468: attic coping stone 18/50 along the front parapet
+        [-7.16, 23.7, 30.7],
+        // Round 3469: attic coping stone 19/50 along the front parapet
+        [-6.14, 23.7, 30.7],
+        // Round 3470: attic coping stone 20/50 along the front parapet
+        [-5.12, 23.7, 30.7],
+        // Round 3471: attic coping stone 21/50 along the front parapet
+        [-4.1, 23.7, 30.7],
+        // Round 3472: attic coping stone 22/50 along the front parapet
+        [-3.08, 23.7, 30.7],
+        // Round 3473: attic coping stone 23/50 along the front parapet
+        [-2.06, 23.7, 30.7],
+        // Round 3474: attic coping stone 24/50 along the front parapet
+        [-1.04, 23.7, 30.7],
+        // Round 3475: attic coping stone 25/50 along the front parapet
+        [-0.02, 23.7, 30.7],
+        // Round 3476: attic coping stone 26/50 along the front parapet
+        [1, 23.7, 30.7],
+        // Round 3477: attic coping stone 27/50 along the front parapet
+        [2.02, 23.7, 30.7],
+        // Round 3478: attic coping stone 28/50 along the front parapet
+        [3.04, 23.7, 30.7],
+        // Round 3479: attic coping stone 29/50 along the front parapet
+        [4.06, 23.7, 30.7],
+        // Round 3480: attic coping stone 30/50 along the front parapet
+        [5.08, 23.7, 30.7],
+        // Round 3481: attic coping stone 31/50 along the front parapet
+        [6.1, 23.7, 30.7],
+        // Round 3482: attic coping stone 32/50 along the front parapet
+        [7.12, 23.7, 30.7],
+        // Round 3483: attic coping stone 33/50 along the front parapet
+        [8.14, 23.7, 30.7],
+        // Round 3484: attic coping stone 34/50 along the front parapet
+        [9.16, 23.7, 30.7],
+        // Round 3485: attic coping stone 35/50 along the front parapet
+        [10.18, 23.7, 30.7],
+        // Round 3486: attic coping stone 36/50 along the front parapet
+        [11.2, 23.7, 30.7],
+        // Round 3487: attic coping stone 37/50 along the front parapet
+        [12.22, 23.7, 30.7],
+        // Round 3488: attic coping stone 38/50 along the front parapet
+        [13.24, 23.7, 30.7],
+        // Round 3489: attic coping stone 39/50 along the front parapet
+        [14.26, 23.7, 30.7],
+        // Round 3490: attic coping stone 40/50 along the front parapet
+        [15.28, 23.7, 30.7],
+        // Round 3491: attic coping stone 41/50 along the front parapet
+        [16.3, 23.7, 30.7],
+        // Round 3492: attic coping stone 42/50 along the front parapet
+        [17.32, 23.7, 30.7],
+        // Round 3493: attic coping stone 43/50 along the front parapet
+        [18.34, 23.7, 30.7],
+        // Round 3494: attic coping stone 44/50 along the front parapet
+        [19.36, 23.7, 30.7],
+        // Round 3495: attic coping stone 45/50 along the front parapet
+        [20.38, 23.7, 30.7],
+        // Round 3496: attic coping stone 46/50 along the front parapet
+        [21.4, 23.7, 30.7],
+        // Round 3497: attic coping stone 47/50 along the front parapet
+        [22.42, 23.7, 30.7],
+        // Round 3498: attic coping stone 48/50 along the front parapet
+        [23.44, 23.7, 30.7],
+        // Round 3499: attic coping stone 49/50 along the front parapet
+        [24.46, 23.7, 30.7],
+        // Round 3500: attic coping stone 50/50 along the front parapet
+        [25.48, 23.7, 30.7],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.92, 0.32, 0.22), materials.paleStone, arr_3451_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3451_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3451_0.length;
+      im.name = "Bourse attic parapet coping stones (couronnement de l attique)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

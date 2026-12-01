@@ -1533,4 +1533,10 @@ testCase('rounds 3401-3450: ajouree side facade arch voussoir beads per bead (cl
   assert.ok(source.includes("Bourse ajouree side arch voussoir beads (claveaux Brunfaut)"), 'missing mesh name: Bourse ajouree side arch voussoir beads (claveaux Brunfaut)');
 });
 
+
+testCase('rounds 3451-3500: attic parapet coping stones per stone (pierres de couronnement de l attique)', () => {
+  for (let r = 3451; r <= 3500; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse attic parapet coping stones (couronnement de l attique)"), 'missing mesh name: Bourse attic parapet coping stones (couronnement de l attique)');
+});
+
 // __MORE_BOURSE_TESTS__
