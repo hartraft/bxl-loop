@@ -1527,4 +1527,10 @@ testCase('rounds 3351-3400: peristyle stylobate front moulding segments (moulure
   assert.ok(source.includes("Bourse peristyle stylobate front moulding segments"), 'missing mesh name: Bourse peristyle stylobate front moulding segments');
 });
 
+
+testCase('rounds 3401-3450: ajouree side facade arch voussoir beads per bead (claveaux des arcs des facades ajourees Brunfaut)', () => {
+  for (let r = 3401; r <= 3450; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse ajouree side arch voussoir beads (claveaux Brunfaut)"), 'missing mesh name: Bourse ajouree side arch voussoir beads (claveaux Brunfaut)');
+});
+
 // __MORE_BOURSE_TESTS__

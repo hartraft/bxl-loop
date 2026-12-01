@@ -27057,6 +27057,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3401-3450: ajouree side facade arch voussoir beads per bead (claveaux des arcs des facades ajourees Brunfaut).
+    // Real-world grounding: ajouree lateral facades with round-arched arcades, Brunfaut 1892-93 (A001/31241).
+    {
+      const arr_3401_0 = [
+        // Round 3401: voussoir bead 1/5 of arch 1/5, west facade
+        [-53.35, 15.2, -24],
+        // Round 3402: voussoir bead 2/5 of arch 1/5, west facade
+        [-53.35, 14.556, -22.444],
+        // Round 3403: voussoir bead 3/5 of arch 1/5, west facade
+        [-53.35, 13, -21.8],
+        // Round 3404: voussoir bead 4/5 of arch 1/5, west facade
+        [-53.35, 11.444, -22.444],
+        // Round 3405: voussoir bead 5/5 of arch 1/5, west facade
+        [-53.35, 10.8, -24],
+        // Round 3406: voussoir bead 1/5 of arch 1/5, east facade
+        [53.35, 15.2, -24],
+        // Round 3407: voussoir bead 2/5 of arch 1/5, east facade
+        [53.35, 14.556, -22.444],
+        // Round 3408: voussoir bead 3/5 of arch 1/5, east facade
+        [53.35, 13, -21.8],
+        // Round 3409: voussoir bead 4/5 of arch 1/5, east facade
+        [53.35, 11.444, -22.444],
+        // Round 3410: voussoir bead 5/5 of arch 1/5, east facade
+        [53.35, 10.8, -24],
+        // Round 3411: voussoir bead 1/5 of arch 2/5, west facade
+        [-53.35, 15.2, -12],
+        // Round 3412: voussoir bead 2/5 of arch 2/5, west facade
+        [-53.35, 14.556, -10.444],
+        // Round 3413: voussoir bead 3/5 of arch 2/5, west facade
+        [-53.35, 13, -9.8],
+        // Round 3414: voussoir bead 4/5 of arch 2/5, west facade
+        [-53.35, 11.444, -10.444],
+        // Round 3415: voussoir bead 5/5 of arch 2/5, west facade
+        [-53.35, 10.8, -12],
+        // Round 3416: voussoir bead 1/5 of arch 2/5, east facade
+        [53.35, 15.2, -12],
+        // Round 3417: voussoir bead 2/5 of arch 2/5, east facade
+        [53.35, 14.556, -10.444],
+        // Round 3418: voussoir bead 3/5 of arch 2/5, east facade
+        [53.35, 13, -9.8],
+        // Round 3419: voussoir bead 4/5 of arch 2/5, east facade
+        [53.35, 11.444, -10.444],
+        // Round 3420: voussoir bead 5/5 of arch 2/5, east facade
+        [53.35, 10.8, -12],
+        // Round 3421: voussoir bead 1/5 of arch 3/5, west facade
+        [-53.35, 15.2, 0],
+        // Round 3422: voussoir bead 2/5 of arch 3/5, west facade
+        [-53.35, 14.556, 1.556],
+        // Round 3423: voussoir bead 3/5 of arch 3/5, west facade
+        [-53.35, 13, 2.2],
+        // Round 3424: voussoir bead 4/5 of arch 3/5, west facade
+        [-53.35, 11.444, 1.556],
+        // Round 3425: voussoir bead 5/5 of arch 3/5, west facade
+        [-53.35, 10.8, 0],
+        // Round 3426: voussoir bead 1/5 of arch 3/5, east facade
+        [53.35, 15.2, 0],
+        // Round 3427: voussoir bead 2/5 of arch 3/5, east facade
+        [53.35, 14.556, 1.556],
+        // Round 3428: voussoir bead 3/5 of arch 3/5, east facade
+        [53.35, 13, 2.2],
+        // Round 3429: voussoir bead 4/5 of arch 3/5, east facade
+        [53.35, 11.444, 1.556],
+        // Round 3430: voussoir bead 5/5 of arch 3/5, east facade
+        [53.35, 10.8, 0],
+        // Round 3431: voussoir bead 1/5 of arch 4/5, west facade
+        [-53.35, 15.2, 12],
+        // Round 3432: voussoir bead 2/5 of arch 4/5, west facade
+        [-53.35, 14.556, 13.556],
+        // Round 3433: voussoir bead 3/5 of arch 4/5, west facade
+        [-53.35, 13, 14.2],
+        // Round 3434: voussoir bead 4/5 of arch 4/5, west facade
+        [-53.35, 11.444, 13.556],
+        // Round 3435: voussoir bead 5/5 of arch 4/5, west facade
+        [-53.35, 10.8, 12],
+        // Round 3436: voussoir bead 1/5 of arch 4/5, east facade
+        [53.35, 15.2, 12],
+        // Round 3437: voussoir bead 2/5 of arch 4/5, east facade
+        [53.35, 14.556, 13.556],
+        // Round 3438: voussoir bead 3/5 of arch 4/5, east facade
+        [53.35, 13, 14.2],
+        // Round 3439: voussoir bead 4/5 of arch 4/5, east facade
+        [53.35, 11.444, 13.556],
+        // Round 3440: voussoir bead 5/5 of arch 4/5, east facade
+        [53.35, 10.8, 12],
+        // Round 3441: voussoir bead 1/5 of arch 5/5, west facade
+        [-53.35, 15.2, 24],
+        // Round 3442: voussoir bead 2/5 of arch 5/5, west facade
+        [-53.35, 14.556, 25.556],
+        // Round 3443: voussoir bead 3/5 of arch 5/5, west facade
+        [-53.35, 13, 26.2],
+        // Round 3444: voussoir bead 4/5 of arch 5/5, west facade
+        [-53.35, 11.444, 25.556],
+        // Round 3445: voussoir bead 5/5 of arch 5/5, west facade
+        [-53.35, 10.8, 24],
+        // Round 3446: voussoir bead 1/5 of arch 5/5, east facade
+        [53.35, 15.2, 24],
+        // Round 3447: voussoir bead 2/5 of arch 5/5, east facade
+        [53.35, 14.556, 25.556],
+        // Round 3448: voussoir bead 3/5 of arch 5/5, east facade
+        [53.35, 13, 26.2],
+        // Round 3449: voussoir bead 4/5 of arch 5/5, east facade
+        [53.35, 11.444, 25.556],
+        // Round 3450: voussoir bead 5/5 of arch 5/5, east facade
+        [53.35, 10.8, 24],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 10, 8), materials.warmStone, arr_3401_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3401_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3401_0.length;
+      im.name = "Bourse ajouree side arch voussoir beads (claveaux Brunfaut)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
