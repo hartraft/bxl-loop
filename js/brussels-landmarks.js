@@ -30042,6 +30042,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 208: hood mould above the surviving south hall rose window.
     box(g, 9, 1.2, 0.8, -140, 23.2, 81.7, stone, 'Rose window hood mould (south hall, 1946 fire survivor)');
+    // Round 233: two bronze cannon barrels on wooden carriages flank the base of Girault's 1908
+    // portico of the south hall (Autoworld entrance, esplanade side) (monument.heritage.brussels 18722).
+    for (const pz of [36, 66]) {
+      box(g, 1.8, 0.4, 1.4, -95.2, 0.5, pz, materials.dark, 'Portico cannon carriage (Girault 1908 south hall portico flank)');
+      const barrel = cylinder(g, 0.2, 0.27, 2.8, -96, 1.15, pz, bronze, 10);
+      barrel.name = 'Portico cannon barrel (Girault 1908 south hall portico flank)';
+      barrel.rotation.z = Math.PI / 2;
+    }
+    // Round 234: quoin stacks (alternating stone blocks) at the four corners of the arcade attic.
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (let k = 0; k < 4; k++) {
+      box(arch, 0.6, 0.85, 0.6, sx * 27.2, 32.9 + k * 0.9, sz * 4.9, cutStone, 'Attic corner quoin stone');
+    }
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
@@ -30907,6 +30919,29 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 0.5, 1.2, 41.6, 243.5, 0.6, -339, materials.warmStone, 'Mosque plot perimeter wall (west run)');
     box(g, 0.5, 1.2, 17.8, 300.5, 0.6, -350.9, materials.warmStone, 'Mosque plot perimeter wall (east run, north of gate)');
     box(g, 0.5, 1.2, 17.8, 300.5, 0.6, -327.1, materials.warmStone, 'Mosque plot perimeter wall (east run, south of gate)');
+    // Round 235: park map board at the Merode east gate (plan du Parc du Cinquantenaire).
+    box(g, 0.15, 2, 3, 6, 1, 299.8, materials.dark, 'Park map board posts (Merode east gate)');
+    box(g, 2.6, 1.8, 0.12, 6, 2, 299.8, materials.plaster, 'Park map board - plan du Parc du Cinquantenaire (Merode east gate)');
+    // Round 236: STIB stop signs (bus 206/36/61) beside the four bus shelters.
+    for (const [x, z, name] of [[53, 318, 'Gaulois'], [-342, 62, 'Nerviens'], [-342, -138, 'Chevalerie'], [-20, 322, 'Merode']]) {
+      cylinder(g, 0.06, 0.08, 2.8, x, 1.4, z, materials.dark, 6).name = `STIB stop sign pole (${name})`;
+      box(g, 0.9, 0.9, 0.06, x, 2.9, z, materials.enamelBlue, `STIB stop sign - ${name} (bus 206/36/61)`);
+    }
+    // Round 237: perimeter fence around the post-1945 children's playground, with a south gate.
+    box(g, 35, 1.1, 0.15, 250, 0.65, 78.5, materials.dark, 'Playground perimeter fence (north run)');
+    box(g, 0.15, 1.1, 22.5, 232.5, 0.65, 90, materials.dark, 'Playground perimeter fence (west run)');
+    box(g, 0.15, 1.1, 22.5, 267.5, 0.65, 90, materials.dark, 'Playground perimeter fence (east run)');
+    box(g, 15, 1.1, 0.15, 242.5, 0.65, 101.5, materials.dark, 'Playground perimeter fence (south run west of gate)');
+    box(g, 15, 1.1, 0.15, 257.5, 0.65, 101.5, materials.dark, 'Playground perimeter fence (south run east of gate)');
+    // Round 238: two spectator benches and a shade tree beside the 1950s petanque terrain.
+    for (const bz of [90, 95]) box(g, 2, 0.45, 0.6, 280, 0.5, bz, materials.warmStone, 'Petanque spectator bench');
+    cylinder(g, 0.18, 0.24, 3, 278, 1.5, 84, materials.dark, 8).name = 'Petanque shade tree trunk';
+    mesh(g, new THREE.SphereGeometry(2.2, 10, 8), materials.lawn, 278, 4.2, 84, 'Petanque shade tree crown');
+    // Round 240: lamp posts with globes on the two Merode east gate piers.
+    for (const side of [-1, 1]) {
+      cylinder(g, 0.08, 0.1, 2.2, side * 3, 4.3, 300, materials.dark, 6).name = 'Merode east gate pier lamp post';
+      mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.plaster, side * 3, 5.6, 300, 'Merode east gate pier lamp globe');
+    }
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
@@ -31210,6 +31245,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // clock disc on its roof (station serving rail + metro lines 1/5).
     box(g, 5, 1, 0.15, 0, 3.1, 18.1, materials.enamelBlue, 'Sign - Brussels-Schuman / Brussel-Schuman (SNCB station, rail + metro 1/5)');
     cylinder(g, 0.9, 0.9, 0.12, 0, 4.35, 14, materials.plaster, 20).name = 'Schuman kiosk clock disc (Brussels-Schuman station)';
+    // Round 239: the helipad ring on the Berlaymont roof around the cupola (the historic helipad
+    // was later replaced by the cupola meeting room) (en Wikipedia, Berlaymont building).
+    mesh(g, new THREE.TorusGeometry(10, 0.15, 6, 48), materials.dark, 228, 88.3, 43, 'Berlaymont roof helipad ring (historic helipad, cupola later built over it)');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);

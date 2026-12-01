@@ -1306,3 +1306,39 @@ testCase('round 232: SNCB Brussels-Schuman enamel sign + clock disc on the metro
   assert.ok(schuman.includes('Sign - Brussels-Schuman / Brussel-Schuman (SNCB station, rail + metro 1/5)'));
   assert.ok(schuman.includes('Schuman kiosk clock disc (Brussels-Schuman station)'));
 });
+
+testCase('round 233: two bronze cannon barrels flank the 1908 south hall portico', () => {
+  assert.ok(cinquantenaire.includes('Portico cannon barrel (Girault 1908 south hall portico flank)'));
+  assert.ok(cinquantenaire.includes('Portico cannon carriage'));
+});
+
+testCase('round 234: quoin stacks at the four arcade attic corners (4x4)', () => {
+  assert.ok(cinquantenaire.includes('Attic corner quoin stone'));
+});
+
+testCase('round 235: park map board at the Merode east gate', () => {
+  assert.ok(surroundings.includes('Park map board - plan du Parc du Cinquantenaire (Merode east gate)'));
+});
+
+testCase('round 236: STIB stop signs at the four bus shelters (206/36/61)', () => {
+  assert.match(surroundings, /STIB stop sign - \$\{name\} \(bus 206\/36\/61\)/);
+});
+
+testCase('round 237: playground perimeter fence with a south gate (5 runs)', () => {
+  assert.ok(surroundings.includes('Playground perimeter fence (north run)'));
+  assert.ok(surroundings.includes('Playground perimeter fence (south run east of gate)'));
+});
+
+testCase('round 238: petanque spectator benches + shade tree', () => {
+  assert.ok(surroundings.includes('Petanque spectator bench'));
+  assert.ok(surroundings.includes('Petanque shade tree crown'));
+});
+
+testCase('round 239: Berlaymont roof helipad ring around the cupola', () => {
+  assert.ok(schuman.includes('Berlaymont roof helipad ring (historic helipad, cupola later built over it)'));
+});
+
+testCase('round 240: lamp posts + globes on the Merode east gate piers', () => {
+  assert.ok(surroundings.includes('Merode east gate pier lamp post'));
+  assert.ok(surroundings.includes('Merode east gate pier lamp globe'));
+});
