@@ -22191,6 +22191,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const { index: i, width, y, z, depth: terraceDepth, wallZ } of montDesArtsTerraceProfile()) {
       box(g, width, 0.48, terraceDepth, 0, y, z, limestone, 'Mont des Arts terrace paving');
       box(g, width - 5, 0.18, terraceDepth - 3.0, 0, y + 0.32, z, lawn, 'Formal garden lawn panel');
+      // Péchère's plan reads as five lawned parterres flanked by box (buis) hedges and
+      // separated by cross-cutting paths; each lawn panel here carries its clipped boxwood border.
+      const lawnW = width - 5, lawnD = terraceDepth - 3.0;
+      box(g, lawnW, 0.5, 0.5, 0, y + 0.5, z - lawnD / 2, hedge, 'Parterre boxwood edging uphill');
+      box(g, lawnW, 0.5, 0.5, 0, y + 0.5, z + lawnD / 2, hedge, 'Parterre boxwood edging downhill');
+      box(g, 0.5, 0.5, lawnD, -lawnW / 2, y + 0.5, z, hedge, 'Parterre boxwood edging west');
+      box(g, 0.5, 0.5, lawnD, lawnW / 2, y + 0.5, z, hedge, 'Parterre boxwood edging east');
       // Retaining wall on the downhill edge, capped with a stone coping, and a sampled
       // skirt dropping each wall wing from the coping down to the real DTM terrain.
       for (const { x, halfWidth } of splitMontDesArtsWall(width + 2)) {
@@ -22217,14 +22224,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
     }
     // Large upper landing and the restored great fountain, aligned on the central axis.
+    // The planting rests on a 1.40 m soil layer over a drainage fill on the concrete slab
+    // covering the Albertine car park (the real suspended-garden build-up).
     box(g, 86, 0.55, 17, 0, 15.0, 53, limestone, 'Upper Mont des Arts esplanade');
     const fountainY = 11.69; // basin underside meets the second terrace paving at y=11.24
     cylinder(g, 9.2, 9.8, 0.9, 0, fountainY, 27, blueStone, 48);
     cylinder(g, 7.8, 7.8, 0.16, 0, fountainY + 0.48, 27, water, 48);
     cylinder(g, 1.2, 1.6, 1.4, 0, fountainY + 1.28, 27, limestone, 24);
-    for (let i = 0; i < 12; i++) {
-      const a = i * Math.PI * 2 / 12;
-      cylinder(g, 0.10, 0.10, 2.8, Math.cos(a) * 3.0, fountainY + 2.58, 27 + Math.sin(a) * 3.0, water, 8);
+    // The great fountain's nine jets (the real esplanade fountain is a 9-jet crown).
+    for (let i = 0; i < 9; i++) {
+      const a = i * Math.PI * 2 / 9;
+      cylinder(g, 0.10, 0.10, 2.8, Math.cos(a) * 3.0, fountainY + 2.58, 27 + Math.sin(a) * 3.0, water, 8)
+        .name = 'Great fountain jet (of 9) ' + (i + 1);
     }
     // Twenty small basins form the garden's characteristic dotted water rhythm.
     for (let i = 0; i < 20; i++) {

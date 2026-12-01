@@ -108,3 +108,12 @@ test('the Palais de la Dynastie carillon matches the real 1965 instrument', () =
   assert.ok(mda.includes('Beiaardlied'), 'the alternating Benoit/Grétry airs');
   assert.ok(!mda.includes("'Carillon clock face'"), 'the plain glass clock face is replaced by the gilded star');
 });
+
+test('Péchère garden plan: boxwood-edged lawn parterres and the 9-jet great fountain', () => {
+  assert.ok(mda.includes('five lawned parterres flanked by box (buis) hedges'), 'the real five-parterre composition');
+  assert.ok(mda.includes('1.40 m soil layer over a drainage fill'), 'the real suspended-garden build-up');
+  assert.equal((mda.match(/Parterre boxwood edging/g) || []).length, 4, 'four boxwood edges per lawn panel');
+  assert.ok(mda.includes('for (let i = 0; i < 9; i++)'), 'the great fountain has nine jets');
+  assert.ok(mda.includes("'Great fountain jet (of 9) '"), 'named fountain jets');
+  assert.ok(!mda.includes('for (let i = 0; i < 12; i++) {\n      const a = i * Math.PI * 2 / 12;'), 'no 12-jet crown remains');
+});
