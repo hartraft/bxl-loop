@@ -212,7 +212,13 @@ const cinquantenaireSurroundings = [
   // Rounds 209-216: outer western entrance pedestals flanking the rue de la Loi gate (the
   // central gate passage between them stays open).
   { name: 'Outer entrance pedestal west (rue de la Loi gate)', x: -32, z: -284, hx: 1.6, hz: 1.6, maxY: 5 },
-  { name: 'Outer entrance pedestal east (rue de la Loi gate)', x: 32, z: -284, hx: 1.6, hz: 1.6, maxY: 5 }
+  { name: 'Outer entrance pedestal east (rue de la Loi gate)', x: 32, z: -284, hx: 1.6, hz: 1.6, maxY: 5 },
+  // Rounds 217-224: mosque plot perimeter wall (6 m gate kept open on the east run).
+  { name: 'Mosque plot perimeter wall north', x: 272, z: -359.8, hx: 28.5, hz: 0.4, maxY: 1.2 },
+  { name: 'Mosque plot perimeter wall south', x: 272, z: -318.2, hx: 28.5, hz: 0.4, maxY: 1.2 },
+  { name: 'Mosque plot perimeter wall west', x: 243.5, z: -339, hx: 0.4, hz: 20.8, maxY: 1.2 },
+  { name: 'Mosque plot perimeter wall east run north of gate', x: 300.5, z: -350.9, hx: 0.4, hz: 8.9, maxY: 1.2 },
+  { name: 'Mosque plot perimeter wall east run south of gate', x: 300.5, z: -327.1, hx: 0.4, hz: 8.9, maxY: 1.2 }
 ];
 
 // The Schuman roundabout and the EU buildings west of the park — its own landmark so its

@@ -1232,3 +1232,38 @@ testCase('round 216: kerbs along all four edges of the great esplanade slab', ()
   assert.ok(surroundings.includes('Esplanade west end kerb (trench side)'));
   assert.ok(surroundings.includes('Esplanade east end kerb (arcade side)'));
 });
+
+testCase('round 217: arched windows in the minaret shaft on both faces', () => {
+  assert.ok(surroundings.includes('Minaret shaft window (neo-Moorish, Boubaker conversion 1978)'));
+});
+
+testCase('round 218: mosque entrance portico - four columns, entablature, roof slab', () => {
+  assert.ok(surroundings.includes('Mosque entrance portico column'));
+  assert.ok(surroundings.includes('Mosque entrance portico entablature'));
+  assert.ok(surroundings.includes('Mosque entrance portico roof slab'));
+});
+
+testCase('round 219: plaque - minbar of Hassan II, Tunisian mihrab (1975-77 works)', () => {
+  assert.ok(surroundings.includes('Plaque - minbar offert par le roi Hassan II du Maroc; mihrab des artisans tunisiens (travaux Boubaker 1975-77)'));
+});
+
+testCase('round 220: three stylobate steps at the Horta pavilion door side', () => {
+  assert.match(surroundings, /Horta pavilion stylobate step \$\{s \+ 1\}\/3 \(door side\)/);
+});
+
+testCase('round 221: tympanum panel closing the Horta pavilion pediment', () => {
+  assert.ok(surroundings.includes('Horta pavilion pediment tympanum panel'));
+});
+
+testCase('round 222: relief figures embedded in the five Congo monument wall segments', () => {
+  assert.match(surroundings, /Congo monument relief figure - scene \$\{i \+ 1\}\/5/);
+});
+
+testCase('round 223: inner wall ring of the Congo monument basin', () => {
+  assert.ok(surroundings.includes('Congo monument basin inner wall ring'));
+});
+
+testCase('round 224: mosque plot perimeter wall with a 6 m east gate', () => {
+  assert.ok(surroundings.includes('Mosque plot perimeter wall (north run)'));
+  assert.ok(surroundings.includes('Mosque plot perimeter wall (east run, south of gate)'));
+});

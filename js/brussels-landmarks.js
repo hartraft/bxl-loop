@@ -30874,6 +30874,39 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) box(g, 0.5, 0.14, 165, side * 60.2, 0.13, -87, materials.pavingEdge, 'Esplanade side kerb');
     box(g, 120, 0.14, 0.5, 0, 0.13, -169.7, materials.pavingEdge, 'Esplanade west end kerb (trench side)');
     box(g, 120, 0.14, 0.5, 0, 0.13, -4.3, materials.pavingEdge, 'Esplanade east end kerb (arcade side)');
+    // Round 217: arched windows in the minaret shaft on both faces (neo-Moorish, 1978 Boubaker
+    // conversion) (fr Wikipedia, Grande mosquee de Bruxelles).
+    for (const zf of [-348.3, -353.7]) for (const wy of [10, 20, 28]) box(g, 1.0, 1.8, 0.25, 286, wy, zf, materials.dark, 'Minaret shaft window (neo-Moorish, Boubaker conversion 1978)');
+    // Round 218: entrance portico on the east face of the mosque entrance pavilion: four columns,
+    // entablature and roof slab over the door.
+    for (let i = 0; i < 4; i++) cylinder(g, 0.35, 0.42, 6.0, 244.6 + i * 2.4, 3.0, -333.4, materials.warmStone, 10).name = 'Mosque entrance portico column';
+    box(g, 9, 0.8, 1.4, 248, 6.4, -333.5, materials.warmStone, 'Mosque entrance portico entablature');
+    box(g, 9.5, 0.3, 1.8, 248, 6.65, -333.5, materials.roof, 'Mosque entrance portico roof slab');
+    // Round 219: plaque under the portico - the minbar offered by King Hassan II of Morocco and
+    // the mihrab executed by Tunisian craftsmen during the 1975-77 works (fr Wikipedia).
+    box(g, 4, 0.8, 0.12, 248, 1.6, -333.9, materials.dark, 'Plaque - minbar offert par le roi Hassan II du Maroc; mihrab des artisans tunisiens (travaux Boubaker 1975-77)');
+    // Round 220: three steps up to the Horta pavilion stylobate on the bronze-door side (local +Z).
+    for (let s = 0; s < 3; s++) box(g, 18, 0.25, 1.1, 300, 0.875 - s * 0.25, -292.4 - s * 1.1, materials.paleStone, `Horta pavilion stylobate step ${s + 1}/3 (door side)`);
+    // Round 221: tympanum panel closing the pavilion pediment (the pediment is otherwise open).
+    box(g, 8, 1.6, 0.2, 300, 9.6, -293.4, materials.paleStone, 'Horta pavilion pediment tympanum panel');
+    // Round 222: sculptural relief figures embedded in the inner face of the five curved wall
+    // segments of the Congo monument (two figures per scene).
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i - 2) * 0.42;
+      for (const [dy, rr] of [[-1.4, 0.8], [0.6, 0.6]]) {
+        const fig = mesh(g, new THREE.SphereGeometry(rr, 10, 8), materials.euville, 315 + Math.cos(a) * 15.0, 4 + dy, -210 + Math.sin(a) * 15.0, `Congo monument relief figure - scene ${i + 1}/5`);
+        fig.scale.set(0.8, 1.5, 0.6);
+      }
+    }
+    // Round 223: inner wall ring of the Congo monument basin, below the water line.
+    cylinder(g, 14.3, 14.3, 0.9, 315, 0.55, -210, materials.warmStone, 28).name = 'Congo monument basin inner wall ring';
+    // Round 224: low perimeter wall enclosing the mosque plot within the park, with a 6 m gate
+    // on the east run (park side).
+    box(g, 57, 1.2, 0.5, 272, 0.6, -359.8, materials.warmStone, 'Mosque plot perimeter wall (north run)');
+    box(g, 57, 1.2, 0.5, 272, 0.6, -318.2, materials.warmStone, 'Mosque plot perimeter wall (south run)');
+    box(g, 0.5, 1.2, 41.6, 243.5, 0.6, -339, materials.warmStone, 'Mosque plot perimeter wall (west run)');
+    box(g, 0.5, 1.2, 17.8, 300.5, 0.6, -350.9, materials.warmStone, 'Mosque plot perimeter wall (east run, north of gate)');
+    box(g, 0.5, 1.2, 17.8, 300.5, 0.6, -327.1, materials.warmStone, 'Mosque plot perimeter wall (east run, south of gate)');
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
