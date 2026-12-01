@@ -145,3 +145,17 @@ test('garden circulation: railed stair edges, lampposts, bins and bollards with 
   // regression: the rise constant is derived from the shared profile, never dangling
   assert.ok(mda.includes('const rise = terraces[0].y - terraces[1].y;'), 'terrace rise derived from the shared profile');
 });
+
+test('surroundings: Coudenberg stair + parapet, Albertine apron, Galerie Ravenstein', () => {
+  assert.ok(mda.includes('Monumental stair to Coudenberg step '), 'monumental stair up to Place Royale/Coudenberg');
+  assert.ok(mda.includes('Esplanade viewpoint parapet wing'), 'panorama parapet overlooking the lower city');
+  assert.ok(mda.includes('Place de l’Albertine paved apron'), 'Sarfati 2003 Albertine renovation apron');
+  assert.ok(mda.includes('Albertine triangular water game '), 'the 2009-10 triangular water games');
+  assert.ok(mda.includes('Galerie Ravenstein arch ring '), 'covered Ravenstein gallery colonnade');
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.equal(names.filter(n => n.includes('parapet')).length, 2, 'parapet wings collide, central stair open');
+  assert.equal(names.filter(n => n.includes('Ravenstein colonnade')).length, 6);
+  for (const c of BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.filter(c => c.name.includes('Ravenstein'))) {
+    assert.ok(Math.abs(c.x) >= 12, 'colonnade wings leave the central passage open');
+  }
+});

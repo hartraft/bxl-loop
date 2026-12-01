@@ -127,7 +127,16 @@ const montDesArts = [
       name: `garden lamppost terrace ${i + 1}`,
       x, z, hx: 0.2, hz: 0.2, maxY: 1.1 + (7 - i) * 1.65 + 5.1
     }));
-  }).flat()
+  }).flat(),
+  // The panorama parapet at the Coudenberg edge, split around the central stair.
+  ...splitMontDesArtsWall(88).map(({ x, halfWidth }, wing) => ({
+    name: `esplanade viewpoint parapet ${wing === 0 ? 'west' : 'east'}`,
+    x, z: 64.2, hx: halfWidth, hz: 0.3, maxY: 16.15
+  })),
+  // Galerie Ravenstein colonnade wings at the lower landing (central passage stays open).
+  ...[-1, 1].flatMap(side => [12, 15, 18].map(d => ({
+    name: 'Galerie Ravenstein colonnade column', x: side * d, z: -63.5, hx: 0.5, hz: 0.5, maxY: 5.3
+  })))
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.

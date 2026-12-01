@@ -22410,6 +22410,32 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.14, 0.14, 1.0, side * 8, 0.5, z, lamp, 8); // entrance bollard
       g.children[g.children.length - 1].name = 'Mont des Arts entrance bollard';
     }
+    // Upper edge: the monumental stair from the esplanade up to the Coudenberg /
+    // Place Royale level, and the viewpoint parapet overlooking the lower city (the
+    // real panorama terrace), split around the central stair continuation.
+    for (let step = 0; step < 6; step++) {
+      box(g, 16, 0.3, 1.6, 0, 15.0 + step * 0.55, 58.5 + step * 1.1, limestone, 'Monumental stair to Coudenberg step ' + (step + 1));
+    }
+    for (const { x, halfWidth } of splitMontDesArtsWall(88)) {
+      box(g, halfWidth * 2, 1.1, 0.6, x, 15.6, 64.2, blueStone, 'Esplanade viewpoint parapet wing');
+    }
+    // Lower edge: the Place de l'Albertine apron beyond the Palais de la Dynastie arch
+    // (Alain Sarfati's 2003 renovation), with the 2009-10 triangular water games.
+    box(g, 120, 0.5, 14, 0, 0.25, -76, limestone, 'Place de l’Albertine paved apron');
+    for (let i = 0; i < 6; i++) {
+      const tri = new THREE.Shape();
+      tri.moveTo(-1.4, 0); tri.lineTo(1.4, 0); tri.lineTo(0, 2.4); tri.closePath();
+      mesh(g, new THREE.ShapeGeometry(tri), water, -25 + i * 10, 0.52, -76, 'Albertine triangular water game ' + (i + 1));
+    }
+    // The Galerie Ravenstein: the covered passage under the congress complex at the
+    // lower landing, suggested by a colonnade of round arches.
+    let ravRing = 0;
+    for (const side of [-1, 1]) for (let k = 0; k < 3; k++) {
+      const x = side * (12 + k * 3);
+      cylinder(g, 0.45, 0.45, 3.2, x, 2.1, -63.5, limestone, 10);
+      const arch = mesh(g, new THREE.TorusGeometry(1.6, 0.18, 8, 18, Math.PI), limestone, x, 3.7, -63.5, 'Galerie Ravenstein arch ring ' + (++ravRing));
+      arch.rotation.y = Math.PI / 2;
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
