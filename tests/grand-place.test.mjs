@@ -2249,3 +2249,9 @@ test('rounds 3301-3320: Broodhuis batch S5-4 — King’s House arch I apron stu
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 3321-3340: Grand-Place square batch S5-5 — Grand-Place cobble row I drip pins, Grand-Place kerb north I cavetto beads, Grand-Place kerb south I scotia beads, Grand-Place mouth fan I astragal studs, Grand-Place plaque I arris pins, Grand-Place sign board I chamfer dots, Grand-Place glare shield I rebate beads, Grand-Place Town Hall forecourt I fillet pins, Grand-Place Broodhuis forecourt I ovolo pins, Grand-Place star outer I quirk dots, Grand-Place diagonal I nib beads, Grand-Place wear patch I keel studs, Grand-Place gully I toe dots, Grand-Place crosswalk stripe I heel pins, Grand-Place chain I verge beads, Grand-Place tactile I brow pins, Grand-Place junction box I soffit dots, Grand-Place ramp I intrados beads, Grand-Place plaza I extrados studs, Grand-Place rose I apron dot', () => {
+  for (const s of ['Grand-Place cobble row gold I drip pins', 'Grand-Place kerb north gold I cavetto beads', 'Grand-Place kerb south gold I scotia beads', 'Grand-Place mouth fan gold I astragal studs', 'Grand-Place plaque gold I arris pins', 'Grand-Place sign board gold I chamfer dots', 'Grand-Place glare shield gold I rebate beads', 'Grand-Place Town Hall forecourt gold I fillet pins', 'Grand-Place Broodhuis forecourt gold I ovolo pins', 'Grand-Place star outer gold I quirk dots', 'Grand-Place diagonal gold I nib beads', 'Grand-Place wear patch gold I keel studs', 'Grand-Place gully gold I toe dots', 'Grand-Place crosswalk stripe gold I heel pins', 'Grand-Place chain gold I verge beads', 'Grand-Place tactile gold I brow pins', 'Grand-Place junction box gold I soffit dots', 'Grand-Place ramp gold I intrados beads', 'Grand-Place plaza gold I extrados studs', 'Grand-Place rose gold I apron dot']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
