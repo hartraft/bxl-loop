@@ -36140,6 +36140,74 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 7; i++) box(g, 6, 10, 0.5, 104, 8, 196 - 80 + i * 23 + 11.5, shadow, 'North hall buttress arcade opening');
     // Round 197: glazed skylights on the two 1910 link buildings between halls and colonnade.
     for (const lx of [118, -118]) box(g, 20, 2, 30, lx, 14.9, 86, materials.glass, '1910 link building glazed skylight');
+    // Round 201: the attic is decorated with garland bands on both faces (monument.heritage.brussels
+    // 18722: "rehaussé de guirlandes").
+    {
+      const garGeo = new THREE.SphereGeometry(0.28, 8, 6);
+      const gar = new THREE.InstancedMesh(garGeo, cutStone, 60);
+      gar.name = 'Attic garland band (swags of flowers/leaves) on both faces';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (const face of [-1, 1]) {
+        for (let i = 0; i < 30; i++) {
+          dummy.position.set(-27 + i * 1.9, 36.6 + Math.sin(i * 0.9) * 0.35, face * 4.85);
+          dummy.updateMatrix();
+          gar.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      gar.count = n;
+      arch.add(gar);
+    }
+    // Round 202: the attic bears the monogram of Leopold II on both faces (monument.heritage.brussels).
+    for (const face of [-1, 1]) box(arch, 3, 1.2, 0.15, 0, 34, face * 4.92, materials.gold, 'Attic plaque - monogramme de Leopold II');
+    // Round 203: the attic is "scande de socles de statues" - four statue socles on its corners with
+    // bronze figures (monument.heritage.brussels 18722).
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        box(arch, 1.6, 1.6, 1.6, sx * 27.5, 40.2, sz * 3.8, stone, 'Attic statue socle');
+        mesh(arch, new THREE.SphereGeometry(0.4, 10, 8), bronze, sx * 27.5, 41.6, sz * 3.8, 'Attic corner statue (bronze)');
+      }
+    }
+    // Round 204: two roof-terraces flank the monumental quadriga pedestal on the attic roof.
+    for (const side of [-1, 1]) box(arch, 8, 0.4, 6, side * 13, 39.8, 0, roof, 'Arcade roof-terrace beside the quadriga pedestal');
+    // Round 205: a roof band crowns the hemicycle colonnade above the entablature (both rows).
+    for (const radius of [140, 146]) {
+      const pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 64);
+        pts.push(new THREE.Vector3(Math.cos(a) * radius, 13.9, 6 + Math.sin(a) * radius * 0.55));
+      }
+      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.8, 8, false), roof, 0, 0, 0, 'Hemicycle colonnade roof band');
+    }
+    // Round 206: two step rings at the foot of the hemicycle colonnade (stylobate steps).
+    for (const radius of [138.5, 147.5]) {
+      const pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const a = Math.PI * (0.18 + 0.64 * i / 64);
+        pts.push(new THREE.Vector3(Math.cos(a) * radius, 0.35, 6 + Math.sin(a) * radius * 0.55));
+      }
+      mesh(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 96, 0.35, 8, false), materials.pavingEdge, 0, 0, 0, 'Hemicycle colonnade stylobate step ring');
+    }
+    // Round 207: windows on the four north hall corner projections (outer faces).
+    for (const cx of [-1, 1]) {
+      for (const cz of [-1, 1]) {
+        box(g, 0.3, 10, 4, 140 + cx * 37.2, 14, 196 + cz * 88, materials.glass, 'North hall corner projection window');
+      }
+    }
+    // Round 208: hood mould above the surviving south hall rose window.
+    box(g, 9, 1.2, 0.8, -140, 23.2, 81.7, stone, 'Rose window hood mould (south hall, 1946 fire survivor)');
+    // Round 233: two bronze cannon barrels on wooden carriages flank the base of Girault's 1908
+    // portico of the south hall (Autoworld entrance, esplanade side) (monument.heritage.brussels 18722).
+    for (const pz of [36, 66]) {
+      box(g, 1.8, 0.4, 1.4, -95.2, 0.5, pz, materials.dark, 'Portico cannon carriage (Girault 1908 south hall portico flank)');
+      const barrel = cylinder(g, 0.2, 0.27, 2.8, -96, 1.15, pz, bronze, 10);
+      barrel.name = 'Portico cannon barrel (Girault 1908 south hall portico flank)';
+      barrel.rotation.z = Math.PI / 2;
+    }
+    // Round 234: quoin stacks (alternating stone blocks) at the four corners of the arcade attic.
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (let k = 0; k < 4; k++) {
+      box(arch, 0.6, 0.85, 0.6, sx * 27.2, 32.9 + k * 0.9, sz * 4.9, cutStone, 'Attic corner quoin stone');
+    }
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
@@ -36939,6 +37007,95 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // entrance.
     box(g, 3, 1.4, 0.15, 0, 2, 299, materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark (Merode east gate)');
     box(g, 2.6, 1.2, 0.12, -15, 2.2, -277.3, materials.dark, 'Park rules board at the western entrance');
+    // Round 209: pilot flowering meadows on the western entrance plaza (Beliris "Cinquantenaire
+    // 50/200" project: 2022 pilot prairies fleuries at the park entrance ahead of the 2030
+    // bicentennial) (Beliris, projet Cinquantenaire Bicentenaire).
+    for (const side of [-1, 1]) box(g, 36, 0.15, 12, side * 27, 0.15, -258, materials.ochre, 'Flowering meadow pilot strip at the western entrance (Beliris 2022, projet 50/200)');
+    box(g, 2.6, 0.9, 0.12, 0, 1.6, -268, materials.dark, 'Plaque - prairies fleuries pilotes 2022 (projet Cinquantenaire 50/200)');
+    // Round 210: plaque on the outer entrance place announcing the bicentennial project: 156 M\u20ac
+    // financed by Beliris (80.62 M\u20ac) and the Brussels-Capital Region (75.38 M\u20ac), works from 2027
+    // to end 2029 for the 200th anniversary of Belgian independence in 2030.
+    box(g, 1.4, 2.6, 1.4, -15, 1.3, -277.3, materials.blueStone, 'Bicentenaire 50/200 plaque pedestal');
+    box(g, 5, 1.2, 0.15, -15, 3.4, -277.3, materials.dark, 'Plaque - projet Cinquantenaire 50/200 (bicentenaire 2030, travaux 2027-2029, Beliris + Region bruxelloise)');
+    // Round 211: reviewing stand (tribune d honneur) on the esplanade axis for the National Day
+    // (21 juillet) and the 20 km de Bruxelles: base, canopy on four columns, two flag poles.
+    box(g, 16, 1.2, 6, 0, 0.6, -30, materials.pavingB, 'Reviewing stand base (tribune d honneur, 21 juillet / 20 km)');
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cylinder(g, 0.12, 0.14, 3.6, sx * 7.5, 3.0, -30 + sz * 2.5, materials.dark, 8).name = 'Reviewing stand canopy column';
+    box(g, 16, 0.3, 6.5, 0, 5.0, -30, materials.roof, 'Reviewing stand canopy');
+    for (const side of [-1, 1]) cylinder(g, 0.07, 0.09, 9, side * 9, 4.5, -30, materials.dark, 6).name = 'Reviewing stand flag pole';
+    // Round 212: outer place on the rue de la Loi side of the western entrance, with two flanking
+    // pedestals completing the 1902 gate alignment of Gedeon Bordiau.
+    box(g, 70, 0.08, 18, 0, 0.08, -283, materials.pavingA, 'Western entrance outer place (rue de la Loi side)');
+    for (const side of [-1, 1]) box(g, 2.2, 4.2, 2.2, side * 32, 2.1, -284, materials.blueStone, 'Outer entrance pedestal (flanking the rue de la Loi gate)');
+    // Round 213: above-ground crown of the N3 trench EAST portal (toward the arcade): pylons and
+    // lintel over the sub-grade portal frame of the early 1970s open cut.
+    for (const side of [-1, 1]) box(g, 2.6, 9, 2.6, side * 10, 4.5, -172, materials.blueStone, 'N3 trench east portal pylon (above-ground crown)');
+    box(g, 22.6, 1.8, 2.8, 0, 9.6, -172, materials.blueStone, 'N3 trench east portal lintel');
+    // Round 214: matching above-ground crown of the N3 trench WEST portal at the west end of the cut.
+    for (const side of [-1, 1]) box(g, 2.6, 9, 2.6, side * 10, 4.5, -302, materials.blueStone, 'N3 trench west portal pylon (above-ground crown)');
+    box(g, 22.6, 1.8, 2.8, 0, 9.6, -302, materials.blueStone, 'N3 trench west portal lintel');
+    // Round 215: abutments of the axis footbridge resting on top of the trench retaining walls.
+    for (const side of [-1, 1]) box(g, 2.8, 1.4, 10, side * 9.4, 0.7, -237, materials.pavingB, 'Footbridge abutment on the trench retaining wall');
+    // Round 216: kerbs along all four edges of the great esplanade slab (120 x 165 centred (0, -87)).
+    for (const side of [-1, 1]) box(g, 0.5, 0.14, 165, side * 60.2, 0.13, -87, materials.pavingEdge, 'Esplanade side kerb');
+    box(g, 120, 0.14, 0.5, 0, 0.13, -169.7, materials.pavingEdge, 'Esplanade west end kerb (trench side)');
+    box(g, 120, 0.14, 0.5, 0, 0.13, -4.3, materials.pavingEdge, 'Esplanade east end kerb (arcade side)');
+    // Round 217: arched windows in the minaret shaft on both faces (neo-Moorish, 1978 Boubaker
+    // conversion) (fr Wikipedia, Grande mosquee de Bruxelles).
+    for (const zf of [-348.3, -353.7]) for (const wy of [10, 20, 28]) box(g, 1.0, 1.8, 0.25, 286, wy, zf, materials.dark, 'Minaret shaft window (neo-Moorish, Boubaker conversion 1978)');
+    // Round 218: entrance portico on the east face of the mosque entrance pavilion: four columns,
+    // entablature and roof slab over the door.
+    for (let i = 0; i < 4; i++) cylinder(g, 0.35, 0.42, 6.0, 244.6 + i * 2.4, 3.0, -333.4, materials.warmStone, 10).name = 'Mosque entrance portico column';
+    box(g, 9, 0.8, 1.4, 248, 6.4, -333.5, materials.warmStone, 'Mosque entrance portico entablature');
+    box(g, 9.5, 0.3, 1.8, 248, 6.65, -333.5, materials.roof, 'Mosque entrance portico roof slab');
+    // Round 219: plaque under the portico - the minbar offered by King Hassan II of Morocco and
+    // the mihrab executed by Tunisian craftsmen during the 1975-77 works (fr Wikipedia).
+    box(g, 4, 0.8, 0.12, 248, 1.6, -333.9, materials.dark, 'Plaque - minbar offert par le roi Hassan II du Maroc; mihrab des artisans tunisiens (travaux Boubaker 1975-77)');
+    // Round 220: three steps up to the Horta pavilion stylobate on the bronze-door side (local +Z).
+    for (let s = 0; s < 3; s++) box(g, 18, 0.25, 1.1, 300, 0.875 - s * 0.25, -292.4 - s * 1.1, materials.paleStone, `Horta pavilion stylobate step ${s + 1}/3 (door side)`);
+    // Round 221: tympanum panel closing the pavilion pediment (the pediment is otherwise open).
+    box(g, 8, 1.6, 0.2, 300, 9.6, -293.4, materials.paleStone, 'Horta pavilion pediment tympanum panel');
+    // Round 222: sculptural relief figures embedded in the inner face of the five curved wall
+    // segments of the Congo monument (two figures per scene).
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i - 2) * 0.42;
+      for (const [dy, rr] of [[-1.4, 0.8], [0.6, 0.6]]) {
+        const fig = mesh(g, new THREE.SphereGeometry(rr, 10, 8), materials.euville, 315 + Math.cos(a) * 15.0, 4 + dy, -210 + Math.sin(a) * 15.0, `Congo monument relief figure - scene ${i + 1}/5`);
+        fig.scale.set(0.8, 1.5, 0.6);
+      }
+    }
+    // Round 223: inner wall ring of the Congo monument basin, below the water line.
+    cylinder(g, 14.3, 14.3, 0.9, 315, 0.55, -210, materials.warmStone, 28).name = 'Congo monument basin inner wall ring';
+    // Round 224: low perimeter wall enclosing the mosque plot within the park, with a 6 m gate
+    // on the east run (park side).
+    box(g, 57, 1.2, 0.5, 272, 0.6, -359.8, materials.warmStone, 'Mosque plot perimeter wall (north run)');
+    box(g, 57, 1.2, 0.5, 272, 0.6, -318.2, materials.warmStone, 'Mosque plot perimeter wall (south run)');
+    box(g, 0.5, 1.2, 41.6, 243.5, 0.6, -339, materials.warmStone, 'Mosque plot perimeter wall (west run)');
+    box(g, 0.5, 1.2, 17.8, 300.5, 0.6, -350.9, materials.warmStone, 'Mosque plot perimeter wall (east run, north of gate)');
+    box(g, 0.5, 1.2, 17.8, 300.5, 0.6, -327.1, materials.warmStone, 'Mosque plot perimeter wall (east run, south of gate)');
+    // Round 235: park map board at the Merode east gate (plan du Parc du Cinquantenaire).
+    box(g, 0.15, 2, 3, 6, 1, 299.8, materials.dark, 'Park map board posts (Merode east gate)');
+    box(g, 2.6, 1.8, 0.12, 6, 2, 299.8, materials.plaster, 'Park map board - plan du Parc du Cinquantenaire (Merode east gate)');
+    // Round 236: STIB stop signs (bus 206/36/61) beside the four bus shelters.
+    for (const [x, z, name] of [[53, 318, 'Gaulois'], [-342, 62, 'Nerviens'], [-342, -138, 'Chevalerie'], [-20, 322, 'Merode']]) {
+      cylinder(g, 0.06, 0.08, 2.8, x, 1.4, z, materials.dark, 6).name = `STIB stop sign pole (${name})`;
+      box(g, 0.9, 0.9, 0.06, x, 2.9, z, materials.enamelBlue, `STIB stop sign - ${name} (bus 206/36/61)`);
+    }
+    // Round 237: perimeter fence around the post-1945 children's playground, with a south gate.
+    box(g, 35, 1.1, 0.15, 250, 0.65, 78.5, materials.dark, 'Playground perimeter fence (north run)');
+    box(g, 0.15, 1.1, 22.5, 232.5, 0.65, 90, materials.dark, 'Playground perimeter fence (west run)');
+    box(g, 0.15, 1.1, 22.5, 267.5, 0.65, 90, materials.dark, 'Playground perimeter fence (east run)');
+    box(g, 15, 1.1, 0.15, 242.5, 0.65, 101.5, materials.dark, 'Playground perimeter fence (south run west of gate)');
+    box(g, 15, 1.1, 0.15, 257.5, 0.65, 101.5, materials.dark, 'Playground perimeter fence (south run east of gate)');
+    // Round 238: two spectator benches and a shade tree beside the 1950s petanque terrain.
+    for (const bz of [90, 95]) box(g, 2, 0.45, 0.6, 280, 0.5, bz, materials.warmStone, 'Petanque spectator bench');
+    cylinder(g, 0.18, 0.24, 3, 278, 1.5, 84, materials.dark, 8).name = 'Petanque shade tree trunk';
+    mesh(g, new THREE.SphereGeometry(2.2, 10, 8), materials.lawn, 278, 4.2, 84, 'Petanque shade tree crown');
+    // Round 240: lamp posts with globes on the two Merode east gate piers.
+    for (const side of [-1, 1]) {
+      cylinder(g, 0.08, 0.1, 2.2, side * 3, 4.3, 300, materials.dark, 6).name = 'Merode east gate pier lamp post';
+      mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.plaster, side * 3, 5.6, 300, 'Merode east gate pier lamp globe');
+    }
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
@@ -37198,6 +37355,53 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       panels.count = n;
       g.add(panels);
     }
+    // Round 225: the Berlaymont was closed in 1992 (asbestos), renovated 2000-2004 for 509 M\u20ac
+    // with an energy-efficient facade, bought by the EC in 2004 and reopened 21 October 2004;
+    // its 13th floor hosts the egg-shaped meeting room (en Wikipedia, Berlaymont building).
+    box(g, 77, 0.5, 77, 228, 85.5, 43, materials.glass, 'Berlaymont 13th-floor suspended glass line (2004 renovation, reopened 21 Oct 2004)');
+    const egg = mesh(g, new THREE.SphereGeometry(6, 16, 12), materials.glass, 228, 82, 43, 'Berlaymont 13th-floor egg-shaped meeting room (2004 renovation)');
+    egg.scale.set(1, 0.75, 1);
+    // Round 226: ten vertical brises-soleil fins on the Berlaymont west face, part of the 2004
+    // energy-efficient facade renovation.
+    for (let i = 0; i < 10; i++) box(g, 0.3, 84, 0.3, 195 + i * 7.33, 42, 4.0, materials.paleStone, 'Berlaymont brise-soleil fin (2004 energy-efficient facade)');
+    // Round 227: the Europa building main entrance on the roundabout side (z=100 face): canopy on
+    // two columns and double doors (155 rue de la Loi).
+    box(g, 20, 0.6, 8, -142, 6, 99.4, materials.paleStone, 'Europa building entrance canopy (155 rue de la Loi, roundabout side)');
+    for (const dx of [-8, 8]) cylinder(g, 0.25, 0.25, 5.7, -142 + dx, 2.85, 99.4, materials.dark, 8).name = 'Europa entrance canopy column';
+    box(g, 6, 4.2, 0.3, -142, 2.1, 99.8, materials.dark, 'Europa building entrance double doors');
+    // Round 228: glass roof over the atrium between the 1927 Residence Palace and the 2016 cube.
+    box(g, 44, 0.4, 26, -142, 36.5, 114, materials.glass, 'Europa atrium glass roof (between the 1927 palace and the 2016 cube)');
+    // Round 229: Justus Lipsius entrance canopy with hanging enamel sign (175 rue de la Loi).
+    box(g, 12, 0.5, 7, -158, 5, 80.5, materials.paleStone, 'Justus Lipsius entrance canopy (175 rue de la Loi)');
+    box(g, 4.5, 0.8, 0.12, -158, 4.3, 80.6, materials.enamelBlue, 'Sign - Justus Lipsius (175 rue de la Loi, Council of the EU)');
+    // Round 230: window grid on the west face of the Charlemagne building (170 rue de la Loi,
+    // 1998 Helmut Jahn renovation; 5 floors x 12 bays on the west flank).
+    {
+      const winGeo = new THREE.BoxGeometry(0.2, 2.6, 4);
+      const wins = new THREE.InstancedMesh(winGeo, materials.glass, 60);
+      wins.name = 'Charlemagne west-face window grid (1998 Jahn renovation, 5 floors x 12 bays)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 5; f++) {
+        for (let i = 0; i < 12; i++) {
+          dummy.position.set(14.8, 3 + f * 8, -105.5 + i * 1.9);
+          dummy.updateMatrix();
+          wins.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      wins.count = n;
+      g.add(wins);
+    }
+    // Round 231: lane rings on the Schuman roundabout carriageway (inner and outer lanes).
+    mesh(g, new THREE.TorusGeometry(42, 0.08, 6, 64), materials.dark, 0, 0.32, 0, 'Schuman roundabout inner lane ring');
+    mesh(g, new THREE.TorusGeometry(50, 0.08, 6, 64), materials.dark, 0, 0.32, 0, 'Schuman roundabout outer lane ring');
+    // Round 232: SNCB "Brussels-Schuman / Brussel-Schuman" enamel sign on the metro kiosk and a
+    // clock disc on its roof (station serving rail + metro lines 1/5).
+    box(g, 5, 1, 0.15, 0, 3.1, 18.1, materials.enamelBlue, 'Sign - Brussels-Schuman / Brussel-Schuman (SNCB station, rail + metro 1/5)');
+    cylinder(g, 0.9, 0.9, 0.12, 0, 4.35, 14, materials.plaster, 20).name = 'Schuman kiosk clock disc (Brussels-Schuman station)';
+    // Round 239: the helipad ring on the Berlaymont roof around the cupola (the historic helipad
+    // was later replaced by the cupola meeting room) (en Wikipedia, Berlaymont building).
+    mesh(g, new THREE.TorusGeometry(10, 0.15, 6, 48), materials.dark, 228, 88.3, 43, 'Berlaymont roof helipad ring (historic helipad, cupola later built over it)');
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
