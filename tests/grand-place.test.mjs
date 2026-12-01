@@ -1895,3 +1895,9 @@ test('rounds 2121-2140: Broodhuis batch U — arch keystone dots, pier mid front
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 2141-2160: square batch U — cobble stagger joint pins, kerb west/east inner beads, mouth threshold inner dots, plaque upper rim beads, sign board inner studs, glare inner face pins, forecourt mid rings, star mid ring beads, paving inner band dots, wear patch top pins, gully inner beads, crosswalk stripe base dots, bollard mid studs, tactile inner pins, junction edge dots, ramp slope beads, plaza edge inner studs, star hub ring beads', () => {
+  for (const s of ['Grand-Place cobble stagger joint gold pins', 'Grand-Place kerb west inner face gold beads', 'Grand-Place kerb east inner face gold beads', 'Grand-Place mouth threshold inner gold dots', 'Grand-Place plaque upper rim gold beads', 'Grand-Place sign board inner gold studs', 'Grand-Place glare shield inner face gold pins', 'Grand-Place Town Hall forecourt mid ring gold studs', 'Grand-Place Broodhuis forecourt mid ring gold studs', 'Grand-Place star mid ring gold beads', 'Grand-Place paving inner band gold dots', 'Grand-Place wear patch top gold pins', 'Grand-Place gully inner gold beads', 'Grand-Place crosswalk stripe base gold dots', 'Grand-Place bollard mid gold studs', 'Grand-Place tactile strip inner gold pins', 'Grand-Place junction box edge gold dots', 'Grand-Place ramp slope gold beads', 'Grand-Place plaza edge inner gold studs', 'Grand-Place star hub ring gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
