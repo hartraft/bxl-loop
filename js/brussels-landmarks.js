@@ -26594,6 +26594,130 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3201-3250: stair tread nosings (20) and parapet balusters (30) of the monumental stair (escalier monumental).
+    // Real-world grounding: 20-tread great stair from the Place de la Bourse to the portico (en.wikipedia Bourse Palace).
+    {
+      const arr_3201_0 = [
+        // Round 3201: nosing of tread 1/20
+        [0, 0.2, 47.3],
+        // Round 3202: nosing of tread 2/20
+        [0, 0.45, 46.6],
+        // Round 3203: nosing of tread 3/20
+        [0, 0.7, 45.9],
+        // Round 3204: nosing of tread 4/20
+        [0, 0.95, 45.2],
+        // Round 3205: nosing of tread 5/20
+        [0, 1.2, 44.5],
+        // Round 3206: nosing of tread 6/20
+        [0, 1.45, 43.8],
+        // Round 3207: nosing of tread 7/20
+        [0, 1.7, 43.1],
+        // Round 3208: nosing of tread 8/20
+        [0, 1.95, 42.4],
+        // Round 3209: nosing of tread 9/20
+        [0, 2.2, 41.7],
+        // Round 3210: nosing of tread 10/20
+        [0, 2.45, 41],
+        // Round 3211: nosing of tread 11/20
+        [0, 2.7, 40.3],
+        // Round 3212: nosing of tread 12/20
+        [0, 2.95, 39.6],
+        // Round 3213: nosing of tread 13/20
+        [0, 3.2, 38.9],
+        // Round 3214: nosing of tread 14/20
+        [0, 3.45, 38.2],
+        // Round 3215: nosing of tread 15/20
+        [0, 3.7, 37.5],
+        // Round 3216: nosing of tread 16/20
+        [0, 3.95, 36.8],
+        // Round 3217: nosing of tread 17/20
+        [0, 4.2, 36.1],
+        // Round 3218: nosing of tread 18/20
+        [0, 4.45, 35.4],
+        // Round 3219: nosing of tread 19/20
+        [0, 4.7, 34.7],
+        // Round 3220: nosing of tread 20/20
+        [0, 4.95, 34],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(25, 0.09, 0.22), materials.pavingEdge, arr_3201_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3201_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3201_0.length;
+      im.name = "Bourse stair tread nosings (nez de marche)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3201_1 = [
+        // Round 3221: parapet baluster 1/15 on the west cheek wall
+        [-13.7, 5.9, 34.5],
+        // Round 3222: parapet baluster 1/15 on the east cheek wall
+        [13.7, 5.9, 34.5],
+        // Round 3223: parapet baluster 2/15 on the west cheek wall
+        [-13.7, 5.9, 35.43],
+        // Round 3224: parapet baluster 2/15 on the east cheek wall
+        [13.7, 5.9, 35.43],
+        // Round 3225: parapet baluster 3/15 on the west cheek wall
+        [-13.7, 5.9, 36.36],
+        // Round 3226: parapet baluster 3/15 on the east cheek wall
+        [13.7, 5.9, 36.36],
+        // Round 3227: parapet baluster 4/15 on the west cheek wall
+        [-13.7, 5.9, 37.29],
+        // Round 3228: parapet baluster 4/15 on the east cheek wall
+        [13.7, 5.9, 37.29],
+        // Round 3229: parapet baluster 5/15 on the west cheek wall
+        [-13.7, 5.9, 38.22],
+        // Round 3230: parapet baluster 5/15 on the east cheek wall
+        [13.7, 5.9, 38.22],
+        // Round 3231: parapet baluster 6/15 on the west cheek wall
+        [-13.7, 5.9, 39.15],
+        // Round 3232: parapet baluster 6/15 on the east cheek wall
+        [13.7, 5.9, 39.15],
+        // Round 3233: parapet baluster 7/15 on the west cheek wall
+        [-13.7, 5.9, 40.08],
+        // Round 3234: parapet baluster 7/15 on the east cheek wall
+        [13.7, 5.9, 40.08],
+        // Round 3235: parapet baluster 8/15 on the west cheek wall
+        [-13.7, 5.9, 41.01],
+        // Round 3236: parapet baluster 8/15 on the east cheek wall
+        [13.7, 5.9, 41.01],
+        // Round 3237: parapet baluster 9/15 on the west cheek wall
+        [-13.7, 5.9, 41.94],
+        // Round 3238: parapet baluster 9/15 on the east cheek wall
+        [13.7, 5.9, 41.94],
+        // Round 3239: parapet baluster 10/15 on the west cheek wall
+        [-13.7, 5.9, 42.87],
+        // Round 3240: parapet baluster 10/15 on the east cheek wall
+        [13.7, 5.9, 42.87],
+        // Round 3241: parapet baluster 11/15 on the west cheek wall
+        [-13.7, 5.9, 43.8],
+        // Round 3242: parapet baluster 11/15 on the east cheek wall
+        [13.7, 5.9, 43.8],
+        // Round 3243: parapet baluster 12/15 on the west cheek wall
+        [-13.7, 5.9, 44.73],
+        // Round 3244: parapet baluster 12/15 on the east cheek wall
+        [13.7, 5.9, 44.73],
+        // Round 3245: parapet baluster 13/15 on the west cheek wall
+        [-13.7, 5.9, 45.66],
+        // Round 3246: parapet baluster 13/15 on the east cheek wall
+        [13.7, 5.9, 45.66],
+        // Round 3247: parapet baluster 14/15 on the west cheek wall
+        [-13.7, 5.9, 46.59],
+        // Round 3248: parapet baluster 14/15 on the east cheek wall
+        [13.7, 5.9, 46.59],
+        // Round 3249: parapet baluster 15/15 on the west cheek wall
+        [-13.7, 5.9, 47.52],
+        // Round 3250: parapet baluster 15/15 on the east cheek wall
+        [13.7, 5.9, 47.52],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.06, 0.06, 0.95, 8), materials.dark, arr_3201_1.length);
+      const dummy = new THREE.Object3D();
+      arr_3201_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3201_1.length;
+      im.name = "Bourse stair parapet balusters (balustres de l escalier)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

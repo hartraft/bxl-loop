@@ -1502,4 +1502,11 @@ testCase('rounds 3151-3200: door archivolt voussoirs per voussoir on the three p
   assert.ok(source.includes("Bourse door archivolt voussoirs (claveaux des archivoltes)"), 'missing mesh name: Bourse door archivolt voussoirs (claveaux des archivoltes)');
 });
 
+
+testCase('rounds 3201-3250: stair tread nosings (20) and parapet balusters (30) of the monumental stair (escalier monumental)', () => {
+  for (let r = 3201; r <= 3250; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse stair tread nosings (nez de marche)"), 'missing mesh name: Bourse stair tread nosings (nez de marche)');
+  assert.ok(source.includes("Bourse stair parapet balusters (balustres de l escalier)"), 'missing mesh name: Bourse stair parapet balusters (balustres de l escalier)');
+});
+
 // __MORE_BOURSE_TESTS__
