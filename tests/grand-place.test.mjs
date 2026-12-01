@@ -2009,3 +2009,9 @@ test('rounds 2501-2520: Town Hall batch AA — lancet glass lower studs, hood lo
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 2521-2540: Broodhuis batch Z — springer mid pins, pier upper face dots, rail mid studs, canopy lower beads, upper hood mid pins, string face dots, modillion lower pins, gable step mid studs, clock ring mid beads, shaft mid upper dots, octagon stage lower pins, dome mid crest studs, dormer frame mid beads, ridge mid pins, bearer cloak lower dots, plinth top face studs, gallery foot mid studs, upper frame mid beads, parapet front face pins, facade center mid upper bead', () => {
+  for (const s of ['King’s House springer mid gold pins', 'King’s House pier upper face gold dots', 'King’s House rail mid gold studs', 'King’s House canopy lower gold beads', 'King’s House upper hood mid gold pins', 'King’s House string face gold dots', 'King’s House modillion lower gold pins', 'King’s House gable step mid gold studs', 'King’s House clock ring mid gold beads', 'King’s House shaft mid upper gold dots', 'King’s House octagon stage lower gold pins', 'King’s House dome mid crest gold studs', 'King’s House dormer frame mid gold beads', 'King’s House ridge mid gold pins', 'King’s House bearer cloak lower gold dots', 'King’s House plinth top face gold studs', 'King’s House gallery foot mid gold studs', 'King’s House upper frame mid gold beads', 'King’s House parapet front face gold pins', 'King’s House facade center mid upper gold bead']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
