@@ -30841,6 +30841,39 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // entrance.
     box(g, 3, 1.4, 0.15, 0, 2, 299, materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark (Merode east gate)');
     box(g, 2.6, 1.2, 0.12, -15, 2.2, -277.3, materials.dark, 'Park rules board at the western entrance');
+    // Round 209: pilot flowering meadows on the western entrance plaza (Beliris "Cinquantenaire
+    // 50/200" project: 2022 pilot prairies fleuries at the park entrance ahead of the 2030
+    // bicentennial) (Beliris, projet Cinquantenaire Bicentenaire).
+    for (const side of [-1, 1]) box(g, 36, 0.15, 12, side * 27, 0.15, -258, materials.ochre, 'Flowering meadow pilot strip at the western entrance (Beliris 2022, projet 50/200)');
+    box(g, 2.6, 0.9, 0.12, 0, 1.6, -268, materials.dark, 'Plaque - prairies fleuries pilotes 2022 (projet Cinquantenaire 50/200)');
+    // Round 210: plaque on the outer entrance place announcing the bicentennial project: 156 M\u20ac
+    // financed by Beliris (80.62 M\u20ac) and the Brussels-Capital Region (75.38 M\u20ac), works from 2027
+    // to end 2029 for the 200th anniversary of Belgian independence in 2030.
+    box(g, 1.4, 2.6, 1.4, -15, 1.3, -277.3, materials.blueStone, 'Bicentenaire 50/200 plaque pedestal');
+    box(g, 5, 1.2, 0.15, -15, 3.4, -277.3, materials.dark, 'Plaque - projet Cinquantenaire 50/200 (bicentenaire 2030, travaux 2027-2029, Beliris + Region bruxelloise)');
+    // Round 211: reviewing stand (tribune d honneur) on the esplanade axis for the National Day
+    // (21 juillet) and the 20 km de Bruxelles: base, canopy on four columns, two flag poles.
+    box(g, 16, 1.2, 6, 0, 0.6, -30, materials.pavingB, 'Reviewing stand base (tribune d honneur, 21 juillet / 20 km)');
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) cylinder(g, 0.12, 0.14, 3.6, sx * 7.5, 3.0, -30 + sz * 2.5, materials.dark, 8).name = 'Reviewing stand canopy column';
+    box(g, 16, 0.3, 6.5, 0, 5.0, -30, materials.roof, 'Reviewing stand canopy');
+    for (const side of [-1, 1]) cylinder(g, 0.07, 0.09, 9, side * 9, 4.5, -30, materials.dark, 6).name = 'Reviewing stand flag pole';
+    // Round 212: outer place on the rue de la Loi side of the western entrance, with two flanking
+    // pedestals completing the 1902 gate alignment of Gedeon Bordiau.
+    box(g, 70, 0.08, 18, 0, 0.08, -283, materials.pavingA, 'Western entrance outer place (rue de la Loi side)');
+    for (const side of [-1, 1]) box(g, 2.2, 4.2, 2.2, side * 32, 2.1, -284, materials.blueStone, 'Outer entrance pedestal (flanking the rue de la Loi gate)');
+    // Round 213: above-ground crown of the N3 trench EAST portal (toward the arcade): pylons and
+    // lintel over the sub-grade portal frame of the early 1970s open cut.
+    for (const side of [-1, 1]) box(g, 2.6, 9, 2.6, side * 10, 4.5, -172, materials.blueStone, 'N3 trench east portal pylon (above-ground crown)');
+    box(g, 22.6, 1.8, 2.8, 0, 9.6, -172, materials.blueStone, 'N3 trench east portal lintel');
+    // Round 214: matching above-ground crown of the N3 trench WEST portal at the west end of the cut.
+    for (const side of [-1, 1]) box(g, 2.6, 9, 2.6, side * 10, 4.5, -302, materials.blueStone, 'N3 trench west portal pylon (above-ground crown)');
+    box(g, 22.6, 1.8, 2.8, 0, 9.6, -302, materials.blueStone, 'N3 trench west portal lintel');
+    // Round 215: abutments of the axis footbridge resting on top of the trench retaining walls.
+    for (const side of [-1, 1]) box(g, 2.8, 1.4, 10, side * 9.4, 0.7, -237, materials.pavingB, 'Footbridge abutment on the trench retaining wall');
+    // Round 216: kerbs along all four edges of the great esplanade slab (120 x 165 centred (0, -87)).
+    for (const side of [-1, 1]) box(g, 0.5, 0.14, 165, side * 60.2, 0.13, -87, materials.pavingEdge, 'Esplanade side kerb');
+    box(g, 120, 0.14, 0.5, 0, 0.13, -169.7, materials.pavingEdge, 'Esplanade west end kerb (trench side)');
+    box(g, 120, 0.14, 0.5, 0, 0.13, -4.3, materials.pavingEdge, 'Esplanade east end kerb (arcade side)');
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.

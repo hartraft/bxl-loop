@@ -208,7 +208,11 @@ const cinquantenaireSurroundings = [
   { name: 'Memorial de l Aviation militaire (Rahir 2000)', x: 90, z: 82, hx: 12, hz: 4, maxY: 5.5 },
   { name: 'Monument General Thys (1926)', x: 220, z: -100, hx: 2.5, hz: 2.5, maxY: 8 },
   { name: 'Pavillon africain', x: 260, z: -40, hx: 3.5, hz: 3.5, maxY: 8 },
-  { name: 'Pavillon de gardien', x: 280, z: -20, hx: 3.5, hz: 3.5, maxY: 8 }
+  { name: 'Pavillon de gardien', x: 280, z: -20, hx: 3.5, hz: 3.5, maxY: 8 },
+  // Rounds 209-216: outer western entrance pedestals flanking the rue de la Loi gate (the
+  // central gate passage between them stays open).
+  { name: 'Outer entrance pedestal west (rue de la Loi gate)', x: -32, z: -284, hx: 1.6, hz: 1.6, maxY: 5 },
+  { name: 'Outer entrance pedestal east (rue de la Loi gate)', x: 32, z: -284, hx: 1.6, hz: 1.6, maxY: 5 }
 ];
 
 // The Schuman roundabout and the EU buildings west of the park — its own landmark so its

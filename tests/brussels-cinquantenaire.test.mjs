@@ -1191,3 +1191,44 @@ testCase('round 207: eight windows on the north hall corner projections', () => 
 testCase('round 208: hood mould above the south hall rose window', () => {
   assert.ok(cinquantenaire.includes('Rose window hood mould (south hall, 1946 fire survivor)'));
 });
+
+testCase('round 209: pilot flowering meadows at the western entrance (Beliris 2022, projet 50/200)', () => {
+  assert.ok(surroundings.includes('Flowering meadow pilot strip at the western entrance (Beliris 2022, projet 50/200)'));
+  assert.ok(surroundings.includes('Plaque - prairies fleuries pilotes 2022 (projet Cinquantenaire 50/200)'));
+});
+
+testCase('round 210: Bicentenaire 50/200 plaque on the outer entrance place (156 M, travaux 2027-2029)', () => {
+  assert.ok(surroundings.includes('Bicentenaire 50/200 plaque pedestal'));
+  assert.ok(surroundings.includes('Plaque - projet Cinquantenaire 50/200 (bicentenaire 2030, travaux 2027-2029, Beliris + Region bruxelloise)'));
+});
+
+testCase('round 211: reviewing stand (tribune) on the esplanade axis with canopy and flag poles', () => {
+  assert.ok(surroundings.includes('Reviewing stand base (tribune d honneur, 21 juillet / 20 km)'));
+  assert.ok(surroundings.includes('Reviewing stand canopy'));
+  assert.ok(surroundings.includes('Reviewing stand flag pole'));
+});
+
+testCase('round 212: outer place on the rue de la Loi side + two flanking pedestals', () => {
+  assert.ok(surroundings.includes('Western entrance outer place (rue de la Loi side)'));
+  assert.ok(surroundings.includes('Outer entrance pedestal (flanking the rue de la Loi gate)'));
+});
+
+testCase('round 213: N3 trench east portal above-ground pylons + lintel (z=-172)', () => {
+  assert.ok(surroundings.includes('N3 trench east portal pylon (above-ground crown)'));
+  assert.ok(surroundings.includes('N3 trench east portal lintel'));
+});
+
+testCase('round 214: N3 trench west portal above-ground pylons + lintel (z=-302)', () => {
+  assert.ok(surroundings.includes('N3 trench west portal pylon (above-ground crown)'));
+  assert.ok(surroundings.includes('N3 trench west portal lintel'));
+});
+
+testCase('round 215: footbridge abutments on the trench retaining wall tops', () => {
+  assert.ok(surroundings.includes('Footbridge abutment on the trench retaining wall'));
+});
+
+testCase('round 216: kerbs along all four edges of the great esplanade slab', () => {
+  assert.ok(surroundings.includes('Esplanade side kerb'));
+  assert.ok(surroundings.includes('Esplanade west end kerb (trench side)'));
+  assert.ok(surroundings.includes('Esplanade east end kerb (arcade side)'));
+});
