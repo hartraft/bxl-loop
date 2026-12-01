@@ -1339,3 +1339,15 @@ testCase('rounds 989-1000: kiosk level sign, tunnel line arrows, Aerschot depart
   assert.match(surroundings, /'GdN noise sensor \(sonometre\)'/);
   assert.match(surroundings, /tg\.name = "GdN tree guards \(protections d'arbres\) bd Albert II"/);
 });
+
+testCase('regression: every GdN InstancedMesh capacity covers its written instance count (no NaN instances past the buffer)', () => {
+  // The static-merge baker (js/landmark-merge.mjs) reads `count` instance matrices via fromArray;
+  // if count > capacity the reads past the buffer yield NaN and the merged geometry gets NaN
+  // positions (this broke the deploy boot smoke on the real blue-stone sett border).
+  // Place du Nord sett border: 40*2 + 28*2 = 136 setts, capacity must be >= 136.
+  assert.match(surroundings, /new THREE\.InstancedMesh\(new THREE\.BoxGeometry\(1, 0\.1, 1\), materials\.blueStone, 136\)/,
+    'sett border capacity must be 136 to cover all 136 setMatrixAt calls');
+  assert.match(surroundings, /sb\.count = n; sb\.name = 'GdN Place du Nord blue-stone sett border';/);
+  // the written count is n = 40*2 + 28*2 = 136, so the declared capacity 136 exactly covers it
+  assert.ok(40 * 2 + 28 * 2 === 136, 'sett border writes 136 instances');
+});

@@ -49650,7 +49650,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Round 418: blue-stone sett border around the square.
     {
-      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.1, 1), materials.blueStone, 96);
+      // capacity must cover every setMatrixAt call (40*2 + 28*2 = 136 setts): the static-merge
+      // baker reads `count` instance matrices, and count > capacity reads past the buffer -> NaN
+      const sb = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.1, 1), materials.blueStone, 136);
       const d = new THREE.Object3D();
       let n = 0;
       for (let i = 0; i < 40; i++) { d.position.set(190.5 + i * 2, 0.33, 34.8); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); d.position.set(190.5 + i * 2, 0.33, 89.2); d.updateMatrix(); sb.setMatrixAt(n++, d.matrix); }
