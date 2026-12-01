@@ -22308,17 +22308,65 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const z = 0 + i * 2.5;
       box(g, 0.3, 19, 1.6, 47.7, 13, z, blueStone, 'KBR vertical façade bay');
     }
+    // The 15th-century St George's Chapel of the former Court of Nassau (the Nassau
+    // Chapel) is incorporated in the library's garden facade: three tall Gothic
+    // pointed-arch windows with tracery bars.
+    for (let i = 0; i < 3; i++) {
+      const z = 3.5 + i * 7.0;
+      const arch = new THREE.Shape();
+      arch.moveTo(-1.5, 0); arch.lineTo(1.5, 0); arch.lineTo(1.5, 6.2);
+      arch.absarc(0, 6.2, 1.5, 0, Math.PI, false); arch.lineTo(-1.5, 0); arch.closePath();
+      mesh(g, new THREE.ShapeGeometry(arch), recess, 47.8, 3.2, z, 'Nassau Chapel Gothic window');
+      box(g, 0.18, 7.4, 0.14, 47.85, 6.9, z, limestone, 'Nassau Chapel window mullion');
+      box(g, 3.2, 0.18, 0.14, 47.85, 6.2, z, limestone, 'Nassau Chapel window transom');
+    }
     box(g, 31, 21, 22, -65, 10.5, 8, limestone, 'BOZAR cultural wing');
     terrainFoundationSkirt(g, g, mdaAnchor, 31, 22, 0, limestone, 'BOZAR terrain foundation skirt', -65, 8);
     box(g, 33, 1.4, 24, -65, 21.5, 8, blueStone, 'BOZAR roofline');
+    // Victor Horta's 1928 Palais des Beaux-Arts: the great arched window of the
+    // Henry Le Boeuf hall on the garden face.
+    const bozarch = new THREE.Shape();
+    bozarch.moveTo(-5.5, 0); bozarch.lineTo(5.5, 0); bozarch.lineTo(5.5, 9.5);
+    bozarch.absarc(0, 9.5, 5.5, 0, Math.PI, false); bozarch.lineTo(-5.5, 0); bozarch.closePath();
+    mesh(g, new THREE.ShapeGeometry(bozarch), glass, -55.4, 2.0, 8, 'BOZAR Henry Le Boeuf hall great arch');
+    for (let i = 0; i < 5; i++) box(g, 0.2, 10.5, 0.12, -55.45, 6.0, 3.5 + i * 2.25, limestone, 'BOZAR great arch mullion');
     // Square congress centre / glass cube closes the north-west urban edge.
     box(g, 29, 16, 25, -70, 8, -49, glass, 'SQUARE Brussels glass congress volume');
     terrainFoundationSkirt(g, g, mdaAnchor, 29, 25, 0, glass, 'SQUARE terrain foundation skirt', -70, -49);
     box(g, 33, 1.0, 28, -70, 16.5, -49, limestone, 'SQUARE congress roof cap');
-    // Albert I monument at the lower approach, kept outside the central vista corridor.
+    // The landmark feature: the three-storey, 16 m glass cube entry, whose metal arches
+    // evoke trees; storey bands and branching struts give it the treelike structure.
+    for (const fy of [5.33, 10.66]) box(g, 29.4, 0.25, 25.4, -70, fy, -49, blueStone, 'SQUARE glass cube storey band');
+    for (let i = 0; i < 5; i++) {
+      const z = -60 + i * 5.0;
+      const strut = box(g, 0.3, 15.6, 0.3, -70 + (i % 2 ? 12 : -12), 8, z, blueStone, 'SQUARE glass cube tree-arch strut ' + (i + 1));
+      strut.rotation.x = (i % 2 ? -1 : 1) * 0.22;
+    }
+    for (let i = 0; i < 7; i++) {
+      const x = -82 + i * 2.67;
+      box(g, 0.22, 16.2, 0.22, x, 8, -49, blueStone, 'SQUARE glass cube vertical mullion ' + (i + 1));
+    }
+    // Albert I monument at the lower approach, kept outside the central vista corridor:
+    // Alfred Courtens' 1951 equestrian statue on its high plinth, where the Mont des Arts
+    // joins the Boulevard de l'Empereur at the Place de l'Albertine.
     box(g, 2.4, 7.0, 2.4, 52, 4.2, -55, bronze, 'King Albert I monument plinth');
-    cylinder(g, 0.65, 0.8, 2.0, 52, 8.5, -55, bronze, 12);
-    mesh(g, new THREE.SphereGeometry(0.75, 12, 10), bronze, 52, 10.0, -55, 'King Albert I statue head');
+    const horse = mesh(g, new THREE.BoxGeometry(3.4, 1.6, 1.3), bronze, 52, 8.6, -55, 'King Albert I equestrian horse');
+    horse.rotation.y = 0.3;
+    cylinder(g, 0.65, 0.8, 2.2, 52, 10.2, -55, bronze, 12); // rider
+    mesh(g, new THREE.SphereGeometry(0.55, 12, 10), bronze, 52, 11.6, -55, 'King Albert I rider head');
+    // Queen Elisabeth's seated statue faces it across the Place de l'Albertine.
+    box(g, 1.8, 1.1, 1.8, 44, 1.55, -58, blueStone, 'Queen Elisabeth statue pedestal');
+    cylinder(g, 0.55, 0.7, 1.6, 44, 2.9, -58, bronze, 10); // seated figure
+    mesh(g, new THREE.SphereGeometry(0.4, 10, 8), bronze, 44, 3.95, -58, 'Queen Elisabeth statue head');
+    // Alexander Calder's "The Whirling Ear" (1958, installed at the top of the Mont des
+    // Arts stairs on 21 June 2000): a red painted-steel stabile.
+    const calderRed = new THREE.MeshStandardMaterial({ color: 0xa03226, roughness: 0.55, metalness: 0.35 });
+    cylinder(g, 0.35, 0.45, 5.2, -20, 2.6, 50, blueStone, 10); // pole
+    const ear1 = mesh(g, new THREE.BoxGeometry(3.6, 0.18, 1.4), calderRed, -20, 5.6, 50, 'Whirling Ear red plate A');
+    ear1.rotation.z = 0.5; ear1.rotation.y = 0.4;
+    const ear2 = mesh(g, new THREE.BoxGeometry(0.18, 2.8, 1.1), calderRed, -20, 6.6, 50, 'Whirling Ear red plate B');
+    ear2.rotation.x = -0.6;
+    mesh(g, new THREE.SphereGeometry(0.9, 12, 10), calderRed, -20, 7.6, 50, 'Whirling Ear red vane');
     // Benches and low balustrades provide human scale without blocking pedestrian paths.
     for (const side of [-1, 1]) for (let i = 0; i < 7; i++) {
       const x = side * 34;

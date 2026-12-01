@@ -117,3 +117,18 @@ test('Péchère garden plan: boxwood-edged lawn parterres and the 9-jet great fo
   assert.ok(mda.includes("'Great fountain jet (of 9) '"), 'named fountain jets');
   assert.ok(!mda.includes('for (let i = 0; i < 12; i++) {\n      const a = i * Math.PI * 2 / 12;'), 'no 12-jet crown remains');
 });
+
+test('the flanking institutions and monuments match the real Mont des Arts', () => {
+  assert.ok(mda.includes('Nassau Chapel Gothic window'), 'the 15th-century Nassau Chapel in the KBR facade');
+  assert.ok(mda.includes('BOZAR Henry Le Boeuf hall great arch'), 'Horta 1928 great arch at BOZAR');
+  assert.ok(mda.includes('three-storey, 16 m glass cube'), 'SQUARE landmark glass cube');
+  assert.ok(mda.includes("'SQUARE glass cube tree-arch strut '"), 'treelike metal arches of the cube');
+  assert.ok(mda.includes("'SQUARE glass cube storey band'"), 'three storey bands');
+  assert.ok(mda.includes('King Albert I equestrian horse'), 'Courtens 1951 equestrian statue (not a bust)');
+  assert.ok(mda.includes('Queen Elisabeth statue pedestal'), 'Queen Elisabeth statue across the Albertine');
+  assert.ok(mda.includes('Whirling Ear red plate A') && mda.includes('21 June 2000'), 'Calder stabile at the top of the stairs');
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.ok(names.includes('King Albert I equestrian statue plinth'));
+  assert.ok(names.includes('Queen Elisabeth statue pedestal'));
+  assert.ok(names.includes('Whirling Ear sculpture (Calder 2000)'), 'monuments carry collision bounds');
+});

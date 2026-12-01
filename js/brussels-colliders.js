@@ -113,7 +113,12 @@ const montDesArts = [
   { name: 'BOZAR wing', x: -65, z: 8, hx: 15.5, hz: 11, maxY: 21 },
   { name: 'SQUARE congress volume', x: -70, z: -49, hx: 14.5, hz: 12.5, maxY: 16.5 },
   { name: 'carillon west pier', x: -17, z: -67, hx: 2, hz: 4, maxY: 13 },
-  { name: 'carillon east pier', x: 17, z: -67, hx: 2, hz: 4, maxY: 13 }
+  { name: 'carillon east pier', x: 17, z: -67, hx: 2, hz: 4, maxY: 13 },
+  // Courtens' 1951 equestrian Albert I and the Queen Elisabeth statue at the Albertine edge.
+  { name: 'King Albert I equestrian statue plinth', x: 52, z: -55, hx: 1.7, hz: 1.7, maxY: 12.6 },
+  { name: 'Queen Elisabeth statue pedestal', x: 44, z: -58, hx: 1.2, hz: 1.2, maxY: 4.4 },
+  // Calder's The Whirling Ear stabile at the top of the garden stairs.
+  { name: 'Whirling Ear sculpture (Calder 2000)', x: -20, z: 50, hx: 2.0, hz: 2.0, maxY: 8.6 }
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.
