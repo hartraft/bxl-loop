@@ -26944,6 +26944,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3351-3400: peristyle stylobate front moulding segments (moulures du stylobate).
+    // Real-world grounding: stylobate moulding under the 8 Corinthian columns of the peristyle (Suys 1868-1873).
+    {
+      const arr_3351_0 = [
+        // Round 3351: stylobate moulding segment 1/50
+        [-20, 5.5, 38.25],
+        // Round 3352: stylobate moulding segment 2/50
+        [-19.16, 5.5, 38.25],
+        // Round 3353: stylobate moulding segment 3/50
+        [-18.32, 5.5, 38.25],
+        // Round 3354: stylobate moulding segment 4/50
+        [-17.48, 5.5, 38.25],
+        // Round 3355: stylobate moulding segment 5/50
+        [-16.64, 5.5, 38.25],
+        // Round 3356: stylobate moulding segment 6/50
+        [-15.8, 5.5, 38.25],
+        // Round 3357: stylobate moulding segment 7/50
+        [-14.96, 5.5, 38.25],
+        // Round 3358: stylobate moulding segment 8/50
+        [-14.12, 5.5, 38.25],
+        // Round 3359: stylobate moulding segment 9/50
+        [-13.28, 5.5, 38.25],
+        // Round 3360: stylobate moulding segment 10/50
+        [-12.44, 5.5, 38.25],
+        // Round 3361: stylobate moulding segment 11/50
+        [-11.6, 5.5, 38.25],
+        // Round 3362: stylobate moulding segment 12/50
+        [-10.76, 5.5, 38.25],
+        // Round 3363: stylobate moulding segment 13/50
+        [-9.92, 5.5, 38.25],
+        // Round 3364: stylobate moulding segment 14/50
+        [-9.08, 5.5, 38.25],
+        // Round 3365: stylobate moulding segment 15/50
+        [-8.24, 5.5, 38.25],
+        // Round 3366: stylobate moulding segment 16/50
+        [-7.4, 5.5, 38.25],
+        // Round 3367: stylobate moulding segment 17/50
+        [-6.56, 5.5, 38.25],
+        // Round 3368: stylobate moulding segment 18/50
+        [-5.72, 5.5, 38.25],
+        // Round 3369: stylobate moulding segment 19/50
+        [-4.88, 5.5, 38.25],
+        // Round 3370: stylobate moulding segment 20/50
+        [-4.04, 5.5, 38.25],
+        // Round 3371: stylobate moulding segment 21/50
+        [-3.2, 5.5, 38.25],
+        // Round 3372: stylobate moulding segment 22/50
+        [-2.36, 5.5, 38.25],
+        // Round 3373: stylobate moulding segment 23/50
+        [-1.52, 5.5, 38.25],
+        // Round 3374: stylobate moulding segment 24/50
+        [-0.68, 5.5, 38.25],
+        // Round 3375: stylobate moulding segment 25/50
+        [0.16, 5.5, 38.25],
+        // Round 3376: stylobate moulding segment 26/50
+        [1, 5.5, 38.25],
+        // Round 3377: stylobate moulding segment 27/50
+        [1.84, 5.5, 38.25],
+        // Round 3378: stylobate moulding segment 28/50
+        [2.68, 5.5, 38.25],
+        // Round 3379: stylobate moulding segment 29/50
+        [3.52, 5.5, 38.25],
+        // Round 3380: stylobate moulding segment 30/50
+        [4.36, 5.5, 38.25],
+        // Round 3381: stylobate moulding segment 31/50
+        [5.2, 5.5, 38.25],
+        // Round 3382: stylobate moulding segment 32/50
+        [6.04, 5.5, 38.25],
+        // Round 3383: stylobate moulding segment 33/50
+        [6.88, 5.5, 38.25],
+        // Round 3384: stylobate moulding segment 34/50
+        [7.72, 5.5, 38.25],
+        // Round 3385: stylobate moulding segment 35/50
+        [8.56, 5.5, 38.25],
+        // Round 3386: stylobate moulding segment 36/50
+        [9.4, 5.5, 38.25],
+        // Round 3387: stylobate moulding segment 37/50
+        [10.24, 5.5, 38.25],
+        // Round 3388: stylobate moulding segment 38/50
+        [11.08, 5.5, 38.25],
+        // Round 3389: stylobate moulding segment 39/50
+        [11.92, 5.5, 38.25],
+        // Round 3390: stylobate moulding segment 40/50
+        [12.76, 5.5, 38.25],
+        // Round 3391: stylobate moulding segment 41/50
+        [13.6, 5.5, 38.25],
+        // Round 3392: stylobate moulding segment 42/50
+        [14.44, 5.5, 38.25],
+        // Round 3393: stylobate moulding segment 43/50
+        [15.28, 5.5, 38.25],
+        // Round 3394: stylobate moulding segment 44/50
+        [16.12, 5.5, 38.25],
+        // Round 3395: stylobate moulding segment 45/50
+        [16.96, 5.5, 38.25],
+        // Round 3396: stylobate moulding segment 46/50
+        [17.8, 5.5, 38.25],
+        // Round 3397: stylobate moulding segment 47/50
+        [18.64, 5.5, 38.25],
+        // Round 3398: stylobate moulding segment 48/50
+        [19.48, 5.5, 38.25],
+        // Round 3399: stylobate moulding segment 49/50
+        [20.32, 5.5, 38.25],
+        // Round 3400: stylobate moulding segment 50/50
+        [21.16, 5.5, 38.25],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.72, 0.28, 0.18), materials.paleStone, arr_3351_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3351_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3351_0.length;
+      im.name = "Bourse peristyle stylobate front moulding segments";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

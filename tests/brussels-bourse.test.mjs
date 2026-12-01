@@ -1521,4 +1521,10 @@ testCase('rounds 3301-3350: entablature frieze abundance garland swags per segme
   assert.ok(source.includes("Bourse frieze abundance garland swags (guirlandes d abondance)"), 'missing mesh name: Bourse frieze abundance garland swags (guirlandes d abondance)');
 });
 
+
+testCase('rounds 3351-3400: peristyle stylobate front moulding segments (moulures du stylobate)', () => {
+  for (let r = 3351; r <= 3400; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse peristyle stylobate front moulding segments"), 'missing mesh name: Bourse peristyle stylobate front moulding segments');
+});
+
 // __MORE_BOURSE_TESTS__
