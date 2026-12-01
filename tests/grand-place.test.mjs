@@ -1853,3 +1853,9 @@ test('rounds 1981-2000: Town Hall batch T — lancet tracery mid beads, glass qu
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 2001-2020: guild-house set V — arch apex beads, lintel bottom dots, keystone side pins, pier capital beads, awning corners, valance scallop dots, kick plate pins, fanlight center bead, window frame top beads, glass corner dots, shutter mid hinges, fascia top beads, modillion tops, gable step tops, attic frames, oculus sides, pediment frame tops, chimney bands, eave fascia studs, plinth corners', () => {
+  for (const s of ['arch apex gold bead', 'lintel bottom edge gold dots', 'keystone side gold pins', 'pier capital gold beads', 'awning corner gold studs', 'valance scallop mid gold dots', 'door kick plate gold pins', 'fanlight center gold bead', 'window frame top gold beads', 'window glass corner gold dots', 'shutter mid hinge gold pins', 'cornice fascia top gold beads', 'modillion top gold dots', 'gable step top gold pins', 'attic frame gold beads', 'oculus side gold dots', 'pediment frame top gold pins', 'chimney band gold beads', 'eave fascia gold studs', 'plinth corner gold beads']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
