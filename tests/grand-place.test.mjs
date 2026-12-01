@@ -2123,3 +2123,9 @@ test('rounds 2881-2900: guild-house set AG —  arch chamfer pins,  lintel rebat
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 2901-2920: Town Hall batch AF — Lancet tracery rebate pins, Lancet glass fillet dots, Buttress ovolo studs, Wing arcade arch quirk beads, Wing window hood nib pins, Balcony coping keel beads, Merlon toe pins, Tower string heel dots, Belfry louver verge beads, Lantern brow pins, Spire soffit studs, Dragon wing intrados dots, Halo extrados pins, Portal step apron beads, Portal arch drip pins, Tower shaft corner cavetto dots, Wing cornice fascia scotia beads, Facade niche astragal pins, Parapet coping arris dots, Eave gutter chamfer pins', () => {
+  for (const s of ['Lancet tracery gold rebate pins', 'Lancet glass gold fillet dots', 'Buttress gold ovolo studs', 'Wing arcade arch gold quirk beads', 'Wing window hood gold nib pins', 'Balcony coping gold keel beads', 'Merlon gold toe pins', 'Tower string gold heel dots', 'Belfry louver gold verge beads', 'Lantern gold brow pins', 'Spire gold soffit studs', 'Dragon wing gold intrados dots', 'Halo gold extrados pins', 'Portal step gold apron beads', 'Portal arch gold drip pins', 'Tower shaft corner gold cavetto dots', 'Wing cornice fascia gold scotia beads', 'Facade niche gold astragal pins', 'Parapet coping gold arris dots', 'Eave gutter gold chamfer pins']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
