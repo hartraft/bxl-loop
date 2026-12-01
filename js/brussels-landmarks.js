@@ -32827,6 +32827,141 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3901-3950: Ancienne Belgique window pediments, marquee bulbs and cornice dentils (bd Anspach concert hall).
+    // Real-world grounding: Ancienne Belgique concert hall on the Boulevard Anspach (en.wikipedia Boulevard Anspach).
+    {
+      const arr_3901_0 = [
+        // Round 3901: pediment of window col 1/6, floor 1/4
+        [-46.5, 8.6, 150.15],
+        // Round 3902: pediment of window col 2/6, floor 1/4
+        [-41.5, 8.6, 150.15],
+        // Round 3903: pediment of window col 3/6, floor 1/4
+        [-36.5, 8.6, 150.15],
+        // Round 3904: pediment of window col 4/6, floor 1/4
+        [-31.5, 8.6, 150.15],
+        // Round 3905: pediment of window col 5/6, floor 1/4
+        [-26.5, 8.6, 150.15],
+        // Round 3906: pediment of window col 6/6, floor 1/4
+        [-21.5, 8.6, 150.15],
+        // Round 3907: pediment of window col 1/6, floor 2/4
+        [-46.5, 13.6, 150.15],
+        // Round 3908: pediment of window col 2/6, floor 2/4
+        [-41.5, 13.6, 150.15],
+        // Round 3909: pediment of window col 3/6, floor 2/4
+        [-36.5, 13.6, 150.15],
+        // Round 3910: pediment of window col 4/6, floor 2/4
+        [-31.5, 13.6, 150.15],
+        // Round 3911: pediment of window col 5/6, floor 2/4
+        [-26.5, 13.6, 150.15],
+        // Round 3912: pediment of window col 6/6, floor 2/4
+        [-21.5, 13.6, 150.15],
+        // Round 3913: pediment of window col 1/6, floor 3/4
+        [-46.5, 18.6, 150.15],
+        // Round 3914: pediment of window col 2/6, floor 3/4
+        [-41.5, 18.6, 150.15],
+        // Round 3915: pediment of window col 3/6, floor 3/4
+        [-36.5, 18.6, 150.15],
+        // Round 3916: pediment of window col 4/6, floor 3/4
+        [-31.5, 18.6, 150.15],
+        // Round 3917: pediment of window col 5/6, floor 3/4
+        [-26.5, 18.6, 150.15],
+        // Round 3918: pediment of window col 6/6, floor 3/4
+        [-21.5, 18.6, 150.15],
+        // Round 3919: pediment of window col 1/6, floor 4/4
+        [-46.5, 23.6, 150.15],
+        // Round 3920: pediment of window col 2/6, floor 4/4
+        [-41.5, 23.6, 150.15],
+        // Round 3921: pediment of window col 3/6, floor 4/4
+        [-36.5, 23.6, 150.15],
+        // Round 3922: pediment of window col 4/6, floor 4/4
+        [-31.5, 23.6, 150.15],
+        // Round 3923: pediment of window col 5/6, floor 4/4
+        [-26.5, 23.6, 150.15],
+        // Round 3924: pediment of window col 6/6, floor 4/4
+        [-21.5, 23.6, 150.15],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.5, 0.2), materials.warmStone, arr_3901_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3901_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3901_0.length;
+      im.name = "Ancienne Belgique window pediments (frontons de fenetres)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3901_1 = [
+        // Round 3925: marquee bulb 1/18
+        [-46, 4.5, 150.2],
+        // Round 3926: marquee bulb 2/18
+        [-41.2, 4.5, 150.2],
+        // Round 3927: marquee bulb 3/18
+        [-36.4, 4.5, 150.2],
+        // Round 3928: marquee bulb 4/18
+        [-31.6, 4.5, 150.2],
+        // Round 3929: marquee bulb 5/18
+        [-26.8, 4.5, 150.2],
+        // Round 3930: marquee bulb 6/18
+        [-22, 4.5, 150.2],
+        // Round 3931: marquee bulb 7/18
+        [-46, 4.5, 150.5],
+        // Round 3932: marquee bulb 8/18
+        [-41.2, 4.5, 150.5],
+        // Round 3933: marquee bulb 9/18
+        [-36.4, 4.5, 150.5],
+        // Round 3934: marquee bulb 10/18
+        [-31.6, 4.5, 150.5],
+        // Round 3935: marquee bulb 11/18
+        [-26.8, 4.5, 150.5],
+        // Round 3936: marquee bulb 12/18
+        [-22, 4.5, 150.5],
+        // Round 3937: marquee bulb 13/18
+        [-46, 4.5, 150.8],
+        // Round 3938: marquee bulb 14/18
+        [-41.2, 4.5, 150.8],
+        // Round 3939: marquee bulb 15/18
+        [-36.4, 4.5, 150.8],
+        // Round 3940: marquee bulb 16/18
+        [-31.6, 4.5, 150.8],
+        // Round 3941: marquee bulb 17/18
+        [-26.8, 4.5, 150.8],
+        // Round 3942: marquee bulb 18/18
+        [-22, 4.5, 150.8],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 10, 8), materials.gold, arr_3901_1.length);
+      const dummy = new THREE.Object3D();
+      arr_3901_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3901_1.length;
+      im.name = "Ancienne Belgique marquee bulbs (ampoules de l enseigne)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3901_2 = [
+        // Round 3943: cornice dentil 1/6
+        [-46, 27.2, 150.2],
+        // Round 3944: cornice dentil 2/6
+        [-41.2, 27.2, 150.2],
+        // Round 3945: cornice dentil 3/6
+        [-36.4, 27.2, 150.2],
+        // Round 3946: cornice dentil 4/6
+        [-31.6, 27.2, 150.2],
+        // Round 3947: cornice dentil 5/6
+        [-26.8, 27.2, 150.2],
+        // Round 3948: cornice dentil 6/6
+        [-22, 27.2, 150.2],
+        // Round 3949: corner finial ball west
+        [-47, 27.5, 142],
+        // Round 3950: corner finial ball east
+        [-21, 27.5, 142],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.4, 0.2), materials.dark, arr_3901_2.length);
+      const dummy = new THREE.Object3D();
+      arr_3901_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3901_2.length;
+      im.name = "Ancienne Belgique cornice dentils (denticules)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

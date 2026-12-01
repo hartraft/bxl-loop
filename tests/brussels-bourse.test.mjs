@@ -1593,4 +1593,12 @@ testCase('rounds 3851-3900: bench slats, bike-arch pins, zebra edge markers and 
   assert.ok(source.includes("Belisha globe collars (colliers des balises)"), 'missing mesh name: Belisha globe collars (colliers des balises)');
 });
 
+
+testCase('rounds 3901-3950: Ancienne Belgique window pediments, marquee bulbs and cornice dentils (bd Anspach concert hall)', () => {
+  for (let r = 3901; r <= 3950; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Ancienne Belgique window pediments (frontons de fenetres)"), 'missing mesh name: Ancienne Belgique window pediments (frontons de fenetres)');
+  assert.ok(source.includes("Ancienne Belgique marquee bulbs (ampoules de l enseigne)"), 'missing mesh name: Ancienne Belgique marquee bulbs (ampoules de l enseigne)');
+  assert.ok(source.includes("Ancienne Belgique cornice dentils (denticules)"), 'missing mesh name: Ancienne Belgique cornice dentils (denticules)');
+});
+
 // __MORE_BOURSE_TESTS__
