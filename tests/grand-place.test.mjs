@@ -2207,3 +2207,9 @@ test('rounds 3161-3180: Grand-Place square batch S5-3 — Grand-Place cobble row
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 3181-3200: guild-house set S5-3 —  arch I heel pins,  lintel I verge beads,  keystone I brow dots,  pier I soffit studs,  awning I intrados beads,  valance I extrados pins,  door I apron dots,  fanlight I drip pins,  window hood I cavetto beads,  window sill I scotia studs,  shutter I astragal pins,  cornice I arris dots,  modillion I chamfer beads,  gable I rebate pins,  attic I fillet dots,  oculus I ovolo studs,  pediment I quirk pins,  chimney I nib beads,  roof ridge I keel pins,  plinth I toe studs', () => {
+  for (const s of [' arch I heel pins', ' lintel gold I verge beads', ' keystone gold I brow dots', ' pier gold I soffit studs', ' awning gold I intrados beads', ' valance gold I extrados pins', ' door gold I apron dots', ' fanlight gold I drip pins', ' window hood gold I cavetto beads', ' window sill gold I scotia studs', ' shutter gold I astragal pins', ' cornice gold I arris dots', ' modillion gold I chamfer beads', ' gable gold I rebate pins', ' attic gold I fillet dots', ' oculus gold I ovolo studs', ' pediment gold I quirk pins', ' chimney gold I nib beads', ' roof ridge gold I keel pins', ' plinth gold I toe studs']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
