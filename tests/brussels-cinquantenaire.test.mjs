@@ -1267,3 +1267,42 @@ testCase('round 224: mosque plot perimeter wall with a 6 m east gate', () => {
   assert.ok(surroundings.includes('Mosque plot perimeter wall (north run)'));
   assert.ok(surroundings.includes('Mosque plot perimeter wall (east run, south of gate)'));
 });
+
+testCase('round 225: Berlaymont 13th-floor glass line + egg-shaped meeting room (2004 renovation, reopened 21 Oct 2004)', () => {
+  assert.ok(schuman.includes('Berlaymont 13th-floor suspended glass line (2004 renovation, reopened 21 Oct 2004)'));
+  assert.ok(schuman.includes('Berlaymont 13th-floor egg-shaped meeting room (2004 renovation)'));
+});
+
+testCase('round 226: ten brise-soleil fins on the Berlaymont west face (2004 facade)', () => {
+  assert.ok(schuman.includes('Berlaymont brise-soleil fin (2004 energy-efficient facade)'));
+  assert.match(schuman, /for \(let i = 0; i < 10; i\+\+\) box\(g, 0\.3, 84, 0\.3/);
+});
+
+testCase('round 227: Europa entrance canopy + columns + double doors on the roundabout side', () => {
+  assert.ok(schuman.includes('Europa building entrance canopy (155 rue de la Loi, roundabout side)'));
+  assert.ok(schuman.includes('Europa building entrance double doors'));
+});
+
+testCase('round 228: glass roof over the Europa atrium (1927 palace to 2016 cube)', () => {
+  assert.ok(schuman.includes('Europa atrium glass roof (between the 1927 palace and the 2016 cube)'));
+});
+
+testCase('round 229: Justus Lipsius entrance canopy + enamel sign', () => {
+  assert.ok(schuman.includes('Justus Lipsius entrance canopy (175 rue de la Loi)'));
+  assert.ok(schuman.includes('Sign - Justus Lipsius (175 rue de la Loi, Council of the EU)'));
+});
+
+testCase('round 230: Charlemagne west-face window grid (60 instanced, 1998 Jahn)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 60\)/);
+  assert.ok(schuman.includes('Charlemagne west-face window grid (1998 Jahn renovation, 5 floors x 12 bays)'));
+});
+
+testCase('round 231: inner + outer lane rings on the Schuman roundabout carriageway', () => {
+  assert.ok(schuman.includes('Schuman roundabout inner lane ring'));
+  assert.ok(schuman.includes('Schuman roundabout outer lane ring'));
+});
+
+testCase('round 232: SNCB Brussels-Schuman enamel sign + clock disc on the metro kiosk', () => {
+  assert.ok(schuman.includes('Sign - Brussels-Schuman / Brussel-Schuman (SNCB station, rail + metro 1/5)'));
+  assert.ok(schuman.includes('Schuman kiosk clock disc (Brussels-Schuman station)'));
+});

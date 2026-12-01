@@ -31166,6 +31166,50 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       panels.count = n;
       g.add(panels);
     }
+    // Round 225: the Berlaymont was closed in 1992 (asbestos), renovated 2000-2004 for 509 M\u20ac
+    // with an energy-efficient facade, bought by the EC in 2004 and reopened 21 October 2004;
+    // its 13th floor hosts the egg-shaped meeting room (en Wikipedia, Berlaymont building).
+    box(g, 77, 0.5, 77, 228, 85.5, 43, materials.glass, 'Berlaymont 13th-floor suspended glass line (2004 renovation, reopened 21 Oct 2004)');
+    const egg = mesh(g, new THREE.SphereGeometry(6, 16, 12), materials.glass, 228, 82, 43, 'Berlaymont 13th-floor egg-shaped meeting room (2004 renovation)');
+    egg.scale.set(1, 0.75, 1);
+    // Round 226: ten vertical brises-soleil fins on the Berlaymont west face, part of the 2004
+    // energy-efficient facade renovation.
+    for (let i = 0; i < 10; i++) box(g, 0.3, 84, 0.3, 195 + i * 7.33, 42, 4.0, materials.paleStone, 'Berlaymont brise-soleil fin (2004 energy-efficient facade)');
+    // Round 227: the Europa building main entrance on the roundabout side (z=100 face): canopy on
+    // two columns and double doors (155 rue de la Loi).
+    box(g, 20, 0.6, 8, -142, 6, 99.4, materials.paleStone, 'Europa building entrance canopy (155 rue de la Loi, roundabout side)');
+    for (const dx of [-8, 8]) cylinder(g, 0.25, 0.25, 5.7, -142 + dx, 2.85, 99.4, materials.dark, 8).name = 'Europa entrance canopy column';
+    box(g, 6, 4.2, 0.3, -142, 2.1, 99.8, materials.dark, 'Europa building entrance double doors');
+    // Round 228: glass roof over the atrium between the 1927 Residence Palace and the 2016 cube.
+    box(g, 44, 0.4, 26, -142, 36.5, 114, materials.glass, 'Europa atrium glass roof (between the 1927 palace and the 2016 cube)');
+    // Round 229: Justus Lipsius entrance canopy with hanging enamel sign (175 rue de la Loi).
+    box(g, 12, 0.5, 7, -158, 5, 80.5, materials.paleStone, 'Justus Lipsius entrance canopy (175 rue de la Loi)');
+    box(g, 4.5, 0.8, 0.12, -158, 4.3, 80.6, materials.enamelBlue, 'Sign - Justus Lipsius (175 rue de la Loi, Council of the EU)');
+    // Round 230: window grid on the west face of the Charlemagne building (170 rue de la Loi,
+    // 1998 Helmut Jahn renovation; 5 floors x 12 bays on the west flank).
+    {
+      const winGeo = new THREE.BoxGeometry(0.2, 2.6, 4);
+      const wins = new THREE.InstancedMesh(winGeo, materials.glass, 60);
+      wins.name = 'Charlemagne west-face window grid (1998 Jahn renovation, 5 floors x 12 bays)';
+      const dummy = new THREE.Object3D();
+      let n = 0;
+      for (let f = 0; f < 5; f++) {
+        for (let i = 0; i < 12; i++) {
+          dummy.position.set(14.8, 3 + f * 8, -105.5 + i * 1.9);
+          dummy.updateMatrix();
+          wins.setMatrixAt(n++, dummy.matrix);
+        }
+      }
+      wins.count = n;
+      g.add(wins);
+    }
+    // Round 231: lane rings on the Schuman roundabout carriageway (inner and outer lanes).
+    mesh(g, new THREE.TorusGeometry(42, 0.08, 6, 64), materials.dark, 0, 0.32, 0, 'Schuman roundabout inner lane ring');
+    mesh(g, new THREE.TorusGeometry(50, 0.08, 6, 64), materials.dark, 0, 0.32, 0, 'Schuman roundabout outer lane ring');
+    // Round 232: SNCB "Brussels-Schuman / Brussel-Schuman" enamel sign on the metro kiosk and a
+    // clock disc on its roof (station serving rail + metro lines 1/5).
+    box(g, 5, 1, 0.15, 0, 3.1, 18.1, materials.enamelBlue, 'Sign - Brussels-Schuman / Brussel-Schuman (SNCB station, rail + metro 1/5)');
+    cylinder(g, 0.9, 0.9, 0.12, 0, 4.35, 14, materials.plaster, 20).name = 'Schuman kiosk clock disc (Brussels-Schuman station)';
   });
   addLandmark('europeanParliament', (g) => {
     cylinder(g, 15, 18, 30, 0, 15, 0, materials.glass, 24);
