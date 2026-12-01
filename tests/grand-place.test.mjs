@@ -2045,3 +2045,9 @@ test('rounds 2621-2640: square batch AA — cobble row mid upper beads, kerb nor
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 2641-2660: guild-house set AD — arch inner mid pins, lintel mid top beads, keystone upper flank dots, pier upper face studs, awning upper rail beads, valance mid seam pins, door lower stile dots, fanlight mid arc pins, hood mid beads, sill mid upper studs, shutter upper face pins, cornice edge upper dots, modillion upper mid beads, gable inner upper pins, attic hood mid dots, oculus mid ring studs, pediment frame upper mid pins, chimney upper base beads, ridge upper front pins, plinth inner mid studs', () => {
+  for (const s of ['arch inner mid pins', 'lintel mid top beads', 'keystone upper flank gold dots', 'pier upper face gold studs', 'awning upper rail gold beads', 'valance mid seam gold pins', 'door lower stile gold dots', 'fanlight mid arc gold pins', 'window hood mid gold beads', 'window sill mid upper gold studs', 'shutter upper face gold pins', 'cornice edge upper gold dots', 'modillion upper mid gold beads', 'gable inner upper gold pins', 'attic hood mid gold dots', 'oculus mid ring gold studs', 'pediment frame upper mid gold pins', 'chimney upper base gold beads', 'roof ridge upper front gold pins', 'plinth inner mid gold studs']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
