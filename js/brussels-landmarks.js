@@ -26718,6 +26718,119 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3251-3300: socle front refend vertical joints per stone (refends du soubassement en pierre bleue, face avant).
+    // Real-world grounding: blue-stone (petit granit) socle coursed in refends (A001/31241; soubassement en pierre bleue).
+    {
+      const arr_3251_0 = [
+        // Round 3251: refend joint 1/50 on the front socle face
+        [-51, 2.5, 41.06],
+        // Round 3252: refend joint 2/50 on the front socle face
+        [-48.84, 2.5, 41.06],
+        // Round 3253: refend joint 3/50 on the front socle face
+        [-46.68, 2.5, 41.06],
+        // Round 3254: refend joint 4/50 on the front socle face
+        [-44.52, 2.5, 41.06],
+        // Round 3255: refend joint 5/50 on the front socle face
+        [-42.36, 2.5, 41.06],
+        // Round 3256: refend joint 6/50 on the front socle face
+        [-40.2, 2.5, 41.06],
+        // Round 3257: refend joint 7/50 on the front socle face
+        [-38.04, 2.5, 41.06],
+        // Round 3258: refend joint 8/50 on the front socle face
+        [-35.88, 2.5, 41.06],
+        // Round 3259: refend joint 9/50 on the front socle face
+        [-33.72, 2.5, 41.06],
+        // Round 3260: refend joint 10/50 on the front socle face
+        [-31.56, 2.5, 41.06],
+        // Round 3261: refend joint 11/50 on the front socle face
+        [-29.4, 2.5, 41.06],
+        // Round 3262: refend joint 12/50 on the front socle face
+        [-27.24, 2.5, 41.06],
+        // Round 3263: refend joint 13/50 on the front socle face
+        [-25.08, 2.5, 41.06],
+        // Round 3264: refend joint 14/50 on the front socle face
+        [-22.92, 2.5, 41.06],
+        // Round 3265: refend joint 15/50 on the front socle face
+        [-20.76, 2.5, 41.06],
+        // Round 3266: refend joint 16/50 on the front socle face
+        [-18.6, 2.5, 41.06],
+        // Round 3267: refend joint 17/50 on the front socle face
+        [-16.44, 2.5, 41.06],
+        // Round 3268: refend joint 18/50 on the front socle face
+        [-14.28, 2.5, 41.06],
+        // Round 3269: refend joint 19/50 on the front socle face
+        [-12.12, 2.5, 41.06],
+        // Round 3270: refend joint 20/50 on the front socle face
+        [-9.96, 2.5, 41.06],
+        // Round 3271: refend joint 21/50 on the front socle face
+        [-7.8, 2.5, 41.06],
+        // Round 3272: refend joint 22/50 on the front socle face
+        [-5.64, 2.5, 41.06],
+        // Round 3273: refend joint 23/50 on the front socle face
+        [-3.48, 2.5, 41.06],
+        // Round 3274: refend joint 24/50 on the front socle face
+        [-1.32, 2.5, 41.06],
+        // Round 3275: refend joint 25/50 on the front socle face
+        [0.84, 2.5, 41.06],
+        // Round 3276: refend joint 26/50 on the front socle face
+        [3, 2.5, 41.06],
+        // Round 3277: refend joint 27/50 on the front socle face
+        [5.16, 2.5, 41.06],
+        // Round 3278: refend joint 28/50 on the front socle face
+        [7.32, 2.5, 41.06],
+        // Round 3279: refend joint 29/50 on the front socle face
+        [9.48, 2.5, 41.06],
+        // Round 3280: refend joint 30/50 on the front socle face
+        [11.64, 2.5, 41.06],
+        // Round 3281: refend joint 31/50 on the front socle face
+        [13.8, 2.5, 41.06],
+        // Round 3282: refend joint 32/50 on the front socle face
+        [15.96, 2.5, 41.06],
+        // Round 3283: refend joint 33/50 on the front socle face
+        [18.12, 2.5, 41.06],
+        // Round 3284: refend joint 34/50 on the front socle face
+        [20.28, 2.5, 41.06],
+        // Round 3285: refend joint 35/50 on the front socle face
+        [22.44, 2.5, 41.06],
+        // Round 3286: refend joint 36/50 on the front socle face
+        [24.6, 2.5, 41.06],
+        // Round 3287: refend joint 37/50 on the front socle face
+        [26.76, 2.5, 41.06],
+        // Round 3288: refend joint 38/50 on the front socle face
+        [28.92, 2.5, 41.06],
+        // Round 3289: refend joint 39/50 on the front socle face
+        [31.08, 2.5, 41.06],
+        // Round 3290: refend joint 40/50 on the front socle face
+        [33.24, 2.5, 41.06],
+        // Round 3291: refend joint 41/50 on the front socle face
+        [35.4, 2.5, 41.06],
+        // Round 3292: refend joint 42/50 on the front socle face
+        [37.56, 2.5, 41.06],
+        // Round 3293: refend joint 43/50 on the front socle face
+        [39.72, 2.5, 41.06],
+        // Round 3294: refend joint 44/50 on the front socle face
+        [41.88, 2.5, 41.06],
+        // Round 3295: refend joint 45/50 on the front socle face
+        [44.04, 2.5, 41.06],
+        // Round 3296: refend joint 46/50 on the front socle face
+        [46.2, 2.5, 41.06],
+        // Round 3297: refend joint 47/50 on the front socle face
+        [48.36, 2.5, 41.06],
+        // Round 3298: refend joint 48/50 on the front socle face
+        [50.52, 2.5, 41.06],
+        // Round 3299: refend joint 49/50 on the front socle face
+        [52.68, 2.5, 41.06],
+        // Round 3300: refend joint 50/50 on the front socle face
+        [54.84, 2.5, 41.06],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 4.7, 0.09), materials.dark, arr_3251_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3251_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3251_0.length;
+      im.name = "Bourse socle front refend joints (refends, face avant)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {

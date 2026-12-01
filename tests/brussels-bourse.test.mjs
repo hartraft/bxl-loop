@@ -1509,4 +1509,10 @@ testCase('rounds 3201-3250: stair tread nosings (20) and parapet balusters (30) 
   assert.ok(source.includes("Bourse stair parapet balusters (balustres de l escalier)"), 'missing mesh name: Bourse stair parapet balusters (balustres de l escalier)');
 });
 
+
+testCase('rounds 3251-3300: socle front refend vertical joints per stone (refends du soubassement en pierre bleue, face avant)', () => {
+  for (let r = 3251; r <= 3300; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bourse socle front refend joints (refends, face avant)"), 'missing mesh name: Bourse socle front refend joints (refends, face avant)');
+});
+
 // __MORE_BOURSE_TESTS__
