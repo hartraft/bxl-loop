@@ -32681,6 +32681,152 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3851-3900: bench slats, bike-arch pins, zebra edge markers and Belisha globe collars (pietonnier furniture).
+    // Real-world grounding: benches, bike arches, zebra crossings with Belisha beacons of the pietonnier (centreville.bruxelles.be; SPEC.md conventions).
+    {
+      const arr_3851_0 = [
+        // Round 3851: slat 1/3 of bench 1/10
+        [-30, 0.56, 70],
+        // Round 3852: slat 1/3 of bench 2/10
+        [-15, 0.56, 70],
+        // Round 3853: slat 1/3 of bench 3/10
+        [0, 0.56, 70],
+        // Round 3854: slat 1/3 of bench 4/10
+        [15, 0.56, 70],
+        // Round 3855: slat 1/3 of bench 5/10
+        [30, 0.56, 70],
+        // Round 3856: slat 1/3 of bench 6/10
+        [-45, 0.56, 122],
+        // Round 3857: slat 1/3 of bench 7/10
+        [-25, 0.56, 122],
+        // Round 3858: slat 1/3 of bench 8/10
+        [-5, 0.56, 122],
+        // Round 3859: slat 1/3 of bench 9/10
+        [15, 0.56, 122],
+        // Round 3860: slat 1/3 of bench 10/10
+        [35, 0.56, 122],
+        // Round 3861: slat 2/3 of bench 1/10
+        [-30, 0.7, 70],
+        // Round 3862: slat 2/3 of bench 2/10
+        [-15, 0.7, 70],
+        // Round 3863: slat 2/3 of bench 3/10
+        [0, 0.7, 70],
+        // Round 3864: slat 2/3 of bench 4/10
+        [15, 0.7, 70],
+        // Round 3865: slat 2/3 of bench 5/10
+        [30, 0.7, 70],
+        // Round 3866: slat 2/3 of bench 6/10
+        [-45, 0.7, 122],
+        // Round 3867: slat 2/3 of bench 7/10
+        [-25, 0.7, 122],
+        // Round 3868: slat 2/3 of bench 8/10
+        [-5, 0.7, 122],
+        // Round 3869: slat 2/3 of bench 9/10
+        [15, 0.7, 122],
+        // Round 3870: slat 2/3 of bench 10/10
+        [35, 0.7, 122],
+        // Round 3871: slat 3/3 of bench 1/10
+        [-30, 0.84, 70],
+        // Round 3872: slat 3/3 of bench 2/10
+        [-15, 0.84, 70],
+        // Round 3873: slat 3/3 of bench 3/10
+        [0, 0.84, 70],
+        // Round 3874: slat 3/3 of bench 4/10
+        [15, 0.84, 70],
+        // Round 3875: slat 3/3 of bench 5/10
+        [30, 0.84, 70],
+        // Round 3876: slat 3/3 of bench 6/10
+        [-45, 0.84, 122],
+        // Round 3877: slat 3/3 of bench 7/10
+        [-25, 0.84, 122],
+        // Round 3878: slat 3/3 of bench 8/10
+        [-5, 0.84, 122],
+        // Round 3879: slat 3/3 of bench 9/10
+        [15, 0.84, 122],
+        // Round 3880: slat 3/3 of bench 10/10
+        [35, 0.84, 122],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.04, 0.16), materials.warmStone, arr_3851_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3851_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3851_0.length;
+      im.name = "Bench slats (lattes de bancs)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3851_1 = [
+        // Round 3881: pin of bike arch 1/8
+        [-58, 0.55, 50],
+        // Round 3882: pin of bike arch 2/8
+        [-55, 0.55, 50],
+        // Round 3883: pin of bike arch 3/8
+        [-52, 0.55, 50],
+        // Round 3884: pin of bike arch 4/8
+        [-49, 0.55, 50],
+        // Round 3885: pin of bike arch 5/8
+        [-46, 0.55, 50],
+        // Round 3886: pin of bike arch 6/8
+        [-43, 0.55, 50],
+        // Round 3887: pin of bike arch 7/8
+        [-40, 0.55, 50],
+        // Round 3888: pin of bike arch 8/8
+        [-37, 0.55, 50],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.5, 0.08), materials.dark, arr_3851_1.length);
+      const dummy = new THREE.Object3D();
+      arr_3851_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3851_1.length;
+      im.name = "Bike arch pins (goupilles des arceaux)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3851_2 = [
+        // Round 3889: edge marker 1/2 at crossing 1/4
+        [-10.5, 0.06, 108],
+        // Round 3890: edge marker 1/2 at crossing 2/4
+        [5.5, 0.06, 108],
+        // Round 3891: edge marker 1/2 at crossing 3/4
+        [-10.5, 0.06, 134],
+        // Round 3892: edge marker 1/2 at crossing 4/4
+        [5.5, 0.06, 134],
+        // Round 3893: edge marker 2/2 at crossing 1/4
+        [-8.5, 0.06, 108],
+        // Round 3894: edge marker 2/2 at crossing 2/4
+        [7.5, 0.06, 108],
+        // Round 3895: edge marker 2/2 at crossing 3/4
+        [-8.5, 0.06, 134],
+        // Round 3896: edge marker 2/2 at crossing 4/4
+        [7.5, 0.06, 134],
+        // Round 3897: edge marker 3/2 at crossing 1/4
+        [-6.5, 0.06, 108],
+        // Round 3898: edge marker 3/2 at crossing 2/4
+        [9.5, 0.06, 108],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.06, 4.2), materials.dark, arr_3851_2.length);
+      const dummy = new THREE.Object3D();
+      arr_3851_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3851_2.length;
+      im.name = "Zebra edge markers (bandes de rive)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3851_3 = [
+        // Round 3899: Belisha collar, crossing NW
+        [-8, 3.55, 108],
+        // Round 3900: Belisha collar, crossing SW
+        [-8, 3.55, 134],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.12, 0.2, 8), materials.dark, arr_3851_3.length);
+      const dummy = new THREE.Object3D();
+      arr_3851_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3851_3.length;
+      im.name = "Belisha globe collars (colliers des balises)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

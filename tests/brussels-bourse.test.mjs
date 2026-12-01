@@ -1584,4 +1584,13 @@ testCase('rounds 3801-3850: 1884-85 block window hoods (larmiers) per window and
   assert.ok(source.includes("1884-85 block window hoods and pediment crests"), 'missing mesh name: 1884-85 block window hoods and pediment crests');
 });
 
+
+testCase('rounds 3851-3900: bench slats, bike-arch pins, zebra edge markers and Belisha globe collars (pietonnier furniture)', () => {
+  for (let r = 3851; r <= 3900; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Bench slats (lattes de bancs)"), 'missing mesh name: Bench slats (lattes de bancs)');
+  assert.ok(source.includes("Bike arch pins (goupilles des arceaux)"), 'missing mesh name: Bike arch pins (goupilles des arceaux)');
+  assert.ok(source.includes("Zebra edge markers (bandes de rive)"), 'missing mesh name: Zebra edge markers (bandes de rive)');
+  assert.ok(source.includes("Belisha globe collars (colliers des balises)"), 'missing mesh name: Belisha globe collars (colliers des balises)');
+});
+
 // __MORE_BOURSE_TESTS__
