@@ -2015,3 +2015,9 @@ test('rounds 2521-2540: Broodhuis batch Z — springer mid pins, pier upper face
     assert.ok(square.includes(s), 'missing ' + s);
   }
 });
+
+test('rounds 2541-2560: square batch Z — cobble row upper joint beads, kerb north/south face mid pins, mouth fan lower studs, plaque rim mid pins, sign face mid dots, glare upper face beads, forecourt ring upper pins, star outer mid dots, diagonal upper pins, wear patch mid studs, gully frame upper dots, crosswalk stripe upper pins, chain mid studs, tactile face dots, junction box mid pins, ramp face beads, plaza edge face studs, center rose lower dot', () => {
+  for (const s of ['Grand-Place cobble row upper joint gold beads', 'Grand-Place kerb north face mid gold pins', 'Grand-Place kerb south face mid gold pins', 'Grand-Place mouth fan lower gold studs', 'Grand-Place plaque rim mid gold pins', 'Grand-Place sign board face mid gold dots', 'Grand-Place glare shield upper face gold beads', 'Grand-Place Town Hall forecourt ring upper gold pins', 'Grand-Place Broodhuis forecourt ring upper gold pins', 'Grand-Place star outer mid gold dots', 'Grand-Place diagonal upper gold pins', 'Grand-Place wear patch mid gold studs', 'Grand-Place gully frame upper gold dots', 'Grand-Place crosswalk stripe upper gold pins', 'Grand-Place chain mid gold studs', 'Grand-Place tactile face gold dots', 'Grand-Place junction box mid gold pins', 'Grand-Place ramp face gold beads', 'Grand-Place plaza edge face gold studs', 'Grand-Place center rose lower gold dot']) {
+    assert.ok(square.includes(s), 'missing ' + s);
+  }
+});
