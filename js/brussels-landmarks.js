@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import { GEO } from './brx-geodata.js';
 import { BRUSSELS_LANDMARK_ANCHORS, MONT_DES_ARTS_ROTATION, PALAIS_DE_JUSTICE_ROTATION, BOURSE_ROTATION, brusselsToWorld } from './brussels-frame.js';
 import { foundationSkirtBottom } from './brussels-terrain.js';
-import { createBrusselsLandmarkColliders, splitMontDesArtsWall } from './brussels-colliders.js';
+import { createBrusselsLandmarkColliders, splitMontDesArtsWall, montDesArtsTerraceProfile } from './brussels-colliders.js';
 import { LANDMARK_PERF_MERGE_IDS, landmarkShadowFlags } from './landmark-quality.mjs';
 import { mergeStaticGeometry } from './landmark-merge.mjs';
 
@@ -82,15 +82,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
   // Close the gap between a level podium underside and lower terrain on steep edges.
   // The main deck remains level; this creates a sampled retaining skirt rather than tilting the landmark.
-  function terrainFoundationSkirt(parent, root, anchor, width, depth, topY, material, name) {
+  function terrainFoundationSkirt(parent, root, anchor, width, depth, topY, material, name, cx = 0, cz = 0) {
     const surfaceHeight = opts.world?.terrainSurfaceHeight;
     if (typeof surfaceHeight !== 'function') return null;
     const cos = Math.cos(root.rotation.y), sin = Math.sin(root.rotation.y);
     const edges = [
-      { count: Math.ceil(width / 6), point: t => [-width / 2 + width * t, -depth / 2 - 0.06] },
-      { count: Math.ceil(width / 6), point: t => [width / 2 - width * t, depth / 2 + 0.06] },
-      { count: Math.ceil(depth / 6), point: t => [-width / 2 - 0.06, depth / 2 - depth * t] },
-      { count: Math.ceil(depth / 6), point: t => [width / 2 + 0.06, -depth / 2 + depth * t] }
+      { count: Math.ceil(width / 6), point: t => [cx - width / 2 + width * t, cz - depth / 2 - 0.06] },
+      { count: Math.ceil(width / 6), point: t => [cx + width / 2 - width * t, cz + depth / 2 + 0.06] },
+      { count: Math.ceil(depth / 6), point: t => [cx - width / 2 - 0.06, cz + depth / 2 - depth * t] },
+      { count: Math.ceil(depth / 6), point: t => [cx + width / 2 + 0.06, cz - depth / 2 + depth * t] }
     ];
     const positions = [], indices = [];
     for (const edge of edges) {
@@ -111,6 +111,34 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
     }
     if (!positions.length) return null;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    const skirtMaterial = material.clone();
+    skirtMaterial.side = THREE.DoubleSide;
+    return mesh(parent, geometry, skirtMaterial, 0, 0, 0, name);
+  }
+
+  // Sampled skirt dropping one straight retaining-wall run (local x0..x1 at local z)
+  // from its coping top down to the terrain, so the wall can never float over a hollow.
+  function terrainWallSkirt(parent, root, anchor, x0, x1, z, topY, material, name) {
+    const surfaceHeight = opts.world?.terrainSurfaceHeight;
+    if (typeof surfaceHeight !== 'function' || !(x1 - x0 > 0.5) || !Number.isFinite(z) || !Number.isFinite(topY)) return null;
+    const cos = Math.cos(root.rotation.y), sin = Math.sin(root.rotation.y);
+    const count = Math.max(1, Math.ceil((x1 - x0) / 6));
+    const positions = [], indices = [];
+    for (let i = 0; i <= count; i++) {
+      const x = x0 + (x1 - x0) * (i / count);
+      const worldX = anchor.x + x * cos + z * sin;
+      const worldZ = anchor.z - x * sin + z * cos;
+      const terrainY = surfaceHeight(worldX, worldZ) - root.position.y;
+      positions.push(x, topY, z, x, foundationSkirtBottom(terrainY, topY), z);
+    }
+    for (let i = 0; i < count; i++) {
+      const b = i * 2;
+      indices.push(b, b + 1, b + 2, b + 2, b + 1, b + 3);
+    }
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
     geometry.setIndex(indices);
@@ -22152,22 +22180,22 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const recess = new THREE.MeshStandardMaterial({ color: 0x343b3b, roughness: 0.9 });
 
     // Suspended-garden podium and the covered parking/gallery base.
+    const mdaAnchor = brusselsToWorld(BRUSSELS_LANDMARK_ANCHORS.montDesArts.lat, BRUSSELS_LANDMARK_ANCHORS.montDesArts.lon);
     box(g, 112, 3.0, 132, 0, -1.5, 0, blueStone, 'Mont des Arts underground structure');
     box(g, 108, 1.0, 128, 0, 0.5, 0, limestone, 'Garden waterproofing deck');
-    terrainFoundationSkirt(g, g, brusselsToWorld(BRUSSELS_LANDMARK_ANCHORS.montDesArts.lat, BRUSSELS_LANDMARK_ANCHORS.montDesArts.lon), 112, 132, -3.0, blueStone, 'Mont des Arts terrain retaining skirt');
+    terrainFoundationSkirt(g, g, mdaAnchor, 112, 132, -3.0, blueStone, 'Mont des Arts terrain retaining skirt');
     // The principal garden axis is diagonal in the city frame. Eight broad terraces
     // descend by measured increments; each has a retaining wall and a clear upper landing.
-    const levels = 8, terraceWidth = 78, terraceDepth = 12.5, rise = 1.65;
-    for (let i = 0; i < levels; i++) {
-      const y = 1.1 + (levels - 1 - i) * rise;
-      const z = 43 - i * 12.2;
-      const width = terraceWidth - Math.max(0, i - 5) * 2.5;
+    // The stack is the shared montDesArtsTerraceProfile, so the colliders in
+    // brussels-colliders.js always match the rendered walls and copings exactly.
+    for (const { index: i, width, y, z, depth: terraceDepth, wallZ } of montDesArtsTerraceProfile()) {
       box(g, width, 0.48, terraceDepth, 0, y, z, limestone, 'Mont des Arts terrace paving');
       box(g, width - 5, 0.18, terraceDepth - 3.0, 0, y + 0.32, z, lawn, 'Formal garden lawn panel');
-      // Retaining wall on the downhill edge, capped with a stone coping.
-      const wallZ = z - terraceDepth / 2;
+      // Retaining wall on the downhill edge, capped with a stone coping, and a sampled
+      // skirt dropping each wall wing from the coping down to the real DTM terrain.
       for (const { x, halfWidth } of splitMontDesArtsWall(width + 2)) {
         box(g, halfWidth * 2, 1.45, 1.0, x, y - 0.5, wallZ, blueStone, 'Terrace retaining wall wing');
+        terrainWallSkirt(g, g, mdaAnchor, x - halfWidth - 0.7, x + halfWidth + 0.7, wallZ, y + 0.48, blueStone, 'Terrace retaining wall terrain skirt wing');
       }
       for (const { x, halfWidth } of splitMontDesArtsWall(width + 2.5)) {
         box(g, halfWidth * 2, 0.28, 1.4, x, y + 0.34, wallZ, limestone, 'Retaining wall coping wing');
@@ -22218,7 +22246,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     // Lower landing and covered passage: carillon sits on the rear of the Palais de la Dynastie arch.
     box(g, 94, 0.65, 18, 0, 0.9, -54, limestone, 'Lower Mont des Arts landing');
+    terrainFoundationSkirt(g, g, mdaAnchor, 94, 18, 0.575, limestone, 'Lower landing terrain skirt', 0, -54);
     box(g, 38, 12, 8, 0, 7, -67, limestone, 'Palais de la Dynastie carillon arch');
+    terrainFoundationSkirt(g, g, mdaAnchor, 38, 8, 1.0, limestone, 'Carillon arch terrain foundation skirt', 0, -67);
     box(g, 42, 1.1, 10, 0, 13.0, -67, blueStone, 'Carillon arch cornice');
     box(g, 34, 7, 0.4, 0, 7.8, -62.7, glass, 'Carillon clock face');
     cylinder(g, 0.55, 0.55, 0.8, 0, 15.0, -67, bronze, 16);
@@ -22229,16 +22259,20 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.28, 0.32, 1.25, x, 8.0, -62.0, bronze, 8);
     }
     // KBR / Royal Library massing and the cultural buildings frame the east side.
+    // Each mass gets a sampled foundation skirt so its base meets the real DTM terrain.
     box(g, 36, 26, 23, 66, 13, 10, limestone, 'KBR Albertina main block');
+    terrainFoundationSkirt(g, g, mdaAnchor, 36, 23, 0, limestone, 'KBR terrain foundation skirt', 66, 10);
     box(g, 38, 1.5, 25, 66, 26.5, 10, blueStone, 'KBR cornice');
     for (let i = 0; i < 9; i++) {
       const z = 0 + i * 2.5;
       box(g, 0.3, 19, 1.6, 47.7, 13, z, blueStone, 'KBR vertical façade bay');
     }
     box(g, 31, 21, 22, -65, 10.5, 8, limestone, 'BOZAR cultural wing');
+    terrainFoundationSkirt(g, g, mdaAnchor, 31, 22, 0, limestone, 'BOZAR terrain foundation skirt', -65, 8);
     box(g, 33, 1.4, 24, -65, 21.5, 8, blueStone, 'BOZAR roofline');
     // Square congress centre / glass cube closes the north-west urban edge.
     box(g, 29, 16, 25, -70, 8, -49, glass, 'SQUARE Brussels glass congress volume');
+    terrainFoundationSkirt(g, g, mdaAnchor, 29, 25, 0, glass, 'SQUARE terrain foundation skirt', -70, -49);
     box(g, 33, 1.0, 28, -70, 16.5, -49, limestone, 'SQUARE congress roof cap');
     // Albert I monument at the lower approach, kept outside the central vista corridor.
     box(g, 2.4, 7.0, 2.4, 52, 4.2, -55, bronze, 'King Albert I monument plinth');

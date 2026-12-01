@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { BRUSSELS_LANDMARK_ANCHORS, brusselsToWorld, MONT_DES_ARTS_ROTATION } from '../js/brussels-frame.js';
+import { BRUSSELS_LANDMARK_COLLIDER_LAYOUT, createBrusselsLandmarkColliders, splitMontDesArtsWall, montDesArtsTerraceProfile } from '../js/brussels-colliders.js';
+
+const source = readFileSync(new URL('../js/brussels-landmarks.js', import.meta.url), 'utf8');
+const colliderSource = readFileSync(new URL('../js/brussels-colliders.js', import.meta.url), 'utf8');
+const start = source.indexOf("addLandmark('montDesArts'");
+const end = source.indexOf("addLandmark('royalPalace'", start);
+assert.ok(start >= 0 && end > start, 'the Mont des Arts landmark section must exist');
+const mda = source.slice(start, end);
+
+function localCollider(collider, anchor, yaw) {
+  const dx = collider.obb.cx - anchor.x;
+  const dz = collider.obb.cz - anchor.z;
+  const cos = Math.cos(yaw), sin = Math.sin(yaw);
+  return { x: dx * cos - dz * sin, z: dx * sin + dz * cos, hx: collider.obb.hx, hz: collider.obb.hz };
+}
+function overlapsRect(c, rect) {
+  const epsilon = 1e-6;
+  return Math.abs(c.x - rect.x) < c.hx + rect.hx - epsilon &&
+    Math.abs(c.z - rect.z) < c.hz + rect.hz - epsilon;
+}
+
+test('the terrace stack is a single shared profile consumed by renderer and colliders', () => {
+  assert.ok(mda.includes('montDesArtsTerraceProfile()'), 'the renderer must build terraces from the shared profile');
+  assert.ok(colliderSource.includes('montDesArtsTerraceProfile()'), 'the collider layout must build walls from the shared profile');
+  assert.ok(!mda.includes('const levels = 8, terraceWidth = 78'), 'no duplicated terrace constants may remain in the renderer');
+  const profile = montDesArtsTerraceProfile();
+  assert.equal(profile.length, 8, 'Péchère garden: eight descending terrace levels');
+  for (let i = 1; i < profile.length; i++) {
+    assert.ok(profile[i].y < profile[i - 1].y, 'each terrace descends toward the lower city');
+    assert.ok(profile[i].z < profile[i - 1].z, 'each terrace steps downhill along the axis');
+    assert.equal(profile[i].wallZ, profile[i].z - profile[i].depth / 2);
+  }
+  assert.equal(profile[0].y, 1.1 + 7 * 1.65);
+  assert.equal(profile[7].y, 1.1);
+  assert.ok(profile[0].width >= profile[7].width, 'upper terraces are the broadest');
+});
+
+test('collider retaining walls match the shared terrace profile exactly', () => {
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.filter(c => c.name.startsWith('terrace'));
+  const profile = montDesArtsTerraceProfile();
+  assert.equal(layout.length, profile.length * 2, 'eight walls split into west/east wings');
+  profile.forEach(({ index, width, y, wallZ }) => {
+    const wings = layout.filter(c => c.name.startsWith(`terrace ${index + 1} `));
+    assert.equal(wings.length, 2);
+    const expected = splitMontDesArtsWall(width + 2.5);
+    for (const [wing, exp] of wings.map((w, k) => [w, expected[k]])) {
+      assert.ok(Math.abs(wing.x - exp.x) < 1e-9 && Math.abs(wing.hx - exp.halfWidth) < 1e-9);
+      assert.equal(wing.z, wallZ);
+      assert.ok(Math.abs(wing.maxY - (y + 0.48)) < 1e-9, 'collider top must equal the rendered coping top');
+    }
+  });
+});
+
+test('the central 18 m stair corridor stays open through every collider', () => {
+  const anchor = brusselsToWorld(BRUSSELS_LANDMARK_ANCHORS.montDesArts.lat, BRUSSELS_LANDMARK_ANCHORS.montDesArts.lon);
+  const colliders = createBrusselsLandmarkColliders('montDesArts', anchor, MONT_DES_ARTS_ROTATION);
+  const corridor = { x: 0, z: 0, hx: 9, hz: 54 };
+  for (const collider of colliders) {
+    assert.equal(overlapsRect(localCollider(collider, anchor, MONT_DES_ARTS_ROTATION), corridor), false,
+      'no solid collider may cross the central upper-to-lower garden route');
+  }
+});
+
+test('the garden is terrain-conformed: sampled skirts tie walls and masses to the DTM surface', () => {
+  assert.ok(mda.includes('terrainWallSkirt(g, g, mdaAnchor'), 'every retaining-wall wing gets a sampled skirt');
+  assert.ok((mda.match(/terrainWallSkirt\(g, g, mdaAnchor/g) || []).length >= 1);
+  assert.ok(mda.includes("'Mont des Arts terrain retaining skirt'"), 'podium perimeter skirt');
+  assert.ok(mda.includes("'KBR terrain foundation skirt'"), 'KBR base meets terrain');
+  assert.ok(mda.includes("'BOZAR terrain foundation skirt'"), 'BOZAR base meets terrain');
+  assert.ok(mda.includes("'SQUARE terrain foundation skirt'"), 'SQUARE glass cube base meets terrain');
+  assert.ok(mda.includes("'Carillon arch terrain foundation skirt'"), 'Palais de la Dynastie arch base meets terrain');
+  assert.ok(mda.includes("'Lower landing terrain skirt'"), 'Albertine landing meets terrain');
+  assert.ok(source.includes('function terrainWallSkirt(parent, root, anchor, x0, x1, z, topY, material, name)'));
+  assert.ok(source.includes('foundationSkirtBottom(terrainY, topY)'), 'skirt bottoms use the shared terrain helper');
+});
+
+test('the landmark sits on the real terrain at its anchor and keeps its diagonal axis', () => {
+  const anchor = brusselsToWorld(BRUSSELS_LANDMARK_ANCHORS.montDesArts.lat, BRUSSELS_LANDMARK_ANCHORS.montDesArts.lon);
+  assert.ok(Math.abs(anchor.x - 378.906) < 0.01 && Math.abs(anchor.z - 424.957) < 0.01, 'Kunstberg anchor in world metres');
+  assert.equal(MONT_DES_ARTS_ROTATION, Math.PI / 4);
+  assert.ok(source.includes("root.position.set(p.x, opts.world?.groundHeight?.(p.x, p.z) || 0, p.z)"),
+    'every landmark root rides on the world ground height (DTM surface when present)');
+  assert.ok(source.includes("if (id === 'montDesArts') root.rotation.y = MONT_DES_ARTS_ROTATION"));
+});
+
+test('the suspended garden keeps its real-world context: slab over the Albertine car park', () => {
+  assert.ok(mda.includes('suspended garden'));
+  assert.ok(mda.includes('underground structure'), 'the garden is a suspended slab over the Albertine car park');
+  assert.ok(mda.includes('Garden waterproofing deck'));
+});

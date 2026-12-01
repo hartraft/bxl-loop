@@ -11,6 +11,25 @@ export function splitMontDesArtsWall(width, opening = 18) {
   return [-1, 1].map(side => ({ x: side * centre, halfWidth }));
 }
 
+/**
+ * Single source of truth for the Mont des Arts terrace stack: the eight descending
+ * parterre levels of the 1957-58 suspended garden in the landmark's local frame
+ * (local +Z = upper-city end). The renderer (js/brussels-landmarks.js) and the collider
+ * layout below both consume this profile, so collision can never drift from the rendered
+ * geometry.
+ */
+export function montDesArtsTerraceProfile(levels = 8, terraceWidth = 78, terraceDepth = 12.5, rise = 1.65, baseY = 1.1) {
+  if (!Number.isInteger(levels) || levels < 1 || ![terraceWidth, terraceDepth, rise, baseY].every(Number.isFinite)) {
+    throw new RangeError('Invalid Mont des Arts terrace profile parameters');
+  }
+  return Array.from({ length: levels }, (_, i) => {
+    const width = terraceWidth - Math.max(0, i - (levels - 3)) * 2.5;
+    const y = baseY + (levels - 1 - i) * rise;
+    const z = 43 - i * (terraceDepth - 0.3);
+    return { index: i, width, y, z, depth: terraceDepth, wallZ: z - terraceDepth / 2 };
+  });
+}
+
 const palaisDeJustice = [
   // The four occupied courthouse ranges and the central hall; the courtyards remain open.
   // Plan 160 x 150 m on a 186 x 177 m podium (local +Z = north toward Place Poelaert,
@@ -81,16 +100,14 @@ const montDesArts = [
   { name: 'garage lower wall', x: 0, z: -66.5, hx: 56, hz: 0.75, maxY: 0.1 },
   // Each terrace retaining wall and coping is represented by a matching wing pair,
   // leaving an 18 m central stair corridor. Bounds include the wider, taller coping.
-  ...Array.from({ length: 8 }, (_, i) => {
-    const width = 78 - Math.max(0, i - 5) * 2.5;
+  // Heights and positions come from the shared rendered profile (montDesArtsTerraceProfile).
+  ...montDesArtsTerraceProfile().flatMap(({ index, width, y, wallZ }) => {
     const copingWidth = width + 2.5;
-    const y = 1.1 + (7 - i) * 1.65;
-    const z = 43 - i * 12.2 - 12.5 / 2;
     return splitMontDesArtsWall(copingWidth).map(({ x, halfWidth }, wing) => ({
-      name: `terrace ${i + 1} retaining wall and coping ${wing === 0 ? 'west' : 'east'}`,
-      x, z, hx: halfWidth, hz: 0.7, maxY: y + 0.48
+      name: `terrace ${index + 1} retaining wall and coping ${wing === 0 ? 'west' : 'east'}`,
+      x, z: wallZ, hx: halfWidth, hz: 0.7, maxY: y + 0.48
     }));
-  }).flat(),
+  }),
   // Opaque cultural-building masses. The carillon passage itself stays open between its piers.
   { name: 'KBR Albertina', x: 66, z: 10, hx: 18, hz: 11.5, maxY: 26 },
   { name: 'BOZAR wing', x: -65, z: 8, hx: 15.5, hz: 11, maxY: 21 },
