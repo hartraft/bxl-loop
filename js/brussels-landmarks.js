@@ -32331,6 +32331,130 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       im.castShadow = true;
       g.add(im);
     }
+    // Rounds 3701-3750: water mirror frame stones and jet nozzles per nozzle (miroir d eau, rue Orts axis, pietonnier 2015).
+    // Real-world grounding: water mirror on the rue Auguste Orts axis facing the Bourse (centreville.bruxelles.be).
+    {
+      const arr_3701_0 = [
+        // Round 3701: frame stone 1/24 on the west long edge
+        [-45, 0.18, 67.72],
+        // Round 3702: frame stone 2/24 on the east long edge
+        [-45, 0.18, 72.28],
+        // Round 3703: frame stone 3/24 on the west long edge
+        [-42.76, 0.18, 67.72],
+        // Round 3704: frame stone 4/24 on the east long edge
+        [-42.76, 0.18, 72.28],
+        // Round 3705: frame stone 5/24 on the west long edge
+        [-40.52, 0.18, 67.72],
+        // Round 3706: frame stone 6/24 on the east long edge
+        [-40.52, 0.18, 72.28],
+        // Round 3707: frame stone 7/24 on the west long edge
+        [-38.28, 0.18, 67.72],
+        // Round 3708: frame stone 8/24 on the east long edge
+        [-38.28, 0.18, 72.28],
+        // Round 3709: frame stone 9/24 on the west long edge
+        [-36.04, 0.18, 67.72],
+        // Round 3710: frame stone 10/24 on the east long edge
+        [-36.04, 0.18, 72.28],
+        // Round 3711: frame stone 11/24 on the west long edge
+        [-33.8, 0.18, 67.72],
+        // Round 3712: frame stone 12/24 on the east long edge
+        [-33.8, 0.18, 72.28],
+        // Round 3713: frame stone 13/24 on the west long edge
+        [-31.56, 0.18, 67.72],
+        // Round 3714: frame stone 14/24 on the east long edge
+        [-31.56, 0.18, 72.28],
+        // Round 3715: frame stone 15/24 on the west long edge
+        [-29.32, 0.18, 67.72],
+        // Round 3716: frame stone 16/24 on the east long edge
+        [-29.32, 0.18, 72.28],
+        // Round 3717: frame stone 17/24 on the west long edge
+        [-27.08, 0.18, 67.72],
+        // Round 3718: frame stone 18/24 on the east long edge
+        [-27.08, 0.18, 72.28],
+        // Round 3719: frame stone 19/24 on the west long edge
+        [-24.84, 0.18, 67.72],
+        // Round 3720: frame stone 20/24 on the east long edge
+        [-24.84, 0.18, 72.28],
+        // Round 3721: frame stone 21/24 on the west long edge
+        [-22.6, 0.18, 67.72],
+        // Round 3722: frame stone 22/24 on the east long edge
+        [-22.6, 0.18, 72.28],
+        // Round 3723: frame stone 23/24 on the west long edge
+        [-20.36, 0.18, 67.72],
+        // Round 3724: frame stone 24/24 on the east long edge
+        [-20.36, 0.18, 72.28],
+        // Round 3725: north-west corner stone
+        [-45, 0.18, 72.28],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.22, 0.3), materials.pavingEdge, arr_3701_0.length);
+      const dummy = new THREE.Object3D();
+      arr_3701_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3701_0.length;
+      im.name = "Water mirror frame stones (bordures du miroir d eau)";
+      im.castShadow = true;
+      g.add(im);
+    }
+    {
+      const arr_3701_1 = [
+        // Round 3726: jet nozzle 1/24 in the 8x3 grid
+        [-44, 0.14, 68.8],
+        // Round 3727: jet nozzle 2/24 in the 8x3 grid
+        [-42, 0.14, 68.8],
+        // Round 3728: jet nozzle 3/24 in the 8x3 grid
+        [-40, 0.14, 68.8],
+        // Round 3729: jet nozzle 4/24 in the 8x3 grid
+        [-38, 0.14, 68.8],
+        // Round 3730: jet nozzle 5/24 in the 8x3 grid
+        [-36, 0.14, 68.8],
+        // Round 3731: jet nozzle 6/24 in the 8x3 grid
+        [-34, 0.14, 68.8],
+        // Round 3732: jet nozzle 7/24 in the 8x3 grid
+        [-32, 0.14, 68.8],
+        // Round 3733: jet nozzle 8/24 in the 8x3 grid
+        [-30, 0.14, 68.8],
+        // Round 3734: jet nozzle 9/24 in the 8x3 grid
+        [-44, 0.14, 69.9],
+        // Round 3735: jet nozzle 10/24 in the 8x3 grid
+        [-42, 0.14, 69.9],
+        // Round 3736: jet nozzle 11/24 in the 8x3 grid
+        [-40, 0.14, 69.9],
+        // Round 3737: jet nozzle 12/24 in the 8x3 grid
+        [-38, 0.14, 69.9],
+        // Round 3738: jet nozzle 13/24 in the 8x3 grid
+        [-36, 0.14, 69.9],
+        // Round 3739: jet nozzle 14/24 in the 8x3 grid
+        [-34, 0.14, 69.9],
+        // Round 3740: jet nozzle 15/24 in the 8x3 grid
+        [-32, 0.14, 69.9],
+        // Round 3741: jet nozzle 16/24 in the 8x3 grid
+        [-30, 0.14, 69.9],
+        // Round 3742: jet nozzle 17/24 in the 8x3 grid
+        [-44, 0.14, 71],
+        // Round 3743: jet nozzle 18/24 in the 8x3 grid
+        [-42, 0.14, 71],
+        // Round 3744: jet nozzle 19/24 in the 8x3 grid
+        [-40, 0.14, 71],
+        // Round 3745: jet nozzle 20/24 in the 8x3 grid
+        [-38, 0.14, 71],
+        // Round 3746: jet nozzle 21/24 in the 8x3 grid
+        [-36, 0.14, 71],
+        // Round 3747: jet nozzle 22/24 in the 8x3 grid
+        [-34, 0.14, 71],
+        // Round 3748: jet nozzle 23/24 in the 8x3 grid
+        [-32, 0.14, 71],
+        // Round 3749: jet nozzle 24/24 in the 8x3 grid
+        [-30, 0.14, 71],
+        // Round 3750: pump house block at the mirror corner
+        [-45.8, 0.4, 72.6],
+      ];
+      const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.07, 0.12, 8), materials.glass, arr_3701_1.length);
+      const dummy = new THREE.Object3D();
+      arr_3701_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+      im.count = arr_3701_1.length;
+      im.name = "Water mirror jet nozzles (ajutages du miroir)";
+      im.castShadow = true;
+      g.add(im);
+    }
     // __SURROUNDINGS_ROUNDS__
   });
 

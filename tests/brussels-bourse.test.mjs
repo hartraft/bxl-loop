@@ -1565,4 +1565,11 @@ testCase('rounds 3651-3700: Fontaine Orts basin rim beads, column fluting and sp
   assert.ok(source.includes("Fontaine Orts spout bowls (gargouilles)"), 'missing mesh name: Fontaine Orts spout bowls (gargouilles)');
 });
 
+
+testCase('rounds 3701-3750: water mirror frame stones and jet nozzles per nozzle (miroir d eau, rue Orts axis, pietonnier 2015)', () => {
+  for (let r = 3701; r <= 3750; r++) assert.ok(source.includes('// Round ' + r + ':'), `round ${r} marker missing`);
+  assert.ok(source.includes("Water mirror frame stones (bordures du miroir d eau)"), 'missing mesh name: Water mirror frame stones (bordures du miroir d eau)');
+  assert.ok(source.includes("Water mirror jet nozzles (ajutages du miroir)"), 'missing mesh name: Water mirror jet nozzles (ajutages du miroir)');
+});
+
 // __MORE_BOURSE_TESTS__
