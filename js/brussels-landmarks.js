@@ -10201,6 +10201,128 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (let i = 0; i < 6; i++) { th32.position.set(-width / 2 + 3 + i * (width - 6) / 5, eaveY + 1.25, 0.55); th32.updateMatrix(); pcs.setMatrixAt(i, th32.matrix); }
       pcs.count = 6; pcs.name = 'Parapet coping side gold studs'; root.add(pcs);
     }
+    const th33 = new THREE.Object3D();
+    // R2341: pins foot the lancet glass of the real Gothic windows.
+    {
+      const lgf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { th33.position.set(-width / 2 + bayW * (i + 0.5), 12.6, 0.26); th33.updateMatrix(); lgf.setMatrixAt(i, th33.matrix); }
+      lgf.count = bays; lgf.name = 'Lancet glass foot gold pins'; root.add(lgf);
+    }
+    // R2342: studs upper the lancet hoods of the real windows.
+    {
+      const lhu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { th33.position.set(-width / 2 + bayW * (i + 0.5), 15.6, 0.24); th33.updateMatrix(); lhu.setMatrixAt(i, th33.matrix); }
+      lhu.count = bays; lhu.name = 'Lancet hood upper gold studs'; root.add(lhu);
+    }
+    // R2343: beads lower-mid the buttresses of the real facade.
+    {
+      const bml = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, bays / 2);
+      let n = 0; for (let i = 0; i < bays; i += 2) { th33.position.set(-width / 2 + i * bayW, height * 0.4, 0.14); th33.updateMatrix(); bml.setMatrixAt(n++, th33.matrix); }
+      bml.count = bays / 2; bml.name = 'Buttress mid lower gold beads'; root.add(bml);
+    }
+    // R2344: pins mid the wing arcade voussoirs of the real ground floor.
+    {
+      const wvm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, arcBaysList.length * 3 > 48 ? 48 : arcBaysList.length * 3);
+      let n = 0; for (let i = 0; i < arcBaysList.length && n < 48; i++) for (let k = 0; k < 3 && n < 48; k++) { const a = Math.PI * (0.3 + k * 0.2); th33.position.set(arcBaysList[i][0] + Math.cos(a) * (arcBaysList[i][1] / 2 + 0.1), 4.3 + Math.sin(a) * 1.5, 0.47); th33.updateMatrix(); wvm.setMatrixAt(n++, th33.matrix); }
+      wvm.count = n; wvm.name = 'Wing arcade voussoir mid gold pins'; root.add(wvm);
+    }
+    // R2345: dots top the wing window sills of the real upper floors.
+    {
+      const wst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, bays);
+      for (let i = 0; i < bays; i++) { th33.position.set(-width / 2 + bayW * (i + 0.5), 23.2, 0.32); th33.updateMatrix(); wst.setMatrixAt(i, th33.matrix); }
+      wst.count = bays; wst.name = 'Wing window sill top gold dots'; root.add(wst);
+    }
+    // R2346: pins upper the balcony rail of the real connecting balcony.
+    {
+      const bru = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { th33.position.set(-width / 2 + 4 + i * (width - 8) / 7, 24.6, 0.61); th33.updateMatrix(); bru.setMatrixAt(i, th33.matrix); }
+      bru.count = 8; bru.name = 'Balcony rail upper gold pins'; root.add(bru);
+    }
+    // R2347: studs lower the merlon faces of the real parapet.
+    {
+      const mfl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, merlonCount);
+      for (let i = 0; i < merlonCount; i++) { th33.position.set(-width / 2 + (i + 0.5) * (width / merlonCount), eaveY + 0.35, 0.6); th33.updateMatrix(); mfl.setMatrixAt(i, th33.matrix); }
+      mfl.count = merlonCount; mfl.name = 'Merlon face lower gold studs'; root.add(mfl);
+    }
+    // R2348: beads face the tower string courses on the real front.
+    {
+      const tsf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 5);
+      const ys = [9, 19, 29, 39, 49];
+      for (let i = 0; i < 5; i++) { th33.position.set(0, ys[i], -3.5 + 4.6); th33.updateMatrix(); tsf.setMatrixAt(i, th33.matrix); }
+      tsf.count = 5; tsf.name = 'Tower string front face gold beads'; tower.add(tsf);
+    }
+    // R2349: pins mid the belfry louvers of the real open belfry.
+    {
+      const blm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 3);
+      for (let level = 0; level < 3; level++) { th33.position.set(0, 60.6 + level * 6.6 + 3.6, -3.5 + 4.55); th33.updateMatrix(); blm.setMatrixAt(level, th33.matrix); }
+      blm.count = 3; blm.name = 'Belfry louver mid gold pins'; tower.add(blm);
+    }
+    // R2350: studs mid the lantern crown of the real 80 m lantern.
+    {
+      const lcm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; th33.position.set(Math.cos(a) * 1.3, 81.0, -3.5 + Math.sin(a) * 1.3); th33.updateMatrix(); lcm.setMatrixAt(i, th33.matrix); }
+      lcm.count = 4; lcm.name = 'Lantern crown mid gold studs'; tower.add(lcm);
+    }
+    // R2351: pins upper the spire pin ring of the real slate spire.
+    {
+      const spu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; th33.position.set(Math.cos(a) * 2.6, 89, -3.5 + Math.sin(a) * 2.6); th33.updateMatrix(); spu.setMatrixAt(i, th33.matrix); }
+      spu.count = 8; spu.name = 'Spire pin ring upper gold pins'; tower.add(spu);
+    }
+    // R2352: beads upper the dragon wings of the real spire statue.
+    {
+      const dwu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 2);
+      for (let i = 0; i < 2; i++) { th33.position.set((i === 0 ? -1 : 1) * 1.9, 97.2, -3.5); th33.updateMatrix(); dwu.setMatrixAt(i, th33.matrix); }
+      dwu.count = 2; dwu.name = 'Dragon wing upper gold beads'; tower.add(dwu);
+    }
+    // R2353: a dot centres the halo of the real saint statue.
+    {
+      const hc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.06, 8, 6), materials.gold, 1);
+      th33.position.set(0, 99.85, -0.24); th33.updateMatrix(); hc.setMatrixAt(0, th33.matrix);
+      hc.count = 1; hc.name = 'Halo center gold dot'; tower.add(hc);
+    }
+    // R2354: pins lower each portal step of the real ground portal.
+    {
+      const psl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { th33.position.set(0, 0.05 + i * 0.22, towerW / 2 + 0.55 + i * 0.55 + 0.2); th33.updateMatrix(); psl.setMatrixAt(i, th33.matrix); }
+      psl.count = 6; psl.name = 'Portal step lower gold pins'; tower.add(psl);
+    }
+    // R2355: studs mid the portal arch of the real Gothic portal.
+    {
+      const pam = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 5);
+      for (let i = 0; i < 5; i++) { const a = i / 4 * Math.PI; th33.position.set(Math.cos(a) * 4.1, 4.6 + Math.sin(a) * 3.6, towerW / 2 + 0.26); th33.updateMatrix(); pam.setMatrixAt(i, th33.matrix); }
+      pam.count = 5; pam.name = 'Portal arch mid gold studs'; tower.add(pam);
+    }
+    // R2356: dots corner the tower shaft mid of the real belfry shaft.
+    {
+      const tsm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 5), materials.gold, 4);
+      let n = 0; for (const sx of [-1, 1]) for (const sz of [-1, 1]) { th33.position.set(sx * 3.8, 26, -3.5 + sz * 3.8); th33.updateMatrix(); tsm.setMatrixAt(n++, th33.matrix); }
+      tsm.count = 4; tsm.name = 'Tower shaft mid corner gold dots'; tower.add(tsm);
+    }
+    // R2357: beads lower the wing cornice of the real wings.
+    {
+      const wcl = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 10);
+      for (let i = 0; i < 10; i++) { th33.position.set(-width / 2 + 2 + i * (width - 4) / 9, eaveY - 0.6, 0.5); th33.updateMatrix(); wcl.setMatrixAt(i, th33.matrix); }
+      wcl.count = 10; wcl.name = 'Wing cornice lower gold beads'; root.add(wcl);
+    }
+    // R2358: studs face the facade niches of the real Town Hall front.
+    {
+      const fnf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 4);
+      for (let i = 0; i < 4; i++) { th33.position.set(-width / 2 + 6 + i * (width - 12) / 3, 11.3, 0.31); th33.updateMatrix(); fnf.setMatrixAt(i, th33.matrix); }
+      fnf.count = 4; fnf.name = 'Facade niche face gold studs'; root.add(fnf);
+    }
+    // R2359: pins inner the parapet coping of the real roofline.
+    {
+      const pic2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 6, 5), materials.gold, 6);
+      for (let i = 0; i < 6; i++) { th33.position.set(-width / 2 + 3 + i * (width - 6) / 5, eaveY + 1.3, 0.5); th33.updateMatrix(); pic2.setMatrixAt(i, th33.matrix); }
+      pic2.count = 6; pic2.name = 'Parapet inner coping gold pins'; root.add(pic2);
+    }
+    // R2360: dots front the eave gutter of the real roof edge.
+    {
+      const egf = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 6, 5), materials.gold, 8);
+      for (let i = 0; i < 8; i++) { th33.position.set(-width / 2 + 2 + i * (width - 4) / 7, eaveY + 0.06, 0.72); th33.updateMatrix(); egf.setMatrixAt(i, th33.matrix); }
+      egf.count = 8; egf.name = 'Eave gutter front gold dots'; root.add(egf);
+    }
   }
 
   function kingsHouse(parent) {
