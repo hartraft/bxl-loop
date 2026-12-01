@@ -92,3 +92,19 @@ test('the suspended garden keeps its real-world context: slab over the Albertine
   assert.ok(mda.includes('underground structure'), 'the garden is a suspended slab over the Albertine car park');
   assert.ok(mda.includes('Garden waterproofing deck'));
 });
+
+test('the Palais de la Dynastie carillon matches the real 1965 instrument', () => {
+  assert.ok(mda.includes('24 Paccard bells (23 melodic + 1 hour bell)'), '24 bells: 23 carillon + 1 hour bell');
+  assert.ok(mda.includes('for (let i = 0; i < 11; i++)'), 'the 11 exterior-visible bells');
+  assert.ok(mda.includes("'Carillon Paccard bell (of 11 visible) '"), 'named visible Paccard bells');
+  assert.ok(mda.includes('twelve-pointed star designed'), 'Ghobert star clock');
+  assert.ok(mda.includes('for (let s = 0; s < 12; s++)'), 'twelve star spokes, one per figurine');
+  assert.ok(mda.includes("'Carillon star clock spoke '"), 'named star spokes');
+  assert.ok(mda.includes('Peter Paul Rubens figurine') && mda.includes('Count of Egmont figurine') &&
+    mda.includes('Soldier of 1795 figurine') && mda.includes('Jean-Joseph Charlier (Wooden Leg) figurine'),
+    'the documented Brussels history/folklore figurines');
+  assert.ok(mda.includes("'Jacquemart bourgeois figure'") && mda.includes('jacquemart top hat'),
+    'the bronze jacquemart with top hat strikes the hour bell');
+  assert.ok(mda.includes('Beiaardlied'), 'the alternating Benoit/Grétry airs');
+  assert.ok(!mda.includes("'Carillon clock face'"), 'the plain glass clock face is replaced by the gilded star');
+});

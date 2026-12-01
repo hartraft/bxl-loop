@@ -22250,13 +22250,43 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 38, 12, 8, 0, 7, -67, limestone, 'Palais de la Dynastie carillon arch');
     terrainFoundationSkirt(g, g, mdaAnchor, 38, 8, 1.0, limestone, 'Carillon arch terrain foundation skirt', 0, -67);
     box(g, 42, 1.1, 10, 0, 13.0, -67, blueStone, 'Carillon arch cornice');
-    box(g, 34, 7, 0.4, 0, 7.8, -62.7, glass, 'Carillon clock face');
-    cylinder(g, 0.55, 0.55, 0.8, 0, 15.0, -67, bronze, 16);
+    // The chiming wall clock installed for Expo 58: a gilded twelve-pointed star designed
+    // by Jules Ghobert, one spoke per mobile figurine, set into the rear facade of the arch.
+    box(g, 34, 7, 0.4, 0, 7.8, -62.7, recess, 'Carillon clock recess');
+    cylinder(g, 3.4, 3.4, 0.18, 0, 7.8, -62.62, materials.gold, 32); // star clock face disc
+    for (let s = 0; s < 12; s++) {
+      const a = s * Math.PI / 6;
+      const spoke = box(g, 0.26, 4.2, 0.12, Math.sin(a) * 1.3, 7.8 + Math.cos(a) * 1.3, -62.55, materials.gold, 'Carillon star clock spoke ' + (s + 1));
+      spoke.rotation.z = -a;
+    }
+    cylinder(g, 0.5, 0.5, 0.3, 0, 7.8, -62.5, materials.gold, 16); // star clock hub
+    // The carillon itself: 24 Paccard bells (23 melodic + 1 hour bell); the 11 bells
+    // visible from the exterior line the arch face above the star.
+    for (let i = 0; i < 11; i++) {
+      const x = -14 + i * 2.8;
+      mesh(g, new THREE.CylinderGeometry(0.16, 0.42, 0.85, 10), bronze, x, 11.7, -62.55, 'Carillon Paccard bell (of 11 visible) ' + (i + 1));
+    }
+    // The jacquemart: a bronze bourgeois in an 1830s top hat (Henri van Albada) at the very
+    // top of the arch, striking the large hour bell for hours and half-hours.
+    cylinder(g, 0.9, 1.0, 0.9, 0, 13.7, -67, bronze, 16); // hour bell
+    box(g, 0.5, 1.25, 0.4, 0, 14.75, -67, bronze, 'Jacquemart bourgeois figure');
+    cylinder(g, 0.34, 0.38, 0.55, 0, 15.65, -67, bronze, 12); // jacquemart top hat
     // Twelve figurine niches on the rear façade evoke the historic animated carillon.
+    // Twelve niches hold the mobile figurines of Brussels history and folklore (Albada,
+    // Lenaert, Vierset, Poot) that turn to the chimes; the documented figures include
+    // Peter Paul Rubens, the Count of Egmont, the soldier of 1795 and Jean-Joseph
+    // Charlier "Wooden Leg". The chimes alternate Gretry's "Ou peut-on etre mieux" and
+    // Benoit's "Beiaardlied", with the Brabanconne on state occasions.
+    const carillonFigures = [
+      'Brussels history figurine', 'Brussels folklore figurine', 'Brussels history figurine', 'Brussels folklore figurine',
+      'Brussels history figurine', 'Brussels folklore figurine', 'Brussels history figurine', 'Brussels folklore figurine',
+      'Peter Paul Rubens figurine', 'Count of Egmont figurine', 'Soldier of 1795 figurine', 'Jean-Joseph Charlier (Wooden Leg) figurine'
+    ];
     for (let i = 0; i < 12; i++) {
       const x = -15.5 + i * 2.8;
-      box(g, 1.6, 2.6, 0.45, x, 8.0, -62.6, recess, 'Carillon figure niche');
-      cylinder(g, 0.28, 0.32, 1.25, x, 8.0, -62.0, bronze, 8);
+      box(g, 1.6, 2.6, 0.45, x, 8.0, -62.6, recess, 'Carillon figure niche ' + (i + 1));
+      const figure = cylinder(g, 0.28, 0.32, 1.25, x, 8.0, -62.0, bronze, 8);
+      figure.name = 'Carillon ' + carillonFigures[i];
     }
     // KBR / Royal Library massing and the cultural buildings frame the east side.
     // Each mass gets a sampled foundation skirt so its base meets the real DTM terrain.
