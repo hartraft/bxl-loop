@@ -22575,6 +22575,19 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const sc = mesh(g, new THREE.TorusGeometry(1.5, 0.35, 8, 20, Math.PI * 1.5), bronze, side * 22, 18.2, 50, 'Esplanade abstract sculpture');
       sc.rotation.z = side * 0.7;
     }
+    // Linear drainage channels along the uphill edge of every terrace, and bollard
+    // lights along the Albertine apron edge.
+    for (const t of terraces) {
+      box(g, t.width - 2, 0.1, 0.5, 0, t.y + 0.26, t.z + t.depth / 2 - 0.4, materials.pavingEdge, 'Terrace linear drainage channel');
+    }
+    for (let i = 0; i < 8; i++) {
+      const x = -28 + i * 8;
+      cylinder(g, 0.1, 0.14, 0.8, x, 0.9, -69, lamp, 8); // apron bollard light
+      mesh(g, new THREE.SphereGeometry(0.16, 8, 6), glowGlass, x, 1.35, -69, 'Apron bollard light glow');
+    }
+    // The Ravenstein street entrance (2 rue Ravenstein) with its sand-rose hall canopy.
+    box(g, 8, 0.3, 5, -70, 3.6, -56.5, blueStone, 'Ravenstein entrance canopy');
+    for (const side of [-1, 1]) cylinder(g, 0.1, 0.1, 3.6, -70 + side * 3.6, 1.8, -56.5, lamp, 8);
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

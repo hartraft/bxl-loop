@@ -222,3 +222,9 @@ test('perimeter balustrade, car-park ramp mouths and esplanade sculptures', () =
   const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
   assert.equal(names.filter(n => n.includes('esplanade abstract sculpture')).length, 2, 'sculpture plinth colliders');
 });
+
+test('terrace drainage, apron bollard lights, Ravenstein entrance', () => {
+  assert.ok(mda.includes('Terrace linear drainage channel'), 'drainage channel on every terrace uphill edge');
+  assert.ok(mda.includes('Apron bollard light glow') && mda.includes('glowGlass'), 'lit bollard row on the Albertine apron');
+  assert.ok(mda.includes('Ravenstein entrance canopy'), '2 rue Ravenstein entrance canopy');
+});
