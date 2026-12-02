@@ -199,3 +199,17 @@ test('KBR colonnade + entrance and BOZAR window registers', () => {
     'two window registers, 8 bays');
   assert.ok(mda.includes('SQUARE terrace entrance canopy'), 'the upper terrace access canopy');
 });
+
+test('water detail: fountain rim/pedestal/central jet, 20 basin rims and jets', () => {
+  assert.ok(mda.includes('Great fountain basin rim ovolo') && mda.includes('Great fountain central jet'));
+  assert.ok(mda.includes('for (let i = 0; i < 20; i++)'), 'the 20 small basins');
+  assert.ok(mda.includes("'Small basin rim coping '") && mda.includes("'Small basin jet '"), 'each basin rimmed and jetting');
+});
+
+test('play area and stair wear with collision', () => {
+  assert.ok(mda.includes('Play area safety surface') && mda.includes('Play swing top bar') &&
+    mda.includes('Play slide chute'), 'children play area on the lowest terrace');
+  assert.ok(mda.includes('Central stair tread wear patch'), 'wear patches on the central stair');
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.ok(names.includes('children play area equipment'), 'play area carries a collider');
+});

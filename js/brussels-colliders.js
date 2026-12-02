@@ -138,7 +138,9 @@ const montDesArts = [
     name: 'Galerie Ravenstein colonnade column', x: side * d, z: -63.5, hx: 0.5, hz: 0.5, maxY: 5.3
   }))),
   // Kunstberg metro/premetro entrance kiosk at the lower approach.
-  { name: 'Kunstberg metro entrance kiosk', x: 32, z: -58, hx: 3.8, hz: 2.6, maxY: 3.5 }
+  { name: 'Kunstberg metro entrance kiosk', x: 32, z: -58, hx: 3.8, hz: 2.6, maxY: 3.5 },
+  // Children's play area on the lowest terrace (off the central corridor).
+  { name: 'children play area equipment', x: -26, z: -40, hx: 5, hz: 3, maxY: 3.3 }
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.

@@ -22264,8 +22264,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     const fountainY = 11.69; // basin underside meets the second terrace paving at y=11.24
     cylinder(g, 9.2, 9.8, 0.9, 0, fountainY, 27, blueStone, 48);
+    mesh(g, new THREE.TorusGeometry(9.5, 0.22, 8, 48), limestone, 0, fountainY + 0.45, 27, 'Great fountain basin rim ovolo'); // rim coping
     cylinder(g, 7.8, 7.8, 0.16, 0, fountainY + 0.48, 27, water, 48);
     cylinder(g, 1.2, 1.6, 1.4, 0, fountainY + 1.28, 27, limestone, 24);
+    cylinder(g, 0.5, 0.7, 0.5, 0, fountainY + 2.1, 27, blueStone, 12); // pedestal base
+    cylinder(g, 0.18, 0.18, 1.6, 0, fountainY + 3.3, 27, water, 8).name = 'Great fountain central jet';
     // The great fountain's nine jets (the real esplanade fountain is a 9-jet crown).
     for (let i = 0; i < 9; i++) {
       const a = i * Math.PI * 2 / 9;
@@ -22279,7 +22282,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const z = 35 - row * 20;
       const basinY = 1.1 + (7 - row * 2) * rise;
       cylinder(g, 2.15, 2.35, 0.55, x, basinY + 0.30, z, blueStone, 24);
+      mesh(g, new THREE.TorusGeometry(2.25, 0.12, 6, 24), limestone, x, basinY + 0.6, z, 'Small basin rim coping ' + (i + 1));
       cylinder(g, 1.65, 1.65, 0.12, x, basinY + 0.64, z, water, 24);
+      cylinder(g, 0.06, 0.06, 0.9, x, basinY + 1.0, z, water, 6).name = 'Small basin jet ' + (i + 1);
     }
     // Formal rows of pollarded lime trees at the garden margins, kept low enough to
     // preserve the vista: bare trunk, pollard head, clipped crown.
@@ -22533,6 +22538,23 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       plate.rotation.y = 0;
       const plate2 = box(g, 1.6, 0.28, 0.05, side * 8, 1.75, -62, materials.enamelBlue, 'Kunstberg enamel street-name plate');
       plate2.rotation.y = Math.PI;
+    }
+    // Children's play area on the lowest terrace: swing frame with two swings, a slide
+    // and a spring rider, on a rubber safety surface.
+    box(g, 9, 0.12, 5, -26, 1.16, -40, materials.pavingEdge, 'Play area safety surface');
+    box(g, 5.4, 0.14, 0.14, -26, 3.1, -41.6, lamp, 'Play swing top bar');
+    for (const side of [-1, 1]) {
+      box(g, 0.14, 2.6, 0.14, -28.2, 1.9, -41.6 + side * 1.6, lamp, 'Play swing A-frame leg');
+      box(g, 0.5, 0.4, 0.06, -26 + side * 1.1, 1.9, -41.6, lamp, 'Play swing seat ' + (side + 1) / 2);
+    }
+    box(g, 1.6, 2.2, 0.12, -22.5, 2.3, -38.6, lamp, 'Play slide ladder');
+    const slide = box(g, 0.9, 0.1, 3.2, -22.5, 1.7, -37.2, materials.canvas, 'Play slide chute');
+    slide.rotation.x = -0.5;
+    cylinder(g, 0.3, 0.38, 0.9, -29.5, 1.6, -38.8, lamp, 10); // spring rider
+    // Wear patches on the most-used central stair treads (darker polished stone).
+    for (let i = 0; i < 8; i++) for (let step = 0; step < 4; step++) {
+      const t = terraces[i];
+      box(g, 9.2, 0.05, 1.0, 0, t.y - step * (rise / 4) + 0.13, t.wallZ - step * 0.72, materials.pavingEdge, 'Central stair tread wear patch');
     }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
