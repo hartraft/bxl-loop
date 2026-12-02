@@ -136,7 +136,9 @@ const montDesArts = [
   // Galerie Ravenstein colonnade wings at the lower landing (central passage stays open).
   ...[-1, 1].flatMap(side => [12, 15, 18].map(d => ({
     name: 'Galerie Ravenstein colonnade column', x: side * d, z: -63.5, hx: 0.5, hz: 0.5, maxY: 5.3
-  })))
+  }))),
+  // Kunstberg metro/premetro entrance kiosk at the lower approach.
+  { name: 'Kunstberg metro entrance kiosk', x: 32, z: -58, hx: 3.8, hz: 2.6, maxY: 3.5 }
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.

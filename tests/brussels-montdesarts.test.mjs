@@ -180,3 +180,13 @@ test('esplanade paving, drainage and bilingual street-name plates', () => {
   assert.ok(mda.includes('Mont des Arts enamel street-name plate') && mda.includes('Kunstberg enamel street-name plate'),
     'bilingual enamel plates at both garden mouths');
 });
+
+test('Palais de la Dynastie arch opening, Rau bronze door, Kunstberg kiosk', () => {
+  assert.ok(mda.includes('Palais de la Dynastie arch opening'), 'recessed round arch on the garden face');
+  assert.ok(mda.includes('for (let v = 0; v < 13; v++)'), '13 voussoirs ring the arch');
+  assert.ok(mda.includes('Marcel Rau monumental bronze door') && mda.includes('Bronze door relief panel '),
+    'the monumental bronze door (Expo 58) with relief panels');
+  assert.ok(mda.includes('Kunstberg metro entrance kiosk glass'), 'metro kiosk at the lower approach');
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.ok(names.includes('Kunstberg metro entrance kiosk'), 'kiosk carries a collider');
+});

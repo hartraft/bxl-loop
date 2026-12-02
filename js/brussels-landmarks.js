@@ -22310,6 +22310,23 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     terrainFoundationSkirt(g, g, mdaAnchor, 94, 18, 0.575, limestone, 'Lower landing terrain skirt', 0, -54);
     box(g, 38, 12, 8, 0, 7, -67, limestone, 'Palais de la Dynastie carillon arch');
     terrainFoundationSkirt(g, g, mdaAnchor, 38, 8, 1.0, limestone, 'Carillon arch terrain foundation skirt', 0, -67);
+    // The arch's great opening on the garden face: a recessed round arch (spring line
+    // y=3.5, radius 9, so the crown stays under the 13 m cornice) ringed with voussoirs,
+    // closed by Marcel Rau's monumental bronze door (Expo 58).
+    const dynArch = new THREE.Shape();
+    dynArch.moveTo(-9, 1.2); dynArch.lineTo(9, 1.2); dynArch.lineTo(9, 3.5);
+    dynArch.absarc(0, 3.5, 9, 0, Math.PI, false); dynArch.lineTo(-9, 1.2); dynArch.closePath();
+    mesh(g, new THREE.ShapeGeometry(dynArch), recess, 0, 0, -62.95, 'Palais de la Dynastie arch opening');
+    for (let v = 0; v < 13; v++) {
+      const a = Math.PI * (0.04 + v * 0.08);
+      const vous = box(g, 1.55, 0.55, 0.3, Math.cos(a) * 9.45, 3.5 + Math.sin(a) * 9.45, -62.9, limestone, 'Arch voussoir ' + (v + 1));
+      vous.rotation.z = a - Math.PI / 2;
+    }
+    box(g, 16, 7.6, 0.25, 0, 5.0, -62.85, bronze, 'Marcel Rau monumental bronze door');
+    for (let d = 0; d < 4; d++) box(g, 3.4, 6.8, 0.1, -6 + d * 4, 5.0, -62.68, materials.gold, 'Bronze door relief panel ' + (d + 1));
+    // Kunstberg metro/premetro entrance kiosk at the lower approach.
+    box(g, 7, 3.2, 4.5, 32, 1.6, -58, glass, 'Kunstberg metro entrance kiosk glass');
+    box(g, 7.6, 0.3, 5.1, 32, 3.35, -58, blueStone, 'Kunstberg metro kiosk roof');
     box(g, 42, 1.1, 10, 0, 13.0, -67, blueStone, 'Carillon arch cornice');
     // The chiming wall clock installed for Expo 58: a gilded twelve-pointed star designed
     // by Jules Ghobert, one spoke per mobile figurine, set into the rear facade of the arch.
