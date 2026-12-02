@@ -1155,3 +1155,190 @@ testCase('round 200: welcome sign at the Merode east gate + park rules board at 
   assert.ok(surroundings.includes('Sign - Parc du Cinquantenaire / Jubelpark (Merode east gate)'));
   assert.ok(surroundings.includes('Park rules board at the western entrance'));
 });
+
+testCase('round 201: attic garland band on both faces (60 swags)', () => {
+  assert.match(cinquantenaire, /new THREE\.InstancedMesh\(garGeo, cutStone, 60\)/);
+  assert.ok(cinquantenaire.includes('Attic garland band (swags of flowers/leaves) on both faces'));
+});
+
+testCase('round 202: Leopold II monogram plaque on the attic, both faces', () => {
+  assert.ok(cinquantenaire.includes('Attic plaque - monogramme de Leopold II'));
+});
+
+testCase('round 203: four bronze statue socles on the attic corners', () => {
+  assert.ok(cinquantenaire.includes('Attic statue socle'));
+  assert.ok(cinquantenaire.includes('Attic corner statue (bronze)'));
+});
+
+testCase('round 204: two roof-terraces beside the quadriga pedestal', () => {
+  assert.ok(cinquantenaire.includes('Arcade roof-terrace beside the quadriga pedestal'));
+});
+
+testCase('round 205: hemicycle colonnade roof band (both rows)', () => {
+  assert.ok(cinquantenaire.includes('Hemicycle colonnade roof band'));
+  assert.match(cinquantenaire, /for \(const radius of \[140, 146\]\)/);
+});
+
+testCase('round 206: two stylobate step rings at the colonnade foot (r 138.5 / 147.5)', () => {
+  assert.ok(cinquantenaire.includes('Hemicycle colonnade stylobate step ring'));
+  assert.match(cinquantenaire, /for \(const radius of \[138\.5, 147\.5\]\)/);
+});
+
+testCase('round 207: eight windows on the north hall corner projections', () => {
+  assert.ok(cinquantenaire.includes('North hall corner projection window'));
+});
+
+testCase('round 208: hood mould above the south hall rose window', () => {
+  assert.ok(cinquantenaire.includes('Rose window hood mould (south hall, 1946 fire survivor)'));
+});
+
+testCase('round 209: pilot flowering meadows at the western entrance (Beliris 2022, projet 50/200)', () => {
+  assert.ok(surroundings.includes('Flowering meadow pilot strip at the western entrance (Beliris 2022, projet 50/200)'));
+  assert.ok(surroundings.includes('Plaque - prairies fleuries pilotes 2022 (projet Cinquantenaire 50/200)'));
+});
+
+testCase('round 210: Bicentenaire 50/200 plaque on the outer entrance place (156 M, travaux 2027-2029)', () => {
+  assert.ok(surroundings.includes('Bicentenaire 50/200 plaque pedestal'));
+  assert.ok(surroundings.includes('Plaque - projet Cinquantenaire 50/200 (bicentenaire 2030, travaux 2027-2029, Beliris + Region bruxelloise)'));
+});
+
+testCase('round 211: reviewing stand (tribune) on the esplanade axis with canopy and flag poles', () => {
+  assert.ok(surroundings.includes('Reviewing stand base (tribune d honneur, 21 juillet / 20 km)'));
+  assert.ok(surroundings.includes('Reviewing stand canopy'));
+  assert.ok(surroundings.includes('Reviewing stand flag pole'));
+});
+
+testCase('round 212: outer place on the rue de la Loi side + two flanking pedestals', () => {
+  assert.ok(surroundings.includes('Western entrance outer place (rue de la Loi side)'));
+  assert.ok(surroundings.includes('Outer entrance pedestal (flanking the rue de la Loi gate)'));
+});
+
+testCase('round 213: N3 trench east portal above-ground pylons + lintel (z=-172)', () => {
+  assert.ok(surroundings.includes('N3 trench east portal pylon (above-ground crown)'));
+  assert.ok(surroundings.includes('N3 trench east portal lintel'));
+});
+
+testCase('round 214: N3 trench west portal above-ground pylons + lintel (z=-302)', () => {
+  assert.ok(surroundings.includes('N3 trench west portal pylon (above-ground crown)'));
+  assert.ok(surroundings.includes('N3 trench west portal lintel'));
+});
+
+testCase('round 215: footbridge abutments on the trench retaining wall tops', () => {
+  assert.ok(surroundings.includes('Footbridge abutment on the trench retaining wall'));
+});
+
+testCase('round 216: kerbs along all four edges of the great esplanade slab', () => {
+  assert.ok(surroundings.includes('Esplanade side kerb'));
+  assert.ok(surroundings.includes('Esplanade west end kerb (trench side)'));
+  assert.ok(surroundings.includes('Esplanade east end kerb (arcade side)'));
+});
+
+testCase('round 217: arched windows in the minaret shaft on both faces', () => {
+  assert.ok(surroundings.includes('Minaret shaft window (neo-Moorish, Boubaker conversion 1978)'));
+});
+
+testCase('round 218: mosque entrance portico - four columns, entablature, roof slab', () => {
+  assert.ok(surroundings.includes('Mosque entrance portico column'));
+  assert.ok(surroundings.includes('Mosque entrance portico entablature'));
+  assert.ok(surroundings.includes('Mosque entrance portico roof slab'));
+});
+
+testCase('round 219: plaque - minbar of Hassan II, Tunisian mihrab (1975-77 works)', () => {
+  assert.ok(surroundings.includes('Plaque - minbar offert par le roi Hassan II du Maroc; mihrab des artisans tunisiens (travaux Boubaker 1975-77)'));
+});
+
+testCase('round 220: three stylobate steps at the Horta pavilion door side', () => {
+  assert.match(surroundings, /Horta pavilion stylobate step \$\{s \+ 1\}\/3 \(door side\)/);
+});
+
+testCase('round 221: tympanum panel closing the Horta pavilion pediment', () => {
+  assert.ok(surroundings.includes('Horta pavilion pediment tympanum panel'));
+});
+
+testCase('round 222: relief figures embedded in the five Congo monument wall segments', () => {
+  assert.match(surroundings, /Congo monument relief figure - scene \$\{i \+ 1\}\/5/);
+});
+
+testCase('round 223: inner wall ring of the Congo monument basin', () => {
+  assert.ok(surroundings.includes('Congo monument basin inner wall ring'));
+});
+
+testCase('round 224: mosque plot perimeter wall with a 6 m east gate', () => {
+  assert.ok(surroundings.includes('Mosque plot perimeter wall (north run)'));
+  assert.ok(surroundings.includes('Mosque plot perimeter wall (east run, south of gate)'));
+});
+
+testCase('round 225: Berlaymont 13th-floor glass line + egg-shaped meeting room (2004 renovation, reopened 21 Oct 2004)', () => {
+  assert.ok(schuman.includes('Berlaymont 13th-floor suspended glass line (2004 renovation, reopened 21 Oct 2004)'));
+  assert.ok(schuman.includes('Berlaymont 13th-floor egg-shaped meeting room (2004 renovation)'));
+});
+
+testCase('round 226: ten brise-soleil fins on the Berlaymont west face (2004 facade)', () => {
+  assert.ok(schuman.includes('Berlaymont brise-soleil fin (2004 energy-efficient facade)'));
+  assert.match(schuman, /for \(let i = 0; i < 10; i\+\+\) box\(g, 0\.3, 84, 0\.3/);
+});
+
+testCase('round 227: Europa entrance canopy + columns + double doors on the roundabout side', () => {
+  assert.ok(schuman.includes('Europa building entrance canopy (155 rue de la Loi, roundabout side)'));
+  assert.ok(schuman.includes('Europa building entrance double doors'));
+});
+
+testCase('round 228: glass roof over the Europa atrium (1927 palace to 2016 cube)', () => {
+  assert.ok(schuman.includes('Europa atrium glass roof (between the 1927 palace and the 2016 cube)'));
+});
+
+testCase('round 229: Justus Lipsius entrance canopy + enamel sign', () => {
+  assert.ok(schuman.includes('Justus Lipsius entrance canopy (175 rue de la Loi)'));
+  assert.ok(schuman.includes('Sign - Justus Lipsius (175 rue de la Loi, Council of the EU)'));
+});
+
+testCase('round 230: Charlemagne west-face window grid (60 instanced, 1998 Jahn)', () => {
+  assert.match(schuman, /new THREE\.InstancedMesh\(winGeo, materials\.glass, 60\)/);
+  assert.ok(schuman.includes('Charlemagne west-face window grid (1998 Jahn renovation, 5 floors x 12 bays)'));
+});
+
+testCase('round 231: inner + outer lane rings on the Schuman roundabout carriageway', () => {
+  assert.ok(schuman.includes('Schuman roundabout inner lane ring'));
+  assert.ok(schuman.includes('Schuman roundabout outer lane ring'));
+});
+
+testCase('round 232: SNCB Brussels-Schuman enamel sign + clock disc on the metro kiosk', () => {
+  assert.ok(schuman.includes('Sign - Brussels-Schuman / Brussel-Schuman (SNCB station, rail + metro 1/5)'));
+  assert.ok(schuman.includes('Schuman kiosk clock disc (Brussels-Schuman station)'));
+});
+
+testCase('round 233: two bronze cannon barrels flank the 1908 south hall portico', () => {
+  assert.ok(cinquantenaire.includes('Portico cannon barrel (Girault 1908 south hall portico flank)'));
+  assert.ok(cinquantenaire.includes('Portico cannon carriage'));
+});
+
+testCase('round 234: quoin stacks at the four arcade attic corners (4x4)', () => {
+  assert.ok(cinquantenaire.includes('Attic corner quoin stone'));
+});
+
+testCase('round 235: park map board at the Merode east gate', () => {
+  assert.ok(surroundings.includes('Park map board - plan du Parc du Cinquantenaire (Merode east gate)'));
+});
+
+testCase('round 236: STIB stop signs at the four bus shelters (206/36/61)', () => {
+  assert.match(surroundings, /STIB stop sign - \$\{name\} \(bus 206\/36\/61\)/);
+});
+
+testCase('round 237: playground perimeter fence with a south gate (5 runs)', () => {
+  assert.ok(surroundings.includes('Playground perimeter fence (north run)'));
+  assert.ok(surroundings.includes('Playground perimeter fence (south run east of gate)'));
+});
+
+testCase('round 238: petanque spectator benches + shade tree', () => {
+  assert.ok(surroundings.includes('Petanque spectator bench'));
+  assert.ok(surroundings.includes('Petanque shade tree crown'));
+});
+
+testCase('round 239: Berlaymont roof helipad ring around the cupola', () => {
+  assert.ok(schuman.includes('Berlaymont roof helipad ring (historic helipad, cupola later built over it)'));
+});
+
+testCase('round 240: lamp posts + globes on the Merode east gate piers', () => {
+  assert.ok(surroundings.includes('Merode east gate pier lamp post'));
+  assert.ok(surroundings.includes('Merode east gate pier lamp globe'));
+});

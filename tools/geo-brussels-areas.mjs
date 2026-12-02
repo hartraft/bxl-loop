@@ -220,7 +220,8 @@ const BRUSSELS_ZONES = [
   ['cinquantenaire', 'cinquantenaire', [], null, /Cinquantenaire|Jubelpark/i],
   ['europeanParliament', 'europeanParliament', [], null, /European Parliament|Europees Parlement|Parlement européen/i],
   ['koekelbergBasilica', 'koekelbergBasilica', [], null, /Basilica of the Sacred Heart|Koekelberg/i],
-  ['bourse', 'bourse', [], null, /Palais de la Bourse|Beurspaleis|Bourse de Commerce|Beursgebouw|Beurs van Brussel/i]
+  ['bourse', 'bourse', [], null, /Palais de la Bourse|Beurspaleis|Bourse de Commerce|Beursgebouw|Beurs van Brussel/i],
+  ['gareDuNord', 'gareDuNord', [], null, /Gare du Nord|Brussel-Noord|Brussels-Nord|Noordstation/i]
 ];
 const ZONES = BRUSSELS_ZONES;
 
