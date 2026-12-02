@@ -239,3 +239,9 @@ test('KBR roof parapet + skylights, BOZAR parapet + chimneys', () => {
   assert.ok(mda.includes('KBR roof parapet') && mda.includes('KBR reading-room skylight strip '), 'KBR flat roof dressed');
   assert.ok(mda.includes('BOZAR roof parapet') && mda.includes('BOZAR chimney stack'), 'BOZAR 1928 roofline');
 });
+
+test('SQUARE cube terrace balustrade, revolving door, Coudenberg entrance', () => {
+  assert.equal((mda.match(/SQUARE cube terrace glass balustrade/g) || []).length, 4, 'glass balustrade on all four sides');
+  assert.ok(mda.includes("'SQUARE cube revolving door drum'") && mda.includes("'Revolving door wing '"), 'revolving door at the cube base');
+  assert.ok(mda.includes('Coudenberg entrance canopy'), 'Coudenberg 3-5 street entrance');
+});

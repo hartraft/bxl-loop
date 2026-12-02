@@ -22616,6 +22616,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const potShrub = mesh(g, new THREE.SphereGeometry(0.62, 8, 6), hedge, x, 16.35, 61.0, 'Esplanade planter shrub');
       potShrub.scale.set(1, 0.75, 1);
     }
+    // Glass balustrade around the cube's terrace plinth and the revolving door at
+    // the cube base; plus the Coudenberg street entrance canopy (Coudenberg 3-5).
+    box(g, 0.1, 1.0, 24, -70, 3.0, -61.6, glass, 'SQUARE cube terrace glass balustrade north');
+    box(g, 0.1, 1.0, 24, -70, 3.0, -36.4, glass, 'SQUARE cube terrace glass balustrade south');
+    box(g, 24, 1.0, 0.1, -58.6, 3.0, -49, glass, 'SQUARE cube terrace glass balustrade west');
+    box(g, 24, 1.0, 0.1, -81.4, 3.0, -49, glass, 'SQUARE cube terrace glass balustrade east');
+    cylinder(g, 1.6, 1.6, 2.6, -70, 1.3, -49, blueStone, 20).name = 'SQUARE cube revolving door drum';
+    for (let w = 0; w < 4; w++) {
+      const a = w * Math.PI / 2;
+      box(g, 0.06, 2.4, 1.5, -70 + Math.cos(a) * 1.5, 1.2, -49 + Math.sin(a) * 1.5, glass, 'Revolving door wing ' + (w + 1));
+    }
+    box(g, 7, 0.3, 4.5, 56, 2.8, 40, blueStone, 'Coudenberg entrance canopy');
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
