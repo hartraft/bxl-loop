@@ -22628,6 +22628,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.06, 2.4, 1.5, -70 + Math.cos(a) * 1.5, 1.2, -49 + Math.sin(a) * 1.5, glass, 'Revolving door wing ' + (w + 1));
     }
     box(g, 7, 0.3, 4.5, 56, 2.8, 40, blueStone, 'Coudenberg entrance canopy');
+    // Stone gate piers with lantern globes flanking both garden mouths.
+    for (const z of [58, -62]) for (const side of [-1, 1]) {
+      box(g, 1.1, 2.4, 1.1, side * 11, 1.2, z, blueStone, 'Garden gate pier');
+      mesh(g, new THREE.SphereGeometry(0.38, 10, 8), glowGlass, side * 11, 2.75, z, 'Gate pier lantern globe');
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

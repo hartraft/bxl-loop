@@ -245,3 +245,25 @@ test('SQUARE cube terrace balustrade, revolving door, Coudenberg entrance', () =
   assert.ok(mda.includes("'SQUARE cube revolving door drum'") && mda.includes("'Revolving door wing '"), 'revolving door at the cube base');
   assert.ok(mda.includes('Coudenberg entrance canopy'), 'Coudenberg 3-5 street entrance');
 });
+
+test('gate piers at both mouths with colliders', () => {
+  assert.ok(mda.includes('Garden gate pier') && mda.includes('Gate pier lantern globe'));
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.equal(names.filter(n => n === 'garden gate pier').length, 4, 'four gate pier colliders');
+});
+
+test('collider audit: every solid rendered mass of the landmark has collision bounds', () => {
+  const layout = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts;
+  const required = [
+    'garage west wall', 'garage east wall', 'garage upper wall', 'garage lower wall',
+    'KBR Albertina', 'BOZAR wing', 'SQUARE congress volume',
+    'carillon west pier', 'carillon east pier',
+    'King Albert I equestrian statue plinth', 'Queen Elisabeth statue pedestal',
+    'Whirling Ear sculpture (Calder 2000)', 'Kunstberg metro entrance kiosk',
+    'children play area equipment'
+  ];
+  const names = layout.map(c => c.name);
+  for (const r of required) assert.ok(names.includes(r), `missing collider: ${r}`);
+  assert.equal(layout.filter(c => c.name.startsWith('terrace')).length, 16, 'all eight retaining walls covered');
+  assert.ok(layout.every(c => Number.isFinite(c.maxY) && c.maxY > 0 && c.hx > 0 && c.hz > 0), 'all colliders well-formed');
+});

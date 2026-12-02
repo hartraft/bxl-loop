@@ -142,7 +142,11 @@ const montDesArts = [
   // Children's play area on the lowest terrace (off the central corridor).
   { name: 'children play area equipment', x: -26, z: -40, hx: 5, hz: 3, maxY: 3.3 },
   // The two abstract sculptures flanking the esplanade fountain.
-  ...[-1, 1].map(side => ({ name: 'esplanade abstract sculpture plinth', x: side * 22, z: 50, hx: 1.8, hz: 1.8, maxY: 19.2 }))
+  ...[-1, 1].map(side => ({ name: 'esplanade abstract sculpture plinth', x: side * 22, z: 50, hx: 1.8, hz: 1.8, maxY: 19.2 })),
+  // Stone gate piers flanking both garden mouths.
+  ...[58, -62].flatMap(z => [-1, 1].map(side => ({
+    name: 'garden gate pier', x: side * 11, z, hx: 0.6, hz: 0.6, maxY: 2.4
+  })))
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.
