@@ -228,3 +228,9 @@ test('terrace drainage, apron bollard lights, Ravenstein entrance', () => {
   assert.ok(mda.includes('Apron bollard light glow') && mda.includes('glowGlass'), 'lit bollard row on the Albertine apron');
   assert.ok(mda.includes('Ravenstein entrance canopy'), '2 rue Ravenstein entrance canopy');
 });
+
+test('fountain radial inlay and esplanade planters', () => {
+  assert.ok(mda.includes("fan.name = 'Fountain terrace radial inlay fan'"), '24-sett radial inlay around the fountain');
+  assert.ok(mda.includes('Math.cos(a) * 12.5, 12.92, 27 + Math.sin(a) * 12.5'), 'inlay sits on the fountain terrace level');
+  assert.ok(mda.includes('Esplanade planter shrub'), 'terracotta planters with clipped shrubs on the parapet');
+});

@@ -22588,6 +22588,28 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // The Ravenstein street entrance (2 rue Ravenstein) with its sand-rose hall canopy.
     box(g, 8, 0.3, 5, -70, 3.6, -56.5, blueStone, 'Ravenstein entrance canopy');
     for (const side of [-1, 1]) cylinder(g, 0.1, 0.1, 3.6, -70 + side * 3.6, 1.8, -56.5, lamp, 8);
+    // Radial paving inlay in the esplanade around the great fountain (fan of setts).
+    const fanCount = 24;
+    const fan = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.06, 2.6), materials.pavingEdge, fanCount);
+    const fd = new THREE.Object3D();
+    for (let k = 0; k < fanCount; k++) {
+      const a = k * Math.PI * 2 / fanCount;
+      fd.position.set(Math.cos(a) * 12.5, 12.92, 27 + Math.sin(a) * 12.5);
+      fd.rotation.y = -a;
+      fd.updateMatrix();
+      fan.setMatrixAt(k, fd.matrix);
+    }
+    fan.count = fanCount;
+    fan.name = 'Fountain terrace radial inlay fan';
+    fan.receiveShadow = true;
+    g.add(fan);
+    // Terracotta planter pots with clipped shrubs along the esplanade parapet.
+    for (let i = 0; i < 6; i++) {
+      const x = -25 + i * 10;
+      cylinder(g, 0.42, 0.34, 0.7, x, 15.65, 61.0, materials.canvas, 10); // pot
+      const potShrub = mesh(g, new THREE.SphereGeometry(0.62, 8, 6), hedge, x, 16.35, 61.0, 'Esplanade planter shrub');
+      potShrub.scale.set(1, 0.75, 1);
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
