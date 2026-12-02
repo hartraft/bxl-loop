@@ -22243,6 +22243,25 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // The planting rests on a 1.40 m soil layer over a drainage fill on the concrete slab
     // covering the Albertine car park (the real suspended-garden build-up).
     box(g, 86, 0.55, 17, 0, 15.0, 53, limestone, 'Upper Mont des Arts esplanade');
+    // The esplanade is paved in granite setts laid in courses: one instanced row mesh.
+    const settCount = 34;
+    const setts = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.07, 0.42), blueStone, settCount);
+    const sd = new THREE.Object3D();
+    for (let k = 0; k < settCount; k++) {
+      const col = k % 17, row = Math.floor(k / 17);
+      sd.position.set(-42 + col * 2.45 + (row % 2) * 1.2, 15.31, 45.3 + row * 0.44);
+      sd.updateMatrix();
+      setts.setMatrixAt(k, sd.matrix);
+    }
+    setts.count = settCount;
+    setts.name = 'Esplanade granite sett courses';
+    setts.receiveShadow = true;
+    g.add(setts);
+    // Kerb along the esplanade's lower-city edge and drainage gully grates at the corners.
+    box(g, 87, 0.3, 0.5, 0, 15.1, 61.4, blueStone, 'Esplanade edge kerb');
+    for (const side of [-1, 1]) {
+      box(g, 1.4, 0.08, 0.7, side * 41, 15.3, 46, materials.pavingEdge, 'Esplanade drainage gully grate');
+    }
     const fountainY = 11.69; // basin underside meets the second terrace paving at y=11.24
     cylinder(g, 9.2, 9.8, 0.9, 0, fountainY, 27, blueStone, 48);
     cylinder(g, 7.8, 7.8, 0.16, 0, fountainY + 0.48, 27, water, 48);
@@ -22464,6 +22483,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.45, 0.45, 3.2, x, 2.1, -63.5, limestone, 10);
       const arch = mesh(g, new THREE.TorusGeometry(1.6, 0.18, 8, 18, Math.PI), limestone, x, 3.7, -63.5, 'Galerie Ravenstein arch ring ' + (++ravRing));
       arch.rotation.y = Math.PI / 2;
+    }
+    // Enamel-blue Brussels street-name plates at both garden mouths (Mont des Arts /
+    // Kunstberg), mounted on the entrance bollards' posts.
+    for (const side of [-1, 1]) {
+      const plate = box(g, 1.6, 0.28, 0.05, side * 8, 1.75, 58, materials.enamelBlue, 'Mont des Arts enamel street-name plate');
+      plate.rotation.y = 0;
+      const plate2 = box(g, 1.6, 0.28, 0.05, side * 8, 1.75, -62, materials.enamelBlue, 'Kunstberg enamel street-name plate');
+      plate2.rotation.y = Math.PI;
     }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });

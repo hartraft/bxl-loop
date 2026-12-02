@@ -173,3 +173,10 @@ test('terrace decks carry instanced paving joints and tactile stair-head strips'
   assert.ok(mda.includes("joints.name = 'Terrace paving joint row'"));
   assert.ok(mda.includes("'Tactile paving strip at stair head'"));
 });
+
+test('esplanade paving, drainage and bilingual street-name plates', () => {
+  assert.ok(mda.includes("setts.name = 'Esplanade granite sett courses'"), 'instanced granite sett courses');
+  assert.ok(mda.includes("'Esplanade edge kerb'") && mda.includes('Esplanade drainage gully grate'));
+  assert.ok(mda.includes('Mont des Arts enamel street-name plate') && mda.includes('Kunstberg enamel street-name plate'),
+    'bilingual enamel plates at both garden mouths');
+});
