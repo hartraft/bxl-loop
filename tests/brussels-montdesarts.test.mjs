@@ -195,6 +195,7 @@ test('KBR colonnade + entrance and BOZAR window registers', () => {
   assert.ok(mda.includes('for (let i = 0; i < 8; i++)') && mda.includes('colonnade pier'), 'KBR colonnaded walk piers');
   assert.ok(mda.includes('KBR colonnade arch ring '), 'round arches between the piers');
   assert.ok(mda.includes('KBR main entrance recess') && mda.includes('KBR entrance canopy'));
-  assert.ok(mda.includes('BOZAR arched window f1 b1') && mda.includes('BOZAR arched window f2 b8'), 'two window registers, 8 bays');
+  assert.ok(mda.includes("'BOZAR arched window f' + (floor + 1) + ' b' + (i + 1)") && mda.includes('for (let floor = 0; floor < 2; floor++) for (let i = 0; i < 8; i++)'),
+    'two window registers, 8 bays');
   assert.ok(mda.includes('SQUARE terrace entrance canopy'), 'the upper terrace access canopy');
 });
