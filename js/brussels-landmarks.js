@@ -44309,6 +44309,1584 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         g.add(im);
       }
     }
+    // Fidelity batch 2001-2050: side facade cornice dentils per dentil (west rue Henri Maus / east rue de la Bourse), 1.04 m spacing
+    // A001/31241 (corniches denticulees sur toutes les facades); reflexcity.net (facades ajourees a arcades)
+    {
+      const arr0_2001_0 = [
+        // Round 2001: side cornice dentil 1/50 on the west (rue Henri Maus) face at z=-40.00
+        [-53.15, 23.28, -40],
+        // Round 2002: side cornice dentil 2/50 on the west (rue Henri Maus) face at z=-38.96
+        [-53.15, 23.28, -38.96],
+        // Round 2003: side cornice dentil 3/50 on the west (rue Henri Maus) face at z=-37.92
+        [-53.15, 23.28, -37.92],
+        // Round 2004: side cornice dentil 4/50 on the west (rue Henri Maus) face at z=-36.88
+        [-53.15, 23.28, -36.88],
+        // Round 2005: side cornice dentil 5/50 on the west (rue Henri Maus) face at z=-35.84
+        [-53.15, 23.28, -35.84],
+        // Round 2006: side cornice dentil 6/50 on the west (rue Henri Maus) face at z=-34.80
+        [-53.15, 23.28, -34.8],
+        // Round 2007: side cornice dentil 7/50 on the west (rue Henri Maus) face at z=-33.76
+        [-53.15, 23.28, -33.76],
+        // Round 2008: side cornice dentil 8/50 on the west (rue Henri Maus) face at z=-32.72
+        [-53.15, 23.28, -32.72],
+        // Round 2009: side cornice dentil 9/50 on the west (rue Henri Maus) face at z=-31.68
+        [-53.15, 23.28, -31.68],
+        // Round 2010: side cornice dentil 10/50 on the west (rue Henri Maus) face at z=-30.64
+        [-53.15, 23.28, -30.64],
+        // Round 2011: side cornice dentil 11/50 on the west (rue Henri Maus) face at z=-29.60
+        [-53.15, 23.28, -29.6],
+        // Round 2012: side cornice dentil 12/50 on the west (rue Henri Maus) face at z=-28.56
+        [-53.15, 23.28, -28.56],
+        // Round 2013: side cornice dentil 13/50 on the west (rue Henri Maus) face at z=-27.52
+        [-53.15, 23.28, -27.52],
+        // Round 2014: side cornice dentil 14/50 on the west (rue Henri Maus) face at z=-26.48
+        [-53.15, 23.28, -26.48],
+        // Round 2015: side cornice dentil 15/50 on the west (rue Henri Maus) face at z=-25.44
+        [-53.15, 23.28, -25.44],
+        // Round 2016: side cornice dentil 16/50 on the west (rue Henri Maus) face at z=-24.40
+        [-53.15, 23.28, -24.4],
+        // Round 2017: side cornice dentil 17/50 on the west (rue Henri Maus) face at z=-23.36
+        [-53.15, 23.28, -23.36],
+        // Round 2018: side cornice dentil 18/50 on the west (rue Henri Maus) face at z=-22.32
+        [-53.15, 23.28, -22.32],
+        // Round 2019: side cornice dentil 19/50 on the west (rue Henri Maus) face at z=-21.28
+        [-53.15, 23.28, -21.28],
+        // Round 2020: side cornice dentil 20/50 on the west (rue Henri Maus) face at z=-20.24
+        [-53.15, 23.28, -20.24],
+        // Round 2021: side cornice dentil 21/50 on the west (rue Henri Maus) face at z=-19.20
+        [-53.15, 23.28, -19.2],
+        // Round 2022: side cornice dentil 22/50 on the west (rue Henri Maus) face at z=-18.16
+        [-53.15, 23.28, -18.16],
+        // Round 2023: side cornice dentil 23/50 on the west (rue Henri Maus) face at z=-17.12
+        [-53.15, 23.28, -17.12],
+        // Round 2024: side cornice dentil 24/50 on the west (rue Henri Maus) face at z=-16.08
+        [-53.15, 23.28, -16.08],
+        // Round 2025: side cornice dentil 25/50 on the west (rue Henri Maus) face at z=-15.04
+        [-53.15, 23.28, -15.04],
+        // Round 2026: side cornice dentil 26/50 on the west (rue Henri Maus) face at z=-14.00
+        [-53.15, 23.28, -14],
+        // Round 2027: side cornice dentil 27/50 on the west (rue Henri Maus) face at z=-12.96
+        [-53.15, 23.28, -12.96],
+        // Round 2028: side cornice dentil 28/50 on the west (rue Henri Maus) face at z=-11.92
+        [-53.15, 23.28, -11.92],
+        // Round 2029: side cornice dentil 29/50 on the west (rue Henri Maus) face at z=-10.88
+        [-53.15, 23.28, -10.88],
+        // Round 2030: side cornice dentil 30/50 on the west (rue Henri Maus) face at z=-9.84
+        [-53.15, 23.28, -9.84],
+        // Round 2031: side cornice dentil 31/50 on the west (rue Henri Maus) face at z=-8.80
+        [-53.15, 23.28, -8.8],
+        // Round 2032: side cornice dentil 32/50 on the west (rue Henri Maus) face at z=-7.76
+        [-53.15, 23.28, -7.76],
+        // Round 2033: side cornice dentil 33/50 on the west (rue Henri Maus) face at z=-6.72
+        [-53.15, 23.28, -6.72],
+        // Round 2034: side cornice dentil 34/50 on the west (rue Henri Maus) face at z=-5.68
+        [-53.15, 23.28, -5.68],
+        // Round 2035: side cornice dentil 35/50 on the west (rue Henri Maus) face at z=-4.64
+        [-53.15, 23.28, -4.64],
+        // Round 2036: side cornice dentil 36/50 on the west (rue Henri Maus) face at z=-3.60
+        [-53.15, 23.28, -3.6],
+        // Round 2037: side cornice dentil 37/50 on the west (rue Henri Maus) face at z=-2.56
+        [-53.15, 23.28, -2.56],
+        // Round 2038: side cornice dentil 38/50 on the west (rue Henri Maus) face at z=-1.52
+        [-53.15, 23.28, -1.52],
+        // Round 2039: side cornice dentil 39/50 on the west (rue Henri Maus) face at z=-0.48
+        [-53.15, 23.28, -0.48],
+        // Round 2040: side cornice dentil 40/50 on the west (rue Henri Maus) face at z=0.56
+        [-53.15, 23.28, 0.56],
+        // Round 2041: side cornice dentil 41/50 on the west (rue Henri Maus) face at z=1.60
+        [-53.15, 23.28, 1.6],
+        // Round 2042: side cornice dentil 42/50 on the west (rue Henri Maus) face at z=2.64
+        [-53.15, 23.28, 2.64],
+        // Round 2043: side cornice dentil 43/50 on the west (rue Henri Maus) face at z=3.68
+        [-53.15, 23.28, 3.68],
+        // Round 2044: side cornice dentil 44/50 on the west (rue Henri Maus) face at z=4.72
+        [-53.15, 23.28, 4.72],
+        // Round 2045: side cornice dentil 45/50 on the west (rue Henri Maus) face at z=5.76
+        [-53.15, 23.28, 5.76],
+        // Round 2046: side cornice dentil 46/50 on the west (rue Henri Maus) face at z=6.80
+        [-53.15, 23.28, 6.8],
+        // Round 2047: side cornice dentil 47/50 on the west (rue Henri Maus) face at z=7.84
+        [-53.15, 23.28, 7.84],
+        // Round 2048: side cornice dentil 48/50 on the west (rue Henri Maus) face at z=8.88
+        [-53.15, 23.28, 8.88],
+        // Round 2049: side cornice dentil 49/50 on the west (rue Henri Maus) face at z=9.92
+        [-53.15, 23.28, 9.92],
+        // Round 2050: side cornice dentil 50/50 on the west (rue Henri Maus) face at z=10.96
+        [-53.15, 23.28, 10.96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr0_2001_0.length);
+        const dummy = new THREE.Object3D();
+        arr0_2001_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr0_2001_0.length;
+        im.name = 'Bourse side cornice dentils west/east (denticules)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2051-2100: side facade cornice dentils per dentil (west rue Henri Maus / east rue de la Bourse), 1.04 m spacing
+    // A001/31241 (corniches denticulees sur toutes les facades); reflexcity.net (facades ajourees a arcades)
+    {
+      const arr0_2051_0 = [
+        // Round 2051: side cornice dentil 1/50 on the east (rue de la Bourse) face at z=-40.00
+        [53.15, 23.28, -40],
+        // Round 2052: side cornice dentil 2/50 on the east (rue de la Bourse) face at z=-38.96
+        [53.15, 23.28, -38.96],
+        // Round 2053: side cornice dentil 3/50 on the east (rue de la Bourse) face at z=-37.92
+        [53.15, 23.28, -37.92],
+        // Round 2054: side cornice dentil 4/50 on the east (rue de la Bourse) face at z=-36.88
+        [53.15, 23.28, -36.88],
+        // Round 2055: side cornice dentil 5/50 on the east (rue de la Bourse) face at z=-35.84
+        [53.15, 23.28, -35.84],
+        // Round 2056: side cornice dentil 6/50 on the east (rue de la Bourse) face at z=-34.80
+        [53.15, 23.28, -34.8],
+        // Round 2057: side cornice dentil 7/50 on the east (rue de la Bourse) face at z=-33.76
+        [53.15, 23.28, -33.76],
+        // Round 2058: side cornice dentil 8/50 on the east (rue de la Bourse) face at z=-32.72
+        [53.15, 23.28, -32.72],
+        // Round 2059: side cornice dentil 9/50 on the east (rue de la Bourse) face at z=-31.68
+        [53.15, 23.28, -31.68],
+        // Round 2060: side cornice dentil 10/50 on the east (rue de la Bourse) face at z=-30.64
+        [53.15, 23.28, -30.64],
+        // Round 2061: side cornice dentil 11/50 on the east (rue de la Bourse) face at z=-29.60
+        [53.15, 23.28, -29.6],
+        // Round 2062: side cornice dentil 12/50 on the east (rue de la Bourse) face at z=-28.56
+        [53.15, 23.28, -28.56],
+        // Round 2063: side cornice dentil 13/50 on the east (rue de la Bourse) face at z=-27.52
+        [53.15, 23.28, -27.52],
+        // Round 2064: side cornice dentil 14/50 on the east (rue de la Bourse) face at z=-26.48
+        [53.15, 23.28, -26.48],
+        // Round 2065: side cornice dentil 15/50 on the east (rue de la Bourse) face at z=-25.44
+        [53.15, 23.28, -25.44],
+        // Round 2066: side cornice dentil 16/50 on the east (rue de la Bourse) face at z=-24.40
+        [53.15, 23.28, -24.4],
+        // Round 2067: side cornice dentil 17/50 on the east (rue de la Bourse) face at z=-23.36
+        [53.15, 23.28, -23.36],
+        // Round 2068: side cornice dentil 18/50 on the east (rue de la Bourse) face at z=-22.32
+        [53.15, 23.28, -22.32],
+        // Round 2069: side cornice dentil 19/50 on the east (rue de la Bourse) face at z=-21.28
+        [53.15, 23.28, -21.28],
+        // Round 2070: side cornice dentil 20/50 on the east (rue de la Bourse) face at z=-20.24
+        [53.15, 23.28, -20.24],
+        // Round 2071: side cornice dentil 21/50 on the east (rue de la Bourse) face at z=-19.20
+        [53.15, 23.28, -19.2],
+        // Round 2072: side cornice dentil 22/50 on the east (rue de la Bourse) face at z=-18.16
+        [53.15, 23.28, -18.16],
+        // Round 2073: side cornice dentil 23/50 on the east (rue de la Bourse) face at z=-17.12
+        [53.15, 23.28, -17.12],
+        // Round 2074: side cornice dentil 24/50 on the east (rue de la Bourse) face at z=-16.08
+        [53.15, 23.28, -16.08],
+        // Round 2075: side cornice dentil 25/50 on the east (rue de la Bourse) face at z=-15.04
+        [53.15, 23.28, -15.04],
+        // Round 2076: side cornice dentil 26/50 on the east (rue de la Bourse) face at z=-14.00
+        [53.15, 23.28, -14],
+        // Round 2077: side cornice dentil 27/50 on the east (rue de la Bourse) face at z=-12.96
+        [53.15, 23.28, -12.96],
+        // Round 2078: side cornice dentil 28/50 on the east (rue de la Bourse) face at z=-11.92
+        [53.15, 23.28, -11.92],
+        // Round 2079: side cornice dentil 29/50 on the east (rue de la Bourse) face at z=-10.88
+        [53.15, 23.28, -10.88],
+        // Round 2080: side cornice dentil 30/50 on the east (rue de la Bourse) face at z=-9.84
+        [53.15, 23.28, -9.84],
+        // Round 2081: side cornice dentil 31/50 on the east (rue de la Bourse) face at z=-8.80
+        [53.15, 23.28, -8.8],
+        // Round 2082: side cornice dentil 32/50 on the east (rue de la Bourse) face at z=-7.76
+        [53.15, 23.28, -7.76],
+        // Round 2083: side cornice dentil 33/50 on the east (rue de la Bourse) face at z=-6.72
+        [53.15, 23.28, -6.72],
+        // Round 2084: side cornice dentil 34/50 on the east (rue de la Bourse) face at z=-5.68
+        [53.15, 23.28, -5.68],
+        // Round 2085: side cornice dentil 35/50 on the east (rue de la Bourse) face at z=-4.64
+        [53.15, 23.28, -4.64],
+        // Round 2086: side cornice dentil 36/50 on the east (rue de la Bourse) face at z=-3.60
+        [53.15, 23.28, -3.6],
+        // Round 2087: side cornice dentil 37/50 on the east (rue de la Bourse) face at z=-2.56
+        [53.15, 23.28, -2.56],
+        // Round 2088: side cornice dentil 38/50 on the east (rue de la Bourse) face at z=-1.52
+        [53.15, 23.28, -1.52],
+        // Round 2089: side cornice dentil 39/50 on the east (rue de la Bourse) face at z=-0.48
+        [53.15, 23.28, -0.48],
+        // Round 2090: side cornice dentil 40/50 on the east (rue de la Bourse) face at z=0.56
+        [53.15, 23.28, 0.56],
+        // Round 2091: side cornice dentil 41/50 on the east (rue de la Bourse) face at z=1.60
+        [53.15, 23.28, 1.6],
+        // Round 2092: side cornice dentil 42/50 on the east (rue de la Bourse) face at z=2.64
+        [53.15, 23.28, 2.64],
+        // Round 2093: side cornice dentil 43/50 on the east (rue de la Bourse) face at z=3.68
+        [53.15, 23.28, 3.68],
+        // Round 2094: side cornice dentil 44/50 on the east (rue de la Bourse) face at z=4.72
+        [53.15, 23.28, 4.72],
+        // Round 2095: side cornice dentil 45/50 on the east (rue de la Bourse) face at z=5.76
+        [53.15, 23.28, 5.76],
+        // Round 2096: side cornice dentil 46/50 on the east (rue de la Bourse) face at z=6.80
+        [53.15, 23.28, 6.8],
+        // Round 2097: side cornice dentil 47/50 on the east (rue de la Bourse) face at z=7.84
+        [53.15, 23.28, 7.84],
+        // Round 2098: side cornice dentil 48/50 on the east (rue de la Bourse) face at z=8.88
+        [53.15, 23.28, 8.88],
+        // Round 2099: side cornice dentil 49/50 on the east (rue de la Bourse) face at z=9.92
+        [53.15, 23.28, 9.92],
+        // Round 2100: side cornice dentil 50/50 on the east (rue de la Bourse) face at z=10.96
+        [53.15, 23.28, 10.96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr0_2051_0.length);
+        const dummy = new THREE.Object3D();
+        arr0_2051_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr0_2051_0.length;
+        im.name = 'Bourse side cornice dentils west/east (denticules)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2101-2150: rear facade cornice dentils per dentil (rue du Midi side)
+    // A001/31241 (facade arriere rue du Midi cantonnee de pilastres, corniche denticulee)
+    {
+      const arr1_2101_0 = [
+        // Round 2101: rear cornice dentil 1/60 at x=-51.48
+        [-51.48, 23.28, -41.15],
+        // Round 2102: rear cornice dentil 2/60 at x=-50.44
+        [-50.44, 23.28, -41.15],
+        // Round 2103: rear cornice dentil 3/60 at x=-49.40
+        [-49.4, 23.28, -41.15],
+        // Round 2104: rear cornice dentil 4/60 at x=-48.36
+        [-48.36, 23.28, -41.15],
+        // Round 2105: rear cornice dentil 5/60 at x=-47.32
+        [-47.32, 23.28, -41.15],
+        // Round 2106: rear cornice dentil 6/60 at x=-46.28
+        [-46.28, 23.28, -41.15],
+        // Round 2107: rear cornice dentil 7/60 at x=-45.24
+        [-45.24, 23.28, -41.15],
+        // Round 2108: rear cornice dentil 8/60 at x=-44.20
+        [-44.2, 23.28, -41.15],
+        // Round 2109: rear cornice dentil 9/60 at x=-43.16
+        [-43.16, 23.28, -41.15],
+        // Round 2110: rear cornice dentil 10/60 at x=-42.12
+        [-42.12, 23.28, -41.15],
+        // Round 2111: rear cornice dentil 11/60 at x=-41.08
+        [-41.08, 23.28, -41.15],
+        // Round 2112: rear cornice dentil 12/60 at x=-40.04
+        [-40.04, 23.28, -41.15],
+        // Round 2113: rear cornice dentil 13/60 at x=-39.00
+        [-39, 23.28, -41.15],
+        // Round 2114: rear cornice dentil 14/60 at x=-37.96
+        [-37.96, 23.28, -41.15],
+        // Round 2115: rear cornice dentil 15/60 at x=-36.92
+        [-36.92, 23.28, -41.15],
+        // Round 2116: rear cornice dentil 16/60 at x=-35.88
+        [-35.88, 23.28, -41.15],
+        // Round 2117: rear cornice dentil 17/60 at x=-34.84
+        [-34.84, 23.28, -41.15],
+        // Round 2118: rear cornice dentil 18/60 at x=-33.80
+        [-33.8, 23.28, -41.15],
+        // Round 2119: rear cornice dentil 19/60 at x=-32.76
+        [-32.76, 23.28, -41.15],
+        // Round 2120: rear cornice dentil 20/60 at x=-31.72
+        [-31.72, 23.28, -41.15],
+        // Round 2121: rear cornice dentil 21/60 at x=-30.68
+        [-30.68, 23.28, -41.15],
+        // Round 2122: rear cornice dentil 22/60 at x=-29.64
+        [-29.64, 23.28, -41.15],
+        // Round 2123: rear cornice dentil 23/60 at x=-28.60
+        [-28.6, 23.28, -41.15],
+        // Round 2124: rear cornice dentil 24/60 at x=-27.56
+        [-27.56, 23.28, -41.15],
+        // Round 2125: rear cornice dentil 25/60 at x=-26.52
+        [-26.52, 23.28, -41.15],
+        // Round 2126: rear cornice dentil 26/60 at x=-25.48
+        [-25.48, 23.28, -41.15],
+        // Round 2127: rear cornice dentil 27/60 at x=-24.44
+        [-24.44, 23.28, -41.15],
+        // Round 2128: rear cornice dentil 28/60 at x=-23.40
+        [-23.4, 23.28, -41.15],
+        // Round 2129: rear cornice dentil 29/60 at x=-22.36
+        [-22.36, 23.28, -41.15],
+        // Round 2130: rear cornice dentil 30/60 at x=-21.32
+        [-21.32, 23.28, -41.15],
+        // Round 2131: rear cornice dentil 31/60 at x=-20.28
+        [-20.28, 23.28, -41.15],
+        // Round 2132: rear cornice dentil 32/60 at x=-19.24
+        [-19.24, 23.28, -41.15],
+        // Round 2133: rear cornice dentil 33/60 at x=-18.20
+        [-18.2, 23.28, -41.15],
+        // Round 2134: rear cornice dentil 34/60 at x=-17.16
+        [-17.16, 23.28, -41.15],
+        // Round 2135: rear cornice dentil 35/60 at x=-16.12
+        [-16.12, 23.28, -41.15],
+        // Round 2136: rear cornice dentil 36/60 at x=-15.08
+        [-15.08, 23.28, -41.15],
+        // Round 2137: rear cornice dentil 37/60 at x=-14.04
+        [-14.04, 23.28, -41.15],
+        // Round 2138: rear cornice dentil 38/60 at x=-13.00
+        [-13, 23.28, -41.15],
+        // Round 2139: rear cornice dentil 39/60 at x=-11.96
+        [-11.96, 23.28, -41.15],
+        // Round 2140: rear cornice dentil 40/60 at x=-10.92
+        [-10.92, 23.28, -41.15],
+        // Round 2141: rear cornice dentil 41/60 at x=-9.88
+        [-9.88, 23.28, -41.15],
+        // Round 2142: rear cornice dentil 42/60 at x=-8.84
+        [-8.84, 23.28, -41.15],
+        // Round 2143: rear cornice dentil 43/60 at x=-7.80
+        [-7.8, 23.28, -41.15],
+        // Round 2144: rear cornice dentil 44/60 at x=-6.76
+        [-6.76, 23.28, -41.15],
+        // Round 2145: rear cornice dentil 45/60 at x=-5.72
+        [-5.72, 23.28, -41.15],
+        // Round 2146: rear cornice dentil 46/60 at x=-4.68
+        [-4.68, 23.28, -41.15],
+        // Round 2147: rear cornice dentil 47/60 at x=-3.64
+        [-3.64, 23.28, -41.15],
+        // Round 2148: rear cornice dentil 48/60 at x=-2.60
+        [-2.6, 23.28, -41.15],
+        // Round 2149: rear cornice dentil 49/60 at x=-1.56
+        [-1.56, 23.28, -41.15],
+        // Round 2150: rear cornice dentil 50/60 at x=-0.52
+        [-0.52, 23.28, -41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr1_2101_0.length);
+        const dummy = new THREE.Object3D();
+        arr1_2101_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr1_2101_0.length;
+        im.name = 'Bourse rear cornice dentils (denticules, rue du Midi)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2151-2200: rear facade cornice dentils per dentil (rue du Midi side)
+    // A001/31241 (facade arriere rue du Midi cantonnee de pilastres, corniche denticulee)
+    {
+      const arr1_2151_0 = [
+        // Round 2151: rear cornice dentil 51/60 at x=0.52
+        [0.52, 23.28, -41.15],
+        // Round 2152: rear cornice dentil 52/60 at x=1.56
+        [1.56, 23.28, -41.15],
+        // Round 2153: rear cornice dentil 53/60 at x=2.60
+        [2.6, 23.28, -41.15],
+        // Round 2154: rear cornice dentil 54/60 at x=3.64
+        [3.64, 23.28, -41.15],
+        // Round 2155: rear cornice dentil 55/60 at x=4.68
+        [4.68, 23.28, -41.15],
+        // Round 2156: rear cornice dentil 56/60 at x=5.72
+        [5.72, 23.28, -41.15],
+        // Round 2157: rear cornice dentil 57/60 at x=6.76
+        [6.76, 23.28, -41.15],
+        // Round 2158: rear cornice dentil 58/60 at x=7.80
+        [7.8, 23.28, -41.15],
+        // Round 2159: rear cornice dentil 59/60 at x=8.84
+        [8.84, 23.28, -41.15],
+        // Round 2160: rear cornice dentil 60/60 at x=9.88
+        [9.88, 23.28, -41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.26, 0.26), materials.warmStone, arr1_2151_0.length);
+        const dummy = new THREE.Object3D();
+        arr1_2151_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr1_2151_0.length;
+        im.name = 'Bourse rear cornice dentils (denticules, rue du Midi)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr2_2151_1 = [
+        // Round 2161: modillion 1/30 on the west cornice at z=-40.0
+        [-53.2, 23, -40],
+        // Round 2162: modillion 2/30 on the west cornice at z=-37.2
+        [-53.2, 23, -37.24],
+        // Round 2163: modillion 3/30 on the west cornice at z=-34.5
+        [-53.2, 23, -34.48],
+        // Round 2164: modillion 4/30 on the west cornice at z=-31.7
+        [-53.2, 23, -31.72],
+        // Round 2165: modillion 5/30 on the west cornice at z=-29.0
+        [-53.2, 23, -28.96],
+        // Round 2166: modillion 6/30 on the west cornice at z=-26.2
+        [-53.2, 23, -26.2],
+        // Round 2167: modillion 7/30 on the west cornice at z=-23.4
+        [-53.2, 23, -23.44],
+        // Round 2168: modillion 8/30 on the west cornice at z=-20.7
+        [-53.2, 23, -20.68],
+        // Round 2169: modillion 9/30 on the west cornice at z=-17.9
+        [-53.2, 23, -17.92],
+        // Round 2170: modillion 10/30 on the west cornice at z=-15.2
+        [-53.2, 23, -15.16],
+        // Round 2171: modillion 11/30 on the west cornice at z=-12.4
+        [-53.2, 23, -12.4],
+        // Round 2172: modillion 12/30 on the west cornice at z=-9.6
+        [-53.2, 23, -9.64],
+        // Round 2173: modillion 13/30 on the west cornice at z=-6.9
+        [-53.2, 23, -6.88],
+        // Round 2174: modillion 14/30 on the west cornice at z=-4.1
+        [-53.2, 23, -4.12],
+        // Round 2175: modillion 15/30 on the west cornice at z=-1.4
+        [-53.2, 23, -1.36],
+        // Round 2176: modillion 16/30 on the west cornice at z=1.4
+        [-53.2, 23, 1.4],
+        // Round 2177: modillion 17/30 on the west cornice at z=4.2
+        [-53.2, 23, 4.16],
+        // Round 2178: modillion 18/30 on the west cornice at z=6.9
+        [-53.2, 23, 6.92],
+        // Round 2179: modillion 19/30 on the west cornice at z=9.7
+        [-53.2, 23, 9.68],
+        // Round 2180: modillion 20/30 on the west cornice at z=12.4
+        [-53.2, 23, 12.44],
+        // Round 2181: modillion 21/30 on the west cornice at z=15.2
+        [-53.2, 23, 15.2],
+        // Round 2182: modillion 22/30 on the west cornice at z=18.0
+        [-53.2, 23, 17.96],
+        // Round 2183: modillion 23/30 on the west cornice at z=20.7
+        [-53.2, 23, 20.72],
+        // Round 2184: modillion 24/30 on the west cornice at z=23.5
+        [-53.2, 23, 23.48],
+        // Round 2185: modillion 25/30 on the west cornice at z=26.2
+        [-53.2, 23, 26.24],
+        // Round 2186: modillion 26/30 on the west cornice at z=29.0
+        [-53.2, 23, 29],
+        // Round 2187: modillion 27/30 on the west cornice at z=31.8
+        [-53.2, 23, 31.76],
+        // Round 2188: modillion 28/30 on the west cornice at z=34.5
+        [-53.2, 23, 34.52],
+        // Round 2189: modillion 29/30 on the west cornice at z=37.3
+        [-53.2, 23, 37.28],
+        // Round 2190: modillion 30/30 on the west cornice at z=40.0
+        [-53.2, 23, 40.04],
+        // Round 2191: modillion 1/30 on the east cornice at z=-40.0
+        [53.2, 23, -40],
+        // Round 2192: modillion 2/30 on the east cornice at z=-37.2
+        [53.2, 23, -37.24],
+        // Round 2193: modillion 3/30 on the east cornice at z=-34.5
+        [53.2, 23, -34.48],
+        // Round 2194: modillion 4/30 on the east cornice at z=-31.7
+        [53.2, 23, -31.72],
+        // Round 2195: modillion 5/30 on the east cornice at z=-29.0
+        [53.2, 23, -28.96],
+        // Round 2196: modillion 6/30 on the east cornice at z=-26.2
+        [53.2, 23, -26.2],
+        // Round 2197: modillion 7/30 on the east cornice at z=-23.4
+        [53.2, 23, -23.44],
+        // Round 2198: modillion 8/30 on the east cornice at z=-20.7
+        [53.2, 23, -20.68],
+        // Round 2199: modillion 9/30 on the east cornice at z=-17.9
+        [53.2, 23, -17.92],
+        // Round 2200: modillion 10/30 on the east cornice at z=-15.2
+        [53.2, 23, -15.16],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), materials.warmStone, arr2_2151_1.length);
+        const dummy = new THREE.Object3D();
+        arr2_2151_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_2151_1.length;
+        im.name = 'Bourse side/rear cornice modillions (consoles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2201-2250: cornice modillions per modillion on side and rear faces (consoles)
+    // A001/31241 (modillons sous les corniches); PR #137 round 15/115
+    {
+      const arr2_2201_0 = [
+        // Round 2201: modillion 11/30 on the east cornice at z=-12.4
+        [53.2, 23, -12.4],
+        // Round 2202: modillion 12/30 on the east cornice at z=-9.6
+        [53.2, 23, -9.64],
+        // Round 2203: modillion 13/30 on the east cornice at z=-6.9
+        [53.2, 23, -6.88],
+        // Round 2204: modillion 14/30 on the east cornice at z=-4.1
+        [53.2, 23, -4.12],
+        // Round 2205: modillion 15/30 on the east cornice at z=-1.4
+        [53.2, 23, -1.36],
+        // Round 2206: modillion 16/30 on the east cornice at z=1.4
+        [53.2, 23, 1.4],
+        // Round 2207: modillion 17/30 on the east cornice at z=4.2
+        [53.2, 23, 4.16],
+        // Round 2208: modillion 18/30 on the east cornice at z=6.9
+        [53.2, 23, 6.92],
+        // Round 2209: modillion 19/30 on the east cornice at z=9.7
+        [53.2, 23, 9.68],
+        // Round 2210: modillion 20/30 on the east cornice at z=12.4
+        [53.2, 23, 12.44],
+        // Round 2211: modillion 21/30 on the east cornice at z=15.2
+        [53.2, 23, 15.2],
+        // Round 2212: modillion 22/30 on the east cornice at z=18.0
+        [53.2, 23, 17.96],
+        // Round 2213: modillion 23/30 on the east cornice at z=20.7
+        [53.2, 23, 20.72],
+        // Round 2214: modillion 24/30 on the east cornice at z=23.5
+        [53.2, 23, 23.48],
+        // Round 2215: modillion 25/30 on the east cornice at z=26.2
+        [53.2, 23, 26.24],
+        // Round 2216: modillion 26/30 on the east cornice at z=29.0
+        [53.2, 23, 29],
+        // Round 2217: modillion 27/30 on the east cornice at z=31.8
+        [53.2, 23, 31.76],
+        // Round 2218: modillion 28/30 on the east cornice at z=34.5
+        [53.2, 23, 34.52],
+        // Round 2219: modillion 29/30 on the east cornice at z=37.3
+        [53.2, 23, 37.28],
+        // Round 2220: modillion 30/30 on the east cornice at z=40.0
+        [53.2, 23, 40.04],
+        // Round 2221: modillion 1/40 on the rear cornice at x=-48.0
+        [-48, 23, -41.2],
+        // Round 2222: modillion 2/40 on the rear cornice at x=-45.5
+        [-45.55, 23, -41.2],
+        // Round 2223: modillion 3/40 on the rear cornice at x=-43.1
+        [-43.1, 23, -41.2],
+        // Round 2224: modillion 4/40 on the rear cornice at x=-40.6
+        [-40.65, 23, -41.2],
+        // Round 2225: modillion 5/40 on the rear cornice at x=-38.2
+        [-38.2, 23, -41.2],
+        // Round 2226: modillion 6/40 on the rear cornice at x=-35.8
+        [-35.75, 23, -41.2],
+        // Round 2227: modillion 7/40 on the rear cornice at x=-33.3
+        [-33.3, 23, -41.2],
+        // Round 2228: modillion 8/40 on the rear cornice at x=-30.8
+        [-30.85, 23, -41.2],
+        // Round 2229: modillion 9/40 on the rear cornice at x=-28.4
+        [-28.4, 23, -41.2],
+        // Round 2230: modillion 10/40 on the rear cornice at x=-25.9
+        [-25.95, 23, -41.2],
+        // Round 2231: modillion 11/40 on the rear cornice at x=-23.5
+        [-23.5, 23, -41.2],
+        // Round 2232: modillion 12/40 on the rear cornice at x=-21.0
+        [-21.05, 23, -41.2],
+        // Round 2233: modillion 13/40 on the rear cornice at x=-18.6
+        [-18.6, 23, -41.2],
+        // Round 2234: modillion 14/40 on the rear cornice at x=-16.1
+        [-16.15, 23, -41.2],
+        // Round 2235: modillion 15/40 on the rear cornice at x=-13.7
+        [-13.7, 23, -41.2],
+        // Round 2236: modillion 16/40 on the rear cornice at x=-11.3
+        [-11.25, 23, -41.2],
+        // Round 2237: modillion 17/40 on the rear cornice at x=-8.8
+        [-8.8, 23, -41.2],
+        // Round 2238: modillion 18/40 on the rear cornice at x=-6.3
+        [-6.35, 23, -41.2],
+        // Round 2239: modillion 19/40 on the rear cornice at x=-3.9
+        [-3.9, 23, -41.2],
+        // Round 2240: modillion 20/40 on the rear cornice at x=-1.4
+        [-1.45, 23, -41.2],
+        // Round 2241: modillion 21/40 on the rear cornice at x=1.0
+        [1, 23, -41.2],
+        // Round 2242: modillion 22/40 on the rear cornice at x=3.5
+        [3.45, 23, -41.2],
+        // Round 2243: modillion 23/40 on the rear cornice at x=5.9
+        [5.9, 23, -41.2],
+        // Round 2244: modillion 24/40 on the rear cornice at x=8.4
+        [8.35, 23, -41.2],
+        // Round 2245: modillion 25/40 on the rear cornice at x=10.8
+        [10.8, 23, -41.2],
+        // Round 2246: modillion 26/40 on the rear cornice at x=13.3
+        [13.25, 23, -41.2],
+        // Round 2247: modillion 27/40 on the rear cornice at x=15.7
+        [15.7, 23, -41.2],
+        // Round 2248: modillion 28/40 on the rear cornice at x=18.2
+        [18.15, 23, -41.2],
+        // Round 2249: modillion 29/40 on the rear cornice at x=20.6
+        [20.6, 23, -41.2],
+        // Round 2250: modillion 30/40 on the rear cornice at x=23.1
+        [23.05, 23, -41.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), materials.warmStone, arr2_2201_0.length);
+        const dummy = new THREE.Object3D();
+        arr2_2201_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_2201_0.length;
+        im.name = 'Bourse side/rear cornice modillions (consoles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2251-2300: cornice modillions per modillion on side and rear faces (consoles)
+    // A001/31241 (modillons sous les corniches); PR #137 round 15/115
+    {
+      const arr2_2251_0 = [
+        // Round 2251: modillion 31/40 on the rear cornice at x=25.5
+        [25.5, 23, -41.2],
+        // Round 2252: modillion 32/40 on the rear cornice at x=28.0
+        [27.95, 23, -41.2],
+        // Round 2253: modillion 33/40 on the rear cornice at x=30.4
+        [30.4, 23, -41.2],
+        // Round 2254: modillion 34/40 on the rear cornice at x=32.9
+        [32.85, 23, -41.2],
+        // Round 2255: modillion 35/40 on the rear cornice at x=35.3
+        [35.3, 23, -41.2],
+        // Round 2256: modillion 36/40 on the rear cornice at x=37.8
+        [37.75, 23, -41.2],
+        // Round 2257: modillion 37/40 on the rear cornice at x=40.2
+        [40.2, 23, -41.2],
+        // Round 2258: modillion 38/40 on the rear cornice at x=42.7
+        [42.65, 23, -41.2],
+        // Round 2259: modillion 39/40 on the rear cornice at x=45.1
+        [45.1, 23, -41.2],
+        // Round 2260: modillion 40/40 on the rear cornice at x=47.6
+        [47.55, 23, -41.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.5, 0.4), materials.warmStone, arr2_2251_0.length);
+        const dummy = new THREE.Object3D();
+        arr2_2251_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr2_2251_0.length;
+        im.name = 'Bourse side/rear cornice modillions (consoles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr3_2251_1 = [
+        // Round 2261: mufle 1/16 on the west cornice at z=-36.0
+        [-53.25, 23.5, -36],
+        // Round 2262: mufle 2/16 on the west cornice at z=-31.2
+        [-53.25, 23.5, -31.2],
+        // Round 2263: mufle 3/16 on the west cornice at z=-26.4
+        [-53.25, 23.5, -26.4],
+        // Round 2264: mufle 4/16 on the west cornice at z=-21.6
+        [-53.25, 23.5, -21.6],
+        // Round 2265: mufle 5/16 on the west cornice at z=-16.8
+        [-53.25, 23.5, -16.8],
+        // Round 2266: mufle 6/16 on the west cornice at z=-12.0
+        [-53.25, 23.5, -12],
+        // Round 2267: mufle 7/16 on the west cornice at z=-7.2
+        [-53.25, 23.5, -7.2],
+        // Round 2268: mufle 8/16 on the west cornice at z=-2.4
+        [-53.25, 23.5, -2.4],
+        // Round 2269: mufle 9/16 on the west cornice at z=2.4
+        [-53.25, 23.5, 2.4],
+        // Round 2270: mufle 10/16 on the west cornice at z=7.2
+        [-53.25, 23.5, 7.2],
+        // Round 2271: mufle 11/16 on the west cornice at z=12.0
+        [-53.25, 23.5, 12],
+        // Round 2272: mufle 12/16 on the west cornice at z=16.8
+        [-53.25, 23.5, 16.8],
+        // Round 2273: mufle 13/16 on the west cornice at z=21.6
+        [-53.25, 23.5, 21.6],
+        // Round 2274: mufle 14/16 on the west cornice at z=26.4
+        [-53.25, 23.5, 26.4],
+        // Round 2275: mufle 15/16 on the west cornice at z=31.2
+        [-53.25, 23.5, 31.2],
+        // Round 2276: mufle 16/16 on the west cornice at z=36.0
+        [-53.25, 23.5, 36],
+        // Round 2277: mufle 1/16 on the east cornice at z=-36.0
+        [53.25, 23.5, -36],
+        // Round 2278: mufle 2/16 on the east cornice at z=-31.2
+        [53.25, 23.5, -31.2],
+        // Round 2279: mufle 3/16 on the east cornice at z=-26.4
+        [53.25, 23.5, -26.4],
+        // Round 2280: mufle 4/16 on the east cornice at z=-21.6
+        [53.25, 23.5, -21.6],
+        // Round 2281: mufle 5/16 on the east cornice at z=-16.8
+        [53.25, 23.5, -16.8],
+        // Round 2282: mufle 6/16 on the east cornice at z=-12.0
+        [53.25, 23.5, -12],
+        // Round 2283: mufle 7/16 on the east cornice at z=-7.2
+        [53.25, 23.5, -7.2],
+        // Round 2284: mufle 8/16 on the east cornice at z=-2.4
+        [53.25, 23.5, -2.4],
+        // Round 2285: mufle 9/16 on the east cornice at z=2.4
+        [53.25, 23.5, 2.4],
+        // Round 2286: mufle 10/16 on the east cornice at z=7.2
+        [53.25, 23.5, 7.2],
+        // Round 2287: mufle 11/16 on the east cornice at z=12.0
+        [53.25, 23.5, 12],
+        // Round 2288: mufle 12/16 on the east cornice at z=16.8
+        [53.25, 23.5, 16.8],
+        // Round 2289: mufle 13/16 on the east cornice at z=21.6
+        [53.25, 23.5, 21.6],
+        // Round 2290: mufle 14/16 on the east cornice at z=26.4
+        [53.25, 23.5, 26.4],
+        // Round 2291: mufle 15/16 on the east cornice at z=31.2
+        [53.25, 23.5, 31.2],
+        // Round 2292: mufle 16/16 on the east cornice at z=36.0
+        [53.25, 23.5, 36],
+        // Round 2293: mufle 1/8 on the rear cornice at x=-42
+        [-42, 23.5, -41.25],
+        // Round 2294: mufle 2/8 on the rear cornice at x=-30
+        [-30, 23.5, -41.25],
+        // Round 2295: mufle 3/8 on the rear cornice at x=-18
+        [-18, 23.5, -41.25],
+        // Round 2296: mufle 4/8 on the rear cornice at x=-6
+        [-6, 23.5, -41.25],
+        // Round 2297: mufle 5/8 on the rear cornice at x=6
+        [6, 23.5, -41.25],
+        // Round 2298: mufle 6/8 on the rear cornice at x=18
+        [18, 23.5, -41.25],
+        // Round 2299: mufle 7/8 on the rear cornice at x=30
+        [30, 23.5, -41.25],
+        // Round 2300: mufle 8/8 on the rear cornice at x=42
+        [42, 23.5, -41.25],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.16, 0.34, 8), materials.warmStone, arr3_2251_1.length);
+        const dummy = new THREE.Object3D();
+        arr3_2251_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr3_2251_1.length;
+        im.name = 'Bourse side/rear lion-mouth dripstones (mufles de lion)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2301-2350: peristyle intercolumniation: architrave blocks, frieze panels and soffit coffers per bay (7 bays between the 8 columns)
+    // A001/31241 (peristyle, entablement a frise ornee); reflexcity.net (guirlande de l entablement)
+    {
+      const arr4_2301_0 = [
+        // Round 2301: architrave block of bay 1/7 between columns 1 and 2
+        [-15.43, 20.6, 36.4],
+        // Round 2302: architrave block of bay 2/7 between columns 2 and 3
+        [-10.29, 20.6, 36.4],
+        // Round 2303: architrave block of bay 3/7 between columns 3 and 4
+        [-5.15, 20.6, 36.4],
+        // Round 2304: architrave block of bay 4/7 between columns 4 and 5
+        [-0.01, 20.6, 36.4],
+        // Round 2305: architrave block of bay 5/7 between columns 5 and 6
+        [5.13, 20.6, 36.4],
+        // Round 2306: architrave block of bay 6/7 between columns 6 and 7
+        [10.27, 20.6, 36.4],
+        // Round 2307: architrave block of bay 7/7 between columns 7 and 8
+        [15.41, 20.6, 36.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4.4, 1.2, 0.5), materials.paleStone, arr4_2301_0.length);
+        const dummy = new THREE.Object3D();
+        arr4_2301_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr4_2301_0.length;
+        im.name = 'Bourse peristyle architrave blocks per bay';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr5_2301_1 = [
+        // Round 2308: frieze panel of bay 1/7 (abundance garland segment)
+        [-15.43, 22.2, 36.6],
+        // Round 2309: frieze panel of bay 2/7 (abundance garland segment)
+        [-10.29, 22.2, 36.6],
+        // Round 2310: frieze panel of bay 3/7 (abundance garland segment)
+        [-5.15, 22.2, 36.6],
+        // Round 2311: frieze panel of bay 4/7 (abundance garland segment)
+        [-0.01, 22.2, 36.6],
+        // Round 2312: frieze panel of bay 5/7 (abundance garland segment)
+        [5.13, 22.2, 36.6],
+        // Round 2313: frieze panel of bay 6/7 (abundance garland segment)
+        [10.27, 22.2, 36.6],
+        // Round 2314: frieze panel of bay 7/7 (abundance garland segment)
+        [15.41, 22.2, 36.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4.6, 2.2, 0.3), materials.warmStone, arr5_2301_1.length);
+        const dummy = new THREE.Object3D();
+        arr5_2301_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr5_2301_1.length;
+        im.name = 'Bourse peristyle frieze panels per bay';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr6_2301_2 = [
+        // Round 2315: soffit coffer 1/4 of bay 1/7 (plafond de la colonnade)
+        [-16.93, 20.35, 34.5],
+        // Round 2316: soffit coffer 2/4 of bay 1/7 (plafond de la colonnade)
+        [-15.93, 20.35, 34.5],
+        // Round 2317: soffit coffer 3/4 of bay 1/7 (plafond de la colonnade)
+        [-14.93, 20.35, 34.5],
+        // Round 2318: soffit coffer 4/4 of bay 1/7 (plafond de la colonnade)
+        [-13.93, 20.35, 34.5],
+        // Round 2319: soffit coffer 1/4 of bay 2/7 (plafond de la colonnade)
+        [-11.79, 20.35, 34.5],
+        // Round 2320: soffit coffer 2/4 of bay 2/7 (plafond de la colonnade)
+        [-10.79, 20.35, 34.5],
+        // Round 2321: soffit coffer 3/4 of bay 2/7 (plafond de la colonnade)
+        [-9.79, 20.35, 34.5],
+        // Round 2322: soffit coffer 4/4 of bay 2/7 (plafond de la colonnade)
+        [-8.79, 20.35, 34.5],
+        // Round 2323: soffit coffer 1/4 of bay 3/7 (plafond de la colonnade)
+        [-6.65, 20.35, 34.5],
+        // Round 2324: soffit coffer 2/4 of bay 3/7 (plafond de la colonnade)
+        [-5.65, 20.35, 34.5],
+        // Round 2325: soffit coffer 3/4 of bay 3/7 (plafond de la colonnade)
+        [-4.65, 20.35, 34.5],
+        // Round 2326: soffit coffer 4/4 of bay 3/7 (plafond de la colonnade)
+        [-3.65, 20.35, 34.5],
+        // Round 2327: soffit coffer 1/4 of bay 4/7 (plafond de la colonnade)
+        [-1.51, 20.35, 34.5],
+        // Round 2328: soffit coffer 2/4 of bay 4/7 (plafond de la colonnade)
+        [-0.51, 20.35, 34.5],
+        // Round 2329: soffit coffer 3/4 of bay 4/7 (plafond de la colonnade)
+        [0.49, 20.35, 34.5],
+        // Round 2330: soffit coffer 4/4 of bay 4/7 (plafond de la colonnade)
+        [1.49, 20.35, 34.5],
+        // Round 2331: soffit coffer 1/4 of bay 5/7 (plafond de la colonnade)
+        [3.63, 20.35, 34.5],
+        // Round 2332: soffit coffer 2/4 of bay 5/7 (plafond de la colonnade)
+        [4.63, 20.35, 34.5],
+        // Round 2333: soffit coffer 3/4 of bay 5/7 (plafond de la colonnade)
+        [5.63, 20.35, 34.5],
+        // Round 2334: soffit coffer 4/4 of bay 5/7 (plafond de la colonnade)
+        [6.63, 20.35, 34.5],
+        // Round 2335: soffit coffer 1/4 of bay 6/7 (plafond de la colonnade)
+        [8.77, 20.35, 34.5],
+        // Round 2336: soffit coffer 2/4 of bay 6/7 (plafond de la colonnade)
+        [9.77, 20.35, 34.5],
+        // Round 2337: soffit coffer 3/4 of bay 6/7 (plafond de la colonnade)
+        [10.77, 20.35, 34.5],
+        // Round 2338: soffit coffer 4/4 of bay 6/7 (plafond de la colonnade)
+        [11.77, 20.35, 34.5],
+        // Round 2339: soffit coffer 1/4 of bay 7/7 (plafond de la colonnade)
+        [13.91, 20.35, 34.5],
+        // Round 2340: soffit coffer 2/4 of bay 7/7 (plafond de la colonnade)
+        [14.91, 20.35, 34.5],
+        // Round 2341: soffit coffer 3/4 of bay 7/7 (plafond de la colonnade)
+        [15.91, 20.35, 34.5],
+        // Round 2342: soffit coffer 4/4 of bay 7/7 (plafond de la colonnade)
+        [16.91, 20.35, 34.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.6, 0.18, 3.4), materials.dark, arr6_2301_2.length);
+        const dummy = new THREE.Object3D();
+        arr6_2301_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr6_2301_2.length;
+        im.name = 'Bourse peristyle soffit coffers per bay';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr7_2301_3 = [
+        // Round 2343: front cyma segment 1/20 at x=-50.0
+        [-50, 20.2, 37.1],
+        // Round 2344: front cyma segment 2/20 at x=-44.7
+        [-44.74, 20.2, 37.1],
+        // Round 2345: front cyma segment 3/20 at x=-39.5
+        [-39.48, 20.2, 37.1],
+        // Round 2346: front cyma segment 4/20 at x=-34.2
+        [-34.22, 20.2, 37.1],
+        // Round 2347: front cyma segment 5/20 at x=-29.0
+        [-28.96, 20.2, 37.1],
+        // Round 2348: front cyma segment 6/20 at x=-23.7
+        [-23.7, 20.2, 37.1],
+        // Round 2349: front cyma segment 7/20 at x=-18.4
+        [-18.44, 20.2, 37.1],
+        // Round 2350: front cyma segment 8/20 at x=-13.2
+        [-13.18, 20.2, 37.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.22, 5), materials.paleStone, arr7_2301_3.length);
+        const dummy = new THREE.Object3D();
+        arr7_2301_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr7_2301_3.length;
+        im.name = 'Bourse front cyma moulding segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2351-2400: entablature cyma recta/reversa moulding segments on all faces (corniches moulurees)
+    // A001/31241 (entablement a moulures); PR #137 round 83
+    {
+      const arr7_2351_0 = [
+        // Round 2351: front cyma segment 9/20 at x=-7.9
+        [-7.92, 20.2, 37.1],
+        // Round 2352: front cyma segment 10/20 at x=-2.7
+        [-2.66, 20.2, 37.1],
+        // Round 2353: front cyma segment 11/20 at x=2.6
+        [2.6, 20.2, 37.1],
+        // Round 2354: front cyma segment 12/20 at x=7.9
+        [7.86, 20.2, 37.1],
+        // Round 2355: front cyma segment 13/20 at x=13.1
+        [13.12, 20.2, 37.1],
+        // Round 2356: front cyma segment 14/20 at x=18.4
+        [18.38, 20.2, 37.1],
+        // Round 2357: front cyma segment 15/20 at x=23.6
+        [23.64, 20.2, 37.1],
+        // Round 2358: front cyma segment 16/20 at x=28.9
+        [28.9, 20.2, 37.1],
+        // Round 2359: front cyma segment 17/20 at x=34.2
+        [34.16, 20.2, 37.1],
+        // Round 2360: front cyma segment 18/20 at x=39.4
+        [39.42, 20.2, 37.1],
+        // Round 2361: front cyma segment 19/20 at x=44.7
+        [44.68, 20.2, 37.1],
+        // Round 2362: front cyma segment 20/20 at x=49.9
+        [49.94, 20.2, 37.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.22, 5), materials.paleStone, arr7_2351_0.length);
+        const dummy = new THREE.Object3D();
+        arr7_2351_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr7_2351_0.length;
+        im.name = 'Bourse front cyma moulding segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr8_2351_1 = [
+        // Round 2363: west cyma segment 1/10 at z=-40.0
+        [-53.15, 20.2, -40],
+        // Round 2364: west cyma segment 2/10 at z=-31.1
+        [-53.15, 20.2, -31.1],
+        // Round 2365: west cyma segment 3/10 at z=-22.2
+        [-53.15, 20.2, -22.2],
+        // Round 2366: west cyma segment 4/10 at z=-13.3
+        [-53.15, 20.2, -13.3],
+        // Round 2367: west cyma segment 5/10 at z=-4.4
+        [-53.15, 20.2, -4.4],
+        // Round 2368: west cyma segment 6/10 at z=4.5
+        [-53.15, 20.2, 4.5],
+        // Round 2369: west cyma segment 7/10 at z=13.4
+        [-53.15, 20.2, 13.4],
+        // Round 2370: west cyma segment 8/10 at z=22.3
+        [-53.15, 20.2, 22.3],
+        // Round 2371: west cyma segment 9/10 at z=31.2
+        [-53.15, 20.2, 31.2],
+        // Round 2372: west cyma segment 10/10 at z=40.1
+        [-53.15, 20.2, 40.1],
+        // Round 2373: east cyma segment 1/10 at z=-40.0
+        [53.15, 20.2, -40],
+        // Round 2374: east cyma segment 2/10 at z=-31.1
+        [53.15, 20.2, -31.1],
+        // Round 2375: east cyma segment 3/10 at z=-22.2
+        [53.15, 20.2, -22.2],
+        // Round 2376: east cyma segment 4/10 at z=-13.3
+        [53.15, 20.2, -13.3],
+        // Round 2377: east cyma segment 5/10 at z=-4.4
+        [53.15, 20.2, -4.4],
+        // Round 2378: east cyma segment 6/10 at z=4.5
+        [53.15, 20.2, 4.5],
+        // Round 2379: east cyma segment 7/10 at z=13.4
+        [53.15, 20.2, 13.4],
+        // Round 2380: east cyma segment 8/10 at z=22.3
+        [53.15, 20.2, 22.3],
+        // Round 2381: east cyma segment 9/10 at z=31.2
+        [53.15, 20.2, 31.2],
+        // Round 2382: east cyma segment 10/10 at z=40.1
+        [53.15, 20.2, 40.1],
+        // Round 2383: rear cyma segment 1/10 at x=-45
+        [-45, 20.2, -41.15],
+        // Round 2384: rear cyma segment 2/10 at x=-35
+        [-35, 20.2, -41.15],
+        // Round 2385: rear cyma segment 3/10 at x=-25
+        [-25, 20.2, -41.15],
+        // Round 2386: rear cyma segment 4/10 at x=-15
+        [-15, 20.2, -41.15],
+        // Round 2387: rear cyma segment 5/10 at x=-5
+        [-5, 20.2, -41.15],
+        // Round 2388: rear cyma segment 6/10 at x=5
+        [5, 20.2, -41.15],
+        // Round 2389: rear cyma segment 7/10 at x=15
+        [15, 20.2, -41.15],
+        // Round 2390: rear cyma segment 8/10 at x=25
+        [25, 20.2, -41.15],
+        // Round 2391: rear cyma segment 9/10 at x=35
+        [35, 20.2, -41.15],
+        // Round 2392: rear cyma segment 10/10 at x=45
+        [45, 20.2, -41.15],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 0.22, 0.3), materials.paleStone, arr8_2351_1.length);
+        const dummy = new THREE.Object3D();
+        arr8_2351_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr8_2351_1.length;
+        im.name = 'Bourse side/rear cyma moulding segments';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr9_2351_2 = [
+        // Round 2393: glowing pane of front wing window (-24, 10)
+        [-24, 10, 30.28],
+        // Round 2394: glowing pane of front wing window (-24, 17.5)
+        [-24, 17.5, 30.28],
+        // Round 2395: glowing pane of front wing window (-31, 10)
+        [-31, 10, 30.28],
+        // Round 2396: glowing pane of front wing window (-31, 17.5)
+        [-31, 17.5, 30.28],
+        // Round 2397: glowing pane of front wing window (24, 10)
+        [24, 10, 30.28],
+        // Round 2398: glowing pane of front wing window (24, 17.5)
+        [24, 17.5, 30.28],
+        // Round 2399: glowing pane of front wing window (31, 10)
+        [31, 10, 30.28],
+        // Round 2400: glowing pane of front wing window (31, 17.5)
+        [31, 17.5, 30.28],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 4.2, 0.1), materials.glowGlass, arr9_2351_2.length);
+        const dummy = new THREE.Object3D();
+        arr9_2351_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr9_2351_2.length;
+        im.name = 'Bourse night-glow panes front wing windows';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2401-2450: night-glow window panes (fenetres eclairees la nuit) on front, rear and pavilion windows
+    // PR #137 round 140 (facade windows glow warm after dark); night pass registers glowGlass panes
+    {
+      const arr10_2401_0 = [
+        // Round 2401: glowing pane of rear window (-12.5, y=9)
+        [-12.5, 9, -41.28],
+        // Round 2402: glowing pane of rear window (-7.5, y=9)
+        [-7.5, 9, -41.28],
+        // Round 2403: glowing pane of rear window (-2.5, y=9)
+        [-2.5, 9, -41.28],
+        // Round 2404: glowing pane of rear window (2.5, y=9)
+        [2.5, 9, -41.28],
+        // Round 2405: glowing pane of rear window (7.5, y=9)
+        [7.5, 9, -41.28],
+        // Round 2406: glowing pane of rear window (12.5, y=9)
+        [12.5, 9, -41.28],
+        // Round 2407: glowing pane of rear window (-12.5, y=15)
+        [-12.5, 15, -41.28],
+        // Round 2408: glowing pane of rear window (-7.5, y=15)
+        [-7.5, 15, -41.28],
+        // Round 2409: glowing pane of rear window (-2.5, y=15)
+        [-2.5, 15, -41.28],
+        // Round 2410: glowing pane of rear window (2.5, y=15)
+        [2.5, 15, -41.28],
+        // Round 2411: glowing pane of rear window (7.5, y=15)
+        [7.5, 15, -41.28],
+        // Round 2412: glowing pane of rear window (12.5, y=15)
+        [12.5, 15, -41.28],
+        // Round 2413: glowing pane of rear window (-12.5, y=21)
+        [-12.5, 21, -41.28],
+        // Round 2414: glowing pane of rear window (-7.5, y=21)
+        [-7.5, 21, -41.28],
+        // Round 2415: glowing pane of rear window (-2.5, y=21)
+        [-2.5, 21, -41.28],
+        // Round 2416: glowing pane of rear window (2.5, y=21)
+        [2.5, 21, -41.28],
+        // Round 2417: glowing pane of rear window (7.5, y=21)
+        [7.5, 21, -41.28],
+        // Round 2418: glowing pane of rear window (12.5, y=21)
+        [12.5, 21, -41.28],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.1, 3.9, 0.1), materials.glowGlass, arr10_2401_0.length);
+        const dummy = new THREE.Object3D();
+        arr10_2401_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr10_2401_0.length;
+        im.name = 'Bourse night-glow panes rear windows (rue du Midi)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr11_2401_1 = [
+        // Round 2419: glowing pane of pavilion (-42, -31) window x=-48, y=10
+        [-48, 10, -41.12],
+        // Round 2420: glowing pane of pavilion (-42, -31) window x=-48, y=17
+        [-48, 17, -41.12],
+        // Round 2421: glowing pane of pavilion (-42, -31) window x=-42, y=10
+        [-42, 10, -41.12],
+        // Round 2422: glowing pane of pavilion (-42, -31) window x=-42, y=17
+        [-42, 17, -41.12],
+        // Round 2423: glowing pane of pavilion (-42, -31) window x=-36, y=10
+        [-36, 10, -41.12],
+        // Round 2424: glowing pane of pavilion (-42, -31) window x=-36, y=17
+        [-36, 17, -41.12],
+        // Round 2425: glowing pane of pavilion (-42, 31) window x=-48, y=10
+        [-48, 10, 41.12],
+        // Round 2426: glowing pane of pavilion (-42, 31) window x=-48, y=17
+        [-48, 17, 41.12],
+        // Round 2427: glowing pane of pavilion (-42, 31) window x=-42, y=10
+        [-42, 10, 41.12],
+        // Round 2428: glowing pane of pavilion (-42, 31) window x=-42, y=17
+        [-42, 17, 41.12],
+        // Round 2429: glowing pane of pavilion (-42, 31) window x=-36, y=10
+        [-36, 10, 41.12],
+        // Round 2430: glowing pane of pavilion (-42, 31) window x=-36, y=17
+        [-36, 17, 41.12],
+        // Round 2431: glowing pane of pavilion (42, -31) window x=36, y=10
+        [36, 10, -41.12],
+        // Round 2432: glowing pane of pavilion (42, -31) window x=36, y=17
+        [36, 17, -41.12],
+        // Round 2433: glowing pane of pavilion (42, -31) window x=42, y=10
+        [42, 10, -41.12],
+        // Round 2434: glowing pane of pavilion (42, -31) window x=42, y=17
+        [42, 17, -41.12],
+        // Round 2435: glowing pane of pavilion (42, -31) window x=48, y=10
+        [48, 10, -41.12],
+        // Round 2436: glowing pane of pavilion (42, -31) window x=48, y=17
+        [48, 17, -41.12],
+        // Round 2437: glowing pane of pavilion (42, 31) window x=36, y=10
+        [36, 10, 41.12],
+        // Round 2438: glowing pane of pavilion (42, 31) window x=36, y=17
+        [36, 17, 41.12],
+        // Round 2439: glowing pane of pavilion (42, 31) window x=42, y=10
+        [42, 10, 41.12],
+        // Round 2440: glowing pane of pavilion (42, 31) window x=42, y=17
+        [42, 17, 41.12],
+        // Round 2441: glowing pane of pavilion (42, 31) window x=48, y=10
+        [48, 10, 41.12],
+        // Round 2442: glowing pane of pavilion (42, 31) window x=48, y=17
+        [48, 17, 41.12],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.7, 0.1), materials.glowGlass, arr11_2401_1.length);
+        const dummy = new THREE.Object3D();
+        arr11_2401_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr11_2401_1.length;
+        im.name = 'Bourse night-glow panes corner pavilions';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr12_2401_2 = [
+        // Round 2443: glazing pane row 1/2 (higher/lower), bay 1/24 of the 1893 verriere at azimuth 0 deg
+        [0, 43.5, 13.2, 0, 0, 0],
+        // Round 2444: glazing pane row 1/2 (higher/lower), bay 2/24 of the 1893 verriere at azimuth 15 deg
+        [3.416, 43.5, 12.75, 0, -0.262, 0],
+        // Round 2445: glazing pane row 1/2 (higher/lower), bay 3/24 of the 1893 verriere at azimuth 30 deg
+        [6.6, 43.5, 11.432, 0, -0.524, 0],
+        // Round 2446: glazing pane row 1/2 (higher/lower), bay 4/24 of the 1893 verriere at azimuth 45 deg
+        [9.334, 43.5, 9.334, 0, -0.785, 0],
+        // Round 2447: glazing pane row 1/2 (higher/lower), bay 5/24 of the 1893 verriere at azimuth 60 deg
+        [11.432, 43.5, 6.6, 0, -1.047, 0],
+        // Round 2448: glazing pane row 1/2 (higher/lower), bay 6/24 of the 1893 verriere at azimuth 75 deg
+        [12.75, 43.5, 3.416, 0, -1.309, 0],
+        // Round 2449: glazing pane row 1/2 (higher/lower), bay 7/24 of the 1893 verriere at azimuth 90 deg
+        [13.2, 43.5, 0, 0, -1.571, 0],
+        // Round 2450: glazing pane row 1/2 (higher/lower), bay 8/24 of the 1893 verriere at azimuth 105 deg
+        [12.75, 43.5, -3.416, 0, -1.833, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.6, 0.06), materials.glass, arr12_2401_2.length);
+        const dummy = new THREE.Object3D();
+        arr12_2401_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_2401_2.length;
+        im.name = 'Bourse dome glazing panes (verre courbe 1893)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2451-2500: dome glazing panes per pane (verriere 1893): 24 mullion bays x rows of curved glazing
+    // en.wikipedia Bourse Palace (large arched skylight / curved glazing since 1893); CRMS (verriere, fenetres oeil-de-boeuf); PR #137 round 103
+    {
+      const arr12_2451_0 = [
+        // Round 2451: glazing pane row 1/2 (higher/lower), bay 9/24 of the 1893 verriere at azimuth 120 deg
+        [11.432, 43.5, -6.6, 0, -2.094, 0],
+        // Round 2452: glazing pane row 1/2 (higher/lower), bay 10/24 of the 1893 verriere at azimuth 135 deg
+        [9.334, 43.5, -9.334, 0, -2.356, 0],
+        // Round 2453: glazing pane row 1/2 (higher/lower), bay 11/24 of the 1893 verriere at azimuth 150 deg
+        [6.6, 43.5, -11.432, 0, -2.618, 0],
+        // Round 2454: glazing pane row 1/2 (higher/lower), bay 12/24 of the 1893 verriere at azimuth 165 deg
+        [3.416, 43.5, -12.75, 0, -2.88, 0],
+        // Round 2455: glazing pane row 1/2 (higher/lower), bay 13/24 of the 1893 verriere at azimuth 180 deg
+        [0, 43.5, -13.2, 0, -3.142, 0],
+        // Round 2456: glazing pane row 1/2 (higher/lower), bay 14/24 of the 1893 verriere at azimuth 195 deg
+        [-3.416, 43.5, -12.75, 0, -3.403, 0],
+        // Round 2457: glazing pane row 1/2 (higher/lower), bay 15/24 of the 1893 verriere at azimuth 210 deg
+        [-6.6, 43.5, -11.432, 0, -3.665, 0],
+        // Round 2458: glazing pane row 1/2 (higher/lower), bay 16/24 of the 1893 verriere at azimuth 225 deg
+        [-9.334, 43.5, -9.334, 0, -3.927, 0],
+        // Round 2459: glazing pane row 1/2 (higher/lower), bay 17/24 of the 1893 verriere at azimuth 240 deg
+        [-11.432, 43.5, -6.6, 0, -4.189, 0],
+        // Round 2460: glazing pane row 1/2 (higher/lower), bay 18/24 of the 1893 verriere at azimuth 255 deg
+        [-12.75, 43.5, -3.416, 0, -4.451, 0],
+        // Round 2461: glazing pane row 1/2 (higher/lower), bay 19/24 of the 1893 verriere at azimuth 270 deg
+        [-13.2, 43.5, 0, 0, -4.712, 0],
+        // Round 2462: glazing pane row 1/2 (higher/lower), bay 20/24 of the 1893 verriere at azimuth 285 deg
+        [-12.75, 43.5, 3.416, 0, -4.974, 0],
+        // Round 2463: glazing pane row 1/2 (higher/lower), bay 21/24 of the 1893 verriere at azimuth 300 deg
+        [-11.432, 43.5, 6.6, 0, -5.236, 0],
+        // Round 2464: glazing pane row 1/2 (higher/lower), bay 22/24 of the 1893 verriere at azimuth 315 deg
+        [-9.334, 43.5, 9.334, 0, -5.498, 0],
+        // Round 2465: glazing pane row 1/2 (higher/lower), bay 23/24 of the 1893 verriere at azimuth 330 deg
+        [-6.6, 43.5, 11.432, 0, -5.76, 0],
+        // Round 2466: glazing pane row 1/2 (higher/lower), bay 24/24 of the 1893 verriere at azimuth 345 deg
+        [-3.416, 43.5, 12.75, 0, -6.021, 0],
+        // Round 2467: glazing pane row 2/2 (higher/lower), bay 1/24 of the 1893 verriere at azimuth 0 deg
+        [0, 48.5, 11.6, 0, 0, 0],
+        // Round 2468: glazing pane row 2/2 (higher/lower), bay 2/24 of the 1893 verriere at azimuth 15 deg
+        [3.002, 48.5, 11.205, 0, -0.262, 0],
+        // Round 2469: glazing pane row 2/2 (higher/lower), bay 3/24 of the 1893 verriere at azimuth 30 deg
+        [5.8, 48.5, 10.046, 0, -0.524, 0],
+        // Round 2470: glazing pane row 2/2 (higher/lower), bay 4/24 of the 1893 verriere at azimuth 45 deg
+        [8.202, 48.5, 8.202, 0, -0.785, 0],
+        // Round 2471: glazing pane row 2/2 (higher/lower), bay 5/24 of the 1893 verriere at azimuth 60 deg
+        [10.046, 48.5, 5.8, 0, -1.047, 0],
+        // Round 2472: glazing pane row 2/2 (higher/lower), bay 6/24 of the 1893 verriere at azimuth 75 deg
+        [11.205, 48.5, 3.002, 0, -1.309, 0],
+        // Round 2473: glazing pane row 2/2 (higher/lower), bay 7/24 of the 1893 verriere at azimuth 90 deg
+        [11.6, 48.5, 0, 0, -1.571, 0],
+        // Round 2474: glazing pane row 2/2 (higher/lower), bay 8/24 of the 1893 verriere at azimuth 105 deg
+        [11.205, 48.5, -3.002, 0, -1.833, 0],
+        // Round 2475: glazing pane row 2/2 (higher/lower), bay 9/24 of the 1893 verriere at azimuth 120 deg
+        [10.046, 48.5, -5.8, 0, -2.094, 0],
+        // Round 2476: glazing pane row 2/2 (higher/lower), bay 10/24 of the 1893 verriere at azimuth 135 deg
+        [8.202, 48.5, -8.202, 0, -2.356, 0],
+        // Round 2477: glazing pane row 2/2 (higher/lower), bay 11/24 of the 1893 verriere at azimuth 150 deg
+        [5.8, 48.5, -10.046, 0, -2.618, 0],
+        // Round 2478: glazing pane row 2/2 (higher/lower), bay 12/24 of the 1893 verriere at azimuth 165 deg
+        [3.002, 48.5, -11.205, 0, -2.88, 0],
+        // Round 2479: glazing pane row 2/2 (higher/lower), bay 13/24 of the 1893 verriere at azimuth 180 deg
+        [0, 48.5, -11.6, 0, -3.142, 0],
+        // Round 2480: glazing pane row 2/2 (higher/lower), bay 14/24 of the 1893 verriere at azimuth 195 deg
+        [-3.002, 48.5, -11.205, 0, -3.403, 0],
+        // Round 2481: glazing pane row 2/2 (higher/lower), bay 15/24 of the 1893 verriere at azimuth 210 deg
+        [-5.8, 48.5, -10.046, 0, -3.665, 0],
+        // Round 2482: glazing pane row 2/2 (higher/lower), bay 16/24 of the 1893 verriere at azimuth 225 deg
+        [-8.202, 48.5, -8.202, 0, -3.927, 0],
+        // Round 2483: glazing pane row 2/2 (higher/lower), bay 17/24 of the 1893 verriere at azimuth 240 deg
+        [-10.046, 48.5, -5.8, 0, -4.189, 0],
+        // Round 2484: glazing pane row 2/2 (higher/lower), bay 18/24 of the 1893 verriere at azimuth 255 deg
+        [-11.205, 48.5, -3.002, 0, -4.451, 0],
+        // Round 2485: glazing pane row 2/2 (higher/lower), bay 19/24 of the 1893 verriere at azimuth 270 deg
+        [-11.6, 48.5, 0, 0, -4.712, 0],
+        // Round 2486: glazing pane row 2/2 (higher/lower), bay 20/24 of the 1893 verriere at azimuth 285 deg
+        [-11.205, 48.5, 3.002, 0, -4.974, 0],
+        // Round 2487: glazing pane row 2/2 (higher/lower), bay 21/24 of the 1893 verriere at azimuth 300 deg
+        [-10.046, 48.5, 5.8, 0, -5.236, 0],
+        // Round 2488: glazing pane row 2/2 (higher/lower), bay 22/24 of the 1893 verriere at azimuth 315 deg
+        [-8.202, 48.5, 8.202, 0, -5.498, 0],
+        // Round 2489: glazing pane row 2/2 (higher/lower), bay 23/24 of the 1893 verriere at azimuth 330 deg
+        [-5.8, 48.5, 10.046, 0, -5.76, 0],
+        // Round 2490: glazing pane row 2/2 (higher/lower), bay 24/24 of the 1893 verriere at azimuth 345 deg
+        [-3.002, 48.5, 11.205, 0, -6.021, 0],
+        // Round 2491: glazing pane row 3/2 (higher/lower), bay 1/24 of the 1893 verriere at azimuth 0 deg
+        [0, 48.5, 11.6, 0, 0, 0],
+        // Round 2492: glazing pane row 3/2 (higher/lower), bay 2/24 of the 1893 verriere at azimuth 15 deg
+        [3.002, 48.5, 11.205, 0, -0.262, 0],
+        // Round 2493: glazing pane row 3/2 (higher/lower), bay 3/24 of the 1893 verriere at azimuth 30 deg
+        [5.8, 48.5, 10.046, 0, -0.524, 0],
+        // Round 2494: glazing pane row 3/2 (higher/lower), bay 4/24 of the 1893 verriere at azimuth 45 deg
+        [8.202, 48.5, 8.202, 0, -0.785, 0],
+        // Round 2495: glazing pane row 3/2 (higher/lower), bay 5/24 of the 1893 verriere at azimuth 60 deg
+        [10.046, 48.5, 5.8, 0, -1.047, 0],
+        // Round 2496: glazing pane row 3/2 (higher/lower), bay 6/24 of the 1893 verriere at azimuth 75 deg
+        [11.205, 48.5, 3.002, 0, -1.309, 0],
+        // Round 2497: glazing pane row 3/2 (higher/lower), bay 7/24 of the 1893 verriere at azimuth 90 deg
+        [11.6, 48.5, 0, 0, -1.571, 0],
+        // Round 2498: glazing pane row 3/2 (higher/lower), bay 8/24 of the 1893 verriere at azimuth 105 deg
+        [11.205, 48.5, -3.002, 0, -1.833, 0],
+        // Round 2499: glazing pane row 3/2 (higher/lower), bay 9/24 of the 1893 verriere at azimuth 120 deg
+        [10.046, 48.5, -5.8, 0, -2.094, 0],
+        // Round 2500: glazing pane row 3/2 (higher/lower), bay 10/24 of the 1893 verriere at azimuth 135 deg
+        [8.202, 48.5, -8.202, 0, -2.356, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.6, 0.06), materials.glass, arr12_2451_0.length);
+        const dummy = new THREE.Object3D();
+        arr12_2451_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_2451_0.length;
+        im.name = 'Bourse dome glazing panes (verre courbe 1893)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2501-2550: dome glazing panes per pane (verriere 1893): 24 mullion bays x rows of curved glazing
+    // en.wikipedia Bourse Palace (large arched skylight / curved glazing since 1893); CRMS (verriere, fenetres oeil-de-boeuf); PR #137 round 103
+    {
+      const arr12_2501_0 = [
+        // Round 2501: glazing pane row 3/2 (higher/lower), bay 11/24 of the 1893 verriere at azimuth 150 deg
+        [5.8, 48.5, -10.046, 0, -2.618, 0],
+        // Round 2502: glazing pane row 3/2 (higher/lower), bay 12/24 of the 1893 verriere at azimuth 165 deg
+        [3.002, 48.5, -11.205, 0, -2.88, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.6, 0.06), materials.glass, arr12_2501_0.length);
+        const dummy = new THREE.Object3D();
+        arr12_2501_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr12_2501_0.length;
+        im.name = 'Bourse dome glazing panes (verre courbe 1893)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr13_2501_1 = [
+        // Round 2503: rib 1/8 segment 1/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0, 0],
+        // Round 2504: rib 1/8 segment 2/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.065, 0],
+        // Round 2505: rib 1/8 segment 3/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.131, 0],
+        // Round 2506: rib 1/8 segment 4/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.196, 0],
+        // Round 2507: rib 1/8 segment 5/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.262, 0],
+        // Round 2508: rib 1/8 segment 6/6 of the dome at azimuth 0 deg
+        [0, 39.6, 0, 0, 0.327, 0],
+        // Round 2509: rib 2/8 segment 1/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.393, 0],
+        // Round 2510: rib 2/8 segment 2/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.458, 0],
+        // Round 2511: rib 2/8 segment 3/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.524, 0],
+        // Round 2512: rib 2/8 segment 4/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.589, 0],
+        // Round 2513: rib 2/8 segment 5/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.654, 0],
+        // Round 2514: rib 2/8 segment 6/6 of the dome at azimuth 23 deg
+        [0, 39.6, 0, 0, 0.72, 0],
+        // Round 2515: rib 3/8 segment 1/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.785, 0],
+        // Round 2516: rib 3/8 segment 2/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.851, 0],
+        // Round 2517: rib 3/8 segment 3/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.916, 0],
+        // Round 2518: rib 3/8 segment 4/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 0.982, 0],
+        // Round 2519: rib 3/8 segment 5/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 1.047, 0],
+        // Round 2520: rib 3/8 segment 6/6 of the dome at azimuth 45 deg
+        [0, 39.6, 0, 0, 1.113, 0],
+        // Round 2521: rib 4/8 segment 1/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.178, 0],
+        // Round 2522: rib 4/8 segment 2/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.244, 0],
+        // Round 2523: rib 4/8 segment 3/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.309, 0],
+        // Round 2524: rib 4/8 segment 4/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.374, 0],
+        // Round 2525: rib 4/8 segment 5/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.44, 0],
+        // Round 2526: rib 4/8 segment 6/6 of the dome at azimuth 68 deg
+        [0, 39.6, 0, 0, 1.505, 0],
+        // Round 2527: rib 5/8 segment 1/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.571, 0],
+        // Round 2528: rib 5/8 segment 2/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.636, 0],
+        // Round 2529: rib 5/8 segment 3/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.702, 0],
+        // Round 2530: rib 5/8 segment 4/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.767, 0],
+        // Round 2531: rib 5/8 segment 5/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.833, 0],
+        // Round 2532: rib 5/8 segment 6/6 of the dome at azimuth 90 deg
+        [0, 39.6, 0, 0, 1.898, 0],
+        // Round 2533: rib 6/8 segment 1/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 1.963, 0],
+        // Round 2534: rib 6/8 segment 2/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.029, 0],
+        // Round 2535: rib 6/8 segment 3/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.094, 0],
+        // Round 2536: rib 6/8 segment 4/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.16, 0],
+        // Round 2537: rib 6/8 segment 5/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.225, 0],
+        // Round 2538: rib 6/8 segment 6/6 of the dome at azimuth 113 deg
+        [0, 39.6, 0, 0, 2.291, 0],
+        // Round 2539: rib 7/8 segment 1/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.356, 0],
+        // Round 2540: rib 7/8 segment 2/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.422, 0],
+        // Round 2541: rib 7/8 segment 3/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.487, 0],
+        // Round 2542: rib 7/8 segment 4/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.553, 0],
+        // Round 2543: rib 7/8 segment 5/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.618, 0],
+        // Round 2544: rib 7/8 segment 6/6 of the dome at azimuth 135 deg
+        [0, 39.6, 0, 0, 2.683, 0],
+        // Round 2545: rib 8/8 segment 1/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.749, 0],
+        // Round 2546: rib 8/8 segment 2/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.814, 0],
+        // Round 2547: rib 8/8 segment 3/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.88, 0],
+        // Round 2548: rib 8/8 segment 4/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 2.945, 0],
+        // Round 2549: rib 8/8 segment 5/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 3.011, 0],
+        // Round 2550: rib 8/8 segment 6/6 of the dome at azimuth 158 deg
+        [0, 39.6, 0, 0, 3.076, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(14, 0.1, 5, 10, Math.PI / 6), materials.paleStone, arr13_2501_1.length);
+        const dummy = new THREE.Object3D();
+        arr13_2501_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr13_2501_1.length;
+        im.name = 'Bourse dome rib segments (arcs transversaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2551-2600: lantern: per-pane glazing, cornice dentils, base moulding (lanterneau circulaire)
+    // A001/31241 (lanterneau circulaire); PR #137 rounds 105/106
+    {
+      const arr14_2551_0 = [
+        // Round 2551: lantern pane 1/8 at azimuth 23 deg
+        [1.531, 53.2, 3.696, 0, -0.393, 0],
+        // Round 2552: lantern pane 2/8 at azimuth 68 deg
+        [3.696, 53.2, 1.531, 0, -1.178, 0],
+        // Round 2553: lantern pane 3/8 at azimuth 113 deg
+        [3.696, 53.2, -1.531, 0, -1.963, 0],
+        // Round 2554: lantern pane 4/8 at azimuth 158 deg
+        [1.531, 53.2, -3.696, 0, -2.749, 0],
+        // Round 2555: lantern pane 5/8 at azimuth 202 deg
+        [-1.531, 53.2, -3.696, 0, -3.534, 0],
+        // Round 2556: lantern pane 6/8 at azimuth 247 deg
+        [-3.696, 53.2, -1.531, 0, -4.32, 0],
+        // Round 2557: lantern pane 7/8 at azimuth 293 deg
+        [-3.696, 53.2, 1.531, 0, -5.105, 0],
+        // Round 2558: lantern pane 8/8 at azimuth 337 deg
+        [-1.531, 53.2, 3.696, 0, -5.89, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 3.6, 0.05), materials.glass, arr14_2551_0.length);
+        const dummy = new THREE.Object3D();
+        arr14_2551_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr14_2551_0.length;
+        im.name = 'Bourse lantern per-pane glazing (vitres du lanterneau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr15_2551_1 = [
+        // Round 2559: lantern cornice dentil 1/8 at 0 deg
+        [0, 56.7, 4.85],
+        // Round 2560: lantern cornice dentil 2/8 at 45 deg
+        [3.429, 56.7, 3.429],
+        // Round 2561: lantern cornice dentil 3/8 at 90 deg
+        [4.85, 56.7, 0],
+        // Round 2562: lantern cornice dentil 4/8 at 135 deg
+        [3.429, 56.7, -3.429],
+        // Round 2563: lantern cornice dentil 5/8 at 180 deg
+        [0, 56.7, -4.85],
+        // Round 2564: lantern cornice dentil 6/8 at 225 deg
+        [-3.429, 56.7, -3.429],
+        // Round 2565: lantern cornice dentil 7/8 at 270 deg
+        [-4.85, 56.7, 0],
+        // Round 2566: lantern cornice dentil 8/8 at 315 deg
+        [-3.429, 56.7, 3.429],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.2, 0.18), materials.warmStone, arr15_2551_1.length);
+        const dummy = new THREE.Object3D();
+        arr15_2551_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr15_2551_1.length;
+        im.name = 'Bourse lantern cornice dentils';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr16_2551_2 = [
+        // Round 2567: base moulding ring at the foot of the lantern
+        [0, 49.6, 0, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(4.55, 0.1, 6, 18), materials.warmStone, arr16_2551_2.length);
+        const dummy = new THREE.Object3D();
+        arr16_2551_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr16_2551_2.length;
+        im.name = 'Bourse lantern base moulding ring';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr17_2551_3 = [
+        // Round 2568: skylight glazing bar 1/12 along the roof ridge (verriere Brunfaut 1893)
+        [-14, 30.6, 0],
+        // Round 2569: skylight glazing bar 2/12 along the roof ridge (verriere Brunfaut 1893)
+        [-11.45, 30.6, 0],
+        // Round 2570: skylight glazing bar 3/12 along the roof ridge (verriere Brunfaut 1893)
+        [-8.9, 30.6, 0],
+        // Round 2571: skylight glazing bar 4/12 along the roof ridge (verriere Brunfaut 1893)
+        [-6.35, 30.6, 0],
+        // Round 2572: skylight glazing bar 5/12 along the roof ridge (verriere Brunfaut 1893)
+        [-3.8, 30.6, 0],
+        // Round 2573: skylight glazing bar 6/12 along the roof ridge (verriere Brunfaut 1893)
+        [-1.25, 30.6, 0],
+        // Round 2574: skylight glazing bar 7/12 along the roof ridge (verriere Brunfaut 1893)
+        [1.3, 30.6, 0],
+        // Round 2575: skylight glazing bar 8/12 along the roof ridge (verriere Brunfaut 1893)
+        [3.85, 30.6, 0],
+        // Round 2576: skylight glazing bar 9/12 along the roof ridge (verriere Brunfaut 1893)
+        [6.4, 30.6, 0],
+        // Round 2577: skylight glazing bar 10/12 along the roof ridge (verriere Brunfaut 1893)
+        [8.95, 30.6, 0],
+        // Round 2578: skylight glazing bar 11/12 along the roof ridge (verriere Brunfaut 1893)
+        [11.5, 30.6, 0],
+        // Round 2579: skylight glazing bar 12/12 along the roof ridge (verriere Brunfaut 1893)
+        [14.05, 30.6, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.1, 1.1), materials.glass, arr17_2551_3.length);
+        const dummy = new THREE.Object3D();
+        arr17_2551_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr17_2551_3.length;
+        im.name = 'Bourse Brunfaut 1893 great skylight glazing bars (verriere de la salle des pas perdus)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr18_2551_4 = [
+        // Round 2580: skylight frame rib 1/8 at z=-5.6
+        [0, 30.7, -5.6],
+        // Round 2581: skylight frame rib 2/8 at z=-4.0
+        [0, 30.7, -4],
+        // Round 2582: skylight frame rib 3/8 at z=-2.4
+        [0, 30.7, -2.4],
+        // Round 2583: skylight frame rib 4/8 at z=-0.8
+        [0, 30.7, -0.8],
+        // Round 2584: skylight frame rib 5/8 at z=0.8
+        [0, 30.7, 0.8],
+        // Round 2585: skylight frame rib 6/8 at z=2.4
+        [0, 30.7, 2.4],
+        // Round 2586: skylight frame rib 7/8 at z=4.0
+        [0, 30.7, 4],
+        // Round 2587: skylight frame rib 8/8 at z=5.6
+        [0, 30.7, 5.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(30, 0.25, 1.6), materials.paleStone, arr18_2551_4.length);
+        const dummy = new THREE.Object3D();
+        arr18_2551_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr18_2551_4.length;
+        im.name = 'Bourse Brunfaut skylight frame ribs';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr19_2551_5 = [
+        // Round 2588: walkway glass floor north over the north corner pavilions (Malfait 1927)
+        [0, 24.4, 31],
+        // Round 2589: walkway glass floor south over the south corner pavilions (Malfait 1927)
+        [0, 24.4, -31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.8, 12), materials.glass, arr19_2551_5.length);
+        const dummy = new THREE.Object3D();
+        arr19_2551_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr19_2551_5.length;
+        im.name = 'Bourse 1927 Malfait N-S walkway glass floors (passerelles beton et verre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr20_2551_6 = [
+        // Round 2590: walkway railing west side of the south walkway
+        [-1.6, 24.9, -31],
+        // Round 2591: walkway railing west side of the north walkway
+        [-1.6, 24.9, 31],
+        // Round 2592: walkway railing east side of the south walkway
+        [1.6, 24.9, -31],
+        // Round 2593: walkway railing east side of the north walkway
+        [1.6, 24.9, 31],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 1, 12), materials.dark, arr20_2551_6.length);
+        const dummy = new THREE.Object3D();
+        arr20_2551_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr20_2551_6.length;
+        im.name = 'Bourse 1927 walkway railings';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr21_2551_7 = [
+        // Round 2594: roof hatch at (-20, 31)
+        [-20, 28.6, 31],
+        // Round 2595: roof hatch at (20, 31)
+        [20, 28.6, 31],
+        // Round 2596: roof hatch at (-20, -31)
+        [-20, 28.6, -31],
+        // Round 2597: roof hatch at (20, -31)
+        [20, 28.6, -31],
+        // Round 2598: roof hatch at (-42, 8)
+        [-42, 28.6, 8],
+        // Round 2599: roof hatch at (42, -8)
+        [42, 28.6, -8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.5, 1.2), materials.dark, arr21_2551_7.length);
+        const dummy = new THREE.Object3D();
+        arr21_2551_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr21_2551_7.length;
+        im.name = 'Bourse roof hatches (trappes de toit)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr22_2551_8 = [
+        // Round 2600: roof vent at (-8, 20)
+        [-8, 29.2, 20],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.14, 1.1, 8), materials.dark, arr22_2551_8.length);
+        const dummy = new THREE.Object3D();
+        arr22_2551_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr22_2551_8.length;
+        im.name = 'Bourse roof vents (ventilations)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
     // __BOURSE_ROUNDS__
   });
   addLandmark('bourseSurroundings', (g) => {
@@ -47442,6 +49020,1443 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         arr216_1951_15.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
         im.count = arr216_1951_15.length;
         im.name = 'Cafe de la Bourse terrace chairs';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2601-2650: Place de la Bourse fine sett courses (pavage 2015, 0.75 m bands) filling the remaining square paving
+    // en.wikipedia Place de la Bourse (repaved 2015); centreville.bruxelles.be (revetement de plain-pied 2015-2019)
+    {
+      const arr77_2601_0 = [
+        // Round 2601: fine sett band 1/40 at z=43.65
+        [0, 0.032, 43.65],
+        // Round 2602: fine sett band 2/40 at z=44.40
+        [0, 0.032, 44.4],
+        // Round 2603: fine sett band 3/40 at z=45.15
+        [0, 0.032, 45.15],
+        // Round 2604: fine sett band 4/40 at z=45.90
+        [0, 0.032, 45.9],
+        // Round 2605: fine sett band 5/40 at z=46.65
+        [0, 0.032, 46.65],
+        // Round 2606: fine sett band 6/40 at z=47.40
+        [0, 0.032, 47.4],
+        // Round 2607: fine sett band 7/40 at z=48.15
+        [0, 0.032, 48.15],
+        // Round 2608: fine sett band 8/40 at z=48.90
+        [0, 0.032, 48.9],
+        // Round 2609: fine sett band 9/40 at z=49.65
+        [0, 0.032, 49.65],
+        // Round 2610: fine sett band 10/40 at z=50.40
+        [0, 0.032, 50.4],
+        // Round 2611: fine sett band 11/40 at z=51.15
+        [0, 0.032, 51.15],
+        // Round 2612: fine sett band 12/40 at z=51.90
+        [0, 0.032, 51.9],
+        // Round 2613: fine sett band 13/40 at z=52.65
+        [0, 0.032, 52.65],
+        // Round 2614: fine sett band 14/40 at z=53.40
+        [0, 0.032, 53.4],
+        // Round 2615: fine sett band 15/40 at z=54.15
+        [0, 0.032, 54.15],
+        // Round 2616: fine sett band 16/40 at z=54.90
+        [0, 0.032, 54.9],
+        // Round 2617: fine sett band 17/40 at z=55.65
+        [0, 0.032, 55.65],
+        // Round 2618: fine sett band 18/40 at z=56.40
+        [0, 0.032, 56.4],
+        // Round 2619: fine sett band 19/40 at z=57.15
+        [0, 0.032, 57.15],
+        // Round 2620: fine sett band 20/40 at z=57.90
+        [0, 0.032, 57.9],
+        // Round 2621: fine sett band 21/40 at z=58.65
+        [0, 0.032, 58.65],
+        // Round 2622: fine sett band 22/40 at z=59.40
+        [0, 0.032, 59.4],
+        // Round 2623: fine sett band 23/40 at z=60.15
+        [0, 0.032, 60.15],
+        // Round 2624: fine sett band 24/40 at z=60.90
+        [0, 0.032, 60.9],
+        // Round 2625: fine sett band 25/40 at z=61.65
+        [0, 0.032, 61.65],
+        // Round 2626: fine sett band 26/40 at z=62.40
+        [0, 0.032, 62.4],
+        // Round 2627: fine sett band 27/40 at z=63.15
+        [0, 0.032, 63.15],
+        // Round 2628: fine sett band 28/40 at z=63.90
+        [0, 0.032, 63.9],
+        // Round 2629: fine sett band 29/40 at z=64.65
+        [0, 0.032, 64.65],
+        // Round 2630: fine sett band 30/40 at z=65.40
+        [0, 0.032, 65.4],
+        // Round 2631: fine sett band 31/40 at z=66.15
+        [0, 0.032, 66.15],
+        // Round 2632: fine sett band 32/40 at z=66.90
+        [0, 0.032, 66.9],
+        // Round 2633: fine sett band 33/40 at z=67.65
+        [0, 0.032, 67.65],
+        // Round 2634: fine sett band 34/40 at z=68.40
+        [0, 0.032, 68.4],
+        // Round 2635: fine sett band 35/40 at z=69.15
+        [0, 0.032, 69.15],
+        // Round 2636: fine sett band 36/40 at z=69.90
+        [0, 0.032, 69.9],
+        // Round 2637: fine sett band 37/40 at z=70.65
+        [0, 0.032, 70.65],
+        // Round 2638: fine sett band 38/40 at z=71.40
+        [0, 0.032, 71.4],
+        // Round 2639: fine sett band 39/40 at z=72.15
+        [0, 0.032, 72.15],
+        // Round 2640: fine sett band 40/40 at z=72.90
+        [0, 0.032, 72.9],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(130, 0.05, 0.7), materials.pavingB, arr77_2601_0.length);
+        const dummy = new THREE.Object3D();
+        arr77_2601_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr77_2601_0.length;
+        im.name = 'Place de la Bourse fine sett course bands (pavage 2015)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr78_2601_1 = [
+        // Round 2641: kerb stone 1/30 on the stair-foot kerb at x=-63.0
+        [-63, 0.05, 41.5],
+        // Round 2642: kerb stone 2/30 on the stair-foot kerb at x=-58.8
+        [-58.8, 0.05, 41.5],
+        // Round 2643: kerb stone 3/30 on the stair-foot kerb at x=-54.6
+        [-54.6, 0.05, 41.5],
+        // Round 2644: kerb stone 4/30 on the stair-foot kerb at x=-50.4
+        [-50.4, 0.05, 41.5],
+        // Round 2645: kerb stone 5/30 on the stair-foot kerb at x=-46.2
+        [-46.2, 0.05, 41.5],
+        // Round 2646: kerb stone 6/30 on the stair-foot kerb at x=-42.0
+        [-42, 0.05, 41.5],
+        // Round 2647: kerb stone 7/30 on the stair-foot kerb at x=-37.8
+        [-37.8, 0.05, 41.5],
+        // Round 2648: kerb stone 8/30 on the stair-foot kerb at x=-33.6
+        [-33.6, 0.05, 41.5],
+        // Round 2649: kerb stone 9/30 on the stair-foot kerb at x=-29.4
+        [-29.4, 0.05, 41.5],
+        // Round 2650: kerb stone 10/30 on the stair-foot kerb at x=-25.2
+        [-25.2, 0.05, 41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.05, 0.22, 1.1), materials.pavingEdge, arr78_2601_1.length);
+        const dummy = new THREE.Object3D();
+        arr78_2601_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr78_2601_1.length;
+        im.name = 'Place de la Bourse individual kerb stones (bordures)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2651-2700: kerb stones (bordures) individually along the stair-foot kerb of the square
+    // Brussels square kerb standard (bordures en pierre); PR #137 round 10 kerbs
+    {
+      const arr78_2651_0 = [
+        // Round 2651: kerb stone 11/30 on the stair-foot kerb at x=-21.0
+        [-21, 0.05, 41.5],
+        // Round 2652: kerb stone 12/30 on the stair-foot kerb at x=-16.8
+        [-16.8, 0.05, 41.5],
+        // Round 2653: kerb stone 13/30 on the stair-foot kerb at x=-12.6
+        [-12.6, 0.05, 41.5],
+        // Round 2654: kerb stone 14/30 on the stair-foot kerb at x=-8.4
+        [-8.4, 0.05, 41.5],
+        // Round 2655: kerb stone 15/30 on the stair-foot kerb at x=-4.2
+        [-4.2, 0.05, 41.5],
+        // Round 2656: kerb stone 16/30 on the stair-foot kerb at x=0.0
+        [0, 0.05, 41.5],
+        // Round 2657: kerb stone 17/30 on the stair-foot kerb at x=4.2
+        [4.2, 0.05, 41.5],
+        // Round 2658: kerb stone 18/30 on the stair-foot kerb at x=8.4
+        [8.4, 0.05, 41.5],
+        // Round 2659: kerb stone 19/30 on the stair-foot kerb at x=12.6
+        [12.6, 0.05, 41.5],
+        // Round 2660: kerb stone 20/30 on the stair-foot kerb at x=16.8
+        [16.8, 0.05, 41.5],
+        // Round 2661: kerb stone 21/30 on the stair-foot kerb at x=21.0
+        [21, 0.05, 41.5],
+        // Round 2662: kerb stone 22/30 on the stair-foot kerb at x=25.2
+        [25.2, 0.05, 41.5],
+        // Round 2663: kerb stone 23/30 on the stair-foot kerb at x=29.4
+        [29.4, 0.05, 41.5],
+        // Round 2664: kerb stone 24/30 on the stair-foot kerb at x=33.6
+        [33.6, 0.05, 41.5],
+        // Round 2665: kerb stone 25/30 on the stair-foot kerb at x=37.8
+        [37.8, 0.05, 41.5],
+        // Round 2666: kerb stone 26/30 on the stair-foot kerb at x=42.0
+        [42, 0.05, 41.5],
+        // Round 2667: kerb stone 27/30 on the stair-foot kerb at x=46.2
+        [46.2, 0.05, 41.5],
+        // Round 2668: kerb stone 28/30 on the stair-foot kerb at x=50.4
+        [50.4, 0.05, 41.5],
+        // Round 2669: kerb stone 29/30 on the stair-foot kerb at x=54.6
+        [54.6, 0.05, 41.5],
+        // Round 2670: kerb stone 30/30 on the stair-foot kerb at x=58.8
+        [58.8, 0.05, 41.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.05, 0.22, 1.1), materials.pavingEdge, arr78_2651_0.length);
+        const dummy = new THREE.Object3D();
+        arr78_2651_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr78_2651_0.length;
+        im.name = 'Place de la Bourse individual kerb stones (bordures)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr79_2651_1 = [
+        // Round 2671: bollard cap 1/30 at x=-63.0, z=43.2
+        [-63, 0.95, 43.2],
+        // Round 2672: bollard cap 2/30 at x=-58.5, z=43.2
+        [-58.5, 0.95, 43.2],
+        // Round 2673: bollard cap 3/30 at x=-54.0, z=43.2
+        [-54, 0.95, 43.2],
+        // Round 2674: bollard cap 4/30 at x=-49.5, z=43.2
+        [-49.5, 0.95, 43.2],
+        // Round 2675: bollard cap 5/30 at x=-45.0, z=43.2
+        [-45, 0.95, 43.2],
+        // Round 2676: bollard cap 6/30 at x=-40.5, z=43.2
+        [-40.5, 0.95, 43.2],
+        // Round 2677: bollard cap 7/30 at x=-36.0, z=43.2
+        [-36, 0.95, 43.2],
+        // Round 2678: bollard cap 8/30 at x=-31.5, z=43.2
+        [-31.5, 0.95, 43.2],
+        // Round 2679: bollard cap 9/30 at x=-27.0, z=43.2
+        [-27, 0.95, 43.2],
+        // Round 2680: bollard cap 10/30 at x=-22.5, z=43.2
+        [-22.5, 0.95, 43.2],
+        // Round 2681: bollard cap 11/30 at x=-18.0, z=43.2
+        [-18, 0.95, 43.2],
+        // Round 2682: bollard cap 12/30 at x=-13.5, z=43.2
+        [-13.5, 0.95, 43.2],
+        // Round 2683: bollard cap 13/30 at x=-9.0, z=43.2
+        [-9, 0.95, 43.2],
+        // Round 2684: bollard cap 14/30 at x=-4.5, z=43.2
+        [-4.5, 0.95, 43.2],
+        // Round 2685: bollard cap 15/30 at x=0.0, z=43.2
+        [0, 0.95, 43.2],
+        // Round 2686: bollard cap 16/30 at x=4.5, z=43.2
+        [4.5, 0.95, 43.2],
+        // Round 2687: bollard cap 17/30 at x=9.0, z=43.2
+        [9, 0.95, 43.2],
+        // Round 2688: bollard cap 18/30 at x=13.5, z=43.2
+        [13.5, 0.95, 43.2],
+        // Round 2689: bollard cap 19/30 at x=18.0, z=43.2
+        [18, 0.95, 43.2],
+        // Round 2690: bollard cap 20/30 at x=22.5, z=43.2
+        [22.5, 0.95, 43.2],
+        // Round 2691: bollard cap 21/30 at x=27.0, z=43.2
+        [27, 0.95, 43.2],
+        // Round 2692: bollard cap 22/30 at x=31.5, z=43.2
+        [31.5, 0.95, 43.2],
+        // Round 2693: bollard cap 23/30 at x=36.0, z=43.2
+        [36, 0.95, 43.2],
+        // Round 2694: bollard cap 24/30 at x=40.5, z=43.2
+        [40.5, 0.95, 43.2],
+        // Round 2695: bollard cap 25/30 at x=45.0, z=43.2
+        [45, 0.95, 43.2],
+        // Round 2696: bollard cap 26/30 at x=49.5, z=43.2
+        [49.5, 0.95, 43.2],
+        // Round 2697: bollard cap 27/30 at x=54.0, z=43.2
+        [54, 0.95, 43.2],
+        // Round 2698: bollard cap 28/30 at x=58.5, z=43.2
+        [58.5, 0.95, 43.2],
+        // Round 2699: bollard cap 29/30 at x=63.0, z=43.2
+        [63, 0.95, 43.2],
+        // Round 2700: bollard cap 30/30 at x=67.5, z=43.2
+        [67.5, 0.95, 43.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.14, 8, 6), materials.dark, arr79_2651_1.length);
+        const dummy = new THREE.Object3D();
+        arr79_2651_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr79_2651_1.length;
+        im.name = 'Place de la Bourse bollard caps (chapeaux de bornes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2701-2750: bollard caps (chapeaux) and chain links between bollards on the square ring (bornes et chaines)
+    // Brussels pietonnier bollard-and-chain standard; centreville.bruxelles.be
+    {
+      const arr80_2701_0 = [
+        // Round 2701: chain link 1/10 between bollards at the stair-foot kerb, span x=-58
+        [-58, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2702: chain link 2/10 between bollards at the stair-foot kerb, span x=-53
+        [-53, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2703: chain link 3/10 between bollards at the stair-foot kerb, span x=-48
+        [-48, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2704: chain link 4/10 between bollards at the stair-foot kerb, span x=-43
+        [-43, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2705: chain link 5/10 between bollards at the stair-foot kerb, span x=-38
+        [-38, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2706: chain link 6/10 between bollards at the stair-foot kerb, span x=-33
+        [-33, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2707: chain link 7/10 between bollards at the stair-foot kerb, span x=-28
+        [-28, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2708: chain link 8/10 between bollards at the stair-foot kerb, span x=-23
+        [-23, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2709: chain link 9/10 between bollards at the stair-foot kerb, span x=-18
+        [-18, 0.75, 43.2, 1.571, 0, 0],
+        // Round 2710: chain link 10/10 between bollards at the stair-foot kerb, span x=-13
+        [-13, 0.75, 43.2, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.09, 0.02, 5, 10, Math.PI), materials.dark, arr80_2701_0.length);
+        const dummy = new THREE.Object3D();
+        arr80_2701_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr80_2701_0.length;
+        im.name = 'Place de la Bourse bollard chain links (chaines entre bornes)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr81_2701_1 = [
+        // Round 2711: bus shelter roof at (-20, 126)
+        [-20, 2.5, 126],
+        // Round 2712: bus shelter roof at (20, 126)
+        [20, 2.5, 126],
+        // Round 2713: bus shelter roof at (-20, 100)
+        [-20, 2.5, 100],
+        // Round 2714: bus shelter roof at (20, 100)
+        [20, 2.5, 100],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(4, 0.12, 1.6), materials.glass, arr81_2701_1.length);
+        const dummy = new THREE.Object3D();
+        arr81_2701_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr81_2701_1.length;
+        im.name = 'Bus shelter roofs on the square (abris bus)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr82_2701_2 = [
+        // Round 2715: bus shelter back glass at (-20, 126)
+        [-20, 1.6, 125.25],
+        // Round 2716: bus shelter back glass at (20, 126)
+        [20, 1.6, 125.25],
+        // Round 2717: bus shelter back glass at (-20, 100)
+        [-20, 1.6, 99.25],
+        // Round 2718: bus shelter back glass at (20, 100)
+        [20, 1.6, 99.25],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3.6, 1.8, 0.08), materials.glass, arr82_2701_2.length);
+        const dummy = new THREE.Object3D();
+        arr82_2701_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr82_2701_2.length;
+        im.name = 'Bus shelter glass panels';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr83_2701_3 = [
+        // Round 2719: route board at the stop (-20, 126)
+        [-20, 2, 126.8],
+        // Round 2720: route board at the stop (20, 126)
+        [20, 2, 126.8],
+        // Round 2721: route board at the stop (-20, 100)
+        [-20, 2, 100.8],
+        // Round 2722: route board at the stop (20, 100)
+        [20, 2, 100.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.9, 0.08), materials.enamelBlue, arr83_2701_3.length);
+        const dummy = new THREE.Object3D();
+        arr83_2701_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr83_2701_3.length;
+        im.name = 'Bus stop route boards (tableaux des lignes 33/46/48/89/95)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr84_2701_4 = [
+        // Round 2723: stop flag pole at (-22, 127.5)
+        [-22, 1.3, 127.5],
+        // Round 2724: stop flag pole at (22, 127.5)
+        [22, 1.3, 127.5],
+        // Round 2725: stop flag pole at (-22, 98.5)
+        [-22, 1.3, 98.5],
+        // Round 2726: stop flag pole at (22, 98.5)
+        [22, 1.3, 98.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 6), materials.dark, arr84_2701_4.length);
+        const dummy = new THREE.Object3D();
+        arr84_2701_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr84_2701_4.length;
+        im.name = 'Bus stop flag poles (poteaux de halte)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr85_2701_5 = [
+        // Round 2727: flag disc at (-22, 127.5)
+        [-22, 2.3, 127.5],
+        // Round 2728: flag disc at (22, 127.5)
+        [22, 2.3, 127.5],
+        // Round 2729: flag disc at (-22, 98.5)
+        [-22, 2.3, 98.5],
+        // Round 2730: flag disc at (22, 98.5)
+        [22, 2.3, 98.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.7, 0.06), materials.enamelBlue, arr85_2701_5.length);
+        const dummy = new THREE.Object3D();
+        arr85_2701_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr85_2701_5.length;
+        im.name = 'Bus stop flag discs (disques de halte)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr86_2701_6 = [
+        // Round 2731: pump house at the north end of the water mirror
+        [-38, 0.9, 66.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 1.8, 2), materials.pavingEdge, arr86_2701_6.length);
+        const dummy = new THREE.Object3D();
+        arr86_2701_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr86_2701_6.length;
+        im.name = 'Water mirror pump house (local technique du miroir d eau)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr87_2701_7 = [
+        // Round 2732: rim light 1/4 of the water mirror
+        [-44, 0.2, 70, 0, 0, 0],
+        // Round 2733: rim light 2/4 of the water mirror
+        [-40, 0.2, 70, 0, 0, 0],
+        // Round 2734: rim light 3/4 of the water mirror
+        [-36, 0.2, 70, 0, 0, 0],
+        // Round 2735: rim light 4/4 of the water mirror
+        [-32, 0.2, 70, 0, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.08, 0.3), materials.glowGlass, arr87_2701_7.length);
+        const dummy = new THREE.Object3D();
+        arr87_2701_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr87_2701_7.length;
+        im.name = 'Water mirror rim lighting (eclairage du miroir d eau la nuit)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr88_2701_8 = [
+        // Round 2736: jet nozzle 1/12 at (-44.0, 68.5)
+        [-44, 0.42, 68.5],
+        // Round 2737: jet nozzle 2/12 at (-44.0, 70)
+        [-44, 0.42, 70],
+        // Round 2738: jet nozzle 3/12 at (-44.0, 71.5)
+        [-44, 0.42, 71.5],
+        // Round 2739: jet nozzle 4/12 at (-42.8, 68.5)
+        [-42.8, 0.42, 68.5],
+        // Round 2740: jet nozzle 5/12 at (-42.8, 70)
+        [-42.8, 0.42, 70],
+        // Round 2741: jet nozzle 6/12 at (-42.8, 71.5)
+        [-42.8, 0.42, 71.5],
+        // Round 2742: jet nozzle 7/12 at (-41.6, 68.5)
+        [-41.6, 0.42, 68.5],
+        // Round 2743: jet nozzle 8/12 at (-41.6, 70)
+        [-41.6, 0.42, 70],
+        // Round 2744: jet nozzle 9/12 at (-41.6, 71.5)
+        [-41.6, 0.42, 71.5],
+        // Round 2745: jet nozzle 10/12 at (-40.4, 68.5)
+        [-40.4, 0.42, 68.5],
+        // Round 2746: jet nozzle 11/12 at (-40.4, 70)
+        [-40.4, 0.42, 70],
+        // Round 2747: jet nozzle 12/12 at (-40.4, 71.5)
+        [-40.4, 0.42, 71.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.05, 0.15, 5), materials.bronze, arr88_2701_8.length);
+        const dummy = new THREE.Object3D();
+        arr88_2701_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr88_2701_8.length;
+        im.name = 'Water mirror jet nozzles (ajutages)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr89_2701_9 = [
+        // Round 2748: stair tread of access no.1 Devaux
+        [-70, 0.15, 128.2],
+        // Round 2749: stair tread of access no.2 Ancienne Belgique
+        [-14, 0.15, 124.2],
+        // Round 2750: stair tread of access no.5 Ancienne Belgique
+        [14, 0.15, 124.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.18, 0.5), materials.pavingEdge, arr89_2701_9.length);
+        const dummy = new THREE.Object3D();
+        arr89_2701_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr89_2701_9.length;
+        im.name = 'Premetro access stair treads (marches des acces)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2751-2800: premetro Bourse-Grand-Place: per-access stairs, railings and station signage (Bourse-Grand-Place, renommée le 28 janvier 2019)
+    // fr.wikipedia Bourse-Grand-Place (8 accès, station renommée le 28 janv 2019; solution espagnole; ceiling Pol Bury Moving ceiling; peinture Delvaux Nos vieux trams)
+    {
+      const arr89_2751_0 = [
+        // Round 2751: stair tread of access no.3 Plattesteen
+        [-8, 0.15, 139.2],
+        // Round 2752: stair tread of access no.4 Plattesteen
+        [8, 0.15, 139.2],
+        // Round 2753: stair tread of access no.6 sud de la place (ascenseur)
+        [18, 0.15, 102.2],
+        // Round 2754: stair tread of access no.7 rue Orts (escalator)
+        [-52, 0.15, 105.2],
+        // Round 2755: stair tread of access no.8 rue Orts (escalator)
+        [-40, 0.15, 105.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.6, 0.18, 0.5), materials.pavingEdge, arr89_2751_0.length);
+        const dummy = new THREE.Object3D();
+        arr89_2751_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr89_2751_0.length;
+        im.name = 'Premetro access stair treads (marches des acces)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr90_2751_1 = [
+        // Round 2756: handrail post of access no.1 Devaux west
+        [-71.4, 0.55, 128.2],
+        // Round 2757: handrail post of access no.1 Devaux east
+        [-68.6, 0.55, 128.2],
+        // Round 2758: handrail post of access no.2 Ancienne Belgique west
+        [-15.4, 0.55, 124.2],
+        // Round 2759: handrail post of access no.2 Ancienne Belgique east
+        [-12.6, 0.55, 124.2],
+        // Round 2760: handrail post of access no.5 Ancienne Belgique west
+        [12.6, 0.55, 124.2],
+        // Round 2761: handrail post of access no.5 Ancienne Belgique east
+        [15.4, 0.55, 124.2],
+        // Round 2762: handrail post of access no.3 Plattesteen west
+        [-9.4, 0.55, 139.2],
+        // Round 2763: handrail post of access no.3 Plattesteen east
+        [-6.6, 0.55, 139.2],
+        // Round 2764: handrail post of access no.4 Plattesteen west
+        [6.6, 0.55, 139.2],
+        // Round 2765: handrail post of access no.4 Plattesteen east
+        [9.4, 0.55, 139.2],
+        // Round 2766: handrail post of access no.6 sud de la place (ascenseur) west
+        [16.6, 0.55, 102.2],
+        // Round 2767: handrail post of access no.6 sud de la place (ascenseur) east
+        [19.4, 0.55, 102.2],
+        // Round 2768: handrail post of access no.7 rue Orts (escalator) west
+        [-53.4, 0.55, 105.2],
+        // Round 2769: handrail post of access no.7 rue Orts (escalator) east
+        [-50.6, 0.55, 105.2],
+        // Round 2770: handrail post of access no.8 rue Orts (escalator) west
+        [-41.4, 0.55, 105.2],
+        // Round 2771: handrail post of access no.8 rue Orts (escalator) east
+        [-38.6, 0.55, 105.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), materials.dark, arr90_2751_1.length);
+        const dummy = new THREE.Object3D();
+        arr90_2751_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr90_2751_1.length;
+        im.name = 'Premetro access handrail posts (poteaux de main courante)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr91_2751_2 = [
+        // Round 2772: station name sign of access no.1 Devaux
+        [-70, 2.7, 127.95],
+        // Round 2773: station name sign of access no.2 Ancienne Belgique
+        [-14, 2.7, 123.95],
+        // Round 2774: station name sign of access no.5 Ancienne Belgique
+        [14, 2.7, 123.95],
+        // Round 2775: station name sign of access no.3 Plattesteen
+        [-8, 2.7, 138.95],
+        // Round 2776: station name sign of access no.4 Plattesteen
+        [8, 2.7, 138.95],
+        // Round 2777: station name sign of access no.6 sud de la place (ascenseur)
+        [18, 2.7, 101.95],
+        // Round 2778: station name sign of access no.7 rue Orts (escalator)
+        [-52, 2.7, 104.95],
+        // Round 2779: station name sign of access no.8 rue Orts (escalator)
+        [-40, 2.7, 104.95],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.5, 0.06), materials.enamelBlue, arr91_2751_2.length);
+        const dummy = new THREE.Object3D();
+        arr91_2751_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr91_2751_2.length;
+        im.name = 'Premetro station name signs (Bourse-Grand-Place / Beurs-Grote Markt)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr92_2751_3 = [
+        // Round 2780: base flange of lamp column 1/14 at x=-81.0
+        [-81, 0.04, 125.8],
+        // Round 2781: base flange of lamp column 2/14 at x=-68.6
+        [-68.6, 0.04, 125.8],
+        // Round 2782: base flange of lamp column 3/14 at x=-56.2
+        [-56.2, 0.04, 125.8],
+        // Round 2783: base flange of lamp column 4/14 at x=-43.8
+        [-43.8, 0.04, 125.8],
+        // Round 2784: base flange of lamp column 5/14 at x=-31.4
+        [-31.4, 0.04, 125.8],
+        // Round 2785: base flange of lamp column 6/14 at x=-19.0
+        [-19, 0.04, 125.8],
+        // Round 2786: base flange of lamp column 7/14 at x=-6.6
+        [-6.6, 0.04, 125.8],
+        // Round 2787: base flange of lamp column 8/14 at x=5.8
+        [5.8, 0.04, 125.8],
+        // Round 2788: base flange of lamp column 9/14 at x=18.2
+        [18.2, 0.04, 125.8],
+        // Round 2789: base flange of lamp column 10/14 at x=30.6
+        [30.6, 0.04, 125.8],
+        // Round 2790: base flange of lamp column 11/14 at x=43.0
+        [43, 0.04, 125.8],
+        // Round 2791: base flange of lamp column 12/14 at x=55.4
+        [55.4, 0.04, 125.8],
+        // Round 2792: base flange of lamp column 13/14 at x=67.8
+        [67.8, 0.04, 125.8],
+        // Round 2793: base flange of lamp column 14/14 at x=80.2
+        [80.2, 0.04, 125.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.24, 0.08, 0.24), materials.dark, arr92_2751_3.length);
+        const dummy = new THREE.Object3D();
+        arr92_2751_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr92_2751_3.length;
+        im.name = 'Pietonnier lamp base flanges (socles de poteaux)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr93_2751_4 = [
+        // Round 2794: cable span 1/7 between lamp columns 1 and 2
+        [-74.8, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2795: cable span 2/7 between lamp columns 2 and 3
+        [-62.4, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2796: cable span 3/7 between lamp columns 3 and 4
+        [-50, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2797: cable span 4/7 between lamp columns 4 and 5
+        [-37.6, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2798: cable span 5/7 between lamp columns 5 and 6
+        [-25.2, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2799: cable span 6/7 between lamp columns 6 and 7
+        [-12.8, 7.3, 125.8, 1.571, 0, 0],
+        // Round 2800: cable span 7/7 between lamp columns 7 and 8
+        [-0.4, 7.3, 125.8, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.02, 0.02, 12, 4), materials.dark, arr93_2751_4.length);
+        const dummy = new THREE.Object3D();
+        arr93_2751_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr93_2751_4.length;
+        im.name = 'Pietonnier lamp cables between masts (cables)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2801-2850: individual trees (arbres) around the Place de la Bourse with guards and grates
+    // centreville.bruxelles.be (grands arbres, arbustes, parterres entre les boulevards); PR #137 round 10 (planters)
+    {
+      const arr94_2801_0 = [
+        // Round 2801: tree trunk 1/10 at (-60.0, 128)
+        [-60, 1.6, 128],
+        // Round 2802: tree trunk 2/10 at (-46.7, 50)
+        [-46.7, 1.6, 50],
+        // Round 2803: tree trunk 3/10 at (-33.4, 128)
+        [-33.4, 1.6, 128],
+        // Round 2804: tree trunk 4/10 at (-20.1, 50)
+        [-20.1, 1.6, 50],
+        // Round 2805: tree trunk 5/10 at (-6.8, 128)
+        [-6.8, 1.6, 128],
+        // Round 2806: tree trunk 6/10 at (6.5, 50)
+        [6.5, 1.6, 50],
+        // Round 2807: tree trunk 7/10 at (19.8, 128)
+        [19.8, 1.6, 128],
+        // Round 2808: tree trunk 8/10 at (33.1, 50)
+        [33.1, 1.6, 50],
+        // Round 2809: tree trunk 9/10 at (46.4, 128)
+        [46.4, 1.6, 128],
+        // Round 2810: tree trunk 10/10 at (59.7, 50)
+        [59.7, 1.6, 50],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.22, 3.2, 8), materials.warmStone, arr94_2801_0.length);
+        const dummy = new THREE.Object3D();
+        arr94_2801_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr94_2801_0.length;
+        im.name = 'Square perimeter tree trunks (troncs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr95_2801_1 = [
+        // Round 2811: tree canopy 1/10 at (-60.0, 128)
+        [-60, 5, 128],
+        // Round 2812: tree canopy 2/10 at (-46.7, 50)
+        [-46.7, 5, 50],
+        // Round 2813: tree canopy 3/10 at (-33.4, 128)
+        [-33.4, 5, 128],
+        // Round 2814: tree canopy 4/10 at (-20.1, 50)
+        [-20.1, 5, 50],
+        // Round 2815: tree canopy 5/10 at (-6.8, 128)
+        [-6.8, 5, 128],
+        // Round 2816: tree canopy 6/10 at (6.5, 50)
+        [6.5, 5, 50],
+        // Round 2817: tree canopy 7/10 at (19.8, 128)
+        [19.8, 5, 128],
+        // Round 2818: tree canopy 8/10 at (33.1, 50)
+        [33.1, 5, 50],
+        // Round 2819: tree canopy 9/10 at (46.4, 128)
+        [46.4, 5, 128],
+        // Round 2820: tree canopy 10/10 at (59.7, 50)
+        [59.7, 5, 50],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.3, 1.7, 3.6, 8), materials.green, arr95_2801_1.length);
+        const dummy = new THREE.Object3D();
+        arr95_2801_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr95_2801_1.length;
+        im.name = 'Square perimeter tree canopies (houppiers)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr96_2801_2 = [
+        // Round 2821: tree guard ring 1/10 at (-60.0, 128)
+        [-60, 0.08, 128, 1.571, 0, 0],
+        // Round 2822: tree guard ring 2/10 at (-46.7, 50)
+        [-46.7, 0.08, 50, 1.571, 0, 0],
+        // Round 2823: tree guard ring 3/10 at (-33.4, 128)
+        [-33.4, 0.08, 128, 1.571, 0, 0],
+        // Round 2824: tree guard ring 4/10 at (-20.1, 50)
+        [-20.1, 0.08, 50, 1.571, 0, 0],
+        // Round 2825: tree guard ring 5/10 at (-6.8, 128)
+        [-6.8, 0.08, 128, 1.571, 0, 0],
+        // Round 2826: tree guard ring 6/10 at (6.5, 50)
+        [6.5, 0.08, 50, 1.571, 0, 0],
+        // Round 2827: tree guard ring 7/10 at (19.8, 128)
+        [19.8, 0.08, 128, 1.571, 0, 0],
+        // Round 2828: tree guard ring 8/10 at (33.1, 50)
+        [33.1, 0.08, 50, 1.571, 0, 0],
+        // Round 2829: tree guard ring 9/10 at (46.4, 128)
+        [46.4, 0.08, 128, 1.571, 0, 0],
+        // Round 2830: tree guard ring 10/10 at (59.7, 50)
+        [59.7, 0.08, 50, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(1.0, 0.06, 6, 14), materials.dark, arr96_2801_2.length);
+        const dummy = new THREE.Object3D();
+        arr96_2801_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr96_2801_2.length;
+        im.name = 'Square tree guards (grilles d arbre)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr97_2801_3 = [
+        // Round 2831: zebra stripe 1/12 at the rue Paul Devaux mouth
+        [-60.5, 0.05, 88],
+        // Round 2832: zebra stripe 2/12 at the rue Paul Devaux mouth
+        [-59.5, 0.05, 88],
+        // Round 2833: zebra stripe 3/12 at the rue Paul Devaux mouth
+        [-58.5, 0.05, 88],
+        // Round 2834: zebra stripe 4/12 at the rue Paul Devaux mouth
+        [-57.5, 0.05, 88],
+        // Round 2835: zebra stripe 5/12 at the rue Paul Devaux mouth
+        [-56.5, 0.05, 88],
+        // Round 2836: zebra stripe 6/12 at the rue Paul Devaux mouth
+        [-55.5, 0.05, 88],
+        // Round 2837: zebra stripe 7/12 at the rue Jules Van Praet mouth
+        [-30.5, 0.05, 100],
+        // Round 2838: zebra stripe 8/12 at the rue Jules Van Praet mouth
+        [-29.5, 0.05, 100],
+        // Round 2839: zebra stripe 9/12 at the rue Jules Van Praet mouth
+        [-28.5, 0.05, 100],
+        // Round 2840: zebra stripe 10/12 at the rue Jules Van Praet mouth
+        [-27.5, 0.05, 100],
+        // Round 2841: zebra stripe 11/12 at the rue Jules Van Praet mouth
+        [-26.5, 0.05, 100],
+        // Round 2842: zebra stripe 12/12 at the rue Jules Van Praet mouth
+        [-25.5, 0.05, 100],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.05, 4.2), materials.paleStone, arr97_2801_3.length);
+        const dummy = new THREE.Object3D();
+        arr97_2801_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr97_2801_3.length;
+        im.name = 'Zebra stripes at the Devaux/Van Praet mouths';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr98_2801_4 = [
+        // Round 2843: Belisha pole west of the Devaux mouth
+        [-61, 1.7, 88],
+        // Round 2844: Belisha pole east of the Devaux mouth
+        [-55, 1.7, 88],
+        // Round 2845: Belisha pole west of the Van Praet mouth
+        [-31, 1.7, 100],
+        // Round 2846: Belisha pole east of the Van Praet mouth
+        [-25, 1.7, 100],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 3.4, 8), materials.dark, arr98_2801_4.length);
+        const dummy = new THREE.Object3D();
+        arr98_2801_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr98_2801_4.length;
+        im.name = 'Belisha poles at the Devaux/Van Praet mouths';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr99_2801_5 = [
+        // Round 2847: tactile strip at (-8, 104)
+        [-8, 0.06, 104],
+        // Round 2848: tactile strip at (8, 104)
+        [8, 0.06, 104],
+        // Round 2849: tactile strip at (-8, 138)
+        [-8, 0.06, 138],
+        // Round 2850: tactile strip at (8, 138)
+        [8, 0.06, 138],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.03, 4), materials.dark, arr99_2801_5.length);
+        const dummy = new THREE.Object3D();
+        arr99_2801_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr99_2801_5.length;
+        im.name = 'Tactile paving strips at the crossings (bandes podotactiles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2851-2900: tactile paving strips (bandes podotactiles) per strip leading to each crossing; more manholes and gullies
+    // PR #137 rounds 73 (bandes podotactiles); Brussels accessibility standard
+    {
+      const arr99_2851_0 = [
+        // Round 2851: tactile strip at (-46, 96)
+        [-46, 0.06, 96],
+        // Round 2852: tactile strip at (-30, 96)
+        [-30, 0.06, 96],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.03, 4), materials.dark, arr99_2851_0.length);
+        const dummy = new THREE.Object3D();
+        arr99_2851_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr99_2851_0.length;
+        im.name = 'Tactile paving strips at the crossings (bandes podotactiles)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr100_2851_1 = [
+        // Round 2853: manhole ring 1/6 on the boulevard at x=-40, z=122
+        [-40, 0.06, 122, 1.571, 0, 0],
+        // Round 2854: manhole ring 2/6 on the boulevard at x=-24, z=122
+        [-24, 0.06, 122, 1.571, 0, 0],
+        // Round 2855: manhole ring 3/6 on the boulevard at x=-8, z=122
+        [-8, 0.06, 122, 1.571, 0, 0],
+        // Round 2856: manhole ring 4/6 on the boulevard at x=8, z=122
+        [8, 0.06, 122, 1.571, 0, 0],
+        // Round 2857: manhole ring 5/6 on the boulevard at x=24, z=122
+        [24, 0.06, 122, 1.571, 0, 0],
+        // Round 2858: manhole ring 6/6 on the boulevard at x=40, z=122
+        [40, 0.06, 122, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.4, 0.06, 6, 16), materials.dark, arr100_2851_1.length);
+        const dummy = new THREE.Object3D();
+        arr100_2851_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr100_2851_1.length;
+        im.name = 'More manhole rings on the boulevard (plaques d egout)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr101_2851_2 = [
+        // Round 2859: gully 1/6 at the west kerb, z=46
+        [-64.8, 0.06, 46],
+        // Round 2860: gully 2/6 at the east kerb, z=63
+        [64.8, 0.06, 63],
+        // Round 2861: gully 3/6 at the west kerb, z=80
+        [-64.8, 0.06, 80],
+        // Round 2862: gully 4/6 at the east kerb, z=97
+        [64.8, 0.06, 97],
+        // Round 2863: gully 5/6 at the west kerb, z=114
+        [-64.8, 0.06, 114],
+        // Round 2864: gully 6/6 at the east kerb, z=131
+        [64.8, 0.06, 131],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.08, 0.4), materials.dark, arr101_2851_2.length);
+        const dummy = new THREE.Object3D();
+        arr101_2851_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr101_2851_2.length;
+        im.name = 'More street gullies at the kerbs (avaloirs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr102_2851_3 = [
+        // Round 2865: enamel plaque "rue Henri Maus" at (-65.5, 75)
+        [-65.5, 1.9, 75.35, 0, 1.571, 0],
+        // Round 2866: enamel plaque "rue de la Bourse/Beursstraat" at (65.5, 75)
+        [65.5, 1.9, 75.35, 0, -1.571, 0],
+        // Round 2867: enamel plaque "rue du Midi/Zuidstraat" at (-65.5, 105)
+        [-65.5, 1.9, 105.35, 0, 1.571, 0],
+        // Round 2868: enamel plaque "Plattesteen" at (65.5, 105)
+        [65.5, 1.9, 105.35, 0, -1.571, 0],
+        // Round 2869: enamel plaque "rue Auguste Orts" at (-48, 92)
+        [-48, 1.9, 92.35, 0, 1.571, 0],
+        // Round 2870: enamel plaque "boulevard Anspach/Anspachlaan" at (-28, 96)
+        [-28, 1.9, 96.35, 0, 1.571, 0],
+        // Round 2871: enamel plaque "place de la Bourse/Beursplein" at (45, 100)
+        [45, 1.9, 100.35, 0, -1.571, 0],
+        // Round 2872: enamel plaque "rue Paul Devaux" at (0, 133)
+        [0, 1.9, 133.35, 0, -1.571, 0],
+        // Round 2873: enamel plaque "rue Jules Van Praet" at (-20, 43)
+        [-20, 1.9, 43.35, 0, 1.571, 0],
+        // Round 2874: enamel plaque "rue Henri Maus" at (20, 43)
+        [20, 1.9, 43.35, 0, -1.571, 0],
+        // Round 2875: enamel plaque "rue de la Bourse/Beursstraat" at (58, 60)
+        [58, 1.9, 60.35, 0, -1.571, 0],
+        // Round 2876: enamel plaque "rue du Midi/Zuidstraat" at (-58, 134)
+        [-58, 1.9, 134.35, 0, 1.571, 0],
+        // Round 2877: enamel plaque "Plattesteen" at (30, 138)
+        [30, 1.9, 138.35, 0, -1.571, 0],
+        // Round 2878: enamel plaque "rue Auguste Orts" at (-10, 138)
+        [-10, 1.9, 138.35, 0, 1.571, 0],
+        // Round 2879: enamel plaque "boulevard Anspach/Anspachlaan" at (38, 60)
+        [38, 1.9, 60.35, 0, -1.571, 0],
+        // Round 2880: enamel plaque "place de la Bourse/Beursplein" at (-42, 60)
+        [-42, 1.9, 60.35, 0, 1.571, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.5, 0.06), materials.enamelBlue, arr102_2851_3.length);
+        const dummy = new THREE.Object3D();
+        arr102_2851_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr102_2851_3.length;
+        im.name = 'More bilingual enamel plaques on the square ring (plaques FR/NL)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr103_2851_4 = [
+        // Round 2881: window 1/8 of upper floor 5 of the 1949 De Heu building at x=-73
+        [-73, 30, 107.2],
+        // Round 2882: window 2/8 of upper floor 5 of the 1949 De Heu building at x=-70
+        [-70, 30, 107.2],
+        // Round 2883: window 3/8 of upper floor 5 of the 1949 De Heu building at x=-67
+        [-67, 30, 107.2],
+        // Round 2884: window 4/8 of upper floor 5 of the 1949 De Heu building at x=-64
+        [-64, 30, 107.2],
+        // Round 2885: window 5/8 of upper floor 5 of the 1949 De Heu building at x=-61
+        [-61, 30, 107.2],
+        // Round 2886: window 6/8 of upper floor 5 of the 1949 De Heu building at x=-58
+        [-58, 30, 107.2],
+        // Round 2887: window 7/8 of upper floor 5 of the 1949 De Heu building at x=-55
+        [-55, 30, 107.2],
+        // Round 2888: window 8/8 of upper floor 5 of the 1949 De Heu building at x=-52
+        [-52, 30, 107.2],
+        // Round 2889: window 1/8 of upper floor 6 of the 1949 De Heu building at x=-73
+        [-73, 35, 107.2],
+        // Round 2890: window 2/8 of upper floor 6 of the 1949 De Heu building at x=-70
+        [-70, 35, 107.2],
+        // Round 2891: window 3/8 of upper floor 6 of the 1949 De Heu building at x=-67
+        [-67, 35, 107.2],
+        // Round 2892: window 4/8 of upper floor 6 of the 1949 De Heu building at x=-64
+        [-64, 35, 107.2],
+        // Round 2893: window 5/8 of upper floor 6 of the 1949 De Heu building at x=-61
+        [-61, 35, 107.2],
+        // Round 2894: window 6/8 of upper floor 6 of the 1949 De Heu building at x=-58
+        [-58, 35, 107.2],
+        // Round 2895: window 7/8 of upper floor 6 of the 1949 De Heu building at x=-55
+        [-55, 35, 107.2],
+        // Round 2896: window 8/8 of upper floor 6 of the 1949 De Heu building at x=-52
+        [-52, 35, 107.2],
+        // Round 2897: window 1/8 of upper floor 7 of the 1949 De Heu building at x=-73
+        [-73, 40, 107.2],
+        // Round 2898: window 2/8 of upper floor 7 of the 1949 De Heu building at x=-70
+        [-70, 40, 107.2],
+        // Round 2899: window 3/8 of upper floor 7 of the 1949 De Heu building at x=-67
+        [-67, 40, 107.2],
+        // Round 2900: window 4/8 of upper floor 7 of the 1949 De Heu building at x=-64
+        [-64, 40, 107.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 2.6, 0.3), materials.glass, arr103_2851_4.length);
+        const dummy = new THREE.Object3D();
+        arr103_2851_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr103_2851_4.length;
+        im.name = '1949 De Heu upper-floor window rows';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2901-2950: 1949 De Heu building: extra window rows (upper floors), corner tower windows and dome lantern (no. 63-69 bd Anspach)
+    // fr.wikipedia Boulevard Anspach (no. 63-69, 1949, E. De Heu, ex Grands magasins de la Bourse, tour d angle a coupole)
+    {
+      const arr103_2901_0 = [
+        // Round 2901: window 5/8 of upper floor 7 of the 1949 De Heu building at x=-61
+        [-61, 40, 107.2],
+        // Round 2902: window 6/8 of upper floor 7 of the 1949 De Heu building at x=-58
+        [-58, 40, 107.2],
+        // Round 2903: window 7/8 of upper floor 7 of the 1949 De Heu building at x=-55
+        [-55, 40, 107.2],
+        // Round 2904: window 8/8 of upper floor 7 of the 1949 De Heu building at x=-52
+        [-52, 40, 107.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 2.6, 0.3), materials.glass, arr103_2901_0.length);
+        const dummy = new THREE.Object3D();
+        arr103_2901_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr103_2901_0.length;
+        im.name = '1949 De Heu upper-floor window rows';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr104_2901_1 = [
+        // Round 2905: tower window 1/6 at azimuth 0 deg
+        [-70, 24, 94.2],
+        // Round 2906: tower window 2/6 at azimuth 60 deg
+        [-64.631, 29, 91.1],
+        // Round 2907: tower window 3/6 at azimuth 120 deg
+        [-64.631, 34, 84.9],
+        // Round 2908: tower window 4/6 at azimuth 180 deg
+        [-70, 24, 81.8],
+        // Round 2909: tower window 5/6 at azimuth 240 deg
+        [-75.369, 29, 84.9],
+        // Round 2910: tower window 6/6 at azimuth 300 deg
+        [-75.369, 34, 91.1],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 1.8, 0.3), materials.glass, arr104_2901_1.length);
+        const dummy = new THREE.Object3D();
+        arr104_2901_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr104_2901_1.length;
+        im.name = '1949 De Heu corner tower windows (fenetres de la tour)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr105_2901_2 = [
+        // Round 2911: lantern on top of the 1949 corner tower dome
+        [-70, 45.2, 88],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.4, 0.3, 2.4), materials.warmStone, arr105_2901_2.length);
+        const dummy = new THREE.Object3D();
+        arr105_2901_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr105_2901_2.length;
+        im.name = '1949 De Heu tower dome lantern (lanterneau de la coupole)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr106_2901_3 = [
+        // Round 2912: sill of window 1/6 of the 1884-85 west block at x=-52.5
+        [-52.5, 2.8, 116.35],
+        // Round 2913: sill of window 2/6 of the 1884-85 west block at x=-43.5
+        [-43.5, 2.8, 116.35],
+        // Round 2914: sill of window 3/6 of the 1884-85 west block at x=-34.5
+        [-34.5, 2.8, 116.35],
+        // Round 2915: sill of window 4/6 of the 1884-85 west block at x=-25.5
+        [-25.5, 2.8, 116.35],
+        // Round 2916: sill of window 5/6 of the 1884-85 west block at x=-16.5
+        [-16.5, 2.8, 116.35],
+        // Round 2917: sill of window 6/6 of the 1884-85 west block at x=-7.5
+        [-7.5, 2.8, 116.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.18, 0.35), materials.paleStone, arr106_2901_3.length);
+        const dummy = new THREE.Object3D();
+        arr106_2901_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr106_2901_3.length;
+        im.name = '1884-85 block window sills (appuis)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr107_2901_4 = [
+        // Round 2918: keystone of window 1/6 of the 1884-85 west block
+        [-52.5, 7.2, 116.35],
+        // Round 2919: keystone of window 2/6 of the 1884-85 west block
+        [-43.5, 7.2, 116.35],
+        // Round 2920: keystone of window 3/6 of the 1884-85 west block
+        [-34.5, 7.2, 116.35],
+        // Round 2921: keystone of window 4/6 of the 1884-85 west block
+        [-25.5, 7.2, 116.35],
+        // Round 2922: keystone of window 5/6 of the 1884-85 west block
+        [-16.5, 7.2, 116.35],
+        // Round 2923: keystone of window 6/6 of the 1884-85 west block
+        [-7.5, 7.2, 116.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.5, 0.2), materials.warmStone, arr107_2901_4.length);
+        const dummy = new THREE.Object3D();
+        arr107_2901_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr107_2901_4.length;
+        im.name = '1884-85 block window keystones (clefs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr108_2901_5 = [
+        // Round 2924: entrance canopy of the 1884-85 west block
+        [-30, 3.6, 116.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.2, 1.4), materials.dark, arr108_2901_5.length);
+        const dummy = new THREE.Object3D();
+        arr108_2901_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr108_2901_5.length;
+        im.name = '1884-85 block entrance canopies (marquises)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr109_2901_6 = [
+        // Round 2925: sill of window 1/6 of the 1884-85 east block at x=7.5
+        [7.5, 2.8, 116.35],
+        // Round 2926: sill of window 2/6 of the 1884-85 east block at x=16.5
+        [16.5, 2.8, 116.35],
+        // Round 2927: sill of window 3/6 of the 1884-85 east block at x=25.5
+        [25.5, 2.8, 116.35],
+        // Round 2928: sill of window 4/6 of the 1884-85 east block at x=34.5
+        [34.5, 2.8, 116.35],
+        // Round 2929: sill of window 5/6 of the 1884-85 east block at x=43.5
+        [43.5, 2.8, 116.35],
+        // Round 2930: sill of window 6/6 of the 1884-85 east block at x=52.5
+        [52.5, 2.8, 116.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.3, 0.18, 0.35), materials.paleStone, arr109_2901_6.length);
+        const dummy = new THREE.Object3D();
+        arr109_2901_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr109_2901_6.length;
+        im.name = '1884-85 block window sills (appuis)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr110_2901_7 = [
+        // Round 2931: keystone of window 1/6 of the 1884-85 east block
+        [7.5, 7.2, 116.35],
+        // Round 2932: keystone of window 2/6 of the 1884-85 east block
+        [16.5, 7.2, 116.35],
+        // Round 2933: keystone of window 3/6 of the 1884-85 east block
+        [25.5, 7.2, 116.35],
+        // Round 2934: keystone of window 4/6 of the 1884-85 east block
+        [34.5, 7.2, 116.35],
+        // Round 2935: keystone of window 5/6 of the 1884-85 east block
+        [43.5, 7.2, 116.35],
+        // Round 2936: keystone of window 6/6 of the 1884-85 east block
+        [52.5, 7.2, 116.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.5, 0.2), materials.warmStone, arr110_2901_7.length);
+        const dummy = new THREE.Object3D();
+        arr110_2901_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr110_2901_7.length;
+        im.name = '1884-85 block window keystones (clefs)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr111_2901_8 = [
+        // Round 2937: entrance canopy of the 1884-85 east block
+        [30, 3.6, 116.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 0.2, 1.4), materials.dark, arr111_2901_8.length);
+        const dummy = new THREE.Object3D();
+        arr111_2901_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr111_2901_8.length;
+        im.name = '1884-85 block entrance canopies (marquises)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr112_2901_9 = [
+        // Round 2938: sill of Cafe window (22, floor 1)
+        [22, 3.6, 138.35],
+        // Round 2939: sill of Cafe window (22, floor 2)
+        [22, 10.6, 138.35],
+        // Round 2940: sill of Cafe window (29, floor 1)
+        [29, 3.6, 138.35],
+        // Round 2941: sill of Cafe window (29, floor 2)
+        [29, 10.6, 138.35],
+        // Round 2942: sill of Cafe window (36, floor 1)
+        [36, 3.6, 138.35],
+        // Round 2943: sill of Cafe window (36, floor 2)
+        [36, 10.6, 138.35],
+        // Round 2944: sill of Cafe window (43, floor 1)
+        [43, 3.6, 138.35],
+        // Round 2945: sill of Cafe window (43, floor 2)
+        [43, 10.6, 138.35],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.2, 0.35), materials.paleStone, arr112_2901_9.length);
+        const dummy = new THREE.Object3D();
+        arr112_2901_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr112_2901_9.length;
+        im.name = 'Cafe de la Bourse window sills';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr113_2901_10 = [
+        // Round 2946: awning scallop 1/6 along the store banne edge
+        [30, 4.5, 139.6],
+        // Round 2947: awning scallop 2/6 along the store banne edge
+        [31.6, 4.5, 139.6],
+        // Round 2948: awning scallop 3/6 along the store banne edge
+        [33.2, 4.5, 139.6],
+        // Round 2949: awning scallop 4/6 along the store banne edge
+        [34.8, 4.5, 139.6],
+        // Round 2950: awning scallop 5/6 along the store banne edge
+        [36.4, 4.5, 139.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.canvas, arr113_2901_10.length);
+        const dummy = new THREE.Object3D();
+        arr113_2901_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr113_2901_10.length;
+        im.name = 'Cafe de la Bourse awning scallops (festons du store banne)';
+        im.castShadow = true;
+        g.add(im);
+      }
+    }
+    // Fidelity batch 2951-3000: Cafe de la Bourse no. 78: per-window dressings, awning scallops (festons de store), menu boards
+    // monument.heritage.brussels buildings/30714 (balustrade au-dessus de l auvent, lucarnes a fronton brise); en.wikipedia Boulevard Anspach (no. 78)
+    {
+      const arr113_2951_0 = [
+        // Round 2951: awning scallop 6/6 along the store banne edge
+        [38, 4.5, 139.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 6, 5), materials.canvas, arr113_2951_0.length);
+        const dummy = new THREE.Object3D();
+        arr113_2951_0.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr113_2951_0.length;
+        im.name = 'Cafe de la Bourse awning scallops (festons du store banne)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr114_2951_1 = [
+        // Round 2952: menu board west of the Cafe entrance
+        [26, 1.5, 138.6],
+        // Round 2953: menu board east of the Cafe entrance
+        [42, 1.5, 138.6],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, 1, 0.06), materials.dark, arr114_2951_1.length);
+        const dummy = new THREE.Object3D();
+        arr114_2951_1.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr114_2951_1.length;
+        im.name = 'Cafe de la Bourse menu boards (ardoises)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr115_2951_2 = [
+        // Round 2954: pediment ornament over window 1/6 at x=-45.0
+        [-45, 20.2, 150.4],
+        // Round 2955: pediment ornament over window 2/6 at x=-37.2
+        [-37.2, 20.2, 150.4],
+        // Round 2956: pediment ornament over window 3/6 at x=-29.4
+        [-29.4, 20.2, 150.4],
+        // Round 2957: pediment ornament over window 4/6 at x=-21.6
+        [-21.6, 20.2, 150.4],
+        // Round 2958: pediment ornament over window 5/6 at x=-13.8
+        [-13.8, 20.2, 150.4],
+        // Round 2959: pediment ornament over window 6/6 at x=-6.0
+        [-6, 20.2, 150.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 8, 6), materials.warmStone, arr115_2951_2.length);
+        const dummy = new THREE.Object3D();
+        arr115_2951_2.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr115_2951_2.length;
+        im.name = 'Ancienne Belgique window pediment ornaments (ornements)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr116_2951_3 = [
+        // Round 2960: marquee letter block 1/6 of the Ancienne Belgique sign
+        [-44, 20.1, 150.5],
+        // Round 2961: marquee letter block 2/6 of the Ancienne Belgique sign
+        [-40, 20.1, 150.5],
+        // Round 2962: marquee letter block 3/6 of the Ancienne Belgique sign
+        [-36, 20.1, 150.5],
+        // Round 2963: marquee letter block 4/6 of the Ancienne Belgique sign
+        [-32, 20.1, 150.5],
+        // Round 2964: marquee letter block 5/6 of the Ancienne Belgique sign
+        [-28, 20.1, 150.5],
+        // Round 2965: marquee letter block 6/6 of the Ancienne Belgique sign
+        [-24, 20.1, 150.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.6, 0.1), materials.gold, arr116_2951_3.length);
+        const dummy = new THREE.Object3D();
+        arr116_2951_3.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr116_2951_3.length;
+        im.name = 'Ancienne Belgique marquee letter blocks (enseigne)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr117_2951_4 = [
+        // Round 2966: gilded finial on the Ancienne Belgique cornice corner
+        [-47, 27.6, 142],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.ConeGeometry(0.4, 1.4, 8), materials.gold, arr117_2951_4.length);
+        const dummy = new THREE.Object3D();
+        arr117_2951_4.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr117_2951_4.length;
+        im.name = 'Ancienne Belgique corner finial';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr118_2951_5 = [
+        // Round 2967: Pathe Palace window 1/4 at x=44
+        [44, 8, 149.3],
+        // Round 2968: Pathe Palace window 2/4 at x=48
+        [48, 14, 149.3],
+        // Round 2969: Pathe Palace window 3/4 at x=52
+        [52, 8, 149.3],
+        // Round 2970: Pathe Palace window 4/4 at x=56
+        [56, 14, 149.3],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 3, 0.3), materials.glass, arr118_2951_5.length);
+        const dummy = new THREE.Object3D();
+        arr118_2951_5.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr118_2951_5.length;
+        im.name = 'Pathe Palace no. 85 windows (fenetres du cinema)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr119_2951_6 = [
+        // Round 2971: caryatid head west of the Bordiau building (Dillens 1872)
+        [-30, 16.2, 150.4],
+        // Round 2972: caryatid head east of the Bordiau building (Dillens 1872)
+        [10, 16.2, 150.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 6), materials.warmStone, arr119_2951_6.length);
+        const dummy = new THREE.Object3D();
+        arr119_2951_6.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr119_2951_6.length;
+        im.name = 'Bordiau caryatid heads (Dillens, no. 59-61)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr120_2951_7 = [
+        // Round 2973: caryatid body west of the Bordiau building
+        [-30, 14.3, 150.4],
+        // Round 2974: caryatid body east of the Bordiau building
+        [10, 14.3, 150.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 2.6, 0.3), materials.warmStone, arr120_2951_7.length);
+        const dummy = new THREE.Object3D();
+        arr120_2951_7.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr120_2951_7.length;
+        im.name = 'Bordiau caryatid bodies (Dillens, no. 59-61)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr121_2951_8 = [
+        // Round 2975: sign band of the former cafe Aux armes des brasseurs (Blomme 1939)
+        [-10, 5.5, 149.4],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(18, 0.8, 0.15), materials.enamelBlue, arr121_2951_8.length);
+        const dummy = new THREE.Object3D();
+        arr121_2951_8.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr121_2951_8.length;
+        im.name = 'Blomme 1939 sign band (enseigne Aux armes des brasseurs, no. 56-58)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr122_2951_9 = [
+        // Round 2976: Blomme corner quoin 1/4 at y=4
+        [-21, 4, 149.2],
+        // Round 2977: Blomme corner quoin 2/4 at y=8
+        [1, 8, 149.2],
+        // Round 2978: Blomme corner quoin 3/4 at y=12
+        [-21, 12, 149.2],
+        // Round 2979: Blomme corner quoin 4/4 at y=16
+        [1, 16, 149.2],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(3, 1.2, 0.3), materials.paleStone, arr122_2951_9.length);
+        const dummy = new THREE.Object3D();
+        arr122_2951_9.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr122_2951_9.length;
+        im.name = 'Blomme 1939 corner quoins (chaines d angle, no. 56-58)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr123_2951_10 = [
+        // Round 2980: plaque of the former Marché au Beurre / Botermarkt (site of the palace)
+        [-10, 1.5, 41.8],
+        // Round 2981: plaque of the Recollets Franciscan convent (13th c., Bruxella 1238) under the palace
+        [10, 1.5, 41.8],
+        // Round 2982: plaque of the covering of the Senne (voûtement 1867-1871) under the square
+        [0, 1.5, 133.8],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 1.1, 0.08), materials.bronze, arr123_2951_10.length);
+        const dummy = new THREE.Object3D();
+        arr123_2951_10.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr123_2951_10.length;
+        im.name = 'Commemorative plaques on the square (plaques commémoratives)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr124_2951_11 = [
+        // Round 2983: rue Orts axis band segment 1/8 at z=52.0
+        [-38, 0.07, 52],
+        // Round 2984: rue Orts axis band segment 2/8 at z=54.5
+        [-38, 0.07, 54.5],
+        // Round 2985: rue Orts axis band segment 3/8 at z=57.0
+        [-38, 0.07, 57],
+        // Round 2986: rue Orts axis band segment 4/8 at z=59.5
+        [-38, 0.07, 59.5],
+        // Round 2987: rue Orts axis band segment 5/8 at z=62.0
+        [-38, 0.07, 62],
+        // Round 2988: rue Orts axis band segment 6/8 at z=64.5
+        [-38, 0.07, 64.5],
+        // Round 2989: rue Orts axis band segment 7/8 at z=67.0
+        [-38, 0.07, 67],
+        // Round 2990: rue Orts axis band segment 8/8 at z=69.5
+        [-38, 0.07, 69.5],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 0.1, 0.8), materials.pavingEdge, arr124_2951_11.length);
+        const dummy = new THREE.Object3D();
+        arr124_2951_11.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr124_2951_11.length;
+        im.name = 'Rue Auguste Orts axis band segments (bande de l axe Orts)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr125_2951_12 = [
+        // Round 2991: small lawn 1/6 between the boulevard trees at x=-70, z=121
+        [-70, 0.06, 121],
+        // Round 2992: small lawn 2/6 between the boulevard trees at x=-42, z=121
+        [-42, 0.06, 121],
+        // Round 2993: small lawn 3/6 between the boulevard trees at x=-14, z=121
+        [-14, 0.06, 121],
+        // Round 2994: small lawn 4/6 between the boulevard trees at x=14, z=121
+        [14, 0.06, 121],
+        // Round 2995: small lawn 5/6 between the boulevard trees at x=42, z=121
+        [42, 0.06, 121],
+        // Round 2996: small lawn 6/6 between the boulevard trees at x=70, z=121
+        [70, 0.06, 121],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 0.12, 5), materials.green, arr125_2951_12.length);
+        const dummy = new THREE.Object3D();
+        arr125_2951_12.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr125_2951_12.length;
+        im.name = 'Boulevard small lawns (petits parcs / espaces verts)';
+        im.castShadow = true;
+        g.add(im);
+      }
+      const arr126_2951_13 = [
+        // Round 2997: bike rack arch 1/8 at the Bourse bike parking (x=26.0, z=104)
+        [26, 0, 104, 1.571, 0, 0],
+        // Round 2998: bike rack arch 2/8 at the Bourse bike parking (x=27.5, z=104)
+        [27.5, 0, 104, 1.571, 0, 0],
+        // Round 2999: bike rack arch 3/8 at the Bourse bike parking (x=29.0, z=104)
+        [29, 0, 104, 1.571, 0, 0],
+        // Round 3000: bike rack arch 4/8 at the Bourse bike parking (x=30.5, z=104)
+        [30.5, 0, 104, 1.571, 0, 0],
+      ];
+      {
+        const im = new THREE.InstancedMesh(new THREE.TorusGeometry(0.5, 0.03, 6, 12, Math.PI), materials.dark, arr126_2951_13.length);
+        const dummy = new THREE.Object3D();
+        arr126_2951_13.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.rotation.set(p[3] || 0, p[4] || 0, p[5] || 0); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+        im.count = arr126_2951_13.length;
+        im.name = 'Bike parking rack arches (arceaux du parking velo)';
         im.castShadow = true;
         g.add(im);
       }
