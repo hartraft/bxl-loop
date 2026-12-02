@@ -140,7 +140,9 @@ const montDesArts = [
   // Kunstberg metro/premetro entrance kiosk at the lower approach.
   { name: 'Kunstberg metro entrance kiosk', x: 32, z: -58, hx: 3.8, hz: 2.6, maxY: 3.5 },
   // Children's play area on the lowest terrace (off the central corridor).
-  { name: 'children play area equipment', x: -26, z: -40, hx: 5, hz: 3, maxY: 3.3 }
+  { name: 'children play area equipment', x: -26, z: -40, hx: 5, hz: 3, maxY: 3.3 },
+  // The two abstract sculptures flanking the esplanade fountain.
+  ...[-1, 1].map(side => ({ name: 'esplanade abstract sculpture plinth', x: side * 22, z: 50, hx: 1.8, hz: 1.8, maxY: 19.2 }))
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.

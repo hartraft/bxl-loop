@@ -22556,6 +22556,25 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const t = terraces[i];
       box(g, 9.2, 0.05, 1.0, 0, t.y - step * (rise / 4) + 0.13, t.wallZ - step * 0.72, materials.pavingEdge, 'Central stair tread wear patch');
     }
+    // Perimeter low walls with iron railings along the garden's street edges (the real
+    // deck is bounded by a balustrade overlooking the lower streets), split at the
+    // car-park ramp mouths on the east and west flanks.
+    for (const side of [-1, 1]) {
+      for (const [z0, z1] of [[-62, -20], [-8, 34], [46, 62]]) {
+        const len = z1 - z0;
+        box(g, 0.5, 0.9, len, side * 55.6, 1.35, (z0 + z1) / 2, blueStone, 'Garden perimeter low wall');
+        box(g, 0.08, 0.55, len, side * 55.65, 2.1, (z0 + z1) / 2, lamp, 'Garden perimeter iron railing');
+      }
+      // Albertine car-park ramp mouth on the flank (Rue des Sols side).
+      box(g, 4.5, 0.25, 6, side * 55.2, 0.6, -14, materials.pavingEdge, 'Car park ramp mouth');
+    }
+    // Two abstract sculptures flanking the esplanade fountain (the real esplanade
+    // carries sculpture from the 1958 programme).
+    for (const side of [-1, 1]) {
+      cylinder(g, 0.5, 0.65, 1.8, side * 22, 15.9, 50, blueStone, 12); // plinth
+      const sc = mesh(g, new THREE.TorusGeometry(1.5, 0.35, 8, 20, Math.PI * 1.5), bronze, side * 22, 18.2, 50, 'Esplanade abstract sculpture');
+      sc.rotation.z = side * 0.7;
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

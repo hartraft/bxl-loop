@@ -213,3 +213,12 @@ test('play area and stair wear with collision', () => {
   const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
   assert.ok(names.includes('children play area equipment'), 'play area carries a collider');
 });
+
+test('perimeter balustrade, car-park ramp mouths and esplanade sculptures', () => {
+  assert.ok(mda.includes('Garden perimeter low wall') && mda.includes('Garden perimeter iron railing'),
+    'low wall + iron railing bound the deck, split at the ramp mouths');
+  assert.ok(mda.includes('Car park ramp mouth'), 'Albertine car-park ramp mouths on the flanks');
+  assert.ok(mda.includes('Esplanade abstract sculpture'), '1958-programme sculptures flank the fountain');
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.equal(names.filter(n => n.includes('esplanade abstract sculpture')).length, 2, 'sculpture plinth colliders');
+});
