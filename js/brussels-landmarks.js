@@ -22389,6 +22389,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     box(g, 8, 9, 4, 66, 4.5, 10, recess, 'KBR main entrance recess');
     box(g, 8.6, 0.6, 4.4, 66, 9.3, 10, blueStone, 'KBR entrance canopy');
+    // KBR roof: parapet upstand and the reading-room skylight strips on the flat roof.
+    box(g, 37, 0.8, 24, 66, 26.4, 10, blueStone, 'KBR roof parapet');
+    for (let i = 0; i < 4; i++) box(g, 3.2, 0.25, 18, 60 + i * 4.6, 26.9, 10, glass, 'KBR reading-room skylight strip ' + (i + 1));
     for (let i = 0; i < 9; i++) {
       const z = 0 + i * 2.5;
       box(g, 0.3, 19, 1.6, 47.7, 13, z, blueStone, 'KBR vertical façade bay');
@@ -22424,6 +22427,9 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       mesh(g, new THREE.ShapeGeometry(win), glass, -49.45, y, z, 'BOZAR arched window f' + (floor + 1) + ' b' + (i + 1));
       box(g, 2.1, 0.22, 0.2, -49.5, y - 0.15, z, limestone, 'BOZAR window sill');
     }
+    // BOZAR roof edge and the two chimney stacks of the 1928 palace.
+    box(g, 32, 0.9, 23, -65, 22.4, 8, blueStone, 'BOZAR roof parapet');
+    for (const side of [-1, 1]) box(g, 1.6, 3.2, 1.6, -65 + side * 10, 23.6, 8, limestone, 'BOZAR chimney stack');
     // SQUARE terrace entrance (the upper access on the Mont des Arts side) canopy.
     box(g, 10, 0.35, 6, -70, 4.2, -42, blueStone, 'SQUARE terrace entrance canopy');
     for (const side of [-1, 1]) cylinder(g, 0.12, 0.12, 4.2, -70 + side * 4.6, 2.1, -42, blueStone, 8); // canopy posts

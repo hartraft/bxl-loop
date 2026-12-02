@@ -234,3 +234,8 @@ test('fountain radial inlay and esplanade planters', () => {
   assert.ok(mda.includes('Math.cos(a) * 12.5, 12.92, 27 + Math.sin(a) * 12.5'), 'inlay sits on the fountain terrace level');
   assert.ok(mda.includes('Esplanade planter shrub'), 'terracotta planters with clipped shrubs on the parapet');
 });
+
+test('KBR roof parapet + skylights, BOZAR parapet + chimneys', () => {
+  assert.ok(mda.includes('KBR roof parapet') && mda.includes('KBR reading-room skylight strip '), 'KBR flat roof dressed');
+  assert.ok(mda.includes('BOZAR roof parapet') && mda.includes('BOZAR chimney stack'), 'BOZAR 1928 roofline');
+});
