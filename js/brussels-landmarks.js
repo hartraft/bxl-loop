@@ -22371,6 +22371,19 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 36, 26, 23, 66, 13, 10, limestone, 'KBR Albertina main block');
     terrainFoundationSkirt(g, g, mdaAnchor, 36, 23, 0, limestone, 'KBR terrain foundation skirt', 66, 10);
     box(g, 38, 1.5, 25, 66, 26.5, 10, blueStone, 'KBR cornice');
+    // KBR ground floor: the real library runs a colonnaded walk along its garden face —
+    // piers and round arches under the main block, with the entrance pavilion centre.
+    for (let i = 0; i < 8; i++) {
+      const z = 1.5 + i * 3.0;
+      cylinder(g, 0.55, 0.62, 6.5, 49.5, 3.25, z, limestone, 12); // colonnade pier
+    }
+    for (let i = 0; i < 7; i++) {
+      const z = 3.0 + i * 3.0;
+      const ring = mesh(g, new THREE.TorusGeometry(1.55, 0.16, 8, 16, Math.PI), limestone, 49.6, 6.5, z, 'KBR colonnade arch ring ' + (i + 1));
+      ring.rotation.y = Math.PI / 2;
+    }
+    box(g, 8, 9, 4, 66, 4.5, 10, recess, 'KBR main entrance recess');
+    box(g, 8.6, 0.6, 4.4, 66, 9.3, 10, blueStone, 'KBR entrance canopy');
     for (let i = 0; i < 9; i++) {
       const z = 0 + i * 2.5;
       box(g, 0.3, 19, 1.6, 47.7, 13, z, blueStone, 'KBR vertical façade bay');
@@ -22397,6 +22410,18 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     bozarch.absarc(0, 9.5, 5.5, 0, Math.PI, false); bozarch.lineTo(-5.5, 0); bozarch.closePath();
     mesh(g, new THREE.ShapeGeometry(bozarch), glass, -55.4, 2.0, 8, 'BOZAR Henry Le Boeuf hall great arch');
     for (let i = 0; i < 5; i++) box(g, 0.2, 10.5, 0.12, -55.45, 6.0, 3.5 + i * 2.25, limestone, 'BOZAR great arch mullion');
+    // BOZAR wing facade: two registers of tall arched windows toward the garden.
+    for (let floor = 0; floor < 2; floor++) for (let i = 0; i < 8; i++) {
+      const z = -2.5 + i * 3.0, y = 4.5 + floor * 8.5;
+      const win = new THREE.Shape();
+      win.moveTo(-0.9, 0); win.lineTo(0.9, 0); win.lineTo(0.9, 3.4);
+      win.absarc(0, 3.4, 0.9, 0, Math.PI, false); win.lineTo(-0.9, 0); win.closePath();
+      mesh(g, new THREE.ShapeGeometry(win), glass, -49.45, y, z, 'BOZAR arched window f' + (floor + 1) + ' b' + (i + 1));
+      box(g, 2.1, 0.22, 0.2, -49.5, y - 0.15, z, limestone, 'BOZAR window sill');
+    }
+    // SQUARE terrace entrance (the upper access on the Mont des Arts side) canopy.
+    box(g, 10, 0.35, 6, -70, 4.2, -42, blueStone, 'SQUARE terrace entrance canopy');
+    for (const side of [-1, 1]) cylinder(g, 0.12, 0.12, 4.2, -70 + side * 4.6, 2.1, -42, blueStone, 8); // canopy posts
     // Square congress centre / glass cube closes the north-west urban edge.
     box(g, 29, 16, 25, -70, 8, -49, glass, 'SQUARE Brussels glass congress volume');
     terrainFoundationSkirt(g, g, mdaAnchor, 29, 25, 0, glass, 'SQUARE terrain foundation skirt', -70, -49);
