@@ -34738,6 +34738,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 178, 2.2, 169, 0, 2.2, 0, light, 'Courthouse podium coping');
     // Dark bluestone soubassement band wrapping the terrace edge and the range plinths.
     box(g, 186.6, 2.4, 177.6, 0, 2.0, 0, bluestone, 'Palais de Justice bluestone soubassement band');
+    // Rusticated quoins at the four podium corners.
+    for (const cx of [-92.4, 92.4]) for (const cz of [-87.4, 87.4]) {
+      for (let i = 0; i < 4; i++) {
+        box(g, 2.2, 1.05, 2.2, cx, 0.55 + i * 1.05, cz, weathered, 'Podium corner quoins (rusticated)');
+      }
+    }
     box(g, 160, 4.5, 17.8, 0, 5.2, -66.5, bluestone, 'Range bluestone plinth');
     // The north plinth is split around the porch opening so the doorway and inner colonnade
     // are not buried.
@@ -34845,6 +34851,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     cylinder(g, 0.55, 0.7, 2.8, 0, 33.9, 77.5, stone, 12);
     mesh(g, new THREE.SphereGeometry(0.55, 12, 10), stone, 0, 36.0, 77.5, 'Pediment crest figure head');
     for (const x of [-24.5, 24.5]) box(g, 1.2, 1.6, 1.2, x, 25.2, 77.5, stone, 'Pediment corner acroterion');
+    // Tympanum sculptural group on the pediment face: Justice seated at the center, flanked
+    // by two allegories (the real pediment carries a sculpted group over the porch).
+    const tymp = [[0, 28.2, 'Justice (tympanum center)'], [-7.5, 26.6, 'Allegory left (tympanum)'], [7.5, 26.6, 'Allegory right (tympanum)']];
+    for (const [tx, ty, nm] of tymp) {
+      cylinder(g, 0.5, 0.65, 2.6, tx, ty, 79.75, stone, 10);
+      mesh(g, new THREE.SphereGeometry(0.42, 10, 8), stone, tx, ty + 1.7, 79.75, 'Pediment tympanum figure head — ' + nm);
+    }
     // The porch attic rises above the pediment, closed by a frieze band up to the facade
     // entablature, and carries a balustrade with the bust of Minerva-Athena by J. Ducaju
     // (UNESCO tentative list 5357: "en attique, une balustrade surmontée du buste de Minerve").
@@ -34867,6 +34880,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Joseph Poelaert (Cuypers, 1887) to the left of the entrance.
     box(g, 10, 14, 0.8, 0, 13.5, 74.6, bronze, 'Bronze entrance door (Houtstont after Van Mansfeld)');
     box(g, 11, 1.2, 1.6, 0, 7.1, 74.4, weathered, 'Bronze door threshold');
+    // Arched transom over the bronze door (cyclopean voussoir ring in the porch wall).
+    const tr = new THREE.Shape();
+    tr.moveTo(-6, 0); tr.lineTo(-6, 20.5); tr.absarc(0, 20.5, 6, Math.PI, 0, true); tr.lineTo(6, 0); tr.closePath();
+    const trHole = new THREE.Path();
+    trHole.moveTo(-6, 0); trHole.lineTo(-6, 20.5); trHole.absarc(0, 20.5, 5, Math.PI, 0, true); trHole.lineTo(6, 0); trHole.closePath();
+    tr.holes.push(trHole);
+    mesh(g, new THREE.ExtrudeGeometry(tr, { depth: 0.5, bevelEnabled: false }), light, 0, 6.4, 74.9, 'Porch door arched transom (cyclopean voussoirs)');
     for (const side of [-1, 1]) {
       cylinder(g, 0.5, 0.6, 13.5, side * 6, 13.25, 72, light, 16);
       cylinder(g, 0.85, 0.85, 0.5, side * 6, 20.2, 72, light, 16);
@@ -34883,6 +34903,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     }
     box(g, 1.8, 2.2, 1.2, -8, 7.6, 73.5, weathered, 'Poelaert bust pedestal (Cuypers 1887)');
     mesh(g, new THREE.SphereGeometry(0.55, 12, 10), marble, -8, 9.3, 73.5, 'Bust of architect Joseph Poelaert');
+    // PMR access (Regie des Batiments, phase 1): a glazed lift platform in the left porch,
+    // taking visitors from the peristyle up to the security check (2026 reopening).
+    box(g, 2.2, 0.3, 2.2, -15, 6.95, 76, weathered, 'Plateforme élévatrice PMR base (portique gauche)');
+    const pmrGlass = new THREE.MeshStandardMaterial({ color: 0xbcd2d8, transparent: true, opacity: 0.35, roughness: 0.1 });
+    box(g, 1.8, 3.4, 1.8, -15, 8.9, 76, pmrGlass, 'Plateforme élévatrice PMR glazed cabin (portique gauche, 2026)');
     // Two escaliers d'honneur flank the monumental porch, climbing from the forecourt up to
     // the corner pavilions that house the Courts of Cassation and Appeal.
     for (const side of [-1, 1]) {
@@ -35093,9 +35118,17 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.3, 8, 6), stone, x + side * 0.9, 36.6, z, 'Side facade attic allegory (A. Fassin / A. Cattier)');
       }
     }
+    // Chimney stacks rising from the north and south range roofs.
+    for (const cx of [-40, 40]) for (const cz of [70, -70]) {
+      box(g, 1.6, 3.2, 1.6, cx, 35.8, cz, weathered, 'Range chimney stack');
+      box(g, 2.0, 0.5, 2.0, cx, 37.65, cz, stone, 'Range chimney cap');
+    }
     // Terrace balustrade and retaining edge, kept distinct from the surrounding streets.
     for (let x = -88; x <= 88; x += 4) {
       box(g, 0.5, 1.2, 0.5, x, 3.9, 88.5, weathered, 'Forecourt terrace baluster');
+    }
+    for (const sx of [-1, 1]) for (let z = 0; z <= 88; z += 4) {
+      box(g, 0.5, 1.2, 0.5, sx * 88.5, 3.9, z, weathered, 'Terrace balustrade (side coping edge)');
     }
     // Retaining wall along the esplanade edge, split around the central stair corridor so the
     // monumental emmarchement passes through it unobstructed. The opening (|x| < 38) matches
@@ -35119,6 +35152,31 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Sett courses (pierre bleue) laid across the vast paved parvis, as on the real place.
     for (let x = -72; x <= 72; x += 9) box(g, 0.9, 0.36, 70, x, 0.17, 126, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
     for (let z = 94; z <= 158; z += 9) box(g, 148, 0.36, 0.9, 0, 0.17, z, materials.pavingEdge, 'Place Poelaert sett course (pierre bleue)');
+    // Arrêt "Poelaert" (trams 92/93, STIB): a raised platform with a glazed shelter on the
+    // east edge of the place, toward rue des Quatre Bras.
+    const lampIron = new THREE.MeshStandardMaterial({ color: 0x2c2f31, roughness: 0.6, metalness: 0.5 });
+    const stopGlass = new THREE.MeshStandardMaterial({ color: 0xbcd2d8, transparent: true, opacity: 0.35, roughness: 0.1 });
+    box(g, 34, 0.9, 7, -66, 0.75, 150, weathered, 'Arrêt Poelaert quai (tram 92/93)');
+    box(g, 36, 0.15, 9, -66, 1.28, 150, materials.pavingEdge, 'Arrêt Poelaert quai edge');
+    for (const px of [-76, -56]) for (const pz of [147, 153]) {
+      cylinder(g, 0.09, 0.11, 3.0, px, 2.7, pz, lampIron, 8);
+    }
+    box(g, 22, 0.12, 8, -66, 4.25, 150, lampIron, 'Abri Poelaert canopy frame');
+    box(g, 21, 1.9, 7, -66, 3.3, 150, stopGlass, 'Abri Poelaert glazed shelter (arrêt Poelaert, tram 92/93)');
+    box(g, 6, 0.5, 1.4, -66, 1.75, 150, weathered, 'Abri Poelaert bench');
+    // Brussels' signature Art Deco TEMPORE lanterne (Schréder, Sibelga heritage programme)
+    // lining the parvis edges.
+    const lampGlass = new THREE.MeshStandardMaterial({ color: 0xfff3d0, roughness: 0.3, emissive: new THREE.Color(0x000000) });
+    nightGlowMats.push(lampGlass);
+    const lampXs = [];
+    for (const lx of [-72, 72]) for (let z = 98; z <= 158; z += 12) lampXs.push([lx, z]);
+    for (let x = -60; x <= 60; x += 15) lampXs.push([x, 158]);
+    for (const [lx, lz] of lampXs) {
+      cylinder(g, 0.09, 0.13, 4.6, lx, 2.6, lz, lampIron, 8);
+      cylinder(g, 0.34, 0.12, 0.5, lx, 5.05, lz, lampIron, 8);
+      cylinder(g, 0.26, 0.2, 0.75, lx, 5.6, lz, lampGlass, 8);
+      mesh(g, new THREE.ConeGeometry(0.34, 0.45, 8), lampIron, lx, 6.2, lz, 'Place Poelaert TEMPORE lanterne cap (Art Deco)');
+    }
     // Balustrade of the belvédère de la Place Poelaert along the west and north esplanade
     // edges — the déambulatoire 63 m above the lower city (fr.wikipedia, Belvédère).
     // The rail leaves openings around the twin Poelaert lift shafts (z 114..128).
@@ -35176,12 +35234,52 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     box(g, 2.6, 13, 2.6, 88, 7.3, 124, liftGlass, 'Ascenseur Place Poelaert second glazed shaft');
     box(g, 2.0, 2.6, 2.0, 88, 5.2, 124, recess, 'Ascenseur Place Poelaert second cabin');
     box(g, 3.2, 0.8, 3.2, 88, 14.2, 124, zinc, 'Ascenseur Place Poelaert second roof cap');
+    // The place's north end continues straight into rue de la Régence (percé 1872 to offer
+    // the grand perspective on the palace); a paved stub keeps the axis legible.
+    box(g, 26, 0.3, 18, 0, 0.15, 170.5, materials.pavingA, 'Rue de la Régence stub (axis on the palace portico)');
+    box(g, 28, 0.34, 1.6, 0, 0.16, 162.2, materials.pavingEdge, 'Rue de la Régence stub south edge');
+    for (const x of [-12.5, 12.5]) box(g, 1.6, 0.34, 18, x, 0.16, 170.5, materials.pavingEdge, 'Rue de la Régence stub side edge');
+    // The three surrounding streets at their real lower levels (inventory 30442: 11.10 m
+    // below the place at rue des Minimes, 6 m at rue de Wynants, 4.80 m at rue aux Laines).
+    box(g, 12, 0.25, 190, 103, -8.0, 0, materials.pavingB, 'Rue des Minimes roadway (11.10 m below the place)');
+    box(g, 170, 0.25, 12, 0, -6.4, -101, materials.pavingB, 'Rue de Wynants roadway (6 m below the place)');
+    box(g, 12, 0.25, 190, -103, -5.0, 0, materials.pavingB, 'Rue aux Laines roadway (4.80 m below the place)');
+    // Place Jean Jacobs, the small square at the foot of rue de Wynants in the Marolles.
+    box(g, 34, 0.3, 26, 0, -7.35, -122, materials.pavingA, 'Place Jean Jacobs paving (foot of rue de Wynants)');
+    box(g, 36, 0.34, 1.6, 0, -7.34, -134, materials.pavingEdge, 'Place Jean Jacobs south sett border');
+    // Poelaert's own house adjoining his vast offices and workshops on rue des Minimes
+    // (fr.wikipedia: "Poelaert lui-même habitait au cœur des Marolles, rue des Minimes, dans
+    // une maison attenante à ses vastes bureaux et ateliers").
+    box(g, 20, 15, 14, 108, 7.5, -14, weathered, 'Maison et ateliers de Joseph Poelaert (rue des Minimes)');
+    mesh(g, new THREE.ConeGeometry(11, 6, 4), slate, 108, 18, -14, 'Poelaert house hipped roof (rue des Minimes)');
+    for (let z = -19; z <= -9; z += 5) box(g, 0.4, 3.4, 2.0, 101.9, 5, z, recess, 'Poelaert house window (rue des Minimes side)');
     // The real terrace rests on a massive retaining massif, plainly visible from
     // rue de Wynants (south) and rue des Minimes (west) where the plateau drops to the Marolles.
     box(g, 190, 3.5, 4, 0, -2.6, -90.5, weathered, 'South massif retaining tier (rue de Wynants)');
     box(g, 194, 3.5, 4, 0, -5.9, -92.5, weathered, 'South massif lower tier (rue de Wynants)');
     box(g, 4, 3.5, 181, 95, -2.6, 0, weathered, 'West massif retaining tier (rue des Minimes)');
     box(g, 4, 3.5, 185, 97.5, -5.9, 0, weathered, 'West massif lower tier (rue des Minimes)');
+    // The second basement (lower ground floor) opens onto rue de Wynants: a row of
+    // openings on the south massif face (UNESCO 5357: the podium shelters a second basement
+    // overlooking rue de Wynants and rue des Minimes).
+    for (let x = -64; x <= 64; x += 8) {
+      box(g, 3.2, 3.4, 0.4, x, -4.6, -94.7, recess, 'Lower ground floor opening onto rue de Wynants');
+    }
+    // Tunnel Stéphanie portal on the east edge of the place (toward place Stéphanie).
+    for (const px of [-86, -74]) {
+      box(g, 3, 9, 3, px, 4.5, 128, weathered, 'Tunnel Stéphanie portal pier');
+    }
+    const tArch = new THREE.Shape();
+    tArch.moveTo(-80, 0); tArch.lineTo(-80, 5);
+    tArch.absarc(-80, 5, 6, Math.PI, 0, true);
+    tArch.lineTo(-74, 0); tArch.closePath();
+    const tHole = new THREE.Path();
+    tHole.moveTo(-80, 0); tHole.lineTo(-80, 5);
+    tHole.absarc(-80, 5, 3.4, Math.PI, 0, true);
+    tHole.lineTo(-74, 0); tHole.closePath();
+    tArch.holes.push(tHole);
+    const tMesh = mesh(g, new THREE.ExtrudeGeometry(tArch, { depth: 2.4, bevelEnabled: false }), weathered, 0, 0, 128, 'Tunnel Stéphanie portal arch (east of the place)');
+    tMesh.rotation.y = Math.PI / 2;
     // The podium is ringed by terraces, sloped planes and stairs that absorb the level
     // differences (inventory 30442: 11.10 m at rue des Minimes, 6 m at rue de Wynants,
     // 4.80 m at rue aux Laines). West side: a plan incliné ramp from rue des Minimes

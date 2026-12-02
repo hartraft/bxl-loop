@@ -72,6 +72,23 @@ palaisDeJustice.push({ name: 'belvedere rail west north run', x: 88.5, z: 146, h
 palaisDeJustice.push({ name: 'belvedere rail west south run', x: 88.5, z: 110, hx: 0.4, hz: 4, maxY: 1.7 });
 palaisDeJustice.push({ name: 'belvedere rail north run', x: 73.5, z: 161.8, hx: 15.5, hz: 0.4, maxY: 1.7 });
 palaisDeJustice.push({ name: 'belvedere rail corner', x: 88.5, z: 161.8, hx: 0.5, hz: 0.5, maxY: 1.7 });
+// TEMPORE lantern poles lining the parvis edges.
+for (const lx of [-72, 72]) for (let z = 98; z <= 158; z += 12) {
+  palaisDeJustice.push({ name: 'place Poelaert lanterne pole', x: lx, z, hx: 0.25, hz: 0.25, maxY: 6.4 });
+}
+for (let x = -60; x <= 60; x += 15) {
+  palaisDeJustice.push({ name: 'place Poelaert lanterne pole', x, z: 158, hx: 0.25, hz: 0.25, maxY: 6.4 });
+}
+// Arrêt Poelaert: platform and shelter on the east edge of the place.
+palaisDeJustice.push({ name: 'arrêt Poelaert quai', x: -66, z: 150, hx: 17, hz: 3.5, maxY: 1.3 });
+palaisDeJustice.push({ name: 'abri Poelaert shelter', x: -66, z: 150, hx: 11, hz: 3.5, maxY: 4.3 });
+palaisDeJustice.push({ name: 'maison Poelaert rue des Minimes', x: 108, z: -14, hx: 10, hz: 7, maxY: 21 });
+// Esplanade monuments: Infantry monument platform, British soldiers monument, Bouffiaux
+// orientation table, and the Monument aux Marolles below rue de Wynants.
+palaisDeJustice.push({ name: 'Monument national à l\'Infanterie Belge platform', x: -35, z: 135, hx: 7.5, hz: 7.5, maxY: 2.9 });
+palaisDeJustice.push({ name: 'Monument aux soldats britanniques plinth', x: 34, z: 148, hx: 3, hz: 3, maxY: 1.1 });
+palaisDeJustice.push({ name: 'table d\'orientation Bouffiaux', x: 48, z: 118, hx: 2.8, hz: 2.8, maxY: 1.7 });
+palaisDeJustice.push({ name: 'Monument aux Marolles plinth', x: 0, z: -108, hx: 3.5, hz: 3.5, maxY: -0.5 });
 
 const montDesArts = [
   // Underground garage perimeter only; do not fill the garden deck with one solid collider.

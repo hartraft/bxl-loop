@@ -132,6 +132,31 @@ test('round 1001 research: Minerva bust on the portico attic, cour d\'honneur gr
   assert.ok(Math.abs(Math.abs(grilles[0].x) - grilles[0].hx - 8) < 1e-9, 'central gate |x|<8 left traversable');
 });
 
+test('series 2 round 1: TEMPORE lanterns line the parvis edges (Brussels Art Deco signature)', () => {
+  assert.ok(palace.includes("'Place Poelaert TEMPORE lanterne cap (Art Deco)'"), 'TEMPORE lanterns around Place Poelaert');
+  const lamps = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => c.name === 'place Poelaert lanterne pole');
+  assert.ok(lamps.length >= 20, 'lantern poles have colliders');
+  assert.ok(palace.includes("'Abri Poelaert glazed shelter (arrêt Poelaert, tram 92/93)'"), 'Poelaert tram stop shelter on the east edge');
+  assert.ok(BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.some(c => c.name === 'abri Poelaert shelter'), 'tram shelter has a collider');
+  assert.ok(palace.includes("'Maison et ateliers de Joseph Poelaert (rue des Minimes)'"), 'Poelaert house/ateliers on rue des Minimes');
+  assert.ok(BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.some(c => c.name === 'maison Poelaert rue des Minimes'), 'Poelaert house has a collider');
+  assert.ok(palace.includes("'Rue de la Régence stub (axis on the palace portico)'"), 'rue de la Régence axis continues north of the place');
+  assert.ok(palace.includes("'Place Jean Jacobs paving (foot of rue de Wynants)'"), 'place Jean Jacobs at the foot of Wynants');
+  assert.ok(palace.includes("'Rue des Minimes roadway (11.10 m below the place)'"), 'Minimes street at its real lower level');
+  assert.ok(palace.includes("'Rue de Wynants roadway (6 m below the place)'"), 'Wynants street at its real lower level');
+  assert.ok(palace.includes("'Rue aux Laines roadway (4.80 m below the place)'"), 'Laines street at its real lower level');
+  assert.ok(palace.includes("'Lower ground floor opening onto rue de Wynants'"), 'second-basement openings onto rue de Wynants');
+  assert.ok(palace.includes("'Tunnel Stéphanie portal arch (east of the place)'"), 'tunnel Stéphanie portal on the east edge');
+  assert.ok(palace.includes("'Podium corner quoins (rusticated)'"), 'rusticated quoins on the podium corners');
+  assert.ok(palace.includes("'Porch door arched transom (cyclopean voussoirs)'"), 'arched transom over the bronze porch door');
+  const mon = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.palaisDeJustice.filter(c => /Monument|orientation/.test(c.name));
+  assert.ok(mon.length >= 4, 'esplanade monuments and Monument aux Marolles have colliders');
+  assert.ok(palace.includes("'Range chimney stack'"), 'chimney stacks on the range roofs');
+  assert.ok(palace.includes("'Terrace balustrade (side coping edge)'"), 'balustrade along the side coping edges');
+  assert.ok(palace.includes("'Plateforme élévatrice PMR glazed cabin (portique gauche, 2026)'"), 'PMR lift in the left porch (2026 accessibility works)');
+  assert.ok(palace.includes("'Pediment tympanum figure head — ' + nm") && palace.includes("'Justice (tympanum center)'"), 'tympanum sculptural group on the principal pediment');
+});
+
 test('the palace facades take the warm floodlight wash and the windows glow at night', () => {
   assert.ok(palace.includes('for (const m of [stone, light, weathered, ochre])'));
   assert.ok(palace.includes('facadeWashMats.push(m);'), 'floodlit facades after dark');
