@@ -267,3 +267,9 @@ test('collider audit: every solid rendered mass of the landmark has collision bo
   assert.equal(layout.filter(c => c.name.startsWith('terrace')).length, 16, 'all eight retaining walls covered');
   assert.ok(layout.every(c => Number.isFinite(c.maxY) && c.maxY > 0 && c.hx > 0 && c.hz > 0), 'all colliders well-formed');
 });
+
+test('stair nosings, cheek walls and lime tree grates', () => {
+  assert.ok(mda.includes('Central stair tread nosing') && mda.includes('Flank stair tread nosing'), 'projecting nosings on all treads');
+  assert.ok(mda.includes('Central stair cheek wall') && mda.includes('Flank stair cheek wall'), 'cheek walls close the flights');
+  assert.ok(mda.includes('Lime tree grate ring'), 'cast-iron grates around the 12 lime pits');
+});

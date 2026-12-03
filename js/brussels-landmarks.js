@@ -28383,14 +28383,23 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         box(g, 11, 0.35, 2.0, side * 18, y + 0.48, z + 2.2, flower, 'Seasonal flower bed');
       }
       // Wide central stair flight links each landing; leave a broad clear walking axis.
+      // Each tread carries a projecting nosing and the flights are closed by cheek walls.
       for (let step = 0; step < 4; step++) {
         const sy = y - step * (rise / 4);
         const sz = z - terraceDepth / 2 - step * 0.72;
         box(g, 10.5, 0.24, 1.5, 0, sy, sz, limestone, 'Central garden stair');
+        box(g, 10.7, 0.1, 0.22, 0, sy + 0.14, sz - 0.72, blueStone, 'Central stair tread nosing');
       }
-      // Secondary stair flights at both flanks.
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 1.5, 3.6, side * 5.75, y - 0.4, wallZ - 1.3, blueStone, 'Central stair cheek wall');
+      }
+      // Secondary stair flights at both flanks, also with nosings and cheek walls.
       for (const side of [-1, 1]) for (let step = 0; step < 4; step++) {
         box(g, 4.5, 0.22, 1.35, side * (width / 2 - 11), y - step * (rise / 4), z - terraceDepth / 2 - step * 0.7, limestone, 'Flank garden stair');
+        box(g, 4.7, 0.09, 0.2, side * (width / 2 - 11), y - step * (rise / 4) + 0.13, z - terraceDepth / 2 - step * 0.7 - 0.65, blueStone, 'Flank stair tread nosing');
+      }
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 1.4, 3.4, side * (width / 2 - 13.4), y - 0.4, wallZ - 1.25, blueStone, 'Flank stair cheek wall');
       }
     }
     // Large upper landing and the restored great fountain, aligned on the central axis.
@@ -28786,6 +28795,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const z of [58, -62]) for (const side of [-1, 1]) {
       box(g, 1.1, 2.4, 1.1, side * 11, 1.2, z, blueStone, 'Garden gate pier');
       mesh(g, new THREE.SphereGeometry(0.38, 10, 8), glowGlass, side * 11, 2.75, z, 'Gate pier lantern globe');
+    }
+    // Cast-iron tree grates around each pollarded lime's pit.
+    for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
+      const x = side * (43 - (i % 2) * 2);
+      const z = 39 - i * 14;
+      const treeY = 1.1 + (7 - i) * rise;
+      mesh(g, new THREE.TorusGeometry(0.62, 0.09, 6, 16), lamp, x, treeY + 0.28, z, 'Lime tree grate ring');
     }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
