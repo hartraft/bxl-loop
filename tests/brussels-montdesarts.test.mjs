@@ -301,3 +301,8 @@ test('street level at the arch base: cobbles, kerb, downpipes', () => {
   assert.ok(mda.includes("cobbles.name = 'Arch base cobble strip'"), 'instanced cobble strip under the arch');
   assert.ok(mda.includes('Boulevard de l’Empereur kerb at arch base'), 'kerb toward the boulevard');
 });
+
+test('seasonal bed planting and bench joinery', () => {
+  assert.ok(mda.includes('Seasonal bed planting dot'), 'planting insets in all 16 flower beds');
+  assert.ok(mda.includes('Bench seat slat') && mda.includes('Bench back slat') && mda.includes('Bench leg'), 'benches get slats and legs');
+});

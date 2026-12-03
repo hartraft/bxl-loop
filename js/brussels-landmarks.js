@@ -28381,6 +28381,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (const side of [-1, 1]) {
         box(g, 2.2, 1.0, terraceDepth - 3.5, side * (width / 2 - 4), y + 0.85, z, hedge, 'Clipped terrace hedge');
         box(g, 11, 0.35, 2.0, side * 18, y + 0.48, z + 2.2, flower, 'Seasonal flower bed');
+        // Seasonal planting insets: spring bulbs / summer annuals in the beds.
+        for (let p = 0; p < 9; p++) {
+          mesh(g, new THREE.SphereGeometry(0.16, 6, 5), p % 2 ? flower : hedge, side * (13.5 + p * 1.15), y + 0.62, z + 1.9, 'Seasonal bed planting dot');
+        }
       }
       // Wide central stair flight links each landing; leave a broad clear walking axis.
       // Each tread carries a projecting nosing and the flights are closed by cheek walls.
@@ -28639,7 +28643,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const z = 34 - i * 13;
       const benchY = 1.1 + (7 - i) * rise;
       box(g, 4.2, 0.55, 1.1, x, benchY + 0.28, z, materials.warmStone, 'Mont des Arts garden bench');
+      for (let slat = 0; slat < 3; slat++) box(g, 4.2, 0.09, 0.3, x, benchY + 0.45 + slat * 0.16, z, materials.warmStone, 'Bench seat slat');
       box(g, 4.2, 0.8, 0.18, x, benchY + 0.93, z - 0.42, materials.warmStone, 'Bench backrest');
+      for (let slat = 0; slat < 3; slat++) box(g, 4.2, 0.2, 0.07, x, benchY + 0.62 + slat * 0.22, z - 0.46, materials.warmStone, 'Bench back slat');
+      for (const leg of [-1, 1]) box(g, 0.15, 0.5, 1.0, x + leg * 1.9, benchY + 0.05, z, lamp, 'Bench leg');
     }
     // Stone balustrades flank the central stair on every terrace (the real garden's
     // stair edges are railed), with handrails on the central and flank flights.
