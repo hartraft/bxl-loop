@@ -335,3 +335,7 @@ test('panorama terrace furniture: orientation panels + coin telescope', () => {
 test('path lights along the terrace walkways', () => {
   assert.ok(mda.includes("'Path light glow'"), 'low path lights with registered glow on every terrace walkway');
 });
+
+test('podium slab panel joints on the concrete side faces', () => {
+  assert.ok(mda.includes("slabJoints.name = 'Podium slab panel joints'"), 'instanced joints read the slab as board-marked concrete');
+});

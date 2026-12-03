@@ -28919,6 +28919,21 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.07, 0.09, 0.55, x, t.y + 0.55, z, lamp, 6);
       mesh(g, new THREE.SphereGeometry(0.09, 6, 5), glowGlass, x, t.y + 0.86, z, 'Path light glow');
     }
+    // Panel joints on the podium's concrete side faces (the suspended slab reads as
+    // board-marked concrete): instanced vertical joints on the east and west faces.
+    const jointN = 18;
+    const slabJoints = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 2.8, 0.06), recess, jointN * 2);
+    const jsd = new THREE.Object3D();
+    let ji = 0;
+    for (const side of [-1, 1]) for (let k = 0; k < jointN; k++) {
+      jsd.position.set(side * 56.06, -1.5, -63 + k * 7);
+      jsd.updateMatrix();
+      slabJoints.setMatrixAt(ji++, jsd.matrix);
+    }
+    slabJoints.count = ji;
+    slabJoints.name = 'Podium slab panel joints';
+    slabJoints.receiveShadow = true;
+    g.add(slabJoints);
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
