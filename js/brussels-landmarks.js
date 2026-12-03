@@ -28950,6 +28950,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.SphereGeometry(0.16, 8, 6), materials.warmStone, side * (t.width / 2 - 4), t.y + 1.5, t.z + end * (t.depth / 2 - 1.75), 'Hedge corner finial');
       }
     }
+    // Fountain basin interior: waterline staining ring and the pedestal weathering band.
+    mesh(g, new THREE.TorusGeometry(8.6, 0.3, 6, 40), recess, 0, fountainY + 0.5, 27, 'Fountain waterline stain ring');
+    box(g, 1.7, 0.35, 1.7, 0, fountainY + 1.6, 27, materials.pavingEdge, 'Fountain pedestal weathered band');
+    // Basin overflow scuppers on the rim.
+    for (let s = 0; s < 8; s++) {
+      const a = s * Math.PI / 4;
+      box(g, 0.3, 0.12, 0.3, Math.cos(a) * 9.7, fountainY + 0.42, 27 + Math.sin(a) * 9.7, recess, 'Fountain rim scupper');
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

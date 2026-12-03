@@ -351,3 +351,8 @@ test('welcome totems at both garden mouths', () => {
 test('hedge top rails and corner finials', () => {
   assert.ok(mda.includes('Hedge top rail') && mda.includes('Hedge corner finial'), 'clipped hedges dressed with rails and finials');
 });
+
+test('fountain basin weathering + rim scuppers', () => {
+  assert.ok(mda.includes('Fountain waterline stain ring') && mda.includes('Fountain pedestal weathered band'));
+  assert.ok(mda.includes('Fountain rim scupper'), '8 overflow scuppers on the rim');
+});
