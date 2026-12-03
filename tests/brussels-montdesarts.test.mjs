@@ -331,3 +331,7 @@ test('panorama terrace furniture: orientation panels + coin telescope', () => {
   assert.ok(mda.includes('Panorama orientation panel'), 'enamel orientation panels on the parapet');
   assert.ok(mda.includes("scope.name = 'Coin telescope'"), 'coin telescope framing the Town Hall view');
 });
+
+test('path lights along the terrace walkways', () => {
+  assert.ok(mda.includes("'Path light glow'"), 'low path lights with registered glow on every terrace walkway');
+});

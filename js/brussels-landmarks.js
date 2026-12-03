@@ -28913,6 +28913,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     cylinder(g, 0.16, 0.2, 1.1, 6, 15.85, 61.0, lamp, 10); // telescope pedestal
     const scope = cylinder(g, 0.14, 0.18, 0.9, 6, 16.6, 61.0, materials.gold, 10);
     scope.name = 'Coin telescope'; scope.rotation.x = -0.5;
+    // Low path lights along both terrace walkways (bollard-height, glow registered).
+    for (const t of terraces) for (const side of [-1, 1]) for (let k = 0; k < 4; k++) {
+      const x = side * (t.width / 2 - 6.5), z = t.z - t.depth / 2 + 2 + k * 2.6;
+      cylinder(g, 0.07, 0.09, 0.55, x, t.y + 0.55, z, lamp, 6);
+      mesh(g, new THREE.SphereGeometry(0.09, 6, 5), glowGlass, x, t.y + 0.86, z, 'Path light glow');
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
