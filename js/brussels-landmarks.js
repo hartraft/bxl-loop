@@ -28373,6 +28373,10 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (const { x, halfWidth } of splitMontDesArtsWall(width + 2)) {
         box(g, halfWidth * 2, 1.45, 1.0, x, y - 0.5, wallZ, blueStone, 'Terrace retaining wall wing');
         terrainWallSkirt(g, g, mdaAnchor, x - halfWidth - 0.7, x + halfWidth + 0.7, wallZ, y + 0.48, blueStone, 'Terrace retaining wall terrain skirt wing');
+        // Stone coursing joints on each wall wing (three horizontal beds).
+        for (let c = 1; c <= 3; c++) {
+          box(g, halfWidth * 2, 0.05, 1.02, x, y - 0.5 - 0.72 + c * 0.36, wallZ, recess, 'Retaining wall coursing joint');
+        }
       }
       for (const { x, halfWidth } of splitMontDesArtsWall(width + 2.5)) {
         box(g, halfWidth * 2, 0.28, 1.4, x, y + 0.34, wallZ, limestone, 'Retaining wall coping wing');

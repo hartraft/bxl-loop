@@ -339,3 +339,7 @@ test('path lights along the terrace walkways', () => {
 test('podium slab panel joints on the concrete side faces', () => {
   assert.ok(mda.includes("slabJoints.name = 'Podium slab panel joints'"), 'instanced joints read the slab as board-marked concrete');
 });
+
+test('retaining wall coursing joints', () => {
+  assert.ok(mda.includes('Retaining wall coursing joint'), 'three coursing joints per wall wing');
+});
