@@ -28822,6 +28822,14 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     g.add(land);
     box(g, 95, 0.35, 0.6, 0, 1.05, -62.5, blueStone, 'Lower landing kerb toward the carillon arch');
     box(g, 121, 0.35, 0.6, 0, 0.45, -83.5, blueStone, 'Albertine apron kerb');
+    // Low stone seat walls around each lawn parterre (the real garden's benches are
+    // built into low walls at the parterre corners) and the irrigation valve boxes.
+    for (const t of terraces) {
+      for (const side of [-1, 1]) for (const end of [-1, 1]) {
+        box(g, 3.2, 0.5, 0.45, side * (t.width / 2 - 2.6), t.y + 0.55, t.z + end * (t.depth / 2 - 1.6), limestone, 'Parterre seat wall');
+      }
+      cylinder(g, 0.16, 0.16, 0.3, 0, t.y + 0.42, t.z + 3, lamp, 8).name = 'Irrigation valve box';
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

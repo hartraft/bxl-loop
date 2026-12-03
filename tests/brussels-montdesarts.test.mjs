@@ -279,3 +279,8 @@ test('fountain pump house, lower-landing paving joints and kerbs', () => {
   assert.ok(mda.includes("land.name = 'Lower landing paving joints'"), 'instanced paving joints on the Albertine landing');
   assert.ok(mda.includes('Lower landing kerb toward the carillon arch') && mda.includes('Albertine apron kerb'));
 });
+
+test('parterre seat walls and irrigation valve boxes', () => {
+  assert.ok(mda.includes('Parterre seat wall'), 'low seat walls at the parterre corners');
+  assert.ok(mda.includes('Irrigation valve box'), 'irrigation valves on each terrace');
+});
