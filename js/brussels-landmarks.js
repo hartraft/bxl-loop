@@ -28855,6 +28855,23 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     // Night lighting: the gilded star clock (materials.gold), the SQUARE cube glazing and
     // the garden stone are registered for the night glow/floodlight systems above, so
     // the carillon star, the cube and the esplanade light up after dark.
+    // Street level at the foot of the carillon arch: a cobbled strip along the arch
+    // base, granite kerbs toward the Boulevard de l'Empereur, and a cast-iron downpipe.
+    const cobbleCount = 40;
+    const cobbles = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.1, 0.28), blueStone, cobbleCount);
+    const cd = new THREE.Object3D();
+    for (let k = 0; k < cobbleCount; k++) {
+      const row = Math.floor(k / 10), col = k % 10;
+      cd.position.set(-19 + col * 4.2 + (row % 2) * 0.6, 0.55, -70.5 + row * 0.55);
+      cd.updateMatrix();
+      cobbles.setMatrixAt(k, cd.matrix);
+    }
+    cobbles.count = cobbleCount;
+    cobbles.name = 'Arch base cobble strip';
+    cobbles.receiveShadow = true;
+    g.add(cobbles);
+    box(g, 100, 0.3, 0.5, 0, 0.5, -72.5, blueStone, 'Boulevard de l’Empereur kerb at arch base');
+    for (const side of [-1, 1]) cylinder(g, 0.09, 0.12, 12, side * 18.5, 6, -67, lamp, 8); // downpipe
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

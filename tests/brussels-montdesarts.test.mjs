@@ -296,3 +296,8 @@ test('Palais de la Dynastie side wings with colliders', () => {
   const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
   assert.equal(names.filter(n => n === 'Palais de la Dynastie wing').length, 2, 'wing colliders');
 });
+
+test('street level at the arch base: cobbles, kerb, downpipes', () => {
+  assert.ok(mda.includes("cobbles.name = 'Arch base cobble strip'"), 'instanced cobble strip under the arch');
+  assert.ok(mda.includes('Boulevard de l’Empereur kerb at arch base'), 'kerb toward the boulevard');
+});
