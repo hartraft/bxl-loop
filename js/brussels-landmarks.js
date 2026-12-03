@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import { GEO } from './brx-geodata.js';
 import { BRUSSELS_LANDMARK_ANCHORS, MONT_DES_ARTS_ROTATION, PALAIS_DE_JUSTICE_ROTATION, BOURSE_ROTATION, GARE_DU_NORD_ROTATION, brusselsToWorld } from './brussels-frame.js';
 import { foundationSkirtBottom } from './brussels-terrain.js';
-import { createBrusselsLandmarkColliders, splitMontDesArtsWall } from './brussels-colliders.js';
+import { createBrusselsLandmarkColliders, splitMontDesArtsWall, montDesArtsTerraceProfile } from './brussels-colliders.js';
 import { LANDMARK_PERF_MERGE_IDS, landmarkShadowFlags } from './landmark-quality.mjs';
 import { mergeStaticGeometry } from './landmark-merge.mjs';
 
@@ -82,15 +82,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
 
   // Close the gap between a level podium underside and lower terrain on steep edges.
   // The main deck remains level; this creates a sampled retaining skirt rather than tilting the landmark.
-  function terrainFoundationSkirt(parent, root, anchor, width, depth, topY, material, name) {
+  function terrainFoundationSkirt(parent, root, anchor, width, depth, topY, material, name, cx = 0, cz = 0) {
     const surfaceHeight = opts.world?.terrainSurfaceHeight;
     if (typeof surfaceHeight !== 'function') return null;
     const cos = Math.cos(root.rotation.y), sin = Math.sin(root.rotation.y);
     const edges = [
-      { count: Math.ceil(width / 6), point: t => [-width / 2 + width * t, -depth / 2 - 0.06] },
-      { count: Math.ceil(width / 6), point: t => [width / 2 - width * t, depth / 2 + 0.06] },
-      { count: Math.ceil(depth / 6), point: t => [-width / 2 - 0.06, depth / 2 - depth * t] },
-      { count: Math.ceil(depth / 6), point: t => [width / 2 + 0.06, -depth / 2 + depth * t] }
+      { count: Math.ceil(width / 6), point: t => [cx - width / 2 + width * t, cz - depth / 2 - 0.06] },
+      { count: Math.ceil(width / 6), point: t => [cx + width / 2 - width * t, cz + depth / 2 + 0.06] },
+      { count: Math.ceil(depth / 6), point: t => [cx - width / 2 - 0.06, cz + depth / 2 - depth * t] },
+      { count: Math.ceil(depth / 6), point: t => [cx + width / 2 + 0.06, cz - depth / 2 + depth * t] }
     ];
     const positions = [], indices = [];
     for (const edge of edges) {
@@ -111,6 +111,34 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
     }
     if (!positions.length) return null;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    const skirtMaterial = material.clone();
+    skirtMaterial.side = THREE.DoubleSide;
+    return mesh(parent, geometry, skirtMaterial, 0, 0, 0, name);
+  }
+
+  // Sampled skirt dropping one straight retaining-wall run (local x0..x1 at local z)
+  // from its coping top down to the terrain, so the wall can never float over a hollow.
+  function terrainWallSkirt(parent, root, anchor, x0, x1, z, topY, material, name) {
+    const surfaceHeight = opts.world?.terrainSurfaceHeight;
+    if (typeof surfaceHeight !== 'function' || !(x1 - x0 > 0.5) || !Number.isFinite(z) || !Number.isFinite(topY)) return null;
+    const cos = Math.cos(root.rotation.y), sin = Math.sin(root.rotation.y);
+    const count = Math.max(1, Math.ceil((x1 - x0) / 6));
+    const positions = [], indices = [];
+    for (let i = 0; i <= count; i++) {
+      const x = x0 + (x1 - x0) * (i / count);
+      const worldX = anchor.x + x * cos + z * sin;
+      const worldZ = anchor.z - x * sin + z * cos;
+      const terrainY = surfaceHeight(worldX, worldZ) - root.position.y;
+      positions.push(x, topY, z, x, foundationSkirtBottom(terrainY, topY), z);
+    }
+    for (let i = 0; i < count; i++) {
+      const b = i * 2;
+      indices.push(b, b + 1, b + 2, b + 2, b + 1, b + 3);
+    }
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
     geometry.setIndex(indices);
@@ -28306,22 +28334,49 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     const recess = new THREE.MeshStandardMaterial({ color: 0x343b3b, roughness: 0.9 });
 
     // Suspended-garden podium and the covered parking/gallery base.
+    const mdaAnchor = brusselsToWorld(BRUSSELS_LANDMARK_ANCHORS.montDesArts.lat, BRUSSELS_LANDMARK_ANCHORS.montDesArts.lon);
     box(g, 112, 3.0, 132, 0, -1.5, 0, blueStone, 'Mont des Arts underground structure');
     box(g, 108, 1.0, 128, 0, 0.5, 0, limestone, 'Garden waterproofing deck');
-    terrainFoundationSkirt(g, g, brusselsToWorld(BRUSSELS_LANDMARK_ANCHORS.montDesArts.lat, BRUSSELS_LANDMARK_ANCHORS.montDesArts.lon), 112, 132, -3.0, blueStone, 'Mont des Arts terrain retaining skirt');
+    terrainFoundationSkirt(g, g, mdaAnchor, 112, 132, -3.0, blueStone, 'Mont des Arts terrain retaining skirt');
     // The principal garden axis is diagonal in the city frame. Eight broad terraces
     // descend by measured increments; each has a retaining wall and a clear upper landing.
-    const levels = 8, terraceWidth = 78, terraceDepth = 12.5, rise = 1.65;
-    for (let i = 0; i < levels; i++) {
-      const y = 1.1 + (levels - 1 - i) * rise;
-      const z = 43 - i * 12.2;
-      const width = terraceWidth - Math.max(0, i - 5) * 2.5;
+    // The stack is the shared montDesArtsTerraceProfile, so the colliders in
+    // brussels-colliders.js always match the rendered walls and copings exactly.
+    const terraces = montDesArtsTerraceProfile();
+    const rise = terraces[0].y - terraces[1].y;
+    for (const { index: i, width, y, z, depth: terraceDepth, wallZ } of terraces) {
       box(g, width, 0.48, terraceDepth, 0, y, z, limestone, 'Mont des Arts terrace paving');
+      // Patterned stone paving: one instanced joint row per terrace deck.
+      const jointCount = Math.max(2, Math.floor(width / 2.4));
+      const joints = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.06, terraceDepth - 1), blueStone, jointCount);
+      const jd = new THREE.Object3D();
+      for (let k = 0; k < jointCount; k++) {
+        jd.position.set(-width / 2 + 1.2 + k * 2.4, y + 0.25, z);
+        jd.updateMatrix();
+        joints.setMatrixAt(k, jd.matrix);
+      }
+      joints.count = jointCount;
+      joints.name = 'Terrace paving joint row';
+      joints.receiveShadow = true;
+      g.add(joints);
+      box(g, 10.5, 0.1, 1.6, 0, y + 0.3, wallZ - 0.9, materials.pavingEdge, 'Tactile paving strip at stair head');
       box(g, width - 5, 0.18, terraceDepth - 3.0, 0, y + 0.32, z, lawn, 'Formal garden lawn panel');
-      // Retaining wall on the downhill edge, capped with a stone coping.
-      const wallZ = z - terraceDepth / 2;
+      // Péchère's plan reads as five lawned parterres flanked by box (buis) hedges and
+      // separated by cross-cutting paths; each lawn panel here carries its clipped boxwood border.
+      const lawnW = width - 5, lawnD = terraceDepth - 3.0;
+      box(g, lawnW, 0.5, 0.5, 0, y + 0.5, z - lawnD / 2, hedge, 'Parterre boxwood edging uphill');
+      box(g, lawnW, 0.5, 0.5, 0, y + 0.5, z + lawnD / 2, hedge, 'Parterre boxwood edging downhill');
+      box(g, 0.5, 0.5, lawnD, -lawnW / 2, y + 0.5, z, hedge, 'Parterre boxwood edging west');
+      box(g, 0.5, 0.5, lawnD, lawnW / 2, y + 0.5, z, hedge, 'Parterre boxwood edging east');
+      // Retaining wall on the downhill edge, capped with a stone coping, and a sampled
+      // skirt dropping each wall wing from the coping down to the real DTM terrain.
       for (const { x, halfWidth } of splitMontDesArtsWall(width + 2)) {
         box(g, halfWidth * 2, 1.45, 1.0, x, y - 0.5, wallZ, blueStone, 'Terrace retaining wall wing');
+        terrainWallSkirt(g, g, mdaAnchor, x - halfWidth - 0.7, x + halfWidth + 0.7, wallZ, y + 0.48, blueStone, 'Terrace retaining wall terrain skirt wing');
+        // Stone coursing joints on each wall wing (three horizontal beds).
+        for (let c = 1; c <= 3; c++) {
+          box(g, halfWidth * 2, 0.05, 1.02, x, y - 0.5 - 0.72 + c * 0.36, wallZ, recess, 'Retaining wall coursing joint');
+        }
       }
       for (const { x, halfWidth } of splitMontDesArtsWall(width + 2.5)) {
         box(g, halfWidth * 2, 0.28, 1.4, x, y + 0.34, wallZ, limestone, 'Retaining wall coping wing');
@@ -28330,27 +28385,66 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       for (const side of [-1, 1]) {
         box(g, 2.2, 1.0, terraceDepth - 3.5, side * (width / 2 - 4), y + 0.85, z, hedge, 'Clipped terrace hedge');
         box(g, 11, 0.35, 2.0, side * 18, y + 0.48, z + 2.2, flower, 'Seasonal flower bed');
+        // Seasonal planting insets: spring bulbs / summer annuals in the beds.
+        for (let p = 0; p < 9; p++) {
+          mesh(g, new THREE.SphereGeometry(0.16, 6, 5), p % 2 ? flower : hedge, side * (13.5 + p * 1.15), y + 0.62, z + 1.9, 'Seasonal bed planting dot');
+        }
       }
       // Wide central stair flight links each landing; leave a broad clear walking axis.
+      // Each tread carries a projecting nosing and the flights are closed by cheek walls.
       for (let step = 0; step < 4; step++) {
         const sy = y - step * (rise / 4);
         const sz = z - terraceDepth / 2 - step * 0.72;
         box(g, 10.5, 0.24, 1.5, 0, sy, sz, limestone, 'Central garden stair');
+        box(g, 10.7, 0.1, 0.22, 0, sy + 0.14, sz - 0.72, blueStone, 'Central stair tread nosing');
       }
-      // Secondary stair flights at both flanks.
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 1.5, 3.6, side * 5.75, y - 0.4, wallZ - 1.3, blueStone, 'Central stair cheek wall');
+      }
+      // Secondary stair flights at both flanks, also with nosings and cheek walls.
       for (const side of [-1, 1]) for (let step = 0; step < 4; step++) {
         box(g, 4.5, 0.22, 1.35, side * (width / 2 - 11), y - step * (rise / 4), z - terraceDepth / 2 - step * 0.7, limestone, 'Flank garden stair');
+        box(g, 4.7, 0.09, 0.2, side * (width / 2 - 11), y - step * (rise / 4) + 0.13, z - terraceDepth / 2 - step * 0.7 - 0.65, blueStone, 'Flank stair tread nosing');
+      }
+      for (const side of [-1, 1]) {
+        box(g, 0.5, 1.4, 3.4, side * (width / 2 - 13.4), y - 0.4, wallZ - 1.25, blueStone, 'Flank stair cheek wall');
       }
     }
     // Large upper landing and the restored great fountain, aligned on the central axis.
+    // The planting rests on a 1.40 m soil layer over a drainage fill on the concrete slab
+    // covering the Albertine car park (the real suspended-garden build-up).
     box(g, 86, 0.55, 17, 0, 15.0, 53, limestone, 'Upper Mont des Arts esplanade');
+    // The esplanade is paved in granite setts laid in courses: one instanced row mesh.
+    const settCount = 34;
+    const setts = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 0.07, 0.42), blueStone, settCount);
+    const sd = new THREE.Object3D();
+    for (let k = 0; k < settCount; k++) {
+      const col = k % 17, row = Math.floor(k / 17);
+      sd.position.set(-42 + col * 2.45 + (row % 2) * 1.2, 15.31, 45.3 + row * 0.44);
+      sd.updateMatrix();
+      setts.setMatrixAt(k, sd.matrix);
+    }
+    setts.count = settCount;
+    setts.name = 'Esplanade granite sett courses';
+    setts.receiveShadow = true;
+    g.add(setts);
+    // Kerb along the esplanade's lower-city edge and drainage gully grates at the corners.
+    box(g, 87, 0.3, 0.5, 0, 15.1, 61.4, blueStone, 'Esplanade edge kerb');
+    for (const side of [-1, 1]) {
+      box(g, 1.4, 0.08, 0.7, side * 41, 15.3, 46, materials.pavingEdge, 'Esplanade drainage gully grate');
+    }
     const fountainY = 11.69; // basin underside meets the second terrace paving at y=11.24
     cylinder(g, 9.2, 9.8, 0.9, 0, fountainY, 27, blueStone, 48);
+    mesh(g, new THREE.TorusGeometry(9.5, 0.22, 8, 48), limestone, 0, fountainY + 0.45, 27, 'Great fountain basin rim ovolo'); // rim coping
     cylinder(g, 7.8, 7.8, 0.16, 0, fountainY + 0.48, 27, water, 48);
     cylinder(g, 1.2, 1.6, 1.4, 0, fountainY + 1.28, 27, limestone, 24);
-    for (let i = 0; i < 12; i++) {
-      const a = i * Math.PI * 2 / 12;
-      cylinder(g, 0.10, 0.10, 2.8, Math.cos(a) * 3.0, fountainY + 2.58, 27 + Math.sin(a) * 3.0, water, 8);
+    cylinder(g, 0.5, 0.7, 0.5, 0, fountainY + 2.1, 27, blueStone, 12); // pedestal base
+    cylinder(g, 0.18, 0.18, 1.6, 0, fountainY + 3.3, 27, water, 8).name = 'Great fountain central jet';
+    // The great fountain's nine jets (the real esplanade fountain is a 9-jet crown).
+    for (let i = 0; i < 9; i++) {
+      const a = i * Math.PI * 2 / 9;
+      cylinder(g, 0.10, 0.10, 2.8, Math.cos(a) * 3.0, fountainY + 2.58, 27 + Math.sin(a) * 3.0, water, 8)
+        .name = 'Great fountain jet (of 9) ' + (i + 1);
     }
     // Twenty small basins form the garden's characteristic dotted water rhythm.
     for (let i = 0; i < 20; i++) {
@@ -28359,52 +28453,510 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const z = 35 - row * 20;
       const basinY = 1.1 + (7 - row * 2) * rise;
       cylinder(g, 2.15, 2.35, 0.55, x, basinY + 0.30, z, blueStone, 24);
+      mesh(g, new THREE.TorusGeometry(2.25, 0.12, 6, 24), limestone, x, basinY + 0.6, z, 'Small basin rim coping ' + (i + 1));
       cylinder(g, 1.65, 1.65, 0.12, x, basinY + 0.64, z, water, 24);
+      cylinder(g, 0.06, 0.06, 0.9, x, basinY + 1.0, z, water, 6).name = 'Small basin jet ' + (i + 1);
     }
-    // Formal tree rows at the garden margins, kept low enough to preserve the vista.
+    // Formal rows of pollarded lime trees at the garden margins, kept low enough to
+    // preserve the vista: bare trunk, pollard head, clipped crown.
     for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
       const x = side * (43 - (i % 2) * 2);
       const z = 39 - i * 14;
       const treeY = 1.1 + (7 - i) * rise;
-      cylinder(g, 0.35, 0.48, 4.4, x, treeY + 2.2, z, materials.warmStone, 10);
-      const crown = mesh(g, new THREE.SphereGeometry(2.8, 12, 10), hedge, x, treeY + 5.2, z, 'Pruned garden tree');
-      crown.scale.set(1, 0.82, 1);
+      cylinder(g, 0.22, 0.34, 3.6, x, treeY + 1.8, z, materials.warmStone, 10); // trunk
+      cylinder(g, 0.42, 0.3, 0.5, x, treeY + 3.85, z, materials.warmStone, 8); // pollard knuckle
+      const crown = mesh(g, new THREE.SphereGeometry(2.2, 12, 10), hedge, x, treeY + 4.9, z, 'Pollarded lime crown');
+      crown.scale.set(1, 0.78, 1);
     }
+    // Low shrub underplanting along each terrace edge, inside the boxwood borders.
+    for (const t of terraces) {
+      for (const side of [-1, 1]) {
+        for (let k = 0; k < 6; k++) {
+          const x = side * (t.width / 2 - 7.5 - k * 2.2);
+          const shrub = mesh(g, new THREE.SphereGeometry(0.75, 8, 6), hedge, x, t.y + 0.75, t.z, 'Terrace shrub underplanting');
+          shrub.scale.set(1, 0.7, 1);
+        }
+      }
+    }
+    // The garden is floodlit after dark like the real esplanade: register its stone.
+    facadeWashMats.push(limestone, blueStone);
+    nightGlowMats.push(glass);
     // Lower landing and covered passage: carillon sits on the rear of the Palais de la Dynastie arch.
     box(g, 94, 0.65, 18, 0, 0.9, -54, limestone, 'Lower Mont des Arts landing');
+    terrainFoundationSkirt(g, g, mdaAnchor, 94, 18, 0.575, limestone, 'Lower landing terrain skirt', 0, -54);
     box(g, 38, 12, 8, 0, 7, -67, limestone, 'Palais de la Dynastie carillon arch');
+    terrainFoundationSkirt(g, g, mdaAnchor, 38, 8, 1.0, limestone, 'Carillon arch terrain foundation skirt', 0, -67);
+    // The arch's great opening on the garden face: a recessed round arch (spring line
+    // y=3.5, radius 9, so the crown stays under the 13 m cornice) ringed with voussoirs,
+    // closed by Marcel Rau's monumental bronze door (Expo 58).
+    const dynArch = new THREE.Shape();
+    dynArch.moveTo(-9, 1.2); dynArch.lineTo(9, 1.2); dynArch.lineTo(9, 3.5);
+    dynArch.absarc(0, 3.5, 9, 0, Math.PI, false); dynArch.lineTo(-9, 1.2); dynArch.closePath();
+    mesh(g, new THREE.ShapeGeometry(dynArch), recess, 0, 0, -62.95, 'Palais de la Dynastie arch opening');
+    for (let v = 0; v < 13; v++) {
+      const a = Math.PI * (0.04 + v * 0.08);
+      const vous = box(g, 1.55, 0.55, 0.3, Math.cos(a) * 9.45, 3.5 + Math.sin(a) * 9.45, -62.9, limestone, 'Arch voussoir ' + (v + 1));
+      vous.rotation.z = a - Math.PI / 2;
+    }
+    box(g, 16, 7.6, 0.25, 0, 5.0, -62.85, bronze, 'Marcel Rau monumental bronze door');
+    for (let d = 0; d < 4; d++) box(g, 3.4, 6.8, 0.1, -6 + d * 4, 5.0, -62.68, materials.gold, 'Bronze door relief panel ' + (d + 1));
+    // Kunstberg metro/premetro entrance kiosk at the lower approach.
+    box(g, 7, 3.2, 4.5, 32, 1.6, -58, glass, 'Kunstberg metro entrance kiosk glass');
+    box(g, 7.6, 0.3, 5.1, 32, 3.35, -58, blueStone, 'Kunstberg metro kiosk roof');
     box(g, 42, 1.1, 10, 0, 13.0, -67, blueStone, 'Carillon arch cornice');
-    box(g, 34, 7, 0.4, 0, 7.8, -62.7, glass, 'Carillon clock face');
-    cylinder(g, 0.55, 0.55, 0.8, 0, 15.0, -67, bronze, 16);
+    // The chiming wall clock installed for Expo 58: a gilded twelve-pointed star designed
+    // by Jules Ghobert, one spoke per mobile figurine, set into the rear facade of the arch.
+    box(g, 34, 7, 0.4, 0, 7.8, -62.7, recess, 'Carillon clock recess');
+    cylinder(g, 3.4, 3.4, 0.18, 0, 7.8, -62.62, materials.gold, 32); // star clock face disc
+    for (let s = 0; s < 12; s++) {
+      const a = s * Math.PI / 6;
+      const spoke = box(g, 0.26, 4.2, 0.12, Math.sin(a) * 1.3, 7.8 + Math.cos(a) * 1.3, -62.55, materials.gold, 'Carillon star clock spoke ' + (s + 1));
+      spoke.rotation.z = -a;
+    }
+    cylinder(g, 0.5, 0.5, 0.3, 0, 7.8, -62.5, materials.gold, 16); // star clock hub
+    // The carillon itself: 24 Paccard bells (23 melodic + 1 hour bell); the 11 bells
+    // visible from the exterior line the arch face above the star.
+    for (let i = 0; i < 11; i++) {
+      const x = -14 + i * 2.8;
+      mesh(g, new THREE.CylinderGeometry(0.16, 0.42, 0.85, 10), bronze, x, 11.7, -62.55, 'Carillon Paccard bell (of 11 visible) ' + (i + 1));
+    }
+    // The jacquemart: a bronze bourgeois in an 1830s top hat (Henri van Albada) at the very
+    // top of the arch, striking the large hour bell for hours and half-hours.
+    cylinder(g, 0.9, 1.0, 0.9, 0, 13.7, -67, bronze, 16); // hour bell
+    box(g, 0.5, 1.25, 0.4, 0, 14.75, -67, bronze, 'Jacquemart bourgeois figure');
+    cylinder(g, 0.34, 0.38, 0.55, 0, 15.65, -67, bronze, 12); // jacquemart top hat
     // Twelve figurine niches on the rear façade evoke the historic animated carillon.
+    // Twelve niches hold the mobile figurines of Brussels history and folklore (Albada,
+    // Lenaert, Vierset, Poot) that turn to the chimes; the documented figures include
+    // Peter Paul Rubens, the Count of Egmont, the soldier of 1795 and Jean-Joseph
+    // Charlier "Wooden Leg". The chimes alternate Gretry's "Ou peut-on etre mieux" and
+    // Benoit's "Beiaardlied", with the Brabanconne on state occasions.
+    const carillonFigures = [
+      'Brussels history figurine', 'Brussels folklore figurine', 'Brussels history figurine', 'Brussels folklore figurine',
+      'Brussels history figurine', 'Brussels folklore figurine', 'Brussels history figurine', 'Brussels folklore figurine',
+      'Peter Paul Rubens figurine', 'Count of Egmont figurine', 'Soldier of 1795 figurine', 'Jean-Joseph Charlier (Wooden Leg) figurine'
+    ];
     for (let i = 0; i < 12; i++) {
       const x = -15.5 + i * 2.8;
-      box(g, 1.6, 2.6, 0.45, x, 8.0, -62.6, recess, 'Carillon figure niche');
-      cylinder(g, 0.28, 0.32, 1.25, x, 8.0, -62.0, bronze, 8);
+      box(g, 1.6, 2.6, 0.45, x, 8.0, -62.6, recess, 'Carillon figure niche ' + (i + 1));
+      const figure = cylinder(g, 0.28, 0.32, 1.25, x, 8.0, -62.0, bronze, 8);
+      figure.name = 'Carillon ' + carillonFigures[i];
     }
     // KBR / Royal Library massing and the cultural buildings frame the east side.
+    // Each mass gets a sampled foundation skirt so its base meets the real DTM terrain.
     box(g, 36, 26, 23, 66, 13, 10, limestone, 'KBR Albertina main block');
+    terrainFoundationSkirt(g, g, mdaAnchor, 36, 23, 0, limestone, 'KBR terrain foundation skirt', 66, 10);
     box(g, 38, 1.5, 25, 66, 26.5, 10, blueStone, 'KBR cornice');
+    // KBR ground floor: the real library runs a colonnaded walk along its garden face —
+    // piers and round arches under the main block, with the entrance pavilion centre.
+    for (let i = 0; i < 8; i++) {
+      const z = 1.5 + i * 3.0;
+      cylinder(g, 0.55, 0.62, 6.5, 49.5, 3.25, z, limestone, 12); // colonnade pier
+    }
+    for (let i = 0; i < 7; i++) {
+      const z = 3.0 + i * 3.0;
+      const ring = mesh(g, new THREE.TorusGeometry(1.55, 0.16, 8, 16, Math.PI), limestone, 49.6, 6.5, z, 'KBR colonnade arch ring ' + (i + 1));
+      ring.rotation.y = Math.PI / 2;
+    }
+    box(g, 8, 9, 4, 66, 4.5, 10, recess, 'KBR main entrance recess');
+    box(g, 8.6, 0.6, 4.4, 66, 9.3, 10, blueStone, 'KBR entrance canopy');
+    // KBR roof: parapet upstand and the reading-room skylight strips on the flat roof.
+    box(g, 37, 0.8, 24, 66, 26.4, 10, blueStone, 'KBR roof parapet');
+    for (let i = 0; i < 4; i++) box(g, 3.2, 0.25, 18, 60 + i * 4.6, 26.9, 10, glass, 'KBR reading-room skylight strip ' + (i + 1));
     for (let i = 0; i < 9; i++) {
       const z = 0 + i * 2.5;
       box(g, 0.3, 19, 1.6, 47.7, 13, z, blueStone, 'KBR vertical façade bay');
     }
+    // The 15th-century St George's Chapel of the former Court of Nassau (the Nassau
+    // Chapel) is incorporated in the library's garden facade: three tall Gothic
+    // pointed-arch windows with tracery bars.
+    for (let i = 0; i < 3; i++) {
+      const z = 3.5 + i * 7.0;
+      const arch = new THREE.Shape();
+      arch.moveTo(-1.5, 0); arch.lineTo(1.5, 0); arch.lineTo(1.5, 6.2);
+      arch.absarc(0, 6.2, 1.5, 0, Math.PI, false); arch.lineTo(-1.5, 0); arch.closePath();
+      mesh(g, new THREE.ShapeGeometry(arch), recess, 47.8, 3.2, z, 'Nassau Chapel Gothic window');
+      box(g, 0.18, 7.4, 0.14, 47.85, 6.9, z, limestone, 'Nassau Chapel window mullion');
+      box(g, 3.2, 0.18, 0.14, 47.85, 6.2, z, limestone, 'Nassau Chapel window transom');
+    }
     box(g, 31, 21, 22, -65, 10.5, 8, limestone, 'BOZAR cultural wing');
+    terrainFoundationSkirt(g, g, mdaAnchor, 31, 22, 0, limestone, 'BOZAR terrain foundation skirt', -65, 8);
     box(g, 33, 1.4, 24, -65, 21.5, 8, blueStone, 'BOZAR roofline');
+    // Victor Horta's 1928 Palais des Beaux-Arts: the great arched window of the
+    // Henry Le Boeuf hall on the garden face.
+    const bozarch = new THREE.Shape();
+    bozarch.moveTo(-5.5, 0); bozarch.lineTo(5.5, 0); bozarch.lineTo(5.5, 9.5);
+    bozarch.absarc(0, 9.5, 5.5, 0, Math.PI, false); bozarch.lineTo(-5.5, 0); bozarch.closePath();
+    mesh(g, new THREE.ShapeGeometry(bozarch), glass, -55.4, 2.0, 8, 'BOZAR Henry Le Boeuf hall great arch');
+    for (let i = 0; i < 5; i++) box(g, 0.2, 10.5, 0.12, -55.45, 6.0, 3.5 + i * 2.25, limestone, 'BOZAR great arch mullion');
+    // BOZAR wing facade: two registers of tall arched windows toward the garden.
+    for (let floor = 0; floor < 2; floor++) for (let i = 0; i < 8; i++) {
+      const z = -2.5 + i * 3.0, y = 4.5 + floor * 8.5;
+      const win = new THREE.Shape();
+      win.moveTo(-0.9, 0); win.lineTo(0.9, 0); win.lineTo(0.9, 3.4);
+      win.absarc(0, 3.4, 0.9, 0, Math.PI, false); win.lineTo(-0.9, 0); win.closePath();
+      mesh(g, new THREE.ShapeGeometry(win), glass, -49.45, y, z, 'BOZAR arched window f' + (floor + 1) + ' b' + (i + 1));
+      box(g, 2.1, 0.22, 0.2, -49.5, y - 0.15, z, limestone, 'BOZAR window sill');
+    }
+    // BOZAR roof edge and the two chimney stacks of the 1928 palace.
+    box(g, 32, 0.9, 23, -65, 22.4, 8, blueStone, 'BOZAR roof parapet');
+    for (const side of [-1, 1]) box(g, 1.6, 3.2, 1.6, -65 + side * 10, 23.6, 8, limestone, 'BOZAR chimney stack');
+    // SQUARE terrace entrance (the upper access on the Mont des Arts side) canopy.
+    box(g, 10, 0.35, 6, -70, 4.2, -42, blueStone, 'SQUARE terrace entrance canopy');
+    for (const side of [-1, 1]) cylinder(g, 0.12, 0.12, 4.2, -70 + side * 4.6, 2.1, -42, blueStone, 8); // canopy posts
     // Square congress centre / glass cube closes the north-west urban edge.
     box(g, 29, 16, 25, -70, 8, -49, glass, 'SQUARE Brussels glass congress volume');
+    terrainFoundationSkirt(g, g, mdaAnchor, 29, 25, 0, glass, 'SQUARE terrain foundation skirt', -70, -49);
     box(g, 33, 1.0, 28, -70, 16.5, -49, limestone, 'SQUARE congress roof cap');
-    // Albert I monument at the lower approach, kept outside the central vista corridor.
+    // The landmark feature: the three-storey, 16 m glass cube entry, whose metal arches
+    // evoke trees; storey bands and branching struts give it the treelike structure.
+    for (const fy of [5.33, 10.66]) box(g, 29.4, 0.25, 25.4, -70, fy, -49, blueStone, 'SQUARE glass cube storey band');
+    for (let i = 0; i < 5; i++) {
+      const z = -60 + i * 5.0;
+      const strut = box(g, 0.3, 15.6, 0.3, -70 + (i % 2 ? 12 : -12), 8, z, blueStone, 'SQUARE glass cube tree-arch strut ' + (i + 1));
+      strut.rotation.x = (i % 2 ? -1 : 1) * 0.22;
+    }
+    for (let i = 0; i < 7; i++) {
+      const x = -82 + i * 2.67;
+      box(g, 0.22, 16.2, 0.22, x, 8, -49, blueStone, 'SQUARE glass cube vertical mullion ' + (i + 1));
+    }
+    // Albert I monument at the lower approach, kept outside the central vista corridor:
+    // Alfred Courtens' 1951 equestrian statue on its high plinth, where the Mont des Arts
+    // joins the Boulevard de l'Empereur at the Place de l'Albertine.
     box(g, 2.4, 7.0, 2.4, 52, 4.2, -55, bronze, 'King Albert I monument plinth');
-    cylinder(g, 0.65, 0.8, 2.0, 52, 8.5, -55, bronze, 12);
-    mesh(g, new THREE.SphereGeometry(0.75, 12, 10), bronze, 52, 10.0, -55, 'King Albert I statue head');
+    const horse = mesh(g, new THREE.BoxGeometry(3.4, 1.6, 1.3), bronze, 52, 8.6, -55, 'King Albert I equestrian horse');
+    horse.rotation.y = 0.3;
+    cylinder(g, 0.65, 0.8, 2.2, 52, 10.2, -55, bronze, 12); // rider
+    mesh(g, new THREE.SphereGeometry(0.55, 12, 10), bronze, 52, 11.6, -55, 'King Albert I rider head');
+    // Queen Elisabeth's seated statue faces it across the Place de l'Albertine.
+    box(g, 1.8, 1.1, 1.8, 44, 1.55, -58, blueStone, 'Queen Elisabeth statue pedestal');
+    cylinder(g, 0.55, 0.7, 1.6, 44, 2.9, -58, bronze, 10); // seated figure
+    mesh(g, new THREE.SphereGeometry(0.4, 10, 8), bronze, 44, 3.95, -58, 'Queen Elisabeth statue head');
+    // Alexander Calder's "The Whirling Ear" (1958, installed at the top of the Mont des
+    // Arts stairs on 21 June 2000): a red painted-steel stabile.
+    const calderRed = new THREE.MeshStandardMaterial({ color: 0xa03226, roughness: 0.55, metalness: 0.35 });
+    cylinder(g, 0.35, 0.45, 5.2, -20, 2.6, 50, blueStone, 10); // pole
+    const ear1 = mesh(g, new THREE.BoxGeometry(3.6, 0.18, 1.4), calderRed, -20, 5.6, 50, 'Whirling Ear red plate A');
+    ear1.rotation.z = 0.5; ear1.rotation.y = 0.4;
+    const ear2 = mesh(g, new THREE.BoxGeometry(0.18, 2.8, 1.1), calderRed, -20, 6.6, 50, 'Whirling Ear red plate B');
+    ear2.rotation.x = -0.6;
+    mesh(g, new THREE.SphereGeometry(0.9, 12, 10), calderRed, -20, 7.6, 50, 'Whirling Ear red vane');
     // Benches and low balustrades provide human scale without blocking pedestrian paths.
     for (const side of [-1, 1]) for (let i = 0; i < 7; i++) {
       const x = side * 34;
       const z = 34 - i * 13;
       const benchY = 1.1 + (7 - i) * rise;
       box(g, 4.2, 0.55, 1.1, x, benchY + 0.28, z, materials.warmStone, 'Mont des Arts garden bench');
+      for (let slat = 0; slat < 3; slat++) box(g, 4.2, 0.09, 0.3, x, benchY + 0.45 + slat * 0.16, z, materials.warmStone, 'Bench seat slat');
       box(g, 4.2, 0.8, 0.18, x, benchY + 0.93, z - 0.42, materials.warmStone, 'Bench backrest');
+      for (let slat = 0; slat < 3; slat++) box(g, 4.2, 0.2, 0.07, x, benchY + 0.62 + slat * 0.22, z - 0.46, materials.warmStone, 'Bench back slat');
+      for (const leg of [-1, 1]) box(g, 0.15, 0.5, 1.0, x + leg * 1.9, benchY + 0.05, z, lamp, 'Bench leg');
+    }
+    // Stone balustrades flank the central stair on every terrace (the real garden's
+    // stair edges are railed), with handrails on the central and flank flights.
+    for (const t of terraces) {
+      for (const side of [-1, 1]) {
+        const bx = side * 10.5;
+        box(g, 0.3, 1.0, t.depth + 1.6, bx, t.y + 0.55, t.z, limestone, 'Terrace stair-edge balustrade post run');
+        box(g, 0.24, 0.12, t.depth + 1.6, bx, t.y + 1.1, t.z, blueStone, 'Balustrade handrail');
+      }
+      box(g, 10.5, 0.1, 0.24, 0, t.y + 1.05, t.wallZ - 2.9, limestone, 'Central stair upper handrail');
+      box(g, 10.5, 0.1, 0.24, 0, t.y - 0.4, t.wallZ - 2.9, limestone, 'Central stair lower handrail');
+    }
+    // Cast-iron lampposts line the central axis and the esplanade, kept off the vista.
+    const lamp = new THREE.MeshStandardMaterial({ color: 0x2e3436, roughness: 0.6, metalness: 0.55 });
+    const lampXs = [-30, -10.5, 10.5, 30];
+    for (let i = 0; i < 8; i++) {
+      const z = 40 - i * 12.2;
+      const ly = 1.1 + (7 - i) * rise;
+      for (const x of (i === 0 ? lampXs : [i % 2 ? -10.5 : 10.5])) {
+        cylinder(g, 0.09, 0.16, 4.6, x, ly + 2.3, z, lamp, 8); // post
+        cylinder(g, 0.42, 0.5, 0.55, x, ly + 4.75, z, lamp, 8); // lantern head
+        mesh(g, new THREE.SphereGeometry(0.3, 10, 8), glass, x, ly + 4.72, z, 'Garden lamppost lantern glass');
+      }
+    }
+    // Litter bins at the terrace landings and bollards at the garden mouths.
+    for (let i = 0; i < 8; i++) {
+      const z = 38 - i * 12.2, by = 1.1 + (7 - i) * rise;
+      for (const side of [-1, 1]) cylinder(g, 0.32, 0.36, 0.85, side * 26, by + 0.43, z, lamp, 10); // bin
+      g.children[g.children.length - 1].name = 'Garden litter bin';
+    }
+    for (const side of [-1, 1]) for (const z of [-62, 58]) {
+      cylinder(g, 0.14, 0.14, 1.0, side * 8, 0.5, z, lamp, 8); // entrance bollard
+      g.children[g.children.length - 1].name = 'Mont des Arts entrance bollard';
+    }
+    // Upper edge: the monumental stair from the esplanade up to the Coudenberg /
+    // Place Royale level, and the viewpoint parapet overlooking the lower city (the
+    // real panorama terrace), split around the central stair continuation.
+    for (let step = 0; step < 6; step++) {
+      box(g, 16, 0.3, 1.6, 0, 15.0 + step * 0.55, 58.5 + step * 1.1, limestone, 'Monumental stair to Coudenberg step ' + (step + 1));
+    }
+    for (const { x, halfWidth } of splitMontDesArtsWall(88)) {
+      box(g, halfWidth * 2, 1.1, 0.6, x, 15.6, 64.2, blueStone, 'Esplanade viewpoint parapet wing');
+    }
+    // Lower edge: the Place de l'Albertine apron beyond the Palais de la Dynastie arch
+    // (Alain Sarfati's 2003 renovation), with the 2009-10 triangular water games.
+    box(g, 120, 0.5, 14, 0, 0.25, -76, limestone, 'Place de l’Albertine paved apron');
+    for (let i = 0; i < 6; i++) {
+      const tri = new THREE.Shape();
+      tri.moveTo(-1.4, 0); tri.lineTo(1.4, 0); tri.lineTo(0, 2.4); tri.closePath();
+      mesh(g, new THREE.ShapeGeometry(tri), water, -25 + i * 10, 0.52, -76, 'Albertine triangular water game ' + (i + 1));
+    }
+    // The Galerie Ravenstein: the covered passage under the congress complex at the
+    // lower landing, suggested by a colonnade of round arches.
+    let ravRing = 0;
+    for (const side of [-1, 1]) for (let k = 0; k < 3; k++) {
+      const x = side * (12 + k * 3);
+      cylinder(g, 0.45, 0.45, 3.2, x, 2.1, -63.5, limestone, 10);
+      const arch = mesh(g, new THREE.TorusGeometry(1.6, 0.18, 8, 18, Math.PI), limestone, x, 3.7, -63.5, 'Galerie Ravenstein arch ring ' + (++ravRing));
+      arch.rotation.y = Math.PI / 2;
+    }
+    // Enamel-blue Brussels street-name plates at both garden mouths (Mont des Arts /
+    // Kunstberg), mounted on the entrance bollards' posts.
+    for (const side of [-1, 1]) {
+      const plate = box(g, 1.6, 0.28, 0.05, side * 8, 1.75, 58, materials.enamelBlue, 'Mont des Arts enamel street-name plate');
+      plate.rotation.y = 0;
+      const plate2 = box(g, 1.6, 0.28, 0.05, side * 8, 1.75, -62, materials.enamelBlue, 'Kunstberg enamel street-name plate');
+      plate2.rotation.y = Math.PI;
+    }
+    // Children's play area on the lowest terrace: swing frame with two swings, a slide
+    // and a spring rider, on a rubber safety surface.
+    box(g, 9, 0.12, 5, -26, 1.16, -40, materials.pavingEdge, 'Play area safety surface');
+    box(g, 5.4, 0.14, 0.14, -26, 3.1, -41.6, lamp, 'Play swing top bar');
+    for (const side of [-1, 1]) {
+      box(g, 0.14, 2.6, 0.14, -28.2, 1.9, -41.6 + side * 1.6, lamp, 'Play swing A-frame leg');
+      box(g, 0.5, 0.4, 0.06, -26 + side * 1.1, 1.9, -41.6, lamp, 'Play swing seat ' + (side + 1) / 2);
+    }
+    box(g, 1.6, 2.2, 0.12, -22.5, 2.3, -38.6, lamp, 'Play slide ladder');
+    const slide = box(g, 0.9, 0.1, 3.2, -22.5, 1.7, -37.2, materials.canvas, 'Play slide chute');
+    slide.rotation.x = -0.5;
+    cylinder(g, 0.3, 0.38, 0.9, -29.5, 1.6, -38.8, lamp, 10); // spring rider
+    // Wear patches on the most-used central stair treads (darker polished stone).
+    for (let i = 0; i < 8; i++) for (let step = 0; step < 4; step++) {
+      const t = terraces[i];
+      box(g, 9.2, 0.05, 1.0, 0, t.y - step * (rise / 4) + 0.13, t.wallZ - step * 0.72, materials.pavingEdge, 'Central stair tread wear patch');
+    }
+    // Perimeter low walls with iron railings along the garden's street edges (the real
+    // deck is bounded by a balustrade overlooking the lower streets), split at the
+    // car-park ramp mouths on the east and west flanks.
+    for (const side of [-1, 1]) {
+      for (const [z0, z1] of [[-62, -20], [-8, 34], [46, 62]]) {
+        const len = z1 - z0;
+        box(g, 0.5, 0.9, len, side * 55.6, 1.35, (z0 + z1) / 2, blueStone, 'Garden perimeter low wall');
+        box(g, 0.08, 0.55, len, side * 55.65, 2.1, (z0 + z1) / 2, lamp, 'Garden perimeter iron railing');
+      }
+      // Albertine car-park ramp mouth on the flank (Rue des Sols side).
+      box(g, 4.5, 0.25, 6, side * 55.2, 0.6, -14, materials.pavingEdge, 'Car park ramp mouth');
+    }
+    // Two abstract sculptures flanking the esplanade fountain (the real esplanade
+    // carries sculpture from the 1958 programme).
+    for (const side of [-1, 1]) {
+      cylinder(g, 0.5, 0.65, 1.8, side * 22, 15.9, 50, blueStone, 12); // plinth
+      const sc = mesh(g, new THREE.TorusGeometry(1.5, 0.35, 8, 20, Math.PI * 1.5), bronze, side * 22, 18.2, 50, 'Esplanade abstract sculpture');
+      sc.rotation.z = side * 0.7;
+    }
+    // Linear drainage channels along the uphill edge of every terrace, and bollard
+    // lights along the Albertine apron edge.
+    for (const t of terraces) {
+      box(g, t.width - 2, 0.1, 0.5, 0, t.y + 0.26, t.z + t.depth / 2 - 0.4, materials.pavingEdge, 'Terrace linear drainage channel');
+    }
+    for (let i = 0; i < 8; i++) {
+      const x = -28 + i * 8;
+      cylinder(g, 0.1, 0.14, 0.8, x, 0.9, -69, lamp, 8); // apron bollard light
+      mesh(g, new THREE.SphereGeometry(0.16, 8, 6), glowGlass, x, 1.35, -69, 'Apron bollard light glow');
+    }
+    // The Ravenstein street entrance (2 rue Ravenstein) with its sand-rose hall canopy.
+    box(g, 8, 0.3, 5, -70, 3.6, -56.5, blueStone, 'Ravenstein entrance canopy');
+    for (const side of [-1, 1]) cylinder(g, 0.1, 0.1, 3.6, -70 + side * 3.6, 1.8, -56.5, lamp, 8);
+    // Radial paving inlay in the esplanade around the great fountain (fan of setts).
+    const fanCount = 24;
+    const fan = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 0.06, 2.6), materials.pavingEdge, fanCount);
+    const fd = new THREE.Object3D();
+    for (let k = 0; k < fanCount; k++) {
+      const a = k * Math.PI * 2 / fanCount;
+      fd.position.set(Math.cos(a) * 12.5, 12.92, 27 + Math.sin(a) * 12.5);
+      fd.rotation.y = -a;
+      fd.updateMatrix();
+      fan.setMatrixAt(k, fd.matrix);
+    }
+    fan.count = fanCount;
+    fan.name = 'Fountain terrace radial inlay fan';
+    fan.receiveShadow = true;
+    g.add(fan);
+    // Terracotta planter pots with clipped shrubs along the esplanade parapet.
+    for (let i = 0; i < 6; i++) {
+      const x = -25 + i * 10;
+      cylinder(g, 0.42, 0.34, 0.7, x, 15.65, 61.0, materials.canvas, 10); // pot
+      const potShrub = mesh(g, new THREE.SphereGeometry(0.62, 8, 6), hedge, x, 16.35, 61.0, 'Esplanade planter shrub');
+      potShrub.scale.set(1, 0.75, 1);
+    }
+    // Glass balustrade around the cube's terrace plinth and the revolving door at
+    // the cube base; plus the Coudenberg street entrance canopy (Coudenberg 3-5).
+    box(g, 0.1, 1.0, 24, -70, 3.0, -61.6, glass, 'SQUARE cube terrace glass balustrade north');
+    box(g, 0.1, 1.0, 24, -70, 3.0, -36.4, glass, 'SQUARE cube terrace glass balustrade south');
+    box(g, 24, 1.0, 0.1, -58.6, 3.0, -49, glass, 'SQUARE cube terrace glass balustrade west');
+    box(g, 24, 1.0, 0.1, -81.4, 3.0, -49, glass, 'SQUARE cube terrace glass balustrade east');
+    cylinder(g, 1.6, 1.6, 2.6, -70, 1.3, -49, blueStone, 20).name = 'SQUARE cube revolving door drum';
+    for (let w = 0; w < 4; w++) {
+      const a = w * Math.PI / 2;
+      box(g, 0.06, 2.4, 1.5, -70 + Math.cos(a) * 1.5, 1.2, -49 + Math.sin(a) * 1.5, glass, 'Revolving door wing ' + (w + 1));
+    }
+    box(g, 7, 0.3, 4.5, 56, 2.8, 40, blueStone, 'Coudenberg entrance canopy');
+    // Stone gate piers with lantern globes flanking both garden mouths.
+    for (const z of [58, -62]) for (const side of [-1, 1]) {
+      box(g, 1.1, 2.4, 1.1, side * 11, 1.2, z, blueStone, 'Garden gate pier');
+      mesh(g, new THREE.SphereGeometry(0.38, 10, 8), glowGlass, side * 11, 2.75, z, 'Gate pier lantern globe');
+    }
+    // Cast-iron tree grates around each pollarded lime's pit.
+    for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
+      const x = side * (43 - (i % 2) * 2);
+      const z = 39 - i * 14;
+      const treeY = 1.1 + (7 - i) * rise;
+      mesh(g, new THREE.TorusGeometry(0.62, 0.09, 6, 16), lamp, x, treeY + 0.28, z, 'Lime tree grate ring');
+    }
+    // Fountain pump house tucked beside the great fountain basin (service access for the
+    // 9-jet crown), and patterned paving with kerbs on the lower Albertine landing.
+    box(g, 4.5, 3.0, 3.0, 14, 13.05, 27, blueStone, 'Fountain pump house');
+    box(g, 5.0, 0.25, 3.5, 14, 14.65, 27, limestone, 'Pump house roof slab');
+    box(g, 1.2, 2.2, 0.2, 14, 12.95, 25.45, recess, 'Pump house door');
+    const landCount = 30;
+    const land = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.06, 16.4), blueStone, landCount);
+    const ld = new THREE.Object3D();
+    for (let k = 0; k < landCount; k++) {
+      ld.position.set(-45 + k * 3.1, 1.28, -54);
+      ld.updateMatrix();
+      land.setMatrixAt(k, ld.matrix);
+    }
+    land.count = landCount;
+    land.name = 'Lower landing paving joints';
+    land.receiveShadow = true;
+    g.add(land);
+    box(g, 95, 0.35, 0.6, 0, 1.05, -62.5, blueStone, 'Lower landing kerb toward the carillon arch');
+    box(g, 121, 0.35, 0.6, 0, 0.45, -83.5, blueStone, 'Albertine apron kerb');
+    // Low stone seat walls around each lawn parterre (the real garden's benches are
+    // built into low walls at the parterre corners) and the irrigation valve boxes.
+    for (const t of terraces) {
+      for (const side of [-1, 1]) for (const end of [-1, 1]) {
+        box(g, 3.2, 0.5, 0.45, side * (t.width / 2 - 2.6), t.y + 0.55, t.z + end * (t.depth / 2 - 1.6), limestone, 'Parterre seat wall');
+      }
+      cylinder(g, 0.16, 0.16, 0.3, 0, t.y + 0.42, t.z + 3, lamp, 8).name = 'Irrigation valve box';
+    }
+    // Flank stairs from the esplanade down to the first terrace at both sides, with
+    // handrail posts along the esplanade kerb and drainage outfalls at the wall bases.
+    for (const side of [-1, 1]) for (let step = 0; step < 5; step++) {
+      box(g, 6, 0.26, 1.2, side * 30, 15.0 - step * 0.55, 57.5 - step * 1.05, limestone, 'Esplanade flank stair step');
+    }
+    for (let i = 0; i < 9; i++) {
+      const x = -38 + i * 9.5;
+      box(g, 0.12, 0.9, 0.12, x, 15.75, 61.2, lamp, 'Esplanade kerb handrail post');
+    }
+    box(g, 77, 0.1, 0.1, 0, 16.2, 61.2, lamp, 'Esplanade kerb top rail');
+    for (const t of terraces) {
+      for (const side of [-1, 1]) {
+        mesh(g, new THREE.CylinderGeometry(0.14, 0.14, 0.2, 8), lamp, side * (t.width / 2 - 4), t.y + 0.1, t.wallZ, 'Retaining wall drainage outfall');
+      }
+    }
+    // Palais de la Dynastie side wings flanking the carillon arch (the 1958 palace
+    // extends beyond the arch over the street), in Savonnières stone.
+    for (const side of [-1, 1]) {
+      box(g, 12, 12, 22, side * 25, 7, -67, limestone, 'Palais de la Dynastie wing');
+      box(g, 13, 0.8, 23, side * 25, 13.4, -67, blueStone, 'Palais de la Dynastie wing cornice');
+      for (let i = 0; i < 4; i++) box(g, 1.8, 5, 0.3, side * 25, 5.5, -74 + i * 4.5, glass, 'Dynastie wing window');
+    }
+    // Night lighting: the gilded star clock (materials.gold), the SQUARE cube glazing and
+    // the garden stone are registered for the night glow/floodlight systems above, so
+    // the carillon star, the cube and the esplanade light up after dark.
+    // Street level at the foot of the carillon arch: a cobbled strip along the arch
+    // base, granite kerbs toward the Boulevard de l'Empereur, and a cast-iron downpipe.
+    const cobbleCount = 40;
+    const cobbles = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.1, 0.28), blueStone, cobbleCount);
+    const cd = new THREE.Object3D();
+    for (let k = 0; k < cobbleCount; k++) {
+      const row = Math.floor(k / 10), col = k % 10;
+      cd.position.set(-19 + col * 4.2 + (row % 2) * 0.6, 0.55, -70.5 + row * 0.55);
+      cd.updateMatrix();
+      cobbles.setMatrixAt(k, cd.matrix);
+    }
+    cobbles.count = cobbleCount;
+    cobbles.name = 'Arch base cobble strip';
+    cobbles.receiveShadow = true;
+    g.add(cobbles);
+    box(g, 100, 0.3, 0.5, 0, 0.5, -72.5, blueStone, 'Boulevard de l’Empereur kerb at arch base');
+    for (const side of [-1, 1]) cylinder(g, 0.09, 0.12, 12, side * 18.5, 6, -67, lamp, 8); // downpipe
+    // Upper podium edge (Coudenberg side): low balustrade split around the monumental
+    // stair, with corner pavilion blocks at the top corners of the deck.
+    for (const { x, halfWidth } of splitMontDesArtsWall(112)) {
+      box(g, halfWidth * 2, 1.0, 0.5, x, 1.4, 66.3, blueStone, 'Upper podium balustrade wing');
+      box(g, halfWidth * 2, 0.12, 0.7, x, 1.95, 66.3, limestone, 'Upper podium balustrade coping');
+    }
+    for (const side of [-1, 1]) {
+      box(g, 8, 5, 8, side * 50, 2.5, 62, limestone, 'Upper corner pavilion');
+      box(g, 9, 0.5, 9, side * 50, 5.25, 62, blueStone, 'Upper corner pavilion cap');
+    }
+    // Lower podium edge (Albertine side): balustrade split around the carillon arch
+    // passage, with low corner blocks at the deck's lower corners.
+    for (const { x, halfWidth } of splitMontDesArtsWall(112)) {
+      box(g, halfWidth * 2, 1.0, 0.5, x, 1.4, -66.3, blueStone, 'Lower podium balustrade wing');
+      box(g, halfWidth * 2, 0.12, 0.7, x, 1.95, -66.3, limestone, 'Lower podium balustrade coping');
+    }
+    for (const side of [-1, 1]) {
+      box(g, 8, 3.5, 8, side * 50, 1.75, -62, limestone, 'Lower corner block');
+    }
+    // KBR lower wings stretching toward Rue de Ruysbroeck and the Boulevard de
+    // l'Empereur (alternating opaque/glazed fronts), and the BOZAR flank return.
+    box(g, 14, 14, 30, 66, 7, 30, limestone, 'KBR east wing toward Boulevard de l’Empereur');
+    for (let i = 0; i < 5; i++) box(g, 0.3, 10, 1.4, 59.2, 7, 20 + i * 5, blueStone, 'KBR east wing vertical bay');
+    box(g, 14, 14, 30, -65, 7, -14, limestone, 'BOZAR west wing return');
+    for (let i = 0; i < 5; i++) box(g, 0.3, 9, 1.4, -58.2, 7, -24 + i * 5, blueStone, 'BOZAR west wing vertical bay');
+    // Panorama terrace furniture: two orientation info panels and a coin telescope on
+    // the esplanade parapet, framing the Town Hall spire view.
+    for (const side of [-1, 1]) {
+      box(g, 0.1, 1.5, 2.2, side * 12, 16.0, 61.0, blueStone, 'Orientation panel frame');
+      box(g, 0.06, 1.3, 2.0, side * 12, 16.0, 61.06, materials.enamelBlue, 'Panorama orientation panel');
+    }
+    cylinder(g, 0.16, 0.2, 1.1, 6, 15.85, 61.0, lamp, 10); // telescope pedestal
+    const scope = cylinder(g, 0.14, 0.18, 0.9, 6, 16.6, 61.0, materials.gold, 10);
+    scope.name = 'Coin telescope'; scope.rotation.x = -0.5;
+    // Low path lights along both terrace walkways (bollard-height, glow registered).
+    for (const t of terraces) for (const side of [-1, 1]) for (let k = 0; k < 4; k++) {
+      const x = side * (t.width / 2 - 6.5), z = t.z - t.depth / 2 + 2 + k * 2.6;
+      cylinder(g, 0.07, 0.09, 0.55, x, t.y + 0.55, z, lamp, 6);
+      mesh(g, new THREE.SphereGeometry(0.09, 6, 5), glowGlass, x, t.y + 0.86, z, 'Path light glow');
+    }
+    // Panel joints on the podium's concrete side faces (the suspended slab reads as
+    // board-marked concrete): instanced vertical joints on the east and west faces.
+    const jointN = 18;
+    const slabJoints = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 2.8, 0.06), recess, jointN * 2);
+    const jsd = new THREE.Object3D();
+    let ji = 0;
+    for (const side of [-1, 1]) for (let k = 0; k < jointN; k++) {
+      jsd.position.set(side * 56.06, -1.5, -63 + k * 7);
+      jsd.updateMatrix();
+      slabJoints.setMatrixAt(ji++, jsd.matrix);
+    }
+    slabJoints.count = ji;
+    slabJoints.name = 'Podium slab panel joints';
+    slabJoints.receiveShadow = true;
+    g.add(slabJoints);
+    // Welcome totems at both garden mouths (Mont des Arts / Kunstberg panels on posts).
+    for (const z of [58, -62]) {
+      box(g, 0.16, 2.2, 0.16, 0, 1.1, z, lamp, 'Welcome totem post');
+      box(g, 1.4, 0.9, 0.1, 0, 2.4, z, materials.enamelBlue, 'Mont des Arts welcome totem panel');
+    }
+    // Hedge top rails and corner finials on the clipped terrace hedges.
+    for (const t of terraces) for (const side of [-1, 1]) {
+      box(g, 2.3, 0.12, t.depth - 3.3, side * (t.width / 2 - 4), t.y + 1.42, t.z, materials.warmStone, 'Hedge top rail');
+      for (const end of [-1, 1]) {
+        mesh(g, new THREE.SphereGeometry(0.16, 8, 6), materials.warmStone, side * (t.width / 2 - 4), t.y + 1.5, t.z + end * (t.depth / 2 - 1.75), 'Hedge corner finial');
+      }
+    }
+    // Fountain basin interior: waterline staining ring and the pedestal weathering band.
+    mesh(g, new THREE.TorusGeometry(8.6, 0.3, 6, 40), recess, 0, fountainY + 0.5, 27, 'Fountain waterline stain ring');
+    box(g, 1.7, 0.35, 1.7, 0, fountainY + 1.6, 27, materials.pavingEdge, 'Fountain pedestal weathered band');
+    // Basin overflow scuppers on the rim.
+    for (let s = 0; s < 8; s++) {
+      const a = s * Math.PI / 4;
+      box(g, 0.3, 0.12, 0.3, Math.cos(a) * 9.7, fountainY + 0.42, 27 + Math.sin(a) * 9.7, recess, 'Fountain rim scupper');
     }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });

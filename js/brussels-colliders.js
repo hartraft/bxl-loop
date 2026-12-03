@@ -11,6 +11,25 @@ export function splitMontDesArtsWall(width, opening = 18) {
   return [-1, 1].map(side => ({ x: side * centre, halfWidth }));
 }
 
+/**
+ * Single source of truth for the Mont des Arts terrace stack: the eight descending
+ * parterre levels of the 1957-58 suspended garden in the landmark's local frame
+ * (local +Z = upper-city end). The renderer (js/brussels-landmarks.js) and the collider
+ * layout below both consume this profile, so collision can never drift from the rendered
+ * geometry.
+ */
+export function montDesArtsTerraceProfile(levels = 8, terraceWidth = 78, terraceDepth = 12.5, rise = 1.65, baseY = 1.1) {
+  if (!Number.isInteger(levels) || levels < 1 || ![terraceWidth, terraceDepth, rise, baseY].every(Number.isFinite)) {
+    throw new RangeError('Invalid Mont des Arts terrace profile parameters');
+  }
+  return Array.from({ length: levels }, (_, i) => {
+    const width = terraceWidth - Math.max(0, i - (levels - 3)) * 2.5;
+    const y = baseY + (levels - 1 - i) * rise;
+    const z = 43 - i * (terraceDepth - 0.3);
+    return { index: i, width, y, z, depth: terraceDepth, wallZ: z - terraceDepth / 2 };
+  });
+}
+
 const palaisDeJustice = [
   // The four occupied courthouse ranges and the central hall; the courtyards remain open.
   // Plan 160 x 150 m on a 186 x 177 m podium (local +Z = north toward Place Poelaert,
@@ -81,22 +100,68 @@ const montDesArts = [
   { name: 'garage lower wall', x: 0, z: -66.5, hx: 56, hz: 0.75, maxY: 0.1 },
   // Each terrace retaining wall and coping is represented by a matching wing pair,
   // leaving an 18 m central stair corridor. Bounds include the wider, taller coping.
-  ...Array.from({ length: 8 }, (_, i) => {
-    const width = 78 - Math.max(0, i - 5) * 2.5;
+  // Heights and positions come from the shared rendered profile (montDesArtsTerraceProfile).
+  ...montDesArtsTerraceProfile().flatMap(({ index, width, y, wallZ }) => {
     const copingWidth = width + 2.5;
-    const y = 1.1 + (7 - i) * 1.65;
-    const z = 43 - i * 12.2 - 12.5 / 2;
     return splitMontDesArtsWall(copingWidth).map(({ x, halfWidth }, wing) => ({
-      name: `terrace ${i + 1} retaining wall and coping ${wing === 0 ? 'west' : 'east'}`,
-      x, z, hx: halfWidth, hz: 0.7, maxY: y + 0.48
+      name: `terrace ${index + 1} retaining wall and coping ${wing === 0 ? 'west' : 'east'}`,
+      x, z: wallZ, hx: halfWidth, hz: 0.7, maxY: y + 0.48
     }));
-  }).flat(),
+  }),
   // Opaque cultural-building masses. The carillon passage itself stays open between its piers.
   { name: 'KBR Albertina', x: 66, z: 10, hx: 18, hz: 11.5, maxY: 26 },
   { name: 'BOZAR wing', x: -65, z: 8, hx: 15.5, hz: 11, maxY: 21 },
   { name: 'SQUARE congress volume', x: -70, z: -49, hx: 14.5, hz: 12.5, maxY: 16.5 },
   { name: 'carillon west pier', x: -17, z: -67, hx: 2, hz: 4, maxY: 13 },
-  { name: 'carillon east pier', x: 17, z: -67, hx: 2, hz: 4, maxY: 13 }
+  { name: 'carillon east pier', x: 17, z: -67, hx: 2, hz: 4, maxY: 13 },
+  // Courtens' 1951 equestrian Albert I and the Queen Elisabeth statue at the Albertine edge.
+  { name: 'King Albert I equestrian statue plinth', x: 52, z: -55, hx: 1.7, hz: 1.7, maxY: 12.6 },
+  { name: 'Queen Elisabeth statue pedestal', x: 44, z: -58, hx: 1.2, hz: 1.2, maxY: 4.4 },
+  // Calder's The Whirling Ear stabile at the top of the garden stairs.
+  { name: 'Whirling Ear sculpture (Calder 2000)', x: -20, z: 50, hx: 2.0, hz: 2.0, maxY: 8.6 },
+  // Cast-iron garden lampposts, all outside the 18 m central stair corridor.
+  ...Array.from({ length: 8 }, (_, i) => {
+    const z = 40 - i * 12.2;
+    const xs = i === 0 ? [-30, -10.5, 10.5, 30] : [i % 2 ? -10.5 : 10.5];
+    return xs.map(x => ({
+      name: `garden lamppost terrace ${i + 1}`,
+      x, z, hx: 0.2, hz: 0.2, maxY: 1.1 + (7 - i) * 1.65 + 5.1
+    }));
+  }).flat(),
+  // The panorama parapet at the Coudenberg edge, split around the central stair.
+  ...splitMontDesArtsWall(88).map(({ x, halfWidth }, wing) => ({
+    name: `esplanade viewpoint parapet ${wing === 0 ? 'west' : 'east'}`,
+    x, z: 64.2, hx: halfWidth, hz: 0.3, maxY: 16.15
+  })),
+  // Galerie Ravenstein colonnade wings at the lower landing (central passage stays open).
+  ...[-1, 1].flatMap(side => [12, 15, 18].map(d => ({
+    name: 'Galerie Ravenstein colonnade column', x: side * d, z: -63.5, hx: 0.5, hz: 0.5, maxY: 5.3
+  }))),
+  // Kunstberg metro/premetro entrance kiosk at the lower approach.
+  { name: 'Kunstberg metro entrance kiosk', x: 32, z: -58, hx: 3.8, hz: 2.6, maxY: 3.5 },
+  // Children's play area on the lowest terrace (off the central corridor).
+  { name: 'children play area equipment', x: -26, z: -40, hx: 5, hz: 3, maxY: 3.3 },
+  // The two abstract sculptures flanking the esplanade fountain.
+  ...[-1, 1].map(side => ({ name: 'esplanade abstract sculpture plinth', x: side * 22, z: 50, hx: 1.8, hz: 1.8, maxY: 19.2 })),
+  // Stone gate piers flanking both garden mouths.
+  ...[58, -62].flatMap(z => [-1, 1].map(side => ({
+    name: 'garden gate pier', x: side * 11, z, hx: 0.6, hz: 0.6, maxY: 2.4
+  }))),
+  // Palais de la Dynastie side wings flanking the carillon arch.
+  ...[-1, 1].map(side => ({ name: 'Palais de la Dynastie wing', x: side * 25, z: -67, hx: 6, hz: 11, maxY: 13.8 })),
+  // Upper podium balustrade wings (split around the monumental stair) and corner pavilions.
+  ...splitMontDesArtsWall(112).map(({ x, halfWidth }, wing) => ({
+    name: `upper podium balustrade ${wing === 0 ? 'west' : 'east'}`, x, z: 66.3, hx: halfWidth, hz: 0.35, maxY: 2.0
+  })),
+  ...[-1, 1].map(side => ({ name: 'upper corner pavilion', x: side * 50, z: 62, hx: 4.5, hz: 4.5, maxY: 5.5 })),
+  // Lower podium balustrade wings (split around the carillon arch passage) + corner blocks.
+  ...splitMontDesArtsWall(112).map(({ x, halfWidth }, wing) => ({
+    name: `lower podium balustrade ${wing === 0 ? 'west' : 'east'}`, x, z: -66.3, hx: halfWidth, hz: 0.35, maxY: 2.0
+  })),
+  ...[-1, 1].map(side => ({ name: 'lower corner block', x: side * 50, z: -62, hx: 4, hz: 4, maxY: 3.5 })),
+  // KBR / BOZAR flank wings toward the streets.
+  { name: 'KBR east wing (Blvd de l\u2019Empereur)', x: 66, z: 30, hx: 7, hz: 15, maxY: 14 },
+  { name: 'BOZAR west wing return', x: -65, z: -14, hx: 7, hz: 15, maxY: 14 }
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.
