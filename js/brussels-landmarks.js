@@ -28943,6 +28943,13 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 0.16, 2.2, 0.16, 0, 1.1, z, lamp, 'Welcome totem post');
       box(g, 1.4, 0.9, 0.1, 0, 2.4, z, materials.enamelBlue, 'Mont des Arts welcome totem panel');
     }
+    // Hedge top rails and corner finials on the clipped terrace hedges.
+    for (const t of terraces) for (const side of [-1, 1]) {
+      box(g, 2.3, 0.12, t.depth - 3.3, side * (t.width / 2 - 4), t.y + 1.42, t.z, materials.warmStone, 'Hedge top rail');
+      for (const end of [-1, 1]) {
+        mesh(g, new THREE.SphereGeometry(0.16, 8, 6), materials.warmStone, side * (t.width / 2 - 4), t.y + 1.5, t.z + end * (t.depth / 2 - 1.75), 'Hedge corner finial');
+      }
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

@@ -347,3 +347,7 @@ test('retaining wall coursing joints', () => {
 test('welcome totems at both garden mouths', () => {
   assert.ok(mda.includes('Welcome totem post') && mda.includes('Mont des Arts welcome totem panel'));
 });
+
+test('hedge top rails and corner finials', () => {
+  assert.ok(mda.includes('Hedge top rail') && mda.includes('Hedge corner finial'), 'clipped hedges dressed with rails and finials');
+});
