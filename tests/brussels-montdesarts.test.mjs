@@ -284,3 +284,9 @@ test('parterre seat walls and irrigation valve boxes', () => {
   assert.ok(mda.includes('Parterre seat wall'), 'low seat walls at the parterre corners');
   assert.ok(mda.includes('Irrigation valve box'), 'irrigation valves on each terrace');
 });
+
+test('esplanade flank stairs, kerb handrail, wall outfalls', () => {
+  assert.ok(mda.includes('Esplanade flank stair step'), 'flank stairs esplanade to first terrace');
+  assert.ok(mda.includes('Esplanade kerb handrail post') && mda.includes('Esplanade kerb top rail'), 'handrail along the viewpoint kerb');
+  assert.ok(mda.includes('Retaining wall drainage outfall'), 'outfalls at the retaining wall bases');
+});

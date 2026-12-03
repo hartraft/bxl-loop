@@ -28830,6 +28830,21 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       }
       cylinder(g, 0.16, 0.16, 0.3, 0, t.y + 0.42, t.z + 3, lamp, 8).name = 'Irrigation valve box';
     }
+    // Flank stairs from the esplanade down to the first terrace at both sides, with
+    // handrail posts along the esplanade kerb and drainage outfalls at the wall bases.
+    for (const side of [-1, 1]) for (let step = 0; step < 5; step++) {
+      box(g, 6, 0.26, 1.2, side * 30, 15.0 - step * 0.55, 57.5 - step * 1.05, limestone, 'Esplanade flank stair step');
+    }
+    for (let i = 0; i < 9; i++) {
+      const x = -38 + i * 9.5;
+      box(g, 0.12, 0.9, 0.12, x, 15.75, 61.2, lamp, 'Esplanade kerb handrail post');
+    }
+    box(g, 77, 0.1, 0.1, 0, 16.2, 61.2, lamp, 'Esplanade kerb top rail');
+    for (const t of terraces) {
+      for (const side of [-1, 1]) {
+        mesh(g, new THREE.CylinderGeometry(0.14, 0.14, 0.2, 8), lamp, side * (t.width / 2 - 4), t.y + 0.1, t.wallZ, 'Retaining wall drainage outfall');
+      }
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
