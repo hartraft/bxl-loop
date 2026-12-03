@@ -273,3 +273,9 @@ test('stair nosings, cheek walls and lime tree grates', () => {
   assert.ok(mda.includes('Central stair cheek wall') && mda.includes('Flank stair cheek wall'), 'cheek walls close the flights');
   assert.ok(mda.includes('Lime tree grate ring'), 'cast-iron grates around the 12 lime pits');
 });
+
+test('fountain pump house, lower-landing paving joints and kerbs', () => {
+  assert.ok(mda.includes('Fountain pump house') && mda.includes('box(g, 4.5, 3.0, 3.0, 14, 13.05, 27'), 'pump house on the fountain terrace level');
+  assert.ok(mda.includes("land.name = 'Lower landing paving joints'"), 'instanced paving joints on the Albertine landing');
+  assert.ok(mda.includes('Lower landing kerb toward the carillon arch') && mda.includes('Albertine apron kerb'));
+});

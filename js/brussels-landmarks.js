@@ -28803,6 +28803,25 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       const treeY = 1.1 + (7 - i) * rise;
       mesh(g, new THREE.TorusGeometry(0.62, 0.09, 6, 16), lamp, x, treeY + 0.28, z, 'Lime tree grate ring');
     }
+    // Fountain pump house tucked beside the great fountain basin (service access for the
+    // 9-jet crown), and patterned paving with kerbs on the lower Albertine landing.
+    box(g, 4.5, 3.0, 3.0, 14, 13.05, 27, blueStone, 'Fountain pump house');
+    box(g, 5.0, 0.25, 3.5, 14, 14.65, 27, limestone, 'Pump house roof slab');
+    box(g, 1.2, 2.2, 0.2, 14, 12.95, 25.45, recess, 'Pump house door');
+    const landCount = 30;
+    const land = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.06, 16.4), blueStone, landCount);
+    const ld = new THREE.Object3D();
+    for (let k = 0; k < landCount; k++) {
+      ld.position.set(-45 + k * 3.1, 1.28, -54);
+      ld.updateMatrix();
+      land.setMatrixAt(k, ld.matrix);
+    }
+    land.count = landCount;
+    land.name = 'Lower landing paving joints';
+    land.receiveShadow = true;
+    g.add(land);
+    box(g, 95, 0.35, 0.6, 0, 1.05, -62.5, blueStone, 'Lower landing kerb toward the carillon arch');
+    box(g, 121, 0.35, 0.6, 0, 0.45, -83.5, blueStone, 'Albertine apron kerb');
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
