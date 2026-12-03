@@ -306,3 +306,10 @@ test('seasonal bed planting and bench joinery', () => {
   assert.ok(mda.includes('Seasonal bed planting dot'), 'planting insets in all 16 flower beds');
   assert.ok(mda.includes('Bench seat slat') && mda.includes('Bench back slat') && mda.includes('Bench leg'), 'benches get slats and legs');
 });
+
+test('upper podium balustrade + corner pavilions with colliders', () => {
+  assert.ok(mda.includes('Upper podium balustrade wing') && mda.includes('Upper corner pavilion'), 'Coudenberg-edge balustrade and pavilions');
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.equal(names.filter(n => n.startsWith('upper podium balustrade')).length, 2);
+  assert.equal(names.filter(n => n === 'upper corner pavilion').length, 2);
+});

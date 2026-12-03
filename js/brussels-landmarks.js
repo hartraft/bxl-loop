@@ -28879,6 +28879,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     g.add(cobbles);
     box(g, 100, 0.3, 0.5, 0, 0.5, -72.5, blueStone, 'Boulevard de l’Empereur kerb at arch base');
     for (const side of [-1, 1]) cylinder(g, 0.09, 0.12, 12, side * 18.5, 6, -67, lamp, 8); // downpipe
+    // Upper podium edge (Coudenberg side): low balustrade split around the monumental
+    // stair, with corner pavilion blocks at the top corners of the deck.
+    for (const { x, halfWidth } of splitMontDesArtsWall(112)) {
+      box(g, halfWidth * 2, 1.0, 0.5, x, 1.4, 66.3, blueStone, 'Upper podium balustrade wing');
+      box(g, halfWidth * 2, 0.12, 0.7, x, 1.95, 66.3, limestone, 'Upper podium balustrade coping');
+    }
+    for (const side of [-1, 1]) {
+      box(g, 8, 5, 8, side * 50, 2.5, 62, limestone, 'Upper corner pavilion');
+      box(g, 9, 0.5, 9, side * 50, 5.25, 62, blueStone, 'Upper corner pavilion cap');
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
