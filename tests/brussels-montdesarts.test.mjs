@@ -326,3 +326,8 @@ test('KBR/BOZAR flank wings with colliders', () => {
   const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
   assert.ok(names.includes('KBR east wing (Blvd de l’Empereur)') && names.includes('BOZAR west wing return'));
 });
+
+test('panorama terrace furniture: orientation panels + coin telescope', () => {
+  assert.ok(mda.includes('Panorama orientation panel'), 'enamel orientation panels on the parapet');
+  assert.ok(mda.includes("scope.name = 'Coin telescope'"), 'coin telescope framing the Town Hall view');
+});
