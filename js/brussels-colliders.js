@@ -148,7 +148,12 @@ const montDesArts = [
     name: 'garden gate pier', x: side * 11, z, hx: 0.6, hz: 0.6, maxY: 2.4
   }))),
   // Palais de la Dynastie side wings flanking the carillon arch.
-  ...[-1, 1].map(side => ({ name: 'Palais de la Dynastie wing', x: side * 25, z: -67, hx: 6, hz: 11, maxY: 13.8 }))
+  ...[-1, 1].map(side => ({ name: 'Palais de la Dynastie wing', x: side * 25, z: -67, hx: 6, hz: 11, maxY: 13.8 })),
+  // Upper podium balustrade wings (split around the monumental stair) and corner pavilions.
+  ...splitMontDesArtsWall(112).map(({ x, halfWidth }, wing) => ({
+    name: `upper podium balustrade ${wing === 0 ? 'west' : 'east'}`, x, z: 66.3, hx: halfWidth, hz: 0.35, maxY: 2.0
+  })),
+  ...[-1, 1].map(side => ({ name: 'upper corner pavilion', x: side * 50, z: 62, hx: 4.5, hz: 4.5, maxY: 5.5 }))
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.

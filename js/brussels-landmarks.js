@@ -28889,6 +28889,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       box(g, 8, 5, 8, side * 50, 2.5, 62, limestone, 'Upper corner pavilion');
       box(g, 9, 0.5, 9, side * 50, 5.25, 62, blueStone, 'Upper corner pavilion cap');
     }
+    // Lower podium edge (Albertine side): balustrade split around the carillon arch
+    // passage, with low corner blocks at the deck's lower corners.
+    for (const { x, halfWidth } of splitMontDesArtsWall(112)) {
+      box(g, halfWidth * 2, 1.0, 0.5, x, 1.4, -66.3, blueStone, 'Lower podium balustrade wing');
+      box(g, halfWidth * 2, 0.12, 0.7, x, 1.95, -66.3, limestone, 'Lower podium balustrade coping');
+    }
+    for (const side of [-1, 1]) {
+      box(g, 8, 3.5, 8, side * 50, 1.75, -62, limestone, 'Lower corner block');
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

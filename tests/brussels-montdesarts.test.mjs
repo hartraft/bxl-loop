@@ -313,3 +313,10 @@ test('upper podium balustrade + corner pavilions with colliders', () => {
   assert.equal(names.filter(n => n.startsWith('upper podium balustrade')).length, 2);
   assert.equal(names.filter(n => n === 'upper corner pavilion').length, 2);
 });
+
+test('lower podium balustrade + corner blocks with colliders', () => {
+  assert.ok(mda.includes('Lower podium balustrade wing') && mda.includes('Lower corner block'), 'Albertine-edge balustrade and blocks');
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.equal(names.filter(n => n.startsWith('lower podium balustrade')).length, 2);
+  assert.equal(names.filter(n => n === 'lower corner block').length, 2);
+});
