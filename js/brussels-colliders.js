@@ -146,7 +146,9 @@ const montDesArts = [
   // Stone gate piers flanking both garden mouths.
   ...[58, -62].flatMap(z => [-1, 1].map(side => ({
     name: 'garden gate pier', x: side * 11, z, hx: 0.6, hz: 0.6, maxY: 2.4
-  })))
+  }))),
+  // Palais de la Dynastie side wings flanking the carillon arch.
+  ...[-1, 1].map(side => ({ name: 'Palais de la Dynastie wing', x: side * 25, z: -67, hx: 6, hz: 11, maxY: 13.8 }))
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.

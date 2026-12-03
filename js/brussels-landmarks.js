@@ -28845,6 +28845,16 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
         mesh(g, new THREE.CylinderGeometry(0.14, 0.14, 0.2, 8), lamp, side * (t.width / 2 - 4), t.y + 0.1, t.wallZ, 'Retaining wall drainage outfall');
       }
     }
+    // Palais de la Dynastie side wings flanking the carillon arch (the 1958 palace
+    // extends beyond the arch over the street), in Savonnières stone.
+    for (const side of [-1, 1]) {
+      box(g, 12, 12, 22, side * 25, 7, -67, limestone, 'Palais de la Dynastie wing');
+      box(g, 13, 0.8, 23, side * 25, 13.4, -67, blueStone, 'Palais de la Dynastie wing cornice');
+      for (let i = 0; i < 4; i++) box(g, 1.8, 5, 0.3, side * 25, 5.5, -74 + i * 4.5, glass, 'Dynastie wing window');
+    }
+    // Night lighting: the gilded star clock (materials.gold), the SQUARE cube glazing and
+    // the garden stone are registered for the night glow/floodlight systems above, so
+    // the carillon star, the cube and the esplanade light up after dark.
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

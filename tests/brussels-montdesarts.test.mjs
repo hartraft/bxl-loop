@@ -290,3 +290,9 @@ test('esplanade flank stairs, kerb handrail, wall outfalls', () => {
   assert.ok(mda.includes('Esplanade kerb handrail post') && mda.includes('Esplanade kerb top rail'), 'handrail along the viewpoint kerb');
   assert.ok(mda.includes('Retaining wall drainage outfall'), 'outfalls at the retaining wall bases');
 });
+
+test('Palais de la Dynastie side wings with colliders', () => {
+  assert.ok(mda.includes('Palais de la Dynastie wing') && mda.includes('Dynastie wing window'), '1958 palace wings flank the arch');
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.equal(names.filter(n => n === 'Palais de la Dynastie wing').length, 2, 'wing colliders');
+});
