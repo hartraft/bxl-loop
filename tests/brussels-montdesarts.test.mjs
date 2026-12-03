@@ -343,3 +343,7 @@ test('podium slab panel joints on the concrete side faces', () => {
 test('retaining wall coursing joints', () => {
   assert.ok(mda.includes('Retaining wall coursing joint'), 'three coursing joints per wall wing');
 });
+
+test('welcome totems at both garden mouths', () => {
+  assert.ok(mda.includes('Welcome totem post') && mda.includes('Mont des Arts welcome totem panel'));
+});

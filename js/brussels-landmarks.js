@@ -28938,6 +28938,11 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     slabJoints.name = 'Podium slab panel joints';
     slabJoints.receiveShadow = true;
     g.add(slabJoints);
+    // Welcome totems at both garden mouths (Mont des Arts / Kunstberg panels on posts).
+    for (const z of [58, -62]) {
+      box(g, 0.16, 2.2, 0.16, 0, 1.1, z, lamp, 'Welcome totem post');
+      box(g, 1.4, 0.9, 0.1, 0, 2.4, z, materials.enamelBlue, 'Mont des Arts welcome totem panel');
+    }
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {
