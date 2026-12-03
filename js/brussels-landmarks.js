@@ -28904,6 +28904,15 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (let i = 0; i < 5; i++) box(g, 0.3, 10, 1.4, 59.2, 7, 20 + i * 5, blueStone, 'KBR east wing vertical bay');
     box(g, 14, 14, 30, -65, 7, -14, limestone, 'BOZAR west wing return');
     for (let i = 0; i < 5; i++) box(g, 0.3, 9, 1.4, -58.2, 7, -24 + i * 5, blueStone, 'BOZAR west wing vertical bay');
+    // Panorama terrace furniture: two orientation info panels and a coin telescope on
+    // the esplanade parapet, framing the Town Hall spire view.
+    for (const side of [-1, 1]) {
+      box(g, 0.1, 1.5, 2.2, side * 12, 16.0, 61.0, blueStone, 'Orientation panel frame');
+      box(g, 0.06, 1.3, 2.0, side * 12, 16.0, 61.06, materials.enamelBlue, 'Panorama orientation panel');
+    }
+    cylinder(g, 0.16, 0.2, 1.1, 6, 15.85, 61.0, lamp, 10); // telescope pedestal
+    const scope = cylinder(g, 0.14, 0.18, 0.9, 6, 16.6, 61.0, materials.gold, 10);
+    scope.name = 'Coin telescope'; scope.rotation.x = -0.5;
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

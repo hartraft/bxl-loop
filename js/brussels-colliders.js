@@ -158,7 +158,10 @@ const montDesArts = [
   ...splitMontDesArtsWall(112).map(({ x, halfWidth }, wing) => ({
     name: `lower podium balustrade ${wing === 0 ? 'west' : 'east'}`, x, z: -66.3, hx: halfWidth, hz: 0.35, maxY: 2.0
   })),
-  ...[-1, 1].map(side => ({ name: 'lower corner block', x: side * 50, z: -62, hx: 4, hz: 4, maxY: 3.5 }))
+  ...[-1, 1].map(side => ({ name: 'lower corner block', x: side * 50, z: -62, hx: 4, hz: 4, maxY: 3.5 })),
+  // KBR / BOZAR flank wings toward the streets.
+  { name: 'KBR east wing (Blvd de l\u2019Empereur)', x: 66, z: 30, hx: 7, hz: 15, maxY: 14 },
+  { name: 'BOZAR west wing return', x: -65, z: -14, hx: 7, hz: 15, maxY: 14 }
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.
