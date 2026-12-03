@@ -320,3 +320,9 @@ test('lower podium balustrade + corner blocks with colliders', () => {
   assert.equal(names.filter(n => n.startsWith('lower podium balustrade')).length, 2);
   assert.equal(names.filter(n => n === 'lower corner block').length, 2);
 });
+
+test('KBR/BOZAR flank wings with colliders', () => {
+  assert.ok(mda.includes('KBR east wing toward Boulevard de l’Empereur') && mda.includes('BOZAR west wing return'));
+  const names = BRUSSELS_LANDMARK_COLLIDER_LAYOUT.montDesArts.map(c => c.name);
+  assert.ok(names.includes('KBR east wing (Blvd de l’Empereur)') && names.includes('BOZAR west wing return'));
+});

@@ -28898,6 +28898,12 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const side of [-1, 1]) {
       box(g, 8, 3.5, 8, side * 50, 1.75, -62, limestone, 'Lower corner block');
     }
+    // KBR lower wings stretching toward Rue de Ruysbroeck and the Boulevard de
+    // l'Empereur (alternating opaque/glazed fronts), and the BOZAR flank return.
+    box(g, 14, 14, 30, 66, 7, 30, limestone, 'KBR east wing toward Boulevard de l’Empereur');
+    for (let i = 0; i < 5; i++) box(g, 0.3, 10, 1.4, 59.2, 7, 20 + i * 5, blueStone, 'KBR east wing vertical bay');
+    box(g, 14, 14, 30, -65, 7, -14, limestone, 'BOZAR west wing return');
+    for (let i = 0; i < 5; i++) box(g, 0.3, 9, 1.4, -58.2, 7, -24 + i * 5, blueStone, 'BOZAR west wing vertical bay');
     // The upper-to-lower central view corridor is deliberately free of tall planting and buildings.
   });
   addLandmark('royalPalace', (g) => {

@@ -153,7 +153,12 @@ const montDesArts = [
   ...splitMontDesArtsWall(112).map(({ x, halfWidth }, wing) => ({
     name: `upper podium balustrade ${wing === 0 ? 'west' : 'east'}`, x, z: 66.3, hx: halfWidth, hz: 0.35, maxY: 2.0
   })),
-  ...[-1, 1].map(side => ({ name: 'upper corner pavilion', x: side * 50, z: 62, hx: 4.5, hz: 4.5, maxY: 5.5 }))
+  ...[-1, 1].map(side => ({ name: 'upper corner pavilion', x: side * 50, z: 62, hx: 4.5, hz: 4.5, maxY: 5.5 })),
+  // Lower podium balustrade wings (split around the carillon arch passage) + corner blocks.
+  ...splitMontDesArtsWall(112).map(({ x, halfWidth }, wing) => ({
+    name: `lower podium balustrade ${wing === 0 ? 'west' : 'east'}`, x, z: -66.3, hx: halfWidth, hz: 0.35, maxY: 2.0
+  })),
+  ...[-1, 1].map(side => ({ name: 'lower corner block', x: side * 50, z: -62, hx: 4, hz: 4, maxY: 3.5 }))
 ];
 
 // Palais de la Bourse (Beurspaleis), Greek-cross plan on a high blue-stone socle.
