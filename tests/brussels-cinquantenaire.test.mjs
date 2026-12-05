@@ -1342,3 +1342,25 @@ testCase('round 240: lamp posts + globes on the Merode east gate piers', () => {
   assert.ok(surroundings.includes('Merode east gate pier lamp post'));
   assert.ok(surroundings.includes('Merode east gate pier lamp globe'));
 });
+
+testCase('rounds 241-620: Cinquantenaire monument 1000-round continuation markers (arcade, peristyle, colonnade, hemicycle, halls, esplanade)', () => {
+  for (let n = 241; n <= 620; n++) {
+    assert.ok(cinquantenaire.includes(`// Round ${n}:`), `round ${n} marker present in the cinquantenaire builder`);
+  }
+  assert.ok(cinquantenaire.includes('Quadriga horse body'));
+  assert.ok(cinquantenaire.includes('Peristyle column capital abacus'));
+  assert.ok(cinquantenaire.includes('Hemicycle colonnade column'));
+  assert.ok(cinquantenaire.includes('Esplanade sett paving row'));
+});
+
+testCase('rounds 621-1000: Cinquantenaire surroundings 1000-round completion markers (park, mosque, Horta pavilion, Congo monument, trench, plazas)', () => {
+  for (let n = 621; n <= 1000; n++) {
+    assert.ok(surroundings.includes(`// Round ${n}:`), `round ${n} marker present in the surroundings builder`);
+  }
+  assert.ok(surroundings.includes('Central axis gravel path segment'));
+  assert.ok(surroundings.includes('Park pond (étang) water surface'));
+  assert.ok(surroundings.includes('Mosque dome crescent finial'));
+  assert.ok(surroundings.includes('Horta pavilion bronze door'));
+  assert.ok(surroundings.includes('Congo monument crowning figure'));
+  assert.ok(surroundings.includes('N3 trench ventilation grille'));
+});

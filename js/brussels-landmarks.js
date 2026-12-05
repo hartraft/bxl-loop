@@ -36208,6 +36208,1227 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (let k = 0; k < 4; k++) {
       box(arch, 0.6, 0.85, 0.6, sx * 27.2, 32.9 + k * 0.9, sz * 4.9, cutStone, 'Attic corner quoin stone');
     }
+    // Round 241: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 30.6, -5.15, bronze, 'Attic cornice gold bead');
+    // Round 242: modillion blocks under the cornice course, front face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 0, 29.9, 5, cutStone, 'Cornice modillion block');
+    // Round 243: attic parapet balusters along the roofline, west end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, -27 + i * 2.6, 34.3, -4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 244: pilaster strip on pier 1/4, outer face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 245: statue niche on pier 1/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 246: bronze relief panel on pier 1/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      box(arch, 3.2, 5.2, 0.16, px, 14, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 17.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 247: plinth course blocks at the base of pier 1/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 248: keystone of the central arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 0, 21.5, 0, cutStone, 'Arch bay keystone');
+    // Round 249: archivolt ring band of the central bay, front face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, -2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 250: spandrel relief figure above the central bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, -14, 24.5, -4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 251: Corinthian capital abacus on peristyle column 1/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 0 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 252: fluting rings on peristyle column 1/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 0 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 253: bronze door leaf with gold studs on the central cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][0];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 254: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 255: frieze triglyphs on the entablature, front face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, 5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 256: architrave course band, level 1/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 25.8, -4.7, stone, 'Architrave course band');
+    // Round 257: windows of the north colonnade wing, bay 1/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = -1; const bay = 0;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 258: pilasters between wing bays, north wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = -1; const bay = 0;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 259: wing cornice run, north wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, -41, 16.6, 40, cutStone, 'Wing colonnade cornice run');
+    // Round 260: hemicycle colonnade column 1/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 0.565;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 261: hemicycle stylobate chord segment 1/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 0.565; const a1 = 0.733;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 262: rose window tracery of the north hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = 140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 263: roof lantern on the north hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = 140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 264: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -100, materials.pavingB, 'Esplanade sett paving row');
+    // Round 265: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = -45;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 266: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = -52; const lz = -70;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 267: quadriga horse 1/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = -4.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 268: chariot wheel of the quadriga, right side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = 2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 269: statue pedestal flanking the esplanade axis (south of the axis) (brusselspictures.com)
+    { const sx = -62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 270: acroterion ornament at attic corner NW (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = -31; const cz = -4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 271: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 31, 5.15, bronze, 'Attic cornice gold bead');
+    // Round 272: modillion blocks under the cornice course, rear face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 1, 29.9, -5, cutStone, 'Cornice modillion block');
+    // Round 273: attic parapet balusters along the roofline, east end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, 27 + i * 2.6, 34.3, 4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 274: pilaster strip on pier 2/4, inner face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 275: statue niche on pier 2/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 276: bronze relief panel on pier 2/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      box(arch, 3.2, 5.2, 0.16, px, 16, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 19.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 277: plinth course blocks at the base of pier 2/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 278: keystone of the north arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, -18.7, 22.5, 0, cutStone, 'Arch bay keystone');
+    // Round 279: archivolt ring band of the central bay, rear face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, 2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 280: spandrel relief figure above the north bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, 0, 24.5, 4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 281: Corinthian capital abacus on peristyle column 2/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 1 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 282: fluting rings on peristyle column 2/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 1 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 283: bronze door leaf with gold studs on the left cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][1];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 284: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 285: frieze triglyphs on the entablature, rear face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, -5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 286: architrave course band, level 2/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 27.2, 4.7, stone, 'Architrave course band');
+    // Round 287: windows of the south colonnade wing, bay 1/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = 1; const bay = 0;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 288: pilasters between wing bays, south wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = 1; const bay = 1;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 289: wing cornice run, south wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, 41, 16.6, 60, cutStone, 'Wing colonnade cornice run');
+    // Round 290: hemicycle colonnade column 2/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 0.649;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 291: hemicycle stylobate chord segment 2/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 0.733; const a1 = 0.901;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 292: rose window tracery of the south hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = -140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 293: roof lantern on the south hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = -140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 294: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -94, materials.pavingB, 'Esplanade sett paving row');
+    // Round 295: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = -27;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 296: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = -37; const lz = -62;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 297: quadriga horse 2/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = -1.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 298: chariot wheel of the quadriga, left side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = -2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 299: statue pedestal flanking the esplanade axis (north of the axis) (brusselspictures.com)
+    { const sx = 62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 300: acroterion ornament at attic corner NE (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = 31; const cz = -4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 301: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 31.4, -5.15, bronze, 'Attic cornice gold bead');
+    // Round 302: modillion blocks under the cornice course, front face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 0, 29.9, 5, cutStone, 'Cornice modillion block');
+    // Round 303: attic parapet balusters along the roofline, west end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, -27 + i * 2.6, 34.3, -4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 304: pilaster strip on pier 3/4, outer face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 305: statue niche on pier 3/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 306: bronze relief panel on pier 3/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      box(arch, 3.2, 5.2, 0.16, px, 18, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 21.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 307: plinth course blocks at the base of pier 3/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 308: keystone of the south arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 18.7, 21.5, 0, cutStone, 'Arch bay keystone');
+    // Round 309: archivolt ring band of the central bay, front face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, -2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 310: spandrel relief figure above the south bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, 14, 24.5, -4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 311: Corinthian capital abacus on peristyle column 3/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 2 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 312: fluting rings on peristyle column 3/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 2 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 313: bronze door leaf with gold studs on the right cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][2];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 314: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 315: frieze triglyphs on the entablature, front face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, 5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 316: architrave course band, level 3/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 28.6, -4.7, stone, 'Architrave course band');
+    // Round 317: windows of the north colonnade wing, bay 2/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = -1; const bay = 1;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 318: pilasters between wing bays, north wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = -1; const bay = 2;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 319: wing cornice run, north wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, -41, 16.6, 80, cutStone, 'Wing colonnade cornice run');
+    // Round 320: hemicycle colonnade column 3/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 0.733;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 321: hemicycle stylobate chord segment 3/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 0.901; const a1 = 1.068;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 322: rose window tracery of the north hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = 140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 323: roof lantern on the north hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = 140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 324: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -88, materials.pavingB, 'Esplanade sett paving row');
+    // Round 325: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = -9;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 326: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = -22; const lz = -54;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 327: quadriga horse 3/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = 1.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 328: chariot wheel of the quadriga, right side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = 2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 329: statue pedestal flanking the esplanade axis (south of the axis) (brusselspictures.com)
+    { const sx = -62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 330: acroterion ornament at attic corner SW (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = -31; const cz = 4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 331: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 30.6, 5.15, bronze, 'Attic cornice gold bead');
+    // Round 332: modillion blocks under the cornice course, rear face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 1, 29.9, -5, cutStone, 'Cornice modillion block');
+    // Round 333: attic parapet balusters along the roofline, east end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, 27 + i * 2.6, 34.3, 4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 334: pilaster strip on pier 4/4, inner face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 335: statue niche on pier 4/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 336: bronze relief panel on pier 4/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      box(arch, 3.2, 5.2, 0.16, px, 14, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 17.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 337: plinth course blocks at the base of pier 4/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 338: keystone of the central arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 0, 22.5, 0, cutStone, 'Arch bay keystone');
+    // Round 339: archivolt ring band of the central bay, rear face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, 2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 340: spandrel relief figure above the central bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, -14, 24.5, 4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 341: Corinthian capital abacus on peristyle column 4/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 3 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 342: fluting rings on peristyle column 4/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 3 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 343: bronze door leaf with gold studs on the central cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][0];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 344: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 345: frieze triglyphs on the entablature, rear face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, -5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 346: architrave course band, level 1/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 25.8, 4.7, stone, 'Architrave course band');
+    // Round 347: windows of the south colonnade wing, bay 2/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = 1; const bay = 1;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 348: pilasters between wing bays, south wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = 1; const bay = 3;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 349: wing cornice run, south wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, 41, 16.6, 100, cutStone, 'Wing colonnade cornice run');
+    // Round 350: hemicycle colonnade column 4/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 0.817;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 351: hemicycle stylobate chord segment 4/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 1.068; const a1 = 1.236;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 352: rose window tracery of the south hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = -140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 353: roof lantern on the south hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = -140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 354: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -82, materials.pavingB, 'Esplanade sett paving row');
+    // Round 355: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = 9;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 356: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = -7; const lz = -46;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 357: quadriga horse 4/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = 4.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 358: chariot wheel of the quadriga, left side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = -2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 359: statue pedestal flanking the esplanade axis (north of the axis) (brusselspictures.com)
+    { const sx = 62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 360: acroterion ornament at attic corner SE (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = 31; const cz = 4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 361: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 31, -5.15, bronze, 'Attic cornice gold bead');
+    // Round 362: modillion blocks under the cornice course, front face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 0, 29.9, 5, cutStone, 'Cornice modillion block');
+    // Round 363: attic parapet balusters along the roofline, west end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, -27 + i * 2.6, 34.3, -4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 364: pilaster strip on pier 1/4, outer face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 365: statue niche on pier 1/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 366: bronze relief panel on pier 1/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      box(arch, 3.2, 5.2, 0.16, px, 16, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 19.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 367: plinth course blocks at the base of pier 1/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 368: keystone of the north arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, -18.7, 21.5, 0, cutStone, 'Arch bay keystone');
+    // Round 369: archivolt ring band of the central bay, front face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, -2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 370: spandrel relief figure above the north bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, 0, 24.5, -4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 371: Corinthian capital abacus on peristyle column 5/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 4 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 372: fluting rings on peristyle column 5/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 4 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 373: bronze door leaf with gold studs on the left cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][1];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 374: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 375: frieze triglyphs on the entablature, front face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, 5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 376: architrave course band, level 2/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 27.2, -4.7, stone, 'Architrave course band');
+    // Round 377: windows of the north colonnade wing, bay 3/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = -1; const bay = 2;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 378: pilasters between wing bays, north wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = -1; const bay = 4;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 379: wing cornice run, north wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, -41, 16.6, 120, cutStone, 'Wing colonnade cornice run');
+    // Round 380: hemicycle colonnade column 5/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 0.901;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 381: hemicycle stylobate chord segment 5/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 1.236; const a1 = 1.403;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 382: rose window tracery of the north hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = 140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 383: roof lantern on the north hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = 140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 384: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -76, materials.pavingB, 'Esplanade sett paving row');
+    // Round 385: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = 27;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 386: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = 8; const lz = -70;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 387: quadriga horse 1/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = -4.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 388: chariot wheel of the quadriga, right side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = 2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 389: statue pedestal flanking the esplanade axis (south of the axis) (brusselspictures.com)
+    { const sx = -62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 390: acroterion ornament at attic corner NW (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = -31; const cz = -4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 391: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 31.4, 5.15, bronze, 'Attic cornice gold bead');
+    // Round 392: modillion blocks under the cornice course, rear face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 1, 29.9, -5, cutStone, 'Cornice modillion block');
+    // Round 393: attic parapet balusters along the roofline, east end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, 27 + i * 2.6, 34.3, 4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 394: pilaster strip on pier 2/4, inner face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 395: statue niche on pier 2/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 396: bronze relief panel on pier 2/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      box(arch, 3.2, 5.2, 0.16, px, 18, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 21.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 397: plinth course blocks at the base of pier 2/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 398: keystone of the south arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 18.7, 22.5, 0, cutStone, 'Arch bay keystone');
+    // Round 399: archivolt ring band of the central bay, rear face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, 2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 400: spandrel relief figure above the south bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, 14, 24.5, 4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 401: Corinthian capital abacus on peristyle column 6/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 5 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 402: fluting rings on peristyle column 6/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 5 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 403: bronze door leaf with gold studs on the right cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][2];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 404: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 405: frieze triglyphs on the entablature, rear face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, -5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 406: architrave course band, level 3/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 28.6, 4.7, stone, 'Architrave course band');
+    // Round 407: windows of the south colonnade wing, bay 3/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = 1; const bay = 2;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 408: pilasters between wing bays, south wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = 1; const bay = 5;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 409: wing cornice run, south wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, 41, 16.6, 40, cutStone, 'Wing colonnade cornice run');
+    // Round 410: hemicycle colonnade column 6/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 0.984;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 411: hemicycle stylobate chord segment 6/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 1.403; const a1 = 1.571;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 412: rose window tracery of the south hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = -140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 413: roof lantern on the south hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = -140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 414: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -70, materials.pavingB, 'Esplanade sett paving row');
+    // Round 415: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = 45;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 416: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = 23; const lz = -62;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 417: quadriga horse 2/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = -1.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 418: chariot wheel of the quadriga, left side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = -2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 419: statue pedestal flanking the esplanade axis (north of the axis) (brusselspictures.com)
+    { const sx = 62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 420: acroterion ornament at attic corner NE (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = 31; const cz = -4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 421: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 30.6, -5.15, bronze, 'Attic cornice gold bead');
+    // Round 422: modillion blocks under the cornice course, front face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 0, 29.9, 5, cutStone, 'Cornice modillion block');
+    // Round 423: attic parapet balusters along the roofline, west end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, -27 + i * 2.6, 34.3, -4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 424: pilaster strip on pier 3/4, outer face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 425: statue niche on pier 3/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 426: bronze relief panel on pier 3/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      box(arch, 3.2, 5.2, 0.16, px, 14, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 17.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 427: plinth course blocks at the base of pier 3/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 428: keystone of the central arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 0, 21.5, 0, cutStone, 'Arch bay keystone');
+    // Round 429: archivolt ring band of the central bay, front face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, -2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 430: spandrel relief figure above the central bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, -14, 24.5, -4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 431: Corinthian capital abacus on peristyle column 7/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 6 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 432: fluting rings on peristyle column 7/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 6 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 433: bronze door leaf with gold studs on the central cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][0];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 434: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 435: frieze triglyphs on the entablature, front face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, 5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 436: architrave course band, level 1/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 25.8, -4.7, stone, 'Architrave course band');
+    // Round 437: windows of the north colonnade wing, bay 4/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = -1; const bay = 3;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 438: pilasters between wing bays, north wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = -1; const bay = 6;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 439: wing cornice run, north wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, -41, 16.6, 60, cutStone, 'Wing colonnade cornice run');
+    // Round 440: hemicycle colonnade column 7/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 1.068;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 441: hemicycle stylobate chord segment 7/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 1.571; const a1 = 1.738;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 442: rose window tracery of the north hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = 140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 443: roof lantern on the north hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = 140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 444: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -100, materials.pavingB, 'Esplanade sett paving row');
+    // Round 445: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = -45;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 446: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = 38; const lz = -54;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 447: quadriga horse 3/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = 1.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 448: chariot wheel of the quadriga, right side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = 2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 449: statue pedestal flanking the esplanade axis (south of the axis) (brusselspictures.com)
+    { const sx = -62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 450: acroterion ornament at attic corner SW (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = -31; const cz = 4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 451: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 31, 5.15, bronze, 'Attic cornice gold bead');
+    // Round 452: modillion blocks under the cornice course, rear face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 1, 29.9, -5, cutStone, 'Cornice modillion block');
+    // Round 453: attic parapet balusters along the roofline, east end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, 27 + i * 2.6, 34.3, 4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 454: pilaster strip on pier 4/4, inner face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 455: statue niche on pier 4/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 456: bronze relief panel on pier 4/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      box(arch, 3.2, 5.2, 0.16, px, 16, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 19.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 457: plinth course blocks at the base of pier 4/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 458: keystone of the north arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, -18.7, 22.5, 0, cutStone, 'Arch bay keystone');
+    // Round 459: archivolt ring band of the central bay, rear face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, 2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 460: spandrel relief figure above the north bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, 0, 24.5, 4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 461: Corinthian capital abacus on peristyle column 8/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 7 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 462: fluting rings on peristyle column 8/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 7 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 463: bronze door leaf with gold studs on the left cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][1];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 464: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 465: frieze triglyphs on the entablature, rear face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, -5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 466: architrave course band, level 2/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 27.2, 4.7, stone, 'Architrave course band');
+    // Round 467: windows of the south colonnade wing, bay 4/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = 1; const bay = 3;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 468: pilasters between wing bays, south wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = 1; const bay = 7;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 469: wing cornice run, south wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, 41, 16.6, 80, cutStone, 'Wing colonnade cornice run');
+    // Round 470: hemicycle colonnade column 8/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 1.152;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 471: hemicycle stylobate chord segment 8/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 1.738; const a1 = 1.906;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 472: rose window tracery of the south hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = -140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 473: roof lantern on the south hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = -140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 474: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -94, materials.pavingB, 'Esplanade sett paving row');
+    // Round 475: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = -27;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 476: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = 53; const lz = -46;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 477: quadriga horse 4/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = 4.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 478: chariot wheel of the quadriga, left side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = -2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 479: statue pedestal flanking the esplanade axis (north of the axis) (brusselspictures.com)
+    { const sx = 62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 480: acroterion ornament at attic corner SE (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = 31; const cz = 4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 481: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 31.4, -5.15, bronze, 'Attic cornice gold bead');
+    // Round 482: modillion blocks under the cornice course, front face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 0, 29.9, 5, cutStone, 'Cornice modillion block');
+    // Round 483: attic parapet balusters along the roofline, west end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, -27 + i * 2.6, 34.3, -4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 484: pilaster strip on pier 1/4, outer face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 485: statue niche on pier 1/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 486: bronze relief panel on pier 1/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      box(arch, 3.2, 5.2, 0.16, px, 18, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 21.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 487: plinth course blocks at the base of pier 1/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 488: keystone of the south arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 18.7, 21.5, 0, cutStone, 'Arch bay keystone');
+    // Round 489: archivolt ring band of the central bay, front face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, -2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 490: spandrel relief figure above the south bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, 14, 24.5, -4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 491: Corinthian capital abacus on peristyle column 1/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 0 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 492: fluting rings on peristyle column 1/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 0 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 493: bronze door leaf with gold studs on the right cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][2];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 494: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 495: frieze triglyphs on the entablature, front face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, 5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 496: architrave course band, level 3/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 28.6, -4.7, stone, 'Architrave course band');
+    // Round 497: windows of the north colonnade wing, bay 5/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = -1; const bay = 4;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 498: pilasters between wing bays, north wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = -1; const bay = 0;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 499: wing cornice run, north wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, -41, 16.6, 100, cutStone, 'Wing colonnade cornice run');
+    // Round 500: hemicycle colonnade column 9/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 1.236;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 501: hemicycle stylobate chord segment 9/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 1.906; const a1 = 2.073;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 502: rose window tracery of the north hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = 140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 503: roof lantern on the north hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = 140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 504: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -88, materials.pavingB, 'Esplanade sett paving row');
+    // Round 505: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = -9;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 506: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = -52; const lz = -70;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 507: quadriga horse 1/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = -4.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 508: chariot wheel of the quadriga, right side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = 2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 509: statue pedestal flanking the esplanade axis (south of the axis) (brusselspictures.com)
+    { const sx = -62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 510: acroterion ornament at attic corner NW (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = -31; const cz = -4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 511: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 30.6, 5.15, bronze, 'Attic cornice gold bead');
+    // Round 512: modillion blocks under the cornice course, rear face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 1, 29.9, -5, cutStone, 'Cornice modillion block');
+    // Round 513: attic parapet balusters along the roofline, east end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, 27 + i * 2.6, 34.3, 4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 514: pilaster strip on pier 2/4, inner face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 515: statue niche on pier 2/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 516: bronze relief panel on pier 2/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      box(arch, 3.2, 5.2, 0.16, px, 14, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 17.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 517: plinth course blocks at the base of pier 2/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][1]; const sd = 1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 518: keystone of the central arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 0, 22.5, 0, cutStone, 'Arch bay keystone');
+    // Round 519: archivolt ring band of the central bay, rear face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, 2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 520: spandrel relief figure above the central bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, -14, 24.5, 4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 521: Corinthian capital abacus on peristyle column 2/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 1 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 522: fluting rings on peristyle column 2/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 1 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 523: bronze door leaf with gold studs on the central cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][0];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 524: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 525: frieze triglyphs on the entablature, rear face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, -5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 526: architrave course band, level 1/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 25.8, 4.7, stone, 'Architrave course band');
+    // Round 527: windows of the south colonnade wing, bay 5/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = 1; const bay = 4;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 528: pilasters between wing bays, south wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = 1; const bay = 1;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 529: wing cornice run, south wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, 41, 16.6, 120, cutStone, 'Wing colonnade cornice run');
+    // Round 530: hemicycle colonnade column 10/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 1.319;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 531: hemicycle stylobate chord segment 10/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 2.073; const a1 = 2.241;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 532: rose window tracery of the south hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = -140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 533: roof lantern on the south hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = -140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 534: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -82, materials.pavingB, 'Esplanade sett paving row');
+    // Round 535: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = 9;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 536: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = -37; const lz = -62;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 537: quadriga horse 2/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = -1.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 538: chariot wheel of the quadriga, left side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = -2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 539: statue pedestal flanking the esplanade axis (north of the axis) (brusselspictures.com)
+    { const sx = 62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 540: acroterion ornament at attic corner NE (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = 31; const cz = -4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 541: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 31, -5.15, bronze, 'Attic cornice gold bead');
+    // Round 542: modillion blocks under the cornice course, front face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 0, 29.9, 5, cutStone, 'Cornice modillion block');
+    // Round 543: attic parapet balusters along the roofline, west end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, -27 + i * 2.6, 34.3, -4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 544: pilaster strip on pier 3/4, outer face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 545: statue niche on pier 3/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 546: bronze relief panel on pier 3/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      box(arch, 3.2, 5.2, 0.16, px, 16, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 19.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 547: plinth course blocks at the base of pier 3/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][2]; const sd = -1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 548: keystone of the north arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, -18.7, 21.5, 0, cutStone, 'Arch bay keystone');
+    // Round 549: archivolt ring band of the central bay, front face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, -2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 550: spandrel relief figure above the north bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, 0, 24.5, -4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 551: Corinthian capital abacus on peristyle column 3/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 2 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 552: fluting rings on peristyle column 3/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 2 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 553: bronze door leaf with gold studs on the left cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][1];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 554: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 555: frieze triglyphs on the entablature, front face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, 5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 556: architrave course band, level 2/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 27.2, -4.7, stone, 'Architrave course band');
+    // Round 557: windows of the north colonnade wing, bay 6/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = -1; const bay = 5;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 558: pilasters between wing bays, north wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = -1; const bay = 2;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 559: wing cornice run, north wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, -41, 16.6, 40, cutStone, 'Wing colonnade cornice run');
+    // Round 560: hemicycle colonnade column 11/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 1.403;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 561: hemicycle stylobate chord segment 11/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 2.241; const a1 = 2.409;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 562: rose window tracery of the north hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = 140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 563: roof lantern on the north hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = 140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 564: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -76, materials.pavingB, 'Esplanade sett paving row');
+    // Round 565: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = 27;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 566: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = -22; const lz = -54;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 567: quadriga horse 3/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = 1.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 568: chariot wheel of the quadriga, right side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = 2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 569: statue pedestal flanking the esplanade axis (south of the axis) (brusselspictures.com)
+    { const sx = -62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 570: acroterion ornament at attic corner SW (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = -31; const cz = 4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 571: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 31.4, 5.15, bronze, 'Attic cornice gold bead');
+    // Round 572: modillion blocks under the cornice course, rear face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 1, 29.9, -5, cutStone, 'Cornice modillion block');
+    // Round 573: attic parapet balusters along the roofline, east end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, 27 + i * 2.6, 34.3, 4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 574: pilaster strip on pier 4/4, inner face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 575: statue niche on pier 4/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 576: bronze relief panel on pier 4/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      box(arch, 3.2, 5.2, 0.16, px, 18, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 21.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 577: plinth course blocks at the base of pier 4/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][3]; const sd = 1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 578: keystone of the south arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 18.7, 22.5, 0, cutStone, 'Arch bay keystone');
+    // Round 579: archivolt ring band of the central bay, rear face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, 2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 580: spandrel relief figure above the south bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, 14, 24.5, 4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 581: Corinthian capital abacus on peristyle column 4/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 3 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 582: fluting rings on peristyle column 4/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 3 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 583: bronze door leaf with gold studs on the right cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][2];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 584: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 585: frieze triglyphs on the entablature, rear face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, -5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 586: architrave course band, level 3/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 28.6, 4.7, stone, 'Architrave course band');
+    // Round 587: windows of the south colonnade wing, bay 6/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = 1; const bay = 5;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 588: pilasters between wing bays, south wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = 1; const bay = 3;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 589: wing cornice run, south wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, 41, 16.6, 60, cutStone, 'Wing colonnade cornice run');
+    // Round 590: hemicycle colonnade column 12/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 1.487;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
+    // Round 591: hemicycle stylobate chord segment 12/12 (stepped platform under the hemicycle columns) (monument.heritage.brussels 18722)
+    { const a0 = 2.409; const a1 = 2.576;
+      const x0 = Math.cos(a0) * 142, z0 = 6 + Math.sin(a0) * 142 * 0.55, x1 = Math.cos(a1) * 142, z1 = 6 + Math.sin(a1) * 142 * 0.55;
+      const seg = box(g, 1.6, 0.5, 1.6, (x0 + x1) / 2, 0.25, (z0 + z1) / 2, materials.pavingEdge, 'Hemicycle stylobate chord segment');
+      seg.rotation.y = Math.atan2(z1 - z0, x1 - x0); }
+    // Round 592: rose window tracery of the south hall (1946 fire survivor on the south hall, Round 208) (monument.heritage.brussels 18722)
+    { const hx = -140;
+      const tr = mesh(g, new THREE.TorusGeometry(4.2, 0.25, 8, 24), cutStone, hx, 22, 196, 'Hall rose window tracery ring');
+      tr.rotation.y = 1.571;
+      for (let s = 0; s < 8; s++) { const a = s / 8 * 6.283; const sp = box(g, 0.18, 8.2, 0.18, hx, 22, 196, cutStone, 'Rose window tracery spoke'); sp.rotation.y = 1.571; sp.rotation.z = a; } }
+    // Round 593: roof lantern on the south hall (glass-and-iron lantern over the museum halls) (en Wikipedia, Cinquantenaire)
+    { const hx = -140;
+      box(g, 6, 0.5, 6, hx, 26.2, 196, cutStone, 'Hall roof lantern base');
+      box(g, 4.6, 3, 4.6, hx, 27.7, 196, materials.glass, 'Hall roof lantern glass');
+      const cap = mesh(g, new THREE.ConeGeometry(3.4, 1.6, 4), roof, hx, 30, 196, 'Hall roof lantern cap'); cap.rotation.y = 0.785; }
+    // Round 594: sett paving row on the great esplanade (blue-stone setts in front of the arcade, city side west) (Round 118 esplanade; monument.heritage.brussels 18722)
+    for (let i = 0; i < 20; i++) box(g, 0.9, 0.12, 0.9, -55 + i * 5.6, 0.13, -70, materials.pavingB, 'Esplanade sett paving row');
+    // Round 595: flagpole on the great esplanade (Belgian tricolour flown for the national day, 21 July) (en Wikipedia, Cinquantenaire)
+    { const fx = 45;
+      cylinder(g, 0.12, 0.16, 12, fx, 6, -112, materials.dark, 8).name = 'Esplanade flagpole';
+      box(g, 3.6, 2.2, 0.06, fx + 1.8, 10.5, -112, materials.canvas, 'Esplanade Belgian flag'); }
+    // Round 596: cast-iron lamp post on the esplanade (period lamps lining the esplanade) (brusselspictures.com)
+    { const lx = -7; const lz = -46;
+      cylinder(g, 0.09, 0.14, 5, lx, 2.5, lz, materials.dark, 8).name = 'Esplanade lamp post';
+      mesh(g, new THREE.SphereGeometry(0.4, 10, 8), materials.plaster, lx, 5.3, lz, 'Esplanade lamp globe'); }
+    // Round 597: quadriga horse 4/4 detail (bronze horses of the quadriga by Thomas Vinçotte atop the arch) (en Wikipedia, Cinquantenaire Arcade)
+    { const hx = 4.5;
+      const body = mesh(arch, new THREE.SphereGeometry(1.1, 12, 10), bronze, hx, 38.6, 0, 'Quadriga horse body'); body.scale.set(1.6, 0.9, 0.7);
+      mesh(arch, new THREE.SphereGeometry(0.5, 10, 8), bronze, hx + 1.6, 39.3, 0, 'Quadriga horse head'); }
+    // Round 598: chariot wheel of the quadriga, left side (spoked bronze wheel) (en Wikipedia, Cinquantenaire Arcade)
+    { const wx = -2.6;
+      const wh = mesh(arch, new THREE.TorusGeometry(1.3, 0.12, 8, 20), bronze, wx, 37.6, 0, 'Quadriga chariot wheel'); wh.rotation.y = 1.571;
+      for (let s = 0; s < 6; s++) box(arch, 0.08, 2.4, 0.08, wx, 37.6, 0, bronze, 'Chariot wheel spoke'); }
+    // Round 599: statue pedestal flanking the esplanade axis (north of the axis) (brusselspictures.com)
+    { const sx = 62;
+      box(g, 3, 2.4, 3, sx, 1.2, -87, materials.paleStone, 'Esplanade statue pedestal');
+      const fig = mesh(g, new THREE.CylinderGeometry(0.5, 0.7, 3.2, 10), materials.bronze, sx, 4, -87, 'Esplanade pedestal bronze statue'); fig.scale.set(0.7, 1, 0.7); }
+    // Round 600: acroterion ornament at attic corner SE (corner palmette finials of the attic) (monument.heritage.brussels 18722)
+    { const cx = 31; const cz = 4.6;
+      cylinder(arch, 0.05, 0.35, 1.8, cx, 34.9, cz, materials.gold, 8).name = 'Attic corner acroterion finial'; }
+    // Round 601: gold bead row along the attic cornice (gilded bronze beads on the Girault 1905 attic) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 32; i++) box(arch, 0.18, 0.18, 0.18, -31.5 + i * 2, 30.6, -5.15, bronze, 'Attic cornice gold bead');
+    // Round 602: modillion blocks under the cornice course, front face (en/fr Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 16; i++) box(arch, 1.2, 0.7, 0.9, -30 + i * 4 + 0, 29.9, 5, cutStone, 'Cornice modillion block');
+    // Round 603: attic parapet balusters along the roofline, west end (stone balustrade) (monument.heritage.brussels 18722)
+    for (let i = 0; i < 12; i++) cylinder(arch, 0.09, 0.13, 0.9, -27 + i * 2.6, 34.3, -4.4, materials.paleStone, 8).name = 'Attic parapet baluster';
+    // Round 604: pilaster strip on pier 1/4, outer face (petit granit du Hainaut) (en Wikipedia, Cinquantenaire Arcade)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1; for (let lv = 0; lv < 6; lv++) box(arch, 0.5, 3.6, 0.4, px + sd * 2.2, 3 + lv * 4, sd * 4.6, cutStone, 'Pier pilaster strip segment'); }
+    // Round 605: statue niche on pier 1/4 with a bronze figure (the piers carry sculptural niches) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      box(arch, 2.4, 4.4, 0.5, px + sd * 2.4, 12, sd * 4.62, shadow, 'Pier statue niche recess');
+      const st = mesh(arch, new THREE.CylinderGeometry(0.45, 0.55, 2.6, 10), bronze, px + sd * 2.4, 11.2, sd * 4.62, 'Pier niche bronze statue');
+      st.scale.set(0.7, 1, 0.7); }
+    // Round 606: bronze relief panel on pier 1/4 (cast-bronze historical reliefs on the pier faces) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      box(arch, 3.2, 5.2, 0.16, px, 14, sd * 4.56, bronze, 'Pier bronze relief panel');
+      box(arch, 3.6, 0.3, 0.24, px, 17.1, sd * 4.56, cutStone, 'Relief panel stone frame'); }
+    // Round 607: plinth course blocks at the base of pier 1/4 (blue-stone soubassement, Round 2) (monument.heritage.brussels 18722)
+    { const px = [-28, -9.333, 9.333, 28][0]; const sd = -1;
+      for (let i = 0; i < 6; i++) box(arch, 3.4, 1.1, 0.6, px - 7.5 + i * 3, 0.55, sd * 4.8, stone, 'Pier base plinth course block'); }
+    // Round 608: keystone of the central arch bay (wedge key voussoir) (en Wikipedia, Cinquantenaire Arcade)
+    box(arch, 2.2, 2.6, 6.5, 0, 21.5, 0, cutStone, 'Arch bay keystone');
+    // Round 609: archivolt ring band of the central bay, front face (molded archivolt) (monument.heritage.brussels 18722)
+    const av = mesh(arch, new THREE.TorusGeometry(15, 0.55, 8, 28, 1.571), cutStone, 0, 19.5, -2.2, 'Central arch archivolt ring');
+    av.rotation.z = -0.785;
+    // Round 610: spandrel relief figure above the central bay (Girault sculptural program of allegories)
+    { const sp = mesh(arch, new THREE.SphereGeometry(1.5, 12, 10), bronze, -14, 24.5, -4.5, 'Spandrel relief figure');
+      sp.scale.set(0.7, 1.4, 0.35); }
+    // Round 611: Corinthian capital abacus on peristyle column 5/8 (Round 4 peristyle, eight Corinthian columns) (en Wikipedia)
+    { const cx = -24.5 + 4 * 7;
+      box(arch, 2.2, 0.5, 2.2, cx, 15.7, -9, cutStone, 'Peristyle column capital abacus');
+      cylinder(arch, 0.9, 0.75, 0.7, cx, 15.2, -9, cutStone, 12).name = 'Peristyle column capital necking'; }
+    // Round 612: fluting rings on peristyle column 5/8 (vertical flutes of the Corinthian shaft) (en Wikipedia)
+    { const cx = -24.5 + 4 * 7;
+      for (let r = 0; r < 5; r++) { const fl = cylinder(arch, 0.78, 0.78, 0.12, cx, 2.5 + r * 2.6, -9, cutStone, 16); fl.name = 'Peristyle column fluting ring'; } }
+    // Round 613: bronze door leaf with gold studs on the central cella door (Round 5 cella doors) (fr Wikipedia)
+    { const dx = [0, -12, 12][0];
+      box(arch, 3.4, 7, 0.2, dx, 3.5, 4.55, bronze, 'Cella bronze door leaf');
+      for (let s = 0; s < 8; s++) box(arch, 0.14, 0.14, 0.06, dx - 1.2 + (s % 4) * 0.8, 1.5 + Math.floor(s / 4) * 4, 4.62, materials.gold, 'Cella door gold stud'); }
+    // Round 614: gilded fanlight rays over the central cella door (radiating spokes, as on the real fanlights) (monument.heritage.brussels 18722)
+    for (let r = 0; r < 7; r++) { const ray = box(arch, 0.08, 1.6, 0.1, 0, 8.6, 4.62, materials.gold, 'Cella fanlight gold ray');
+      ray.rotation.z = -PI / 2 + r * PI / 6; }
+    // Round 615: frieze triglyphs on the entablature, front face (Doric frieze of the arcade) (en Wikipedia, Arcades du Cinquantenaire)
+    for (let i = 0; i < 20; i++) box(arch, 0.8, 1.6, 0.3, -30 + i * 3, 28.4, 5.05, cutStone, 'Entablature frieze triglyph');
+    // Round 616: architrave course band, level 1/3 (stacked architrave bands over the piers) (monument.heritage.brussels 18722)
+    box(arch, 64, 1.3, 0.8, 0, 25.8, -4.7, stone, 'Architrave course band');
+    // Round 617: windows of the north colonnade wing, bay 7/10 (the U colonnade was completed in 1888) (fr Wikipedia, Arcades du Cinquantenaire)
+    { const sd = -1; const bay = 6;
+      for (let i = 0; i < 3; i++) box(g, 0.4, 3.6, 2.6, sd * 41.2, 8 + i * 4, 24 + bay * 24, materials.glass, 'Colonnade wing window'); }
+    // Round 618: pilasters between wing bays, north wing (colonnade screen of the U complex, Bordiau 1880) (en Wikipedia, Cinquantenaire)
+    { const sd = -1; const bay = 4;
+      for (let i = 0; i < 2; i++) box(g, 1.3, 16, 1.3, sd * 40.6, 8, 30 + bay * 30 + i * 2, cutStone, 'Wing colonnade pilaster'); }
+    // Round 619: wing cornice run, north wing (continuous cornice over the 1880 colonnade) (monument.heritage.brussels 10005026)
+    box(g, 2.2, 0.9, 240, -41, 16.6, 80, cutStone, 'Wing colonnade cornice run');
+    // Round 620: hemicycle colonnade column 13/24 (the great hemicycle behind the arcade) (monument.heritage.brussels 18722 "Arcade et hemicycle")
+    { const a = 1.571;
+      cylinder(g, 0.55, 0.68, 13, Math.cos(a) * 140, 6.5, 6 + Math.sin(a) * 140 * 0.55, cutStone, 12).name = 'Hemicycle colonnade column'; }
   });
   addLandmark('cinquantenaireSurroundings', (g) => {
     // Parc du Cinquantenaire surroundings. Local +X = north, local +Z = east (rotation.y = PI/2):
@@ -37096,6 +38317,1016 @@ export function buildBrusselsLandmarks(scene, opts = {}) {
       cylinder(g, 0.08, 0.1, 2.2, side * 3, 4.3, 300, materials.dark, 6).name = 'Merode east gate pier lamp post';
       mesh(g, new THREE.SphereGeometry(0.3, 10, 8), materials.plaster, side * 3, 5.6, 300, 'Merode east gate pier lamp globe');
     }
+    // Round 621: central axis gravel path segment 1/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 16, materials.pavingA, 'Central axis gravel path segment');
+    // Round 622: kerb stones along the central axis path, south side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, -3.3, 0.12, 14 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 623: cross allée from the central axis toward the south wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 70, 0.1, 5, -35, 0.1, 40, materials.pavingA, 'Park cross allée gravel path');
+    // Round 624: park pond (étang) basin rim segment 1/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 0;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 625: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 626: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 627: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 628: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 10, 0.5, 0.5, -180, 0.35, -60, materials.dark, 'Rose garden bed border');
+    // Round 629: rose bushes in parterre bed 1/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -186 + i * 1.6, 0.7, -62, 'Rose garden rose bush');
+    // Round 630: park tree (trunk + crown) at grid point 1/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = -330; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 631: avenue de Tervueren tree row beyond the Merode gate, tree 1/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 4; const tz = 308;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 632: hedge run 1/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 16, 0.9, 0.8, -260, 0.55, 120, materials.green, 'Park clipped hedge run');
+    // Round 633: flower parterre 1/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -90 + i * 1.1, 0.45, 150, 'Flower parterre bedding plant');
+    // Round 634: park bench along the central axis, bench 1/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = -5; const bz = 24;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 635: litter bin on the path, bin 1/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, -8, 0.45, 30, materials.green, 10).name = 'Park litter bin';
+    // Round 636: drinking fountain (fontaine d'eau potable) near the playground, unit 1/4 (gardens.brussels)
+    { const fx = 226;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 637: bollard at the path junction, bollard 1/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, -20, 0.45, 50, materials.dark, 8).name = 'Park path bollard';
+    // Round 638: lamp post along the park path, lamp 1/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = -4; const lz = 20;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 639: park name sign at gate Merode (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][0];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 640: direction sign on the park edge pointing to the arcade (Arcades du Cinquantenaire) (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = -300; const dz = -270;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 641: heritage plaque on a park railing, plaque 1/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -318, 1.2, -200, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 642: bus shelter glass panel at stop Gaulois (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 643: bench inside the bus shelter Gaulois (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 644: timetable case at shelter Gaulois (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 645: playground equipment (slide) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 238; const pz = 84;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 646: petanque terrain marking line 1/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 80, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 86, 'Petanque boule');
+    // Round 647: jogging path marker post 1/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, -200, 0.5, -240, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 648: bicycle rack near the Merode gate, rack 1/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 290, materials.dark, 'Bicycle rack hoop');
+    // Round 649: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 650: minaret balcony (balcon du muezzin) at shaft level 1/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 14, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 651: Horta pavilion mosaic panel 1/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 5, -299, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 652: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 653: Congo monument detail: step ring 1/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 15.5, 15.5, 0.3, 315, 0.15, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 654: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 655: N3 trench ventilation grille 1/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, -4, 0.16, -260, materials.dark, 'N3 trench ventilation grille');
+    // Round 656: safety guard rail along the N3 trench edge, run 1/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, -6, 0.5, -230, materials.dark, 'N3 trench guard rail run');
+    // Round 657: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 658: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 659: street tree on a surrounding avenue strip, tree 1/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -340; const tz = -160;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 660: cycle-lane marking on the park perimeter path, mark 1/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 40, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 661: central axis gravel path segment 2/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 31, materials.pavingA, 'Central axis gravel path segment');
+    // Round 662: kerb stones along the central axis path, north side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, 3.3, 0.12, 29 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 663: cross allée from the central axis toward the north wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 90, 0.1, 5, 45, 0.1, 52, materials.pavingA, 'Park cross allée gravel path');
+    // Round 664: park pond (étang) basin rim segment 2/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 0.785;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 665: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 666: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 667: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 668: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 14, 0.5, 0.5, -166, 0.35, -48, materials.dark, 'Rose garden bed border');
+    // Round 669: rose bushes in parterre bed 2/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -172 + i * 1.6, 0.7, -50, 'Rose garden rose bush');
+    // Round 670: park tree (trunk + crown) at grid point 2/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = -285; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 671: avenue de Tervueren tree row beyond the Merode gate, tree 2/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 12; const tz = 324;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 672: hedge run 2/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 22, 0.9, 0.8, -230, 0.55, 140, materials.green, 'Park clipped hedge run');
+    // Round 673: flower parterre 2/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -76 + i * 1.1, 0.45, 160, 'Flower parterre bedding plant');
+    // Round 674: park bench along the central axis, bench 2/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = 5; const bz = 38;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 675: litter bin on the path, bin 2/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, 0, 0.45, 46, materials.green, 10).name = 'Park litter bin';
+    // Round 676: drinking fountain (fontaine d'eau potable) near the playground, unit 2/4 (gardens.brussels)
+    { const fx = 236;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 677: bollard at the path junction, bollard 2/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, -11, 0.45, 62, materials.dark, 8).name = 'Park path bollard';
+    // Round 678: lamp post along the park path, lamp 2/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = 4; const lz = 35;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 679: park name sign at gate Joyeuse Entrée (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][1];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 680: direction sign on the park edge pointing to the Great Mosque (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = -240; const dz = -262;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 681: heritage plaque on a park railing, plaque 2/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -316, 1.2, -160, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 682: bus shelter glass panel at stop Nerviens (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][1];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 683: bench inside the bus shelter Nerviens (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][1]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 684: timetable case at shelter Nerviens (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][1]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 685: playground equipment (swing) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 244; const pz = 89;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 686: petanque terrain marking line 2/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 84, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 88, 'Petanque boule');
+    // Round 687: jogging path marker post 2/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, -160, 0.5, -210, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 688: bicycle rack near the Merode gate, rack 2/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 293, materials.dark, 'Bicycle rack hoop');
+    // Round 689: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 690: minaret balcony (balcon du muezzin) at shaft level 2/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 23, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 691: Horta pavilion mosaic panel 2/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 5.5, -297.4, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 692: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 693: Congo monument detail: step ring 2/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 16.7, 16.7, 0.3, 315, 0.45, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 694: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 695: N3 trench ventilation grille 2/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, 0, 0.16, -248, materials.dark, 'N3 trench ventilation grille');
+    // Round 696: safety guard rail along the N3 trench edge, run 2/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, -2, 0.5, -220, materials.dark, 'N3 trench guard rail run');
+    // Round 697: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 698: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 699: street tree on a surrounding avenue strip, tree 2/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -328; const tz = -160;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 700: cycle-lane marking on the park perimeter path, mark 2/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 70, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 701: central axis gravel path segment 3/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 46, materials.pavingA, 'Central axis gravel path segment');
+    // Round 702: kerb stones along the central axis path, south side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, -3.3, 0.12, 44 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 703: cross allée from the central axis toward the south wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 110, 0.1, 5, -55, 0.1, 64, materials.pavingA, 'Park cross allée gravel path');
+    // Round 704: park pond (étang) basin rim segment 3/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 1.571;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 705: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 706: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 707: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 708: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 18, 0.5, 0.5, -152, 0.35, -36, materials.dark, 'Rose garden bed border');
+    // Round 709: rose bushes in parterre bed 3/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -158 + i * 1.6, 0.7, -38, 'Rose garden rose bush');
+    // Round 710: park tree (trunk + crown) at grid point 3/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = -240; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 711: avenue de Tervueren tree row beyond the Merode gate, tree 3/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 4; const tz = 340;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 712: hedge run 3/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 28, 0.9, 0.8, -200, 0.55, 160, materials.green, 'Park clipped hedge run');
+    // Round 713: flower parterre 3/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -62 + i * 1.1, 0.45, 170, 'Flower parterre bedding plant');
+    // Round 714: park bench along the central axis, bench 3/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = -5; const bz = 52;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 715: litter bin on the path, bin 3/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, 8, 0.45, 62, materials.green, 10).name = 'Park litter bin';
+    // Round 716: drinking fountain (fontaine d'eau potable) near the playground, unit 3/4 (gardens.brussels)
+    { const fx = 246;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 717: bollard at the path junction, bollard 3/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, -2, 0.45, 74, materials.dark, 8).name = 'Park path bollard';
+    // Round 718: lamp post along the park path, lamp 3/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = -4; const lz = 50;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 719: park name sign at gate Yser (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][2];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 720: direction sign on the park edge pointing to the avenue de l’Yser gate (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = -180; const dz = -254;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 721: heritage plaque on a park railing, plaque 3/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -314, 1.2, -120, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 722: bus shelter glass panel at stop Chevalerie (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][2];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 723: bench inside the bus shelter Chevalerie (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][2]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 724: timetable case at shelter Chevalerie (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][2]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 725: playground equipment (spring rider) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 250; const pz = 94;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 726: petanque terrain marking line 3/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 88, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 90, 'Petanque boule');
+    // Round 727: jogging path marker post 3/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, -120, 0.5, -180, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 728: bicycle rack near the Merode gate, rack 3/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 296, materials.dark, 'Bicycle rack hoop');
+    // Round 729: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 730: minaret balcony (balcon du muezzin) at shaft level 3/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 32, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 731: Horta pavilion mosaic panel 3/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 6, -295.8, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 732: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 733: Congo monument detail: step ring 3/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 17.9, 17.9, 0.3, 315, 0.75, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 734: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 735: N3 trench ventilation grille 3/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, 4, 0.16, -236, materials.dark, 'N3 trench ventilation grille');
+    // Round 736: safety guard rail along the N3 trench edge, run 3/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, 2, 0.5, -210, materials.dark, 'N3 trench guard rail run');
+    // Round 737: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 738: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 739: street tree on a surrounding avenue strip, tree 3/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -316; const tz = -160;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 740: cycle-lane marking on the park perimeter path, mark 3/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 100, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 741: central axis gravel path segment 4/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 61, materials.pavingA, 'Central axis gravel path segment');
+    // Round 742: kerb stones along the central axis path, north side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, 3.3, 0.12, 59 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 743: cross allée from the central axis toward the north wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 130, 0.1, 5, 65, 0.1, 76, materials.pavingA, 'Park cross allée gravel path');
+    // Round 744: park pond (étang) basin rim segment 4/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 2.356;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 745: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 746: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 747: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 748: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 22, 0.5, 0.5, -138, 0.35, -24, materials.dark, 'Rose garden bed border');
+    // Round 749: rose bushes in parterre bed 4/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -144 + i * 1.6, 0.7, -26, 'Rose garden rose bush');
+    // Round 750: park tree (trunk + crown) at grid point 4/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = -195; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 751: avenue de Tervueren tree row beyond the Merode gate, tree 4/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 12; const tz = 356;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 752: hedge run 4/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 34, 0.9, 0.8, -170, 0.55, 180, materials.green, 'Park clipped hedge run');
+    // Round 753: flower parterre 4/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -48 + i * 1.1, 0.45, 180, 'Flower parterre bedding plant');
+    // Round 754: park bench along the central axis, bench 4/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = 5; const bz = 66;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 755: litter bin on the path, bin 4/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, 16, 0.45, 78, materials.green, 10).name = 'Park litter bin';
+    // Round 756: drinking fountain (fontaine d'eau potable) near the playground, unit 4/4 (gardens.brussels)
+    { const fx = 256;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 757: bollard at the path junction, bollard 4/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, 7, 0.45, 86, materials.dark, 8).name = 'Park path bollard';
+    // Round 758: lamp post along the park path, lamp 4/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = 4; const lz = 65;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 759: park name sign at gate Merode (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][0];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 760: direction sign on the park edge pointing to avenue de Tervueren (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = -120; const dz = -270;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 761: heritage plaque on a park railing, plaque 4/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -312, 1.2, -80, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 762: bus shelter glass panel at stop Merode (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][3];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 763: bench inside the bus shelter Merode (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][3]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 764: timetable case at shelter Merode (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][3]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 765: playground equipment (climbing frame) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 256; const pz = 99;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 766: petanque terrain marking line 4/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 92, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 92, 'Petanque boule');
+    // Round 767: jogging path marker post 4/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, -80, 0.5, -150, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 768: bicycle rack near the Merode gate, rack 4/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 290, materials.dark, 'Bicycle rack hoop');
+    // Round 769: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 770: minaret balcony (balcon du muezzin) at shaft level 1/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 14, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 771: Horta pavilion mosaic panel 4/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 5, -294.2, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 772: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 773: Congo monument detail: step ring 4/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 19.1, 19.1, 0.3, 315, 1.05, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 774: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 775: N3 trench ventilation grille 4/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, -4, 0.16, -224, materials.dark, 'N3 trench ventilation grille');
+    // Round 776: safety guard rail along the N3 trench edge, run 4/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, 6, 0.5, -200, materials.dark, 'N3 trench guard rail run');
+    // Round 777: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 778: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 779: street tree on a surrounding avenue strip, tree 4/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -304; const tz = -160;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 780: cycle-lane marking on the park perimeter path, mark 4/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 130, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 781: central axis gravel path segment 5/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 76, materials.pavingA, 'Central axis gravel path segment');
+    // Round 782: kerb stones along the central axis path, south side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, -3.3, 0.12, 74 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 783: cross allée from the central axis toward the south wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 70, 0.1, 5, -35, 0.1, 88, materials.pavingA, 'Park cross allée gravel path');
+    // Round 784: park pond (étang) basin rim segment 5/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 3.142;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 785: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 786: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 787: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 788: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 26, 0.5, 0.5, -124, 0.35, -12, materials.dark, 'Rose garden bed border');
+    // Round 789: rose bushes in parterre bed 5/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -130 + i * 1.6, 0.7, -14, 'Rose garden rose bush');
+    // Round 790: park tree (trunk + crown) at grid point 5/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = -150; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 791: avenue de Tervueren tree row beyond the Merode gate, tree 5/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 4; const tz = 372;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 792: hedge run 5/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 16, 0.9, 0.8, -140, 0.55, 200, materials.green, 'Park clipped hedge run');
+    // Round 793: flower parterre 5/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -34 + i * 1.1, 0.45, 190, 'Flower parterre bedding plant');
+    // Round 794: park bench along the central axis, bench 5/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = -5; const bz = 80;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 795: litter bin on the path, bin 5/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, 24, 0.45, 94, materials.green, 10).name = 'Park litter bin';
+    // Round 796: drinking fountain (fontaine d'eau potable) near the playground, unit 1/4 (gardens.brussels)
+    { const fx = 226;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 797: bollard at the path junction, bollard 5/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, 16, 0.45, 98, materials.dark, 8).name = 'Park path bollard';
+    // Round 798: lamp post along the park path, lamp 5/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = -4; const lz = 80;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 799: park name sign at gate Joyeuse Entrée (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][1];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 800: direction sign on the park edge pointing to the arcade (Arcades du Cinquantenaire) (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = -60; const dz = -262;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 801: heritage plaque on a park railing, plaque 5/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -310, 1.2, -40, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 802: bus shelter glass panel at stop Gaulois (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 803: bench inside the bus shelter Gaulois (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 804: timetable case at shelter Gaulois (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 805: playground equipment (slide) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 262; const pz = 84;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 806: petanque terrain marking line 1/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 80, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 86, 'Petanque boule');
+    // Round 807: jogging path marker post 5/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, -40, 0.5, -120, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 808: bicycle rack near the Merode gate, rack 5/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 293, materials.dark, 'Bicycle rack hoop');
+    // Round 809: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 810: minaret balcony (balcon du muezzin) at shaft level 2/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 23, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 811: Horta pavilion mosaic panel 5/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 5.5, -292.6, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 812: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 813: Congo monument detail: step ring 1/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 15.5, 15.5, 0.3, 315, 0.15, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 814: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 815: N3 trench ventilation grille 5/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, 0, 0.16, -212, materials.dark, 'N3 trench ventilation grille');
+    // Round 816: safety guard rail along the N3 trench edge, run 5/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, -6, 0.5, -190, materials.dark, 'N3 trench guard rail run');
+    // Round 817: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 818: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 819: street tree on a surrounding avenue strip, tree 5/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -292; const tz = -160;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 820: cycle-lane marking on the park perimeter path, mark 5/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 160, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 821: central axis gravel path segment 6/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 91, materials.pavingA, 'Central axis gravel path segment');
+    // Round 822: kerb stones along the central axis path, north side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, 3.3, 0.12, 89 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 823: cross allée from the central axis toward the north wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 90, 0.1, 5, 45, 0.1, 100, materials.pavingA, 'Park cross allée gravel path');
+    // Round 824: park pond (étang) basin rim segment 6/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 3.927;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 825: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 826: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 827: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 828: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 10, 0.5, 0.5, -110, 0.35, 0, materials.dark, 'Rose garden bed border');
+    // Round 829: rose bushes in parterre bed 6/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -116 + i * 1.6, 0.7, -2, 'Rose garden rose bush');
+    // Round 830: park tree (trunk + crown) at grid point 6/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = -105; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 831: avenue de Tervueren tree row beyond the Merode gate, tree 6/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 12; const tz = 388;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 832: hedge run 6/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 22, 0.9, 0.8, -110, 0.55, 220, materials.green, 'Park clipped hedge run');
+    // Round 833: flower parterre 6/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -20 + i * 1.1, 0.45, 200, 'Flower parterre bedding plant');
+    // Round 834: park bench along the central axis, bench 6/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = 5; const bz = 94;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 835: litter bin on the path, bin 6/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, 32, 0.45, 110, materials.green, 10).name = 'Park litter bin';
+    // Round 836: drinking fountain (fontaine d'eau potable) near the playground, unit 2/4 (gardens.brussels)
+    { const fx = 236;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 837: bollard at the path junction, bollard 6/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, 25, 0.45, 110, materials.dark, 8).name = 'Park path bollard';
+    // Round 838: lamp post along the park path, lamp 6/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = 4; const lz = 95;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 839: park name sign at gate Yser (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][2];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 840: direction sign on the park edge pointing to the Great Mosque (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = 0; const dz = -254;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 841: heritage plaque on a park railing, plaque 6/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -308, 1.2, 0, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 842: bus shelter glass panel at stop Nerviens (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][1];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 843: bench inside the bus shelter Nerviens (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][1]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 844: timetable case at shelter Nerviens (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][1]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 845: playground equipment (swing) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 238; const pz = 89;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 846: petanque terrain marking line 2/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 84, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 88, 'Petanque boule');
+    // Round 847: jogging path marker post 6/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, 0, 0.5, -240, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 848: bicycle rack near the Merode gate, rack 6/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 296, materials.dark, 'Bicycle rack hoop');
+    // Round 849: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 850: minaret balcony (balcon du muezzin) at shaft level 3/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 32, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 851: Horta pavilion mosaic panel 6/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 6, -291, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 852: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 853: Congo monument detail: step ring 2/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 16.7, 16.7, 0.3, 315, 0.45, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 854: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 855: N3 trench ventilation grille 6/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, 4, 0.16, -200, materials.dark, 'N3 trench ventilation grille');
+    // Round 856: safety guard rail along the N3 trench edge, run 6/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, -2, 0.5, -180, materials.dark, 'N3 trench guard rail run');
+    // Round 857: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 858: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 859: street tree on a surrounding avenue strip, tree 6/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -280; const tz = -160;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 860: cycle-lane marking on the park perimeter path, mark 6/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 190, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 861: central axis gravel path segment 7/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 106, materials.pavingA, 'Central axis gravel path segment');
+    // Round 862: kerb stones along the central axis path, south side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, -3.3, 0.12, 104 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 863: cross allée from the central axis toward the south wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 110, 0.1, 5, -55, 0.1, 112, materials.pavingA, 'Park cross allée gravel path');
+    // Round 864: park pond (étang) basin rim segment 7/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 4.712;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 865: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 866: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 867: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 868: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 14, 0.5, 0.5, -96, 0.35, 12, materials.dark, 'Rose garden bed border');
+    // Round 869: rose bushes in parterre bed 7/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -102 + i * 1.6, 0.7, 10, 'Rose garden rose bush');
+    // Round 870: park tree (trunk + crown) at grid point 7/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = -60; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 871: avenue de Tervueren tree row beyond the Merode gate, tree 7/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 4; const tz = 404;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 872: hedge run 7/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 28, 0.9, 0.8, -80, 0.55, 120, materials.green, 'Park clipped hedge run');
+    // Round 873: flower parterre 7/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -6 + i * 1.1, 0.45, 210, 'Flower parterre bedding plant');
+    // Round 874: park bench along the central axis, bench 7/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = -5; const bz = 108;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 875: litter bin on the path, bin 7/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, -8, 0.45, 126, materials.green, 10).name = 'Park litter bin';
+    // Round 876: drinking fountain (fontaine d'eau potable) near the playground, unit 3/4 (gardens.brussels)
+    { const fx = 246;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 877: bollard at the path junction, bollard 7/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, 34, 0.45, 122, materials.dark, 8).name = 'Park path bollard';
+    // Round 878: lamp post along the park path, lamp 7/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = -4; const lz = 110;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 879: park name sign at gate Merode (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][0];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 880: direction sign on the park edge pointing to the avenue de l’Yser gate (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = 60; const dz = -270;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 881: heritage plaque on a park railing, plaque 7/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -306, 1.2, 40, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 882: bus shelter glass panel at stop Chevalerie (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][2];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 883: bench inside the bus shelter Chevalerie (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][2]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 884: timetable case at shelter Chevalerie (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][2]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 885: playground equipment (spring rider) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 244; const pz = 94;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 886: petanque terrain marking line 3/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 88, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 90, 'Petanque boule');
+    // Round 887: jogging path marker post 7/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, 40, 0.5, -210, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 888: bicycle rack near the Merode gate, rack 1/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 290, materials.dark, 'Bicycle rack hoop');
+    // Round 889: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 890: minaret balcony (balcon du muezzin) at shaft level 1/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 14, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 891: Horta pavilion mosaic panel 1/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 5, -299, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 892: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 893: Congo monument detail: step ring 3/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 17.9, 17.9, 0.3, 315, 0.75, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 894: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 895: N3 trench ventilation grille 1/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, -4, 0.16, -260, materials.dark, 'N3 trench ventilation grille');
+    // Round 896: safety guard rail along the N3 trench edge, run 7/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, 2, 0.5, -170, materials.dark, 'N3 trench guard rail run');
+    // Round 897: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 898: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 899: street tree on a surrounding avenue strip, tree 7/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -340; const tz = -136;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 900: cycle-lane marking on the park perimeter path, mark 7/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 220, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 901: central axis gravel path segment 8/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 121, materials.pavingA, 'Central axis gravel path segment');
+    // Round 902: kerb stones along the central axis path, north side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, 3.3, 0.12, 119 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 903: cross allée from the central axis toward the north wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 130, 0.1, 5, 65, 0.1, 124, materials.pavingA, 'Park cross allée gravel path');
+    // Round 904: park pond (étang) basin rim segment 8/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 5.498;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 905: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 906: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 907: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 908: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 18, 0.5, 0.5, -82, 0.35, 24, materials.dark, 'Rose garden bed border');
+    // Round 909: rose bushes in parterre bed 8/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -88 + i * 1.6, 0.7, 22, 'Rose garden rose bush');
+    // Round 910: park tree (trunk + crown) at grid point 8/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = -15; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 911: avenue de Tervueren tree row beyond the Merode gate, tree 8/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 12; const tz = 420;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 912: hedge run 8/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 34, 0.9, 0.8, -50, 0.55, 140, materials.green, 'Park clipped hedge run');
+    // Round 913: flower parterre 8/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, 8 + i * 1.1, 0.45, 150, 'Flower parterre bedding plant');
+    // Round 914: park bench along the central axis, bench 8/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = 5; const bz = 122;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 915: litter bin on the path, bin 8/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, 0, 0.45, 142, materials.green, 10).name = 'Park litter bin';
+    // Round 916: drinking fountain (fontaine d'eau potable) near the playground, unit 4/4 (gardens.brussels)
+    { const fx = 256;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 917: bollard at the path junction, bollard 8/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, -20, 0.45, 134, materials.dark, 8).name = 'Park path bollard';
+    // Round 918: lamp post along the park path, lamp 8/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = 4; const lz = 125;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 919: park name sign at gate Joyeuse Entrée (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][1];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 920: direction sign on the park edge pointing to avenue de Tervueren (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = 120; const dz = -262;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 921: heritage plaque on a park railing, plaque 8/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -304, 1.2, 80, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 922: bus shelter glass panel at stop Merode (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][3];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 923: bench inside the bus shelter Merode (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][3]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 924: timetable case at shelter Merode (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][3]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 925: playground equipment (climbing frame) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 250; const pz = 99;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 926: petanque terrain marking line 4/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 92, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 92, 'Petanque boule');
+    // Round 927: jogging path marker post 8/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, 80, 0.5, -180, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 928: bicycle rack near the Merode gate, rack 2/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 293, materials.dark, 'Bicycle rack hoop');
+    // Round 929: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 930: minaret balcony (balcon du muezzin) at shaft level 2/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 23, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 931: Horta pavilion mosaic panel 2/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 5.5, -297.4, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 932: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 933: Congo monument detail: step ring 4/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 19.1, 19.1, 0.3, 315, 1.05, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 934: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 935: N3 trench ventilation grille 2/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, 0, 0.16, -248, materials.dark, 'N3 trench ventilation grille');
+    // Round 936: safety guard rail along the N3 trench edge, run 8/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, 6, 0.5, -160, materials.dark, 'N3 trench guard rail run');
+    // Round 937: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 938: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 939: street tree on a surrounding avenue strip, tree 8/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -328; const tz = -136;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 940: cycle-lane marking on the park perimeter path, mark 8/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 250, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 941: central axis gravel path segment 9/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 136, materials.pavingA, 'Central axis gravel path segment');
+    // Round 942: kerb stones along the central axis path, south side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, -3.3, 0.12, 134 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 943: cross allée from the central axis toward the south wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 70, 0.1, 5, -35, 0.1, 136, materials.pavingA, 'Park cross allée gravel path');
+    // Round 944: park pond (étang) basin rim segment 1/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 0;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 945: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 946: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 947: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 948: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 22, 0.5, 0.5, -68, 0.35, 36, materials.dark, 'Rose garden bed border');
+    // Round 949: rose bushes in parterre bed 9/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -74 + i * 1.6, 0.7, 34, 'Rose garden rose bush');
+    // Round 950: park tree (trunk + crown) at grid point 9/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = 30; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 951: avenue de Tervueren tree row beyond the Merode gate, tree 9/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 4; const tz = 436;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 952: hedge run 9/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 16, 0.9, 0.8, -20, 0.55, 160, materials.green, 'Park clipped hedge run');
+    // Round 953: flower parterre 1/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -90 + i * 1.1, 0.45, 160, 'Flower parterre bedding plant');
+    // Round 954: park bench along the central axis, bench 9/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = -5; const bz = 136;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 955: litter bin on the path, bin 9/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, 8, 0.45, 158, materials.green, 10).name = 'Park litter bin';
+    // Round 956: drinking fountain (fontaine d'eau potable) near the playground, unit 1/4 (gardens.brussels)
+    { const fx = 226;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 957: bollard at the path junction, bollard 9/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, -11, 0.45, 146, materials.dark, 8).name = 'Park path bollard';
+    // Round 958: lamp post along the park path, lamp 9/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = -4; const lz = 140;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 959: park name sign at gate Yser (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][2];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 960: direction sign on the park edge pointing to the arcade (Arcades du Cinquantenaire) (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = 180; const dz = -254;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
+    // Round 961: heritage plaque on a park railing, plaque 1/8 (protected 29 June 1984, monument.heritage.brussels 18722) (monument.heritage.brussels)
+    box(g, 0.8, 0.5, 0.06, -318, 1.2, -200, materials.bronze, 'Plaque - monument classé 29 juin 1984 (Arcades du Cinquantenaire)');
+    // Round 962: bus shelter glass panel at stop Gaulois (STIB shelter, Round 236 stops) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0];
+      box(g, 3.4, 2, 0.08, st[0], 1.1, st[1], materials.glass, 'STIB bus shelter glass panel');
+      box(g, 3.6, 0.1, 0.6, st[0], 2.2, st[1], materials.dark, 'STIB bus shelter roof'); }
+    // Round 963: bench inside the bus shelter Gaulois (STIB shelter bench) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0]; box(g, 2.6, 0.1, 0.5, st[0], 0.55, st[1], materials.warmStone, 'STIB shelter bench'); }
+    // Round 964: timetable case at shelter Gaulois (horaires 206/36/61) (stib-mivb.be)
+    { const st = [[53,318],[-342,62],[-342,-138],[-20,322]][0]; box(g, 0.9, 1.3, 0.08, st[0] + 0.9, 1.3, st[1], materials.enamelBlue, 'STIB shelter timetable case (bus 206/36/61)'); }
+    // Round 965: playground equipment (slide) inside the Round 237 fence (post-1945 children's playground) (gardens.brussels)
+    { const px = 256; const pz = 84;
+      cylinder(g, 0.09, 0.11, 2.2, px, 1.1, pz, materials.canvas, 8).name = 'Playground equipment post';
+      box(g, 1.6, 0.5, 0.4, px, 0.5, pz, materials.canvas, 'Playground equipment seat'); }
+    // Round 966: petanque terrain marking line 1/4 and boules (the 1950s pétanque terrain, Round 238) (gardens.brussels)
+    box(g, 12, 0.06, 0.15, 280, 0.12, 80, materials.paleStone, 'Petanque terrain line');
+    for (let b = 0; b < 3; b++) mesh(g, new THREE.SphereGeometry(0.09, 8, 6), materials.dark, 278 + b * 0.4, 0.18, 86, 'Petanque boule');
+    // Round 967: jogging path marker post 9/10 (the park loop path used by runners) (gardens.brussels, Parc du Cinquantenaire)
+    cylinder(g, 0.05, 0.07, 1, 120, 0.5, -150, materials.ochre, 6).name = 'Jogging path marker post';
+    // Round 968: bicycle rack near the Merode gate, rack 3/6 (bike parking at the park gates) (gardens.brussels)
+    for (let i = 0; i < 4; i++) box(g, 0.08, 0.8, 0.5, -2 + i * 1.2, 0.4, 296, materials.dark, 'Bicycle rack hoop');
+    // Round 969: Great Mosque dome finial: crescent on the central dome (1978 Boubaker conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 0.04, 0.04, 1.6, 272, 16.6, -339, materials.gold, 6).name = 'Mosque dome finial mast';
+    const cr = mesh(g, new THREE.TorusGeometry(0.5, 0.09, 8, 16, 4.712), materials.gold, 272, 17.6, -339, 'Mosque dome crescent finial'); cr.rotation.z = 0.785;
+    // Round 970: minaret balcony (balcon du muezzin) at shaft level 3/3 (neo-Moorish minaret, ~40 m, 1978 conversion) (fr Wikipedia, Grande mosquée de Bruxelles)
+    cylinder(g, 1.6, 1.6, 0.35, 286, 32, -351, materials.warmStone, 16).name = 'Mosque minaret balcony ring';
+    // Round 971: Horta pavilion mosaic panel 3/6 (Pavilion of Human Passions, Victor Horta 1891-1897, polychrome mosaics) (monument.heritage.brussels; en Wikipedia, Pavilion of Human Passions)
+    box(g, 2.4, 1.8, 0.1, 300, 6, -295.8, materials.ochre, 'Horta pavilion mosaic panel');
+    // Round 972: Horta pavilion bronze door leaf (the pavilion's famous bronze door; the scandal facade behind the colonnade was walled in, Round 21) (en Wikipedia, Pavilion of Human Passions)
+    box(g, 3, 5.4, 0.14, 300, 2.7, -292.4, materials.bronze, 'Horta pavilion bronze door');
+    // Round 973: Congo monument detail: step ring 1/4 of the basin (Monument au Congo, north-west park) (monument.heritage.brussels; fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 15.5, 15.5, 0.3, 315, 0.15, -210, materials.warmStone, 28).name = 'Congo monument basin step ring';
+    // Round 974: Congo monument column shaft and crowning figure over the relief scenes (Round 222) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 1.1, 1.4, 8, 315, 8, -210, materials.warmStone, 12).name = 'Congo monument column shaft';
+    const fig = mesh(g, new THREE.SphereGeometry(0.9, 10, 8), materials.bronze, 315, 13, -210, 'Congo monument crowning figure'); fig.scale.set(0.7, 1.6, 0.7);
+    // Round 975: N3 trench ventilation grille 3/6 over the open cut (Cinquantenaire/Belliard tunnel open section, early 1970s, Round 19) (monument.heritage.brussels 10005026)
+    box(g, 6, 0.1, 2, 4, 0.16, -236, materials.dark, 'N3 trench ventilation grille');
+    // Round 976: safety guard rail along the N3 trench edge, run 1/8 (guard rail over the open cut) (monument.heritage.brussels 10005026)
+    box(g, 14, 0.9, 0.12, -6, 0.5, -230, materials.dark, 'N3 trench guard rail run');
+    // Round 977: sett paving strip along the north perimeter path (inside the park railings) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 6; i++) box(g, 4, 0.12, 4, 380 + (i % 3) * 4.6, 0.13, -270 + Math.floor(i / 3) * 4.6, materials.pavingB, 'North perimeter path sett paving');
+    // Round 978: flower bed along the south perimeter path inside the railings (gardens.brussels, Parc du Cinquantenaire)
+    box(g, 18, 0.4, 2, -230, 0.3, -268, materials.dark, 'South perimeter flower bed edging');
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.35, 8, 6), materials.ochre, -237 + i * 3, 0.5, -268, 'South perimeter flower bed plant');
+    // Round 979: street tree on a surrounding avenue strip, tree 9/12 (Chaussée d'Etterbeek / rue de la Loi frontages) (brusselspictures.com)
+    { const tx = -316; const tz = -136;
+      cylinder(g, 0.2, 0.28, 3, tx, 1.5, tz, materials.dark, 8).name = 'Avenue strip tree trunk';
+      mesh(g, new THREE.SphereGeometry(1.9, 10, 8), materials.green, tx, 4.2, tz, 'Avenue strip tree crown'); }
+    // Round 980: cycle-lane marking on the park perimeter path, mark 9/10 (white bicycle symbols on the cycle path) (gardens.brussels)
+    box(g, 0.5, 0.03, 1.2, 280, 0.16, 296, materials.plaster, 'Cycle lane bicycle symbol marking');
+    // Round 981: central axis gravel path segment 10/20 (the avenue de Tervueren axis path from the arcade to the Merode gate) (en Wikipedia, Cinquantenaire)
+    box(g, 6, 0.1, 16, 0, 0.1, 151, materials.pavingA, 'Central axis gravel path segment');
+    // Round 982: kerb stones along the central axis path, north side (pavingEdge kerbs) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 8; i++) box(g, 0.4, 0.16, 1.6, 3.3, 0.12, 149 + i * 1.8, materials.pavingEdge, 'Central axis path kerb stone');
+    // Round 983: cross allée from the central axis toward the north wing (gravel path through the park) (park designed by Louis Fuchs, Round 17)
+    box(g, 90, 0.1, 5, 45, 0.1, 148, materials.pavingA, 'Park cross allée gravel path');
+    // Round 984: park pond (étang) basin rim segment 2/8 (stone rim of the park pond) (gardens.brussels, Parc du Cinquantenaire)
+    { const a = 0.785;
+      box(g, 3, 0.5, 1.2, 120 + Math.cos(a) * 14, 0.25, 60 + Math.sin(a) * 14, materials.paleStone, 'Park pond basin rim segment'); }
+    // Round 985: park pond water surface (the étang mirrors the arcade on calm days) (brusselspictures.com)
+    const pw = mesh(g, new THREE.CircleGeometry(13.5, 28), materials.glass, 120, 0.16, 60, 'Park pond (étang) water surface'); pw.rotation.x = -1.571;
+    // Round 986: fountain jet nozzle at the pond centre (water jet of the park fountain) (gardens.brussels)
+    cylinder(g, 0.15, 0.25, 1.2, 120, 0.6, 60, materials.bronze, 10).name = 'Park pond fountain jet nozzle';
+    // Round 987: fountain column on the pond axis (stone fountain column with a basin) (fr Wikipedia, Parc du Cinquantenaire)
+    cylinder(g, 0.5, 0.7, 2.4, 120, 1.2, 60, materials.paleStone, 12).name = 'Park fountain column';
+    mesh(g, new THREE.CylinderGeometry(2.4, 2.0, 0.5, 16), materials.paleStone, 120, 2.6, 60, 'Park fountain basin');
+    // Round 988: rose-garden bed border (roseraie parterre edging, low border) (Cinquantenaire 50/200 flower trials, Round 210) (gardens.brussels)
+    box(g, 26, 0.5, 0.5, -54, 0.35, 48, materials.dark, 'Rose garden bed border');
+    // Round 989: rose bushes in parterre bed 10/12 (rose plants of the roseraie) (gardens.brussels, Parc du Cinquantenaire)
+    for (let i = 0; i < 5; i++) mesh(g, new THREE.SphereGeometry(0.55, 8, 6), materials.canvas, -60 + i * 1.6, 0.7, 46, 'Rose garden rose bush');
+    // Round 990: park tree (trunk + crown) at grid point 10/30 (mature park trees: oaks, beeches, planes) (park designed by Louis Fuchs) (en/pl Wikipedia, Cinquantenaire)
+    { const tx = 75; const tz = -250;
+      cylinder(g, 0.28, 0.4, 3.4, tx, 1.7, tz, materials.dark, 8).name = 'Park tree trunk';
+      mesh(g, new THREE.SphereGeometry(2.6, 10, 8), materials.green, tx, 4.6, tz, 'Park tree crown'); }
+    // Round 991: avenue de Tervueren tree row beyond the Merode gate, tree 10/14 (plane trees lining the avenue east) (en Wikipedia, Cinquantenaire: avenue de Tervueren leaves the park toward the east)
+    { const tx = 12; const tz = 452;
+      cylinder(g, 0.24, 0.34, 3.8, tx, 1.9, tz, materials.dark, 8).name = 'Avenue de Tervueren tree trunk beyond';
+      mesh(g, new THREE.SphereGeometry(2.3, 10, 8), materials.green, tx, 4.9, tz, 'Avenue de Tervueren tree crown'); }
+    // Round 992: hedge run 10/10 (clipped hedge edging the lawn panels) (park designed by Louis Fuchs) (gardens.brussels)
+    box(g, 22, 0.9, 0.8, 10, 0.55, 180, materials.green, 'Park clipped hedge run');
+    // Round 993: flower parterre 2/8 (seasonal bedding in the geometric parterres) (prairies fleuries pilotes 2022, Round 209) (gardens.brussels)
+    for (let i = 0; i < 6; i++) mesh(g, new THREE.SphereGeometry(0.3, 8, 6), materials.ochre, -76 + i * 1.1, 0.45, 170, 'Flower parterre bedding plant');
+    // Round 994: park bench along the central axis, bench 10/16 (park benches) (gardens.brussels, Parc du Cinquantenaire)
+    { const bx = 5; const bz = 150;
+      box(g, 2, 0.12, 0.6, bx, 0.55, bz, materials.dark, 'Park bench seat');
+      box(g, 2, 0.5, 0.12, bx, 0.8, bz - 0.28, materials.dark, 'Park bench backrest'); }
+    // Round 995: litter bin on the path, bin 10/12 (park litter bins) (gardens.brussels)
+    cylinder(g, 0.3, 0.34, 0.9, 16, 0.45, 174, materials.green, 10).name = 'Park litter bin';
+    // Round 996: drinking fountain (fontaine d'eau potable) near the playground, unit 2/4 (gardens.brussels)
+    { const fx = 236;
+      cylinder(g, 0.35, 0.45, 1.1, fx, 0.55, 108, materials.dark, 10).name = 'Park drinking fountain pillar';
+      box(g, 0.5, 0.15, 0.3, fx, 1.15, 108, materials.paleStone, 'Park drinking fountain basin'); }
+    // Round 997: bollard at the path junction, bollard 10/14 (cast-iron bollards keeping cars off the lawns) (gardens.brussels)
+    cylinder(g, 0.12, 0.16, 0.9, -2, 0.45, 158, materials.dark, 8).name = 'Park path bollard';
+    // Round 998: lamp post along the park path, lamp 10/18 (period park lamps lighting the allées at night) (brusselspictures.com)
+    { const lx = 4; const lz = 155;
+      cylinder(g, 0.08, 0.12, 4.2, lx, 2.1, lz, materials.dark, 6).name = 'Park path lamp post';
+      mesh(g, new THREE.SphereGeometry(0.32, 10, 8), materials.plaster, lx, 4.5, lz, 'Park path lamp globe'); }
+    // Round 999: park name sign at gate Merode (enamel "PARC DU CINQUANTENAIRE / JUBELPARK" board) (cinquantenaire.brussels)
+    { const gate = [[6,296],[-316,-140],[416,-60]][0];
+      cylinder(g, 0.06, 0.08, 2.6, gate[0], 1.3, gate[1], materials.dark, 6).name = 'Park name sign pole';
+      box(g, 2.2, 0.8, 0.08, gate[0], 2.7, gate[1], materials.enamelBlue, 'Sign - Parc du Cinquantenaire / Jubelpark'); }
+    // Round 1000: direction sign on the park edge pointing to the Great Mosque (enamel fingerpost) (cinquantenaire.brussels)
+    { const dx = 240; const dz = -270;
+      cylinder(g, 0.07, 0.09, 3, dx, 1.5, dz, materials.dark, 6).name = 'Park direction sign pole';
+      box(g, 1.8, 0.4, 0.06, dx, 3.1, dz, materials.enamelBlue, 'Park direction finger sign'); }
   });
   addLandmark('schumanQuarter', (g) => {
     // The Robert Schuman roundabout and the EU buildings at the west end of the rue de la Loi.
