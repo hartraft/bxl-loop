@@ -6,17 +6,17 @@ import { sphereWithinDistance } from './culling-math.mjs';
 // built as a handful of instanced meshes spanning the whole island (bounding spheres ~7 km across), which three.js can
 // never cull: every frame the GPU transformed every lamp post, signal and facade box of the island three times (the
 // view and both sun shadow cascades). This module, run once after the city is built (main.js):
-// 1. Splits the instanced meshes of small props into spatial chunks, each culled by the view frustum and hidden beyond
-//    the distance where its props shrink below a pixel or two (updateSceneCulling, every frame).
-// 2. Gives the big static shadow casters (facade boxes, piers, viaducts...) position-only stand-ins cut into cells, on
+// 1. Gives the big static shadow casters (facade boxes, piers, viaducts...) position-only stand-ins cut into cells, on
 //    a layer only the shadow cascade cameras render (they cull the cells outside the ~300 m the cascades cover); the
 //    originals stop casting. The stand-ins share one material per face side, so a cell costs one draw.
+// 2. Splits static instanced props into spatial chunks, each culled by the view frustum and hidden beyond
+//    the distance where its props shrink below a pixel or two (updateSceneCulling, every frame).
 
 const SHADOW_PROXY_LAYER = 3;
 // Distance at which an instance of typical size s (m) is culled: about s / d * 1100 px tall on a 1300 px viewport
 const CULL_PER_METRE = 1100;
 const CULL_MIN = 300; // never closer: the shadow cascades reach ~300 m at street level
-const CULL_MAX = 2000; // beyond this the props are kept at any distance
+const CULL_MAX = 2000; // larger props use bigger cells while keeping their size-based cull distance
 const PROXY_CELL = 500; // the far cascade spans ~400 m at street level: a cascade sees a few cells
 
 const _m = new THREE.Matrix4();
@@ -137,7 +137,7 @@ function setupSceneCulling(scene, roots, shadow = null) {
   scene.updateMatrixWorld(true);
   const culled = [];
 
-  // 1. Small props: chunked & distance culled
+  // 1. Static props: collect spatial chunks
   const chunkable = [];
   for (const root of roots) {
     root.traverse((o) => {
@@ -148,26 +148,6 @@ function setupSceneCulling(scene, roots, shadow = null) {
       chunkable.push(o);
     });
   }
-  for (const mesh of chunkable) {
-    // unlit (glowing) props, like signal lenses & lamp bulbs, read from much further away at night
-    const glow = mesh.material.isMeshBasicNodeMaterial || mesh.material.type === 'MeshBasicNodeMaterial' ? 3 : 1;
-    let cullDist = Math.max(CULL_MIN, instanceSize(mesh) * CULL_PER_METRE * glow);
-    if (cullDist > CULL_MAX) cullDist = Infinity;
-    const cell = Number.isFinite(cullDist) ? Math.min(600, Math.max(250, cullDist * 0.5)) : 0;
-    if (!cell) continue; // big things (sidewalk slabs, light pools...) stay whole: chunking them would only add draws
-    const parent = mesh.parent;
-    const chunks = chunkInstancedMesh(mesh, cell);
-    parent.remove(mesh);
-    chunks.forEach((chunk, k) => {
-      parent.add(chunk);
-      // shader precompile: the first chunk compiles the pipeline every chunk of the mesh shares (main.js)
-      if (k > 0) chunk.userData.sharesPipelineWith = chunks[0];
-      chunk.updateMatrixWorld(true);
-      const sphere = chunk.boundingSphere.clone().applyMatrix4(chunk.matrixWorld);
-      culled.push({ mesh: chunk, x: sphere.center.x, y: sphere.center.y, z: sphere.center.z, r: sphere.radius, d: cullDist });
-    });
-  }
-
   // 2. Shadow stand-ins for the big static casters
   const cams = [];
   if (shadow && typeof shadow.getCamera === 'function') {
@@ -297,6 +277,28 @@ function setupSceneCulling(scene, roots, shadow = null) {
       }
     }
     for (const cam of cams) cam.layers.enable(SHADOW_PROXY_LAYER);
+  }
+
+  // 3. Static props: chunked & distance culled
+  for (const mesh of chunkable) {
+    // unlit (glowing) props, like signal lenses & lamp bulbs, read from much further away at night
+    const glow = mesh.material.isMeshBasicNodeMaterial || mesh.material.type === 'MeshBasicNodeMaterial' ? 3 : 1;
+    const cullDist = Math.max(CULL_MIN, instanceSize(mesh) * CULL_PER_METRE * glow);
+    if (!Number.isFinite(cullDist)) continue;
+    const cell = cullDist > CULL_MAX
+      ? Math.min(2000, Math.max(250, cullDist * 0.75))
+      : Math.min(600, Math.max(250, cullDist * 0.5));
+    const parent = mesh.parent;
+    const chunks = chunkInstancedMesh(mesh, cell);
+    parent.remove(mesh);
+    chunks.forEach((chunk, k) => {
+      parent.add(chunk);
+      // shader precompile: the first chunk compiles the pipeline every chunk of the mesh shares (main.js)
+      if (k > 0) chunk.userData.sharesPipelineWith = chunks[0];
+      chunk.updateMatrixWorld(true);
+      const sphere = chunk.boundingSphere.clone().applyMatrix4(chunk.matrixWorld);
+      culled.push({ mesh: chunk, x: sphere.center.x, y: sphere.center.y, z: sphere.center.z, r: sphere.radius, d: cullDist });
+    });
   }
 
   state.culled = culled;
