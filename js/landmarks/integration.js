@@ -131,17 +131,34 @@ export function buildBrusselsLandmarksModular(scene, opts = {}) {
     }
   }
 
+  // Camera reference for LOD updates — set via setCamera() or passed to update()
+  let lodCamera = null;
+
   return {
     group,
     colliders,
     zones,
     landmarks,
-    update(dt, camera, night) {
-      for (const u of updatables) {
-        if (u.update) u.update(dt, camera, night);
+    // Flexible signature: update(dt, night) for backward compatibility,
+    // or update(dt, camera, night) for LOD switching.
+    update(dt, cameraOrNight, night) {
+      let camera = lodCamera;
+      let nightValue = night;
+
+      // Detect old signature: update(dt, night) where second arg is a number
+      if (typeof cameraOrNight === 'number') {
+        nightValue = cameraOrNight;
+      } else if (cameraOrNight && typeof cameraOrNight === 'object') {
+        camera = cameraOrNight;
+        lodCamera = camera;
       }
-      if (typeof night === 'number') setNight(night);
+
+      for (const u of updatables) {
+        if (u.update) u.update(dt, camera, nightValue);
+      }
+      if (typeof nightValue === 'number') setNight(nightValue);
     },
+    setCamera(camera) { lodCamera = camera; },
     setNight,
   };
 }
