@@ -266,7 +266,120 @@ const schumanQuarter = [
   { name: 'Charlemagne building (170 rue de la Loi)', x: 60, z: -96, hx: 45, hz: 12, maxY: 48 }
 ];
 
+// Grand-Place: Town Hall (south), Broodhuis (north), and guild houses on all four sides.
+// Local frame: origin at square centre, +X east, +Z south. Square is 110m (E-W) x 68m (N-S).
+const grandPlace = [
+  // Town Hall — south side, spans x=-24 to x=+20, depth ~14m, tower at x=-8.5
+  { name: 'Town Hall east wing', x: 12, z: 36 - 7, hx: 7.5, hz: 7, maxY: 30 },
+  { name: 'Town Hall west wing', x: -20, z: 36 - 7, hx: 16, hz: 7, maxY: 30 },
+  { name: 'Town Hall tower', x: -8.5, z: 36 - 2.5, hx: 4.5, hz: 4.5, maxY: 96 },
+  // Broodhuis — north side, 31m wide, 13m deep, tower 38.49m
+  { name: 'Broodhuis main block', x: 0, z: -36 + 6.5, hx: 15.5, hz: 6.5, maxY: 24 },
+  { name: 'Broodhuis tower', x: 0, z: -36 + 3, hx: 3, hz: 3, maxY: 46 },
+  // South frontage guild houses (L'Étoile, Le Cygne)
+  { name: 'Guild house L Étoile', x: -30, z: 36 - 5.5, hx: 6.5, hz: 5.5, maxY: 26 },
+  { name: 'Guild house Le Cygne', x: -44, z: 36 - 5.5, hx: 6, hz: 5.5, maxY: 28 },
+  // North frontage guild houses
+  { name: 'Guild house Le Heaume', x: -27, z: -36 + 5.5, hx: 5.5, hz: 5.5, maxY: 25 },
+  { name: 'Guild house Le Paon', x: -38, z: -36 + 5.5, hx: 6, hz: 5.5, maxY: 27 },
+  { name: 'Guild house Sainte-Barbe', x: -48.5, z: -36 + 5.5, hx: 5, hz: 5.5, maxY: 24 },
+  { name: 'Guild house Le Cerf', x: 23.5, z: -36 + 5.5, hx: 5.5, hz: 5.5, maxY: 26 },
+  { name: 'Guild house L Ange', x: 34, z: -36 + 5.5, hx: 5.5, hz: 5.5, maxY: 28 },
+  { name: 'Guild house La Chaloupe d Or', x: 46.5, z: -36 + 5.5, hx: 5.5, hz: 5.5, maxY: 29 },
+  // West frontage guild houses (rotated 90°, so hx/hz are in world frame)
+  { name: 'Guild house Le Roy d Espagne', x: -55 + 5.5, z: -23, hx: 5.5, hz: 4.25, maxY: 29 },
+  { name: 'Guild house La Brouette', x: -55 + 5.5, z: -13.5, hx: 5.5, hz: 4.25, maxY: 25 },
+  { name: 'Guild house Le Sac', x: -55 + 5.5, z: -4, hx: 5.5, hz: 4.25, maxY: 27 },
+  { name: 'Guild house La Louve', x: -55 + 5.5, z: 5.5, hx: 5.5, hz: 4.25, maxY: 28 },
+  { name: 'Guild house Le Cornet', x: -55 + 5.5, z: 15, hx: 5.5, hz: 4.25, maxY: 26 },
+  { name: 'Guild house Le Renard', x: -55 + 5.5, z: 24.5, hx: 5.5, hz: 4.25, maxY: 25 },
+  // East frontage guild houses (Maison des Ducs de Brabant)
+  { name: 'Guild house L Arbre d Or', x: 55 - 5.5, z: 18, hx: 5.5, hz: 7.5, maxY: 27 },
+  { name: 'Guild house La Rose', x: 55 - 5.5, z: -1, hx: 5.5, hz: 8, maxY: 29 },
+  { name: 'Guild house Le Mont Thabor', x: 55 - 5.5, z: -20, hx: 5.5, hz: 7.5, maxY: 25 },
+];
+
+// Royal Palace: north facade ~160m wide, wings at ±44, pavilions at ±76, central corps with dome.
+// Local frame: origin at palace centre, +X along facade, +Z toward Place des Palais (north).
+// rotation.y = PI means local +Z maps to world -Z (facing the park).
+const royalPalace = [
+  // West wing (52m wide, 19m deep, 20.5m high + mansard)
+  { name: 'Palace west wing', x: -44, z: -1.5, hx: 26, hz: 9.5, maxY: 25 },
+  // East wing
+  { name: 'Palace east wing', x: 44, z: -1.5, hx: 26, hz: 9.5, maxY: 25 },
+  // West terminal pavilion
+  { name: 'Palace west pavilion', x: -76, z: -1, hx: 4, hz: 10.5, maxY: 27 },
+  // East terminal pavilion
+  { name: 'Palace east pavilion', x: 76, z: -1, hx: 4, hz: 10.5, maxY: 27 },
+  // Central corps de logis (34m wide, 22m deep, 24m high)
+  { name: 'Palace central corps', x: 0, z: -1, hx: 17, hz: 11, maxY: 28 },
+  // Dome drum
+  { name: 'Palace dome', x: 0, z: -1, hx: 9, hz: 9, maxY: 46 },
+  // Rear west wing (Cour d'honneur)
+  { name: 'Palace rear west wing', x: -45, z: -33, hx: 6, hz: 21, maxY: 22 },
+  // Rear east wing
+  { name: 'Palace rear east wing', x: 45, z: -33, hx: 6, hz: 21, maxY: 22 },
+  // Rear range closing the Cour d'honneur
+  { name: 'Palace rear range', x: 0, z: -54, hx: 51, hz: 6, maxY: 22 },
+  // South avant-corps (Throne Room)
+  { name: 'Palace south avant-corps', x: 0, z: -60, hx: 13, hz: 3.5, maxY: 24 },
+];
+
+// Palace surroundings: Academy Palace (east), BELvue (west), Palace of the Nation (north across park).
+const palaceSurroundings = [
+  // Academy Palace — east end of Place des Palais
+  { name: 'Academy Palace', x: -168, z: 36, hx: 32, hz: 15, maxY: 24 },
+  // BELvue museum — west end
+  { name: 'BELvue museum', x: 168, z: 36, hx: 18, hz: 14, maxY: 30 },
+  // Palace of the Nation — across Brussels Park
+  { name: 'Palace of Nation central', x: 0, z: 420, hx: 30, hz: 17, maxY: 28 },
+  { name: 'Palace of Nation west wing', x: -70, z: 420, hx: 20, hz: 13, maxY: 20 },
+  { name: 'Palace of Nation east wing', x: 70, z: 420, hx: 20, hz: 13, maxY: 20 },
+  // Park bandstands
+  { name: 'Park main bandstand', x: -46, z: 150, hx: 7, hz: 7, maxY: 8 },
+  { name: 'Park Vauxhall bandstand', x: 46, z: 210, hx: 6, hz: 6, maxY: 8 },
+  // Park pond rim
+  { name: 'Park main pond', x: 0, z: 150, hx: 17, hz: 17, maxY: 1 },
+  // Park octagonal basin
+  { name: 'Park octagonal basin', x: 0, z: 262, hx: 14, hz: 14, maxY: 1 },
+];
+
+// Manneken Pis — small bronze statue in a blue-stone niche at Rue de l'Étuve / Rue du Chêne.
+const mannekenPis = [
+  { name: 'Manneken Pis niche', x: 0, z: -0.3, hx: 1.6, hz: 1.0, maxY: 5 },
+  { name: 'Manneken Pis basin', x: 0, z: 0, hx: 1.3, hz: 1.3, maxY: 0.5 },
+];
+
+// Cathedral of St Michael and St Gudula — Gothic cathedral east of the Grand-Place.
+const cathedral = [
+  { name: 'Cathedral nave', x: 0, z: 0, hx: 35, hz: 15, maxY: 35 },
+  { name: 'Cathedral north tower', x: -20, z: 20, hx: 8, hz: 8, maxY: 70 },
+  { name: 'Cathedral south tower', x: 20, z: 20, hx: 8, hz: 8, maxY: 70 },
+  { name: 'Cathedral choir', x: 0, z: -25, hx: 20, hz: 12, maxY: 30 },
+];
+
+// European Parliament — Espaces Léopold, east of the city centre.
+const europeanParliament = [
+  { name: 'European Parliament main building', x: 0, z: 0, hx: 60, hz: 40, maxY: 40 },
+  { name: 'European Parliament tower', x: 0, z: 0, hx: 15, hz: 15, maxY: 80 },
+];
+
+// Koekelberg Basilica — National Basilica of the Sacred Heart, northwest of the centre.
+const koekelbergBasilica = [
+  { name: 'Koekelberg Basilica nave', x: 0, z: 0, hx: 45, hz: 25, maxY: 50 },
+  { name: 'Koekelberg Basilica dome', x: 0, z: 0, hx: 20, hz: 20, maxY: 89 },
+  { name: 'Koekelberg Basilica west tower', x: -35, z: 20, hx: 8, hz: 8, maxY: 65 },
+  { name: 'Koekelberg Basilica east tower', x: 35, z: 20, hx: 8, hz: 8, maxY: 65 },
+];
+
 export const BRUSSELS_LANDMARK_COLLIDER_LAYOUT = Object.freeze({
+  grandPlace: Object.freeze(grandPlace.map(Object.freeze)),
+  royalPalace: Object.freeze(royalPalace.map(Object.freeze)),
+  palaceSurroundings: Object.freeze(palaceSurroundings.map(Object.freeze)),
+  mannekenPis: Object.freeze(mannekenPis.map(Object.freeze)),
+  cathedral: Object.freeze(cathedral.map(Object.freeze)),
+  europeanParliament: Object.freeze(europeanParliament.map(Object.freeze)),
+  koekelbergBasilica: Object.freeze(koekelbergBasilica.map(Object.freeze)),
   palaisDeJustice: Object.freeze(palaisDeJustice.map(Object.freeze)),
   montDesArts: Object.freeze(montDesArts.map(Object.freeze)),
   bourse: Object.freeze(bourse.map(Object.freeze)),

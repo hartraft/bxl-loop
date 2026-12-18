@@ -14,6 +14,22 @@ const TERRAIN = await loadBrusselsTerrain().catch((error) => {
 // DTM heights are Belgian zero-D; normalize them to the scene's Grand-Place Y=0 datum.
 // The 250 m edge fade prevents a hard terrain cliff where the regional export ends.
 export const TERRAIN_SURFACE = createTerrainSurface(TERRAIN, { referenceX: 0, referenceZ: 0, edgeBlend: 250 });
+
+// Surface a visible warning when running without terrain data so the flat-world
+// fallback is obvious to players and reviewers rather than silently wrong.
+export const TERRAIN_AVAILABLE = TERRAIN !== null;
+if (!TERRAIN_AVAILABLE && typeof document !== 'undefined') {
+  const warn = () => {
+    const el = document.createElement('div');
+    el.id = 'terrain-warning';
+    el.textContent = '⚠ Terrain data not loaded — running on flat ground. Run tools/download-brussels-dtm.py + tools/prepare-brussels-terrain.py to enable elevation.';
+    el.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);padding:6px 14px;background:#7a2e2e;color:#fff;font:12px system-ui; border-radius:4px;z-index:9999;pointer-events:none;';
+    document.body.appendChild(el);
+  };
+  if (document.body) warn();
+  else addEventListener('DOMContentLoaded', warn);
+}
+
 export const WORLD = createWorldQueries(GEO, { terrain: TERRAIN, terrainSurface: TERRAIN_SURFACE });
 export const ROADS = GEO.roads;
 
