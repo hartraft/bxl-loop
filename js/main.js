@@ -11,6 +11,7 @@ import { buildBrusselsCity } from './brussels-city.js';
 import { buildEdgeBarriers } from './city/edge-barriers.js';
 import { WORLD_BOUNDS } from './geo-frame.js';
 import { buildBrusselsLandmarks } from './brussels-landmarks.js';
+import { buildBrusselsLandmarksModular } from './landmarks/integration.js';
 import { buildRoadNetwork } from './road-network.js';
 import { createTrafficSystem } from './traffic.js';
 import { buildRoadPaint } from './road-paint.js';
@@ -91,7 +92,12 @@ async function initApp() {
 
   status('Raising Brussels landmarks...');
   await paint();
-  const landmarks = buildBrusselsLandmarks(scene, { world: WORLD, uniforms: cityUniforms });
+  // Feature flag: ?landmarks=modular activates the new modular landmark system.
+  // Default remains the legacy system until visual parity is verified.
+  const useModularLandmarks = new URLSearchParams(location.search).get('landmarks') === 'modular';
+  const landmarks = useModularLandmarks
+    ? buildBrusselsLandmarksModular(scene, { world: WORLD, uniforms: cityUniforms })
+    : buildBrusselsLandmarks(scene, { world: WORLD, uniforms: cityUniforms });
   markInit('landmarks');
 
   status(`Building Brussels: ${GEO.buildings.count.toLocaleString('en-GB')} buildings, ${GEO.roads.length.toLocaleString('en-GB')} streets & ${CITY_WATER}...`);
@@ -691,7 +697,7 @@ async function initApp() {
     life.update(dt, { camera: cameraSystem.camera, entity: controllerManager.getActiveEntity(), mode: controllerManager.activeMode, peds: trafficSystem.peds, night: VEHICLE_UNIFORMS.night.value });
     audio.update(dt, cameraSystem.camera);
     city.update(dt, cameraSystem.camera);
-    landmarks.update(dt, VEHICLE_UNIFORMS.night.value);
+    landmarks.update(dt, cameraSystem.camera, VEHICLE_UNIFORMS.night.value);
     edgeBarriers.update(elapsed, VEHICLE_UNIFORMS.night.value);
     lightingSystem.update(cameraSystem.currentPos);
     mapSystem.update();
