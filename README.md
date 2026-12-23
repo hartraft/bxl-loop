@@ -77,4 +77,7 @@ Everything goes through RPCs (`slop_join`, `slop_load`, `slop_save`, `slop_finis
 
 `tools/build-dist.sh` copies a trimmed static build into `dist/` for hosting.
 
+## UE5 greybox export
+`node tools/export-ue5-greybox.mjs` exports the baked geodata as Unreal Engine 5 greybox scenes for the Grand-Place and Cinquantenaire areas: JSON scene documents plus an editor Python script that assembles each level from cubes (1:1 scale, player start at the area anchor). See [tools/README-ue5-greybox.md](tools/README-ue5-greybox.md).
+
 Map data © OpenStreetMap contributors (ODbL).
